@@ -1,0 +1,969 @@
+{
+ "record_id": "ndad610492bd",
+ "title": "The Role of Software Engineering Knowledge in Shaping Effective AI-Driven Development",
+ "at": "2026-12-03 16:39",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 14466,
+  "output_tokens": 2234,
+  "thinking_tokens": 8646
+ },
+ "cost": 0.159492,
+ "tasks": [
+  {
+   "quote": "The project is about developing a server/URL analyzer.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Server/URL analyzer development",
+   "description": "Developing a web-based server/URL analyzer to test AI-assisted development across different user expertise levels and process structures.",
+   "sample": "A non-CS colleague and the authors (software engineering experts)",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "In the first experiment, the AI was tasked with generating the final project outcome solely from the initially provided information.",
+   "page": 2,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Monolithic request (AI only)",
+   "is_reference": true,
+   "control_type": "ai_alone",
+   "treatment": "AI was tasked with generating the final project outcome solely from the initially provided information.",
+   "sample": "AI model",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Finally, the third experiment adopted a structured software engineering methodology in which the development tasks were organized into sequential stages.",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Structured SDLC methodology",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "A structured software engineering methodology in which development tasks were organized into sequential stages with granular, stepwise prompts.",
+   "sample": "Software developer (author)",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Our experiments showed that granular, stepwise prompts aligned with a staged SDLC workflow produce higher-quality outputs than monolithic requests.",
+   "page": 6,
+   "outcome_id": "O1",
+   "measure": "Output quality",
+   "unit": "qualitative assessment",
+   "direction": "up",
+   "how_measured": "Qualitative observation of the generated code and architecture",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "qualitative assessment",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Our experiments showed that granular, stepwise prompts aligned with a staged SDLC workflow produce higher-quality outputs than monolithic requests.",
+   "page": 6,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "human_ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Server/URL analyzer development, Structured SDLC methodology versus Monolithic request (AI only) on Output quality.",
+   "check": "page"
+  }
+ ],
+ "estimates": [],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "estimands": [
+    "E1"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "To validate the effectiveness of AI tools for individuals without a software engineering or programming background, we asked a non-CS colleague to complete the project described in the previous section.",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "human_ai_vs_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Monolithic request (AI only)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "AI model",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Structured SDLC methodology",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "software developer",
+      "n_arm": 1
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P15",
+    "page": 2,
+    "text": "To evaluate the results of AI-generated code, all three experiments used the same project requirements, programming language, and framework as the initial input information. In the first experiment, the AI was tasked with generating the final project outcome solely from the initially provided information. In the second experiment, development proceeded under the assumption that the user had limited software engineering knowledge. Most design and implementation decisions were delegated to the AI, while the user provided only minimal guidance without specifying technical or procedural details. Finally, the third experiment adopted a structured software engineering methodology in which the development tasks were organized into sequential stages.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification",
+     "resources_context"
+    ],
+    "words": 104
+   },
+   {
+    "chunk": "P16",
+    "page": 2,
+    "text": "The user, assumed to have sufficient software engineering expertise, reviewed each intermediate output and guided the AI to revise or improve components as necessary. 3.1 Project Overview and Requirements Project Requirements: The project is about developing a server/URL analyzer. It is a web-based analysis tool. The project assumes that a company is in need of a simple web application that allows users to login and provide a URL to analyze. Given this URL the application will need to analyze the URL and display important connection information from it. Examples of this important connection info can be found in the requirements below.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P17",
+    "page": 2,
+    "text": "This information is very helpful for developers to use when validating webservers are set up correctly/securely. This application must use Java and the Spring framework. It should be three tiered with a separate web server, application server, and database server. The web server will communicate with the application server via HTTP REST APIs. The students can select a Web UI framework they are comfortable with. The project highlights some high-level requirements: 418",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "interdependence",
+     "goal_path_specification"
+    ],
+    "words": 72
+   },
+   {
+    "chunk": "P18",
+    "page": 3,
+    "text": "3.1.1 Login functionality. Users of this application need to login to the application by using pre-established credentials and a simple login page. Credentials can be stored in a database, but no encryption of the password is required for this project. 3.1.2 Submit URL for analysis. Upon logging into the application, users should be able to input a URL for analysis. This can be done via a simple form that takes in a URL. Basic validation should be run against the input to ensure it is a valid URL. After validating the URL, the application should send a request to the URL and gather the important connection information returned from the URL and display the information on the page.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 118
+   },
+   {
+    "chunk": "P19",
+    "page": 3,
+    "text": "Some examples of important connection information could include: • Any SSL certificates returned from the URL. • Information for these certificates (expiration, name, etc.) • Response Code returned. • Response Headers. • SSL Protocol/Cipher used. • Etc. 3.1.3 Saving URL for future analysis. Users of this application need to have the option to save these URLs for future analysis. These saved URLs need to be linked to the logged in user so that they can be displayed to the user upon logging in. Users will need to be able to perform standard CRUD operations on their saved URLs.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P20",
+    "page": 3,
+    "text": "This would include things like: • Save URLs for future analysis. • List saved URLs. • Edit saved URLs. • Remove URL from saved list. • Rescan a saved URL. Beyond the core functionalities, several enhancements can further improve the utility of the Server/URL Analyzer: • It would be very useful if the site could not only list the SSL cipher/protocol used to connect, but also list all of the available SSL protocols/ciphers the URL supports. • System functionality can be extended to enable the classification of selected HTTP headers, protocol versions, and cipher suites as insecure.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P21",
+    "page": 3,
+    "text": "If a target URL responds with one of these insecure or incorrect configurations, the UI should highlight the finding and notify users. 4 Experiments As mentioned in Section 3, we conducted three experiments: 1) the AI was tasked with generating the final project outcome solely from the initially provided information, 2) development proceeded under the assumption that the user had limited software engineering knowledge, and 3) development adopted a structured software engineering methodology in which the development tasks were organized into sequential stages. The following subsections describe details of the experiments.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P22",
+    "page": 3,
+    "text": "4.1 AI-Only Project Generation The development of the application using generative AI alone provides an example showing deficiencies and limitations encountered when attempting to complete a multi-tiered software project. While the AI successfully generated code for both the Spring Boot backend and the HTML/JavaScript frontend, the process revealed four major weak points inherent to the current state of AI-only development. We observed that a primary limitation arose from architectural and integration constraints. Although the AI was capable of generating isolated, single-file components, it lacked the capacity to manage the intricate, low-level integration of a three-tier software architecture.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P23",
+    "page": 3,
+    "text": "Consequently, human intervention remained necessary to establish the Maven build and directory layout and to configure Cross-Origin Resource Sharing (CORS) between the API and client tiers. It was also required to verify that Java data models and API endpoints matched the JavaScript client’s data-parsing and request schemas. A second major limitation was security. Although the system satisfied minimal authentication via Basic Auth, this mechanism was inadequate for real-world deployments that require more robust standards. Consequently, the implementation lacked productiongrade security and operational artifacts such as JWT and OAuth2. Finally, limitations were apparent in environmental setup and toolchains.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence",
+     "knowledge_education"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P24",
+    "page": 3,
+    "text": "The model produced static source text and could not interact with or configure the host operating system. Consequently, it was unable to perform essential prerequisites such as installing the JDK and Maven, executing the build lifecycle (e.g., mvn clean install), deploying artifacts (executing the JAR), or diagnosing environmentspecific failures (for example, port conflicts or firewall restrictions). These tasks therefore remained the responsibility of the developer. In summary, while the generative AI was an effective code generator and domain advisor, the successful completion of the project required substantial human intervention for system integration, adherence to production security standards, and toolchain configuration.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "interdependence"
+    ],
+    "words": 100
+   },
+   {
+    "chunk": "P25",
+    "page": 3,
+    "text": "4.2 AI Use without Software Engineering Background but with Basic Programming Knowledge To validate the effectiveness of AI tools for individuals without a software engineering or programming background, we asked a non-CS colleague to complete the project described in the previous section. We evaluated the appropriateness and effectiveness of the prompts provided to assess the feasibility of project completion. The participant recorded a series of prompts along with ChatGPT’s outputs. Since the participant had no knowledge of software engineering or programming, the first prompt, “Write a set of code that satisfies the requirements specified in the document, \" was provided to ChatGPT.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 102
+   },
+   {
+    "chunk": "P26",
+    "page": 3,
+    "text": "This prompt lacked detailed instructions and ChatGPT had to generate a solution solely based on the given requirements. The response is summarized below. ChatGPT generated a Spring Boot web application that met the requirements and handled user authentication, URL analysis, and database storage. The application includes: (1) User Authentication (Login with pre-established credentials) (2) URL Submission and Validation (3) URL Analysis (Extract SSL certificates, response code, headers, and protocol/cipher) 419",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 70
+   },
+   {
+    "chunk": "P27",
+    "page": 4,
+    "text": "Table 1: Core Implicit and Explicit Functions for the Project. CRUD Function Explicit/ Implicit Description Create Register new user Implicit Optional admin tool to create or register user accounts for maintainability. Create Login session Explicit Authenticate users with pre-established credentials. Create Submit and save URL for analysis Explicit User inputs a URL to analyze and optionally saves it for future use. Read List saved URLs Explicit Display all URLs previously saved by the logged-in user. Read Display analysis results Explicit Show response code, headers, SSL cert info, cipher, etc., after analyzing.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P28",
+    "page": 4,
+    "text": "Update Edit saved URLs Explicit Users can update the stored URL or its associated metadata. Update Rescan a saved URL Explicit Re-analyze the URL to retrieve updated SSL/certificate/response info. Create Detect insecure configs Implicit (Extended) Detect and log the insecure configurations. Visually highlight the insecure elements in the UI. Display a user-friendly notification or warning indicating the specific issue(s). Delete Delete saved URLs Explicit Remove a URL from the user’s saved list. (4) CRUD Operations for Saved URLs (Linked to the logged-in user) (5) REST API and Web UI Framework Support (6) Stretch Goals (Identifying available SSL protocols and flagging insecure configurations) ChatGPT also asked if the participant had any preferences for the Web UI framework.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 116
+   },
+   {
+    "chunk": "P29",
+    "page": 4,
+    "text": "Since the participant had no preferences and was unfamiliar with the available options, the second prompt was “No preferences. If the code satisfies the requirements, it should be okay.\" In response to this prompt, ChatGPT generated a detailed implementation that included authentication using Spring Security and an in-memory user with login functionality. Interestingly, ChatGPT didn’t generate the entire code at once, but asked if we had any questions. It also stated that if we had none, it would proceed with implementing the URL analysis feature. Since the participant had no questions, the third prompt was “No questions.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P30",
+    "page": 4,
+    "text": "Please proceed with creating the rest of the code. \" Upon this prompt, ChatGPT generated a code for the URL analysis functionality, which accepts a URL input via POST /api/url/analyze, fetches SSL certificates, response codes, and cipher suite information, and returns the extracted information in a structured response. Chat- GPT then informed us that it would implement CRUD operations for saved URLs and asked if we have any preference for how users should interact with stored URLs. Again, the individual didn’t have any preferences and was unaware of possible options.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P31",
+    "page": 4,
+    "text": "Additionally, they felt that ChatGPT’s code might not fully meet the project requirements, reviewed the requirements again, and decided to provide a more detailed prompt. The fourth prompt was “ Can you write three codes for web server, application server, and database server individually assuming that they will run on the same computer and a client also uses the same computer?\" This prompt demonstrated the participant’s understanding of the project and indicated that they also considered testing the generated code on their computer. ChatGPT provided three sets of code that separate the web server, application server, and database server into individual components while ensuring they can run on the same computer.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 111
+   },
+   {
+    "chunk": "P32",
+    "page": 4,
+    "text": "ChatGPT also explained that the web server serves the UI for user interaction and the code uses Spring Boot with Thymeleaf for a simple frontend. It further stated that this setup handles basic navigation to home and login pages and the UI files (index.html and login.html) should be placed inside src/main/resources/templates/. For the application server, ChatGPT explained that it contains business logic for user authentication, URL analysis, and API services, processing URL analysis without being tied to the web UI. For the database server, which consists of MySQL and JPA repository, ChatGPT explained that it stores users and saves URLs for analysis.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 102
+   },
+   {
+    "chunk": "P33",
+    "page": 4,
+    "text": "It also provided two sets of code: one for the database entity (URL storage) and another for the database repository. To integrate all components, ChatGPT provided a code and explained that the web server communicates with the application server via a REST API. Additionally, it included the code for the REST API controller. At this point, the responses and tasks exceeded the participant’s capabilities, and they were unsure how to proceed with testing. As a result, the fifth prompt was “How do I run them for testing? Can you provide detailed step-by-step instructions? \" Chat- GPT provided step-by-step instructions for running and testing the three-tier application.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 106
+   },
+   {
+    "chunk": "P34",
+    "page": 4,
+    "text": "The instructions began with prerequisites, explaining the software required for running and testing the application. ChatGPT provided detailed instructions on how to set up the database server (start MySQL server and configure the database in Spring Boot), how to run the application and web servers, and how to test the API. Since the participant had no knowledge of software engineering, completing the project properly was challenging. While the set of prompts provided to ChatGPT was reasonable, they lacked sufficient details and specific instructions that ChatGPT could fully understand. This experiment highlights the importance of providing clear and detailed requirements.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 99
+   },
+   {
+    "chunk": "P35",
+    "page": 4,
+    "text": "To provide clear and detailed requirements, we will complete the project with a software developer who can apply their software engineering knowledge. 4.3 AI as a Development Partner In the third experiment, the essential process steps for project development were defined, and AI was instructed to perform tasks 420",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification"
+    ],
+    "words": 49
+   },
+   {
+    "chunk": "P36",
+    "page": 5,
+    "text": "based on the software engineering knowledge required at each step in order to progressively complete the program. In the initial phase, a comprehensive requirements analysis was conducted. Recognizing that some functional requirements may not be explicitly stated in the project description, an AI model was tasked with inferring and refining the requirements. The output generated by AI was reviewed and used to finalize the functional specifications for the system. In the second phase, the finalized requirements were used as input to instruct AI to generate a class diagram consisting solely of entity classes.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P37",
+    "page": 5,
+    "text": "This diagram served as the foundation for database table creation using JPA (Java Persistence API). During the development, it was observed that the automatically generated project ZIP file did not accurately reflect the specified requirements. As a result, the backend project was manually created using IntelliJ IDEA after the class diagram was completed. In the third phase, code implementation was delegated to AI. To ensure alignment with the intended system architecture and environment, detailed configuration information—including selected libraries and architectural patterns—was provided to guide the code generation process. In the final phase, the list of implemented APIs was compiled and provided to AI.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P38",
+    "page": 5,
+    "text": "Based on this input, AI was instructed to determine an appropriate testing sequence and generate test cases for each API endpoint. 4.3.1 Requirements Analysis (Step 1). The instruction given to AI for requirements analysis was as follows: Prompt: The uploaded file contains a project description. Please identify and list the essential functions based on CRUD (Create, Read, Update, Delete) operations. Additionally, include any functions that are not explicitly mentioned but should be considered necessary for a complete system, along with a brief explanation for each. Based on the project description, AI initially identified a total of 15 core implicit or explicit functions.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 102
+   },
+   {
+    "chunk": "P39",
+    "page": 5,
+    "text": "However, as shown in Table 1, only nine of these functions were included in the scope of the project following a meeting with industry partners. 4.3.2 Design (Step 2). The functions from Step 1 were then fed back into AI, followed by an instruction to generate a class diagram. For the type of project typically used in case studies, a class diagram is often utilized similarly to an ER (Entity-Relationship) diagram to define the data and the relationships between data elements. This, in turn, serves as the foundation for defining the database tables.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P40",
+    "page": 5,
+    "text": "The purpose of the class diagram was clearly explained to AI, and it was also informed that JPA would be used during backend development. Prompt: Create a class diagram that includes only the entity classes based on the listed requirements. This diagram will serve as the basis for generating database tables using JPA. 4.3.3 Implementation (Step 3). To begin backend development, we manually created the project using the IntelliJ IDE tool. The technical requirements specified in the project description are as follows. Prompt: This application must use Java and the Spring framework.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P41",
+    "page": 5,
+    "text": "It should be three tiered with a separate web server, application server, and database server. The web server will communicate with the application server via HTTP REST APIs. The students can select a Web UI framework they are comfortable with. Since AI is currently unable to generate all files within the program at an executable level when instructed to create the entire project, it was assumed that a developer with professional software engineering knowledge would create the project manually. Independently of this process, the prompt shown in the box below was entered into AI to request the execution in order to explore the type of information that AI could provide.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 110
+   },
+   {
+    "chunk": "P42",
+    "page": 5,
+    "text": "In this task, AI was asked to explain the project creation process based solely on the information described in the project description, without any additional input. Prompt: I will use IntelliJ IDEA Ultimate to create a new project based on the provided project description. Explain the steps required to set up the project accordingly. The content generated by AI is as follows: Step 1: Launch IntelliJ and Create New Project (1) Open IntelliJ IDEA Ultimate (2) Click ’New Project’ (3) Select ’Spring Initializer’ Step 2: Configure Project Settings • Project SDK: JDK 17 or 21 • Project Name: url-analyzer • Location: Choose directory • Language: Java • Type: Maven or Gradle • Group: com.example • Artifact: url-analyzer • Name: url-analyzer • Package: com.example.urlanalyzer • Packaging: Jar • Java Version: 17 or 21 Step 3: Select Dependencies • Spring Web • Spring Boot DevTools • Spring Data JPA • Spring Security • H2 Database • Thymeleaf (optional) • Validation Step 4: Project Structure Overview • controller: REST endpoints • service: Business logic • repository: JPA Repositories • model/entity: JPA Entities (User, UrlRecord) • UrlAnalyzerApplication.java • resources/application.properties or .yml • static/templates (if using web UI) 421",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 194
+   },
+   {
+    "chunk": "P43",
+    "page": 6,
+    "text": "Step 5: Configuration & Run Configure application.properties: spring.datasource.url=jdbc:h2:mem:testdb spring.datasource.driverClassName=org.h2.Driver spring.datasource.username=sa spring.datasource.password= spring.jpa.database-platform=org.hibernate.dialect.H2Dialect spring.h2.console.enabled=true spring.jpa.hibernate.ddl-auto=update Create User and UrlRecord entities Implement controller, service, repository Step 6: Run & Test Run UrlAnalyzerApplication.java Visit: http://localhost:8080 Visit: http://localhost:8080/h2-console Individuals with prior project experience can readily and intuitively recognize the value and relevance of the information generated by AI. However, the output contains numerous technical terms, which may pose challenges for individuals without foundational knowledge in the field. Interpreting and applying such information effectively requires a certain level of technical proficiency. Moreover, project descriptions provided by users often lack detailed technical requirements.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P44",
+    "page": 6,
+    "text": "Consequently, for those with limited experience in software development or without a background in software engineering, the processes of project setup and subsequent development are likely to require significantly more time and effort. AI systems occasionally generate information that exceeds the user’s original request. While such supplementary content may offer valuable insights or suggest additional relevant information, it can also introduce ambiguity, potentially hindering the user’s ability to make precise and informed decisions. In the experiment project, the following configuration settings were applied. Language: Java, JDK 17 Type: Gradle Packaging: Jar Dependencies: Spring Web, Spring Boot DevTools, Spring Data JPA, H2 Database, Lombok After initializing the project, AI was instructed to generate an application.yml file to configure application-level settings.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 119
+   },
+   {
+    "chunk": "P45",
+    "page": 6,
+    "text": "Prompt: Create an application.yml file to define application-level configurations. Configure JPA for database access, use the H2 inmemory database, and set the server port to 8081. A prompt describing the internal structure of the project and requesting code generation was provided to the AI to facilitate effective code generation. AI provides the package structure of the project and generates code for each class in the package. In the next task, each file was manually created within the project structure, and AI-generated code was copied into the corresponding files for execution.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P46",
+    "page": 6,
+    "text": "Although some import statements were missing and had to be manually added for the required libraries, the majority of the code was executed successfully without errors. Prompt: Build a Java application using a three-layer architecture: controller, service, and repository. • Define RESTful APIs in the controller layer. • Implement business logic in the service layer. • Use the repository layer with interfaces that extend JpaRepository. • Create a model package for JPA entity classes. • Add DTOs if needed to separate API and entity data. • Use Lombok annotations to reduce boilerplate code. • Apply dependency injection in all layers.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "interdependence",
+     "goal_path_specification"
+    ],
+    "words": 100
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 6,
+    "text": "While such supplementary content may offer valuable insights or suggest additional relevant information, it can also introduce ambiguity, potentially hindering the user’s ability to make precise and informed decisions.",
+    "unit_ids": [],
+    "may_hold": "valuable insights or additional relevant information"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pool",
+  "how": "pdf abstract cut short at line 35 (856 of 1542 characters)",
+  "page": 1,
+  "lines": [
+   22,
+   35
+  ],
+  "text": "Artificial Intelligence (AI) has significantly impacted various industries, including software engineering, where it is now commonly used to enhance productivity and efficiency. Given this advancement, concerns have recently been raised among computer science students about the possibility of AI replacing software developers. While AI can automate certain aspects of software development, it still lacks the creativity, problem-solving abilities, and domain expertise that human developers provide. Instead of replacing developers, AI is more likely to serve as an assistive tool, streamlining workflows and improving efficiency. However, improper use of AI can lead to unreliable, unmanageable, unsustainable, or even unusable results. This paper aims to provide insights into the effective utilization of AI in software development and explores how AI contributes to software development by highlighting its advantages as well as its limitations. In particular, we focus on its integration into various stages of the Software Development Life Cycle (SDLC) to ensure reliability, manageability, and sustainability. We examine how AI can enhance requirements gathering, design, coding, testing, deployment, and maintenance through practical examples. Furthermore, we emphasize the importance of studying software engineering principles to develop reliable and sustainable software, even with AI assistance. Our experiments demonstrated the impact of software engineering knowledge on the effective utilization of AI in software development."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Artificial Intelligence (AI) has significantly impacted various industries, including software engineering, where it is now commonly used to enhance productivity and efficiency.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "Given this advancement, concerns have recently been raised among computer science students about the possibility of AI replacing software developers.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "While AI can automate certain aspects of software development, it still lacks the creativity, problem-solving abilities, and domain expertise that human developers provide.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Instead of replacing developers, AI is more likely to serve as an assistive tool, streamlining workflows and improving efficiency.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "However, improper use of AI can lead to unreliable, unmanageable, unsustainable, or even unusable results.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "This paper aims to provide insights into the effective utilization of AI in software development and explores how AI contributes to software development by highlighting its advantages as well as its limitations.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "In particular, we focus on its integration into various stages of the Software Development Life Cycle (SDLC) to ensure reliability, manageability, and sustainability.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "We examine how AI can enhance requirements gathering, design, coding, testing, deployment, and maintenance through practical examples.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "Furthermore, we emphasize the importance of studying software engineering principles to develop reliable and sustainable software, even with AI assistance.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A10",
+   "page": 1,
+   "text": "Our experiments demonstrated the impact of software engineering knowledge on the effective utilization of AI in software development.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "The introduction mentions analyzing this impact (I22), but does not state the finding itself.",
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The claim rests on qualitative statements, as the paper does not report any quantitative estimates.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "C1",
+   "sentence_id": "A10",
+   "statement": "Applying software engineering knowledge through a structured SDLC methodology yields higher output quality in AI-driven software development compared to using monolithic requests.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I14",
+    "I17",
+    "I22"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D11",
+    "D12",
+    "D13"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I14",
+     "page": 1,
+     "text": "Therefore, it is essential to integrate AI into software development using a structured and principled approach to maximize its benefits while mitigating potential risks."
+    },
+    {
+     "id": "I17",
+     "page": 1,
+     "text": "Additionally, we emphasize the importance of studying software engineering principles to create robust and sustainable software with AI assistance."
+    },
+    {
+     "id": "I22",
+     "page": 1,
+     "text": "Section 4 compares three experiments varying AI involvement and users’ expertise and analyzes the impact of software engineering knowledge on the effective utilization of AI."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 6,
+     "text": "Through a set of controlled experiments that varied user expertise and process structure, we observed that AI can substantially accelerate code production and assist with many routine development tasks, however, it cannot independently deliver a production-grade system without substantial human guidance."
+    },
+    {
+     "id": "D11",
+     "page": 6,
+     "text": "1) Software engineering knowledge remains essential: Developers must decompose development into bounded tasks, supply explicit environment and architectural constraints, and perform integration work that current generative AIs do not reliably automate."
+    },
+    {
+     "id": "D12",
+     "page": 6,
+     "text": "2) Prompting and process structure matter: Our experiments showed that granular, stepwise prompts aligned with a staged SDLC workflow produce higher-quality outputs than monolithic requests."
+    },
+    {
+     "id": "D13",
+     "page": 6,
+     "text": "Treating AI as a development component in a structured SDLC yields the most reliable results."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1",
+    "2",
+    "4",
+    "three"
+   ]
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 6,
+   "text": "5 Conclusions This work empirically evaluated the capabilities and limitations of current generative AI in the context of developing a three-tier web application."
+  },
+  {
+   "id": "D2",
+   "page": 6,
+   "text": "Through a set of controlled experiments that varied user expertise and process structure, we observed that AI can substantially accelerate code production and assist with many routine development tasks, however, it cannot independently deliver a production-grade system without substantial human guidance."
+  },
+  {
+   "id": "D3",
+   "page": 6,
+   "text": "Our experiments identified three recurring limitations that affected project completion."
+  },
+  {
+   "id": "D4",
+   "page": 6,
+   "text": "First, the models generated isolated, single-file components but were unable to perform the low-level architectural integration required by a multi-tier architecture."
+  },
+  {
+   "id": "D5",
+   "page": 6,
+   "text": "Human engineers were necessary to construct correct build layouts and route inter-module dependencies."
+  },
+  {
+   "id": "D6",
+   "page": 6,
+   "text": "Second, security concerns were insufficiently addressed by AI alone."
+  },
+  {
+   "id": "D7",
+   "page": 6,
+   "text": "Minimal authentication schemes appeared in the generated artifacts, whereas production systems require secure credential handling and standards-compliant authentication (e.g., JWT/OAuth2)."
+  },
+  {
+   "id": "D8",
+   "page": 6,
+   "text": "Third, AI was blind to the target runtime environment and toolchain."
+  },
+  {
+   "id": "D9",
+   "page": 6,
+   "text": "It could not install or configure platform dependencies, run build lifecycles, deploy artifacts, or diagnose environment-specific failures such as port conflicts or firewall issues."
+  },
+  {
+   "id": "D10",
+   "page": 6,
+   "text": "From these observations we draw three practical implications as summarized in Figure 1."
+  },
+  {
+   "id": "D11",
+   "page": 6,
+   "text": "1) Software engineering knowledge remains essential: Developers must decompose development into bounded tasks, supply explicit environment and architectural constraints, and perform integration work that current generative AIs do not reliably automate."
+  },
+  {
+   "id": "D12",
+   "page": 6,
+   "text": "2) Prompting and process structure matter: Our experiments showed that granular, stepwise prompts aligned with a staged SDLC workflow produce higher-quality outputs than monolithic requests."
+  },
+  {
+   "id": "D13",
+   "page": 6,
+   "text": "Treating AI as a development component in a structured SDLC yields the most reliable results."
+  },
+  {
+   "id": "D14",
+   "page": 6,
+   "text": "3) Verification and automation are necessary complements AI-assisted software development: Contract artifacts (OpenAPI/JSON Schema), automated contract and integration tests, CI/CD pipelines, and migration tools play a critical role in detecting and mitigating serialization mismatches, API regressions, and environment-specific failures."
+  },
+  {
+   "id": "D15",
+   "page": 6,
+   "text": "Finally, while generative AI is a powerful code generator and a domain advisor, their optimal role is to enhance the capabilities of human engineers rather than to serve as independent replacements."
+  },
+  {
+   "id": "D16",
+   "page": 6,
+   "text": "Future work should evaluate techniques for closing the integration gap, including tooling that exposes runtime introspection to models and more tightly coupled model and orchestrator architectures."
+  },
+  {
+   "id": "D17",
+   "page": 7,
+   "text": "The Role of Software Engineering Knowledge in Shaping Effective AI-Driven Development ICICT 2026, March 11–13, 2026, Honolulu, HI, USA Figure 1: Role of AI Across the Software Development Life Cycle (SDLC)."
+  }
+ ],
+ "uncovered_units": [],
+ "numeric_claims": [
+  {
+   "claim_id": "C1/I22",
+   "number": "4",
+   "unit_id": "U1",
+   "from": "I22",
+   "statement": "Section 4 compares three experiments varying AI involvement and users’ expertise and analyzes the impact of software engineering knowledge on the effective utilization of AI."
+  },
+  {
+   "claim_id": "C1/I22#2",
+   "number": "three",
+   "unit_id": "U1",
+   "from": "I22",
+   "statement": "Section 4 compares three experiments varying AI involvement and users’ expertise and analyzes the impact of software engineering knowledge on the effective utilization of AI."
+  },
+  {
+   "claim_id": "C1/D11",
+   "number": "1",
+   "unit_id": "U1",
+   "from": "D11",
+   "statement": "1) Software engineering knowledge remains essential: Developers must decompose development into bounded tasks, supply explicit environment and architectural constraints, and perform integration work that current generative AIs do not reliably automate."
+  },
+  {
+   "claim_id": "C1/D12",
+   "number": "2",
+   "unit_id": "U1",
+   "from": "D12",
+   "statement": "2) Prompting and process structure matter: Our experiments showed that granular, stepwise prompts aligned with a staged SDLC workflow produce higher-quality outputs than monolithic requests."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "C1/I22",
+   "number": "4",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 4 refers to a section number in the text, not an estimated quantity.",
+   "unit_id": "U1",
+   "claimed_value": 4.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C1/I22#2",
+   "number": "three",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The word 'three' is a count of experiments conducted, not an estimated quantity.",
+   "unit_id": "U1",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C1/D11",
+   "number": "1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 1 is a list item index, not an estimated quantity.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C1/D12",
+   "number": "2",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 2 is a list item index, not an estimated quantity.",
+   "unit_id": "U1",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "C1"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  }
+ ]
+}

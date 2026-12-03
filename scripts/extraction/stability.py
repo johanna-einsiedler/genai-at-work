@@ -553,7 +553,7 @@ def selftest():
 def unsettled(rids):
     """The design cells no majority settles (runs_unsettled), one row each with every reading's value, page and quote,
     and empty decision and note columns for the coder."""
-    from ..screening.common import load_pool
+    from ..screening.common import load_papers as load_pool
     pool = load_pool(); rows = []
     MISSING = object()                                                                  # the run has no such task or arm
     def cell(raw):

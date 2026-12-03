@@ -1,0 +1,362 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "measuring software engineer level productivity using industrial issue-tracking data across a substantial enterprise sample",
+   "page": 2,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "observational",
+   "quote": "enabling statistically meaningful observational analysis",
+   "page": 2,
+   "proposed": null,
+   "_check": "near_page"
+  },
+  "identification_strategy": {
+   "value": "none",
+   "quote": "determining whether the expected cycle time of AI-assisted developers is indeed higher than that of developers who do not use AI was performed using a two-sample t-test.",
+   "page": 8,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "across_person",
+   "quote": "The breakdown of AI users vs. non-AI users yields subgroups of 192 and 488 software engineers respectively.",
+   "page": 6,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "we would like to study per software engineer properties again an individual level metric has to be derived.",
+   "page": 4,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "private_admin_data"
+   ],
+   "quote": "Production data were extracted from the Rally issue-tracking system",
+   "page": 5,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2023,
+   "quote": "starting at September 25, 2023",
+   "page": 6,
+   "_check": "page"
+  },
+  "period_start_month": 9,
+  "period_end_year": {
+   "value": 2024,
+   "quote": "ending at September 21, 2024",
+   "page": 6,
+   "_check": "page"
+  },
+  "period_end_month": 9,
+  "sample_size": {
+   "value": 680,
+   "quote": "Among the software engineers with identified seniority levels (680)",
+   "page": 6,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "How does the active use of Generative AI tools affect software engineering throughput (Cycle Time and Story Points delivered)",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 1,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "How does the active use of Generative AI tools affect software engineering throughput (Cycle Time and Story Points delivered)",
+   "page": 2,
+   "_check": "page"
+  },
+  "study_notes": "Observational study comparing software engineers who actively used AI tools to those who did not, analyzing throughput metrics from a corporate issue tracker.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "The research design, data source, sample size, and metrics are clearly stated in the methodology section."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Software engineering tasks",
+   "task_label": {
+    "value": "programming",
+    "quote": "encompassing a wide range of Software Development Life Cycle (SDLC) productivity metrics.",
+    "page": 3,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "several well known productivity metrics available for Software and DevOps engineers.",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "summing up the story points of all product backlog items (PBI) delivered in a sprint.",
+    "page": 4,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "members of the teams needed to register their progress in the corporate issue tracker system, Rally.",
+    "page": 5,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "The task requires professional software engineering knowledge at varying seniority levels, understanding of Agile workflows, and specific corporate architectural standards.",
+    "quote": "Among the software engineers with identified seniority levels (680)",
+    "page": 6,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Software engineers are assigned product backlog items (PBIs) and must infer the technical implementation path to deliver functioning code within a sprint.",
+    "quote": "amount of work completed in each sprint. The exact measure is calculated by summing up the story points of all product backlog items (PBI) delivered",
+    "page": 4,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Software development involves highly interdependent components where early errors in code can propagate and require costly rework before task completion.",
+    "quote": "time from when a work item starts being actively worked on until it is completed and ready for delivery.",
+    "page": 3,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Participants required access to the corporate codebase, the Rally issue-tracking system, and internal development tools within the enterprise environment.",
+    "quote": "utilize the same development tools and frameworks, and were categorized using a standardized corporate definition",
+    "page": 6,
+    "_check": "near_page"
+   },
+   "task_notes": "Software engineers completed assigned product backlog items in an enterprise environment.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Non-AI users",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "The breakdown of AI users vs. non-AI users yields subgroups of 192 and 488 software engineers respectively.",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "non-AI users",
+      "quote": "The breakdown of AI users vs. non-AI users yields subgroups of 192 and 488 software engineers respectively.",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "The breakdown of AI users vs. non-AI users yields subgroups of 192 and 488 software engineers respectively.",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "Among the software engineers with identified seniority levels (680)",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "a set of software development projects spanning across 131 software delivery teams led by EPAM Systems",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "unspecified"
+      ],
+      "quote": "across multiple global international entities",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 488,
+      "quote": "subgroups of 192 and 488 software engineers respectively.",
+      "page": 6
+     },
+     "arm_description": {
+      "value": "Software engineers who did not use Generative AI tools and served as the control group.",
+      "quote": "To establish a true control group and minimize selection bias, all selected software engineers, regardless of their AI usage worked on similar products.",
+      "page": 6
+     },
+     "arm_notes": "Non-AI concurrent control group.",
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "The breakdown of AI users vs. non-AI users yields subgroups of 192 and 488 software engineers respectively.",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear description of the concurrent control group of non-AI using software engineers."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "AI users",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "software engineers maintaining an active AI license",
+      "quote": "software engineers maintaining an active AI license throughout the evaluation window",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software engineers maintaining an active AI license throughout the evaluation window",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "Among the software engineers with identified seniority levels (680)",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "a set of software development projects spanning across 131 software delivery teams led by EPAM Systems",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "unspecified"
+      ],
+      "quote": "across multiple global international entities",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 192,
+      "quote": "subgroups of 192 and 488 software engineers respectively.",
+      "page": 6
+     },
+     "arm_description": {
+      "value": "Software engineers who actively used AI tools (Copilot) and maintained their licenses through monitored usage.",
+      "quote": "The designation 'AI Yes' reflects active, monitored usage enforced by enterprise license management",
+      "page": 6
+     },
+     "arm_notes": "Usage was monitored by enterprise policies to retain license access.",
+     "ai_model": {
+      "value": "copilot",
+      "quote": "For each software engineer it has been registered if they have an active copilot license or not.",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "For each software engineer it has been registered if they have an active copilot license or not.",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "systematically monitors tool activity and revokes licenses from inactive users.",
+      "page": 6,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "For each software engineer it has been registered if they have an active copilot license or not.",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "The designation 'AI Yes' reflects active, monitored usage enforced by enterprise license management",
+      "page": 6,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment arm using AI is explicitly defined based on maintained Copilot licenses."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "The task definition (software engineering sprints) is thoroughly described."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Task complexity dimensions fit software development well based on described methodologies."
+    }
+   }
+  }
+ ]
+}

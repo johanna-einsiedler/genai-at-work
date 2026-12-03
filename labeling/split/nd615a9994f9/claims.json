@@ -1,0 +1,849 @@
+{
+ "record_id": "nd615a9994f9",
+ "title": "Design and Implementation of a Generative AI–Based Digital Art Creation Assistant System",
+ "status": "done",
+ "at": "2026-12-03 16:01",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 9279,
+  "output_tokens": 787,
+  "thinking_tokens": 3584
+ },
+ "cost": 0.07101,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   9,
+   29
+  ],
+  "text": " To address the recurring problems of missing inspiration, high technical barriers, and low efficiency in digital art creation, this paper designs and implements a generative AI–based digital art creation assistant system. The system is built around an improved Stable Diffusion backbone and integrates three core modules: text-to-image generation, multi-style transfer, and intelligent asset optimization. A cross-attention enhancement and multi-scale feature fusion strategy are used to improve detail fidelity and style consistency, while a lightweight acceleration layer shortens end-to-end latency. Experiments show that the system supports precise transfer for 15 predefined artistic styles, with an average generation time of 0.78 s for 1024 ×1024 images and a style-transfer match rate of 93.1%. In a mixed user study with 86 professional creators and 152 general users, the system improves creation efficiency by 51.4% compared with traditional tools, and yields a mean satisfaction score of 88.6/100. A teaching case further illustrates how the system can be embedded into digital art education. The results suggest that the proposed system can be widely applied to illustration, game art, and visual effects production, lowering the entry barrier and providing efficient, personalized assistance for creators."
+ },
+ "intro": {
+  "lines": [
+   30,
+   303
+  ],
+  "pages": [
+   1,
+   4
+  ],
+  "how": "heading: Table 1: Module-Level Design of the Digi",
+  "chars": 15690
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "To address the recurring problems of missing inspiration, high technical barriers, and low efficiency in digital art creation, this paper designs and implements a generative AI–based digital art creation assistant system.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "States both the background problem and the paper's contribution.",
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "The system is built around an improved Stable Diffusion backbone and integrates three core modules: text-to-image generation, multi-style transfer, and intelligent asset optimization.",
+   "kind": "method",
+   "numbers": [
+    "three"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "A cross-attention enhancement and multi-scale feature fusion strategy are used to improve detail fidelity and style consistency, while a lightweight acceleration layer shortens end-to-end latency.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Experiments show that the system supports precise transfer for 15 predefined artistic styles, with an average generation time of 0.78 s for 1024 ×1024 images and a style-transfer match rate of 93.1%.",
+   "kind": "result",
+   "numbers": [
+    "15",
+    "0.78",
+    "1024",
+    "1024",
+    "93.1%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "The experimental performance metrics (time, match rate) are not restated in the introduction. The 15 styles are mentioned in I45 as a system feature rather than an experimental finding.",
+   "estimate_ids": [
+    "est_E1_1",
+    "est_E2_1",
+    "est_E3_1",
+    "est_E4_1",
+    "est_E5_1"
+   ],
+   "coverage": "partial",
+   "why": "The record confirms the average generation time of 0.78 s for 1024x1024 images and the style-transfer match rate of 93.1%, but does not contain the number 15 for predefined artistic styles.",
+   "number_checks": [
+    {
+     "number": "15",
+     "value": 15.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "0.78",
+     "value": 0.78,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E1_1",
+     "field": "mean_treat"
+    },
+    {
+     "number": "1024",
+     "value": 1024.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "93.1%",
+     "value": 93.1,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E4_1",
+     "field": "mean_treat"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "2/4",
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "In a mixed user study with 86 professional creators and 152 general users, the system improves creation efficiency by 51.4% compared with traditional tools, and yields a mean satisfaction score of 88.6/100.",
+   "kind": "result",
+   "numbers": [
+    "86",
+    "152",
+    "51.4%",
+    "88.6",
+    "100"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I54",
+     "page": 2,
+     "text": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+    }
+   ],
+   "intro_has_number": true,
+   "note": "The introduction restates the user study sample and qualitative findings but omits the exact efficiency percentage and satisfaction score.",
+   "estimate_ids": [
+    "est_E19_1",
+    "est_E21_1"
+   ],
+   "coverage": "partial",
+   "why": "The record confirms the sample sizes (86 professionals, 152 general users) in the task descriptions and the mean satisfaction score of 88.6 out of 100, but it lacks the 51.4% figure for improvement in creation efficiency, instead reporting a 34.4% relative reduction in time to a usable draft.",
+   "number_checks": [
+    {
+     "number": "86",
+     "value": 86.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "152",
+     "value": 152.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "51.4%",
+     "value": 51.4,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "88.6",
+     "value": 88.6,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E21_1",
+     "field": "mean_treat"
+    },
+    {
+     "number": "100",
+     "value": 100.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E21_1",
+     "field": "quote"
+    },
+    {
+     "number": "86",
+     "value": 86.0,
+     "from": "I54",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "152",
+     "value": 152.0,
+     "from": "I54",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "7",
+     "value": 7.0,
+     "from": "I54",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "8",
+     "value": 8.0,
+     "from": "I54",
+     "found": "rounded",
+     "in": "est_E21_1",
+     "field": "sd_treat"
+    },
+    {
+     "number": "12",
+     "value": 12.0,
+     "from": "I54",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "15",
+     "value": 15.0,
+     "from": "I54",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "3/11",
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "A teaching case further illustrates how the system can be embedded into digital art education.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "Describes a teaching case included in the paper.",
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "The results suggest that the proposed system can be widely applied to illustration, game art, and visual effects production, lowering the entry barrier and providing efficient, personalized assistance for creators.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "CCS Concepts • Theory of computation → Models of computation; Abstract machines."
+  },
+  {
+   "id": "I2",
+   "page": 1,
+   "text": "Keywords Generative AI, digital art, Stable Diffusion, neural style transfer, creative support, teaching case ACM Reference Format: Rongfeng Cui."
+  },
+  {
+   "id": "I3",
+   "page": 1,
+   "text": "Design and Implementation of a Generative AI–Based Digital Art Creation Assistant System."
+  },
+  {
+   "id": "I4",
+   "page": 1,
+   "text": "In 2025 International Conference on Digital Transformation and Management (DTM 2025), December 26–28, 2025, Foshan, China."
+  },
+  {
+   "id": "I5",
+   "page": 1,
+   "text": "ACM, New York, NY, USA, 7 pages. https://doi.org/10.1145/ 3795546.3795572 1 INTRODUCTION In recent years, digital art has moved from a niche practice into a central medium for illustration, game development, animation, This work is licensed under a Creative Commons Attribution 4.0 International License."
+  },
+  {
+   "id": "I6",
+   "page": 1,
+   "text": "DTM 2025, Foshan, China © 2025 Copyright held by the owner/author(s)."
+  },
+  {
+   "id": "I7",
+   "page": 1,
+   "text": "ACM ISBN 979-8-4007-2157-1/2025/12 https://doi.org/10.1145/3795546.3795572 and online media."
+  },
+  {
+   "id": "I8",
+   "page": 1,
+   "text": "At the same time, generative artificial intelligence (AI)—especially text-to-image models based on diffusion architectures—has made it possible to synthesize convincing artwork directly from natural language prompts [1-3]."
+  },
+  {
+   "id": "I9",
+   "page": 1,
+   "text": "Latent diffusion models (LDMs), such as Stable Diffusion, operate in a compressed latent space and can produce megapixel images on commodity hardware [1]."
+  },
+  {
+   "id": "I10",
+   "page": 1,
+   "text": "Closely related systems, including CLIP-guided and hierarchical text-to-image generators, further improve the link between textual intent and visual output [ 2], [ 3]."
+  },
+  {
+   "id": "I11",
+   "page": 1,
+   "text": "These advances change not only how images are produced, but also how artists and students think about sketching, ideation, and style exploration [ 7], [8], [12], [13]."
+  },
+  {
+   "id": "I12",
+   "page": 1,
+   "text": "At the same time, neural style transfer has matured into a practical set of techniques for separating “content” structure from “style” appearance and recombining them in flexible ways [ 4-6]."
+  },
+  {
+   "id": "I13",
+   "page": 1,
+   "text": "Early work showed that style statistics could be captured via Gram matrices or similar feature correlations in deep networks, while later variants improved temporal consistency, color control, and user steering [4], [5], [14]."
+  },
+  {
+   "id": "I14",
+   "page": 1,
+   "text": "Recent surveys emphasize that style transfer is now used not only for artistic filters, but also for production workflows that require more subtle control over brushwork, palette, or texture [4-6]."
+  },
+  {
+   "id": "I15",
+   "page": 1,
+   "text": "These methods are highly relevant for digital art, where creators frequently need to adapt an idea to multiple styles or maintain a consistent visual identity across a series of works."
+  },
+  {
+   "id": "I16",
+   "page": 1,
+   "text": "However, strong models alone do not guarantee a good creative experience."
+  },
+  {
+   "id": "I17",
+   "page": 1,
+   "text": "Studies of generative AI in art practice report mixed outcomes: tools can expand exploration and speed up certain tasks, but they may also introduce new friction points and raise questions about authorship [ 7], [8], [12], [15]."
+  },
+  {
+   "id": "I18",
+   "page": 1,
+   "text": "On the one hand, artists value the ability to generate many variations quickly, test different compositions, and experiment with unfamiliar styles [ 7], [8]."
+  },
+  {
+   "id": "I19",
+   "page": 1,
+   "text": "On the other hand, they often describe the tools as opaque and sensitive to small wording changes in prompts, and they worry about losing a sense of personal signature or control [ 7], [ 12], [ 13], [ 15]."
+  },
+  {
+   "id": "I20",
+   "page": 1,
+   "text": "For some creators, the technical layer—installation, model selection, parameter tuning, and negative prompts—becomes an additional barrier rather than an aid."
+  },
+  {
+   "id": "I21",
+   "page": 1,
+   "text": "Educational settings bring another layer of complexity."
+  },
+  {
+   "id": "I22",
+   "page": 1,
+   "text": "AIassisted art education has shown promise in helping students explore more diverse visual ideas and stay engaged over longer projects [9-11]."
+  },
+  {
+   "id": "I23",
+   "page": 1,
+   "text": "For example, AI-based training systems can provide rapid visual feedback, support the practice of composition and color, and scaffold experimentation with different styles [ 9], [10]."
+  },
+  {
+   "id": "I24",
+   "page": 1,
+   "text": "At the same time, educators caution that if generative tools are used as “black boxes, ” they may undermine the development of core skills such as drawing, observation, and critical reflection [ 9-11]."
+  },
+  {
+   "id": "I25",
+   "page": 2,
+   "text": "work therefore argues for AI systems that explicitly support learning: tools that make the underlying processes more transparent, encourage explanation and critique, and integrate naturally with existing curricula [8-11]."
+  },
+  {
+   "id": "I26",
+   "page": 2,
+   "text": "From the perspective of both professional artists and teachers, three practical pain points emerge."
+  },
+  {
+   "id": "I27",
+   "page": 2,
+   "text": "First, many creators experience uneven inspiration: it can be difficult to turn vague, high-level ideas into concrete visual directions under time pressure."
+  },
+  {
+   "id": "I28",
+   "page": 2,
+   "text": "Second, the technical threshold for generative models remains high for nonexperts."
+  },
+  {
+   "id": "I29",
+   "page": 2,
+   "text": "Even when user-friendly interfaces are provided, concepts like sampling steps, guidance scales, or fine-tuning checkpoints are unfamiliar to most art students."
+  },
+  {
+   "id": "I30",
+   "page": 2,
+   "text": "Third, the workflow is fragmented."
+  },
+  {
+   "id": "I31",
+   "page": 2,
+   "text": "Artists often switch between separate tools for prompting, style transfer, upscaling, palette correction, and text layout; each switch introduces overhead and breaks creative flow."
+  },
+  {
+   "id": "I32",
+   "page": 2,
+   "text": "Existing generative tools usually address one stage in isolation—for example, pure textto-image or pure style transfer—but do not offer an integrated path from idea to production-ready asset [1-6], [12-14]."
+  },
+  {
+   "id": "I33",
+   "page": 2,
+   "text": "Recent discussions of generative AI and creativity emphasize that the central question is not only whether AI can produce aesthetically pleasing images, but how it reshapes human creative labor [7], [8], [12], [14]."
+  },
+  {
+   "id": "I34",
+   "page": 2,
+   "text": "Some authors describe AI as a “co-creator” that expands the space of possibilities and supports rapid exploration [7], [ 8]."
+  },
+  {
+   "id": "I35",
+   "page": 2,
+   "text": "Others stress the risk that over-reliance on generative tools may narrow creative practice to prompt crafting and selection, while deeper skills stagnate [ 12], [13]."
+  },
+  {
+   "id": "I36",
+   "page": 2,
+   "text": "Large-scale studies of creative work with AI report that benefits are uneven: users with stronger domain knowledge and clearer goals tend to get more value from generative tools, while novices may feel overwhelmed or sidelined [7], [8], [15]."
+  },
+  {
+   "id": "I37",
+   "page": 2,
+   "text": "These findings suggest that system design should pay careful attention to how prompts, style choices, and iterations are structured and presented to different user groups."
+  },
+  {
+   "id": "I38",
+   "page": 2,
+   "text": "In this context, there is a growing need for integrated systems that embed generative models into a coherent digital art workflow."
+  },
+  {
+   "id": "I39",
+   "page": 2,
+   "text": "Such systems should help users express intent in natural language, connect that intent to a curated space of styles, and then support iterative refinement of composition, detail, and palette."
+  },
+  {
+   "id": "I40",
+   "page": 2,
+   "text": "Importantly, they should also provide meaningful control and feedback: users should be able to see how prompt changes affect outputs, adjust style strength without diving into low-level parameters, and keep manual editing in the loop."
+  },
+  {
+   "id": "I41",
+   "page": 2,
+   "text": "For educators, the same system should be configurable as a teaching tool, with scenarios and scaffolds that support reflection on style, narrative, and authorship [8-11]."
+  },
+  {
+   "id": "I42",
+   "page": 2,
+   "text": "Motivated by these requirements, this paper designs and implements a generative AI–based digital art creation assistant system built around an improved Stable Diffusion backbone and a set of carefully designed support modules."
+  },
+  {
+   "id": "I43",
+   "page": 2,
+   "text": "The system integrates text-to-image generation, multi-style transfer, and intelligent asset optimization into one pipeline."
+  },
+  {
+   "id": "I44",
+   "page": 2,
+   "text": "A cross-attention refinement mechanism and multi-scale feature fusion are used to enhance detail fidelity and style consistency, while a lightweight acceleration layer reduces end-to-end latency [ 1], [4-6], [14]."
+  },
+  {
+   "id": "I45",
+   "page": 2,
+   "text": "A curated style bank exposes 15 representative artistic styles with interpretable controls, allowing creators to mix and adjust styles without modifying the underlying model."
+  },
+  {
+   "id": "I46",
+   "page": 2,
+   "text": "Beyond system design, we also examine how the assistant can be used in teaching scenarios."
+  },
+  {
+   "id": "I47",
+   "page": 2,
+   "text": "Drawing on recent work on AI in creativity and education [ 7-11], [15], we embed the system into a digital illustration course as a four-week module focused on style exploration and visual storytelling."
+  },
+  {
+   "id": "I48",
+   "page": 2,
+   "text": "The module is structured around in-class demonstrations, guided exercises, and independent projects."
+  },
+  {
+   "id": "I49",
+   "page": 2,
+   "text": "Students use the assistant to generate variations, analyze the relationship between prompts and outputs, and combine AI-generated content with manual drawing."
+  },
+  {
+   "id": "I50",
+   "page": 2,
+   "text": "The goal is not to replace traditional practice, but to accelerate ideation and provide richer material for critique and reflection."
+  },
+  {
+   "id": "I51",
+   "page": 2,
+   "text": "The contributions of this paper are threefold."
+  },
+  {
+   "id": "I52",
+   "page": 2,
+   "text": "First, we present a complete system architecture for a generative AI assistant tailored to digital art creation, showing how prompt intake, style retrieval, diffusion-based generation, and asset optimization can be organized into a unified workflow [1-6], [12-14]."
+  },
+  {
+   "id": "I53",
+   "page": 2,
+   "text": "Second, we provide a detailed teaching implementation case that illustrates how the assistant can be integrated into art education, with explicit learning objectives and activity designs [8-11]."
+  },
+  {
+   "id": "I54",
+   "page": 2,
+   "text": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "id": "I55",
+   "page": 2,
+   "text": "The remainder of this paper is organized as follows."
+  },
+  {
+   "id": "I56",
+   "page": 2,
+   "text": "Section II introduces the theoretical basis and path framework underlying the proposed system."
+  },
+  {
+   "id": "I57",
+   "page": 2,
+   "text": "Section III analyzes the teaching implementation case in detail."
+  },
+  {
+   "id": "I58",
+   "page": 2,
+   "text": "Section IV presents the empirical research design and evaluation results."
+  },
+  {
+   "id": "I59",
+   "page": 2,
+   "text": "Section V concludes the paper and outlines future research directions."
+  },
+  {
+   "id": "I60",
+   "page": 2,
+   "text": "2 THEORETICAL BASIS AND PATH FRAMEWORK 2.1 Conceptual Model of AI-Assisted Digital Art At the conceptual level, we view digital art creation with generative AI as a cycle of intention → exploration → selection → refinement."
+  },
+  {
+   "id": "I61",
+   "page": 2,
+   "text": "Traditional digital workflows already follow a similar structure, but generative models reshape what each stage looks like."
+  },
+  {
+   "id": "I62",
+   "page": 2,
+   "text": "Rather than starting from a blank canvas, artists often begin from a prompt, a mood board, or a hybrid of both."
+  },
+  {
+   "id": "I63",
+   "page": 2,
+   "text": "The system, therefore, must capture the user’s intent in a form that is meaningful for the model, while also preserving ambiguity where it is useful for exploration."
+  },
+  {
+   "id": "I64",
+   "page": 2,
+   "text": "Our system operationalizes this idea through a layered path framework (Figure 1): 1."
+  },
+  {
+   "id": "I65",
+   "page": 2,
+   "text": "Prompt and context intake."
+  },
+  {
+   "id": "I66",
+   "page": 2,
+   "text": "Users provide textual prompts, optional reference sketches, and style hints (e.g., “flat celshaded, ” “painterly, ” “pixel art”)."
+  },
+  {
+   "id": "I67",
+   "page": 2,
+   "text": "The interface also records lightweight context such as project type and desired output ratio."
+  },
+  {
+   "id": "I68",
+   "page": 2,
+   "text": "Retrieval and style grounding."
+  },
+  {
+   "id": "I69",
+   "page": 2,
+   "text": "A style bank maps high-level style labels to representative embeddings and example images."
+  },
+  {
+   "id": "I70",
+   "page": 2,
+   "text": "Given the user’s choices, the system retrieves relevant style profiles and mixes them into the generative conditioning."
+  },
+  {
+   "id": "I71",
+   "page": 2,
+   "text": "An enhanced Stable Diffusion model synthesizes images in a latent space with multi-scale crossattention layers that balance content structure and style cues."
+  },
+  {
+   "id": "I72",
+   "page": 3,
+   "text": "Post-processing modules handle upscaling, denoising, local contrast enhancement, palette corrections, and text legibility (for posters or UI mock-ups)."
+  },
+  {
+   "id": "I73",
+   "page": 3,
+   "text": "Iteration and evaluation."
+  },
+  {
+   "id": "I74",
+   "page": 3,
+   "text": "The front end presents candidate images in an iteration panel, allows side-by-side comparison, and supports fine-grained re-prompting and style mixing, along with simple feedback tags (“too noisy, ” “style too strong, ” “composition off-center”)."
+  },
+  {
+   "id": "I75",
+   "page": 3,
+   "text": "This path is not strictly linear."
+  },
+  {
+   "id": "I76",
+   "page": 3,
+   "text": "Users can reenter at multiple points, for example by freezing composition but re-sampling style, or by fixing palette while exploring different layouts."
+  },
+  {
+   "id": "I77",
+   "page": 3,
+   "text": "The framework emphasizes that the system’s role is to keep iterations cheap and reversible, not to dictate a single final outcome."
+  },
+  {
+   "id": "I78",
+   "page": 3,
+   "text": "2.2 Generative Backbone: Improved Stable Diffusion The system uses an LDM similar in spirit to Stable Diffusion [ 1]."
+  },
+  {
+   "id": "I79",
+   "page": 3,
+   "text": "Images are encoded into a compressed latent space via a variational autoencoder, and a U-Net–like diffusion model is trained to denoise latent representations conditioned on text."
+  },
+  {
+   "id": "I80",
+   "page": 3,
+   "text": "To better support digital art tasks, we introduce two enhancements: • Cross-attention refinement."
+  },
+  {
+   "id": "I81",
+   "page": 3,
+   "text": "We add an extra cross-attention block at intermediate resolutions to better align semantic tokens (e.g., “character, ” “background, ” “foreground text”) with spatial regions."
+  },
+  {
+   "id": "I82",
+   "page": 3,
+   "text": "This helps control where style and content changes occur, which is important for preserving legible silhouettes and user-placed text. • Multi-scale feature fusion."
+  },
+  {
+   "id": "I83",
+   "page": 3,
+   "text": "We aggregate features from multiple layers to stabilize details such as line work and small ornaments."
+  },
+  {
+   "id": "I84",
+   "page": 3,
+   "text": "Similar multi-scale strategies have been effective in other generative and style-transfer architectures [4-6],."
+  },
+  {
+   "id": "I85",
+   "page": 3,
+   "text": "2.3 Style Transfer and Style Bank Neural style transfer research distinguishes between retaining content structure and reproducing style statistics [ 4-6]."
+  },
+  {
+   "id": "I86",
+   "page": 3,
+   "text": "For our use case, users often care about both: they want the layout and storytelling to follow their prompt, while the texture, line quality, and color harmony follow a chosen style."
+  },
+  {
+   "id": "I87",
+   "page": 3,
+   "text": "We adopt a hybrid strategy: • A style bank stores 15 curated style profiles (e.g., watercolor, cel shading, concept art, comic ink, low-poly)."
+  },
+  {
+   "id": "I88",
+   "page": 3,
+   "text": "Each profile includes reference images, learned style embeddings, and descriptive tags. • A set of style modules built on attention-based transfer techniques similar to AdaIN/AdaAttN and personalized style networks [4] allows the system to modulate the LDM features without retraining the full diffusion backbone."
+  },
+  {
+   "id": "I89",
+   "page": 3,
+   "text": "2.4 Intelligent Asset Optimization Beyond generation, the system must produce assets that are practical for downstream use."
+  },
+  {
+   "id": "I90",
+   "page": 3,
+   "text": "The asset optimization module includes: • an upscaler that raises resolution while preserving edges; • local contrast and sharpness adjustment tuned for screen displays; Figure 1: System architecture and path framework of the generative AI–assisted digital art creation assistant. • a palette normalizer that can subtly shift colors toward a chosen mood (warm, cool, muted); and • a text legibility enhancer that detects text regions and adjusts outline, contrast, or glow where needed."
+  },
+  {
+   "id": "I91",
+   "page": 3,
+   "text": "These steps are implemented with lightweight convolutional networks and classic image processing operators."
+  },
+  {
+   "id": "I92",
+   "page": 3,
+   "text": "Because they run after the main sampling loop, they do not significantly affect latency."
+  },
+  {
+   "id": "I93",
+   "page": 3,
+   "text": "2.5 System Path Framework Figure 1 summarizes the data and control flow in the system."
+  },
+  {
+   "id": "I94",
+   "page": 3,
+   "text": "The flow chart is designed with simple rectangular modules in Times New Roman, 18 pt or larger, for direct use in an IEEE template."
+  },
+  {
+   "id": "I95",
+   "page": 3,
+   "text": "Table 1 supports both standalone creative work and classroom deployment, since the same modules can be invoked through a scriptable API for batch exercises."
+  },
+  {
+   "id": "I96",
+   "page": 3,
+   "text": "3 TEACHING IMPLEMENTATION CASE ANALYSIS To examine how the system functions in an educational setting, we conducted a teaching implementation case in a digital illustration course at an art and design institute."
+  },
+  {
+   "id": "I97",
+   "page": 3,
+   "text": "The course runs for 16 weeks; the AI-supported module spans four weeks in the middle of the semester and focuses on style exploration and visual storytelling rather than technical mastery of the model."
+  },
+  {
+   "id": "I98",
+   "page": 3,
+   "text": "3.1 Teaching Context and Objectives The course enrolls second-year undergraduate students with basic drawing and digital painting skills."
+  },
+  {
+   "id": "I99",
+   "page": 3,
+   "text": "Prior to the AI module, students learn perspective, composition, color theory, and character design using conventional tools such as Photoshop or Clip Studio Paint."
+  },
+  {
+   "id": "I100",
+   "page": 3,
+   "text": "The AI module aims to: 1. help students explore a wider range of styles within limited time; 2. expose them to prompt design and critical evaluation of AI outputs; and 3. encourage reflection on authorship and the division of labor between human and machine."
+  }
+ ],
+ "estimates_claimed": {
+  "est_E1_1": [
+   "A4"
+  ],
+  "est_E2_1": [
+   "A4"
+  ],
+  "est_E3_1": [
+   "A4"
+  ],
+  "est_E4_1": [
+   "A4"
+  ],
+  "est_E5_1": [
+   "A4"
+  ],
+  "est_E19_1": [
+   "A5"
+  ],
+  "est_E21_1": [
+   "A5"
+  ]
+ },
+ "main_unclaimed": [
+  "est_E8_1",
+  "est_E9_1",
+  "est_E10_1",
+  "est_E20_1",
+  "est_E22_1",
+  "est_E23_1"
+ ],
+ "counts": {
+  "sentences": 7,
+  "results": 2,
+  "with_number": 2,
+  "without_number": 0,
+  "intro_gives_number": 0,
+  "restated": 1,
+  "exact": 0,
+  "consistent": 0,
+  "partial": 2,
+  "none": 0,
+  "numbers_stated": 15,
+  "numbers_found": 5
+ }
+}

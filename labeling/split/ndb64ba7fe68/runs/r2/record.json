@@ -1,0 +1,5464 @@
+{
+ "record_id": "ndb64ba7fe68",
+ "title": "AI IDEs or Autonomous Agents? Measuring the Impact of Coding Agents on Software Development",
+ "status": "done",
+ "mode": "split",
+ "model": "gemini-3.1-pro-preview",
+ "prompt_hash": "db533ee319",
+ "run": "r2",
+ "schema_hash": "2a02427da9",
+ "extracted_at": "2026-12-03 01:22",
+ "rescored": false,
+ "abstract_withheld": true,
+ "n_tasks": 1,
+ "n_arms": 2,
+ "n_results": 50,
+ "quotes_total": 131,
+ "quotes_failed": 0,
+ "issues_fail": 15,
+ "issues_warn": 92,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 6,
+  "referenced": 6,
+  "ratio": 1.0
+ },
+ "unmatched_reasons": {
+  "figure_no_numbers": 77
+ },
+ "usage": {
+  "input_tokens": 27588,
+  "output_tokens": 3326,
+  "thinking_tokens": 4513
+ },
+ "record": {
+  "study": {
+   "scale": {
+    "value": "meso",
+    "quote": "examine how agentic coding tools affect software development velocity and quality at the repository level",
+    "page": 2,
+    "_check": "page"
+   },
+   "research_design": {
+    "value": "observational",
+    "quote": "We estimate the causal effects of adopting LLM-based coding agents on project-level development velocity and software quality using a quasi-experimental difference-in-differences (DiD) design with staggered adoption.",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "identification_strategy": {
+    "value": "difference_in_differences",
+    "quote": "using a quasi-experimental difference-in-differences (DiD) design with staggered adoption.",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "experimental_design": {
+    "value": "not_applicable",
+    "quote": "All outcomes are aggregated at the repository–month level.",
+    "page": 3,
+    "_check": "page"
+   },
+   "unit_of_analysis": {
+    "value": "other",
+    "quote": "All outcomes are aggregated at the repository–month level.",
+    "page": 3,
+    "proposed": "repository-month",
+    "_check": "page"
+   },
+   "data_source": {
+    "value": [
+     "online_platform_data"
+    ],
+    "quote": "We build on the AIDev dataset (v3) [28], which links GitHub repositories to AI-generated pull requests",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "period_start_year": {
+    "value": 2024,
+    "quote": "we retrospectively parsing all PRs from January 2024 through November 2025",
+    "page": 2,
+    "_check": "near_page"
+   },
+   "period_start_month": 1,
+   "period_end_year": {
+    "value": 2025,
+    "quote": "we retrospectively parsing all PRs from January 2024 through November 2025",
+    "page": 2,
+    "_check": "near_page"
+   },
+   "period_end_month": 11,
+   "sample_size": {
+    "value": -1,
+    "quote": "After filtering, our heterogeneous samples contain 401 AF repositories matched to 606 controls and 117 IF repositories matched to 73 controls.",
+    "page": 3,
+    "_check": "page"
+   },
+   "preregistered": {
+    "value": "not_stated",
+    "quote": "We estimate the causal effects of adopting LLM-based coding agents",
+    "page": 2,
+    "_check": "page"
+   },
+   "preregistration_id": {
+    "value": null,
+    "quote": "We estimate the causal effects of adopting LLM-based coding agents",
+    "page": 2,
+    "_check": "page"
+   },
+   "also_reported_in": {
+    "value": null,
+    "quote": "We estimate the causal effects of adopting LLM-based coding agents",
+    "page": 2,
+    "_check": "page"
+   },
+   "incentivized": {
+    "value": "not_stated",
+    "quote": "We estimate the causal effects of adopting LLM-based coding agents",
+    "page": 2,
+    "_check": "page"
+   },
+   "focus_topic": {
+    "value": "productivity",
+    "quote": "RQ1: Development Velocity Impact— How does the adoption of coding agents affect development velocity?",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "focus_topic_secondary": {
+    "value": [],
+    "quote": "RQ1: Development Velocity Impact— How does the adoption of coding agents affect development velocity?",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "focus_dimension": {
+    "value": [
+     "supply"
+    ],
+    "quote": "examine how agentic coding tools affect software development velocity and quality at the repository level",
+    "page": 2,
+    "_check": "page"
+   },
+   "study_notes": "The study analyzes GitHub repositories, not individual participants. The total number of repositories analyzed is 1,197 (518 treated and 679 control).",
+   "confidence": {
+    "design": {
+     "level": "high",
+     "notes": "Research design and identification strategy are clearly stated; sample size is null since human subjects count is not reported (only repositories)."
+    }
+   }
+  },
+  "tasks": [
+   {
+    "task_id": "T1",
+    "task_name": "Open-source software development",
+    "task_label": {
+     "value": "programming",
+     "quote": "generate entire pull requests, implement features, and make substantial code contributions",
+     "page": 1,
+     "proposed": null,
+     "_check": "page"
+    },
+    "soc_major_group": {
+     "value": "15",
+     "quote": "generate entire pull requests, implement features, and make substantial code contributions",
+     "page": 1,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "open_ended",
+     "quote": "software quality via static-analysis warnings, duplicated-line density, and cognitive complexity",
+     "page": 3,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "operate at the repository level to generate entire pull requests",
+     "page": 1,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "Contributors need domain knowledge of software engineering and the specific repository.",
+     "quote": "generate entire pull requests, implement features, and make substantial code contributions",
+     "page": 1,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "Open-ended implementation of features and fixes, requiring finding paths to solutions.",
+     "quote": "implement features, and make substantial code contributions with minimal human intervention",
+     "page": 1,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "Code modifications interact with the entire codebase and tests, and mistakes surface through CI/CD or code reviews.",
+     "quote": "generate entire pull requests, implement features, and make substantial code contributions",
+     "page": 1,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "Requires access to the codebase, dependencies, and external tools/documentation.",
+     "quote": "operate at the repository level to generate entire pull requests",
+     "page": 1,
+     "_check": "page"
+    },
+    "task_notes": "The study measures repository-level outcomes (commits, lines added, complexity, warnings) rather than individual tasks.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Task correctly captures the repository-level coding actions performed."
+     },
+     "complexity": {
+      "level": "medium",
+      "notes": "Complexity is derived from general understanding of autonomous pull requests in software repositories."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "O1",
+      "outcome_name": "Commits",
+      "how_measured": "monthly commit counts ... from GHArchive",
+      "outcome_unit": "count",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "output_count",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O2",
+      "outcome_name": "Lines Added",
+      "how_measured": "lines added ... from SonarQube",
+      "outcome_unit": "count",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "output_count",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O3",
+      "outcome_name": "Duplicate Line Density",
+      "how_measured": "duplicated-line density ... using SonarQube",
+      "outcome_unit": "density",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "error_count",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O4",
+      "outcome_name": "Comment Line Density",
+      "how_measured": "comment line density",
+      "outcome_unit": "density",
+      "outcome_direction": "neutral",
+      "outcome_type": "performance",
+      "outcome_finding": "other",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O5",
+      "outcome_name": "Static Analysis Warnings",
+      "how_measured": "static-analysis warnings ... using SonarQube",
+      "outcome_unit": "count",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "error_count",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O6",
+      "outcome_name": "Code Complexity",
+      "how_measured": "cognitive complexity using SonarQube",
+      "outcome_unit": "score",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "arm_label": "Control repositories (matched)",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_concurrent",
+       "quote": "later adopters serve as controls for earlier adopters prior to adoption; never-adopters provide additional counterfactuals.",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "control set consists of all GitHub repositories with ≥10 stars at collection time",
+       "quote": "control set consists of all GitHub repositories with ≥10 stars at collection time",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "other",
+       "quote": "control set consists of all GitHub repositories with ≥10 stars at collection time",
+       "page": 3,
+       "proposed": "open-source repositories",
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "not_stated",
+       "quote": "control set consists of all GitHub repositories with ≥10 stars at collection time",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "control set consists of all GitHub repositories with ≥10 stars at collection time",
+       "page": 3,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "control set consists of all GitHub repositories with ≥10 stars at collection time",
+       "page": 3,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 679,
+       "quote": "After filtering, our heterogeneous samples contain 401 AF repositories matched to 606 controls and 117 IF repositories matched to 73 controls.",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "GitHub repositories without agentic tool adoption, matched on propensity scores, or treated repositories prior to their adoption month.",
+       "quote": "later adopters serve as controls for earlier adopters prior to adoption; never-adopters provide additional counterfactuals.",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "treated repositories are matched to maximum three controls with similar propensity scores",
+       "page": 3,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "treated repositories are matched to maximum three controls with similar propensity scores",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "treated repositories are matched to maximum three controls with similar propensity scores",
+       "page": 3,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "treated repositories are matched to maximum three controls with similar propensity scores",
+       "page": 3,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "treated repositories are matched to maximum three controls with similar propensity scores",
+       "page": 3,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Control arm characteristics are clearly stated."
+       }
+      }
+     },
+     {
+      "arm_id": "T1",
+      "arm_label": "Agentic coding tool adoption",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "We estimate the causal effects of adopting LLM-based coding agents on project-level development velocity and software quality",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "repositories with ≥10 stars to exclude toy and spam projects and require ≥10 agentic PRs per treated repository",
+       "quote": "restrict analysis to repositories with ≥10 stars to exclude toy and spam projects and require ≥10 agentic PRs per treated repository",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "other",
+       "quote": "restrict analysis to repositories with ≥10 stars to exclude toy and spam projects and require ≥10 agentic PRs per treated repository",
+       "page": 3,
+       "proposed": "open-source repositories",
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "not_stated",
+       "quote": "restrict analysis to repositories with ≥10 stars to exclude toy and spam projects",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "restrict analysis to repositories with ≥10 stars",
+       "page": 3,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "restrict analysis to repositories with ≥10 stars",
+       "page": 3,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 518,
+       "quote": "After filtering, our heterogeneous samples contain 401 AF repositories matched to 606 controls and 117 IF repositories matched to 73 controls.",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Adoption of LLM-based autonomous coding agents at the repository level.",
+       "quote": "We estimate the causal effects of adopting LLM-based coding agents on project-level development velocity and software quality",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "Claude, Copilot, Cursor, Devin, Codex, Jules, OpenHands, CodeGen, Cosine, and Tembo",
+       "quote": "human, bot, codex [4], devin [6], jules [8], cursor [5], claude [2], copilot [7], openhands [9], codegen [3], cosine [10], and tembo [12]",
+       "page": 2,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_acts_human_oversees",
+       "quote": "operate at the repository level to generate entire pull requests, implement features, and make substantial code contributions with minimal human intervention",
+       "page": 1,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "optional",
+       "quote": "We extend the original agent taxonomy... attribution follows a cascading strategy prioritizing agent-specific signals",
+       "page": 2,
+       "_check": "fragments"
+      },
+      "is_agentic": {
+       "value": true,
+       "quote": "autonomous AI systems that operate at the repository level to generate entire pull requests, implement features, and make substantial code contributions",
+       "page": 1,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "adoption",
+       "quote": "We estimate the causal effects of adopting LLM-based coding agents on project-level development velocity and software quality",
+       "page": 2,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Treatment arm characteristics are clearly stated."
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Commits",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "AF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col 𝛽(AF / IF), row Commits",
+      "outcome": "O1",
+      "estimate": "E1_beta",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 606,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Commits | 0.309 ***/0.030 | (0.051)/(0.092)",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E1_beta",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Commits | 0.309 ***/0.030 | (0.051)/(0.092)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Commits",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "AF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col 𝛽(AF / IF), row Commits",
+      "outcome": "O1",
+      "estimate": "E1_beta",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 401,
+      "n_obs": 15664,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.309 ***",
+      "effect_value": 0.309,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.051,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": "0.309 ***/0.030",
+      "_se_cell_as_printed": "(0.051)/(0.092)",
+      "_placement_quote": "separated by prior AI exposure",
+      "_placement_page": 3,
+      "result_notes": "main: imputation-based DiD estimator with staggered adoption and matching — main table result",
+      "stats_quote": "Commits | 0.309 ***/0.030 | (0.051)/(0.092)",
+      "stats_page": 3,
+      "effect_quote": "Commits | 0.309 ***/0.030 | (0.051)/(0.092)",
+      "effect_page": 3,
+      "estimate_id": "E1_beta",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Commits | 0.309 ***/0.030 | (0.051)/(0.092)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Commits",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "AF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col % Change (AF / IF), row Commits",
+      "outcome": "O1",
+      "estimate": "E1_pct",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 401,
+      "n_obs": 15664,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "36.25",
+      "effect_value": 36.25,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": "36.25 / 3.06",
+      "_se_cell_as_printed": null,
+      "_placement_quote": "separated by prior AI exposure",
+      "_placement_page": 3,
+      "result_notes": "supporting: percentage change derived from imputation-based DiD",
+      "stats_quote": "Commits | 0.309 ***/0.030 | (0.051)/(0.092) | 36.25 / 3.06 | AF repos see large average gains (+36.3%commits; +76.6% lines added)",
+      "stats_page": 3,
+      "effect_quote": "Commits | 0.309 ***/0.030 | (0.051)/(0.092) | 36.25 / 3.06 | AF repos see large average gains (+36.3%commits; +76.6% lines added)",
+      "effect_page": 3,
+      "estimate_id": "E1_pct",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "Commits | 0.309 ***/0.030 | (0.051)/(0.092) | 36.25 / 3.06",
+        3
+       ],
+       [
+        "AF repos see large average gains (+36.3%commits; +76.6% lines added)",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Commits",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "IF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col 𝛽(AF / IF), row Commits",
+      "outcome": "O1",
+      "estimate": "E9_beta",
+      "estimand_id": "E9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 73,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Commits | 0.309 ***/0.030 | (0.051)/(0.092)",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E9_beta",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Commits | 0.309 ***/0.030 | (0.051)/(0.092)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Commits",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "IF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col 𝛽(AF / IF), row Commits",
+      "outcome": "O1",
+      "estimate": "E9_beta",
+      "estimand_id": "E9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 117,
+      "n_obs": 3572,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.030",
+      "effect_value": 0.03,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.092,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "0.309 ***/0.030",
+      "_se_cell_as_printed": "(0.051)/(0.092)",
+      "_placement_quote": "separated by prior AI exposure",
+      "_placement_page": 3,
+      "result_notes": "main: imputation-based DiD estimator with staggered adoption and matching — main table result",
+      "stats_quote": "Commits | 0.309 ***/0.030 | (0.051)/(0.092)",
+      "stats_page": 3,
+      "effect_quote": "Commits | 0.309 ***/0.030 | (0.051)/(0.092)",
+      "effect_page": 3,
+      "estimate_id": "E9_beta",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Commits | 0.309 ***/0.030 | (0.051)/(0.092)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Commits",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "IF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col % Change (AF / IF), row Commits",
+      "outcome": "O1",
+      "estimate": "E9_pct",
+      "estimand_id": "E9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 117,
+      "n_obs": 3572,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "3.06",
+      "effect_value": 3.06,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": "36.25 / 3.06",
+      "_se_cell_as_printed": null,
+      "_placement_quote": "separated by prior AI exposure",
+      "_placement_page": 3,
+      "result_notes": "supporting: percentage change derived from imputation-based DiD",
+      "stats_quote": "Commits | 0.309 ***/0.030 | (0.051)/(0.092) | 36.25 / 3.06 | whereas IF repos show minimal changes (+3.1%; −6.3%)",
+      "stats_page": 3,
+      "effect_quote": "Commits | 0.309 ***/0.030 | (0.051)/(0.092) | 36.25 / 3.06 | whereas IF repos show minimal changes (+3.1%; −6.3%)",
+      "effect_page": 3,
+      "estimate_id": "E9_pct",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "Commits | 0.309 ***/0.030 | (0.051)/(0.092) | 36.25 / 3.06",
+        3
+       ],
+       [
+        "whereas IF repos show minimal changes (+3.1%; −6.3%)",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Lines Added",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "AF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col 𝛽(AF / IF), row Lines Added",
+      "outcome": "O2",
+      "estimate": "E17_beta",
+      "estimand_id": "E17",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 606,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189)",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E17_beta",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Lines Added",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "AF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col 𝛽(AF / IF), row Lines Added",
+      "outcome": "O2",
+      "estimate": "E17_beta",
+      "estimand_id": "E17",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 401,
+      "n_obs": 15664,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.569 ***",
+      "effect_value": 0.569,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.103,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": "0.569 ***/–0.066",
+      "_se_cell_as_printed": "(0.103)/(0.189)",
+      "_placement_quote": "separated by prior AI exposure",
+      "_placement_page": 3,
+      "result_notes": "main: imputation-based DiD estimator with staggered adoption and matching — main table result",
+      "stats_quote": "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189)",
+      "stats_page": 3,
+      "effect_quote": "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189)",
+      "effect_page": 3,
+      "estimate_id": "E17_beta",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Lines Added",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "AF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col % Change (AF / IF), row Lines Added",
+      "outcome": "O2",
+      "estimate": "E17_pct",
+      "estimand_id": "E17",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 401,
+      "n_obs": 15664,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "76.59",
+      "effect_value": 76.59,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": "76.59 / –6.34",
+      "_se_cell_as_printed": null,
+      "_placement_quote": "separated by prior AI exposure",
+      "_placement_page": 3,
+      "result_notes": "supporting: percentage change derived from imputation-based DiD",
+      "stats_quote": "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189) | 76.59 / –6.34 | +76.6% lines added",
+      "stats_page": 3,
+      "effect_quote": "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189) | 76.59 / –6.34 | +76.6% lines added",
+      "effect_page": 3,
+      "estimate_id": "E17_pct",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189) | 76.59 / –6.34",
+        3
+       ],
+       [
+        "+76.6% lines added",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Lines Added",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "IF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col 𝛽(AF / IF), row Lines Added",
+      "outcome": "O2",
+      "estimate": "E25_beta",
+      "estimand_id": "E25",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 73,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189)",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E25_beta",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Lines Added",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "IF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col 𝛽(AF / IF), row Lines Added",
+      "outcome": "O2",
+      "estimate": "E25_beta",
+      "estimand_id": "E25",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 117,
+      "n_obs": 3572,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "–0.066",
+      "effect_value": -0.066,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.189,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "0.569 ***/–0.066",
+      "_se_cell_as_printed": "(0.103)/(0.189)",
+      "_placement_quote": "separated by prior AI exposure",
+      "_placement_page": 3,
+      "result_notes": "main: imputation-based DiD estimator with staggered adoption and matching — main table result",
+      "stats_quote": "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189)",
+      "stats_page": 3,
+      "effect_quote": "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189)",
+      "effect_page": 3,
+      "estimate_id": "E25_beta",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Lines Added",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "IF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col % Change (AF / IF), row Lines Added",
+      "outcome": "O2",
+      "estimate": "E25_pct",
+      "estimand_id": "E25",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 117,
+      "n_obs": 3572,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "–6.34",
+      "effect_value": -6.34,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": "76.59 / –6.34",
+      "_se_cell_as_printed": null,
+      "_placement_quote": "separated by prior AI exposure",
+      "_placement_page": 3,
+      "result_notes": "supporting: percentage change derived from imputation-based DiD",
+      "stats_quote": "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189) | 76.59 / –6.34 | −6.3%",
+      "stats_page": 3,
+      "effect_quote": "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189) | 76.59 / –6.34 | −6.3%",
+      "effect_page": 3,
+      "estimate_id": "E25_pct",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189) | 76.59 / –6.34",
+        3
+       ],
+       [
+        "−6.3%",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Duplicate Line Density",
+      "measure_unit": "density",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "AF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col 𝛽(AF / IF), row Duplicate Line Density",
+      "outcome": "O3",
+      "estimate": "E33_beta",
+      "estimand_id": "E33",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 606,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056)",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E33_beta",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Duplicate Line Density",
+      "measure_unit": "density",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "AF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col 𝛽(AF / IF), row Duplicate Line Density",
+      "outcome": "O3",
+      "estimate": "E33_beta",
+      "estimand_id": "E33",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 401,
+      "n_obs": 15664,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.076",
+      "effect_value": 0.076,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.044,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "0.076/–0.009",
+      "_se_cell_as_printed": "(0.044)/(0.056)",
+      "_placement_quote": "separated by prior AI exposure",
+      "_placement_page": 3,
+      "result_notes": "main: imputation-based DiD estimator with staggered adoption and matching — main table result",
+      "stats_quote": "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056)",
+      "stats_page": 3,
+      "effect_quote": "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056)",
+      "effect_page": 3,
+      "estimate_id": "E33_beta",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Duplicate Line Density",
+      "measure_unit": "density",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "AF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col % Change (AF / IF), row Duplicate Line Density",
+      "outcome": "O3",
+      "estimate": "E33_pct",
+      "estimand_id": "E33",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 401,
+      "n_obs": 15664,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "7.92",
+      "effect_value": 7.92,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": "7.92 / –0.94",
+      "_se_cell_as_printed": null,
+      "_placement_quote": "separated by prior AI exposure",
+      "_placement_page": 3,
+      "result_notes": "supporting: percentage change derived from imputation-based DiD",
+      "stats_quote": "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056) | 7.92 / –0.94",
+      "stats_page": 3,
+      "effect_quote": "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056) | 7.92 / –0.94",
+      "effect_page": 3,
+      "estimate_id": "E33_pct",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056) | 7.92 / –0.94",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Duplicate Line Density",
+      "measure_unit": "density",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "IF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col 𝛽(AF / IF), row Duplicate Line Density",
+      "outcome": "O3",
+      "estimate": "E41_beta",
+      "estimand_id": "E41",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 73,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056)",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E41_beta",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Duplicate Line Density",
+      "measure_unit": "density",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "IF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col 𝛽(AF / IF), row Duplicate Line Density",
+      "outcome": "O3",
+      "estimate": "E41_beta",
+      "estimand_id": "E41",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 117,
+      "n_obs": 3572,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "–0.009",
+      "effect_value": -0.009,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.056,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "0.076/–0.009",
+      "_se_cell_as_printed": "(0.044)/(0.056)",
+      "_placement_quote": "separated by prior AI exposure",
+      "_placement_page": 3,
+      "result_notes": "main: imputation-based DiD estimator with staggered adoption and matching — main table result",
+      "stats_quote": "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056)",
+      "stats_page": 3,
+      "effect_quote": "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056)",
+      "effect_page": 3,
+      "estimate_id": "E41_beta",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Duplicate Line Density",
+      "measure_unit": "density",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "IF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col % Change (AF / IF), row Duplicate Line Density",
+      "outcome": "O3",
+      "estimate": "E41_pct",
+      "estimand_id": "E41",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 117,
+      "n_obs": 3572,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "–0.94",
+      "effect_value": -0.94,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": "7.92 / –0.94",
+      "_se_cell_as_printed": null,
+      "_placement_quote": "separated by prior AI exposure",
+      "_placement_page": 3,
+      "result_notes": "supporting: percentage change derived from imputation-based DiD",
+      "stats_quote": "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056) | 7.92 / –0.94",
+      "stats_page": 3,
+      "effect_quote": "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056) | 7.92 / –0.94",
+      "effect_page": 3,
+      "estimate_id": "E41_pct",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056) | 7.92 / –0.94",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Comment Line Density",
+      "measure_unit": "density",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "code_commenting"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "comment_density"
+      },
+      "direction": "neutral",
+      "subgroup": "AF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col 𝛽(AF / IF), row Comment Line Density",
+      "outcome": "O4",
+      "estimate": "E49_beta",
+      "estimand_id": "E49",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 606,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055)",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E49_beta",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Comment Line Density",
+      "measure_unit": "density",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "code_commenting"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "comment_density"
+      },
+      "direction": "neutral",
+      "subgroup": "AF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col 𝛽(AF / IF), row Comment Line Density",
+      "outcome": "O4",
+      "estimate": "E49_beta",
+      "estimand_id": "E49",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 401,
+      "n_obs": 15664,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.042",
+      "effect_value": 0.042,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.028,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "0.042/0.201 ***",
+      "_se_cell_as_printed": "(0.028)/(0.055)",
+      "_placement_quote": "separated by prior AI exposure",
+      "_placement_page": 3,
+      "result_notes": "main: imputation-based DiD estimator with staggered adoption and matching — main table result",
+      "stats_quote": "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055)",
+      "stats_page": 3,
+      "effect_quote": "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055)",
+      "effect_page": 3,
+      "estimate_id": "E49_beta",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Comment Line Density",
+      "measure_unit": "density",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "code_commenting"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "comment_density"
+      },
+      "direction": "neutral",
+      "subgroup": "AF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col % Change (AF / IF), row Comment Line Density",
+      "outcome": "O4",
+      "estimate": "E49_pct",
+      "estimand_id": "E49",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 401,
+      "n_obs": 15664,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "4.34",
+      "effect_value": 4.34,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": "4.34 / 22.30",
+      "_se_cell_as_printed": null,
+      "_placement_quote": "separated by prior AI exposure",
+      "_placement_page": 3,
+      "result_notes": "supporting: percentage change derived from imputation-based DiD",
+      "stats_quote": "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055) | 4.34 / 22.30",
+      "stats_page": 3,
+      "effect_quote": "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055) | 4.34 / 22.30",
+      "effect_page": 3,
+      "estimate_id": "E49_pct",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055) | 4.34 / 22.30",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Comment Line Density",
+      "measure_unit": "density",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "code_commenting"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "comment_density"
+      },
+      "direction": "neutral",
+      "subgroup": "IF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col 𝛽(AF / IF), row Comment Line Density",
+      "outcome": "O4",
+      "estimate": "E57_beta",
+      "estimand_id": "E57",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 73,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055)",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E57_beta",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Comment Line Density",
+      "measure_unit": "density",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "code_commenting"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "comment_density"
+      },
+      "direction": "neutral",
+      "subgroup": "IF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col 𝛽(AF / IF), row Comment Line Density",
+      "outcome": "O4",
+      "estimate": "E57_beta",
+      "estimand_id": "E57",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 117,
+      "n_obs": 3572,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.201 ***",
+      "effect_value": 0.201,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.055,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": "0.042/0.201 ***",
+      "_se_cell_as_printed": "(0.028)/(0.055)",
+      "_placement_quote": "separated by prior AI exposure",
+      "_placement_page": 3,
+      "result_notes": "main: imputation-based DiD estimator with staggered adoption and matching — main table result",
+      "stats_quote": "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055)",
+      "stats_page": 3,
+      "effect_quote": "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055)",
+      "effect_page": 3,
+      "estimate_id": "E57_beta",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Comment Line Density",
+      "measure_unit": "density",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "code_commenting"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "comment_density"
+      },
+      "direction": "neutral",
+      "subgroup": "IF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col % Change (AF / IF), row Comment Line Density",
+      "outcome": "O4",
+      "estimate": "E57_pct",
+      "estimand_id": "E57",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 117,
+      "n_obs": 3572,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "22.30",
+      "effect_value": 22.3,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": "4.34 / 22.30",
+      "_se_cell_as_printed": null,
+      "_placement_quote": "separated by prior AI exposure",
+      "_placement_page": 3,
+      "result_notes": "supporting: percentage change derived from imputation-based DiD",
+      "stats_quote": "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055) | 4.34 / 22.30 | IF repositories show substantial and sustained increases (about +22%on average and >+ 30%by 𝑡=6)",
+      "stats_page": 3,
+      "effect_quote": "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055) | 4.34 / 22.30 | IF repositories show substantial and sustained increases (about +22%on average and >+ 30%by 𝑡=6)",
+      "effect_page": 3,
+      "estimate_id": "E57_pct",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055) | 4.34 / 22.30",
+        3
+       ],
+       [
+        "IF repositories show substantial and sustained increases (about +22%on average and >+ 30%by 𝑡=6)",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Static Analysis Warnings",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "AF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col 𝛽(AF / IF), row Static Analysis Warnings",
+      "outcome": "O5",
+      "estimate": "E65_beta",
+      "estimand_id": "E65",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 606,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114)",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E65_beta",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Static Analysis Warnings",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "AF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col 𝛽(AF / IF), row Static Analysis Warnings",
+      "outcome": "O5",
+      "estimate": "E65_beta",
+      "estimand_id": "E65",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 401,
+      "n_obs": 15664,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.163 ***",
+      "effect_value": 0.163,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.048,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": "0.163 ***/0.174",
+      "_se_cell_as_printed": "(0.048)/(0.114)",
+      "_placement_quote": "separated by prior AI exposure",
+      "_placement_page": 3,
+      "result_notes": "main: imputation-based DiD estimator with staggered adoption and matching — main table result",
+      "stats_quote": "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114)",
+      "stats_page": 3,
+      "effect_quote": "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114)",
+      "effect_page": 3,
+      "estimate_id": "E65_beta",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Static Analysis Warnings",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "AF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col % Change (AF / IF), row Static Analysis Warnings",
+      "outcome": "O5",
+      "estimate": "E65_pct",
+      "estimand_id": "E65",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 401,
+      "n_obs": 15664,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "17.73",
+      "effect_value": 17.73,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": "17.73 / 19.00",
+      "_se_cell_as_printed": null,
+      "_placement_quote": "separated by prior AI exposure",
+      "_placement_page": 3,
+      "result_notes": "supporting: percentage change derived from imputation-based DiD",
+      "stats_quote": "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114) | 17.73 / 19.00 | Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2).",
+      "stats_page": 3,
+      "effect_quote": "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114) | 17.73 / 19.00 | Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2).",
+      "effect_page": 3,
+      "estimate_id": "E65_pct",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114) | 17.73 / 19.00",
+        3
+       ],
+       [
+        "Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2).",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Static Analysis Warnings",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "IF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col 𝛽(AF / IF), row Static Analysis Warnings",
+      "outcome": "O5",
+      "estimate": "E73_beta",
+      "estimand_id": "E73",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 73,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114)",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E73_beta",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Static Analysis Warnings",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "IF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col 𝛽(AF / IF), row Static Analysis Warnings",
+      "outcome": "O5",
+      "estimate": "E73_beta",
+      "estimand_id": "E73",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 117,
+      "n_obs": 3572,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.174",
+      "effect_value": 0.174,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.114,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "0.163 ***/0.174",
+      "_se_cell_as_printed": "(0.048)/(0.114)",
+      "_placement_quote": "separated by prior AI exposure",
+      "_placement_page": 3,
+      "result_notes": "main: imputation-based DiD estimator with staggered adoption and matching — main table result",
+      "stats_quote": "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114)",
+      "stats_page": 3,
+      "effect_quote": "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114)",
+      "effect_page": 3,
+      "estimate_id": "E73_beta",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Static Analysis Warnings",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "IF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col % Change (AF / IF), row Static Analysis Warnings",
+      "outcome": "O5",
+      "estimate": "E73_pct",
+      "estimand_id": "E73",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 117,
+      "n_obs": 3572,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "19.00",
+      "effect_value": 19.0,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": "17.73 / 19.00",
+      "_se_cell_as_printed": null,
+      "_placement_quote": "separated by prior AI exposure",
+      "_placement_page": 3,
+      "result_notes": "supporting: percentage change derived from imputation-based DiD",
+      "stats_quote": "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114) | 17.73 / 19.00 | Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2).",
+      "stats_page": 3,
+      "effect_quote": "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114) | 17.73 / 19.00 | Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2).",
+      "effect_page": 3,
+      "estimate_id": "E73_pct",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114) | 17.73 / 19.00",
+        3
+       ],
+       [
+        "Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2).",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Code Complexity",
+      "measure_unit": "score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "complexity_score"
+      },
+      "direction": "down",
+      "subgroup": "AF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col 𝛽(AF / IF), row Code Complexity",
+      "outcome": "O6",
+      "estimate": "E81_beta",
+      "estimand_id": "E81",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 606,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114)",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E81_beta",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Code Complexity",
+      "measure_unit": "score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "complexity_score"
+      },
+      "direction": "down",
+      "subgroup": "AF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col 𝛽(AF / IF), row Code Complexity",
+      "outcome": "O6",
+      "estimate": "E81_beta",
+      "estimand_id": "E81",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 401,
+      "n_obs": 15664,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.299 ***",
+      "effect_value": 0.299,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.059,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": "0.299 ***/0.357**",
+      "_se_cell_as_printed": "(0.059)/(0.114)",
+      "_placement_quote": "separated by prior AI exposure",
+      "_placement_page": 3,
+      "result_notes": "main: imputation-based DiD estimator with staggered adoption and matching — main table result",
+      "stats_quote": "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114)",
+      "stats_page": 3,
+      "effect_quote": "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114)",
+      "effect_page": 3,
+      "estimate_id": "E81_beta",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Code Complexity",
+      "measure_unit": "score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "complexity_score"
+      },
+      "direction": "down",
+      "subgroup": "AF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col % Change (AF / IF), row Code Complexity",
+      "outcome": "O6",
+      "estimate": "E81_pct",
+      "estimand_id": "E81",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 401,
+      "n_obs": 15664,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "34.85",
+      "effect_value": 34.85,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": "34.85 / 42.87",
+      "_se_cell_as_printed": null,
+      "_placement_quote": "separated by prior AI exposure",
+      "_placement_page": 3,
+      "result_notes": "supporting: percentage change derived from imputation-based DiD",
+      "stats_quote": "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114) | 34.85 / 42.87 | Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2).",
+      "stats_page": 3,
+      "effect_quote": "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114) | 34.85 / 42.87 | Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2).",
+      "effect_page": 3,
+      "estimate_id": "E81_pct",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114) | 34.85 / 42.87",
+        3
+       ],
+       [
+        "Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2).",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Code Complexity",
+      "measure_unit": "score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "complexity_score"
+      },
+      "direction": "down",
+      "subgroup": "IF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col 𝛽(AF / IF), row Code Complexity",
+      "outcome": "O6",
+      "estimate": "E89_beta",
+      "estimand_id": "E89",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 73,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114)",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E89_beta",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Code Complexity",
+      "measure_unit": "score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "complexity_score"
+      },
+      "direction": "down",
+      "subgroup": "IF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col 𝛽(AF / IF), row Code Complexity",
+      "outcome": "O6",
+      "estimate": "E89_beta",
+      "estimand_id": "E89",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 117,
+      "n_obs": 3572,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.357 **",
+      "effect_value": 0.357,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log points",
+      "se": 0.114,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.01",
+      "is_main": true,
+      "_cell_as_printed": "0.299 ***/0.357**",
+      "_se_cell_as_printed": "(0.059)/(0.114)",
+      "_placement_quote": "separated by prior AI exposure",
+      "_placement_page": 3,
+      "result_notes": "main: imputation-based DiD estimator with staggered adoption and matching — main table result",
+      "stats_quote": "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114)",
+      "stats_page": 3,
+      "effect_quote": "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114)",
+      "effect_page": 3,
+      "estimate_id": "E89_beta",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Code Complexity",
+      "measure_unit": "score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "complexity_score"
+      },
+      "direction": "down",
+      "subgroup": "IF",
+      "horizon": "average post-adoption",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "Table 2, col % Change (AF / IF), row Code Complexity",
+      "outcome": "O6",
+      "estimate": "E89_pct",
+      "estimand_id": "E89",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 117,
+      "n_obs": 3572,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "42.87",
+      "effect_value": 42.87,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": "34.85 / 42.87",
+      "_se_cell_as_printed": null,
+      "_placement_quote": "separated by prior AI exposure",
+      "_placement_page": 3,
+      "result_notes": "supporting: percentage change derived from imputation-based DiD",
+      "stats_quote": "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114) | 34.85 / 42.87 | Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2).",
+      "stats_page": 3,
+      "effect_quote": "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114) | 34.85 / 42.87 | Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2).",
+      "effect_page": 3,
+      "estimate_id": "E89_pct",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114) | 34.85 / 42.87",
+        3
+       ],
+       [
+        "Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2).",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Commits",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "AF",
+      "horizon": "month 0",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E2_text",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 606,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added)",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E2_text",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added)",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Commits",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "AF",
+      "horizon": "month 0",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E2_text",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 401,
+      "n_obs": 15664,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "+111%",
+      "effect_value": 111.0,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: imputation-based DiD estimator with staggered adoption and matching — only point estimate provided in text for this horizon",
+      "stats_quote": "AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added)",
+      "stats_page": 4,
+      "effect_quote": "AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added)",
+      "effect_page": 4,
+      "estimate_id": "E2_text",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added)",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Lines Added",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "AF",
+      "horizon": "month 0",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "text",
+      "outcome": "O2",
+      "estimate": "E18_text",
+      "estimand_id": "E18",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 606,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added)",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E18_text",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added)",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Lines Added",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "AF",
+      "horizon": "month 0",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "text",
+      "outcome": "O2",
+      "estimate": "E18_text",
+      "estimand_id": "E18",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 401,
+      "n_obs": 15664,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "+216%",
+      "effect_value": 216.0,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: imputation-based DiD estimator with staggered adoption and matching — only point estimate provided in text for this horizon",
+      "stats_quote": "AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added)",
+      "stats_page": 4,
+      "effect_quote": "AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added)",
+      "effect_page": 4,
+      "estimate_id": "E18_text",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added)",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Commits",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "IF",
+      "horizon": "month 6",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E16_text",
+      "estimand_id": "E16",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 73,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6).",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E16_text",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6).",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Commits",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "IF",
+      "horizon": "month 6",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E16_text",
+      "estimand_id": "E16",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 117,
+      "n_obs": 3572,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "−35%",
+      "effect_value": -35.0,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: imputation-based DiD estimator with staggered adoption and matching — only point estimate provided in text for this horizon",
+      "stats_quote": "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6).",
+      "stats_page": 4,
+      "effect_quote": "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6).",
+      "effect_page": 4,
+      "estimate_id": "E16_text",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6).",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Lines Added",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "IF",
+      "horizon": "month 6",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "text",
+      "outcome": "O2",
+      "estimate": "E32_text",
+      "estimand_id": "E32",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 73,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6).",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E32_text",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6).",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Lines Added",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "IF",
+      "horizon": "month 6",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "text",
+      "outcome": "O2",
+      "estimate": "E32_text",
+      "estimand_id": "E32",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 117,
+      "n_obs": 3572,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "− 61%",
+      "effect_value": -61.0,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: imputation-based DiD estimator with staggered adoption and matching — only point estimate provided in text for this horizon",
+      "stats_quote": "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6).",
+      "stats_page": 4,
+      "effect_quote": "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6).",
+      "effect_page": 4,
+      "estimate_id": "E32_text",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6).",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Code Complexity",
+      "measure_unit": "score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "complexity_score"
+      },
+      "direction": "down",
+      "subgroup": "AF",
+      "horizon": "month 0",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "text",
+      "outcome": "O6",
+      "estimate": "E82_text",
+      "estimand_id": "E82",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 606,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Dynamics show persistent complexity accumulation: AF repos increase +20.7%at 𝑡=0and reach ∼ + 49%by 𝑡=5",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E82_text",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Dynamics show persistent complexity accumulation: AF repos increase +20.7%at 𝑡=0and reach ∼ + 49%by 𝑡=5",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Code Complexity",
+      "measure_unit": "score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "complexity_score"
+      },
+      "direction": "down",
+      "subgroup": "AF",
+      "horizon": "month 0",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "text",
+      "outcome": "O6",
+      "estimate": "E82_text",
+      "estimand_id": "E82",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 401,
+      "n_obs": 15664,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "+20.7%",
+      "effect_value": 20.7,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: imputation-based DiD estimator with staggered adoption and matching — only point estimate provided in text for this horizon",
+      "stats_quote": "Dynamics show persistent complexity accumulation: AF repos increase +20.7%at 𝑡=0and reach ∼ + 49%by 𝑡=5",
+      "stats_page": 4,
+      "effect_quote": "Dynamics show persistent complexity accumulation: AF repos increase +20.7%at 𝑡=0and reach ∼ + 49%by 𝑡=5",
+      "effect_page": 4,
+      "estimate_id": "E82_text",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Dynamics show persistent complexity accumulation: AF repos increase +20.7%at 𝑡=0and reach ∼ + 49%by 𝑡=5",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Code Complexity",
+      "measure_unit": "score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "complexity_score"
+      },
+      "direction": "down",
+      "subgroup": "AF",
+      "horizon": "month 5",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "text",
+      "outcome": "O6",
+      "estimate": "E87_text",
+      "estimand_id": "E87",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 606,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Dynamics show persistent complexity accumulation: AF repos increase +20.7%at 𝑡=0and reach ∼ + 49%by 𝑡=5",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E87_text",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Dynamics show persistent complexity accumulation: AF repos increase +20.7%at 𝑡=0and reach ∼ + 49%by 𝑡=5",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Code Complexity",
+      "measure_unit": "score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "complexity_score"
+      },
+      "direction": "down",
+      "subgroup": "AF",
+      "horizon": "month 5",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "text",
+      "outcome": "O6",
+      "estimate": "E87_text",
+      "estimand_id": "E87",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 401,
+      "n_obs": 15664,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "+ 49%",
+      "effect_value": 49.0,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: imputation-based DiD estimator with staggered adoption and matching — only point estimate provided in text for this horizon",
+      "stats_quote": "Dynamics show persistent complexity accumulation: AF repos increase +20.7%at 𝑡=0and reach ∼ + 49%by 𝑡=5",
+      "stats_page": 4,
+      "effect_quote": "Dynamics show persistent complexity accumulation: AF repos increase +20.7%at 𝑡=0and reach ∼ + 49%by 𝑡=5",
+      "effect_page": 4,
+      "estimate_id": "E87_text",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Dynamics show persistent complexity accumulation: AF repos increase +20.7%at 𝑡=0and reach ∼ + 49%by 𝑡=5",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Comment Line Density",
+      "measure_unit": "density",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "code_commenting"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "comment_density"
+      },
+      "direction": "neutral",
+      "subgroup": "IF",
+      "horizon": "month 6",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "text",
+      "outcome": "O4",
+      "estimate": "E64_text",
+      "estimand_id": "E64",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 73,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "IF repositories show substantial and sustained increases (about +22%on average and >+ 30%by 𝑡=6)",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E64_text",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "IF repositories show substantial and sustained increases (about +22%on average and >+ 30%by 𝑡=6)",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Comment Line Density",
+      "measure_unit": "density",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "code_commenting"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "comment_density"
+      },
+      "direction": "neutral",
+      "subgroup": "IF",
+      "horizon": "month 6",
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "repository",
+      "estimated": false,
+      "source": "text",
+      "outcome": "O4",
+      "estimate": "E64_text",
+      "estimand_id": "E64",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 117,
+      "n_obs": 3572,
+      "mean": null,
+      "sd": null,
+      "effect_reported": ">+ 30%",
+      "effect_value": 30.0,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: imputation-based DiD estimator with staggered adoption and matching — only point estimate provided in text for this horizon",
+      "stats_quote": "IF repositories show substantial and sustained increases (about +22%on average and >+ 30%by 𝑡=6)",
+      "stats_page": 4,
+      "effect_quote": "IF repositories show substantial and sustained increases (about +22%on average and >+ 30%by 𝑡=6)",
+      "effect_page": 4,
+      "estimate_id": "E64_text",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "IF repositories show substantial and sustained increases (about +22%on average and >+ 30%by 𝑡=6)",
+        4
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "quotes": [
+  {
+   "path": "study.scale",
+   "quote": "examine how agentic coding tools affect software development velocity and quality at the repository level",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.research_design",
+   "quote": "We estimate the causal effects of adopting LLM-based coding agents on project-level development velocity and software quality using a quasi-experimental difference-in-differences (DiD) design with staggered adoption.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.identification_strategy",
+   "quote": "using a quasi-experimental difference-in-differences (DiD) design with staggered adoption.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.experimental_design",
+   "quote": "All outcomes are aggregated at the repository–month level.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.unit_of_analysis",
+   "quote": "All outcomes are aggregated at the repository–month level.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.data_source",
+   "quote": "We build on the AIDev dataset (v3) [28], which links GitHub repositories to AI-generated pull requests",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.period_start_year",
+   "quote": "we retrospectively parsing all PRs from January 2024 through November 2025",
+   "page": 2,
+   "check": "near_page"
+  },
+  {
+   "path": "study.period_end_year",
+   "quote": "we retrospectively parsing all PRs from January 2024 through November 2025",
+   "page": 2,
+   "check": "near_page"
+  },
+  {
+   "path": "study.sample_size",
+   "quote": "After filtering, our heterogeneous samples contain 401 AF repositories matched to 606 controls and 117 IF repositories matched to 73 controls.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.preregistered",
+   "quote": "We estimate the causal effects of adopting LLM-based coding agents",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.preregistration_id",
+   "quote": "We estimate the causal effects of adopting LLM-based coding agents",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.also_reported_in",
+   "quote": "We estimate the causal effects of adopting LLM-based coding agents",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.incentivized",
+   "quote": "We estimate the causal effects of adopting LLM-based coding agents",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic",
+   "quote": "RQ1: Development Velocity Impact— How does the adoption of coding agents affect development velocity?",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic_secondary",
+   "quote": "RQ1: Development Velocity Impact— How does the adoption of coding agents affect development velocity?",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_dimension",
+   "quote": "examine how agentic coding tools affect software development velocity and quality at the repository level",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_label",
+   "quote": "generate entire pull requests, implement features, and make substantial code contributions",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].soc_major_group",
+   "quote": "generate entire pull requests, implement features, and make substantial code contributions",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_structure",
+   "quote": "software quality via static-analysis warnings, duplicated-line density, and cognitive complexity",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_embodiment",
+   "quote": "operate at the repository level to generate entire pull requests",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].knowledge_education",
+   "quote": "generate entire pull requests, implement features, and make substantial code contributions",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].goal_path_specification",
+   "quote": "implement features, and make substantial code contributions with minimal human intervention",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].interdependence",
+   "quote": "generate entire pull requests, implement features, and make substantial code contributions",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].resources_context",
+   "quote": "operate at the repository level to generate entire pull requests",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].control_type",
+   "quote": "later adopters serve as controls for earlier adopters prior to adoption; never-adopters provide additional counterfactuals.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population",
+   "quote": "control set consists of all GitHub repositories with ≥10 stars at collection time",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population_type",
+   "quote": "control set consists of all GitHub repositories with ≥10 stars at collection time",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_expertise",
+   "quote": "control set consists of all GitHub repositories with ≥10 stars at collection time",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_representativeness",
+   "quote": "control set consists of all GitHub repositories with ≥10 stars at collection time",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].countries",
+   "quote": "control set consists of all GitHub repositories with ≥10 stars at collection time",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].n_arm",
+   "quote": "After filtering, our heterogeneous samples contain 401 AF repositories matched to 606 controls and 117 IF repositories matched to 73 controls.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].arm_description",
+   "quote": "later adopters serve as controls for earlier adopters prior to adoption; never-adopters provide additional counterfactuals.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_model",
+   "quote": "treated repositories are matched to maximum three controls with similar propensity scores",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_role",
+   "quote": "treated repositories are matched to maximum three controls with similar propensity scores",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_use_required",
+   "quote": "treated repositories are matched to maximum three controls with similar propensity scores",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].is_agentic",
+   "quote": "treated repositories are matched to maximum three controls with similar propensity scores",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_measure",
+   "quote": "treated repositories are matched to maximum three controls with similar propensity scores",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].control_type",
+   "quote": "We estimate the causal effects of adopting LLM-based coding agents on project-level development velocity and software quality",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population",
+   "quote": "restrict analysis to repositories with ≥10 stars to exclude toy and spam projects and require ≥10 agentic PRs per treated repository",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population_type",
+   "quote": "restrict analysis to repositories with ≥10 stars to exclude toy and spam projects and require ≥10 agentic PRs per treated repository",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_expertise",
+   "quote": "restrict analysis to repositories with ≥10 stars to exclude toy and spam projects",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_representativeness",
+   "quote": "restrict analysis to repositories with ≥10 stars",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].countries",
+   "quote": "restrict analysis to repositories with ≥10 stars",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].n_arm",
+   "quote": "After filtering, our heterogeneous samples contain 401 AF repositories matched to 606 controls and 117 IF repositories matched to 73 controls.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].arm_description",
+   "quote": "We estimate the causal effects of adopting LLM-based coding agents on project-level development velocity and software quality",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_model",
+   "quote": "human, bot, codex [4], devin [6], jules [8], cursor [5], claude [2], copilot [7], openhands [9], codegen [3], cosine [10], and tembo [12]",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_role",
+   "quote": "operate at the repository level to generate entire pull requests, implement features, and make substantial code contributions with minimal human intervention",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_use_required",
+   "quote": "We extend the original agent taxonomy... attribution follows a cascading strategy prioritizing agent-specific signals",
+   "page": 2,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[1].is_agentic",
+   "quote": "autonomous AI systems that operate at the repository level to generate entire pull requests, implement features, and make substantial code contributions",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_measure",
+   "quote": "We estimate the causal effects of adopting LLM-based coding agents on project-level development velocity and software quality",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[0].stats",
+   "quote": "Commits | 0.309 ***/0.030 | (0.051)/(0.092)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[1].stats",
+   "quote": "Commits | 0.309 ***/0.030 | (0.051)/(0.092)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[1].effect",
+   "quote": "Commits | 0.309 ***/0.030 | (0.051)/(0.092)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[2].stats",
+   "quote": "Commits | 0.309 ***/0.030 | (0.051)/(0.092) | 36.25 / 3.06 | AF repos see large average gains (+36.3%commits; +76.6% lines added)",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[2].effect",
+   "quote": "Commits | 0.309 ***/0.030 | (0.051)/(0.092) | 36.25 / 3.06 | AF repos see large average gains (+36.3%commits; +76.6% lines added)",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[3].stats",
+   "quote": "Commits | 0.309 ***/0.030 | (0.051)/(0.092)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[4].stats",
+   "quote": "Commits | 0.309 ***/0.030 | (0.051)/(0.092)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[4].effect",
+   "quote": "Commits | 0.309 ***/0.030 | (0.051)/(0.092)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[5].stats",
+   "quote": "Commits | 0.309 ***/0.030 | (0.051)/(0.092) | 36.25 / 3.06 | whereas IF repos show minimal changes (+3.1%; −6.3%)",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[5].effect",
+   "quote": "Commits | 0.309 ***/0.030 | (0.051)/(0.092) | 36.25 / 3.06 | whereas IF repos show minimal changes (+3.1%; −6.3%)",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[6].stats",
+   "quote": "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[7].stats",
+   "quote": "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[7].effect",
+   "quote": "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[8].stats",
+   "quote": "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189) | 76.59 / –6.34 | +76.6% lines added",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[8].effect",
+   "quote": "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189) | 76.59 / –6.34 | +76.6% lines added",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[9].stats",
+   "quote": "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[10].stats",
+   "quote": "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[10].effect",
+   "quote": "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[11].stats",
+   "quote": "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189) | 76.59 / –6.34 | −6.3%",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[11].effect",
+   "quote": "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189) | 76.59 / –6.34 | −6.3%",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[12].stats",
+   "quote": "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[13].stats",
+   "quote": "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[13].effect",
+   "quote": "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[14].stats",
+   "quote": "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056) | 7.92 / –0.94",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[14].effect",
+   "quote": "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056) | 7.92 / –0.94",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[15].stats",
+   "quote": "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[16].stats",
+   "quote": "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[16].effect",
+   "quote": "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[17].stats",
+   "quote": "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056) | 7.92 / –0.94",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[17].effect",
+   "quote": "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056) | 7.92 / –0.94",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[18].stats",
+   "quote": "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[19].stats",
+   "quote": "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[19].effect",
+   "quote": "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[20].stats",
+   "quote": "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055) | 4.34 / 22.30",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[20].effect",
+   "quote": "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055) | 4.34 / 22.30",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[21].stats",
+   "quote": "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[22].stats",
+   "quote": "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[22].effect",
+   "quote": "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[23].stats",
+   "quote": "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055) | 4.34 / 22.30 | IF repositories show substantial and sustained increases (about +22%on average and >+ 30%by 𝑡=6)",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[23].effect",
+   "quote": "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055) | 4.34 / 22.30 | IF repositories show substantial and sustained increases (about +22%on average and >+ 30%by 𝑡=6)",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[24].stats",
+   "quote": "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[25].stats",
+   "quote": "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[25].effect",
+   "quote": "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[26].stats",
+   "quote": "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114) | 17.73 / 19.00 | Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2).",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[26].effect",
+   "quote": "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114) | 17.73 / 19.00 | Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2).",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[27].stats",
+   "quote": "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[28].stats",
+   "quote": "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[28].effect",
+   "quote": "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[29].stats",
+   "quote": "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114) | 17.73 / 19.00 | Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2).",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[29].effect",
+   "quote": "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114) | 17.73 / 19.00 | Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2).",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[30].stats",
+   "quote": "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[31].stats",
+   "quote": "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[31].effect",
+   "quote": "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[32].stats",
+   "quote": "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114) | 34.85 / 42.87 | Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2).",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[32].effect",
+   "quote": "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114) | 34.85 / 42.87 | Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2).",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[33].stats",
+   "quote": "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[34].stats",
+   "quote": "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[34].effect",
+   "quote": "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[35].stats",
+   "quote": "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114) | 34.85 / 42.87 | Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2).",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[35].effect",
+   "quote": "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114) | 34.85 / 42.87 | Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2).",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[36].stats",
+   "quote": "AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[37].stats",
+   "quote": "AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[37].effect",
+   "quote": "AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[38].stats",
+   "quote": "AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[39].stats",
+   "quote": "AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[39].effect",
+   "quote": "AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[40].stats",
+   "quote": "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6).",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[41].stats",
+   "quote": "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6).",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[41].effect",
+   "quote": "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6).",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[42].stats",
+   "quote": "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6).",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[43].stats",
+   "quote": "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6).",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[43].effect",
+   "quote": "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6).",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[44].stats",
+   "quote": "Dynamics show persistent complexity accumulation: AF repos increase +20.7%at 𝑡=0and reach ∼ + 49%by 𝑡=5",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[45].stats",
+   "quote": "Dynamics show persistent complexity accumulation: AF repos increase +20.7%at 𝑡=0and reach ∼ + 49%by 𝑡=5",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[45].effect",
+   "quote": "Dynamics show persistent complexity accumulation: AF repos increase +20.7%at 𝑡=0and reach ∼ + 49%by 𝑡=5",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[46].stats",
+   "quote": "Dynamics show persistent complexity accumulation: AF repos increase +20.7%at 𝑡=0and reach ∼ + 49%by 𝑡=5",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[47].stats",
+   "quote": "Dynamics show persistent complexity accumulation: AF repos increase +20.7%at 𝑡=0and reach ∼ + 49%by 𝑡=5",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[47].effect",
+   "quote": "Dynamics show persistent complexity accumulation: AF repos increase +20.7%at 𝑡=0and reach ∼ + 49%by 𝑡=5",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[48].stats",
+   "quote": "IF repositories show substantial and sustained increases (about +22%on average and >+ 30%by 𝑡=6)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[49].stats",
+   "quote": "IF repositories show substantial and sustained increases (about +22%on average and >+ 30%by 𝑡=6)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[49].effect",
+   "quote": "IF repositories show substantial and sustained increases (about +22%on average and >+ 30%by 𝑡=6)",
+   "page": 4,
+   "check": "page"
+  }
+ ],
+ "issues": [
+  {
+   "path": "study.sample_size",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "sample_size = -1 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].arms[0].n_arm",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "n_arm = 679 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].arms[1].n_arm",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "n_arm = 518 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[0].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 606 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[1].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 401 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[1].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15664 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[2].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 401 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[2].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15664 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[3].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 73 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[4].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 117 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[4].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 3572 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[5].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 117 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[5].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 3572 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[6].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 606 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[7].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 401 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[7].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15664 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[8].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 401 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[8].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15664 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[9].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 73 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[10].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 117 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[10].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 3572 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[11].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 117 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[11].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 3572 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[12].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 606 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[13].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 401 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[13].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15664 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[14].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 401 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[14].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15664 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[15].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 73 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[16].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 117 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[16].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 3572 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[17].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 117 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[17].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 3572 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[18].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 606 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[19].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 401 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[19].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15664 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[20].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 401 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[20].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15664 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[21].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 73 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[22].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 117 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[22].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 3572 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[23].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 117 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[23].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 3572 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[24].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 606 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[25].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 401 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[25].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15664 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[26].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 401 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[26].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15664 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[27].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 73 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[28].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 117 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[28].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 3572 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[29].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 117 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[29].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 3572 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[30].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 606 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[31].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 401 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[31].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15664 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[32].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 401 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[32].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15664 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[33].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 73 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[34].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 117 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[34].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 3572 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[35].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 117 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[35].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 3572 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[36].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 606 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[37].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 401 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[37].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15664 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[38].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 606 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[39].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 401 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[39].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15664 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[40].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 73 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[41].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 117 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[41].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 3572 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[42].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 73 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[43].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 117 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[43].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 3572 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[44].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 606 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[45].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 401 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[45].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15664 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[46].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 606 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[47].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 401 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[47].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 15664 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[48].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 73 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[49].stats:n",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n = 117 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[49].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 3572 is on the cited page but not in the quote"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E1_beta]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 2, row 0, column 1): E1_beta, E9_beta"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E1_pct]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 2, row 0, column 3): E1_pct, E9_pct"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E17_beta]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 2, row 1, column 1): E17_beta, E25_beta"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E17_pct]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 2, row 1, column 3): E17_pct, E25_pct"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E33_beta]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 2, row 2, column 1): E33_beta, E41_beta"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E33_pct]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 2, row 2, column 3): E33_pct, E41_pct"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E49_beta]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 2, row 3, column 1): E49_beta, E57_beta"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E49_pct]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 2, row 3, column 3): E49_pct, E57_pct"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E65_beta]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 2, row 4, column 1): E65_beta, E73_beta"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E65_pct]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 2, row 4, column 3): E65_pct, E73_pct"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E81_beta]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 2, row 5, column 1): E81_beta, E89_beta"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E81_pct]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 2, row 5, column 3): E81_pct, E89_pct"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E49_beta]",
+   "code": "stars_se_inconsistent",
+   "message": "*** (p < 0.01, the usual convention) but effect/se implies p between 0.122 and 0.145"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E2_text]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E18_text]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E16_text]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E32_text]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E82_text]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E87_text]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E64_text]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "path": "estimates[0]",
+   "code": "cell_text_mismatch",
+   "severity": "warn",
+   "message": "cell_as_printed '0.309 ***/0.030' differs from the transcribed cell '0.309 ∗∗∗/0.030'"
+  },
+  {
+   "path": "estimates[2]",
+   "code": "cell_text_mismatch",
+   "severity": "warn",
+   "message": "cell_as_printed '0.309 ***/0.030' differs from the transcribed cell '0.309 ∗∗∗/0.030'"
+  },
+  {
+   "path": "estimates[4]",
+   "code": "cell_text_mismatch",
+   "severity": "warn",
+   "message": "cell_as_printed '0.569 ***/–0.066' differs from the transcribed cell '0.569 ∗∗∗/–0.066'"
+  },
+  {
+   "path": "estimates[6]",
+   "code": "cell_text_mismatch",
+   "severity": "warn",
+   "message": "cell_as_printed '0.569 ***/–0.066' differs from the transcribed cell '0.569 ∗∗∗/–0.066'"
+  },
+  {
+   "path": "estimates[12]",
+   "code": "cell_text_mismatch",
+   "severity": "warn",
+   "message": "cell_as_printed '0.042/0.201 ***' differs from the transcribed cell '0.042/0.201 ∗∗∗'"
+  },
+  {
+   "path": "estimates[14]",
+   "code": "cell_text_mismatch",
+   "severity": "warn",
+   "message": "cell_as_printed '0.042/0.201 ***' differs from the transcribed cell '0.042/0.201 ∗∗∗'"
+  },
+  {
+   "path": "estimates[16]",
+   "code": "cell_text_mismatch",
+   "severity": "warn",
+   "message": "cell_as_printed '0.163 ***/0.174' differs from the transcribed cell '0.163 ∗∗∗/0.174'"
+  },
+  {
+   "path": "estimates[18]",
+   "code": "cell_text_mismatch",
+   "severity": "warn",
+   "message": "cell_as_printed '0.163 ***/0.174' differs from the transcribed cell '0.163 ∗∗∗/0.174'"
+  },
+  {
+   "path": "estimates[20]",
+   "code": "cell_text_mismatch",
+   "severity": "warn",
+   "message": "cell_as_printed '0.299 ***/0.357**' differs from the transcribed cell '0.299 ∗∗∗/0.357∗∗'"
+  },
+  {
+   "path": "estimates[22]",
+   "code": "cell_text_mismatch",
+   "severity": "warn",
+   "message": "cell_as_printed '0.299 ***/0.357**' differs from the transcribed cell '0.299 ∗∗∗/0.357∗∗'"
+  }
+ ]
+}

@@ -103,3 +103,24 @@ whom), `comparison` (what against what), `direction` (increase, decrease, no_cle
 
 Cost so far: about $100 for the full-text judge on 1,019 papers and about $43 for the 748 records, both through the
 Gemini Batch API.
+
+## What the labour-market page holds back for a check (3 December 2026)
+
+`scripts/dashboard/build_labor_market_data.py` now shows a number only when the text supports it directly, and writes what
+it holds back to `labeling/t3/genai_evidence_review.csv` (rewritten on every build; the last three columns, `decision`,
+`corrected_estimate` and `note`, are the reviewer's):
+
+| Reason | What the page does | Rows |
+|---|---|---|
+| `quote_not_found`: the finding's quote is not found in the paper's text | the finding is left out | 9 |
+| `number_not_in_quote`: the estimate's number is not in the quote (as printed, or as the same value in percent) | the finding is shown with its direction, without the number | 67 |
+
+Of the 432 findings shown, 391 have their quote on the page the record cites (the tile on the page); the other 41 have it
+elsewhere in the paper. The page counts studies everywhere: within a row of a direction chart a study is counted once, by
+the direction of its main findings there, and as mixed when they point different ways. The ranges of printed estimates in
+the hover texts are gone for now: they read "36-67" as 36 and set numbers of different sign conventions and kinds side by
+side; they can come back when a finding carries a parsed value, its kind (an effect, a level, a share) and its sign
+convention, which is a point for the v3 extraction. "Europe" and "European Union" are no longer counted as countries (23).
+
+Authors, publication date and link of the 143 records come from the screening pool, which is not in the repository:
+`python3 scripts/dashboard/t3_paper_meta.py` fills the empty cells of `genai_enriched_papers.csv` where the pool file is.

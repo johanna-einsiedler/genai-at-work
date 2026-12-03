@@ -1,0 +1,1505 @@
+{
+ "tables": [
+  {
+   "id": "Table 1",
+   "page": 9,
+   "caption": "Glossary of Notation",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Symbol",
+      "Meaning / Definition",
+      "Support / Type"
+     ],
+     "rows": [
+      [
+       "en",
+       "Sender’s true expertise (receiver ultimately values this).",
+       "R"
+      ],
+      [
+       "eg",
+       "Sender-specific GAI “boost” to the signal when GAI is available.",
+       "R"
+      ],
+      [
+       "F",
+       "Joint distribution of(e n,e g)(bivariate normal) with means( ¯en, ¯eg), variances(σ 2 n,σ 2 g ), covarianceσ ng.",
+       "distribution"
+      ],
+      [
+       "¯en, ¯eg",
+       "Means of expertise and GAI-boost types.",
+       "R"
+      ],
+      [
+       "σ2 n,σ 2 g",
+       "Variances ofe n ande g.",
+       "R ≥0"
+      ],
+      [
+       "σng",
+       "Covariance between expertise and GAI boost (key parameter).",
+       "R"
+      ],
+      [
+       "a",
+       "Sender’s signaling effort; costa 2/2.",
+       "R"
+      ],
+      [
+       "s",
+       "Signal (pitch quality).",
+       "R"
+      ],
+      [
+       "s=a+e n +Ge g +ϵ",
+       "Signal technology (Eq. 1).",
+       "equation"
+      ],
+      [
+       "G",
+       "Indicator for GAI availability.",
+       "{0,1}"
+      ],
+      [
+       "ϵ",
+       "Noise in the signal;ϵ∼ N(0,σ 2 ϵ ).",
+       "R"
+      ],
+      [
+       "σ2 ϵ",
+       "Variance of noiseϵ.",
+       "R ≥0"
+      ],
+      [
+       "E[en|s,G]",
+       "Receiver’s posterior mean belief about expertise.",
+       "R"
+      ],
+      [
+       "P(s,G) = r·E[e n|s,G]",
+       "Payment to sender.",
+       "R"
+      ],
+      [
+       "r",
+       "Sender’s revenue share.",
+       "R >0"
+      ]
+     ],
+     "markdown": "| Symbol | Meaning / Definition | Support / Type |\n|---|---|---|\n| en | Sender’s true expertise (receiver ultimately values this). | R |\n| eg | Sender-specific GAI “boost” to the signal when GAI is available. | R |\n| F | Joint distribution of(e n,e g)(bivariate normal) with means( ¯en, ¯eg), variances(σ 2 n,σ 2 g ), covarianceσ ng. | distribution |\n| ¯en, ¯eg | Means of expertise and GAI-boost types. | R |\n| σ2 n,σ 2 g | Variances ofe n ande g. | R ≥0 |\n| σng | Covariance between expertise and GAI boost (key parameter). | R |\n| a | Sender’s signaling effort; costa 2/2. | R |\n| s | Signal (pitch quality). | R |\n| s=a+e n +Ge g +ϵ | Signal technology (Eq. 1). | equation |\n| G | Indicator for GAI availability. | {0,1} |\n| ϵ | Noise in the signal;ϵ∼ N(0,σ 2 ϵ ). | R |\n| σ2 ϵ | Variance of noiseϵ. | R ≥0 |\n| E[en|s,G] | Receiver’s posterior mean belief about expertise. | R |\n| P(s,G) = r·E[e n|s,G] | Payment to sender. | R |\n| r | Sender’s revenue share. | R >0 |"
+    }
+   ],
+   "notes": "Notes.This table summarizes notation in the setup of our model. Table A1 in the Appendix expands this table for use in our proofs.",
+   "cells_checked": 10,
+   "cells_found": 10,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 2",
+   "page": 28,
+   "caption": "Summary Statistics by ChatGPT Availability",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "",
+      "With ChatGPT",
+      "No ChatGPT",
+      "Difference"
+     ],
+     "rows": [
+      [
+       "Sender’s True Expertise (0/1)",
+       "0.49",
+       "0.50",
+       "-.0011"
+      ],
+      [
+       "Receiver’s Belief Sender is an Expert (p)",
+       "0.45",
+       "0.45",
+       ".0037"
+      ],
+      [
+       "Variance of Receiver Belief,p·(1−p)",
+       "0.18",
+       "0.17",
+       ".0064***"
+      ],
+      [
+       "Log(Variance of Receiver Belief)",
+       "-1.82",
+       "-1.86",
+       ".043***"
+      ],
+      [
+       "Squared Error: [True Expertise - Receiver Belief]2",
+       "0.31",
+       "0.30",
+       ".003"
+      ],
+      [
+       "Log(Squared Error)",
+       "-1.90",
+       "-1.99",
+       ".092**"
+      ],
+      [
+       "Level of Signal (Rating 1-5 by Receiver)",
+       "2.91",
+       "2.83",
+       ".084***"
+      ],
+      [
+       "Log(Level of Signal, Rating)",
+       "0.96",
+       "0.92",
+       ".044***"
+      ],
+      [
+       "Level of Signal (Natural Language Processing, NLP)",
+       "69.95",
+       "53.04",
+       "17***"
+      ],
+      [
+       "Log(NLP Rating)",
+       "4.23",
+       "3.92",
+       ".32***"
+      ],
+      [
+       "Variance of Rating",
+       "1.45",
+       "1.58",
+       "-.14***"
+      ],
+      [
+       "Log(Variance of Rating)",
+       "-1.07",
+       "-0.53",
+       "-.54***"
+      ],
+      [
+       "Variance of NLP Rating",
+       "134.31",
+       "304.95",
+       "-171***"
+      ],
+      [
+       "Log(Variance of NLP Rating)",
+       "3.51",
+       "4.38",
+       "-.87***"
+      ],
+      [
+       "Receiver Willingness to Pay ($)",
+       "39.37",
+       "37.27",
+       "2.1***"
+      ],
+      [
+       "Receiver Willingness to Pay (1-5 Rating)",
+       "2.47",
+       "2.36",
+       ".1***"
+      ],
+      [
+       "Log(Receiver Willingness to Pay)",
+       "3.39",
+       "3.31",
+       ".079***"
+      ]
+     ],
+     "markdown": "|  | With ChatGPT | No ChatGPT | Difference |\n|---|---|---|---|\n| Sender’s True Expertise (0/1) | 0.49 | 0.50 | -.0011 |\n| Receiver’s Belief Sender is an Expert (p) | 0.45 | 0.45 | .0037 |\n| Variance of Receiver Belief,p·(1−p) | 0.18 | 0.17 | .0064*** |\n| Log(Variance of Receiver Belief) | -1.82 | -1.86 | .043*** |\n| Squared Error: [True Expertise - Receiver Belief]2 | 0.31 | 0.30 | .003 |\n| Log(Squared Error) | -1.90 | -1.99 | .092** |\n| Level of Signal (Rating 1-5 by Receiver) | 2.91 | 2.83 | .084*** |\n| Log(Level of Signal, Rating) | 0.96 | 0.92 | .044*** |\n| Level of Signal (Natural Language Processing, NLP) | 69.95 | 53.04 | 17*** |\n| Log(NLP Rating) | 4.23 | 3.92 | .32*** |\n| Variance of Rating | 1.45 | 1.58 | -.14*** |\n| Log(Variance of Rating) | -1.07 | -0.53 | -.54*** |\n| Variance of NLP Rating | 134.31 | 304.95 | -171*** |\n| Log(Variance of NLP Rating) | 3.51 | 4.38 | -.87*** |\n| Receiver Willingness to Pay ($) | 39.37 | 37.27 | 2.1*** |\n| Receiver Willingness to Pay (1-5 Rating) | 2.47 | 2.36 | .1*** |\n| Log(Receiver Willingness to Pay) | 3.39 | 3.31 | .079*** |"
+    }
+   ],
+   "notes": "Notes: This table contains summary statistics for ChatGPT and non-ChatGPT messages. N=6, 438 total sender×receiver pairs. In 3, 270(50.78%)observations, the sender had ChatGPT available to develop their pitch. The stars are given by the p-values of the t-test of a difference in means with zero. +p<0.1, *p<0.05, **p<0.01, ***p<0.001.",
+   "cells_checked": 56,
+   "cells_found": 56,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 3",
+   "page": 29,
+   "caption": "Confusion Matrix (Full Experiment)",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Predicted Expertise",
+      "[0, 0.2]",
+      "(0.2, 0.4]",
+      "(0.4, 0.6]",
+      "(0.6, 0.8]",
+      "(0.8, 1]",
+      "Total"
+     ],
+     "rows": [
+      [
+       "Actual Expert",
+       "721",
+       "597",
+       "707",
+       "766",
+       "394",
+       "3, 185"
+      ],
+      [
+       "Actual Non-Expert",
+       "926",
+       "648",
+       "651",
+       "688",
+       "340",
+       "3, 253"
+      ],
+      [
+       "Total",
+       "1, 647",
+       "1, 245",
+       "1, 358",
+       "1, 454",
+       "734",
+       "6, 438"
+      ],
+      [
+       "Pearsonχ 2(4) =37.3575,p<0.001",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ],
+     "markdown": "| Predicted Expertise | [0, 0.2] | (0.2, 0.4] | (0.4, 0.6] | (0.6, 0.8] | (0.8, 1] | Total |\n|---|---|---|---|---|---|---|\n| Actual Expert | 721 | 597 | 707 | 766 | 394 | 3, 185 |\n| Actual Non-Expert | 926 | 648 | 651 | 688 | 340 | 3, 253 |\n| Total | 1, 647 | 1, 245 | 1, 358 | 1, 454 | 734 | 6, 438 |\n| Pearsonχ 2(4) =37.3575,p<0.001 |  |  |  |  |  |  |"
+    }
+   ],
+   "notes": "Notes: This table shows a confusion matrix for all predictions made by receivers/screeners in the data. The null hypothesis in theχ 2 test is that the distribution of predicted expertise is statistically independent of the rater’s forecasts.",
+   "cells_checked": 19,
+   "cells_found": 19,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 4",
+   "page": 30,
+   "caption": "Squared Error Contingency Table",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Error2 = (Predicted - Actual Expertise)2",
+      ".01",
+      ".09",
+      ".25",
+      ".49",
+      ".81",
+      "Total"
+     ],
+     "rows": [
+      [
+       "No ChatGPT",
+       "703",
+       "679",
+       "643",
+       "599",
+       "546",
+       "3,170"
+      ],
+      [
+       "ChatGPT",
+       "617",
+       "735",
+       "715",
+       "686",
+       "517",
+       "3,270"
+      ],
+      [
+       "Total",
+       "1,320",
+       "1,414",
+       "1,358",
+       "1,285",
+       "1,063",
+       "6,440"
+      ],
+      [
+       "Pearsonχ 2(4) =16.7709,p=0.002",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ],
+     "markdown": "| Error2 = (Predicted - Actual Expertise)2 | .01 | .09 | .25 | .49 | .81 | Total |\n|---|---|---|---|---|---|---|\n| No ChatGPT | 703 | 679 | 643 | 599 | 546 | 3,170 |\n| ChatGPT | 617 | 735 | 715 | 686 | 517 | 3,270 |\n| Total | 1,320 | 1,414 | 1,358 | 1,285 | 1,063 | 6,440 |\n| Pearsonχ 2(4) =16.7709,p=0.002 |  |  |  |  |  |  |"
+    }
+   ],
+   "notes": "Notes: This is a contingency table expressing raw counts of observations in all categories. We calculate predicted expertise by using the midpoint of all five probability bins [0-.2], [0.2-.4], [.4-.6], [.6-.8] and [.8-1]. The null hypothesis of theχ 2 test is: The distribution of the errors is identical whether ChatGPT is available or not.",
+   "cells_checked": 19,
+   "cells_found": 19,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 5",
+   "page": 30,
+   "caption": "ChatGPT Increases Screening Errors",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "",
+      "(1)",
+      "(2)",
+      "(3)",
+      "(4)",
+      "(5)",
+      "(6)",
+      "(7)",
+      "(8)"
+     ],
+     "rows": [
+      [
+       "ChatGPT",
+       ".0064***",
+       ".0059***",
+       ".043***",
+       ".041***",
+       ".003",
+       ".0011",
+       ".092**",
+       ".077*"
+      ],
+      [
+       "ChatGPT (SE)",
+       "(.0018)",
+       "(.0019)",
+       "(.012)",
+       "(.012)",
+       "(.0067)",
+       "(.0074)",
+       "(.039)",
+       "(.041)"
+      ],
+      [
+       "FEs",
+       "-",
+       "All",
+       "-",
+       "All",
+       "-",
+       "All",
+       "-",
+       "All"
+      ],
+      [
+       "R2",
+       ".0023",
+       ".26",
+       ".0024",
+       ".26",
+       ".000029",
+       ".2",
+       ".0009",
+       ".22"
+      ],
+      [
+       "DV Mean",
+       ".17",
+       ".17",
+       "-1.8",
+       "-1.8",
+       ".31",
+       ".31",
+       "-1.9",
+       "-1.9"
+      ],
+      [
+       "Observations",
+       "6,438",
+       "6,438",
+       "6,438",
+       "6,438",
+       "6,438",
+       "6,438",
+       "6,438",
+       "6,438"
+      ]
+     ],
+     "markdown": "|  | (1) | (2) | (3) | (4) | (5) | (6) | (7) | (8) |\n|---|---|---|---|---|---|---|---|---|\n| ChatGPT | .0064*** | .0059*** | .043*** | .041*** | .003 | .0011 | .092** | .077* |\n| ChatGPT (SE) | (.0018) | (.0019) | (.012) | (.012) | (.0067) | (.0074) | (.039) | (.041) |\n| FEs | - | All | - | All | - | All | - | All |\n| R2 | .0023 | .26 | .0024 | .26 | .000029 | .2 | .0009 | .22 |\n| DV Mean | .17 | .17 | -1.8 | -1.8 | .31 | .31 | -1.9 | -1.9 |\n| Observations | 6,438 | 6,438 | 6,438 | 6,438 | 6,438 | 6,438 | 6,438 | 6,438 |"
+    }
+   ],
+   "notes": "Notes: The table shows results from our regression approach in Equation 3 to study how ChatGPT affects screening errors. As the outcome variable, we use measures of screening errors and regress them on ChatGPT. The columns using all fixed effects are outlined in Equation 3 and include sender, receiver, domain, and order fixed effects. Robust standard errors (in parentheses) are clustered at the receiver level. +p<0.1, *p<0.05, **p<0.01, ***p<0.001.",
+   "cells_checked": 41,
+   "cells_found": 41,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 6",
+   "page": 32,
+   "caption": "Expert Signal Quality is Higher",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "",
+      "(1)",
+      "(2)",
+      "(3)"
+     ],
+     "rows": [
+      [
+       "Expertise",
+       ".16***",
+       ".13***",
+       ".18***"
+      ],
+      [
+       "Expertise (SE)",
+       "(.031)",
+       "(.045)",
+       "(.046)"
+      ],
+      [
+       "FEs",
+       "All",
+       "All",
+       "All"
+      ],
+      [
+       "Senders’ sample",
+       "All",
+       "ChatGPT",
+       "No ChatGPT"
+      ],
+      [
+       "R2",
+       ".37",
+       ".51",
+       ".55"
+      ],
+      [
+       "DV Mean",
+       "2.9",
+       "2.9",
+       "2.8"
+      ],
+      [
+       "Observations",
+       "6,438",
+       "3,239",
+       "3,135"
+      ]
+     ],
+     "markdown": "|  | (1) | (2) | (3) |\n|---|---|---|---|\n| Expertise | .16*** | .13*** | .18*** |\n| Expertise (SE) | (.031) | (.045) | (.046) |\n| FEs | All | All | All |\n| Senders’ sample | All | ChatGPT | No ChatGPT |\n| R2 | .37 | .51 | .55 |\n| DV Mean | 2.9 | 2.9 | 2.8 |\n| Observations | 6,438 | 3,239 | 3,135 |"
+    }
+   ],
+   "notes": "Notes: In this table, we predict the level of the signal using whether senders are experts. Column 1 shows the full sample. Column 2 shows pitches that can use ChatGPT. Column 3 shows pitches that cannot use ChatGPT. Robust standard errors (in parentheses) are clustered at the receiver level. +p<0.1, *p<0.05, **p<0.01, ***p<0.001.",
+   "cells_checked": 16,
+   "cells_found": 16,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 7",
+   "page": 34,
+   "caption": "ChatGPT Increases the Level of the Signal",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "",
+      "(1)",
+      "(2)",
+      "(3)",
+      "(4)",
+      "(5)",
+      "(6)",
+      "(7)",
+      "(8)"
+     ],
+     "rows": [
+      [
+       "ChatGPT",
+       ".084**",
+       ".12***",
+       ".044***",
+       ".056***",
+       "17***",
+       "17***",
+       ".31***",
+       ".32***"
+      ],
+      [
+       "ChatGPT (SE)",
+       "(.034)",
+       "(.031)",
+       "(.014)",
+       "(.014)",
+       "(.41)",
+       "(.34)",
+       "(.0075)",
+       "(.0065)"
+      ],
+      [
+       "FEs",
+       "-",
+       "Full",
+       "-",
+       "Full",
+       "-",
+       "Full",
+       "-",
+       "Full"
+      ],
+      [
+       "R2",
+       ".0012",
+       ".37",
+       ".0018",
+       ".37",
+       ".25",
+       ".7",
+       ".26",
+       ".7"
+      ],
+      [
+       "DV Mean",
+       "2.9",
+       "2.9",
+       ".94",
+       ".94",
+       "62",
+       "62",
+       "4.1",
+       "4.1"
+      ],
+      [
+       "Observations",
+       "6,438",
+       "6,438",
+       "6,438",
+       "6,438",
+       "6,440",
+       "6,440",
+       "6,440",
+       "6,440"
+      ]
+     ],
+     "markdown": "|  | (1) | (2) | (3) | (4) | (5) | (6) | (7) | (8) |\n|---|---|---|---|---|---|---|---|---|\n| ChatGPT | .084** | .12*** | .044*** | .056*** | 17*** | 17*** | .31*** | .32*** |\n| ChatGPT (SE) | (.034) | (.031) | (.014) | (.014) | (.41) | (.34) | (.0075) | (.0065) |\n| FEs | - | Full | - | Full | - | Full | - | Full |\n| R2 | .0012 | .37 | .0018 | .37 | .25 | .7 | .26 | .7 |\n| DV Mean | 2.9 | 2.9 | .94 | .94 | 62 | 62 | 4.1 | 4.1 |\n| Observations | 6,438 | 6,438 | 6,438 | 6,438 | 6,440 | 6,440 | 6,440 | 6,440 |"
+    }
+   ],
+   "notes": "Notes: The table shows results from our regression approach in Equation 3 to study how ChatGPT affects the level of the signal. As the outcome variable, we use the level of the signal (as measured by evaluators’ ratings and NLP) and regress it on ChatGPT. The columns using all fixed effects are outlined in Equation 3 and include sender, receiver, domain, and order fixed effects. Robust standard errors (in parentheses) are clustered at the receiver level. +p<0.1, *p<0.05, **p<0.01, ***p<0.001.",
+   "cells_checked": 41,
+   "cells_found": 41,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 8",
+   "page": 35,
+   "caption": "ChatGPT Lowers Dispersion of Signals",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "",
+      "(1)",
+      "(2)",
+      "(3)",
+      "(4)",
+      "(5)",
+      "(6)",
+      "(7)",
+      "(8)"
+     ],
+     "rows": [
+      [
+       "ChatGPT",
+       "-.14***",
+       "-.13***",
+       "-.54***",
+       "-.56***",
+       "-171***",
+       "-186***",
+       "-.87***",
+       "-.92***"
+      ],
+      [
+       "ChatGPT (SE)",
+       "(.041)",
+       "(.043)",
+       "(.057)",
+       "(.062)",
+       "(16)",
+       "(16)",
+       "(.054)",
+       "(.053)"
+      ],
+      [
+       "FEs",
+       "-",
+       "All",
+       "-",
+       "All",
+       "-",
+       "All",
+       "-",
+       "All"
+      ],
+      [
+       "R2",
+       ".002",
+       ".27",
+       ".015",
+       ".23",
+       ".019",
+       ".51",
+       ".036",
+       ".48"
+      ],
+      [
+       "DV Mean",
+       "1.5",
+       "1.5",
+       "-.8",
+       "-.8",
+       "218",
+       "218",
+       "3.9",
+       "3.9"
+      ],
+      [
+       "Observations",
+       "6,438",
+       "6,438",
+       "6,438",
+       "6,438",
+       "6,440",
+       "6,440",
+       "6,440",
+       "6,440"
+      ]
+     ],
+     "markdown": "|  | (1) | (2) | (3) | (4) | (5) | (6) | (7) | (8) |\n|---|---|---|---|---|---|---|---|---|\n| ChatGPT | -.14*** | -.13*** | -.54*** | -.56*** | -171*** | -186*** | -.87*** | -.92*** |\n| ChatGPT (SE) | (.041) | (.043) | (.057) | (.062) | (16) | (16) | (.054) | (.053) |\n| FEs | - | All | - | All | - | All | - | All |\n| R2 | .002 | .27 | .015 | .23 | .019 | .51 | .036 | .48 |\n| DV Mean | 1.5 | 1.5 | -.8 | -.8 | 218 | 218 | 3.9 | 3.9 |\n| Observations | 6,438 | 6,438 | 6,438 | 6,438 | 6,440 | 6,440 | 6,440 | 6,440 |"
+    }
+   ],
+   "notes": "Notes: The table shows results from our regression approach in Equation 3 to study the dispersion of signals. As the outcome variable, we use the variance of the signal as measured by evaluators’ ratings and NLP and regress it on ChatGPT. The columns using all fixed effects are outlined in Equation 3 and include sender, receiver, domain, and order fixed effects. Robust standard errors (in parentheses) are clustered at the receiver level. +p<0.1, *p<0.05, **p<0.01, ***p<0.001.",
+   "cells_checked": 41,
+   "cells_found": 41,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 9",
+   "page": 36,
+   "caption": "ChatGPT Increases Demand for Costlier Signals",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "",
+      "(1)",
+      "(2)",
+      "(3)",
+      "(4)",
+      "(5)",
+      "(6)",
+      "(7)",
+      "(8)"
+     ],
+     "rows": [
+      [
+       "ChatGPT",
+       "2.1***",
+       "2.4***",
+       ".079***",
+       ".089***",
+       ".1***",
+       ".12***",
+       ".055***",
+       ".061***"
+      ],
+      [
+       "ChatGPT (SE)",
+       "(.73)",
+       "(.62)",
+       "(.022)",
+       "(.019)",
+       "(.036)",
+       "(.031)",
+       "(.016)",
+       "(.014)"
+      ],
+      [
+       "FEs",
+       "-",
+       "All",
+       "-",
+       "All",
+       "-",
+       "All",
+       "-",
+       "All"
+      ],
+      [
+       "R2",
+       ".0016",
+       ".47",
+       ".0023",
+       ".46",
+       ".0016",
+       ".47",
+       ".0022",
+       ".47"
+      ],
+      [
+       "DV Mean",
+       "38",
+       "38",
+       "3.3",
+       "3.3",
+       "2.4",
+       "2.4",
+       ".72",
+       ".72"
+      ],
+      [
+       "Observations",
+       "6,438",
+       "6,438",
+       "6,438",
+       "6,438",
+       "6,438",
+       "6,438",
+       "6,438",
+       "6,438"
+      ]
+     ],
+     "markdown": "|  | (1) | (2) | (3) | (4) | (5) | (6) | (7) | (8) |\n|---|---|---|---|---|---|---|---|---|\n| ChatGPT | 2.1*** | 2.4*** | .079*** | .089*** | .1*** | .12*** | .055*** | .061*** |\n| ChatGPT (SE) | (.73) | (.62) | (.022) | (.019) | (.036) | (.031) | (.016) | (.014) |\n| FEs | - | All | - | All | - | All | - | All |\n| R2 | .0016 | .47 | .0023 | .46 | .0016 | .47 | .0022 | .47 |\n| DV Mean | 38 | 38 | 3.3 | 3.3 | 2.4 | 2.4 | .72 | .72 |\n| Observations | 6,438 | 6,438 | 6,438 | 6,438 | 6,438 | 6,438 | 6,438 | 6,438 |"
+    }
+   ],
+   "notes": "Notes: The table shows results from our regression approach in Equation 3 to study the demand for costlier signals. As the outcome variable, we use receivers’ willingness to pay for costlier signals, which we regress on ChatGPT. The columns using all fixed effects are outlined in Equation 3 and include sender, receiver, domain, and order fixed effects. Robust standard errors (in parentheses) are clustered at the receiver level. +p<0.1, *p<0.05, **p<0.01, ***p<0.001.",
+   "cells_checked": 41,
+   "cells_found": 41,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 10",
+   "page": 40,
+   "caption": "ChatGPT and Non-English-Speaking Sender Contexts",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "",
+      "(1)",
+      "(2)",
+      "(3)",
+      "(4)",
+      "(5)",
+      "(6)",
+      "(7)"
+     ],
+     "rows": [
+      [
+       "ChatGPT",
+       ".17***",
+       ".051***",
+       ".069***",
+       ".34***",
+       "-.6***",
+       "-.96***",
+       ".1***"
+      ],
+      [
+       "ChatGPT (SE)",
+       "(.049)",
+       "(.014)",
+       "(.015)",
+       "(.0075)",
+       "(.07)",
+       "(.062)",
+       "(.022)"
+      ],
+      [
+       "ChatGPT×Non-English",
+       "-.34***",
+       "-.038",
+       "-.048*",
+       "-.092***",
+       ".15",
+       ".14",
+       "-.048"
+      ],
+      [
+       "ChatGPT×Non-English (SE)",
+       "(.096)",
+       "(.027)",
+       "(.028)",
+       "(.012)",
+       "(.13)",
+       "(.12)",
+       "(.04)"
+      ],
+      [
+       "FEs",
+       "All",
+       "All",
+       "All",
+       "All",
+       "All",
+       "All",
+       "All"
+      ],
+      [
+       "R2",
+       ".22",
+       ".26",
+       ".37",
+       ".7",
+       ".23",
+       ".48",
+       ".46"
+      ],
+      [
+       "DV Mean",
+       "-1.9",
+       "-1.8",
+       ".94",
+       "4.1",
+       "-.8",
+       "3.9",
+       "3.3"
+      ],
+      [
+       "Observations",
+       "6,438",
+       "6,438",
+       "6,438",
+       "6,440",
+       "6,438",
+       "6,440",
+       "6,438"
+      ]
+     ],
+     "markdown": "|  | (1) | (2) | (3) | (4) | (5) | (6) | (7) |\n|---|---|---|---|---|---|---|---|\n| ChatGPT | .17*** | .051*** | .069*** | .34*** | -.6*** | -.96*** | .1*** |\n| ChatGPT (SE) | (.049) | (.014) | (.015) | (.0075) | (.07) | (.062) | (.022) |\n| ChatGPT×Non-English | -.34*** | -.038 | -.048* | -.092*** | .15 | .14 | -.048 |\n| ChatGPT×Non-English (SE) | (.096) | (.027) | (.028) | (.012) | (.13) | (.12) | (.04) |\n| FEs | All | All | All | All | All | All | All |\n| R2 | .22 | .26 | .37 | .7 | .23 | .48 | .46 |\n| DV Mean | -1.9 | -1.8 | .94 | 4.1 | -.8 | 3.9 | 3.3 |\n| Observations | 6,438 | 6,438 | 6,438 | 6,440 | 6,438 | 6,440 | 6,438 |"
+    }
+   ],
+   "notes": "Notes: The table shows results from our regression approach in Equation 3, adding an interaction between Non-English-speaking subjects and ChatGPT. We study all of the main dependent variables. The columns using all fixed effects are outlined in Equation 3 and include sender, receiver, domain, and order fixed effects. Robust standard errors (in parentheses) are clustered at the receiver level. +p<0.1, *p<0.05, **p<0.01, ***p<0.001.",
+   "cells_checked": 50,
+   "cells_found": 50,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table A1",
+   "page": 55,
+   "caption": "Expanded Glossary of Notation used in Results/Proofs",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Symbol",
+      "Meaning / Definition",
+      "Support / Type"
+     ],
+     "rows": [
+      [
+       "E[en|s,G]",
+       "Receiver’s posterior mean belief about expertise.",
+       "R"
+      ],
+      [
+       "π(G)",
+       "Weight on the signal in Bayesian updating.",
+       "[0,1]"
+      ],
+      [
+       "P(s,G) =r·E[e n|s,G]",
+       "Payment to sender.",
+       "R"
+      ],
+      [
+       "r",
+       "Sender’s revenue share.",
+       "R >0"
+      ],
+      [
+       "us =P− a2 2",
+       "Sender’s utility.",
+       "R"
+      ],
+      [
+       "fB(b;x,G)",
+       "PDF of receiver beliefsbgiven true expertisex.",
+       "density"
+      ],
+      [
+       "L(x,G)",
+       "Squared-error loss(x−b) 2 averaged over beliefs.",
+       "R ≥0"
+      ],
+      [
+       "ρ(G)",
+       "Correlation betweene n and signal underG.",
+       "[-1,1]"
+      ],
+      [
+       "Ex[L(x,G)]",
+       "Average loss(1−ρ(G) 2)σ2 n.",
+       "R ≥0"
+      ],
+      [
+       "σ−,σ +",
+       "Cutoffs: accuracy improves ifσ ng /∈(σ−,σ +).",
+       "constants"
+      ],
+      [
+       "σS",
+       "Cutoff for mean signal increase (σS <0).",
+       "constant"
+      ],
+      [
+       "Var(s|G)",
+       "Variance of signals in population.",
+       "R ≥0"
+      ],
+      [
+       "Dispersion cond.",
+       "Var(s|1)>Var(s|0)⇐ ⇒σ ng/σ2 g ≥ −1/2.",
+       "condition"
+      ]
+     ],
+     "markdown": "| Symbol | Meaning / Definition | Support / Type |\n|---|---|---|\n| E[en|s,G] | Receiver’s posterior mean belief about expertise. | R |\n| π(G) | Weight on the signal in Bayesian updating. | [0,1] |\n| P(s,G) =r·E[e n|s,G] | Payment to sender. | R |\n| r | Sender’s revenue share. | R >0 |\n| us =P− a2 2 | Sender’s utility. | R |\n| fB(b;x,G) | PDF of receiver beliefsbgiven true expertisex. | density |\n| L(x,G) | Squared-error loss(x−b) 2 averaged over beliefs. | R ≥0 |\n| ρ(G) | Correlation betweene n and signal underG. | [-1,1] |\n| Ex[L(x,G)] | Average loss(1−ρ(G) 2)σ2 n. | R ≥0 |\n| σ−,σ + | Cutoffs: accuracy improves ifσ ng /∈(σ−,σ +). | constants |\n| σS | Cutoff for mean signal increase (σS <0). | constant |\n| Var(s|G) | Variance of signals in population. | R ≥0 |\n| Dispersion cond. | Var(s|1)>Var(s|0)⇐ ⇒σ ng/σ2 g ≥ −1/2. | condition |"
+    }
+   ],
+   "notes": "Notes.This table summarizes notation in the setup of our model. Table 1 in the main text is a similar table about the basic setup.",
+   "cells_checked": 11,
+   "cells_found": 11,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table D1",
+   "page": 78,
+   "caption": "Summary Statistics by Setting",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "",
+      "Startup",
+      "Hiring",
+      "Difference"
+     ],
+     "rows": [
+      [
+       "Sender’s True Expertise (0/1)",
+       "0.49",
+       "0.50",
+       "-.0074"
+      ],
+      [
+       "Receiver’s Belief Sender is an Expert (p)",
+       "0.43",
+       "0.47",
+       "-.033***"
+      ],
+      [
+       "Variance of Receiver Belief,p·(1−p)",
+       "0.17",
+       "0.17",
+       ".00034"
+      ],
+      [
+       "Log(Variance of Receiver Belief)",
+       "-1.84",
+       "-1.84",
+       ".00091"
+      ],
+      [
+       "Squared Error: [True Expertise - Receiver Belief] 2",
+       "0.30",
+       "0.31",
+       "-.01"
+      ],
+      [
+       "Log(Squared Error)",
+       "-1.97",
+       "-1.92",
+       "-.049"
+      ],
+      [
+       "Level of Signal (Rating 1-5 by Receiver)",
+       "2.78",
+       "2.96",
+       "-.19***"
+      ],
+      [
+       "Log(Level of Signal, Rating)",
+       "0.90",
+       "0.98",
+       "-.082***"
+      ],
+      [
+       "Level of Signal (NLP)",
+       "59.76",
+       "63.52",
+       "-3.8***"
+      ],
+      [
+       "Log(NLP Rating)",
+       "4.03",
+       "4.12",
+       "-.089***"
+      ],
+      [
+       "Variance of Rating",
+       "1.55",
+       "1.48",
+       ".07*"
+      ],
+      [
+       "Log(Variance of Rating)",
+       "-0.75",
+       "-0.85",
+       ".098*"
+      ],
+      [
+       "Variance of NLP Rating",
+       "248.48",
+       "187.63",
+       "61***"
+      ],
+      [
+       "Log(Variance of NLP Rating)",
+       "4.05",
+       "3.82",
+       ".23***"
+      ],
+      [
+       "Receiver WTP",
+       "38.60",
+       "38.07",
+       ".53"
+      ],
+      [
+       "Receiver WTP (1-5 Rating)",
+       "2.43",
+       "2.40",
+       ".027"
+      ],
+      [
+       "Log(Receiver WTP)",
+       "3.36",
+       "3.34",
+       ".014"
+      ]
+     ],
+     "markdown": "|  | Startup | Hiring | Difference |\n|---|---|---|---|\n| Sender’s True Expertise (0/1) | 0.49 | 0.50 | -.0074 |\n| Receiver’s Belief Sender is an Expert (p) | 0.43 | 0.47 | -.033*** |\n| Variance of Receiver Belief,p·(1−p) | 0.17 | 0.17 | .00034 |\n| Log(Variance of Receiver Belief) | -1.84 | -1.84 | .00091 |\n| Squared Error: [True Expertise - Receiver Belief] 2 | 0.30 | 0.31 | -.01 |\n| Log(Squared Error) | -1.97 | -1.92 | -.049 |\n| Level of Signal (Rating 1-5 by Receiver) | 2.78 | 2.96 | -.19*** |\n| Log(Level of Signal, Rating) | 0.90 | 0.98 | -.082*** |\n| Level of Signal (NLP) | 59.76 | 63.52 | -3.8*** |\n| Log(NLP Rating) | 4.03 | 4.12 | -.089*** |\n| Variance of Rating | 1.55 | 1.48 | .07* |\n| Log(Variance of Rating) | -0.75 | -0.85 | .098* |\n| Variance of NLP Rating | 248.48 | 187.63 | 61*** |\n| Log(Variance of NLP Rating) | 4.05 | 3.82 | .23*** |\n| Receiver WTP | 38.60 | 38.07 | .53 |\n| Receiver WTP (1-5 Rating) | 2.43 | 2.40 | .027 |\n| Log(Receiver WTP) | 3.36 | 3.34 | .014 |"
+    }
+   ],
+   "notes": "Notes: This table contains summary statistics for our hiring and entrepreneurship settings. The average dependent variables are similar across the two settings. +p<0.1, *p<0.05, **p<0.01, ***p<0.001",
+   "cells_checked": 56,
+   "cells_found": 56,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table D2",
+   "page": 79,
+   "caption": "Effect Differences by Setting",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "",
+      "(1)",
+      "(2)",
+      "(3)",
+      "(4)",
+      "(5)",
+      "(6)"
+     ],
+     "rows": [
+      [
+       "ChatGPT",
+       "-.0087",
+       ".003",
+       ".086*",
+       "12***",
+       "-.12*",
+       "-165***"
+      ],
+      [
+       "ChatGPT (SE)",
+       "(.01)",
+       "(.0028)",
+       "(.045)",
+       "(.36)",
+       "(.063)",
+       "(16)"
+      ],
+      [
+       "ChatGPT×Startup",
+       ".019",
+       ".0058",
+       ".06",
+       "9.2***",
+       "-.019",
+       "-42"
+      ],
+      [
+       "ChatGPT×Startup (SE)",
+       "(.015)",
+       "(.0037)",
+       "(.063)",
+       "(.59)",
+       "(.085)",
+       "(31)"
+      ],
+      [
+       "FEs",
+       "All",
+       "All",
+       "All",
+       "All",
+       "All",
+       "All"
+      ],
+      [
+       "R2",
+       ".2",
+       ".26",
+       ".37",
+       ".72",
+       ".27",
+       ".51"
+      ],
+      [
+       "DV Mean",
+       ".31",
+       ".17",
+       "2.9",
+       "62",
+       "1.5",
+       "218"
+      ],
+      [
+       "Observations",
+       "6,438",
+       "6,438",
+       "6,438",
+       "6,440",
+       "6,438",
+       "6,440"
+      ]
+     ],
+     "markdown": "|  | (1) | (2) | (3) | (4) | (5) | (6) |\n|---|---|---|---|---|---|---|\n| ChatGPT | -.0087 | .003 | .086* | 12*** | -.12* | -165*** |\n| ChatGPT (SE) | (.01) | (.0028) | (.045) | (.36) | (.063) | (16) |\n| ChatGPT×Startup | .019 | .0058 | .06 | 9.2*** | -.019 | -42 |\n| ChatGPT×Startup (SE) | (.015) | (.0037) | (.063) | (.59) | (.085) | (31) |\n| FEs | All | All | All | All | All | All |\n| R2 | .2 | .26 | .37 | .72 | .27 | .51 |\n| DV Mean | .31 | .17 | 2.9 | 62 | 1.5 | 218 |\n| Observations | 6,438 | 6,438 | 6,438 | 6,440 | 6,438 | 6,440 |"
+    }
+   ],
+   "notes": "Notes: This table shows differences in the main dependent variables by whether the task is in the entrepreneurship (Startup=1) or hiring (Startup=0) settings. The columns include sender, receiver, domain, and order fixed effects. Robust standard errors (in parentheses) are clustered at the receiver level. +p<0.1, *p<0.05, **p<0.01, ***p<0.001",
+   "cells_checked": 43,
+   "cells_found": 43,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table D3",
+   "page": 79,
+   "caption": "Absolute Error Contingency Table",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Abs(Error) =|Predicted - Actual Expertise|",
+      ".1",
+      ".3",
+      ".5",
+      ".7",
+      ".9",
+      "Total"
+     ],
+     "rows": [
+      [
+       "No ChatGPT",
+       "703",
+       "679",
+       "643",
+       "599",
+       "546",
+       "3,170"
+      ],
+      [
+       "ChatGPT",
+       "617",
+       "735",
+       "715",
+       "686",
+       "515",
+       "3,268"
+      ],
+      [
+       "Total",
+       "1,320",
+       "1,414",
+       "1,358",
+       "1,285",
+       "1,061",
+       "6,438"
+      ],
+      [
+       "Pearsonχ 2(4) =16.9464,p=0.002",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ],
+     "markdown": "| Abs(Error) =|Predicted - Actual Expertise| | .1 | .3 | .5 | .7 | .9 | Total |\n|---|---|---|---|---|---|---|\n| No ChatGPT | 703 | 679 | 643 | 599 | 546 | 3,170 |\n| ChatGPT | 617 | 735 | 715 | 686 | 515 | 3,268 |\n| Total | 1,320 | 1,414 | 1,358 | 1,285 | 1,061 | 6,438 |\n| Pearsonχ 2(4) =16.9464,p=0.002 |  |  |  |  |  |  |"
+    }
+   ],
+   "notes": "Notes: This is a contingency table expressing raw counts of observations in all categories. We examine ChatGPT×squared error. We calculate predicted expertise by using the midpoint of all five probability bins [0-.2], [0.2-.4], [.4-.6], [.6-.8] and [.8-1]. The null hypothesis of theχ 2 test is: The distribution of the error categories is the same whether ChatGPT=0 or ChatGPT=1 (in other words, ChatGPT is statistically independent of error).",
+   "cells_checked": 19,
+   "cells_found": 19,
+   "check": "table_cells"
+  }
+ ],
+ "figures": [
+  {
+   "id": "Figure 1",
+   "page": 13,
+   "caption": "Information Loss Under GAI",
+   "numbers": [],
+   "note": "This figure plots the expected squared error loss under GAI (derived in Lemma A2) as a function of different covariance parametersσ ng. GAI makes receivers’ inferences more accurate when the covariance between expertise and GAI is extreme. To visualize a specific relationship in this plot, we set variances equal to one, except the variance of GAI boost, which is set to two.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 2",
+   "page": 39,
+   "caption": "Covariance Estimates",
+   "numbers": [],
+   "note": "This figure shows 90% and 95% confidence intervals for our covariance estimates across the three populations we study.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure A1",
+   "page": 60,
+   "caption": "Loss for different covariance values between expertise and GAI boost.",
+   "numbers": [],
+   "note": "Loss for different covariance values between expertise and GAI boost. All other noise parameters are normalized to one, and the mean expertise is set to 0.5. For example, when the covariance between expertise and GAI boost is negative (set to−0.9 in the figure), the loss of screening extreme types is larger than when the covariance is positive (0.9); but the loss is smaller when screening intermediate types. Another observation is that GAI does not necessarily make screening less accurate. For example, GAI dominates no GAI when the covariance between GAI boost and expertise is positive.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure A2",
+   "page": 68,
+   "caption": "Accuracy Loss and Covariance, 1,319 randomly drawn distributions",
+   "numbers": [],
+   "note": "",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure A3",
+   "page": 69,
+   "caption": "Accuracy Loss and Covariance, 128,401 randomly drawn distributions",
+   "numbers": [],
+   "note": "",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure C4",
+   "page": 73,
+   "caption": "Experiment layout",
+   "numbers": [],
+   "note": "",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure C5",
+   "page": 73,
+   "caption": "Receiver Pitch Randomization: First 4 Assignments",
+   "numbers": [],
+   "note": "Notes: This figure shows how receivers are assigned their eight different senders’ pitches to review. This diagram shows the first four assignments, and the remaining four continue the binary tree pattern above, with ap=1/2 split between ChatGPT and No-ChatGPT after each assignment to a sender.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  }
+ ],
+ "text_numbers": [
+  {
+   "page": 3,
+   "quote": "On average, candidates’ access to GAI causes information losses equivalent to a 4-9% increase in screening errors (the difference between predicted and actual expertise).",
+   "about": "Information loss from GAI on screening errors.",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "We find that when candidates can use GAI for their pitch text, evaluators increase their demand for other signals to evaluate candidates (e.g., background investigations or market research) that are costlier than text by about 6-9%.",
+   "about": "Increase in demand for costlier signals.",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "Over the whole population, we find the covariance between the candidate’s signal boost and expertise to be slightly negative (−0.012,p=0.072), implying that GAI helps low-quality candidates in our setting slightly more than high-quality ones, on average.",
+   "about": "Covariance between candidate's signal boost and expertise.",
+   "check": "page"
+  },
+  {
+   "page": 13,
+   "quote": "The program then had 3,000 subjects blindly evaluate the professional’s and novice’s artwork, both with and without GAI.",
+   "about": "Number of subjects evaluating artwork.",
+   "check": "page"
+  },
+  {
+   "page": 18,
+   "quote": "Each receiver evaluated eight randomly assigned pitches, each with a 50 percent probability of being written with access to ChatGPT.",
+   "about": "Receiver pitch evaluation design.",
+   "check": "page"
+  },
+  {
+   "page": 22,
+   "quote": "Both senders and receivers get about $12/hour for completing the tasks.",
+   "about": "Compensation for subjects.",
+   "check": "page"
+  },
+  {
+   "page": 23,
+   "quote": "In total, we have 343 unique senders and 801 unique receivers, about half of each in the entrepreneurship and hiring contexts.",
+   "about": "Sample size of senders and receivers.",
+   "check": "page"
+  },
+  {
+   "page": 23,
+   "quote": "Four receivers bridged the entrepreneurship and hiring domain, so they completed two sets of evaluations. This leaves our final dataset with 6,440 evaluations.",
+   "about": "Total number of evaluations.",
+   "check": "page"
+  },
+  {
+   "page": 23,
+   "quote": "Of our total observations, 3,192 come from the recruitment context, and 3,248 come from the entrepreneurship context.",
+   "about": "Observations split by context.",
+   "check": "page"
+  },
+  {
+   "page": 27,
+   "quote": "When senders can use ChatGPT, screening accuracy is lower by 4-9%.",
+   "about": "Decrease in screening accuracy with ChatGPT.",
+   "check": "page"
+  },
+  {
+   "page": 27,
+   "quote": "The level of the signal (pitch quality) increases by 4% with ChatGPT when measured as the ratings by receivers.",
+   "about": "Increase in signal level with ChatGPT.",
+   "check": "page"
+  },
+  {
+   "page": 27,
+   "quote": "Table 2 shows that ChatGPT lowers the dispersion of the signal by 54% when using the ratings by receivers and 87% when using the NLP score.",
+   "about": "Decrease in signal dispersion with ChatGPT.",
+   "check": "page"
+  },
+  {
+   "page": 28,
+   "quote": "Finally, we find that receivers are willing to pay 8% more on average for additional information in the ChatGPT condition than in the control.",
+   "about": "Increase in willingness to pay for additional information.",
+   "check": "page"
+  },
+  {
+   "page": 31,
+   "quote": "Specifically, when senders can use ChatGPT, on average, receivers think the senders have a 45% chance of being an expert.",
+   "about": "Receiver's belief of sender expertise under ChatGPT.",
+   "check": "page"
+  },
+  {
+   "page": 31,
+   "quote": "In both conditions, exactly 50% of senders are “experts.” Errors increase under ChatGPT because the receivers label expertise incorrectly (within the same overall amount of expertise).",
+   "about": "True proportion of experts.",
+   "check": "page"
+  },
+  {
+   "page": 33,
+   "quote": "The results show that ChatGPT increases the level of the signal by 4-6% when using the evaluators’ rating as the measure of level (columns 1–4).",
+   "about": "Increase in signal level using evaluator ratings.",
+   "check": "page"
+  },
+  {
+   "page": 33,
+   "quote": "When using the NLP-created measure (columns 5–8), we find larger percentage effects of around +32%.",
+   "about": "Increase in signal level using NLP measure.",
+   "check": "page"
+  },
+  {
+   "page": 33,
+   "quote": "The base rate in the non-ChatGPT control group is 53 (a Flesch-Kinkaid Score of 47), which corresponds to the reading level of a high-school senior.",
+   "about": "Base rate of NLP signal level.",
+   "check": "page"
+  },
+  {
+   "page": 35,
+   "quote": "Using the receivers’ rating of signals, the variance decreases by about 9%.",
+   "about": "Decrease in signal variance using receiver ratings.",
+   "check": "page"
+  },
+  {
+   "page": 36,
+   "quote": "We find that receivers increase their willingness to pay by about 6-9% when senders can use ChatGPT regardless of the specification.",
+   "about": "Increase in demand for costlier signals.",
+   "check": "page"
+  },
+  {
+   "page": 36,
+   "quote": "For example, from columns 1 and 2, this translates into an additional $2.10–$2.40 per pitch.",
+   "about": "Additional willingness to pay per pitch.",
+   "check": "page"
+  },
+  {
+   "page": 37,
+   "quote": "Applying our strategy for estimatingσ ng, as outlined in Appendix B, reveals a negative covariance—with a point estimate of−0.012 and a bootstrapped standard error of 0.0066.",
+   "about": "Estimate of covariance between expertise and GAI boost.",
+   "check": "page"
+  },
+  {
+   "page": 38,
+   "quote": "We find that for senders from non-English-speaking countries, 26 σng was +0.056 (positive), with a bootstrapped standard error of 0.013 and ap-value below 0.001 when tested against zero.",
+   "about": "Covariance estimate for senders from non-English-speaking countries.",
+   "check": "page"
+  },
+  {
+   "page": 38,
+   "quote": "By contrast, for senders whodocome from English-speaking countries, we find a more strongly negative estimate ofσ ng: a point estimate of -0.034 with a bootstrapped standard error of 0.0075 and ap-value below 0.001 when tested against zero.",
+   "about": "Covariance estimate for senders from English-speaking countries.",
+   "check": "page"
+  },
+  {
+   "page": 40,
+   "quote": "We also find that expertise increases the ranking of the level of the sender’s signal by 2.8-3.5 percentiles.",
+   "about": "Effect of expertise on signal ranking.",
+   "check": "page"
+  },
+  {
+   "page": 40,
+   "quote": "Experts also have 4.0-4.8 percentiles higher perceived expertise. However, ChatGPT increases the sender’s ranking by only about 2 percentiles and has no effect on perceived expertise.",
+   "about": "Percentile changes due to expertise and ChatGPT.",
+   "check": "near_page"
+  },
+  {
+   "page": 41,
+   "quote": "When we implement this design empirically, we can quantify both the degree of information loss (of 4-9%) and the magnitude of the parameters generating that change (a negativeσ ng =−0.012).",
+   "about": "Degree of information loss and covariance estimate.",
+   "check": "page"
+  },
+  {
+   "page": 89,
+   "quote": "On average, 9 percent of the pitches exhibit a subject change with ChatGPT.",
+   "about": "Percent of pitches changing subject with ChatGPT.",
+   "check": "page"
+  }
+ ]
+}

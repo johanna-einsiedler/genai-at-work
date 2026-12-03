@@ -1,0 +1,631 @@
+{
+ "tasks": [
+  {
+   "quote": "They were asked to write a 200–250 word argumentative essay on whether human happiness depends more on individual achievement or on meaningful relationships with others.",
+   "page": 9,
+   "task_id": "T1",
+   "name": "Argumentative Essay",
+   "description": "Participants wrote a short argumentative essay on the topic of human happiness, either after consulting an AI chatbot or independently.",
+   "sample": "Native English speakers living in the US recruited via Prolific",
+   "check": "page"
+  },
+  {
+   "quote": "The study was embedded within a larger cross-sectional, representative survey on the attitudes toward and usage of smart products and chatbots",
+   "page": 15,
+   "task_id": "T2",
+   "name": "Self-reported writing and decision-making tasks",
+   "description": "Participants indicated their frequency of chatbot use for their regular writing, decision-making, and problem-solving tasks in a survey.",
+   "sample": "Residents of Switzerland aged 18 and older",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Participants in the ‘no chatbot’ condition proceeded directly to the writing task without any possibility to interact with a chatbot.",
+   "page": 9,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "No Chatbot",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Proceeded directly to the writing task without any AI assistance.",
+   "sample": "Native English speakers living in the US",
+   "n": 104,
+   "n_quote": "The final sample consisted of 200 participants: 104 in the ‘no chatbot’ condition and 96 in the chatbot condition.",
+   "n_page": 10,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Participants in the chatbot condition were informed that for the purpose of the writing task, they should engage in a conversation with an advanced AI chatbot.",
+   "page": 9,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Chatbot",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Engaged in a three-round conversation with an advanced AI chatbot to support their writing process.",
+   "sample": "Native English speakers living in the US",
+   "n": 96,
+   "n_quote": "The final sample consisted of 200 participants: 104 in the ‘no chatbot’ condition and 96 in the chatbot condition.",
+   "n_page": 10,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "participants indicated how often they use chatbots such as ChatGPT, Claude, or Google Gemini for writing tasks",
+   "page": 16,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Lower frequency of chatbot use",
+   "is_reference": true,
+   "control_type": "none",
+   "treatment": "Baseline comparison representing lower self-reported frequency of chatbot use.",
+   "sample": "Residents of Switzerland aged 18 and older",
+   "n": 976,
+   "n_quote": "resulting in a final sample of N = 976.",
+   "n_page": 15,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Participants were also asked to indicate their chatbot usage for decision-making and problem-solving tasks",
+   "page": 16,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Higher frequency of chatbot use",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "A higher self-reported frequency of using chatbots for daily tasks.",
+   "sample": "Residents of Switzerland aged 18 and older",
+   "n": 976,
+   "n_quote": "resulting in a final sample of N = 976.",
+   "n_page": 15,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "After completing the essay, all participants again rated their agreement with statements about their post-task writing self-efficacy",
+   "page": 9,
+   "outcome_id": "O1",
+   "measure": "Post-task writing self-efficacy",
+   "unit": "7-point scale",
+   "direction": "up",
+   "how_measured": "Self-reported rating of confidence in ability to write clearly and effectively.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Thinking about the writing task you just completed, how much do you agree with the following statement about your decision-making and problem-solving ability?",
+   "page": 34,
+   "outcome_id": "O2",
+   "measure": "Post-task decision-making and problem-solving self-efficacy",
+   "unit": "7-point scale",
+   "direction": "up",
+   "how_measured": "Self-reported rating of confidence in decision-making and problem-solving ability.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "outcome attribution, that is, the extent to which participants saw the produced text as",
+   "page": 9,
+   "outcome_id": "O3",
+   "measure": "Outcome attribution (Experiment)",
+   "unit": "7-point scale",
+   "direction": "neutral",
+   "how_measured": "Self-reported rating of whether the produced text was mainly due to their own abilities.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "model_quote": "outcome attribution, that is, the extent to which participants saw the produced text as resulting from their own abilities",
+   "check": "snapped"
+  },
+  {
+   "quote": "The type-token ratio (TTR) served as a measure of lexical diversity",
+   "page": 14,
+   "outcome_id": "O4",
+   "measure": "Lexical diversity (TTR)",
+   "unit": "Ratio",
+   "direction": "up",
+   "how_measured": "Number of unique words divided by the total number of words in each essay.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "type-token ratio",
+   "check": "page"
+  },
+  {
+   "quote": "Word count captured the overall length of each essay.",
+   "page": 14,
+   "outcome_id": "O5",
+   "measure": "Word count",
+   "unit": "Words",
+   "direction": "up",
+   "how_measured": "Count of total words in the completed essay.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "o I think I performed very well in the writing exercise.\no I experienced inspiration during the writing exercise.",
+   "page": 34,
+   "outcome_id": "O6",
+   "measure": "Perceived own performance",
+   "unit": "7-point scale",
+   "direction": "up",
+   "how_measured": "Self-reported rating indicating agreement that the participant performed very well.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "enjoyment of the exercise, perceived own performance, and experienced inspiration during the writing task were measured.",
+   "page": 10,
+   "outcome_id": "O7",
+   "measure": "Inspiration",
+   "unit": "7-point scale",
+   "direction": "up",
+   "how_measured": "Self-reported rating of experiencing inspiration during the writing exercise.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "I felt in control while taking part in the writing exercise.",
+   "page": 34,
+   "outcome_id": "O8",
+   "measure": "Perceived control",
+   "unit": "7-point scale",
+   "direction": "up",
+   "how_measured": "Self-reported rating of feeling in control during the writing task.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "How much do you agree with the following statement about your writing abilities? I am confident in my ability to write clearly and effectively, even if the task is challenging",
+   "page": 16,
+   "outcome_id": "O9",
+   "measure": "Writing self-efficacy",
+   "unit": "7-point scale",
+   "direction": "up",
+   "how_measured": "Self-reported rating of writing self-efficacy in a cross-sectional survey.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "How much do you agree with the following statement about your decision-making and problem-solving ability? I am confident in my ability to solve problems or decide on a given issue",
+   "page": 16,
+   "outcome_id": "O10",
+   "measure": "Decision-making self-efficacy",
+   "unit": "7-point scale",
+   "direction": "up",
+   "how_measured": "Self-reported rating of decision-making and problem-solving self-efficacy in a cross-sectional survey.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "outcome attribution for writing and decision-making, respectively (“The produced text was mainly due to…”; “The produced solution was mainly due to…”)",
+   "page": 16,
+   "outcome_id": "O11",
+   "measure": "Outcome attribution (Writing)",
+   "unit": "7-point scale",
+   "direction": "neutral",
+   "how_measured": "Semantic differential self-report of whether produced texts are mainly due to the chatbot or own abilities.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "assessed the extent to which participants attributed a successfully produced text or solution to the chatbot versus to their own ability.",
+   "page": 16,
+   "outcome_id": "O12",
+   "measure": "Outcome attribution (Decision-making)",
+   "unit": "7-point scale",
+   "direction": "neutral",
+   "how_measured": "Semantic differential self-report of whether produced solutions are mainly due to the chatbot or own abilities.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Controlling for baseline self-efficacy and the other covariates, chatbot use significantly predicted post-task self-efficacy",
+   "page": 11,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 5",
+    "Figure 1"
+   ],
+   "statement": "In T1, T1-A versus T1-C on Post-task writing self-efficacy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Controlling for covariates, condition significantly predicted post-task decision-making self-efficacy",
+   "page": 12,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1-A versus T1-C on Post-task decision-making and problem-solving self-efficacy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Chatbot use significantly predicted outcome attribution (b = −0.56, SE = 0.16, t = −3.39, p < .001)",
+   "page": 13,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T1, T1-A versus T1-C on Outcome attribution (Experiment), for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Lexical diversity did not differ significantly between conditions, t(198) = 0.42, p = .676, d = −0.06.",
+   "page": 14,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T1, T1-A versus T1-C on Lexical diversity (TTR), for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Word count also did not differ significantly between conditions, W = 4508.5, p = .238",
+   "page": 14,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T1, T1-A versus T1-C on Word count, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Perceived own performance did not differ significantly between conditions, W = 5191.0, p = .615",
+   "page": 14,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In T1, T1-A versus T1-C on Perceived own performance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Likewise, inspiration during the writing task also did not differ significantly between conditions",
+   "page": 14,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In T1, T1-A versus T1-C on Inspiration, for full sample.",
+   "check": "not_found"
+  },
+  {
+   "quote": "Perceived control differed significantly, W = 5700.0, p < .05, with higher perceived control in the ‘no chatbot’ condition",
+   "page": 15,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In T1, T1-A versus T1-C on Perceived control, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "all analyses reported on the full sample were likewise conducted on the subset only including participants answering the attention check correctly",
+   "page": 10,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "participants answering the attention check correctly",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Table 8"
+   ],
+   "statement": "In T1, T1-A versus T1-C on Post-task writing self-efficacy, for participants answering the attention check correctly.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 7 ANCOVA for Post-Task Decision-Making Self-Efficacy (Subset of Data)",
+   "page": 40,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "participants answering the attention check correctly",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T1, T1-A versus T1-C on Post-task decision-making and problem-solving self-efficacy, for participants answering the attention check correctly.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 8 Mediation via Outcome Attribution (Subset of Data",
+   "page": 40,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "participants answering the attention check correctly",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T1, T1-A versus T1-C on Outcome attribution (Experiment), for participants answering the attention check correctly.",
+   "model_quote": "Table 8 Mediation via Outcome Attribution (Subset of Data) Effect Estimate SE t p",
+   "check": "snapped"
+  },
+  {
+   "quote": "Frequency of chatbot use for writing tasks was positively associated with writing self-efficacy",
+   "page": 17,
+   "estimand_id": "E12",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 13"
+   ],
+   "statement": "In T2, T2-A versus T2-C on Writing self-efficacy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Frequency of chatbot use for decision-making tasks was a significant positive predictor of decision-making self-efficacy",
+   "page": 17,
+   "estimand_id": "E13",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 14"
+   ],
+   "statement": "In T2, T2-A versus T2-C on Decision-making self-efficacy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "For writing self-efficacy, chatbot use significantly predicted outcome attribution after controlling for covariates",
+   "page": 18,
+   "estimand_id": "E14",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O11",
+   "subgroup": "participants who reported having already used a chatbot for the respective tasks",
+   "horizon": null,
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 15"
+   ],
+   "statement": "In T2, T2-A versus T2-C on Outcome attribution (Writing), for participants who reported having already used a chatbot for the respective tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "Frequency of chatbot use significantly predicted outcome attribution, b = 0.100, SE = 0.035, t = 2.90, p = .004",
+   "page": 18,
+   "estimand_id": "E15",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O12",
+   "subgroup": "participants who reported having already used a chatbot for the respective tasks",
+   "horizon": null,
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 16"
+   ],
+   "statement": "In T2, T2-A versus T2-C on Outcome attribution (Decision-making), for participants who reported having already used a chatbot for the respective tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "The indirect effect of frequency of chatbot use on writing self-efficacy through outcome attribution was also positive and significant",
+   "page": 18,
+   "estimand_id": "E16",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O9",
+   "subgroup": "participants who reported having already used a chatbot for the respective tasks",
+   "horizon": null,
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 15"
+   ],
+   "statement": "In T2, T2-A versus T2-C on Writing self-efficacy, for participants who reported having already used a chatbot for the respective tasks.",
+   "check": "page"
+  },
+  {
+   "quote": "The indirect effect was positive and significant (a × b = 0.014, BootSE = 0.007, 95% CI [0.003, 0.028]).",
+   "page": 18,
+   "estimand_id": "E17",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "participants who reported having already used a chatbot for the respective tasks",
+   "horizon": null,
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 16"
+   ],
+   "statement": "In T2, T2-A versus T2-C on Decision-making self-efficacy, for participants who reported having already used a chatbot for the respective tasks.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "excluding participants who failed the attention check would have resulted in an underpowered sample",
+   "page": 10,
+   "label": "participants answering the attention check correctly",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Participants who answered the attention check correctly.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Outcome attribution was only assessed for participants who reported having already used a chatbot for the respective tasks",
+   "page": 18,
+   "label": "participants who reported having already used a chatbot for the respective tasks",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Participants who indicated any chatbot use other than 'never' for the given task.",
+   "ordered_by": null,
+   "position": null,
+   "check": "near_page"
+  }
+ ],
+ "horizons": []
+}

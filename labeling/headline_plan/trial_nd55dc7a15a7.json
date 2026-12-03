@@ -1,0 +1,929 @@
+{
+ "record_id": "nd55dc7a15a7",
+ "title": "How AI Helps the Best and Hurts the Rest",
+ "at": "2026-12-03 16:08",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 10908,
+  "output_tokens": 1203,
+  "thinking_tokens": 5879
+ },
+ "cost": 0.1068,
+ "tasks": [
+  {
+   "quote": "We recruited 640 small business owners in Kenya from a range of sectors — including food and beverage, agriculture, and car-wash services — and ran a randomized controlled trial",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Small business management",
+   "description": "Managing a small business in Kenya, with access to an adviser over a six-month period.",
+   "sample": "small business owners in Kenya",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "the control group received an online business training guide instead of AI access.",
+   "page": 2,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control (online business training guide)",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "the control group received an online business training guide instead of AI access.",
+   "sample": "small business owners in Kenya",
+   "n": 320,
+   "n_quote": "We recruited 640 small business owners in Kenya... half of the participants were given access to a GPT-4-powered AI business adviser",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "fragments"
+  },
+  {
+   "quote": "half of the participants were given access to a GPT-4-powered AI business adviser delivered via WhatsApp, the dominant messaging platform in Kenya.",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI adviser via WhatsApp",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "half of the participants were given access to a GPT-4-powered AI business adviser delivered via WhatsApp",
+   "sample": "small business owners in Kenya",
+   "n": 320,
+   "n_quote": "We recruited 640 small business owners in Kenya... half of the participants were given access to a GPT-4-powered AI business adviser",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "fragments"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Having access to generative AI boosted revenues and profits by 15% among business owners who had already been doing well",
+   "page": 2,
+   "outcome_id": "O1",
+   "measure": "revenues",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "tracked sales and profits over time",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": "financial_performance",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We tracked sales and profits over time, comparing entrepreneurs who got the AI assistant against the control group, who did not.",
+   "page": 2,
+   "outcome_id": "O2",
+   "measure": "profits",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "tracked sales and profits over time",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": "financial_performance",
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "On average, the difference between the control group’s and the experimental group’s business performance was close to zero and not statistically significant.",
+   "page": 2,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Small business management, AI adviser via WhatsApp versus Control (online business training guide) on revenues.",
+   "check": "page"
+  },
+  {
+   "quote": "On average, the difference between the control group’s and the experimental group’s business performance was close to zero and not statistically significant.",
+   "page": 2,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Small business management, AI adviser via WhatsApp versus Control (online business training guide) on profits.",
+   "check": "page"
+  },
+  {
+   "quote": "Having access to generative AI boosted revenues and profits by 15% among business owners who had already been doing well",
+   "page": 2,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "top 50% of performance before the experiment",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Small business management, AI adviser via WhatsApp versus Control (online business training guide) on revenues, for top 50% of performance before the experiment.",
+   "check": "page"
+  },
+  {
+   "quote": "Having access to generative AI boosted revenues and profits by 15% among business owners who had already been doing well",
+   "page": 2,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "top 50% of performance before the experiment",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Small business management, AI adviser via WhatsApp versus Control (online business training guide) on profits, for top 50% of performance before the experiment.",
+   "check": "page"
+  },
+  {
+   "quote": "but among those in the bottom 50%, AI use led to a nearly 10% decline in revenues and profits.",
+   "page": 2,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "bottom 50%",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Small business management, AI adviser via WhatsApp versus Control (online business training guide) on revenues, for bottom 50%.",
+   "check": "page"
+  },
+  {
+   "quote": "but among those in the bottom 50%, AI use led to a nearly 10% decline in revenues and profits.",
+   "page": 2,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "bottom 50%",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Small business management, AI adviser via WhatsApp versus Control (online business training guide) on profits, for bottom 50%.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_E3_1",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "This is the only estimate provided in the text for this subgroup's revenues.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 2
+   },
+   "specification": "Difference in revenues for the top 50% of baseline performers",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "15%",
+   "effect_value": 15,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "among business owners who had already been doing well (that is, they were in the top 50% of performance before the experiment)",
+   "placement_page": 2,
+   "quote": "Having access to generative AI boosted revenues and profits by 15% among business owners who had already been doing well (that is, they were in the top 50% of performance before the experiment)",
+   "page": 2,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "est_E4_1",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "This is the only estimate provided in the text for this subgroup's profits.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 2
+   },
+   "specification": "Difference in profits for the top 50% of baseline performers",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "15%",
+   "effect_value": 15,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "among business owners who had already been doing well (that is, they were in the top 50% of performance before the experiment)",
+   "placement_page": 2,
+   "quote": "Having access to generative AI boosted revenues and profits by 15% among business owners who had already been doing well (that is, they were in the top 50% of performance before the experiment)",
+   "page": 2,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "est_E5_1",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "This is the only estimate provided in the text for this subgroup's revenues.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 2
+   },
+   "specification": "Difference in revenues for the bottom 50% of baseline performers",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "nearly 10% decline",
+   "effect_value": -10,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "among those in the bottom 50%",
+   "placement_page": 2,
+   "quote": "but among those in the bottom 50%, AI use led to a nearly 10% decline in revenues and profits.",
+   "page": 2,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "est_E6_1",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "This is the only estimate provided in the text for this subgroup's profits.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 2
+   },
+   "specification": "Difference in profits for the bottom 50% of baseline performers",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "nearly 10% decline",
+   "effect_value": -10,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "among those in the bottom 50%",
+   "placement_page": 2,
+   "quote": "but among those in the bottom 50%, AI use led to a nearly 10% decline in revenues and profits.",
+   "page": 2,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O2"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+   ],
+   "estimates": [
+    "est_E3_1",
+    "est_E4_1",
+    "est_E5_1",
+    "est_E6_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "We recruited 640 small business owners in Kenya from a range of sectors — including food and beverage, agriculture, and car-wash services — and ran a randomized controlled trial from May to November 2023.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control (online business training guide)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "small business owners in Kenya",
+      "n_arm": 320
+     },
+     {
+      "arm_id": "T1",
+      "label": "AI adviser via WhatsApp",
+      "is_reference": false,
+      "ai_model": "OpenAI’s GPT-4",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "small business owners in Kenya",
+      "n_arm": 320
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P3",
+    "page": 2,
+    "text": "10 MIT Sloan Management Review summer 2026 F rontiers individualized mentorship, and in-person networking. However, they are expensive to deliver and difficult to scale. In emerging markets specifically, this constraint is often even tighter: High-quality business support can be scarce, and its cost can be prohibitive relative to organizational resources. A low-cost and always-available AI mentor could potentially deliver, at scale, the type of business guidance that has historically been limited by the availability and cost of human experts. To test whether accessing generative AI can actually help small businesses, we ran a field experiment with hundreds of small business owners in Kenya.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P4",
+    "page": 2,
+    "text": "We randomly gave half of them access to a WhatsApp contact that connected them to a version of OpenAI’s GPT-4 that we had prompted to act as a Kenyan business adviser, and then we tracked business performance over time. The key factor driving either an increase or decrease in profits and revenues? Whether an entrepreneur had the judgment to distinguish good AI advice from bad. Testing AI Advice in the Real World Many previous studies of generative AI have focused on narrow, well-defined tasks, such as drafting emails, developing business strategy, or generating marketing ads.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P5",
+    "page": 2,
+    "text": "For such tasks, the tool’s output can often be used with little modification, allowing even less-skilled users to benefit from AI assistance. Consistent with this idea, studies have found that the workers who were struggling the most before using AI benefited the most from using such tools. Managing a business is not a narrow or well-defined task, though. Entrepreneurs often face vague and ambiguous problems. They do not just need help with writing an email; they need help deciding what problem to tackle, what strategy to pursue, and which advice applies to their specific context and then choosing what to implement under real constraints.",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "resources_context"
+    ],
+    "words": 104
+   },
+   {
+    "chunk": "P6",
+    "page": 2,
+    "text": "On its own, AI does not typically handle those kinds of problems well. When Anthropic gave its Claude Sonnet 3.7 large language model total control of a small vending business in its San Francisco office, the LLM sold items at a loss, gave away free products, and quickly ran the shop into the red. But what happens when, instead of leaving AI to run a business on its own, it advises a human entrepreneur who can then decide when to implement or ignore its ideas? To test how AI impacts a broad task like running a business, we designed a study to evaluate it in the messy reality that entrepreneurs face.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 111
+   },
+   {
+    "chunk": "P7",
+    "page": 2,
+    "text": "We recruited 640 small business owners in Kenya from a range of sectors — including food and beverage, agriculture, and car-wash services — and ran a randomized controlled trial from May to November 2023. Since most of the country’s population communicates via mobile phone, half of the participants were given access to a GPT-4-powered AI business adviser delivered via WhatsApp, the dominant messaging platform in Kenya. Eighty percent had never used ChatGPT or any other generative AI tool. Both groups received brief onboarding training, but the control group received an online business training guide instead of AI access.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "interdependence"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P8",
+    "page": 2,
+    "text": "Business owners in the experimental group could ask any business-related question of their choosing and use the assistant as much or as little as they wanted. We tracked sales and profits over time, comparing entrepreneurs who got the AI assistant against the control group, who did not. On average, the difference between the control group’s and the experimental group’s business performance was close to zero and not statistically significant. But the average for the experimental group masked a striking split: Having access to generative AI boosted revenues and profits by 15% among business owners who had already been doing well (that is, they were in the top 50% of performance before the experiment), but among those in the bottom 50%, AI use led to a nearly 10% decline in revenues and profits.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 132
+   },
+   {
+    "chunk": "P9",
+    "page": 2,
+    "text": "Same Advice, Different Choices Why would a tool capable of producing high-quality business suggestions harm the entrepreneurs it was supposed to help? We found that both high- and low-performing entrepreneurs asked a similar number of questions, asked similar types of questions, and even received similar advice from the AI tool. The difference was in what they chose to act on. In our data, we saw that every entrepreneur, regardless of baseline performance, received generic suggestions like “lower your prices” or “invest in advertising” alongside more tailored, context-specific ideas. Low performers disproportionately acted on the generic advice, cutting prices and increasing spending on advertising.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P10",
+    "page": 2,
+    "text": "These one-size-fits-all moves often eroded margins and raised costs without generating enough new business to offset the costs. High performers, in contrast, used GenAI to discover and implement changes specific to their situation: A cybercafe owner started renting out gaming accessories to customers; a car-wash owner introduced a new in-demand detergent and started selling cold sodas to waiting customers; and another entrepreneur found alternative power sources to withstand electricity blackouts. Both groups had access to the same quality of AI advice. The difference was whether the entrepreneurs had the judgment to sift through AI-generated suggestions, pick the ideas that fit their business, and ignore the rest.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 106
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": false,
+  "pointers": []
+ },
+ "abstract": {
+  "source": "pool",
+  "how": "pdf abstract cut short at line 23 (197 of 504 characters)",
+  "page": 1,
+  "lines": [
+   16,
+   23
+  ],
+  "text": "Can generative AI serve as an on-demand business adviser? A field experiment with hundreds of small business owners in Kenya found that AI access boosted revenues and profits by 15% for high performers — but caused a nearly 10% decline for those who had already been struggling. The culprit: Weaker performers followed generic or misleading AI advice because they lacked the judgment to filter it out. Leaders deploying AI at scale must design their rollouts carefully to avoid widening performance gaps."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Can generative AI serve as an on-demand business adviser?",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "A field experiment with hundreds of small business owners in Kenya found that AI access boosted revenues and profits by 15% for high performers — but caused a nearly 10% decline for those who had already been struggling.",
+   "kind": "result",
+   "numbers": [
+    "15%",
+    "10%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I30",
+     "page": 2,
+     "text": "But the average for the experimental group masked a striking split: Having access to generative AI boosted revenues and profits by 15% among business owners who had already been doing well (that is, they were in the top 50% of performance before the experiment), but among those in the bottom 50%, AI use led to a nearly 10% decline in revenues and profits."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "est_E3_1",
+    "est_E4_1",
+    "est_E5_1",
+    "est_E6_1"
+   ],
+   "coverage": "exact",
+   "why": "15% matches est_E3_1 and est_E4_1; nearly 10% decline matches est_E5_1 and est_E6_1.",
+   "number_checks": [
+    {
+     "number": "15%",
+     "value": 15.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E3_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "10%",
+     "value": 10.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E5_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "15%",
+     "value": 15.0,
+     "from": "I30",
+     "found": "exact",
+     "in": "est_E3_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "50%",
+     "value": 50.0,
+     "from": "I30",
+     "found": "exact",
+     "in": "est_E3_1",
+     "field": "quote"
+    },
+    {
+     "number": "10%",
+     "value": 10.0,
+     "from": "I30",
+     "found": "exact",
+     "in": "est_E5_1",
+     "field": "effect_reported"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "5/5",
+   "flag": null
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "The culprit: Weaker performers followed generic or misleading AI advice because they lacked the judgment to filter it out.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I35",
+     "page": 2,
+     "text": "Low performers disproportionately acted on the generic advice, cutting prices and increasing spending on advertising."
+    },
+    {
+     "id": "I39",
+     "page": 2,
+     "text": "The difference was whether the entrepreneurs had the judgment to sift through AI-generated suggestions, pick the ideas that fit their business, and ignore the rest."
+    },
+    {
+     "id": "I45",
+     "page": 3,
+     "text": "Users with weak judgment can end up following plausible-sounding but misleading advice that leads to worse outcomes."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks outcomes measuring the adoption of advice, judgment, price cuts, or advertising spending.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Leaders deploying AI at scale must design their rollouts carefully to avoid widening performance gaps.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "A2_1",
+   "sentence_id": "A2",
+   "statement": "revenues and profits on the small business management task: higher with AI, by 15%",
+   "unit_id": "U1",
+   "number": "15%",
+   "direction": "better",
+   "subgroup_or_horizon": "high performers",
+   "intro_ids": [
+    "I30",
+    "I69"
+   ],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I30",
+     "page": 2,
+     "text": "But the average for the experimental group masked a striking split: Having access to generative AI boosted revenues and profits by 15% among business owners who had already been doing well (that is, they were in the top 50% of performance before the experiment), but among those in the bottom 50%, AI use led to a nearly 10% decline in revenues and profits."
+    },
+    {
+     "id": "I69",
+     "page": 3,
+     "text": "Our research results suggest that GenAI can inadvertently increase inequality in business performance by helping stronger performers more than others and, potentially, actively harming lower performers."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": [
+    "10%",
+    "15%",
+    "50%"
+   ]
+  },
+  {
+   "id": "A2_2",
+   "sentence_id": "A2",
+   "statement": "revenues and profits on the small business management task: lower with AI, by nearly 10%",
+   "unit_id": "U1",
+   "number": "10%",
+   "direction": "worse",
+   "subgroup_or_horizon": "those who had already been struggling",
+   "intro_ids": [
+    "I30",
+    "I69"
+   ],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I30",
+     "page": 2,
+     "text": "But the average for the experimental group masked a striking split: Having access to generative AI boosted revenues and profits by 15% among business owners who had already been doing well (that is, they were in the top 50% of performance before the experiment), but among those in the bottom 50%, AI use led to a nearly 10% decline in revenues and profits."
+    },
+    {
+     "id": "I69",
+     "page": 3,
+     "text": "Our research results suggest that GenAI can inadvertently increase inequality in business performance by helping stronger performers more than others and, potentially, actively harming lower performers."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": [
+    "10%",
+    "15%",
+    "50%"
+   ]
+  },
+  {
+   "id": "A3_1",
+   "sentence_id": "A3",
+   "statement": "weaker performers followed generic or misleading AI advice because they lacked the judgment to filter it out",
+   "unit_id": null,
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": "weaker performers",
+   "intro_ids": [
+    "I12",
+    "I35",
+    "I39",
+    "I45"
+   ],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I12",
+     "page": 2,
+     "text": "Whether an entrepreneur had the judgment to distinguish good AI advice from bad."
+    },
+    {
+     "id": "I35",
+     "page": 2,
+     "text": "Low performers disproportionately acted on the generic advice, cutting prices and increasing spending on advertising."
+    },
+    {
+     "id": "I39",
+     "page": 2,
+     "text": "The difference was whether the entrepreneurs had the judgment to sift through AI-generated suggestions, pick the ideas that fit their business, and ignore the rest."
+    },
+    {
+     "id": "I45",
+     "page": 3,
+     "text": "Users with weak judgment can end up following plausible-sounding but misleading advice that leads to worse outcomes."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [],
+ "uncovered_units": [],
+ "numeric_claims": [
+  {
+   "claim_id": "A2_1",
+   "number": "15%",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "revenues and profits on the small business management task: higher with AI, by 15%"
+  },
+  {
+   "claim_id": "A2_2",
+   "number": "10%",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "revenues and profits on the small business management task: lower with AI, by nearly 10%"
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "A2_1",
+   "number": "15%",
+   "estimate_ids": [
+    "est_E3_1",
+    "est_E4_1"
+   ],
+   "printed_in": "est_E3_1.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The 15% increase in revenues and profits for the top 50% of performers is printed directly in the effect values.",
+   "unit_id": "U1",
+   "claimed_value": 15.0,
+   "verified": true,
+   "computed": 15.0,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_E3_1",
+     "field": "effect_value",
+     "value": 15,
+     "source": "text",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "claim_id": "A2_2",
+   "number": "10%",
+   "estimate_ids": [
+    "est_E5_1",
+    "est_E6_1"
+   ],
+   "printed_in": null,
+   "formula": "abs(effect)",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "est_E5_1",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The 10% decrease is the absolute value of the negative 10% effect on revenues and profits for the bottom 50% of performers.",
+   "unit_id": "U1",
+   "claimed_value": 10.0,
+   "verified": true,
+   "computed": 10.0,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "est_E5_1",
+     "field": "effect_value",
+     "value": -10,
+     "source": "text",
+     "page": 2
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "A2_1",
+    "A2_2"
+   ],
+   "numeric_claims": [
+    "A2_1",
+    "A2_2"
+   ],
+   "branch": "several numeric claims → most mentioned → tie → tie-break: main-text table first, then the first estimate id",
+   "main": [
+    "est_E3_1"
+   ],
+   "chain": null,
+   "note": "mentions: est_E3_1 ×3, est_E4_1 ×3, est_E5_1 ×3, est_E6_1 ×3"
+  }
+ ]
+}

@@ -15,7 +15,7 @@ function tasksOf(cx, model, tables, taskTypes) {
   const byRid = new Map(model.papers.filter((p) => p.rid).map((p) => [p.rid, p]));
   const types = new Set((taskTypes && taskTypes.task_types) || ["single_task", "bundle", "general_work"]);
   const dropped = model.dropped || {};
-  return cx.tasks.filter((t) => !dropped[t.rid]).map((t) => {
+  return cx.tasks.filter((t) => !dropped[t.rid] && (!model.chosen || model.chosen.has(t.rid))).map((t) => {
     const p = byRid.get(t.rid);
     const tt = taskTypes && taskTypes.tasks ? taskTypes.tasks[`${t.rid}|${t.task}`] : null;
     let label;

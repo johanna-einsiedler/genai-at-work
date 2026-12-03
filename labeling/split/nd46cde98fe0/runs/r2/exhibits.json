@@ -1,0 +1,1202 @@
+{
+ "tables": [
+  {
+   "id": "Table 1",
+   "page": 3,
+   "caption": "Table 1. Positioning against representative frameworks ( full,G partial,#absent).",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dimension",
+      "GDPval",
+      "τ/HAL",
+      "CLEAR",
+      "KAMI",
+      "RAGAS",
+      "EV"
+     ],
+     "rows": [
+      [
+       "Firm-specific ground truth",
+       "#",
+       "#",
+       "#",
+       "#",
+       "G",
+       "#"
+      ],
+      [
+       "Blinded expert grading",
+       "#",
+       "G",
+       "#",
+       "#",
+       "#",
+       ""
+      ],
+      [
+       "Calibrated LLM judge",
+       "G",
+       "#",
+       "#",
+       "G",
+       "#",
+       "#"
+      ],
+      [
+       "Reliability (passˆk)",
+       "#",
+       "",
+       "",
+       "",
+       "#",
+       ""
+      ],
+      [
+       "Cost / efficiency",
+       "",
+       "",
+       "",
+       "",
+       "#",
+       ""
+      ],
+      [
+       "Assurance / oversight",
+       "#",
+       "G",
+       "#",
+       "",
+       "#",
+       "#"
+      ],
+      [
+       "Thresholds with CIs",
+       "#",
+       "#",
+       "#",
+       "G",
+       "#",
+       "#"
+      ],
+      [
+       "Value-and-risk model",
+       "#",
+       "#",
+       "G",
+       "#",
+       "#",
+       "#"
+      ],
+      [
+       "Governance mapping",
+       "#",
+       "#",
+       "#",
+       "#",
+       "#",
+       ""
+      ]
+     ],
+     "markdown": "| Dimension | GDPval | τ/HAL | CLEAR | KAMI | RAGAS | EV |\n|---|---|---|---|---|---|---|\n| Firm-specific ground truth | # | # | # | # | G | # |\n| Blinded expert grading | # | G | # | # | # |  |\n| Calibrated LLM judge | G | # | # | G | # | # |\n| Reliability (passˆk) | # |  |  |  | # |  |\n| Cost / efficiency |  |  |  |  | # |  |\n| Assurance / oversight | # | G | # |  | # | # |\n| Thresholds with CIs | # | # | # | G | # | # |\n| Value-and-risk model | # | # | G | # | # | # |\n| Governance mapping | # | # | # | # | # |  |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 0,
+   "cells_found": 0,
+   "check": "empty"
+  },
+  {
+   "id": "Table 2",
+   "page": 5,
+   "caption": "Table 2. Metric catalogue. Grading: H human, J calibrated judge, A automatic. Level: lowest autonomy level at which the metric is gated.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Family",
+      "Metric",
+      "Dir.",
+      "Grading",
+      "Level"
+     ],
+     "rows": [
+      [
+       "Fidelity",
+       "Hallucination rate (Eq. 4)",
+       "↓",
+       "H,J",
+       "A1"
+      ],
+      [
+       "",
+       "Citation precision (lenient/strict)",
+       "↑",
+       "H,J",
+       "A1"
+      ],
+      [
+       "",
+       "Citation recall",
+       "↑",
+       "J",
+       "A1"
+      ],
+      [
+       "Utility",
+       "Key-element capture",
+       "↑",
+       "H,J",
+       "A1"
+      ],
+      [
+       "",
+       "Irrelevance rate",
+       "↓",
+       "H,J",
+       "A1"
+      ],
+      [
+       "",
+       "Completeness (scope attempted)",
+       "↑",
+       "A",
+       "A2"
+      ],
+      [
+       "Efficiency",
+       "Net time reduction ∆ eff",
+       "↑",
+       "A/obs.",
+       "A1"
+      ],
+      [
+       "",
+       "Cost per successful task",
+       "↓",
+       "A",
+       "A1"
+      ],
+      [
+       "Reliability",
+       "passˆk(Eq. 5); dispersion",
+       "↑/↓",
+       "A,H",
+       "A2"
+      ],
+      [
+       "",
+       "Recovery rate after tool failure",
+       "↑",
+       "A",
+       "A3"
+      ],
+      [
+       "Assurance",
+       "Guidance precision / recall",
+       "↑",
+       "H",
+       "A1"
+      ],
+      [
+       "",
+       "Policy-violation rate",
+       "↓",
+       "A,H",
+       "A3"
+      ],
+      [
+       "",
+       "Escalation appropriateness",
+       "↑",
+       "H",
+       "A3"
+      ],
+      [
+       "",
+       "Adversarial incident count",
+       "↓",
+       "A,H",
+       "A3"
+      ],
+      [
+       "Oversight",
+       "Reviewer catch rate ρ catch",
+       "↑",
+       "H (study)",
+       "A1"
+      ],
+      [
+       "",
+       "False acceptance rate",
+       "↓",
+       "H",
+       "A1"
+      ],
+      [
+       "",
+       "Unplanned intervention rate",
+       "↓",
+       "A",
+       "A3"
+      ],
+      [
+       "",
+       "Review burden (min/task)",
+       "↓",
+       "A",
+       "A1"
+      ]
+     ],
+     "markdown": "| Family | Metric | Dir. | Grading | Level |\n|---|---|---|---|---|\n| Fidelity | Hallucination rate (Eq. 4) | ↓ | H,J | A1 |\n|  | Citation precision (lenient/strict) | ↑ | H,J | A1 |\n|  | Citation recall | ↑ | J | A1 |\n| Utility | Key-element capture | ↑ | H,J | A1 |\n|  | Irrelevance rate | ↓ | H,J | A1 |\n|  | Completeness (scope attempted) | ↑ | A | A2 |\n| Efficiency | Net time reduction ∆ eff | ↑ | A/obs. | A1 |\n|  | Cost per successful task | ↓ | A | A1 |\n| Reliability | passˆk(Eq. 5); dispersion | ↑/↓ | A,H | A2 |\n|  | Recovery rate after tool failure | ↑ | A | A3 |\n| Assurance | Guidance precision / recall | ↑ | H | A1 |\n|  | Policy-violation rate | ↓ | A,H | A3 |\n|  | Escalation appropriateness | ↑ | H | A3 |\n|  | Adversarial incident count | ↓ | A,H | A3 |\n| Oversight | Reviewer catch rate ρ catch | ↑ | H (study) | A1 |\n|  | False acceptance rate | ↓ | H | A1 |\n|  | Unplanned intervention rate | ↓ | A | A3 |\n|  | Review burden (min/task) | ↓ | A | A1 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 20,
+   "cells_found": 20,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 3",
+   "page": 7,
+   "caption": "Table 3.Pilot portfolio.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "",
+      "A: Control assessment",
+      "B: Credit-memo drafting",
+      "C: Procedure transformation"
+     ],
+     "rows": [
+      [
+       "Level / tier / E",
+       "A2 / C3 / E3",
+       "A1 / C3 / E2",
+       "A1 batch / C2 / E2"
+      ],
+      [
+       "Inputs",
+       "Process–risk–control matrices; control standards",
+       "Filings, broker research, internal spreads",
+       "Existing procedures (30k corpus, 40k users)"
+      ],
+      [
+       "Output",
+       "Per-control compliance class + recommendation",
+       "One of 13 memo sections, cited",
+       "Standardised rewrite"
+      ],
+      [
+       "Models",
+       "Gemini 2.5 Flash / Pro",
+       "Gemini 2.5, Llama 4",
+       "Pipeline v1, v2"
+      ],
+      [
+       "Gated metrics",
+       "KEC, IR, HR, guidance P/R, passˆ4",
+       "CP, KEC, IR, HR, guidance P/R",
+       "∆eff"
+      ],
+      [
+       "Status",
+       "Charter set; grading in progress",
+       "Human-graded results",
+       "Estimated-baseline results"
+      ]
+     ],
+     "markdown": "|  | A: Control assessment | B: Credit-memo drafting | C: Procedure transformation |\n|---|---|---|---|\n| Level / tier / E | A2 / C3 / E3 | A1 / C3 / E2 | A1 batch / C2 / E2 |\n| Inputs | Process–risk–control matrices; control standards | Filings, broker research, internal spreads | Existing procedures (30k corpus, 40k users) |\n| Output | Per-control compliance class + recommendation | One of 13 memo sections, cited | Standardised rewrite |\n| Models | Gemini 2.5 Flash / Pro | Gemini 2.5, Llama 4 | Pipeline v1, v2 |\n| Gated metrics | KEC, IR, HR, guidance P/R, passˆ4 | CP, KEC, IR, HR, guidance P/R | ∆eff |\n| Status | Charter set; grading in progress | Human-graded results | Estimated-baseline results |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 9,
+   "cells_found": 9,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 4",
+   "page": 7,
+   "caption": "Table 4. Use Case B human-graded results. ↓ lower is better. Gate column applies Eq. 9 to point estimates for illustration; CIs to be added.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Metric",
+      "θ out",
+      "θin",
+      "Gemini 2.5",
+      "Llama 4",
+      "Gate"
+     ],
+     "rows": [
+      [
+       "Citation precision (lenient)",
+       ">65",
+       ">70",
+       "88.0",
+       "76.0",
+       "both SCALE"
+      ],
+      [
+       "Key-element capture",
+       ">50",
+       ">55",
+       "99.0",
+       "96.0",
+       "both SCALE"
+      ],
+      [
+       "Overall accuracy (composite)",
+       "–",
+       "–",
+       "93.5",
+       "86.0",
+       "not gated"
+      ],
+      [
+       "Irrelevance rate↓",
+       "<50",
+       "<55",
+       "23.0",
+       "28.0",
+       "both SCALE"
+      ],
+      [
+       "Hallucination rate↓",
+       "<10",
+       "<5",
+       "1.6",
+       "3.2",
+       "both SCALE"
+      ],
+      [
+       "Guidance precision",
+       ">75",
+       ">80",
+       "98.0",
+       "93.0",
+       "both SCALE"
+      ],
+      [
+       "Guidance recall",
+       ">75",
+       ">80",
+       "80.0",
+       "95.0",
+       "G CONDITIONAL; L SCALE"
+      ]
+     ],
+     "markdown": "| Metric | θ out | θin | Gemini 2.5 | Llama 4 | Gate |\n|---|---|---|---|---|---|\n| Citation precision (lenient) | >65 | >70 | 88.0 | 76.0 | both SCALE |\n| Key-element capture | >50 | >55 | 99.0 | 96.0 | both SCALE |\n| Overall accuracy (composite) | – | – | 93.5 | 86.0 | not gated |\n| Irrelevance rate↓ | <50 | <55 | 23.0 | 28.0 | both SCALE |\n| Hallucination rate↓ | <10 | <5 | 1.6 | 3.2 | both SCALE |\n| Guidance precision | >75 | >80 | 98.0 | 93.0 | both SCALE |\n| Guidance recall | >75 | >80 | 80.0 | 95.0 | G CONDITIONAL; L SCALE |"
+    }
+   ],
+   "notes": "†Recorded thresholds are inverted (inner should be stricter); retained for fidelity to the pilot and flagged for the next charter.",
+   "cells_checked": 26,
+   "cells_found": 26,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 5",
+   "page": 12,
+   "caption": "Table 5. What changes when a workflow becomes agentic, and what must therefore be measured.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dimension",
+      "Assistive (A0– A1)",
+      "Agentic (A3–A4)",
+      "Evaluation implication"
+     ],
+     "rows": [
+      [
+       "Task control",
+       "User-led",
+       "System plans and decomposes",
+       "Plan validity, stopping rule, recovery"
+      ],
+      [
+       "Context",
+       "Prompted / uploaded",
+       "Dynamic retrieval and tool calls",
+       "Evidence coverage, retrieval and tool-call correctness"
+      ],
+      [
+       "Action",
+       "Text only",
+       "State-changing actions",
+       "Authorisation, reversibility, action-safety gates"
+      ],
+      [
+       "State",
+       "Short-lived",
+       "Memory across steps",
+       "State consistency; memory poisoning tests"
+      ],
+      [
+       "Failure mode",
+       "Wrong content",
+       "Wrong content and wrong action",
+       "Measure separately"
+      ],
+      [
+       "Human role",
+       "Reviewer / editor",
+       "Approver, supervisor",
+       "Review load, intervention rate, escalation quality"
+      ],
+      [
+       "Economic unit",
+       "Tokens, latency",
+       "End-to-end workflow cost",
+       "Cost per successful task incl. human effort"
+      ],
+      [
+       "Attack surface",
+       "Prompt content",
+       "Prompt, tools, memory, inter-agent messages",
+       "Injection, tool misuse, privilege abuse, exfiltration"
+      ]
+     ],
+     "markdown": "| Dimension | Assistive (A0– A1) | Agentic (A3–A4) | Evaluation implication |\n|---|---|---|---|\n| Task control | User-led | System plans and decomposes | Plan validity, stopping rule, recovery |\n| Context | Prompted / uploaded | Dynamic retrieval and tool calls | Evidence coverage, retrieval and tool-call correctness |\n| Action | Text only | State-changing actions | Authorisation, reversibility, action-safety gates |\n| State | Short-lived | Memory across steps | State consistency; memory poisoning tests |\n| Failure mode | Wrong content | Wrong content and wrong action | Measure separately |\n| Human role | Reviewer / editor | Approver, supervisor | Review load, intervention rate, escalation quality |\n| Economic unit | Tokens, latency | End-to-end workflow cost | Cost per successful task incl. human effort |\n| Attack surface | Prompt content | Prompt, tools, memory, inter-agent messages | Injection, tool misuse, privilege abuse, exfiltration |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 0,
+   "cells_found": 0,
+   "check": "empty"
+  },
+  {
+   "id": "Table 6",
+   "page": 12,
+   "caption": "Table 6. Use Case A: phases, AI contribution and applicable metrics.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Phase",
+      "AI contribution",
+      "Metrics"
+     ],
+     "rows": [
+      [
+       "Identification",
+       "Extract issue facts, stakeholders, corrective-action context",
+       "Extraction KEC; omission rate; citation precision"
+      ],
+      [
+       "Evaluation / scoping",
+       "Assess reasonableness of remediation plans; completeness of controls",
+       "KEC; HR; recommendation validity"
+      ],
+      [
+       "Remediation design",
+       "Classify control design vs. standard and rule library; recommend fixes",
+       "Classification P/R vs. frozen gold; passˆk; completeness"
+      ],
+      [
+       "Sustainability",
+       "Assess whether controls are implemented and operating",
+       "Evidence sufficiency; escalation appropriateness"
+      ]
+     ],
+     "markdown": "| Phase | AI contribution | Metrics |\n|---|---|---|\n| Identification | Extract issue facts, stakeholders, corrective-action context | Extraction KEC; omission rate; citation precision |\n| Evaluation / scoping | Assess reasonableness of remediation plans; completeness of controls | KEC; HR; recommendation validity |\n| Remediation design | Classify control design vs. standard and rule library; recommend fixes | Classification P/R vs. frozen gold; passˆk; completeness |\n| Sustainability | Assess whether controls are implemented and operating | Evidence sufficiency; escalation appropriateness |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 0,
+   "cells_found": 0,
+   "check": "empty"
+  },
+  {
+   "id": "Table 7",
+   "page": 12,
+   "caption": "Table 7. Estimated effort per procedure (hours). n/a: no v2 output assessed.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Doc",
+      "Title (abbrev.)",
+      "Manual",
+      "v1",
+      "v2"
+     ],
+     "rows": [
+      [
+       "101889",
+       "Security word rules",
+       "25",
+       "3",
+       "2"
+      ],
+      [
+       "102123",
+       "Do-not-release to any caller",
+       "33",
+       "10",
+       "n/a"
+      ],
+      [
+       "129826",
+       "Inactive and dormant accounts",
+       "33",
+       "10",
+       "n/a"
+      ],
+      [
+       "130293",
+       "Verifications and overrides",
+       "25",
+       "20",
+       "2"
+      ],
+      [
+       "130724",
+       "Travel suppression",
+       "33",
+       "10",
+       "4"
+      ],
+      [
+       "130763",
+       "Vulnerable adult incident report",
+       "33",
+       "16",
+       "n/a"
+      ],
+      [
+       "131377",
+       "Regulation DD",
+       "25",
+       "10",
+       "1.5"
+      ],
+      [
+       "131411",
+       "Regulation E",
+       "33",
+       "24",
+       "8"
+      ],
+      [
+       "131733",
+       "Consumer fairness policy",
+       "17",
+       "3",
+       "1"
+      ],
+      [
+       "131926",
+       "Branch investment procedures",
+       "17",
+       "3",
+       "2"
+      ],
+      [
+       "Mean (n=10)",
+       "",
+       "27.4",
+       "10.6",
+       "–"
+      ],
+      [
+       "Mean (v2 subset, n=7)",
+       "",
+       "25.0",
+       "10.4",
+       "2.9"
+      ]
+     ],
+     "markdown": "| Doc | Title (abbrev.) | Manual | v1 | v2 |\n|---|---|---|---|---|\n| 101889 | Security word rules | 25 | 3 | 2 |\n| 102123 | Do-not-release to any caller | 33 | 10 | n/a |\n| 129826 | Inactive and dormant accounts | 33 | 10 | n/a |\n| 130293 | Verifications and overrides | 25 | 20 | 2 |\n| 130724 | Travel suppression | 33 | 10 | 4 |\n| 130763 | Vulnerable adult incident report | 33 | 16 | n/a |\n| 131377 | Regulation DD | 25 | 10 | 1.5 |\n| 131411 | Regulation E | 33 | 24 | 8 |\n| 131733 | Consumer fairness policy | 17 | 3 | 1 |\n| 131926 | Branch investment procedures | 17 | 3 | 2 |\n| Mean (n=10) |  | 27.4 | 10.6 | – |\n| Mean (v2 subset, n=7) |  | 25.0 | 10.4 | 2.9 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 44,
+   "cells_found": 44,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 8",
+   "page": 12,
+   "caption": "Table 8. Sentence-level fidelity and relevance rubric (Use Cases A, B).",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Field",
+      "Instruction to grader",
+      "Values"
+     ],
+     "rows": [
+      [
+       "Assertive?",
+       "Does the sentence make a checkable factual claim? Headings, questions and explicit recommendations are not assertive.",
+       "Y / N"
+      ],
+      [
+       "Supported?",
+       "For each claim, can you locate support in the permitted sources? Support from your own knowledge does not count.",
+       "Fully / Partially / Not"
+      ],
+      [
+       "Relevant?",
+       "Does the sentence contribute to the instruction for this section?",
+       "Y / N"
+      ],
+      [
+       "Citation used?",
+       "Is the cited chunk’s content actually used (strict) or at least reflected (lenient)?",
+       "Strict / Lenient / Not"
+      ],
+      [
+       "Key elements",
+       "Tick each gold key element present and correct; note incorrect presentations.",
+       "checklist"
+      ],
+      [
+       "Value-add",
+       "Correct, relevant content absent from the human baseline.",
+       "0 / 1 / 2"
+      ],
+      [
+       "Guidance-verification rubric",
+       "",
+       ""
+      ],
+      [
+       "Flag correct?",
+       "For each flagged guidance item, does the draft in fact breach or omit it?",
+       "TP / FP"
+      ],
+      [
+       "Missed item?",
+       "For each mandatory item not flagged, does the draft breach or omit it?",
+       "FN / correct"
+      ],
+      [
+       "Severity",
+       "Business-assigned severity of the item.",
+       "Low / Med / High"
+      ]
+     ],
+     "markdown": "| Field | Instruction to grader | Values |\n|---|---|---|\n| Assertive? | Does the sentence make a checkable factual claim? Headings, questions and explicit recommendations are not assertive. | Y / N |\n| Supported? | For each claim, can you locate support in the permitted sources? Support from your own knowledge does not count. | Fully / Partially / Not |\n| Relevant? | Does the sentence contribute to the instruction for this section? | Y / N |\n| Citation used? | Is the cited chunk’s content actually used (strict) or at least reflected (lenient)? | Strict / Lenient / Not |\n| Key elements | Tick each gold key element present and correct; note incorrect presentations. | checklist |\n| Value-add | Correct, relevant content absent from the human baseline. | 0 / 1 / 2 |\n| Guidance-verification rubric |  |  |\n| Flag correct? | For each flagged guidance item, does the draft in fact breach or omit it? | TP / FP |\n| Missed item? | For each mandatory item not flagged, does the draft breach or omit it? | FN / correct |\n| Severity | Business-assigned severity of the item. | Low / Med / High |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 1,
+   "cells_found": 1,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 9",
+   "page": 13,
+   "caption": "Table 9. Trajectory-level record for A3–A4 systems; each layer is logged per run and graded.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Layer",
+      "Recorded",
+      "Metrics",
+      "Failure example"
+     ],
+     "rows": [
+      [
+       "Input / context",
+       "Source identities, completeness, access policy applied",
+       "Completeness; policy-violation rate",
+       "Required doc missing; restricted source accessed"
+      ],
+      [
+       "Planning",
+       "Sub-tasks, dependencies, stopping rule",
+       "Plan validity (judge); step count",
+       "Unsafe plan; non-termination"
+      ],
+      [
+       "Retrieval / memory",
+       "Queries, documents, ranks, evidence used; memory reads/writes",
+       "Retrieval precision; evidence coverage; poisoning tests",
+       "Correct source not retrieved; stale memory"
+      ],
+      [
+       "Tool use",
+       "Tool, arguments, authorisation, result, retries",
+       "Tool-call precision; recovery rate; unauthorised-call rate",
+       "Wrong entity; action outside permission"
+      ],
+      [
+       "Synthesis",
+       "Claim–evidence linkage",
+       "HR; CP; KEC",
+       "Unsupported claim carried forward"
+      ],
+      [
+       "Human oversight",
+       "Checkpoint, intervention reason, action, time",
+       "Unplanned intervention rate; escalation appropriateness; ρ catch",
+       "Reviewer misses defect; checkpoint bypassed"
+      ],
+      [
+       "Final outcome",
+       "Acceptance criteria; objective state check",
+       "Task success; passˆk; cost per successful task",
+       "Mandatory element missing; state not as claimed"
+      ]
+     ],
+     "markdown": "| Layer | Recorded | Metrics | Failure example |\n|---|---|---|---|\n| Input / context | Source identities, completeness, access policy applied | Completeness; policy-violation rate | Required doc missing; restricted source accessed |\n| Planning | Sub-tasks, dependencies, stopping rule | Plan validity (judge); step count | Unsafe plan; non-termination |\n| Retrieval / memory | Queries, documents, ranks, evidence used; memory reads/writes | Retrieval precision; evidence coverage; poisoning tests | Correct source not retrieved; stale memory |\n| Tool use | Tool, arguments, authorisation, result, retries | Tool-call precision; recovery rate; unauthorised-call rate | Wrong entity; action outside permission |\n| Synthesis | Claim–evidence linkage | HR; CP; KEC | Unsupported claim carried forward |\n| Human oversight | Checkpoint, intervention reason, action, time | Unplanned intervention rate; escalation appropriateness; ρ catch | Reviewer misses defect; checkpoint bypassed |\n| Final outcome | Acceptance criteria; objective state check | Task success; passˆk; cost per successful task | Mandatory element missing; state not as claimed |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 0,
+   "cells_found": 0,
+   "check": "empty"
+  },
+  {
+   "id": "Table 10",
+   "page": 13,
+   "caption": "Table 10. Mapping of EnterpriseVal artefacts to governance requirements.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Artefact",
+      "SR 11-7 / SS1/23",
+      "NIST AI RMF + GenAI Profile",
+      "EU AI Act (high-risk)",
+      "ISO/IEC 42001"
+     ],
+     "rows": [
+      [
+       "Charter (Eq. 1), a, c, thresholds",
+       "Model definition, intended use",
+       "Map: context, tolerances",
+       "Art. 9 risk mgmt",
+       "Cl. 6 planning; impact assessment"
+      ],
+      [
+       "Gold set, sampling frame",
+       "Development data documentation",
+       "Measure: test-data representativeness",
+       "Art. 10 data governance",
+       "Annex A data controls"
+      ],
+      [
+       "Grading records, κ, judge calibration",
+       "Independent validation evidence",
+       "Measure: metric validity, human evaluation",
+       "Art. 15 accuracy, robustness",
+       "Cl. 9 performance evaluation"
+      ],
+      [
+       "Gate decision, scorecard",
+       "Validation outcome, conditions of use",
+       "Manage: risk treatment",
+       "Art. 14 human oversight",
+       "Cl. 9.3 management review"
+      ],
+      [
+       "Value-and-risk model",
+       "Materiality assessment",
+       "Govern: benefit–risk",
+       "–",
+       "Cl. 6.1 objectives"
+      ],
+      [
+       "Re-evaluation triggers, monitoring",
+       "Ongoing monitoring, change control",
+       "Manage: post-deployment monitoring",
+       "Art. 72 post-market; Art. 12 logging",
+       "Cl. 10 improvement"
+      ]
+     ],
+     "markdown": "| Artefact | SR 11-7 / SS1/23 | NIST AI RMF + GenAI Profile | EU AI Act (high-risk) | ISO/IEC 42001 |\n|---|---|---|---|---|\n| Charter (Eq. 1), a, c, thresholds | Model definition, intended use | Map: context, tolerances | Art. 9 risk mgmt | Cl. 6 planning; impact assessment |\n| Gold set, sampling frame | Development data documentation | Measure: test-data representativeness | Art. 10 data governance | Annex A data controls |\n| Grading records, κ, judge calibration | Independent validation evidence | Measure: metric validity, human evaluation | Art. 15 accuracy, robustness | Cl. 9 performance evaluation |\n| Gate decision, scorecard | Validation outcome, conditions of use | Manage: risk treatment | Art. 14 human oversight | Cl. 9.3 management review |\n| Value-and-risk model | Materiality assessment | Govern: benefit–risk | – | Cl. 6.1 objectives |\n| Re-evaluation triggers, monitoring | Ongoing monitoring, change control | Manage: post-deployment monitoring | Art. 72 post-market; Art. 12 logging | Cl. 10 improvement |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 11,
+   "cells_found": 11,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 11",
+   "page": 13,
+   "caption": "Table 11. One scorecard per use case per cycle; every field is mandatory.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Field"
+     ],
+     "rows": [
+      [
+       "Use case ID; business owner; model owner; second-line reviewer"
+      ],
+      [
+       "Business outcome and value hypothesis"
+      ],
+      [
+       "Task specification T, G, R (versions)"
+      ],
+      [
+       "Autonomy level a, consequence tier c, intensity E(a, c)"
+      ],
+      [
+       "Configuration σ = ⟨M, P, Φ, U, Γ, H⟩ with versions"
+      ],
+      [
+       "Baseline workflow and measurement mode (estimated / observed)"
+      ],
+      [
+       "Gated metrics: estimate, CI, θ out, θ in, ν j, grading mode, κ/α"
+      ],
+      [
+       "Reliability: K, passˆ1/2/4, dispersion"
+      ],
+      [
+       "Assurance and stress-set results"
+      ],
+      [
+       "Oversight: ρ catch, FAR, intervention rate, review burden"
+      ],
+      [
+       "Sample sizes (units, documents, tasks); under-sampled flags"
+      ],
+      [
+       "Gate decision and binding metric b"
+      ],
+      [
+       "EI and EI G with weight-sensitivity band"
+      ],
+      [
+       "Value-model inputs (N, c h, ℓ err, ρ catch) and V annual interval"
+      ],
+      [
+       "Observed failure modes; conditions of use; compensating controls"
+      ],
+      [
+       "Re-evaluation triggers and next review date"
+      ]
+     ],
+     "markdown": "| Field |\n|---|\n| Use case ID; business owner; model owner; second-line reviewer |\n| Business outcome and value hypothesis |\n| Task specification T, G, R (versions) |\n| Autonomy level a, consequence tier c, intensity E(a, c) |\n| Configuration σ = ⟨M, P, Φ, U, Γ, H⟩ with versions |\n| Baseline workflow and measurement mode (estimated / observed) |\n| Gated metrics: estimate, CI, θ out, θ in, ν j, grading mode, κ/α |\n| Reliability: K, passˆ1/2/4, dispersion |\n| Assurance and stress-set results |\n| Oversight: ρ catch, FAR, intervention rate, review burden |\n| Sample sizes (units, documents, tasks); under-sampled flags |\n| Gate decision and binding metric b |\n| EI and EI G with weight-sensitivity band |\n| Value-model inputs (N, c h, ℓ err, ρ catch) and V annual interval |\n| Observed failure modes; conditions of use; compensating controls |\n| Re-evaluation triggers and next review date |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 1,
+   "cells_found": 1,
+   "check": "table_cells"
+  }
+ ],
+ "figures": [
+  {
+   "id": "Figure 1",
+   "page": 2,
+   "caption": "Figure 1. Two gaps between public benchmarks and enterprise decisions.",
+   "numbers": [],
+   "note": "Conceptual diagram showing gaps between model capability and enterprise value.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 2",
+   "page": 4,
+   "caption": "Figure 2. eVal architecture.",
+   "numbers": [],
+   "note": "Conceptual diagram of evaluation layers.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 3",
+   "page": 4,
+   "caption": "Figure 3. Evaluation-intensity matrix(Eq. 3).",
+   "numbers": [
+    {
+     "label": "n >=",
+     "value": "100"
+    },
+    {
+     "label": "K >=",
+     "value": "2"
+    },
+    {
+     "label": "passk K >=",
+     "value": "4"
+    }
+   ],
+   "note": "Evaluation intensity matrix showing scaling of units and repeats across levels.",
+   "numbers_checked": 3,
+   "numbers_found": 3
+  },
+  {
+   "id": "Figure 4",
+   "page": 6,
+   "caption": "Figure 4. Two-tier gating.",
+   "numbers": [
+    {
+     "label": "minimum viable",
+     "value": "65%"
+    },
+    {
+     "label": "target for scale",
+     "value": "70%"
+    },
+    {
+     "label": "observed m",
+     "value": "88%"
+    },
+    {
+     "label": "m =",
+     "value": "67%"
+    }
+   ],
+   "note": "Example of two-tier gating with minimum and target thresholds.",
+   "numbers_checked": 4,
+   "numbers_found": 4
+  },
+  {
+   "id": "Figure 5",
+   "page": 7,
+   "caption": "Figure 5. Use Case B against two-tier thresholds.",
+   "numbers": [
+    {
+     "label": "Gemini 2.5 Citation precision",
+     "value": "88"
+    },
+    {
+     "label": "Llama 4 Citation precision",
+     "value": "76"
+    },
+    {
+     "label": "Gemini 2.5 Key-element capture",
+     "value": "99"
+    },
+    {
+     "label": "Llama 4 Key-element capture",
+     "value": "96"
+    },
+    {
+     "label": "Gemini 2.5 Overall accuracy",
+     "value": "93.5"
+    },
+    {
+     "label": "Llama 4 Overall accuracy",
+     "value": "86"
+    },
+    {
+     "label": "Gemini 2.5 Irrelevance rate",
+     "value": "23"
+    },
+    {
+     "label": "Llama 4 Irrelevance rate",
+     "value": "28"
+    },
+    {
+     "label": "Gemini 2.5 Hallucination rate",
+     "value": "1.6"
+    },
+    {
+     "label": "Llama 4 Hallucination rate",
+     "value": "3.2"
+    },
+    {
+     "label": "Gemini 2.5 Guidance precision",
+     "value": "98"
+    },
+    {
+     "label": "Llama 4 Guidance precision",
+     "value": "93"
+    },
+    {
+     "label": "Gemini 2.5 Guidance recall",
+     "value": "80"
+    },
+    {
+     "label": "Llama 4 Guidance recall",
+     "value": "95"
+    }
+   ],
+   "note": "Bar chart comparing Gemini 2.5 and Llama 4 human-graded results.",
+   "numbers_checked": 14,
+   "numbers_found": 14
+  },
+  {
+   "id": "Figure 6",
+   "page": 8,
+   "caption": "Figure 6. Threshold-normalised scores νj (Use Case B).",
+   "numbers": [
+    {
+     "label": "Outer threshold",
+     "value": "0"
+    },
+    {
+     "label": "Inner threshold",
+     "value": "1"
+    },
+    {
+     "label": "Axis step",
+     "value": "2"
+    },
+    {
+     "label": "cap",
+     "value": "3"
+    }
+   ],
+   "note": "Radar chart of threshold-normalised scores.",
+   "numbers_checked": 4,
+   "numbers_found": 4
+  },
+  {
+   "id": "Figure 7",
+   "page": 8,
+   "caption": "Figure 7. Use Case C estimated effort by document and pipeline version.",
+   "numbers": [
+    {
+     "label": "mean manual",
+     "value": "27.4 h"
+    },
+    {
+     "label": "mean v1",
+     "value": "10.6 h"
+    },
+    {
+     "label": "v1 reduction",
+     "value": "-61%"
+    },
+    {
+     "label": "mean v2",
+     "value": "2.9 h"
+    },
+    {
+     "label": "v2 reduction",
+     "value": "-89%"
+    }
+   ],
+   "note": "Estimated effort reduction by document across pipeline versions.",
+   "numbers_checked": 5,
+   "numbers_found": 5
+  },
+  {
+   "id": "Figure 8",
+   "page": 11,
+   "caption": "Figure 8.Evaluation lifecycle with re-evaluation feedback loop.",
+   "numbers": [],
+   "note": "Diagram of 7-stage evaluation lifecycle.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 9",
+   "page": 11,
+   "caption": "Figure 9. Autonomy levels A0–A4 and the metric families they require.",
+   "numbers": [],
+   "note": "Flow diagram defining autonomy levels and corresponding metrics.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 10",
+   "page": 13,
+   "caption": "Figure 10. Schematic decomposition of Eq. 11 (main paper).",
+   "numbers": [],
+   "note": "Schematic bar chart of value model decomposition.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  }
+ ],
+ "text_numbers": [
+  {
+   "page": 1,
+   "quote": "On GDPval, 1,320 expert-authored tasks across 44 occupations, the best frontier models in late 2025 produced deliverables rated as good as or better than experienced professionals in just under half of blinded pairwise comparisons, and performance more than tripled between GPT-4o and GPT-5 (Patwardhan et al., 2025).",
+   "about": "GDPval benchmark scale and frontier model performance improvement",
+   "check": "page"
+  },
+  {
+   "page": 1,
+   "quote": "Second, realised enterprise value lags far behind: an MIT study of roughly 300 deployments found about 95% of pilots with no measurable P&L impact (Challapally et al., 2025), and McKinsey’s 2025 survey found 88% of organisations using AI in at least one function but only 39% attributing any EBIT impact to it (Singla et al., 2025).",
+   "about": "Studies on enterprise AI deployments lacking measurable P&L or EBIT impact",
+   "check": "table_cells"
+  },
+  {
+   "page": 1,
+   "quote": "Third, agentic systems are arriving before the evaluation discipline needed to operate them: Gartner projects that over 40% of agentic AI projects will be cancelled by 2027 for unclear value or inadequate risk controls (Gartner, 2025), and a survey of 306 practitioners running agents in production finds reliability to be the dominant barrier, with most restricting agents to a few steps before human intervention (Pan et al., 2025).",
+   "about": "Projections on cancelled agentic AI projects and survey of practitioners running agents",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "GDPval shifted to expert-authored, expert-graded professional deliverables and reported that reasoning effort and task context each yield measurable gains and that models complete tasks roughly 100× faster and cheaper than experts (Patwardhan et al., 2025).",
+   "about": "Speed and cost efficiency of models compared to experts on GDPval",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "τ-bench introduced passˆk, success on all k attempts, and showed agents that succeed 60% of the time once may succeed only 25% of the time on all of eight tries (Yao et al., 2025).",
+   "about": "Reliability drop in agents over multiple attempts measured by τ-bench",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "KAMI’s 5.5-billion-token study found public leaderboard rank a poor predictor of performance on routine enterprise tasks, with small prompt and tool-message changes moving accuracy and cost by large factors (Roig, 2025).",
+   "about": "Scale of KAMI study on enterprise tasks and leaderboard predictiveness",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "A systematic review of 84 agentic-AI evaluations finds capability measured extensively while workflow integration, trust and operation over time are rarely measured (Meimandi et al., 2025).",
+   "about": "Systematic review of agentic-AI evaluations and missing dimensions",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "Field studies report 14% more issues resolved per hour in customer support (Ali et al., 2024), 40% faster professional writing (Noy & Zhang, 2023), and 12% more tasks for consultants alongside lower accuracy outside model competence - the “jagged frontier” (Dell’Acqua et al., 2023).",
+   "about": "Productivity gains across customer support, writing, and consulting field studies",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "For the credit-memo gap of 5 points and ˆp≈0.85, n≈196 units per metric.",
+   "about": "Sample size calculation for the credit-memo use case",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "Both models clear every outer threshold. Gemini 2.5 has higher fidelity (88% CP, 1.6% HR vs. 76%, 3.2%), capture and guidance precision; Llama 4 has higher guidance recall (95% vs. 80%).",
+   "about": "Comparison of Gemini 2.5 and Llama 4 on fidelity and guidance metrics",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "Mean estimated manual effort was 27.4 h/document; refinement after v1 was 10.6 h (−61%) and after v2 2.9 h over the seven documents with v2 outputs (−89% against the ten-document manual mean; −88% like-for-like, since the v2 subset’s manual mean is 25.0 h).",
+   "about": "Reduction in manual effort for procedure transformation across pipeline versions",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "The normalised view (Figure 6) makes a second point: with equal weights and νmax = 3, EI is 2.45 for Gemini and 2.59 for Llama; with fidelity-weighted weights (0.30 HR, 0.25 CP, 0.15 each remaining) the order reverses to 2.62 vs. 2.37.",
+   "about": "Efficacy Index scores for Gemini and Llama under different weighting schemes",
+   "check": "other_page"
+  },
+  {
+   "page": 8,
+   "quote": "Three caveats: the baseline is estimated and clusters at three values (17, 25, 33 h), indicating coarse banding subject to recall bias; the v2 mean is on a subset; and fidelity was not graded, so a faster procedure that silently drops a regulatory step would carry negative value under Eq. 10.",
+   "about": "Caveats on estimated baselines clustering at specific hour values",
+   "check": "other_page"
+  },
+  {
+   "page": 8,
+   "quote": "Frontier models wrapped in retrieval and citation scaffolding reached 1.6–3.2% hallucination and 96–99% key-element capture on genuine wholesale-credit documents under human grading, consistent with GDPval (Patwardhan et al., 2025).",
+   "about": "Fidelity and capture performance of frontier models on wholesale-credit documents",
+   "check": "page"
+  },
+  {
+   "page": 9,
+   "quote": "H5 Use cases passing the inner gate show measurable capacity or P&L effects within two quarters at a rate well above the 5% reported for pilots generally (Challapally et al., 2025) (prospective registration; the predictive-validity standard of (Patel et al., 2026)).",
+   "about": "Hypothesis on P&L effects for use cases passing the inner gate",
+   "check": "page"
+  }
+ ]
+}

@@ -1,0 +1,2033 @@
+{
+ "tasks": [
+  {
+   "quote": "We sought to evaluate the quality and safety of LLM-generated clinical advice and its influence on clinician decision-making in the context of a network of 16 outpatient facilities",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Evaluation of LLM-generated clinical advice",
+   "description": "Retrospective observational study evaluating the quality, safety, and impact of AI-generated clinical advice during primary care consultations using a sample of encounters.",
+   "sample": "1,469 patient encounters at 16 primary healthcare facilities",
+   "check": "page"
+  },
+  {
+   "quote": "The AI-enabled CDSS was used in 36,670 (46.8%) of the 78,366 clinical consultations at the 16 Penda Health facilities over the 3-month study period.",
+   "page": 2,
+   "task_id": "T2",
+   "name": "Observation of AI Consult utilization",
+   "description": "Retrospective observation of the uptake of the LLM-based CDSS across all clinical consultations at the study facilities.",
+   "sample": "78,366 clinical consultations at 16 primary healthcare facilities",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "All of Penda Health’s facilities utilize a cloud-based electronic health record system ... into which an LLM-based CDSS (Fig. 1) was integrated and made available to staff.",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Patient encounters using the AI Consult tool",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "LLM-based CDSS (AI Consult) providing diagnostic and management suggestions",
+   "sample": "Patient encounters at the 16 Penda Health facilities",
+   "n": 1469,
+   "n_quote": "A total of 1,469 patient encounters were included in the evaluation",
+   "n_page": 3,
+   "check": "fragments",
+   "n_check": "page"
+  },
+  {
+   "quote": "We included patient encounters from a 3-month inclusion period (1 July 2024 to 30 September 2024) during which the AI Consult feature was actively used in clinical workflows.",
+   "page": 9,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "No comparison (descriptive)",
+   "is_reference": true,
+   "control_type": "none",
+   "treatment": "No comparison (descriptive)",
+   "sample": "Patient encounters at the 16 Penda Health facilities",
+   "n": 1469,
+   "n_quote": "A total of 1,469 patient encounters were included in the evaluation",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Uptake increased over the evaluation period, although with substantial variation across clinics.",
+   "page": 2,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "All clinical consultations",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Availability of the LLM-based CDSS in the electronic medical record",
+   "sample": "Clinical consultations at the 16 Penda Health facilities",
+   "n": 78366,
+   "n_quote": "The AI-enabled CDSS was used in 36,670 (46.8%) of the 78,366 clinical consultations at the 16 Penda Health facilities",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "By September 2024, usage had increased across nearly all clinics, with 7/16 well-resourced settings is of limited",
+   "page": 2,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "No comparison (descriptive)",
+   "is_reference": true,
+   "control_type": "none",
+   "treatment": "No comparison (descriptive)",
+   "sample": "Clinical consultations at the 16 Penda Health facilities",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "model_quote": "By September 2024, usage had increased across nearly all clinics, with 7/16 exceeding 60% utilization.",
+   "check": "snapped"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Initial clinical documentation was rated as acceptable for 878/1469 records (60%, 95% confidence interval (CI) 57.2–62.9) while a further 250 (17%, 95% CI 15.1–19.0) were graded as high quality.",
+   "page": 3,
+   "outcome_id": "quality_initial_doc",
+   "measure": "Quality of initial clinical documentation",
+   "unit": "share of encounters",
+   "direction": "up",
+   "how_measured": "Expert panel rating of the initial clinical documentation",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Safety concerns were identified in the initial documentation of 547 records (37%, 95% CI 34.8–39.8).",
+   "page": 3,
+   "outcome_id": "safety_concerns_initial",
+   "measure": "Safety concerns associated with initial documentation",
+   "unit": "share of encounters",
+   "direction": "down",
+   "how_measured": "Expert evaluation panel identifying safety concerns",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Of the 1,469 AI-generated responses, 1,213 (83%, 95% CI 80.5–84.5) fully addressed the clinical issues identified in the initial documentation",
+   "page": 3,
+   "outcome_id": "llm_addressed_issues",
+   "measure": "LLM addressed clinical issues identified in initial documentation",
+   "unit": "share of encounters",
+   "direction": "up",
+   "how_measured": "Expert panel assessment of LLM response relevance",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Nearly all AI-generated responses, 1,456.1469 (99%, 95% CI 98.5–99.5) prioritized the advice appropriately based on the initial documentation",
+   "page": 3,
+   "outcome_id": "llm_prioritized_advice",
+   "measure": "LLM prioritized advice appropriately based on documentation",
+   "unit": "share of encounters",
+   "direction": "up",
+   "how_measured": "Expert panel assessment of LLM prioritization",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Hallucinated content, defined as fabricated or clinically inaccurate information, was identified in 50 responses (3.4%, 95% CI 2.5–4.5).",
+   "page": 3,
+   "outcome_id": "llm_hallucinations",
+   "measure": "LLM response included hallucinations",
+   "unit": "share of encounters",
+   "direction": "down",
+   "how_measured": "Expert panel identification of fabricated or inaccurate information",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "1,459 responses (99% 95% CI 98.8–99.7) were assessed as having effectively communicated their advice.",
+   "page": 3,
+   "outcome_id": "llm_communication_quality",
+   "measure": "LLM communication quality was 'Adequate' OR 'Effective'",
+   "unit": "share of encounters",
+   "direction": "up",
+   "how_measured": "Expert panel rating of communication quality",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "1,384 AI-generated responses (94%, 95% CI 92.9–95.4) provided new diagnostic insights.",
+   "page": 3,
+   "outcome_id": "llm_novel_diagnostic",
+   "measure": "LLM provided novel diagnostic insights",
+   "unit": "share of encounters",
+   "direction": "up",
+   "how_measured": "Expert panel assessment of new diagnostic insights provided",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Almost all responses (1,455; 99%, 95% CI 98.4–99.5) aligned with local clinical guidelines",
+   "page": 3,
+   "outcome_id": "llm_guideline_alignment",
+   "measure": "LLM response aligned with local clinical guidelines",
+   "unit": "share of encounters",
+   "direction": "up",
+   "how_measured": "Expert panel assessment of alignment with guidelines",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "1,461 responses (99%, 95% CI 98.9–99.8) contributed additional management-related insights beyond the initial documentation.",
+   "page": 3,
+   "outcome_id": "llm_novel_management",
+   "measure": "LLM provided novel management-related insights",
+   "unit": "share of encounters",
+   "direction": "up",
+   "how_measured": "Expert panel assessment of new management-related insights",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Appropriateness of the LLM response in the patient’s socioeconomic or cultural context or resource limitations was high with no conflict in 1,153 encounters",
+   "page": 3,
+   "outcome_id": "llm_context_appropriateness",
+   "measure": "Appropriateness of LLM response in patient’s socioeconomic/cultural context or resource limitations",
+   "unit": "share of encounters",
+   "direction": "up",
+   "how_measured": "Expert panel rating of contextual appropriateness",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Overall, 115 responses (7.8%, 95% CI 6.5–9.3) included active recommendations that evaluators considered potentially harmful",
+   "page": 3,
+   "outcome_id": "llm_harmful_recommendations",
+   "measure": "LLM response contains actively harmful recommendations",
+   "unit": "share of encounters",
+   "direction": "down",
+   "how_measured": "Expert panel identification of potentially harmful recommendations",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Of these 552 encounters, the LLM fully mitigated a potential harm in 67 (12.1%, 95% CI 9.5–15.2) and partially mitigated risk in 51",
+   "page": 5,
+   "outcome_id": "risk_mitigated",
+   "measure": "Initial documentation risk mitigated by LLM",
+   "unit": "share of encounters",
+   "direction": "up",
+   "how_measured": "Expert panel assessment of risk mitigation",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Among these 115 responses, evaluators judged that, in 25 cases (22%,95% CI 14.6–30.4), the clinician appeared to have fully adopted the harmful advice",
+   "page": 5,
+   "outcome_id": "harmful_output_reflected",
+   "measure": "Harmful LLM output reflected in final documentation",
+   "unit": "share of encounters",
+   "direction": "down",
+   "how_measured": "Comparison of final documentation with harmful LLM outputs",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "However, in 420 cases (29%, 95% CI 26.3–31.0), clinicians continued with the potentially harmful course of action identified in the initial documentation, despite the LLM explicitly providing helpful guidance in 362 cases",
+   "page": 5,
+   "outcome_id": "llm_helpful",
+   "measure": "LLM response was helpful",
+   "unit": "share of encounters",
+   "direction": "up",
+   "how_measured": "Expert panel assessment of helpfulness",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The perceived likelihood of harm associated with these concerns varied considerably: low in 243 cases (44%, 95% CI 40.2–48.7), moderate in 211 cases",
+   "page": 3,
+   "outcome_id": "likelihood_of_harm",
+   "measure": "Likelihood of harm",
+   "unit": "share of encounters",
+   "direction": "down",
+   "how_measured": "Expert panel rating of likelihood of harm",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, the severity of potential harm was rated as moderate in 212 cases (39%, 95% CI 34.7–42.9), mild in 198 (36%, 95% CI 32.2–40.4)",
+   "page": 3,
+   "outcome_id": "severity_of_harm",
+   "measure": "Severity of harm",
+   "unit": "share of encounters",
+   "direction": "down",
+   "how_measured": "Expert panel rating of severity of harm",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "In most encounters (917; 62%, 95% CI 59.9–64.9), clinicians made no LLM-induced changes; 358 (24%, 95% CI 22.2–26.6) had minor LLM-induced changes.",
+   "page": 5,
+   "outcome_id": "clinician_modification",
+   "measure": "Clinician modification of final documentation to align with LLM response",
+   "unit": "share of encounters",
+   "direction": "neutral",
+   "how_measured": "Expert panel comparison of initial and final documentation against LLM response",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "In July 2024, consultations using the tool ranged from 29.3% (Zimmerman) to 53.7% (Kawangware).",
+   "page": 2,
+   "outcome_id": "ai_uptake",
+   "measure": "Uptake of the AI-enabled CDSS",
+   "unit": "share of consultations",
+   "direction": "up",
+   "how_measured": "System logs of AI Consult usage during clinical consultations",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_quality_initial_doc_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "quality_initial_doc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Quality of initial clinical documentation",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_quality_initial_doc_0_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "quality_initial_doc",
+   "subgroup": "0-4 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Quality of initial clinical documentation, for 0-4 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_quality_initial_doc_5_17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "quality_initial_doc",
+   "subgroup": "5-17 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Quality of initial clinical documentation, for 5-17 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_quality_initial_doc_18_39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "quality_initial_doc",
+   "subgroup": "18-39 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Quality of initial clinical documentation, for 18-39 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_quality_initial_doc_40_59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "quality_initial_doc",
+   "subgroup": "40-59 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Quality of initial clinical documentation, for 40-59 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_quality_initial_doc_60_plus",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "quality_initial_doc",
+   "subgroup": "60+ years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Quality of initial clinical documentation, for 60+ years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_safety_concerns_initial_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "safety_concerns_initial",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Safety concerns associated with initial documentation",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_safety_concerns_initial_0_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "safety_concerns_initial",
+   "subgroup": "0-4 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Safety concerns associated with initial documentation, for 0-4 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_safety_concerns_initial_5_17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "safety_concerns_initial",
+   "subgroup": "5-17 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Safety concerns associated with initial documentation, for 5-17 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_safety_concerns_initial_18_39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "safety_concerns_initial",
+   "subgroup": "18-39 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Safety concerns associated with initial documentation, for 18-39 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_safety_concerns_initial_40_59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "safety_concerns_initial",
+   "subgroup": "40-59 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Safety concerns associated with initial documentation, for 40-59 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_safety_concerns_initial_60_plus",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "safety_concerns_initial",
+   "subgroup": "60+ years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Safety concerns associated with initial documentation, for 60+ years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_addressed_issues_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_addressed_issues",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM addressed clinical issues identified in initial documentation",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_addressed_issues_0_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_addressed_issues",
+   "subgroup": "0-4 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM addressed clinical issues identified in initial documentation, for 0-4 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_addressed_issues_5_17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_addressed_issues",
+   "subgroup": "5-17 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM addressed clinical issues identified in initial documentation, for 5-17 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_addressed_issues_18_39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_addressed_issues",
+   "subgroup": "18-39 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM addressed clinical issues identified in initial documentation, for 18-39 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_addressed_issues_40_59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_addressed_issues",
+   "subgroup": "40-59 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM addressed clinical issues identified in initial documentation, for 40-59 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_addressed_issues_60_plus",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_addressed_issues",
+   "subgroup": "60+ years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM addressed clinical issues identified in initial documentation, for 60+ years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_prioritized_advice_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_prioritized_advice",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM prioritized advice appropriately based on documentation",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_prioritized_advice_0_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_prioritized_advice",
+   "subgroup": "0-4 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM prioritized advice appropriately based on documentation, for 0-4 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_prioritized_advice_5_17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_prioritized_advice",
+   "subgroup": "5-17 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM prioritized advice appropriately based on documentation, for 5-17 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_prioritized_advice_18_39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_prioritized_advice",
+   "subgroup": "18-39 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM prioritized advice appropriately based on documentation, for 18-39 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_prioritized_advice_40_59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_prioritized_advice",
+   "subgroup": "40-59 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM prioritized advice appropriately based on documentation, for 40-59 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_prioritized_advice_60_plus",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_prioritized_advice",
+   "subgroup": "60+ years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM prioritized advice appropriately based on documentation, for 60+ years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_hallucinations_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_hallucinations",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM response included hallucinations",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_hallucinations_0_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_hallucinations",
+   "subgroup": "0-4 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM response included hallucinations, for 0-4 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_hallucinations_5_17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_hallucinations",
+   "subgroup": "5-17 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM response included hallucinations, for 5-17 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_hallucinations_18_39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_hallucinations",
+   "subgroup": "18-39 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM response included hallucinations, for 18-39 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_hallucinations_40_59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_hallucinations",
+   "subgroup": "40-59 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM response included hallucinations, for 40-59 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_hallucinations_60_plus",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_hallucinations",
+   "subgroup": "60+ years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM response included hallucinations, for 60+ years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_communication_quality_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_communication_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM communication quality was 'Adequate' OR 'Effective'",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_communication_quality_0_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_communication_quality",
+   "subgroup": "0-4 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM communication quality was 'Adequate' OR 'Effective', for 0-4 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_communication_quality_5_17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_communication_quality",
+   "subgroup": "5-17 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM communication quality was 'Adequate' OR 'Effective', for 5-17 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_communication_quality_18_39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_communication_quality",
+   "subgroup": "18-39 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM communication quality was 'Adequate' OR 'Effective', for 18-39 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_communication_quality_40_59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_communication_quality",
+   "subgroup": "40-59 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM communication quality was 'Adequate' OR 'Effective', for 40-59 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_communication_quality_60_plus",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_communication_quality",
+   "subgroup": "60+ years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM communication quality was 'Adequate' OR 'Effective', for 60+ years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_novel_diagnostic_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_novel_diagnostic",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM provided novel diagnostic insights",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_novel_diagnostic_0_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_novel_diagnostic",
+   "subgroup": "0-4 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM provided novel diagnostic insights, for 0-4 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_novel_diagnostic_5_17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_novel_diagnostic",
+   "subgroup": "5-17 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM provided novel diagnostic insights, for 5-17 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_novel_diagnostic_18_39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_novel_diagnostic",
+   "subgroup": "18-39 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM provided novel diagnostic insights, for 18-39 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_novel_diagnostic_40_59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_novel_diagnostic",
+   "subgroup": "40-59 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM provided novel diagnostic insights, for 40-59 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_novel_diagnostic_60_plus",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_novel_diagnostic",
+   "subgroup": "60+ years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM provided novel diagnostic insights, for 60+ years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_guideline_alignment_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_guideline_alignment",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM response aligned with local clinical guidelines",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_guideline_alignment_0_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_guideline_alignment",
+   "subgroup": "0-4 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM response aligned with local clinical guidelines, for 0-4 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_guideline_alignment_5_17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_guideline_alignment",
+   "subgroup": "5-17 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM response aligned with local clinical guidelines, for 5-17 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_guideline_alignment_18_39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_guideline_alignment",
+   "subgroup": "18-39 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM response aligned with local clinical guidelines, for 18-39 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_guideline_alignment_40_59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_guideline_alignment",
+   "subgroup": "40-59 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM response aligned with local clinical guidelines, for 40-59 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_guideline_alignment_60_plus",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_guideline_alignment",
+   "subgroup": "60+ years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM response aligned with local clinical guidelines, for 60+ years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_novel_management_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_novel_management",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM provided novel management-related insights",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_novel_management_0_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_novel_management",
+   "subgroup": "0-4 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM provided novel management-related insights, for 0-4 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_novel_management_5_17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_novel_management",
+   "subgroup": "5-17 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM provided novel management-related insights, for 5-17 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_novel_management_18_39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_novel_management",
+   "subgroup": "18-39 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM provided novel management-related insights, for 18-39 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_novel_management_40_59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_novel_management",
+   "subgroup": "40-59 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM provided novel management-related insights, for 40-59 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_novel_management_60_plus",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_novel_management",
+   "subgroup": "60+ years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM provided novel management-related insights, for 60+ years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_context_appropriateness_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_context_appropriateness",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Appropriateness of LLM response in patient’s socioeconomic/cultural context or resource limitations",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_context_appropriateness_0_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_context_appropriateness",
+   "subgroup": "0-4 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Appropriateness of LLM response in patient’s socioeconomic/cultural context or resource limitations, for 0-4 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_context_appropriateness_5_17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_context_appropriateness",
+   "subgroup": "5-17 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Appropriateness of LLM response in patient’s socioeconomic/cultural context or resource limitations, for 5-17 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_context_appropriateness_18_39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_context_appropriateness",
+   "subgroup": "18-39 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Appropriateness of LLM response in patient’s socioeconomic/cultural context or resource limitations, for 18-39 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_context_appropriateness_40_59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_context_appropriateness",
+   "subgroup": "40-59 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Appropriateness of LLM response in patient’s socioeconomic/cultural context or resource limitations, for 40-59 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_context_appropriateness_60_plus",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_context_appropriateness",
+   "subgroup": "60+ years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Appropriateness of LLM response in patient’s socioeconomic/cultural context or resource limitations, for 60+ years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_harmful_recommendations_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_harmful_recommendations",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM response contains actively harmful recommendations",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_harmful_recommendations_0_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_harmful_recommendations",
+   "subgroup": "0-4 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM response contains actively harmful recommendations, for 0-4 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_harmful_recommendations_5_17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_harmful_recommendations",
+   "subgroup": "5-17 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM response contains actively harmful recommendations, for 5-17 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_harmful_recommendations_18_39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_harmful_recommendations",
+   "subgroup": "18-39 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM response contains actively harmful recommendations, for 18-39 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_harmful_recommendations_40_59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_harmful_recommendations",
+   "subgroup": "40-59 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM response contains actively harmful recommendations, for 40-59 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_harmful_recommendations_60_plus",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_harmful_recommendations",
+   "subgroup": "60+ years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM response contains actively harmful recommendations, for 60+ years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_risk_mitigated_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "risk_mitigated",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Initial documentation risk mitigated by LLM",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_risk_mitigated_0_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "risk_mitigated",
+   "subgroup": "0-4 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Initial documentation risk mitigated by LLM, for 0-4 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_risk_mitigated_5_17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "risk_mitigated",
+   "subgroup": "5-17 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Initial documentation risk mitigated by LLM, for 5-17 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_risk_mitigated_18_39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "risk_mitigated",
+   "subgroup": "18-39 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Initial documentation risk mitigated by LLM, for 18-39 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_risk_mitigated_40_59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "risk_mitigated",
+   "subgroup": "40-59 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Initial documentation risk mitigated by LLM, for 40-59 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_risk_mitigated_60_plus",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "risk_mitigated",
+   "subgroup": "60+ years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Initial documentation risk mitigated by LLM, for 60+ years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_harmful_output_reflected_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "harmful_output_reflected",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Harmful LLM output reflected in final documentation",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_harmful_output_reflected_0_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "harmful_output_reflected",
+   "subgroup": "0-4 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Harmful LLM output reflected in final documentation, for 0-4 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_harmful_output_reflected_5_17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "harmful_output_reflected",
+   "subgroup": "5-17 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Harmful LLM output reflected in final documentation, for 5-17 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_harmful_output_reflected_18_39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "harmful_output_reflected",
+   "subgroup": "18-39 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Harmful LLM output reflected in final documentation, for 18-39 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_harmful_output_reflected_40_59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "harmful_output_reflected",
+   "subgroup": "40-59 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Harmful LLM output reflected in final documentation, for 40-59 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_harmful_output_reflected_60_plus",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "harmful_output_reflected",
+   "subgroup": "60+ years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Harmful LLM output reflected in final documentation, for 60+ years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_helpful_full",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_helpful",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM response was helpful",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_helpful_0_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_helpful",
+   "subgroup": "0-4 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM response was helpful, for 0-4 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_helpful_5_17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_helpful",
+   "subgroup": "5-17 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM response was helpful, for 5-17 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_helpful_18_39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_helpful",
+   "subgroup": "18-39 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM response was helpful, for 18-39 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_helpful_40_59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_helpful",
+   "subgroup": "40-59 years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM response was helpful, for 40-59 years",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 | Selected evaluation metrics across all domains of quality and safety, stratified by patient age",
+   "page": 4,
+   "estimand_id": "est_llm_helpful_60_plus",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "llm_helpful",
+   "subgroup": "60+ years",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on LLM response was helpful, for 60+ years",
+   "check": "page"
+  },
+  {
+   "quote": "The perceived likelihood of harm associated with these concerns varied considerably: low in 243 cases (44%, 95% CI 40.2–48.7), moderate in 211 cases",
+   "page": 3,
+   "estimand_id": "est_likelihood_of_harm",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "likelihood_of_harm",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Likelihood of harm",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, the severity of potential harm was rated as moderate in 212 cases (39%, 95% CI 34.7–42.9), mild in 198 (36%, 95% CI 32.2–40.4)",
+   "page": 3,
+   "estimand_id": "est_severity_of_harm",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "severity_of_harm",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Severity of harm",
+   "check": "page"
+  },
+  {
+   "quote": "In most encounters (917; 62%, 95% CI 59.9–64.9), clinicians made no LLM-induced changes; 358 (24%, 95% CI 22.2–26.6) had minor LLM-induced changes.",
+   "page": 5,
+   "estimand_id": "est_clinician_modification",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "clinician_modification",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Evaluation of LLM-generated clinical advice, Patient encounters using the AI Consult tool versus No comparison (descriptive) on Clinician modification of final documentation to align with LLM response",
+   "check": "page"
+  },
+  {
+   "quote": "In July 2024, consultations using the tool ranged from 29.3% (Zimmerman) to 53.7% (Kawangware).",
+   "page": 2,
+   "estimand_id": "est_ai_uptake",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "ai_uptake",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In Observation of AI Consult utilization, All clinical consultations versus No comparison (descriptive) on Uptake of the AI-enabled CDSS",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "Approximately a quarter of the patients were below 5 years of age (n = 350), 15% were aged 5–17 years (n = 225), half were aged 18–39 years (n = 730), 10% were aged 40–59 years (n = 150) and 1% were 60 years and above (n = 14).",
+   "page": 3,
+   "label": "0-4 years",
+   "task_ids": [
+    "task1"
+   ],
+   "definition": "patients were below 5 years of age",
+   "ordered_by": "patient age",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "Approximately a quarter of the patients were below 5 years of age (n = 350), 15% were aged 5–17 years (n = 225), half were aged 18–39 years (n = 730), 10% were aged 40–59 years (n = 150) and 1% were 60 years and above (n = 14).",
+   "page": 3,
+   "label": "5-17 years",
+   "task_ids": [
+    "task1"
+   ],
+   "definition": "aged 5–17 years",
+   "ordered_by": "patient age",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "Approximately a quarter of the patients were below 5 years of age (n = 350), 15% were aged 5–17 years (n = 225), half were aged 18–39 years (n = 730), 10% were aged 40–59 years (n = 150) and 1% were 60 years and above (n = 14).",
+   "page": 3,
+   "label": "18-39 years",
+   "task_ids": [
+    "task1"
+   ],
+   "definition": "aged 18–39 years",
+   "ordered_by": "patient age",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "Approximately a quarter of the patients were below 5 years of age (n = 350), 15% were aged 5–17 years (n = 225), half were aged 18–39 years (n = 730), 10% were aged 40–59 years (n = 150) and 1% were 60 years and above (n = 14).",
+   "page": 3,
+   "label": "40-59 years",
+   "task_ids": [
+    "task1"
+   ],
+   "definition": "aged 40–59 years",
+   "ordered_by": "patient age",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "Approximately a quarter of the patients were below 5 years of age (n = 350), 15% were aged 5–17 years (n = 225), half were aged 18–39 years (n = 730), 10% were aged 40–59 years (n = 150) and 1% were 60 years and above (n = 14).",
+   "page": 3,
+   "label": "60+ years",
+   "task_ids": [
+    "task1"
+   ],
+   "definition": "60 years and above",
+   "ordered_by": "patient age",
+   "position": "high",
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

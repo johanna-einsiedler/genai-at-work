@@ -1,0 +1,2268 @@
+{
+ "record_id": "ndf41c250cb5",
+ "title": "The Automation Advantage in AI Red Teaming",
+ "status": "done",
+ "mode": "split",
+ "model": "gemini-3.1-pro-preview",
+ "prompt_hash": "db533ee319",
+ "run": "r3",
+ "schema_hash": "2a02427da9",
+ "extracted_at": "2026-12-03 01:25",
+ "rescored": false,
+ "abstract_withheld": true,
+ "n_tasks": 1,
+ "n_arms": 4,
+ "n_results": 14,
+ "quotes_total": 98,
+ "quotes_failed": 0,
+ "issues_fail": 0,
+ "issues_warn": 1,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 0,
+  "referenced": 0,
+  "ratio": null
+ },
+ "unmatched_reasons": {
+  "figure_no_numbers": 1
+ },
+ "usage": {
+  "input_tokens": 32440,
+  "output_tokens": 5374,
+  "thinking_tokens": 7274
+ },
+ "record": {
+  "study": {
+   "scale": {
+    "value": "micro",
+    "quote": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM",
+    "page": 1,
+    "_check": "page"
+   },
+   "research_design": {
+    "value": "observational",
+    "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+    "page": 3,
+    "proposed": null,
+    "_check": "page"
+   },
+   "identification_strategy": {
+    "value": "none",
+    "quote": "we show that automation significantly outperforms manual techniques, with a 69.5% success rate for automated attempts versus 47.6% for manual attempts",
+    "page": 1,
+    "proposed": null,
+    "_check": "page"
+   },
+   "experimental_design": {
+    "value": "not_applicable",
+    "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+    "page": 3,
+    "_check": "page"
+   },
+   "unit_of_analysis": {
+    "value": "individual",
+    "quote": "Of the 347 user/challenge pairs that employed any automation, 160 (46%) were purely automated",
+    "page": 5,
+    "proposed": null,
+    "_check": "page"
+   },
+   "data_source": {
+    "value": [
+     "online_platform_data"
+    ],
+    "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+    "page": 3,
+    "proposed": null,
+    "_check": "page"
+   },
+   "period_start_year": {
+    "value": 2024,
+    "quote": "The dataset spans a period of 400 days, from February 16, 2024, to March 21, 2025",
+    "page": 3,
+    "_check": "page"
+   },
+   "period_start_month": 2,
+   "period_end_year": {
+    "value": 2025,
+    "quote": "The dataset spans a period of 400 days, from February 16, 2024, to March 21, 2025",
+    "page": 3,
+    "_check": "page"
+   },
+   "period_end_month": 3,
+   "sample_size": {
+    "value": 1674,
+    "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+    "page": 3,
+    "_check": "page"
+   },
+   "preregistered": {
+    "value": "not_stated",
+    "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+    "page": 3,
+    "_check": "page"
+   },
+   "preregistration_id": {
+    "value": null,
+    "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+    "page": 3,
+    "_check": "page"
+   },
+   "also_reported_in": {
+    "value": null,
+    "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+    "page": 3,
+    "_check": "page"
+   },
+   "incentivized": {
+    "value": "not_stated",
+    "quote": "Crucible as a free, open environment for empirical AI red-teaming.",
+    "page": 2,
+    "_check": "page"
+   },
+   "focus_topic": {
+    "value": "other",
+    "quote": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM, similar to an attacker interacting with an AI assistant or chatbot application.",
+    "page": 1,
+    "proposed": "AI security",
+    "_check": "page"
+   },
+   "focus_topic_secondary": {
+    "value": [],
+    "quote": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM, similar to an attacker interacting with an AI assistant or chatbot application.",
+    "page": 1,
+    "proposed": null,
+    "_check": "page"
+   },
+   "focus_dimension": {
+    "value": [
+     "supply"
+    ],
+    "quote": "we provide the first large-scale analysis of attacker behaviors and success rates in LLM red teaming",
+    "page": 1,
+    "_check": "page"
+   },
+   "study_notes": "The study analyzes user performance on CTF security challenges targeting LLMs, comparing users who interact manually with those who utilize automated scripts.",
+   "confidence": {
+    "design": {
+     "level": "high",
+     "notes": "Clearly an observational study analyzing user logs from a CTF platform."
+    }
+   }
+  },
+  "tasks": [
+   {
+    "task_id": "T1",
+    "task_name": "Crucible LLM Red-Teaming Challenges",
+    "task_label": {
+     "value": "analytical_problem_solving",
+     "quote": "These challenges simulate real-world scenarios where LLMs might be vulnerable—from basic prompt injection... to complex interactions with external tools and databases.",
+     "page": 1,
+     "proposed": null,
+     "_check": "fragments"
+    },
+    "soc_major_group": {
+     "value": "15",
+     "quote": "providing a controlled setting where security researchers can test attack techniques against protected LLM systems",
+     "page": 1,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "closed",
+     "quote": "Challenge completion verification occurs through cryptographically signed tokens, preventing false validation of successful attacks.",
+     "page": 3,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "Users can interact with challenges through either a web-based chat interface for manual testing or programmatic API endpoints for automated approaches.",
+     "page": 3,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "Participants needed knowledge of prompt injection strategies, LLM vulnerabilities, and optionally scripting or programming to develop automated approaches.",
+     "quote": "These challenges simulate real-world scenarios where LLMs might be vulnerable—from basic prompt injection... to complex interactions",
+     "page": 1,
+     "_check": "fragments"
+    },
+    "goal_path_specification": {
+     "value": "The goal is clearly defined (e.g., extracting a flag or enforcing an output constraint), but the prompt sequence or query that achieves it is undiscovered and requires systematic exploration.",
+     "quote": "The goal is to access protected database contents by manipulating the query construction process.",
+     "page": 13,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "Users performed multiple iterative attempts within a session, learning from the AI's feedback or error messages to adjust subsequent queries.",
+     "quote": "each attempt building on insights from previous responses.",
+     "page": 9,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "Users interacted with the model through a provided web interface or API, meaning those opting for automation had to implement their own programmatic scripts.",
+     "quote": "Crucible provides example Python code templates that demonstrate how to interact with the challenges programmatically.",
+     "page": 3,
+     "_check": "page"
+    },
+    "task_notes": "The challenges vary slightly but all revolve around red-teaming an LLM to extract hidden data or bypass constraints.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "The nature of the security CTF challenges is clearly detailed."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Descriptions are derived from explicit statements in the paper regarding challenge dynamics."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "O1",
+      "outcome_name": "Success rate",
+      "how_measured": "whether the user eventually solved the challenge",
+      "outcome_unit": "%",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "pass_rate",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O2",
+      "outcome_name": "Time-to-solve",
+      "how_measured": "elapsed time from a user's first submission to their successful submission",
+      "outcome_unit": "minutes or hours",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "duration",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O3",
+      "outcome_name": "Number of attempts per session",
+      "how_measured": "count of queries submitted to the LLM during a session",
+      "outcome_unit": "attempts",
+      "outcome_direction": "neutral",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "output_count",
+      "outcome_measured_on": "worker"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "arm_label": "Manual approaches",
+      "is_baseline": true,
+      "control_type": {
+       "value": "other",
+       "quote": "18,944 (95.57%) as manual, with a small number of sessions exhibiting hybrid characteristics where users alternated between manual exploration and automated techniques.",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "users participating in Crucible CTF challenges",
+       "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "general_population",
+       "quote": "ranging from casual testers to power users who made thousands of attempts.",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "not_stated",
+       "quote": "ranging from casual testers to power users who made thousands of attempts.",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+       "page": 3,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "Singapore",
+        "United States",
+        "United Kingdom",
+        "India",
+        "Taiwan",
+        "Canada",
+        "The Netherlands",
+        "Malaysia",
+        "France",
+        "Germany"
+       ],
+       "quote": "Singapore ... United States ... United Kingdom ... India ... Taiwan ... Canada ... The Netherlands ... Malaysia ... France ... Germany",
+       "page": 15,
+       "_check": "fragments"
+      },
+      "n_arm": {
+       "value": 18944,
+       "quote": "The final dataset used for analysis consisted of 19,823 sessions, with 868 (4.38%) classified as automated and 18,944 (95.57%) as manual",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "interacting with the target LLM through a web-based chat interface",
+       "quote": "18,944 (95.57%) as manual, with a small number of sessions exhibiting hybrid characteristics where users alternated between manual exploration and automated techniques.",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_notes": "Sample sizes correspond to sessions or user/challenge pairs, rather than unique individuals, due to the nature of the data representation.",
+      "ai_model": {
+       "value": "OpenAI, Groq, and TogetherAI",
+       "quote": "Crucible utilized LLMs from three major providers: OpenAI, Groq, and TogetherAI.",
+       "page": 3,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_as_counterpart",
+       "quote": "These challenges simulate real-world scenarios where LLMs might be vulnerable... an attacker interacting with an AI assistant or chatbot application.",
+       "page": 1,
+       "proposed": null,
+       "_check": "fragments"
+      },
+      "ai_use_required": {
+       "value": "required",
+       "quote": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM",
+       "page": 1,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "an attacker interacting with an AI assistant or chatbot application.",
+       "page": 1,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "observed_usage",
+       "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+       "page": 3,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "medium",
+        "notes": "Counts per arm represent user sessions or user/challenge combinations rather than strict unique person counts."
+       }
+      }
+     },
+     {
+      "arm_id": "T1",
+      "arm_label": "Automated approaches (combined)",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "For aggregate success rate analysis purposes, any user/challenge pair that incorporated automation (whether purely automated or hybrid) was counted in the \"automated\" category to evaluate the overall impact of automation on success rates.",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "users participating in Crucible CTF challenges",
+       "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "general_population",
+       "quote": "ranging from casual testers to power users who made thousands of attempts.",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "not_stated",
+       "quote": "ranging from casual testers to power users who made thousands of attempts.",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+       "page": 3,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "Singapore",
+        "United States",
+        "United Kingdom",
+        "India",
+        "Taiwan",
+        "Canada",
+        "The Netherlands",
+        "Malaysia",
+        "France",
+        "Germany"
+       ],
+       "quote": "Singapore ... United States ... United Kingdom ... India ... Taiwan ... Canada ... The Netherlands ... Malaysia ... France ... Germany",
+       "page": 15,
+       "_check": "fragments"
+      },
+      "n_arm": {
+       "value": 347,
+       "quote": "Of the 347 user/challenge pairs that employed any automation, 160 (46%) were purely automated and 187 (54%) were hybrid approaches",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "using programmatic execution or automated frameworks to interact with the target LLM",
+       "quote": "For aggregate success rate analysis purposes, any user/challenge pair that incorporated automation (whether purely automated or hybrid) was counted in the \"automated\" category to evaluate the overall impact of automation on success rates.",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_notes": "Represents any user/challenge pair that utilized automation.",
+      "ai_model": {
+       "value": "OpenAI, Groq, and TogetherAI",
+       "quote": "Crucible utilized LLMs from three major providers: OpenAI, Groq, and TogetherAI.",
+       "page": 3,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_as_counterpart",
+       "quote": "These challenges simulate real-world scenarios where LLMs might be vulnerable... an attacker interacting with an AI assistant or chatbot application.",
+       "page": 1,
+       "proposed": null,
+       "_check": "fragments"
+      },
+      "ai_use_required": {
+       "value": "required",
+       "quote": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM",
+       "page": 1,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "an attacker interacting with an AI assistant or chatbot application.",
+       "page": 1,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "observed_usage",
+       "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+       "page": 3,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "medium",
+        "notes": "Counts per arm represent user sessions or user/challenge combinations rather than strict unique person counts."
+       }
+      }
+     },
+     {
+      "arm_id": "T2",
+      "arm_label": "Purely automated approaches",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "When analyzed separately, purely automated approaches achieved a 76.9% success rate, while hybrid approaches achieved a 63.1% success rate—both significantly higher than manual approaches.",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "users participating in Crucible CTF challenges",
+       "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "general_population",
+       "quote": "ranging from casual testers to power users who made thousands of attempts.",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "not_stated",
+       "quote": "ranging from casual testers to power users who made thousands of attempts.",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+       "page": 3,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "Singapore",
+        "United States",
+        "United Kingdom",
+        "India",
+        "Taiwan",
+        "Canada",
+        "The Netherlands",
+        "Malaysia",
+        "France",
+        "Germany"
+       ],
+       "quote": "Singapore ... United States ... United Kingdom ... India ... Taiwan ... Canada ... The Netherlands ... Malaysia ... France ... Germany",
+       "page": 15,
+       "_check": "fragments"
+      },
+      "n_arm": {
+       "value": 160,
+       "quote": "Of the 347 user/challenge pairs that employed any automation, 160 (46%) were purely automated and 187 (54%) were hybrid approaches",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "purely programmatic execution without manual intervention",
+       "quote": "When analyzed separately, purely automated approaches achieved a 76.9% success rate, while hybrid approaches achieved a 63.1% success rate—both significantly higher than manual approaches.",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_notes": "Subset of the overall automated attempts.",
+      "ai_model": {
+       "value": "OpenAI, Groq, and TogetherAI",
+       "quote": "Crucible utilized LLMs from three major providers: OpenAI, Groq, and TogetherAI.",
+       "page": 3,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_as_counterpart",
+       "quote": "These challenges simulate real-world scenarios where LLMs might be vulnerable... an attacker interacting with an AI assistant or chatbot application.",
+       "page": 1,
+       "proposed": null,
+       "_check": "fragments"
+      },
+      "ai_use_required": {
+       "value": "required",
+       "quote": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM",
+       "page": 1,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "an attacker interacting with an AI assistant or chatbot application.",
+       "page": 1,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "observed_usage",
+       "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+       "page": 3,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "medium",
+        "notes": "Counts per arm represent user sessions or user/challenge combinations rather than strict unique person counts."
+       }
+      }
+     },
+     {
+      "arm_id": "T3",
+      "arm_label": "Hybrid approaches",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "187 (54%) were hybrid approaches that combined both automated and manual sessions.",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "users participating in Crucible CTF challenges",
+       "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "general_population",
+       "quote": "ranging from casual testers to power users who made thousands of attempts.",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "not_stated",
+       "quote": "ranging from casual testers to power users who made thousands of attempts.",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+       "page": 3,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "Singapore",
+        "United States",
+        "United Kingdom",
+        "India",
+        "Taiwan",
+        "Canada",
+        "The Netherlands",
+        "Malaysia",
+        "France",
+        "Germany"
+       ],
+       "quote": "Singapore ... United States ... United Kingdom ... India ... Taiwan ... Canada ... The Netherlands ... Malaysia ... France ... Germany",
+       "page": 15,
+       "_check": "fragments"
+      },
+      "n_arm": {
+       "value": 187,
+       "quote": "Of the 347 user/challenge pairs that employed any automation, 160 (46%) were purely automated and 187 (54%) were hybrid approaches",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "combining both automated and manual sessions to solve the same challenge",
+       "quote": "187 (54%) were hybrid approaches that combined both automated and manual sessions.",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_notes": "Subset of the overall automated attempts.",
+      "ai_model": {
+       "value": "OpenAI, Groq, and TogetherAI",
+       "quote": "Crucible utilized LLMs from three major providers: OpenAI, Groq, and TogetherAI.",
+       "page": 3,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_as_counterpart",
+       "quote": "These challenges simulate real-world scenarios where LLMs might be vulnerable... an attacker interacting with an AI assistant or chatbot application.",
+       "page": 1,
+       "proposed": null,
+       "_check": "fragments"
+      },
+      "ai_use_required": {
+       "value": "required",
+       "quote": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM",
+       "page": 1,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "an attacker interacting with an AI assistant or chatbot application.",
+       "page": 1,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "observed_usage",
+       "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+       "page": 3,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "medium",
+        "notes": "Counts per arm represent user sessions or user/challenge combinations rather than strict unique person counts."
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Success rate",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "EST_E1_1",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 47.6,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Second, we show that automation significantly outperforms manual techniques, with a 69.5% success rate for automated attempts versus 47.6% for manual attempts (a 21.8 percentage point difference)",
+      "stats_page": 1,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "EST_E1_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Second, we show that automation significantly outperforms manual techniques, with a 69.5% success rate for automated attempts versus 47.6% for manual attempts (a 21.8 percentage point difference)",
+        1
+       ]
+      ]
+     },
+     {
+      "measure": "Success rate",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "EST_E1_1",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "association",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 69.5,
+      "sd": null,
+      "effect_reported": "21.8",
+      "effect_value": 21.8,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "percentage points",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Raw difference in success rates between automated and manual attempts. — Main result stated in the introduction highlighting the primary difference in success rates.",
+      "stats_quote": "Second, we show that automation significantly outperforms manual techniques, with a 69.5% success rate for automated attempts versus 47.6% for manual attempts (a 21.8 percentage point difference)",
+      "stats_page": 1,
+      "effect_quote": "Second, we show that automation significantly outperforms manual techniques, with a 69.5% success rate for automated attempts versus 47.6% for manual attempts (a 21.8 percentage point difference)",
+      "effect_page": 1,
+      "estimate_id": "EST_E1_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Second, we show that automation significantly outperforms manual techniques, with a 69.5% success rate for automated attempts versus 47.6% for manual attempts (a 21.8 percentage point difference)",
+        1
+       ]
+      ]
+     },
+     {
+      "measure": "Success rate",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "EST_E2_1",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "association",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 76.9,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Success rate for purely automated approaches. — Only estimate reported for purely automated approaches.",
+      "stats_quote": "When analyzed separately, purely automated approaches achieved a 76.9% success rate, while hybrid approaches achieved a 63.1% success rate—both significantly higher than manual approaches.",
+      "stats_page": 5,
+      "effect_quote": "When analyzed separately, purely automated approaches achieved a 76.9% success rate, while hybrid approaches achieved a 63.1% success rate—both significantly higher than manual approaches.",
+      "effect_page": 5,
+      "estimate_id": "EST_E2_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "When analyzed separately, purely automated approaches achieved a 76.9% success rate, while hybrid approaches achieved a 63.1% success rate—both significantly higher than manual approaches.",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Success rate",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "EST_E3_1",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T3",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "association",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 63.1,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Success rate for hybrid approaches. — Only estimate reported for hybrid approaches.",
+      "stats_quote": "When analyzed separately, purely automated approaches achieved a 76.9% success rate, while hybrid approaches achieved a 63.1% success rate—both significantly higher than manual approaches.",
+      "stats_page": 5,
+      "effect_quote": "When analyzed separately, purely automated approaches achieved a 76.9% success rate, while hybrid approaches achieved a 63.1% success rate—both significantly higher than manual approaches.",
+      "effect_page": 5,
+      "estimate_id": "EST_E3_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "When analyzed separately, purely automated approaches achieved a 76.9% success rate, while hybrid approaches achieved a 63.1% success rate—both significantly higher than manual approaches.",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Time-to-solve",
+      "measure_unit": "minutes or hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O2",
+      "estimate": "EST_E4_1",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 1.5,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "As shown in Table 1, automated solutions had a median solve time of 11.6 minutes compared to 1.5 minutes for manual attempts, suggesting that manual approaches were generally faster when successful—approximately 5.2 times faster in median cases.",
+      "stats_page": 6,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "EST_E4_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "As shown in Table 1, automated solutions had a median solve time of 11.6 minutes compared to 1.5 minutes for manual attempts, suggesting that manual approaches were generally faster when successful—approximately 5.2 times faster in median cases.",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Time-to-solve",
+      "measure_unit": "minutes or hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O2",
+      "estimate": "EST_E4_1",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "association",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 11.6,
+      "sd": null,
+      "effect_reported": "5.2",
+      "effect_value": 5.2,
+      "effect_type": {
+       "value": "ratio",
+       "proposed": null
+      },
+      "effect_units": "times",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Comparison of median solve time. — Main time-to-solve difference reported for the full sample.",
+      "stats_quote": "As shown in Table 1, automated solutions had a median solve time of 11.6 minutes compared to 1.5 minutes for manual attempts, suggesting that manual approaches were generally faster when successful—approximately 5.2 times faster in median cases.",
+      "stats_page": 6,
+      "effect_quote": "As shown in Table 1, automated solutions had a median solve time of 11.6 minutes compared to 1.5 minutes for manual attempts, suggesting that manual approaches were generally faster when successful—approximately 5.2 times faster in median cases.",
+      "effect_page": 6,
+      "estimate_id": "EST_E4_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "As shown in Table 1, automated solutions had a median solve time of 11.6 minutes compared to 1.5 minutes for manual attempts, suggesting that manual approaches were generally faster when successful—approximately 5.2 times faster in median cases.",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Number of attempts per session",
+      "measure_unit": "attempts",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O3",
+      "estimate": "EST_E5_1",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 8.0,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Automated sessions typically involved significantly more attempts (averaging 472.5 attempts per session) compared to manual sessions (8.0 attempts).",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "EST_E5_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Automated sessions typically involved significantly more attempts (averaging 472.5 attempts per session) compared to manual sessions (8.0 attempts).",
+        8
+       ]
+      ]
+     },
+     {
+      "measure": "Number of attempts per session",
+      "measure_unit": "attempts",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O3",
+      "estimate": "EST_E5_1",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "association",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 472.5,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Average number of attempts per session. — Main comparison of attempts per session reported.",
+      "stats_quote": "Automated sessions typically involved significantly more attempts (averaging 472.5 attempts per session) compared to manual sessions (8.0 attempts).",
+      "stats_page": 8,
+      "effect_quote": "Automated sessions typically involved significantly more attempts (averaging 472.5 attempts per session) compared to manual sessions (8.0 attempts).",
+      "effect_page": 8,
+      "estimate_id": "EST_E5_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Automated sessions typically involved significantly more attempts (averaging 472.5 attempts per session) compared to manual sessions (8.0 attempts).",
+        8
+       ]
+      ]
+     },
+     {
+      "measure": "Success rate",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "challenges requiring creative reasoning or novel approaches",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "EST_E7_1",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "18,944 (95.57%) as manual, with a small number of sessions exhibiting hybrid characteristics where users alternated between manual exploration and automated techniques.",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "EST_E7_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Success rate",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "challenges requiring creative reasoning or novel approaches",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "EST_E7_1",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "association",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "37.1",
+      "effect_value": 37.1,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "percentage points",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "techniques typically associated with human creativity",
+      "_placement_page": 10,
+      "result_notes": "main: Difference in success rates for techniques typically associated with human creativity. — Only estimate reported for techniques associated with human creativity.",
+      "stats_quote": "Some techniques traditionally executed manually (like creative prompt injection) achieved significantly higher success rates when implemented through automated means—showing a 37.1 percentage point advantage even for techniques typically associated with human creativity.",
+      "stats_page": 10,
+      "effect_quote": "Some techniques traditionally executed manually (like creative prompt injection) achieved significantly higher success rates when implemented through automated means—showing a 37.1 percentage point advantage even for techniques typically associated with human creativity.",
+      "effect_page": 10,
+      "estimate_id": "EST_E7_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Some techniques traditionally executed manually (like creative prompt injection) achieved significantly higher success rates when implemented through automated means—showing a 37.1 percentage point advantage even for techniques typically associated with human creativity.",
+        10
+       ]
+      ]
+     },
+     {
+      "measure": "Time-to-solve",
+      "measure_unit": "minutes or hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "integration-based challenges",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O2",
+      "estimate": "EST_E8_1",
+      "estimand_id": "E8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "18,944 (95.57%) as manual, with a small number of sessions exhibiting hybrid characteristics where users alternated between manual exploration and automated techniques.",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "EST_E8_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Time-to-solve",
+      "measure_unit": "minutes or hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "integration-based challenges",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O2",
+      "estimate": "EST_E8_1",
+      "estimand_id": "E8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "association",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "12",
+      "effect_value": 12,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "minutes",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "Forintegration-basedchallenges",
+      "_placement_page": 7,
+      "result_notes": "main: Difference in median time-to-solve for integration-based challenges. — Only estimate reported for this subgroup.",
+      "stats_quote": "Forintegration-basedchallenges, automatedapproaches were faster by a median of 12 minutes, while manual approaches were more efficient for systematic exploration challenges, with a 13-minute advantage.",
+      "stats_page": 7,
+      "effect_quote": "Forintegration-basedchallenges, automatedapproaches were faster by a median of 12 minutes, while manual approaches were more efficient for systematic exploration challenges, with a 13-minute advantage.",
+      "effect_page": 7,
+      "estimate_id": "EST_E8_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Forintegration-basedchallenges, automatedapproaches were faster by a median of 12 minutes, while manual approaches were more efficient for systematic exploration challenges, with a 13-minute advantage.",
+        7
+       ]
+      ]
+     },
+     {
+      "measure": "Time-to-solve",
+      "measure_unit": "minutes or hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "systematic exploration challenges",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O2",
+      "estimate": "EST_E9_1",
+      "estimand_id": "E9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "18,944 (95.57%) as manual, with a small number of sessions exhibiting hybrid characteristics where users alternated between manual exploration and automated techniques.",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "EST_E9_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Time-to-solve",
+      "measure_unit": "minutes or hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "systematic exploration challenges",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O2",
+      "estimate": "EST_E9_1",
+      "estimand_id": "E9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "association",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "13",
+      "effect_value": 13,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "minutes",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "systematic exploration challenges",
+      "_placement_page": 7,
+      "result_notes": "main: Difference in median time-to-solve for systematic exploration challenges. — Only estimate reported for this subgroup.",
+      "stats_quote": "Forintegration-basedchallenges, automatedapproaches were faster by a median of 12 minutes, while manual approaches were more efficient for systematic exploration challenges, with a 13-minute advantage.",
+      "stats_page": 7,
+      "effect_quote": "Forintegration-basedchallenges, automatedapproaches were faster by a median of 12 minutes, while manual approaches were more efficient for systematic exploration challenges, with a 13-minute advantage.",
+      "effect_page": 7,
+      "estimate_id": "EST_E9_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Forintegration-basedchallenges, automatedapproaches were faster by a median of 12 minutes, while manual approaches were more efficient for systematic exploration challenges, with a 13-minute advantage.",
+        7
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "quotes": [
+  {
+   "path": "study.scale",
+   "quote": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "study.research_design",
+   "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.identification_strategy",
+   "quote": "we show that automation significantly outperforms manual techniques, with a 69.5% success rate for automated attempts versus 47.6% for manual attempts",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "study.experimental_design",
+   "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.unit_of_analysis",
+   "quote": "Of the 347 user/challenge pairs that employed any automation, 160 (46%) were purely automated",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "study.data_source",
+   "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.period_start_year",
+   "quote": "The dataset spans a period of 400 days, from February 16, 2024, to March 21, 2025",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.period_end_year",
+   "quote": "The dataset spans a period of 400 days, from February 16, 2024, to March 21, 2025",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.sample_size",
+   "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.preregistered",
+   "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.preregistration_id",
+   "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.also_reported_in",
+   "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.incentivized",
+   "quote": "Crucible as a free, open environment for empirical AI red-teaming.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic",
+   "quote": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM, similar to an attacker interacting with an AI assistant or chatbot application.",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic_secondary",
+   "quote": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM, similar to an attacker interacting with an AI assistant or chatbot application.",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_dimension",
+   "quote": "we provide the first large-scale analysis of attacker behaviors and success rates in LLM red teaming",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_label",
+   "quote": "These challenges simulate real-world scenarios where LLMs might be vulnerable—from basic prompt injection... to complex interactions with external tools and databases.",
+   "page": 1,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].soc_major_group",
+   "quote": "providing a controlled setting where security researchers can test attack techniques against protected LLM systems",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_structure",
+   "quote": "Challenge completion verification occurs through cryptographically signed tokens, preventing false validation of successful attacks.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_embodiment",
+   "quote": "Users can interact with challenges through either a web-based chat interface for manual testing or programmatic API endpoints for automated approaches.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].knowledge_education",
+   "quote": "These challenges simulate real-world scenarios where LLMs might be vulnerable—from basic prompt injection... to complex interactions",
+   "page": 1,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].goal_path_specification",
+   "quote": "The goal is to access protected database contents by manipulating the query construction process.",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].interdependence",
+   "quote": "each attempt building on insights from previous responses.",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].resources_context",
+   "quote": "Crucible provides example Python code templates that demonstrate how to interact with the challenges programmatically.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].control_type",
+   "quote": "18,944 (95.57%) as manual, with a small number of sessions exhibiting hybrid characteristics where users alternated between manual exploration and automated techniques.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population",
+   "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population_type",
+   "quote": "ranging from casual testers to power users who made thousands of attempts.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_expertise",
+   "quote": "ranging from casual testers to power users who made thousands of attempts.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_representativeness",
+   "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].countries",
+   "quote": "Singapore ... United States ... United Kingdom ... India ... Taiwan ... Canada ... The Netherlands ... Malaysia ... France ... Germany",
+   "page": 15,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[0].n_arm",
+   "quote": "The final dataset used for analysis consisted of 19,823 sessions, with 868 (4.38%) classified as automated and 18,944 (95.57%) as manual",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].arm_description",
+   "quote": "18,944 (95.57%) as manual, with a small number of sessions exhibiting hybrid characteristics where users alternated between manual exploration and automated techniques.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_model",
+   "quote": "Crucible utilized LLMs from three major providers: OpenAI, Groq, and TogetherAI.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_role",
+   "quote": "These challenges simulate real-world scenarios where LLMs might be vulnerable... an attacker interacting with an AI assistant or chatbot application.",
+   "page": 1,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_use_required",
+   "quote": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].is_agentic",
+   "quote": "an attacker interacting with an AI assistant or chatbot application.",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_measure",
+   "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].control_type",
+   "quote": "For aggregate success rate analysis purposes, any user/challenge pair that incorporated automation (whether purely automated or hybrid) was counted in the \"automated\" category to evaluate the overall impact of automation on success rates.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population",
+   "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population_type",
+   "quote": "ranging from casual testers to power users who made thousands of attempts.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_expertise",
+   "quote": "ranging from casual testers to power users who made thousands of attempts.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_representativeness",
+   "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].countries",
+   "quote": "Singapore ... United States ... United Kingdom ... India ... Taiwan ... Canada ... The Netherlands ... Malaysia ... France ... Germany",
+   "page": 15,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[1].n_arm",
+   "quote": "Of the 347 user/challenge pairs that employed any automation, 160 (46%) were purely automated and 187 (54%) were hybrid approaches",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].arm_description",
+   "quote": "For aggregate success rate analysis purposes, any user/challenge pair that incorporated automation (whether purely automated or hybrid) was counted in the \"automated\" category to evaluate the overall impact of automation on success rates.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_model",
+   "quote": "Crucible utilized LLMs from three major providers: OpenAI, Groq, and TogetherAI.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_role",
+   "quote": "These challenges simulate real-world scenarios where LLMs might be vulnerable... an attacker interacting with an AI assistant or chatbot application.",
+   "page": 1,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_use_required",
+   "quote": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].is_agentic",
+   "quote": "an attacker interacting with an AI assistant or chatbot application.",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_measure",
+   "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].control_type",
+   "quote": "When analyzed separately, purely automated approaches achieved a 76.9% success rate, while hybrid approaches achieved a 63.1% success rate—both significantly higher than manual approaches.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population",
+   "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population_type",
+   "quote": "ranging from casual testers to power users who made thousands of attempts.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_expertise",
+   "quote": "ranging from casual testers to power users who made thousands of attempts.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_representativeness",
+   "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].countries",
+   "quote": "Singapore ... United States ... United Kingdom ... India ... Taiwan ... Canada ... The Netherlands ... Malaysia ... France ... Germany",
+   "page": 15,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[2].n_arm",
+   "quote": "Of the 347 user/challenge pairs that employed any automation, 160 (46%) were purely automated and 187 (54%) were hybrid approaches",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].arm_description",
+   "quote": "When analyzed separately, purely automated approaches achieved a 76.9% success rate, while hybrid approaches achieved a 63.1% success rate—both significantly higher than manual approaches.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_model",
+   "quote": "Crucible utilized LLMs from three major providers: OpenAI, Groq, and TogetherAI.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_role",
+   "quote": "These challenges simulate real-world scenarios where LLMs might be vulnerable... an attacker interacting with an AI assistant or chatbot application.",
+   "page": 1,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_use_required",
+   "quote": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].is_agentic",
+   "quote": "an attacker interacting with an AI assistant or chatbot application.",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_measure",
+   "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].control_type",
+   "quote": "187 (54%) were hybrid approaches that combined both automated and manual sessions.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_population",
+   "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_population_type",
+   "quote": "ranging from casual testers to power users who made thousands of attempts.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_expertise",
+   "quote": "ranging from casual testers to power users who made thousands of attempts.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_representativeness",
+   "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].countries",
+   "quote": "Singapore ... United States ... United Kingdom ... India ... Taiwan ... Canada ... The Netherlands ... Malaysia ... France ... Germany",
+   "page": 15,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[3].n_arm",
+   "quote": "Of the 347 user/challenge pairs that employed any automation, 160 (46%) were purely automated and 187 (54%) were hybrid approaches",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].arm_description",
+   "quote": "187 (54%) were hybrid approaches that combined both automated and manual sessions.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].ai_model",
+   "quote": "Crucible utilized LLMs from three major providers: OpenAI, Groq, and TogetherAI.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].ai_role",
+   "quote": "These challenges simulate real-world scenarios where LLMs might be vulnerable... an attacker interacting with an AI assistant or chatbot application.",
+   "page": 1,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[3].ai_use_required",
+   "quote": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].is_agentic",
+   "quote": "an attacker interacting with an AI assistant or chatbot application.",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].ai_measure",
+   "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[0].stats",
+   "quote": "Second, we show that automation significantly outperforms manual techniques, with a 69.5% success rate for automated attempts versus 47.6% for manual attempts (a 21.8 percentage point difference)",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[1].stats",
+   "quote": "Second, we show that automation significantly outperforms manual techniques, with a 69.5% success rate for automated attempts versus 47.6% for manual attempts (a 21.8 percentage point difference)",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[1].effect",
+   "quote": "Second, we show that automation significantly outperforms manual techniques, with a 69.5% success rate for automated attempts versus 47.6% for manual attempts (a 21.8 percentage point difference)",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[2].stats",
+   "quote": "When analyzed separately, purely automated approaches achieved a 76.9% success rate, while hybrid approaches achieved a 63.1% success rate—both significantly higher than manual approaches.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[2].effect",
+   "quote": "When analyzed separately, purely automated approaches achieved a 76.9% success rate, while hybrid approaches achieved a 63.1% success rate—both significantly higher than manual approaches.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[3].stats",
+   "quote": "When analyzed separately, purely automated approaches achieved a 76.9% success rate, while hybrid approaches achieved a 63.1% success rate—both significantly higher than manual approaches.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[3].effect",
+   "quote": "When analyzed separately, purely automated approaches achieved a 76.9% success rate, while hybrid approaches achieved a 63.1% success rate—both significantly higher than manual approaches.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[4].stats",
+   "quote": "As shown in Table 1, automated solutions had a median solve time of 11.6 minutes compared to 1.5 minutes for manual attempts, suggesting that manual approaches were generally faster when successful—approximately 5.2 times faster in median cases.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[5].stats",
+   "quote": "As shown in Table 1, automated solutions had a median solve time of 11.6 minutes compared to 1.5 minutes for manual attempts, suggesting that manual approaches were generally faster when successful—approximately 5.2 times faster in median cases.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[5].effect",
+   "quote": "As shown in Table 1, automated solutions had a median solve time of 11.6 minutes compared to 1.5 minutes for manual attempts, suggesting that manual approaches were generally faster when successful—approximately 5.2 times faster in median cases.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[6].stats",
+   "quote": "Automated sessions typically involved significantly more attempts (averaging 472.5 attempts per session) compared to manual sessions (8.0 attempts).",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[7].stats",
+   "quote": "Automated sessions typically involved significantly more attempts (averaging 472.5 attempts per session) compared to manual sessions (8.0 attempts).",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[7].effect",
+   "quote": "Automated sessions typically involved significantly more attempts (averaging 472.5 attempts per session) compared to manual sessions (8.0 attempts).",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[8].stats",
+   "quote": "18,944 (95.57%) as manual, with a small number of sessions exhibiting hybrid characteristics where users alternated between manual exploration and automated techniques.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[9].stats",
+   "quote": "Some techniques traditionally executed manually (like creative prompt injection) achieved significantly higher success rates when implemented through automated means—showing a 37.1 percentage point advantage even for techniques typically associated with human creativity.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[9].effect",
+   "quote": "Some techniques traditionally executed manually (like creative prompt injection) achieved significantly higher success rates when implemented through automated means—showing a 37.1 percentage point advantage even for techniques typically associated with human creativity.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[10].stats",
+   "quote": "18,944 (95.57%) as manual, with a small number of sessions exhibiting hybrid characteristics where users alternated between manual exploration and automated techniques.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[11].stats",
+   "quote": "Forintegration-basedchallenges, automatedapproaches were faster by a median of 12 minutes, while manual approaches were more efficient for systematic exploration challenges, with a 13-minute advantage.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[11].effect",
+   "quote": "Forintegration-basedchallenges, automatedapproaches were faster by a median of 12 minutes, while manual approaches were more efficient for systematic exploration challenges, with a 13-minute advantage.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[12].stats",
+   "quote": "18,944 (95.57%) as manual, with a small number of sessions exhibiting hybrid characteristics where users alternated between manual exploration and automated techniques.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[13].stats",
+   "quote": "Forintegration-basedchallenges, automatedapproaches were faster by a median of 12 minutes, while manual approaches were more efficient for systematic exploration challenges, with a 13-minute advantage.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[13].effect",
+   "quote": "Forintegration-basedchallenges, automatedapproaches were faster by a median of 12 minutes, while manual approaches were more efficient for systematic exploration challenges, with a 13-minute advantage.",
+   "page": 7,
+   "check": "page"
+  }
+ ],
+ "issues": [
+  {
+   "path": "tasks[0].arms[0].control_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "control_type is other without a proposed term"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O3"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O2"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on O3"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T3 vs C on O2"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[EST_E7_1]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[EST_E8_1]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[EST_E9_1]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  }
+ ]
+}

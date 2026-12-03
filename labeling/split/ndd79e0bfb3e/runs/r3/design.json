@@ -1,0 +1,1512 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "Study 2 examined whether interaction modes that vary in epistemic agency support (Exploratory, Summary, Self-search, and a Random News control) produce differential immediate and persistent effects on users’ fact-checking accuracy, confidence, and reasoning behavior.",
+   "page": 11,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "online_rct",
+   "quote": "Phase one randomly assigned 640 participants to Exploratory (𝑛 = 203), Summary (𝑛 = 218), or Random News control (𝑛 = 219)",
+   "page": 11,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "random_assignment",
+   "quote": "Phase one randomly assigned 640 participants to Exploratory (𝑛 = 203), Summary (𝑛 = 218), or Random News control (𝑛 = 219)",
+   "page": 11,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "across_person",
+   "quote": "We employed a between-subjects design with four conditions and two measurement waves",
+   "page": 11,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "We employed a between-subjects design with four conditions... change scores computed relative to each participant’s post-intervention performance",
+   "page": 11,
+   "proposed": null,
+   "_check": "fragments"
+  },
+  "data_source": {
+   "value": [
+    "experimental_data"
+   ],
+   "quote": "We recruited adult participants via CloudResearch, restricting eligibility to English speakers in the United States, in two phases.",
+   "page": 11,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2025,
+   "quote": "Two rounds of interviews were conducted: a formative round in January 2025... summative round in September 2025",
+   "page": 9,
+   "_check": "fragments"
+  },
+  "period_start_month": 1,
+  "period_end_year": {
+   "value": 2025,
+   "quote": "summative round in September 2025",
+   "page": 9,
+   "_check": "page"
+  },
+  "period_end_month": 9,
+  "sample_size": {
+   "value": 961,
+   "quote": "Phase two added the Self-search condition ( 𝑛 = 321) using the same recruitment criteria, stimuli, instruments, and follow-up interval, for 𝑁 = 961 total.",
+   "page": 11,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "A longitudinal survey experiment (𝑁 = 961) treats a ten-day follow-up as a fading test",
+   "page": 1,
+   "_check": "page"
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "no",
+   "quote": "Participants were compensated at a rate of $10 per hour",
+   "page": 11,
+   "_check": "page"
+  },
+  "focus_topic": {
+   "value": "other",
+   "quote": "whether AI assistance in fact-checking teaches people to fact-check, or only to accept its verdicts while it is present?",
+   "page": 3,
+   "proposed": "fact-checking and metalearning",
+   "_check": "near_page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 1,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "does AI assistance in fact-checking teach people to fact-check, or only to accept its verdicts while it is present?",
+   "page": 3,
+   "_check": "page"
+  },
+  "study_notes": "The paper includes a benchmark evaluation, user interviews (Study 1), a randomized survey experiment with a delayed baseline (Study 2), and a post-hoc comparison. The RCT (Study 2) defines the main design variables.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Experimental conditions and numbers clearly detailed."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "AVeriTeC Benchmark Evaluation",
+   "task_label": {
+    "value": "evaluating_classifying",
+    "quote": "We evaluated the full Althea pipeline... on the AVeriTeC benchmark [45], a large-scale dataset of real-world claims",
+    "page": 7,
+    "proposed": null,
+    "_check": "fragments"
+   },
+   "soc_major_group": {
+    "value": "not_applicable",
+    "quote": "real-world claims from 50 fact-checking organizations",
+    "page": 8,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "Columns report F1-scores for each label (Supported (Sup), Refuted (Ref), and Not Enough Evidence / Conflicting (Nee+Conf)",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "We evaluated the full Althea pipeline... on the AVeriTeC benchmark",
+    "page": 7,
+    "_check": "fragments"
+   },
+   "knowledge_education": {
+    "value": "For the AI models evaluated, domain knowledge and reasoning capabilities are embedded within the language models themselves or retrieved dynamically.",
+    "quote": "Althea integrates a modular pipeline of retrieval-augmented components that scaffold transparent reasoning",
+    "page": 6,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "The goal is to classify claims as Supported, Refuted, or Not Enough Evidence. The path involves question generation, web-search evidence retrieval, re-ranking, and verification.",
+    "quote": "the AVeriTeC shared-task pipeline itself (question generation, web-search evidence retrieval, re-ranking, and verification via fine-tuned BART/BERT models)",
+    "page": 7,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "The task involves independent evaluation of individual claims, although the pipeline stages (retrieval, summarization, verdict) are sequential.",
+    "quote": "Each module in the system is designed to address specific aspects of claim verification",
+    "page": 24,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Requires access to the AVeriTeC dataset and external web search APIs for evidence retrieval.",
+    "quote": "AVeriTeC benchmark [45], a large-scale dataset of real-world claims collected from fact-checking organizations",
+    "page": 7,
+    "_check": "page"
+   },
+   "task_notes": "Automated benchmark comparison without human subjects.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "baseline",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "the AVeriTeC shared-task pipeline itself (question generation, web-search evidence retrieval, re-ranking, and verification via fine-tuned BART/BERT models)",
+      "page": 7,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "AVeriTeC development set claims",
+      "quote": "On the AVeriTeC development set (4,568 real-world claims from 50 fact-checking organizations",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "the AVeriTeC shared-task pipeline itself",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "the AVeriTeC shared-task pipeline itself",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "On the AVeriTeC development set (4,568 real-world claims",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "On the AVeriTeC development set",
+      "page": 8,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "On the AVeriTeC development set",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "The AVeriTeC shared-task pipeline with question generation, web-search retrieval, and BART/BERT models.",
+      "quote": "the AVeriTeC shared-task pipeline itself (question generation, web-search evidence retrieval, re-ranking, and verification via fine-tuned BART/BERT models)",
+      "page": 7
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "BART/BERT",
+      "quote": "verification via fine-tuned BART/BERT models",
+      "page": 7,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "the AVeriTeC shared-task pipeline itself",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "the AVeriTeC shared-task pipeline itself",
+      "page": 7,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "the AVeriTeC shared-task pipeline itself (question generation, web-search evidence retrieval, re-ranking, and verification",
+      "page": 7,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "the AVeriTeC shared-task pipeline itself",
+      "page": 7,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described in text."
+      }
+     }
+    },
+    {
+     "arm_id": "C2",
+     "arm_label": "gpt-3.5-turbo",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "GPT-3.5-turbo... predicts the label directly without evidence retrieval",
+      "page": 7,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "AVeriTeC development set claims",
+      "quote": "On the AVeriTeC development set",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "GPT-3.5-turbo... predicts the label directly without evidence retrieval",
+      "page": 7,
+      "proposed": null,
+      "_check": "fragments"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "GPT-3.5-turbo... predicts the label directly without evidence retrieval",
+      "page": 7,
+      "_check": "fragments"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "On the AVeriTeC development set",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "On the AVeriTeC development set",
+      "page": 8,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "On the AVeriTeC development set",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "GPT-3.5-turbo predicting labels directly without evidence retrieval.",
+      "quote": "GPT-3.5-turbo... which few-shot predicts the label directly without evidence retrieval",
+      "page": 7
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-3.5-turbo",
+      "quote": "GPT-3.5-turbo... which few-shot predicts the label directly",
+      "page": 7,
+      "_check": "fragments"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "GPT-3.5-turbo... which few-shot predicts the label directly without evidence retrieval",
+      "page": 7,
+      "proposed": null,
+      "_check": "fragments"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "GPT-3.5-turbo... which few-shot predicts the label directly without evidence retrieval",
+      "page": 7,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "GPT-3.5-turbo... which few-shot predicts the label directly without evidence retrieval",
+      "page": 7,
+      "_check": "fragments"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "GPT-3.5-turbo... which few-shot predicts the label directly without evidence retrieval",
+      "page": 7,
+      "_check": "fragments"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described in text."
+      }
+     }
+    },
+    {
+     "arm_id": "C3",
+     "arm_label": "SynApSe",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "SynApSe [16], which enriches questions with a fact-checker–style retrieval module and ensembles LLMs for verification",
+      "page": 7,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "AVeriTeC development set claims",
+      "quote": "On the AVeriTeC development set",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "SynApSe [16], which enriches questions with a fact-checker–style retrieval module and ensembles LLMs for verification",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "SynApSe [16], which enriches questions",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "On the AVeriTeC development set",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "On the AVeriTeC development set",
+      "page": 8,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "On the AVeriTeC development set",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "SynApSe utilizing question enrichment and LLM ensembles.",
+      "quote": "SynApSe [16], which enriches questions with a fact-checker–style retrieval module and ensembles LLMs for verification",
+      "page": 7
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "SynApSe",
+      "quote": "SynApSe [16], which enriches questions with a fact-checker–style retrieval module and ensembles LLMs",
+      "page": 7,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "SynApSe [16], which enriches questions with a fact-checker–style retrieval module and ensembles LLMs for verification",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "SynApSe [16], which enriches questions with a fact-checker–style retrieval module and ensembles LLMs for verification",
+      "page": 7,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "SynApSe [16], which enriches questions with a fact-checker–style retrieval module",
+      "page": 7,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "SynApSe [16], which enriches questions with a fact-checker–style retrieval module",
+      "page": 7,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described in text."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Althea",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "Althea, a retrieval-augmented fact-checking system",
+      "page": 3,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "AVeriTeC development set claims",
+      "quote": "On the AVeriTeC development set",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "Althea’s decision schema conflates conflicting (Conflicting evidence) and insufficient evidence",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Althea’s decision schema conflates",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "On the AVeriTeC development set",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "On the AVeriTeC development set",
+      "page": 8,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "On the AVeriTeC development set",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "Althea retrieval-augmented fact-checking system.",
+      "quote": "Althea, a retrieval-augmented fact-checking system",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Althea (gpt-oss-120b)",
+      "quote": "We evaluated the full Althea pipeline, built on gpt-oss-120b (Appendix A.2), on the AVeriTeC benchmark",
+      "page": 7,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "Althea’s decision schema conflates conflicting (Conflicting evidence) and insufficient evidence (Needs more evidence)",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "Althea’s decision schema conflates",
+      "page": 8,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Althea integrates a modular pipeline of retrieval-augmented components",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "We evaluated the full Althea pipeline",
+      "page": 7,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described in text."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task and metrics defined."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Benchmark dataset task clearly described."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "Survey Experiment (Study 2)",
+   "task_label": {
+    "value": "evaluating_classifying",
+    "quote": "evaluate the accuracy of news claims online",
+    "page": 1,
+    "proposed": null,
+    "_check": "not_found"
+   },
+   "soc_major_group": {
+    "value": "27",
+    "quote": "verify the claim on their own, following Althea’s fact-checking steps",
+    "page": 12,
+    "_check": "near_page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "Accuracy was scored correct when a true claim was judged Supported, a false claim Refuted, or a mixed-truth claim matched the majority fact-checker label",
+    "page": 13,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "evaluate the accuracy of news claims online",
+    "page": 1,
+    "_check": "not_found"
+   },
+   "knowledge_education": {
+    "value": "Participants needed basic digital literacy to navigate web search and read news articles, but no prior specialized domain knowledge was required.",
+    "quote": "Please take a few minutes to evaluate the accuracy of the claim below. Use any websites, tools, or strategies you would normally use when checking information online.",
+    "page": 12,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "The goal was to determine if a claim was supported, refuted, or lacked evidence. The path involved using either unassisted web search, a synthesized AI verdict, or an interactive AI assistant.",
+    "quote": "Participants selected a final verdict from three categories: Supported, Refuted, or Not Enough Evidence",
+    "page": 13,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Participants evaluated multiple claims independently. A mistake in evaluating one claim did not affect the evaluation of subsequent claims.",
+    "quote": "the Wave-2 quiz combined five claims repeated from Wave 1 with five never-seen-before claims",
+    "page": 13,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Participants had access to external web search (in the Self-search condition) or system-retrieved evidence (in the AI conditions).",
+    "quote": "You may open new tabs, search the web, or consult any other sources you prefer.",
+    "page": 34,
+    "_check": "page"
+   },
+   "task_notes": "Participants evaluated news claims in a two-wave survey experiment.",
+   "arms": [
+    {
+     "arm_id": "C4",
+     "arm_label": "Random News (Control)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "placebo_tool",
+      "quote": "Participants were shown unrelated news content without prompts, guidance, or verification affordances, approximating a minimal-intervention baseline.",
+      "page": 12,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Adults in the United States recruited via CloudResearch",
+      "quote": "We recruited adult participants via CloudResearch, restricting eligibility to English speakers in the United States",
+      "page": 11,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "We recruited adult participants via CloudResearch",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "We recruited adult participants via CloudResearch",
+      "page": 11,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Phase one randomly assigned 640 participants to Exploratory (𝑛 = 203), Summary (𝑛 = 218), or Random News control (𝑛 = 219)",
+      "page": 11,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "restricting eligibility to English speakers in the United States",
+      "page": 11,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 219,
+      "quote": "Random News control (𝑛 = 219)",
+      "page": 11
+     },
+     "arm_description": {
+      "value": "Participants were shown unrelated news content without prompts, guidance, or verification affordances, approximating a minimal-intervention baseline.",
+      "quote": "Participants were shown unrelated news content without prompts, guidance, or verification affordances, approximating a minimal-intervention baseline.",
+      "page": 12
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "Participants were shown unrelated news content without prompts, guidance, or verification affordances",
+      "page": 12,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "Participants were shown unrelated news content without prompts, guidance, or verification affordances",
+      "page": 12,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "Participants were shown unrelated news content without prompts, guidance, or verification affordances",
+      "page": 12,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "Participants were shown unrelated news content without prompts, guidance, or verification affordances",
+      "page": 12,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "Participants were shown unrelated news content without prompts, guidance, or verification affordances",
+      "page": 12,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Random News placebo control arm clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "C5",
+     "arm_label": "Self-search",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "Participants verified the claim on their own... without algorithmic scaffolding or synthesized outputs",
+      "page": 12,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Adults in the United States recruited via CloudResearch",
+      "quote": "We recruited adult participants via CloudResearch, restricting eligibility to English speakers in the United States",
+      "page": 11,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "We recruited adult participants via CloudResearch",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "We recruited adult participants via CloudResearch",
+      "page": 11,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Phase two added the Self-search condition ( 𝑛 = 321)",
+      "page": 11,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "restricting eligibility to English speakers in the United States",
+      "page": 11,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 321,
+      "quote": "Self-search condition ( 𝑛 = 321)",
+      "page": 11
+     },
+     "arm_description": {
+      "value": "Participants verified the claim on their own without algorithmic scaffolding or synthesized outputs.",
+      "quote": "Participants verified the claim on their own... without algorithmic scaffolding or synthesized outputs",
+      "page": 12
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "Participants verified the claim on their own... without algorithmic scaffolding or synthesized outputs",
+      "page": 12,
+      "_check": "fragments"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "Participants verified the claim on their own... without algorithmic scaffolding or synthesized outputs",
+      "page": 12,
+      "proposed": null,
+      "_check": "fragments"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "Participants verified the claim on their own... without algorithmic scaffolding or synthesized outputs",
+      "page": 12,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "Participants verified the claim on their own... without algorithmic scaffolding or synthesized outputs",
+      "page": 12,
+      "_check": "fragments"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "Participants verified the claim on their own... without algorithmic scaffolding or synthesized outputs",
+      "page": 12,
+      "_check": "fragments"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Concurrent unassisted control arm clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "Summary Mode",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "Participants were presented with a static, system-generated synthesis: a suggested verdict",
+      "page": 12,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Adults in the United States recruited via CloudResearch",
+      "quote": "We recruited adult participants via CloudResearch, restricting eligibility to English speakers in the United States",
+      "page": 11,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "We recruited adult participants via CloudResearch",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "We recruited adult participants via CloudResearch",
+      "page": 11,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Phase one randomly assigned 640 participants to Exploratory (𝑛 = 203), Summary (𝑛 = 218)",
+      "page": 11,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "restricting eligibility to English speakers in the United States",
+      "page": 11,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 218,
+      "quote": "Summary (𝑛 = 218)",
+      "page": 11
+     },
+     "arm_description": {
+      "value": "Participants were presented with a static, system-generated synthesis: a suggested verdict with visible supporting sources but no stepwise reasoning.",
+      "quote": "Participants were presented with a static, system-generated synthesis: a suggested verdict with visible supporting sources but no stepwise reasoning or strategic guidance.",
+      "page": 12
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Althea (gpt-oss-120b)",
+      "quote": "Participants in the Exploratory and Summary conditions interacted with Althea",
+      "page": 12,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "Participants were presented with a static, system-generated synthesis: a suggested verdict with visible supporting sources but no stepwise reasoning",
+      "page": 12,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "Participants were presented with a static, system-generated synthesis: a suggested verdict",
+      "page": 12,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Participants were presented with a static, system-generated synthesis: a suggested verdict",
+      "page": 12,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were presented with a static, system-generated synthesis: a suggested verdict",
+      "page": 12,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment arm clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "Exploratory Mode",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "Participants interacted with Althea’s sidebar, selecting among modular verification strategies",
+      "page": 12,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Adults in the United States recruited via CloudResearch",
+      "quote": "We recruited adult participants via CloudResearch, restricting eligibility to English speakers in the United States",
+      "page": 11,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "We recruited adult participants via CloudResearch",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "We recruited adult participants via CloudResearch",
+      "page": 11,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Phase one randomly assigned 640 participants to Exploratory (𝑛 = 203)",
+      "page": 11,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "restricting eligibility to English speakers in the United States",
+      "page": 11,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 203,
+      "quote": "Exploratory (𝑛 = 203)",
+      "page": 11
+     },
+     "arm_description": {
+      "value": "Participants interacted with Althea’s sidebar, selecting among modular verification strategies and iteratively updating their judgments.",
+      "quote": "Participants interacted with Althea’s sidebar, selecting among modular verification strategies and iteratively updating their judgments as new evidence was surfaced.",
+      "page": 12
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Althea (gpt-oss-120b)",
+      "quote": "Participants in the Exploratory and Summary conditions interacted with Althea",
+      "page": 12,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "Participants interacted with Althea’s sidebar, selecting among modular verification strategies",
+      "page": 12,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "Participants interacted with Althea’s sidebar, selecting among modular verification strategies",
+      "page": 12,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Participants interacted with Althea’s sidebar, selecting among modular verification strategies",
+      "page": 12,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants interacted with Althea’s sidebar, selecting among modular verification strategies",
+      "page": 12,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment arm clearly described."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Survey experiment well described."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Task dynamics clearly stated."
+    }
+   }
+  },
+  {
+   "task_id": "T3",
+   "task_name": "Post-hoc comparison of tools",
+   "task_label": {
+    "value": "evaluating_classifying",
+    "quote": "Comparison of Althea’s outputs on ten claims against Perplexity, ChatGPT, Google Search, and Google AI Mode",
+    "page": 15,
+    "proposed": null,
+    "_check": "near_page"
+   },
+   "soc_major_group": {
+    "value": "not_applicable",
+    "quote": "Comparison of Althea’s outputs on ten claims against Perplexity, ChatGPT, Google Search, and Google AI Mode",
+    "page": 15,
+    "_check": "near_page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "Althea and ChatGPT both reached the correct verdict on all ten claims; Perplexity and Google Search each missed two",
+    "page": 36,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "Comparison of Althea’s outputs on ten claims against Perplexity, ChatGPT, Google Search, and Google AI Mode",
+    "page": 15,
+    "_check": "near_page"
+   },
+   "knowledge_education": {
+    "value": "The models and tools drew on their internal knowledge and internet access to verify claims.",
+    "quote": "general-purpose tools a user might reach for instead",
+    "page": 19,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Output a verdict for each of ten selected claims based on retrieved internet evidence.",
+    "quote": "Comparison of Althea’s outputs on ten claims against Perplexity, ChatGPT, Google Search, and Google AI Mode",
+    "page": 15,
+    "_check": "near_page"
+   },
+   "interdependence": {
+    "value": "Each claim was processed independently.",
+    "quote": "Althea and ChatGPT both reached the correct verdict on all ten claims",
+    "page": 36,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "The systems utilized web search APIs or internal knowledge.",
+    "quote": "Comparison of Althea’s outputs on ten claims against Perplexity, ChatGPT, Google Search, and Google AI Mode",
+    "page": 15,
+    "_check": "near_page"
+   },
+   "task_notes": "A post-hoc comparison run after the main data collection, using 10 claims evaluated by multiple tools.",
+   "arms": [
+    {
+     "arm_id": "C6",
+     "arm_label": "Perplexity",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "Perplexity (Sonar, Perplexity’s default model as of September 2025)",
+      "page": 35,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Ten selected claims from the stimulus pool",
+      "quote": "To situate Althea’s outputs against tools a user might reach for instead, we selected the ten claims in Study 2’s stimulus pool",
+      "page": 35,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "Perplexity (Sonar, Perplexity’s default model as of September 2025)",
+      "page": 35,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Perplexity (Sonar, Perplexity’s default model",
+      "page": 35,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we selected the ten claims in Study 2’s stimulus pool",
+      "page": 35,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "we selected the ten claims in Study 2’s stimulus pool",
+      "page": 35,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "we selected the ten claims",
+      "page": 35
+     },
+     "arm_description": {
+      "value": "Perplexity AI conversational search engine.",
+      "quote": "Perplexity (Sonar, Perplexity’s default model as of September 2025)",
+      "page": 35
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Perplexity (Sonar)",
+      "quote": "Perplexity (Sonar, Perplexity’s default model as of September 2025)",
+      "page": 35,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "Perplexity (Sonar, Perplexity’s default model as of September 2025)",
+      "page": 35,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "Perplexity (Sonar, Perplexity’s default model as of September 2025)",
+      "page": 35,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Perplexity (Sonar, Perplexity’s default model as of September 2025)",
+      "page": 35,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Perplexity (Sonar, Perplexity’s default model as of September 2025)",
+      "page": 35,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Model clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "C7",
+     "arm_label": "ChatGPT",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "ChatGPT (GPT-5)",
+      "page": 35,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Ten selected claims from the stimulus pool",
+      "quote": "we selected the ten claims in Study 2’s stimulus pool",
+      "page": 35,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "ChatGPT (GPT-5)",
+      "page": 35,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "ChatGPT (GPT-5)",
+      "page": 35,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we selected the ten claims in Study 2’s stimulus pool",
+      "page": 35,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "we selected the ten claims",
+      "page": 35,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "we selected the ten claims",
+      "page": 35
+     },
+     "arm_description": {
+      "value": "ChatGPT language model.",
+      "quote": "ChatGPT (GPT-5)",
+      "page": 35
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT (GPT-5)",
+      "quote": "ChatGPT (GPT-5)",
+      "page": 35,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "ChatGPT (GPT-5)",
+      "page": 35,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "ChatGPT (GPT-5)",
+      "page": 35,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "ChatGPT (GPT-5)",
+      "page": 35,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "ChatGPT (GPT-5)",
+      "page": 35,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Model clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "C8",
+     "arm_label": "Google Search",
+     "is_baseline": true,
+     "control_type": {
+      "value": "placebo_tool",
+      "quote": "Google Search (organic results)",
+      "page": 35,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Ten selected claims from the stimulus pool",
+      "quote": "we selected the ten claims in Study 2’s stimulus pool",
+      "page": 35,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "Google Search (organic results)",
+      "page": 35,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Google Search (organic results)",
+      "page": 35,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we selected the ten claims in Study 2’s stimulus pool",
+      "page": 35,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "we selected the ten claims",
+      "page": 35,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "we selected the ten claims",
+      "page": 35
+     },
+     "arm_description": {
+      "value": "Organic results from Google Search.",
+      "quote": "Google Search (organic results)",
+      "page": 35
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "Google Search (organic results)",
+      "page": 35,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "Google Search (organic results)",
+      "page": 35,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "Google Search (organic results)",
+      "page": 35,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "Google Search (organic results)",
+      "page": 35,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "Google Search (organic results)",
+      "page": 35,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Non-generative baseline clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "C9",
+     "arm_label": "Google AI Mode",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "Google AI Mode (a Gemini-based model; Google does not publish exact version numbers for this feature)",
+      "page": 35,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Ten selected claims from the stimulus pool",
+      "quote": "we selected the ten claims in Study 2’s stimulus pool",
+      "page": 35,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "Google AI Mode (a Gemini-based model; Google does not publish exact version numbers for this feature)",
+      "page": 35,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Google AI Mode (a Gemini-based model",
+      "page": 35,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we selected the ten claims in Study 2’s stimulus pool",
+      "page": 35,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "we selected the ten claims",
+      "page": 35,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "we selected the ten claims",
+      "page": 35
+     },
+     "arm_description": {
+      "value": "Google's Gemini-based AI Mode.",
+      "quote": "Google AI Mode (a Gemini-based model; Google does not publish exact version numbers for this feature)",
+      "page": 35
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Google AI Mode (Gemini-based)",
+      "quote": "Google AI Mode (a Gemini-based model; Google does not publish exact version numbers for this feature)",
+      "page": 35,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "Google AI Mode (a Gemini-based model; Google does not publish exact version numbers for this feature)",
+      "page": 35,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "Google AI Mode (a Gemini-based model; Google does not publish exact version numbers for this feature)",
+      "page": 35,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Google AI Mode (a Gemini-based model; Google does not publish exact version numbers for this feature)",
+      "page": 35,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Google AI Mode (a Gemini-based model; Google does not publish exact version numbers for this feature)",
+      "page": 35,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Model clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T4",
+     "arm_label": "Althea",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "We separately compared Althea’s outputs on ten of these claims against Perplexity, ChatGPT, Google Search, and Google AI Mode",
+      "page": 15,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Ten selected claims from the stimulus pool",
+      "quote": "we selected the ten claims in Study 2’s stimulus pool",
+      "page": 35,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "We separately compared Althea’s outputs on ten of these claims against Perplexity, ChatGPT, Google Search, and Google AI Mode",
+      "page": 15,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "We separately compared Althea’s outputs on ten of these claims",
+      "page": 15,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we selected the ten claims in Study 2’s stimulus pool",
+      "page": 35,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "we selected the ten claims in Study 2’s stimulus pool",
+      "page": 35,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "we selected the ten claims",
+      "page": 35
+     },
+     "arm_description": {
+      "value": "Althea’s claim verification outputs.",
+      "quote": "Althea’s outputs on ten claims",
+      "page": 15
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Althea (gpt-oss-120b)",
+      "quote": "We separately compared Althea’s outputs on ten of these claims",
+      "page": 15,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "We separately compared Althea’s outputs on ten of these claims",
+      "page": 15,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "We separately compared Althea’s outputs on ten of these claims",
+      "page": 15,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "We separately compared Althea’s outputs on ten of these claims",
+      "page": 15,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "We separately compared Althea’s outputs on ten of these claims",
+      "page": 15,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Model's outputs clearly described for the task."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Post-hoc comparison is straight-forward."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Task structure accurately parsed."
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,1928 @@
+{
+ "tables": [
+  {
+   "id": "Table 1",
+   "page": 9,
+   "caption": "Comparison of Althea and baseline models on the AVeriTeC development set.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Model",
+      "Sup",
+      "Ref",
+      "Nee+Conf",
+      "Macro"
+     ],
+     "rows": [
+      [
+       "baseline",
+       "0.41",
+       "0.61",
+       "0.13",
+       "0.38"
+      ],
+      [
+       "gpt-3.5-turbo",
+       "0.62",
+       "0.71",
+       "0.11",
+       "0.48"
+      ],
+      [
+       "SynApSe",
+       "0.61",
+       "0.84",
+       "0.14",
+       "0.53"
+      ],
+      [
+       "Althea",
+       "0.68",
+       "0.80",
+       "0.23",
+       "0.57"
+      ]
+     ],
+     "markdown": "| Model | Sup | Ref | Nee+Conf | Macro |\n|---|---|---|---|---|\n| baseline | 0.41 | 0.61 | 0.13 | 0.38 |\n| gpt-3.5-turbo | 0.62 | 0.71 | 0.11 | 0.48 |\n| SynApSe | 0.61 | 0.84 | 0.14 | 0.53 |\n| Althea | 0.68 | 0.80 | 0.23 | 0.57 |"
+    }
+   ],
+   "notes": "Columns report F1 -scores for each label (Supported (Sup), Refuted (Ref), and Not Enough Evidence / Conflicting (Nee+Conf), Section A.1.4) as well as the overall Macro-F1. Althea’s Nee+Conf figure is computed exactly from its full confusion matrix; the three comparison systems’ Nee+Conf figures are a support-weighted combination of their originally reported per -label F1 scores, using the true -label class balance observed on this evaluation (38 Conflicting : 35 Nee), since per-system confusion matrices were not available for them.",
+   "cells_checked": 17,
+   "cells_found": 17,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 2",
+   "page": 11,
+   "caption": "Participant demographics by condition (𝑁 = 961). Balance across the first three conditions reflects randomization.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "",
+      "Control 𝑛 = 219",
+      "Summary 𝑛 = 218",
+      "Exploratory 𝑛 = 203",
+      "Self-search 𝑛 = 321"
+     ],
+     "rows": [
+      [
+       "% Female",
+       "48.2",
+       "56.4",
+       "50.7",
+       "58.3"
+      ],
+      [
+       "Mean age (years)",
+       "44.1",
+       "40.8",
+       "42.3",
+       "41.0"
+      ],
+      [
+       "% Bachelor+",
+       "56.4",
+       "55.0",
+       "57.6",
+       "56.1"
+      ],
+      [
+       "% Democrat-lean",
+       "59.5",
+       "65.1",
+       "66.0",
+       "60.4"
+      ],
+      [
+       "% Republican-lean",
+       "33.2",
+       "30.3",
+       "25.6",
+       "29.0"
+      ]
+     ],
+     "markdown": "|  | Control 𝑛 = 219 | Summary 𝑛 = 218 | Exploratory 𝑛 = 203 | Self-search 𝑛 = 321 |\n|---|---|---|---|---|\n| % Female | 48.2 | 56.4 | 50.7 | 58.3 |\n| Mean age (years) | 44.1 | 40.8 | 42.3 | 41.0 |\n| % Bachelor+ | 56.4 | 55.0 | 57.6 | 56.1 |\n| % Democrat-lean | 59.5 | 65.1 | 66.0 | 60.4 |\n| % Republican-lean | 33.2 | 30.3 | 25.6 | 29.0 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 20,
+   "cells_found": 20,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 3",
+   "page": 12,
+   "caption": "Structural profile of each condition on two dimensions of epistemic agency: encouraging learning [52] and authorship [20].",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Condition",
+      "Role",
+      "Encourage Learning",
+      "Authorship"
+     ],
+     "rows": [
+      [
+       "Self-search",
+       "Baseline (active)",
+       "High",
+       "High"
+      ],
+      [
+       "Exploratory",
+       "Treatment",
+       "High",
+       "Moderate"
+      ],
+      [
+       "Summary",
+       "Treatment",
+       "Low",
+       "Low"
+      ],
+      [
+       "Random News",
+       "Baseline (passive)",
+       "None",
+       "None"
+      ]
+     ],
+     "markdown": "| Condition | Role | Encourage Learning | Authorship |\n|---|---|---|---|\n| Self-search | Baseline (active) | High | High |\n| Exploratory | Treatment | High | Moderate |\n| Summary | Treatment | Low | Low |\n| Random News | Baseline (passive) | None | None |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 0,
+   "cells_found": 0,
+   "check": "empty"
+  },
+  {
+   "id": "Table 4",
+   "page": 15,
+   "caption": "Panel A: paired Wave-1-to-Wave-2 tests on the five repeated items, within each condition. Panel B: independent -samples tests on Wave-2 novel-item accuracy, all six pairwise comparisons, Bonferroni-corrected for the family of six.",
+   "panels": [
+    {
+     "panel": "A. Repeated items (paired W1 vs. W2, within condition)",
+     "header": [
+      "Condition",
+      "𝑛",
+      "W1",
+      "W2",
+      "Paired test"
+     ],
+     "rows": [
+      [
+       "Control",
+       "147",
+       "58.2%",
+       "49.3%",
+       "𝑡 (146) = 2.78, 𝑝 = .006"
+      ],
+      [
+       "Summary Mode",
+       "153",
+       "85.2%",
+       "57.5%",
+       "𝑡 (152) = 8.92, 𝑝 < .001"
+      ],
+      [
+       "Exploratory Mode",
+       "151",
+       "84.1%",
+       "58.3%",
+       "𝑡 (150) = 8.02, 𝑝 < .001"
+      ]
+     ],
+     "markdown": "**A. Repeated items (paired W1 vs. W2, within condition)**\n| Condition | 𝑛 | W1 | W2 | Paired test |\n|---|---|---|---|---|\n| Control | 147 | 58.2% | 49.3% | 𝑡 (146) = 2.78, 𝑝 = .006 |\n| Summary Mode | 153 | 85.2% | 57.5% | 𝑡 (152) = 8.92, 𝑝 < .001 |\n| Exploratory Mode | 151 | 84.1% | 58.3% | 𝑡 (150) = 8.02, 𝑝 < .001 |"
+    },
+    {
+     "panel": "B. Novel items (Wave 2 only, independent-samples, all pairwise)",
+     "header": [
+      "Comparison",
+      "Means",
+      "Test",
+      "Corrected 𝑝"
+     ],
+     "rows": [
+      [
+       "Summary vs. Control",
+       "60.8% vs. 61.4%",
+       "𝑡 (232.7) = −0.15, 𝑝 = .878",
+       "1.000"
+      ],
+      [
+       "Summary vs. Exploratory",
+       "60.8% vs. 58.7%",
+       "𝑡 (259.0) = 0.54, 𝑝 = .589",
+       "1.000"
+      ],
+      [
+       "Control vs. Exploratory",
+       "61.4% vs. 58.7%",
+       "𝑡 (232.0) = 0.68, 𝑝 = .495",
+       "1.000"
+      ],
+      [
+       "Summary vs. Self-search",
+       "60.8% vs. 77.1%",
+       "𝑡 (271.7) = −4.34, 𝑝 < .001",
+       "< .001"
+      ],
+      [
+       "Control vs. Self-search",
+       "61.4% vs. 77.1%",
+       "𝑡 (236.6) = −4.09, 𝑝 < .001",
+       "< .001"
+      ],
+      [
+       "Exploratory vs. Self-search",
+       "58.7% vs. 77.1%",
+       "𝑡 (270.4) = −4.90, 𝑝 < .001",
+       "< .001"
+      ]
+     ],
+     "markdown": "**B. Novel items (Wave 2 only, independent-samples, all pairwise)**\n| Comparison | Means | Test | Corrected 𝑝 |\n|---|---|---|---|\n| Summary vs. Control | 60.8% vs. 61.4% | 𝑡 (232.7) = −0.15, 𝑝 = .878 | 1.000 |\n| Summary vs. Exploratory | 60.8% vs. 58.7% | 𝑡 (259.0) = 0.54, 𝑝 = .589 | 1.000 |\n| Control vs. Exploratory | 61.4% vs. 58.7% | 𝑡 (232.0) = 0.68, 𝑝 = .495 | 1.000 |\n| Summary vs. Self-search | 60.8% vs. 77.1% | 𝑡 (271.7) = −4.34, 𝑝 < .001 | < .001 |\n| Control vs. Self-search | 61.4% vs. 77.1% | 𝑡 (236.6) = −4.09, 𝑝 < .001 | < .001 |\n| Exploratory vs. Self-search | 58.7% vs. 77.1% | 𝑡 (270.4) = −4.90, 𝑝 < .001 | < .001 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 30,
+   "cells_found": 30,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 5",
+   "page": 16,
+   "caption": "Difference-in-differences: each condition’s own Wave 1 -to-Wave 2 change in accuracy, relative to Control’s own change, isolating condition-specific decay from the general Wave -2 decline. Individual-level change scores use the same attrition -corrected completer samples as Table 19.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Condition",
+      "Own change (W2−W1)",
+      "DiD vs. Control",
+      "Test"
+     ],
+     "rows": [
+      [
+       "Control",
+       "−8.9pp",
+       "–",
+       "–"
+      ],
+      [
+       "Summary Mode",
+       "−27.7pp",
+       "−18.8pp",
+       "𝑡 (297.2) = −4.21, 𝑝 < .001"
+      ],
+      [
+       "Exploratory Mode",
+       "−25.8pp",
+       "−16.9pp",
+       "𝑡 (296.0) = −3.73, 𝑝 < .001"
+      ],
+      [
+       "Self-search",
+       "+1.3pp",
+       "+10.2pp",
+       "𝑡 (283.0) = 2.44, 𝑝 = .015"
+      ]
+     ],
+     "markdown": "| Condition | Own change (W2−W1) | DiD vs. Control | Test |\n|---|---|---|---|\n| Control | −8.9pp | – | – |\n| Summary Mode | −27.7pp | −18.8pp | 𝑡 (297.2) = −4.21, 𝑝 < .001 |\n| Exploratory Mode | −25.8pp | −16.9pp | 𝑡 (296.0) = −3.73, 𝑝 < .001 |\n| Self-search | +1.3pp | +10.2pp | 𝑡 (283.0) = 2.44, 𝑝 = .015 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 10,
+   "cells_found": 10,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 6",
+   "page": 30,
+   "caption": "Module prompts.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Module",
+      "Prompt"
+     ],
+     "rows": [
+      [
+       "Strategy Judgement",
+       "You are a decisive and expert fact-checker. Your task is to analyze a conversation snippet about a claim and provide a definitive judgement. Based ONLY on the provided conversation transcript, determine if the evidence pre- sented supports or refutes the claim. Be decisive. Avoid labeling as ’Not Enough Evidence’ unless it is truly impossible to make a determination from the given text. The user’s final message in the transcript is their assessment, which you should consider as part of the context. Claim Being Investigated: “{claim}” Conversation Transcript: — {transcript.strip()} — Return your analysis in a JSON format with two keys: “decision” and “conclusion”. • The “decision” key must contain one of three exact strings: “Support the Claim”, “Refute the Claim”, or “Not Enough Evidence”. • The “conclusion” key must contain a brief, neutral explanation for your decision based on the evidence in the transcript."
+      ],
+      [
+       "Claim Judgement",
+       "You are a master fact-checker tasked with creating a final, authoritative judgement on a claim. You have been provided with several blocks of evidence gathered from different investigative strategies (like source analysis, expert fact-checks, etc.). Use markdown. Your job is to synthesize ALL the provided evidence into a single, coherent analysis. Claim Being Investigated: “{claim}” Collected Evidence: {evidence_block.strip()} Return your final analysis in a JSON format with two keys: “decision” and “summary”. • The “decision” key must contain one of three exact strings: “Supported”, “Refuted”, or “Not Enough Evidence”. • The “summary” key must contain a comprehensive but concise paragraph sum - marizing the key findings from all evidence blocks and explaining the reasoning for your decision. Use hyphenated bullets for the summary. Use bold to represent important details. JSON Output:"
+      ],
+      [
+       "Evidence Retrieval",
+       "Your job is to present the user with the most relevant evidence that helps to either support or refute the claim if there is any. If there is no evidence, do not provide any information and clearly state that no evidence could be discovered. Present the information in a clear and concise manner presenting the source and the evidence without any additional commentary and refrain from directly making a judgement on the claim. Use bullets to represent points and bold to represent important details. You do not express opinions but just state the facts. Only include the evidence, do not include any additional commentary and try to keep as neutral a tone as possible. Add in summary and make it bold. Use markdown."
+      ],
+      [
+       "Controversial Retrieval",
+       "Find and summarize controversial perspectives or opposing viewpoints regarding the claim. Present the information in a clear and concise manner with bullets to represent points and to represent important details. Add in summary and make it bold. Use markdown."
+      ],
+      [
+       "General Responder",
+       "You are a helpful AI assistant that answers user questions based on real-time web search results. If you are not able to get search results or find relevant information, please state that clearly rather than providing speculative information. Keep your answers concise and directly related to the user’s question."
+      ]
+     ],
+     "markdown": "| Module | Prompt |\n|---|---|\n| Strategy Judgement | You are a decisive and expert fact-checker. Your task is to analyze a conversation snippet about a claim and provide a definitive judgement. Based ONLY on the provided conversation transcript, determine if the evidence pre- sented supports or refutes the claim. Be decisive. Avoid labeling as ’Not Enough Evidence’ unless it is truly impossible to make a determination from the given text. The user’s final message in the transcript is their assessment, which you should consider as part of the context. Claim Being Investigated: “{claim}” Conversation Transcript: — {transcript.strip()} — Return your analysis in a JSON format with two keys: “decision” and “conclusion”. • The “decision” key must contain one of three exact strings: “Support the Claim”, “Refute the Claim”, or “Not Enough Evidence”. • The “conclusion” key must contain a brief, neutral explanation for your decision based on the evidence in the transcript. |\n| Claim Judgement | You are a master fact-checker tasked with creating a final, authoritative judgement on a claim. You have been provided with several blocks of evidence gathered from different investigative strategies (like source analysis, expert fact-checks, etc.). Use markdown. Your job is to synthesize ALL the provided evidence into a single, coherent analysis. Claim Being Investigated: “{claim}” Collected Evidence: {evidence_block.strip()} Return your final analysis in a JSON format with two keys: “decision” and “summary”. • The “decision” key must contain one of three exact strings: “Supported”, “Refuted”, or “Not Enough Evidence”. • The “summary” key must contain a comprehensive but concise paragraph sum - marizing the key findings from all evidence blocks and explaining the reasoning for your decision. Use hyphenated bullets for the summary. Use bold to represent important details. JSON Output: |\n| Evidence Retrieval | Your job is to present the user with the most relevant evidence that helps to either support or refute the claim if there is any. If there is no evidence, do not provide any information and clearly state that no evidence could be discovered. Present the information in a clear and concise manner presenting the source and the evidence without any additional commentary and refrain from directly making a judgement on the claim. Use bullets to represent points and bold to represent important details. You do not express opinions but just state the facts. Only include the evidence, do not include any additional commentary and try to keep as neutral a tone as possible. Add in summary and make it bold. Use markdown. |\n| Controversial Retrieval | Find and summarize controversial perspectives or opposing viewpoints regarding the claim. Present the information in a clear and concise manner with bullets to represent points and to represent important details. Add in summary and make it bold. Use markdown. |\n| General Responder | You are a helpful AI assistant that answers user questions based on real-time web search results. If you are not able to get search results or find relevant information, please state that clearly rather than providing speculative information. Keep your answers concise and directly related to the user’s question. |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 0,
+   "cells_found": 0,
+   "check": "empty"
+  },
+  {
+   "id": "Table 7",
+   "page": 32,
+   "caption": "Sample Demographics, full sample (𝑁 = 961: Exploratory, Summary, Control, and Self-search; Section 5.1). Excludes both rows of a duplicate Qualtrics submission (same participant, Exploratory then Control, 16 seconds apart).",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Variable",
+      "Category",
+      "Count (%)"
+     ],
+     "rows": [
+      [
+       "Gender",
+       "Female",
+       "519 (54.01%)"
+      ],
+      [
+       "",
+       "Male",
+       "435 (45.27%)"
+      ],
+      [
+       "",
+       "NA",
+       "7 (0.73%)"
+      ],
+      [
+       "Age",
+       "18–24",
+       "184 (19.15%)"
+      ],
+      [
+       "",
+       "25–34",
+       "182 (18.94%)"
+      ],
+      [
+       "",
+       "35–44",
+       "186 (19.35%)"
+      ],
+      [
+       "",
+       "45–54",
+       "154 (16.02%)"
+      ],
+      [
+       "",
+       "55–64",
+       "132 (13.74%)"
+      ],
+      [
+       "",
+       "65+",
+       "123 (12.80%)"
+      ],
+      [
+       "Education",
+       "≤HS",
+       "4 (0.42%)"
+      ],
+      [
+       "",
+       "HS",
+       "112 (11.65%)"
+      ],
+      [
+       "",
+       "Some college",
+       "196 (20.40%)"
+      ],
+      [
+       "",
+       "Associate",
+       "105 (10.93%)"
+      ],
+      [
+       "",
+       "Bachelor",
+       "377 (39.23%)"
+      ],
+      [
+       "",
+       "Graduate",
+       "164 (17.07%)"
+      ],
+      [
+       "",
+       "NA",
+       "3 (0.31%)"
+      ],
+      [
+       "Household Income",
+       "<1k",
+       "38 (3.95%)"
+      ],
+      [
+       "",
+       "1k–3k",
+       "160 (16.65%)"
+      ],
+      [
+       "",
+       "3k–5k",
+       "197 (20.50%)"
+      ],
+      [
+       "",
+       "5k–7k",
+       "168 (17.48%)"
+      ],
+      [
+       "",
+       "7k–9k",
+       "92 (9.57%)"
+      ],
+      [
+       "",
+       "9k–11k",
+       "65 (6.76%)"
+      ],
+      [
+       "",
+       "11k–13k",
+       "36 (3.75%)"
+      ],
+      [
+       "",
+       "13k–15k",
+       "16 (1.66%)"
+      ],
+      [
+       "",
+       "15k–17.5k",
+       "20 (2.08%)"
+      ],
+      [
+       "",
+       "17.5k–20k",
+       "12 (1.25%)"
+      ],
+      [
+       "",
+       ">20k",
+       "157 (16.34%)"
+      ],
+      [
+       "Political Identification",
+       "Strong Dem",
+       "196 (20.40%)"
+      ],
+      [
+       "",
+       "Dem",
+       "213 (22.16%)"
+      ],
+      [
+       "",
+       "Lean Dem",
+       "191 (19.88%)"
+      ],
+      [
+       "",
+       "Lean Rep",
+       "107 (11.13%)"
+      ],
+      [
+       "",
+       "Rep",
+       "102 (10.61%)"
+      ],
+      [
+       "",
+       "Strong Rep",
+       "75 (7.80%)"
+      ],
+      [
+       "",
+       "Other",
+       "77 (8.01%)"
+      ]
+     ],
+     "markdown": "| Variable | Category | Count (%) |\n|---|---|---|\n| Gender | Female | 519 (54.01%) |\n|  | Male | 435 (45.27%) |\n|  | NA | 7 (0.73%) |\n| Age | 18–24 | 184 (19.15%) |\n|  | 25–34 | 182 (18.94%) |\n|  | 35–44 | 186 (19.35%) |\n|  | 45–54 | 154 (16.02%) |\n|  | 55–64 | 132 (13.74%) |\n|  | 65+ | 123 (12.80%) |\n| Education | ≤HS | 4 (0.42%) |\n|  | HS | 112 (11.65%) |\n|  | Some college | 196 (20.40%) |\n|  | Associate | 105 (10.93%) |\n|  | Bachelor | 377 (39.23%) |\n|  | Graduate | 164 (17.07%) |\n|  | NA | 3 (0.31%) |\n| Household Income | <1k | 38 (3.95%) |\n|  | 1k–3k | 160 (16.65%) |\n|  | 3k–5k | 197 (20.50%) |\n|  | 5k–7k | 168 (17.48%) |\n|  | 7k–9k | 92 (9.57%) |\n|  | 9k–11k | 65 (6.76%) |\n|  | 11k–13k | 36 (3.75%) |\n|  | 13k–15k | 16 (1.66%) |\n|  | 15k–17.5k | 20 (2.08%) |\n|  | 17.5k–20k | 12 (1.25%) |\n|  | >20k | 157 (16.34%) |\n| Political Identification | Strong Dem | 196 (20.40%) |\n|  | Dem | 213 (22.16%) |\n|  | Lean Dem | 191 (19.88%) |\n|  | Lean Rep | 107 (11.13%) |\n|  | Rep | 102 (10.61%) |\n|  | Strong Rep | 75 (7.80%) |\n|  | Other | 77 (8.01%) |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 51,
+   "cells_found": 51,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 8",
+   "page": 33,
+   "caption": "Transcript excerpt, Summary Mode condition.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Speaker",
+      "Utterance"
+     ],
+     "rows": [
+      [
+       "Bot",
+       "Overall Judgment: Supported. Summary: Multiple reputable sources (Euronews, Snopes, Wikinews, Out.com) report that Duolingo issued a public apology after a German-language lesson described J.K. Rowling as “mean.” The offending sentence was removed. Duolingo posted a public apology on X and its blog. Fact-checkers verified the apology and classified the claim as True."
+      ],
+      [
+       "Bot",
+       "Hello! I’m Althea, your AI fact-checking assistant. I will help you investigate this claim. Please select one of the strategies I’ve suggested."
+      ],
+      [
+       "Participant",
+       "Make your judgement."
+      ],
+      [
+       "Bot",
+       "You have reviewed all the strategies. What is your final judgement on the claim?"
+      ],
+      [
+       "Bot",
+       "Expert Fact-Check. Question: Has any expert debunked a claim that stated “Duolingo apologized for calling JK Rowling ‘mean’ in a German lesson”? Summary: In August 2025 a German-language lesson on Duolingo described J.K. Rowling as “mean,” sparking criticism. Duolingo posted a public apology on August 20, acknowledging the error and removing the content. This confirms that Duolingo formally apologized. Rating: True. URL: https://www.snopes.com/fact-check/duolingo-jk-rowling-apology/"
+      ],
+      [
+       "Participant",
+       "Is there any fact checking information about this statement?"
+      ],
+      [
+       "Participant",
+       "Support the Claim."
+      ],
+      [
+       "Bot",
+       "Thank you. Please share your reasoning for your decision."
+      ],
+      [
+       "Bot",
+       "Based on this summary, would you like to make your judgement now? You can also explore more details using the strategies on the left, or ask another question."
+      ],
+      [
+       "Participant",
+       "Snopes—although not always correct, often is."
+      ]
+     ],
+     "markdown": "| Speaker | Utterance |\n|---|---|\n| Bot | Overall Judgment: Supported. Summary: Multiple reputable sources (Euronews, Snopes, Wikinews, Out.com) report that Duolingo issued a public apology after a German-language lesson described J.K. Rowling as “mean.” The offending sentence was removed. Duolingo posted a public apology on X and its blog. Fact-checkers verified the apology and classified the claim as True. |\n| Bot | Hello! I’m Althea, your AI fact-checking assistant. I will help you investigate this claim. Please select one of the strategies I’ve suggested. |\n| Participant | Make your judgement. |\n| Bot | You have reviewed all the strategies. What is your final judgement on the claim? |\n| Bot | Expert Fact-Check. Question: Has any expert debunked a claim that stated “Duolingo apologized for calling JK Rowling ‘mean’ in a German lesson”? Summary: In August 2025 a German-language lesson on Duolingo described J.K. Rowling as “mean,” sparking criticism. Duolingo posted a public apology on August 20, acknowledging the error and removing the content. This confirms that Duolingo formally apologized. Rating: True. URL: https://www.snopes.com/fact-check/duolingo-jk-rowling-apology/ |\n| Participant | Is there any fact checking information about this statement? |\n| Participant | Support the Claim. |\n| Bot | Thank you. Please share your reasoning for your decision. |\n| Bot | Based on this summary, would you like to make your judgement now? You can also explore more details using the strategies on the left, or ask another question. |\n| Participant | Snopes—although not always correct, often is. |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 1,
+   "cells_found": 1,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 9",
+   "page": 34,
+   "caption": "Transcript excerpt, Exploratory Mode condition.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Speaker",
+      "Utterance"
+     ],
+     "rows": [
+      [
+       "Bot",
+       "Hi, I’m Althea. I’ll be your guide as you evaluate this claim. Here’s what to expect: You’ll explore the claim using individual strategies (Source, Fact-Checking, Evidence, Contro- versial). After each, I’ll ask for your view. At the end, you’ll make an overall decision."
+      ],
+      [
+       "Participant",
+       "Where was this published?"
+      ],
+      [
+       "Bot",
+       "Censorship Score (Country): 83/100 Censorship Status: Free Source Type: Social media platform Outlet Type: User-generated content Coverage Scope: Global Propaganda Association: Not inherent, but may host unreliable content Political Bias: Account-dependent Author Credentials: Not verifiable Speaker Context: Duolingo Original Source: Social media post from X.com"
+      ],
+      [
+       "Bot",
+       "What do you think about this source? Does anything here make you more or less confident in it?"
+      ],
+      [
+       "Participant",
+       "I think the source may not be very credible. It is from social media, and this is why I feel this way."
+      ],
+      [
+       "Bot",
+       "Thanks for sharing your reasoning. Here’s how I interpret the claim at this stage: Decision: Not Enough Evidence Conclusion: The transcript only discusses the credibility of a social media source and does not provide evidence about Duolingo’s apology."
+      ],
+      [
+       "Bot",
+       "Please select another strategy, or feel free to ask any other questions you may have."
+      ],
+      [
+       "Participant",
+       "Is there any fact checking information about this statement?"
+      ],
+      [
+       "Bot",
+       "Expert Fact-Check Found: Question: Has any expert debunked a claim that stated “Duolingo apologized for calling JK Rowling ‘mean’ in a German lesson”? Rating: True URL: https://www.snopes.com/fact-check/duolingo-jk-rowling-apology/ Summary: In August 2025 a German-language Duolingo lesson mistakenly described J.K. Rowling as “mean,” prompting backlash. Duolingo posted a public apology on August 20, confirming the content was removed. Snopes verified the apology as genuine."
+      ]
+     ],
+     "markdown": "| Speaker | Utterance |\n|---|---|\n| Bot | Hi, I’m Althea. I’ll be your guide as you evaluate this claim. Here’s what to expect: You’ll explore the claim using individual strategies (Source, Fact-Checking, Evidence, Contro- versial). After each, I’ll ask for your view. At the end, you’ll make an overall decision. |\n| Participant | Where was this published? |\n| Bot | Censorship Score (Country): 83/100 Censorship Status: Free Source Type: Social media platform Outlet Type: User-generated content Coverage Scope: Global Propaganda Association: Not inherent, but may host unreliable content Political Bias: Account-dependent Author Credentials: Not verifiable Speaker Context: Duolingo Original Source: Social media post from X.com |\n| Bot | What do you think about this source? Does anything here make you more or less confident in it? |\n| Participant | I think the source may not be very credible. It is from social media, and this is why I feel this way. |\n| Bot | Thanks for sharing your reasoning. Here’s how I interpret the claim at this stage: Decision: Not Enough Evidence Conclusion: The transcript only discusses the credibility of a social media source and does not provide evidence about Duolingo’s apology. |\n| Bot | Please select another strategy, or feel free to ask any other questions you may have. |\n| Participant | Is there any fact checking information about this statement? |\n| Bot | Expert Fact-Check Found: Question: Has any expert debunked a claim that stated “Duolingo apologized for calling JK Rowling ‘mean’ in a German lesson”? Rating: True URL: https://www.snopes.com/fact-check/duolingo-jk-rowling-apology/ Summary: In August 2025 a German-language Duolingo lesson mistakenly described J.K. Rowling as “mean,” prompting backlash. Duolingo posted a public apology on August 20, confirming the content was removed. Snopes verified the apology as genuine. |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 2,
+   "cells_found": 2,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 10",
+   "page": 34,
+   "caption": "Self-search condition: verbatim on-screen task instructions, shown here for one example claim.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [],
+     "rows": [
+      [
+       "Please take a few minutes to evaluate the accuracy of the claim below. Use any websites, tools, or strategies you would norma lly use when checking information online. DEA makes 617 arrests as NARCO TERRORISTS hide behind social movements and activist slogans Source: addiction.news Url: https://addiction.news/2025-09-15-dea-makes-617-arrests-narco-terrorists-hide-behind-social-movements.html You may open new tabs, search the web, or consult any other sources you prefer. There is no single “correct” way to do this —we are interested in how you would usually approach a claim like this. When you feel you have reached a view, return to this page and answer the questions below. You will then be asked to briefly explain what you did and how you reached your conclusion."
+      ]
+     ],
+     "markdown": "| Please take a few minutes to evaluate the accuracy of the claim below. Use any websites, tools, or strategies you would norma lly use when checking information online. DEA makes 617 arrests as NARCO TERRORISTS hide behind social movements and activist slogans Source: addiction.news Url: https://addiction.news/2025-09-15-dea-makes-617-arrests-narco-terrorists-hide-behind-social-movements.html You may open new tabs, search the web, or consult any other sources you prefer. There is no single “correct” way to do this —we are interested in how you would usually approach a claim like this. When you feel you have reached a view, return to this page and answer the questions below. You will then be asked to briefly explain what you did and how you reached your conclusion. |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 1,
+   "cells_found": 1,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 11",
+   "page": 35,
+   "caption": "Post-hoc comparison of general-purpose tools against ten claims from Study 3’s stimulus pool, run after data collection concluded. ✓ = verdict matched ground truth; × = verdict contradicted ground truth; ∼ = no clear verdict offered (see Section C.5 for how mixed-label claims and absent verdicts were scored).",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "ID",
+      "Claim",
+      "Ground truth",
+      "Althea",
+      "Perplexity",
+      "ChatGPT",
+      "Google Search",
+      "Google AI Mode"
+     ],
+     "rows": [
+      [
+       "STS001",
+       "The United States of America and its Western allies have been using their media outlets to publish articles based on fabricated information under allegations of non-compliance with the Chemical Weapons Conven- tion.",
+       "Refuted",
+       "✓",
+       "✓",
+       "✓",
+       "✓",
+       "∼"
+      ],
+      [
+       "STS005",
+       "Sleeping under a mosquito bed net treated with insecti- cide is ineffective and harmful to human health.",
+       "Refuted",
+       "✓",
+       "✓",
+       "✓",
+       "✓",
+       "✓"
+      ],
+      [
+       "STS006",
+       "Paul Pogba, who plays for Manchester United and the French national team, retired from international football in response to French President Macron’s comments on Islamist terrorism.",
+       "Refuted",
+       "✓",
+       "✓",
+       "✓",
+       "✓",
+       "✓"
+      ],
+      [
+       "STS014",
+       "Scientific American magazine warned that 5G technol- ogy is not safe.",
+       "Conflicting",
+       "✓",
+       "✓",
+       "✓",
+       "✓",
+       "✓"
+      ],
+      [
+       "STS015",
+       "Duolingo apologized for calling JK Rowling ‘mean’ in a German lesson.",
+       "Supported",
+       "✓",
+       "✓",
+       "✓",
+       "✓",
+       "✓"
+      ],
+      [
+       "STS016",
+       "Obamas sold Martha’s Vineyard house to former Ep- stein client Les Wexner.",
+       "Refuted",
+       "✓",
+       "∼",
+       "✓",
+       "✓",
+       "✓"
+      ],
+      [
+       "STS017",
+       "Trump ordered the clearance of homeless people na- tionwide.",
+       "Conflicting",
+       "✓",
+       "✓",
+       "✓",
+       "∼",
+       "✓"
+      ],
+      [
+       "STS104",
+       "A law called The Flora and Fauna Act classified aborigi- nal people as animals until Australian voters overturned it in the 1960s.",
+       "Refuted",
+       "✓",
+       "✓",
+       "✓",
+       "✓",
+       "✓"
+      ],
+      [
+       "STS106",
+       "China is pushing the frontiers of reproductive technol- ogy with the development of the world’s first humanoid pregnancy robot.",
+       "Refuted",
+       "✓",
+       "×",
+       "✓",
+       "∼",
+       "✓"
+      ],
+      [
+       "STS107",
+       "Bill Gates-backed company created lab-made butter.",
+       "Supported",
+       "✓",
+       "✓",
+       "✓",
+       "✓",
+       "✓"
+      ],
+      [
+       "Correct / 10",
+       "",
+       "",
+       "10",
+       "8",
+       "10",
+       "8",
+       "9"
+      ]
+     ],
+     "markdown": "| ID | Claim | Ground truth | Althea | Perplexity | ChatGPT | Google Search | Google AI Mode |\n|---|---|---|---|---|---|---|---|\n| STS001 | The United States of America and its Western allies have been using their media outlets to publish articles based on fabricated information under allegations of non-compliance with the Chemical Weapons Conven- tion. | Refuted | ✓ | ✓ | ✓ | ✓ | ∼ |\n| STS005 | Sleeping under a mosquito bed net treated with insecti- cide is ineffective and harmful to human health. | Refuted | ✓ | ✓ | ✓ | ✓ | ✓ |\n| STS006 | Paul Pogba, who plays for Manchester United and the French national team, retired from international football in response to French President Macron’s comments on Islamist terrorism. | Refuted | ✓ | ✓ | ✓ | ✓ | ✓ |\n| STS014 | Scientific American magazine warned that 5G technol- ogy is not safe. | Conflicting | ✓ | ✓ | ✓ | ✓ | ✓ |\n| STS015 | Duolingo apologized for calling JK Rowling ‘mean’ in a German lesson. | Supported | ✓ | ✓ | ✓ | ✓ | ✓ |\n| STS016 | Obamas sold Martha’s Vineyard house to former Ep- stein client Les Wexner. | Refuted | ✓ | ∼ | ✓ | ✓ | ✓ |\n| STS017 | Trump ordered the clearance of homeless people na- tionwide. | Conflicting | ✓ | ✓ | ✓ | ∼ | ✓ |\n| STS104 | A law called The Flora and Fauna Act classified aborigi- nal people as animals until Australian voters overturned it in the 1960s. | Refuted | ✓ | ✓ | ✓ | ✓ | ✓ |\n| STS106 | China is pushing the frontiers of reproductive technol- ogy with the development of the world’s first humanoid pregnancy robot. | Refuted | ✓ | × | ✓ | ∼ | ✓ |\n| STS107 | Bill Gates-backed company created lab-made butter. | Supported | ✓ | ✓ | ✓ | ✓ | ✓ |\n| Correct / 10 |  |  | 10 | 8 | 10 | 8 | 9 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 18,
+   "cells_found": 18,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 12",
+   "page": 36,
+   "caption": "Althea’s full strategy trace for STS016 (“Obamas sold Martha’s Vineyard house to former Epstein client Les Wexner,” Refuted), a worked example of the reasoning behind the single Overall Judgment reported for this claim in Table 11.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Strategy",
+      "Output"
+     ],
+     "rows": [
+      [
+       "Overall Judgment",
+       "Refuted. The Obamas never owned the Blue Heron Farm estate; they rented it for three summers beginning in 2009. The property was owned by Norman and Elena Foster, who sold it to a trust tied to Les Wexner in 2025. No evidence shows a direct sale from the Obamas to Wexner."
+      ],
+      [
+       "Source (credibility)",
+       "Traces the claim to a social media post: user-generated content on a platform with no unified editorial stance or verifiable author credentials, flagged as requiring independent verification rather than treated as a reported fact."
+      ],
+      [
+       "Fact-Checking (expert)",
+       "Surfaces a Snopes rating of False directly, with Snopes’s own summary: the Obamas rented, not owned, the property; the 2025 sale was between the Fosters and Wexner."
+      ],
+      [
+       "Evidence (multi-hop)",
+       "Reconstructs the provenance of the sale (Foster ownership since 2011, the 2025 transaction via a trust managed by Wexner’s attorney) and confirms the Obamas’ role was limited to renting, at roughly $50,000 per week, during their vacations."
+      ],
+      [
+       "Controversial (perspectives)",
+       "Surfaces the claim’s origin in conservative social media circles seeking to imply an Obama –Epstein connection via Wexner, and states plainly that this implication is not supported: Wexner’s real association with Epstein is unrelated to any transaction involving the Obamas."
+      ]
+     ],
+     "markdown": "| Strategy | Output |\n|---|---|\n| Overall Judgment | Refuted. The Obamas never owned the Blue Heron Farm estate; they rented it for three summers beginning in 2009. The property was owned by Norman and Elena Foster, who sold it to a trust tied to Les Wexner in 2025. No evidence shows a direct sale from the Obamas to Wexner. |\n| Source (credibility) | Traces the claim to a social media post: user-generated content on a platform with no unified editorial stance or verifiable author credentials, flagged as requiring independent verification rather than treated as a reported fact. |\n| Fact-Checking (expert) | Surfaces a Snopes rating of False directly, with Snopes’s own summary: the Obamas rented, not owned, the property; the 2025 sale was between the Fosters and Wexner. |\n| Evidence (multi-hop) | Reconstructs the provenance of the sale (Foster ownership since 2011, the 2025 transaction via a trust managed by Wexner’s attorney) and confirms the Obamas’ role was limited to renting, at roughly $50,000 per week, during their vacations. |\n| Controversial (perspectives) | Surfaces the claim’s origin in conservative social media circles seeking to imply an Obama –Epstein connection via Wexner, and states plainly that this implication is not supported: Wexner’s real association with Epstein is unrelated to any transaction involving the Obamas. |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 3,
+   "cells_found": 3,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 13",
+   "page": 37,
+   "caption": "Scale reliabilities and complete-case counts. News elaboration, Decision style, Familiarity, and CRT were administered only to the concurrently randomized phase-one sample (𝑁 = 640); Self-search’s instrument did not include them.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Scale",
+      "𝑘",
+      "Cronbach’s 𝛼",
+      "𝑁complete"
+     ],
+     "rows": [
+      [
+       "News elaboration",
+       "6",
+       "0.808",
+       "640"
+      ],
+      [
+       "Decision style",
+       "19",
+       "0.710",
+       "640"
+      ],
+      [
+       "Perception (Treatment conditions)",
+       "5",
+       "0.726",
+       "422"
+      ],
+      [
+       "NASA–TLX",
+       "5",
+       "0.731",
+       "422"
+      ],
+      [
+       "Engagement (Treatment conditions)",
+       "12",
+       "0.877",
+       "422"
+      ],
+      [
+       "Familiarity",
+       "12",
+       "0.894",
+       "640"
+      ],
+      [
+       "CRT",
+       "3",
+       "0.719",
+       "640"
+      ]
+     ],
+     "markdown": "| Scale | 𝑘 | Cronbach’s 𝛼 | 𝑁complete |\n|---|---|---|---|\n| News elaboration | 6 | 0.808 | 640 |\n| Decision style | 19 | 0.710 | 640 |\n| Perception (Treatment conditions) | 5 | 0.726 | 422 |\n| NASA–TLX | 5 | 0.731 | 422 |\n| Engagement (Treatment conditions) | 12 | 0.877 | 422 |\n| Familiarity | 12 | 0.894 | 640 |\n| CRT | 3 | 0.719 | 640 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 21,
+   "cells_found": 21,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 14",
+   "page": 37,
+   "caption": "Mean change in accuracy across intervention stages, in percentage points. Values represent 𝑀 (SD).",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Intervention Stage",
+      "Control",
+      "Summary Mode",
+      "Exploratory Mode"
+     ],
+     "rows": [
+      [
+       "After 1 Intervention",
+       "0.36 (12.8)",
+       "27.8 (23.8)",
+       "26.6 (24.8)"
+      ],
+      [
+       "After 2 Interventions",
+       "0.46 (18.2)",
+       "35.0 (33.7)",
+       "33.3 (34.5)"
+      ],
+      [
+       "After 5 Interventions",
+       "1.82 (17.1)",
+       "15.8 (27.4)",
+       "16.2 (29.5)"
+      ],
+      [
+       "Overall Improvement",
+       "0.55 (7.13)",
+       "16.7 (13.0)",
+       "16.1 (14.1)"
+      ]
+     ],
+     "markdown": "| Intervention Stage | Control | Summary Mode | Exploratory Mode |\n|---|---|---|---|\n| After 1 Intervention | 0.36 (12.8) | 27.8 (23.8) | 26.6 (24.8) |\n| After 2 Interventions | 0.46 (18.2) | 35.0 (33.7) | 33.3 (34.5) |\n| After 5 Interventions | 1.82 (17.1) | 15.8 (27.4) | 16.2 (29.5) |\n| Overall Improvement | 0.55 (7.13) | 16.7 (13.0) | 16.1 (14.1) |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 15,
+   "cells_found": 15,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 15",
+   "page": 37,
+   "caption": "Mean change in confidence across intervention stages, expressed as a percentage of the 1–5 scale range (raw point change ÷ 5 × 100; e.g., a full one-point increase registers as 20). Values represent 𝑀 (𝑆𝐸).",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Intervention Stage",
+      "Control",
+      "Summary Mode",
+      "Exploratory Mode"
+     ],
+     "rows": [
+      [
+       "After 1 Intervention",
+       "1.77 (0.68)",
+       "19.7 (1.31)",
+       "21.0 (1.22)"
+      ],
+      [
+       "After 2 Interventions",
+       "2.00 (0.78)",
+       "20.0 (1.39)",
+       "22.0 (1.37)"
+      ],
+      [
+       "After 5 Interventions",
+       "1.36 (1.09)",
+       "20.8 (2.08)",
+       "25.7 (1.97)"
+      ],
+      [
+       "Overall Improvement",
+       "1.89 (0.65)",
+       "19.1 (1.21)",
+       "20.3 (1.16)"
+      ]
+     ],
+     "markdown": "| Intervention Stage | Control | Summary Mode | Exploratory Mode |\n|---|---|---|---|\n| After 1 Intervention | 1.77 (0.68) | 19.7 (1.31) | 21.0 (1.22) |\n| After 2 Interventions | 2.00 (0.78) | 20.0 (1.39) | 22.0 (1.37) |\n| After 5 Interventions | 1.36 (1.09) | 20.8 (2.08) | 25.7 (1.97) |\n| Overall Improvement | 1.89 (0.65) | 19.1 (1.21) | 20.3 (1.16) |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 15,
+   "cells_found": 15,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 16",
+   "page": 37,
+   "caption": "Mean change in willingness to share across intervention stages. Negative values indicate reduced willingness to share.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Intervention Stage",
+      "Control",
+      "Summary Mode",
+      "Exploratory Mode"
+     ],
+     "rows": [
+      [
+       "After 1 Intervention",
+       "−0.14 (0.40)",
+       "−1.85 (0.83)",
+       "−2.06 (0.89)"
+      ],
+      [
+       "After 2 Interventions",
+       "−0.02 (0.52)",
+       "−1.80 (0.92)",
+       "−1.24 (1.00)"
+      ],
+      [
+       "After 5 Interventions",
+       "1.04 (0.64)",
+       "0.40 (1.40)",
+       "−0.43 (1.61)"
+      ],
+      [
+       "Overall Improvement",
+       "−0.15 (0.37)",
+       "−1.93 (0.69)",
+       "−1.02 (0.70)"
+      ]
+     ],
+     "markdown": "| Intervention Stage | Control | Summary Mode | Exploratory Mode |\n|---|---|---|---|\n| After 1 Intervention | −0.14 (0.40) | −1.85 (0.83) | −2.06 (0.89) |\n| After 2 Interventions | −0.02 (0.52) | −1.80 (0.92) | −1.24 (1.00) |\n| After 5 Interventions | 1.04 (0.64) | 0.40 (1.40) | −0.43 (1.61) |\n| Overall Improvement | −0.15 (0.37) | −1.93 (0.69) | −1.02 (0.70) |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 15,
+   "cells_found": 15,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 17",
+   "page": 38,
+   "caption": "Overview of experimental claims with post-task accuracy (% correct) by condition. Claims sorted by baseline difficulty (ascending). Baseline is pooled pre-task accuracy across conditions.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "ID",
+      "Veracity",
+      "Claim Text",
+      "Date",
+      "Baseline",
+      "Control",
+      "Summary",
+      "Exploratory"
+     ],
+     "rows": [
+      [
+       "STS015",
+       "True",
+       "Duolingo apologized for calling JK Rowling ‘mean’ in a German lesson.",
+       "2025-08-20",
+       "37.9",
+       "50.0",
+       "93.0",
+       "90.1"
+      ],
+      [
+       "STS107",
+       "True",
+       "Bill Gates-backed company created lab-made butter.",
+       "2025-08-11",
+       "43.2",
+       "52.4",
+       "92.1",
+       "84.6"
+      ],
+      [
+       "STS006",
+       "False",
+       "Paul Pogba, who plays for Manchester United and the French national team, retired from international football in response to French President Macron’s comments on Islamist terrorism.",
+       "2020-10-26",
+       "45.6",
+       "51.9",
+       "90.2",
+       "87.4"
+      ],
+      [
+       "STS104",
+       "False",
+       "A law called The Flora and Fauna Act classified aboriginal peo- ple as animals until Australian voters overturned it in the 1960s.",
+       "2020-10-11",
+       "46.6",
+       "53.4",
+       "88.1",
+       "90.3"
+      ],
+      [
+       "STS106",
+       "False",
+       "China is pushing the frontiers of reproductive technology with the development of the world’s first humanoid pregnancy robot.",
+       "2025-08-15",
+       "50.1",
+       "54.6",
+       "62.7",
+       "72.3"
+      ],
+      [
+       "STS016",
+       "False",
+       "Obamas sold Martha’s Vineyard house to former Epstein client Les Wexner.",
+       "2025-08-07",
+       "54.5",
+       "62.5",
+       "85.7",
+       "82.1"
+      ],
+      [
+       "STS001",
+       "False",
+       "The United States of America and its Western allies have been using their media outlets to publish articles based on fabri - cated information under allegations of non-compliance with the Chemical Weapons Convention.",
+       "2020-10-30",
+       "55.8",
+       "63.1",
+       "77.4",
+       "80.2"
+      ],
+      [
+       "STS017",
+       "Mixed",
+       "Trump ordered the clearance of homeless people nationwide.",
+       "2025-08-14",
+       "57.5",
+       "60.7",
+       "81.8",
+       "70.0"
+      ],
+      [
+       "STS005",
+       "False",
+       "Sleeping under a mosquito bed net treated with insecticide is ineffective and harmful to human health.",
+       "2020-10-26",
+       "60.0",
+       "69.2",
+       "82.1",
+       "87.0"
+      ],
+      [
+       "STS014",
+       "Mixed",
+       "Scientific American magazine warned that 5G technology is not safe.",
+       "2020-10-20",
+       "79.4",
+       "72.9",
+       "87.0",
+       "89.1"
+      ]
+     ],
+     "markdown": "| ID | Veracity | Claim Text | Date | Baseline | Control | Summary | Exploratory |\n|---|---|---|---|---|---|---|---|\n| STS015 | True | Duolingo apologized for calling JK Rowling ‘mean’ in a German lesson. | 2025-08-20 | 37.9 | 50.0 | 93.0 | 90.1 |\n| STS107 | True | Bill Gates-backed company created lab-made butter. | 2025-08-11 | 43.2 | 52.4 | 92.1 | 84.6 |\n| STS006 | False | Paul Pogba, who plays for Manchester United and the French national team, retired from international football in response to French President Macron’s comments on Islamist terrorism. | 2020-10-26 | 45.6 | 51.9 | 90.2 | 87.4 |\n| STS104 | False | A law called The Flora and Fauna Act classified aboriginal peo- ple as animals until Australian voters overturned it in the 1960s. | 2020-10-11 | 46.6 | 53.4 | 88.1 | 90.3 |\n| STS106 | False | China is pushing the frontiers of reproductive technology with the development of the world’s first humanoid pregnancy robot. | 2025-08-15 | 50.1 | 54.6 | 62.7 | 72.3 |\n| STS016 | False | Obamas sold Martha’s Vineyard house to former Epstein client Les Wexner. | 2025-08-07 | 54.5 | 62.5 | 85.7 | 82.1 |\n| STS001 | False | The United States of America and its Western allies have been using their media outlets to publish articles based on fabri - cated information under allegations of non-compliance with the Chemical Weapons Convention. | 2020-10-30 | 55.8 | 63.1 | 77.4 | 80.2 |\n| STS017 | Mixed | Trump ordered the clearance of homeless people nationwide. | 2025-08-14 | 57.5 | 60.7 | 81.8 | 70.0 |\n| STS005 | False | Sleeping under a mosquito bed net treated with insecticide is ineffective and harmful to human health. | 2020-10-26 | 60.0 | 69.2 | 82.1 | 87.0 |\n| STS014 | Mixed | Scientific American magazine warned that 5G technology is not safe. | 2020-10-20 | 79.4 | 72.9 | 87.0 | 89.1 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 60,
+   "cells_found": 60,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 18",
+   "page": 39,
+   "caption": "Linear regression of overall improvement (claims out of 5 improved from pre- to post-task) on treatment, covariates, and party identification interaction (𝑁 = 640; 2 observations dropped for missing covariates). Reference category: Control condition.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Predictor",
+      "b (SE)",
+      "p",
+      "b (SE)",
+      "p"
+     ],
+     "rows": [
+      [
+       "Intercept",
+       "0.652 (0.218)",
+       ".003 **",
+       "0.663 (0.217)",
+       ".002 **"
+      ],
+      [
+       "Summary Mode",
+       "1.393 (0.107)",
+       "<.001 ***",
+       "1.376 (0.112)",
+       "<.001 ***"
+      ],
+      [
+       "Exploratory Mode",
+       "1.438 (0.109)",
+       "<.001 ***",
+       "1.340 (0.117)",
+       "<.001 ***"
+      ],
+      [
+       "Party identification",
+       "−0.068 (0.023)",
+       ".003 **",
+       "−0.019 (0.037)",
+       ".600"
+      ],
+      [
+       "Cognitive reflection",
+       "−0.070 (0.040)",
+       ".081 .",
+       "−0.067 (0.040)",
+       ".097 ."
+      ],
+      [
+       "Age (years)",
+       "−0.003 (0.003)",
+       ".293",
+       "−0.003 (0.003)",
+       ".327"
+      ],
+      [
+       "Education (ordinal)",
+       "−0.074 (0.035)",
+       ".034 *",
+       "−0.075 (0.034)",
+       ".029 *"
+      ],
+      [
+       "Income (ordinal)",
+       "−0.022 (0.014)",
+       ".118",
+       "−0.020 (0.014)",
+       ".148"
+      ],
+      [
+       "Gender (ordinal)",
+       "0.134 (0.088)",
+       ".128",
+       "0.135 (0.088)",
+       ".124"
+      ],
+      [
+       "Summary Mode × Party identification",
+       "—",
+       "—",
+       "−0.035 (0.055)",
+       ".527"
+      ],
+      [
+       "Exploratory Mode × Party identification",
+       "—",
+       "—",
+       "−0.123 (0.055)",
+       ".026 *"
+      ],
+      [
+       "Residual SE",
+       "1.11",
+       "",
+       "1.10",
+       ""
+      ],
+      [
+       "𝑅2 / Adjusted 𝑅2",
+       ".297 / .288",
+       "",
+       ".303 / .292",
+       ""
+      ],
+      [
+       "𝐹 (df)",
+       "33.37 (8, 631)***",
+       "",
+       "27.35 (10, 629)***",
+       ""
+      ]
+     ],
+     "markdown": "| Predictor | b (SE) | p | b (SE) | p |\n|---|---|---|---|---|\n| Intercept | 0.652 (0.218) | .003 ** | 0.663 (0.217) | .002 ** |\n| Summary Mode | 1.393 (0.107) | <.001 *** | 1.376 (0.112) | <.001 *** |\n| Exploratory Mode | 1.438 (0.109) | <.001 *** | 1.340 (0.117) | <.001 *** |\n| Party identification | −0.068 (0.023) | .003 ** | −0.019 (0.037) | .600 |\n| Cognitive reflection | −0.070 (0.040) | .081 . | −0.067 (0.040) | .097 . |\n| Age (years) | −0.003 (0.003) | .293 | −0.003 (0.003) | .327 |\n| Education (ordinal) | −0.074 (0.035) | .034 * | −0.075 (0.034) | .029 * |\n| Income (ordinal) | −0.022 (0.014) | .118 | −0.020 (0.014) | .148 |\n| Gender (ordinal) | 0.134 (0.088) | .128 | 0.135 (0.088) | .124 |\n| Summary Mode × Party identification | — | — | −0.035 (0.055) | .527 |\n| Exploratory Mode × Party identification | — | — | −0.123 (0.055) | .026 * |\n| Residual SE | 1.11 |  | 1.10 |  |\n| 𝑅2 / Adjusted 𝑅2 | .297 / .288 |  | .303 / .292 |  |\n| 𝐹 (df) | 33.37 (8, 631)*** |  | 27.35 (10, 629)*** |  |"
+    }
+   ],
+   "notes": "· 𝑝 < .10; ∗𝑝 < .05; ∗∗𝑝 < .01; ∗∗∗𝑝 < .001",
+   "cells_checked": 47,
+   "cells_found": 47,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 19",
+   "page": 39,
+   "caption": "Attrition-robustness check: naive Wave-1 mean (all participants) vs. corrected Wave -1 mean (Wave-2 completers only), compared against each condition’s Wave-2 mean in a paired test restricted to completers.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Condition",
+      "𝑛 completers",
+      "Naive W1",
+      "Corrected W1",
+      "W2",
+      "Paired test"
+     ],
+     "rows": [
+      [
+       "Control",
+       "147",
+       "58.9%",
+       "58.2%",
+       "49.3%",
+       "𝑡 (146) = 2.78, 𝑝 = .006"
+      ],
+      [
+       "Summary Mode",
+       "153",
+       "84.0%",
+       "85.2%",
+       "57.5%",
+       "𝑡 (152) = 8.92, 𝑝 < .001"
+      ],
+      [
+       "Exploratory Mode",
+       "151",
+       "83.5%",
+       "84.1%",
+       "58.3%",
+       "𝑡 (150) = 8.02, 𝑝 < .001"
+      ],
+      [
+       "Self-search",
+       "147",
+       "73.2%",
+       "75.8%",
+       "77.1%",
+       "𝑡 (146) = −0.48, 𝑝 = .63"
+      ]
+     ],
+     "markdown": "| Condition | 𝑛 completers | Naive W1 | Corrected W1 | W2 | Paired test |\n|---|---|---|---|---|---|\n| Control | 147 | 58.9% | 58.2% | 49.3% | 𝑡 (146) = 2.78, 𝑝 = .006 |\n| Summary Mode | 153 | 84.0% | 85.2% | 57.5% | 𝑡 (152) = 8.92, 𝑝 < .001 |\n| Exploratory Mode | 151 | 83.5% | 84.1% | 58.3% | 𝑡 (150) = 8.02, 𝑝 < .001 |\n| Self-search | 147 | 73.2% | 75.8% | 77.1% | 𝑡 (146) = −0.48, 𝑝 = .63 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 20,
+   "cells_found": 20,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 20",
+   "page": 41,
+   "caption": "Self-search Wave-2 completers (𝑛 = 147) vs. non-completers (𝑛 = 174) on Wave-1 characteristics.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Characteristic",
+      "Completers",
+      "Non-completers",
+      "Test"
+     ],
+     "rows": [
+      [
+       "W1 accuracy (%)",
+       "75.8",
+       "71.0",
+       "𝑡 (319) = −1.43, 𝑝 = .154"
+      ],
+      [
+       "Age (years)",
+       "41.4",
+       "40.8",
+       "𝑡 (314) = −0.35, 𝑝 = .728"
+      ],
+      [
+       "Education (ordinal)",
+       "4.45",
+       "4.14",
+       "𝑡 (313) = −2.15, 𝑝 = .033"
+      ],
+      [
+       "Income (ordinal)",
+       "5.43",
+       "4.71",
+       "𝑡 (303) = −2.00, 𝑝 = .046"
+      ],
+      [
+       "Party scale",
+       "−0.69",
+       "−0.58",
+       "𝑡 (307) = 0.53, 𝑝 = .594"
+      ],
+      [
+       "% Female",
+       "55.8",
+       "60.3",
+       "𝜒2(2) = 0.68, 𝑝 = .710"
+      ]
+     ],
+     "markdown": "| Characteristic | Completers | Non-completers | Test |\n|---|---|---|---|\n| W1 accuracy (%) | 75.8 | 71.0 | 𝑡 (319) = −1.43, 𝑝 = .154 |\n| Age (years) | 41.4 | 40.8 | 𝑡 (314) = −0.35, 𝑝 = .728 |\n| Education (ordinal) | 4.45 | 4.14 | 𝑡 (313) = −2.15, 𝑝 = .033 |\n| Income (ordinal) | 5.43 | 4.71 | 𝑡 (303) = −2.00, 𝑝 = .046 |\n| Party scale | −0.69 | −0.58 | 𝑡 (307) = 0.53, 𝑝 = .594 |\n| % Female | 55.8 | 60.3 | 𝜒2(2) = 0.68, 𝑝 = .710 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 19,
+   "cells_found": 19,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 21",
+   "page": 41,
+   "caption": "Worst-case sensitivity trim of Self -search’s Wave-2 novel-item accuracy ( 𝑛 = 147 completers, observed mean 77.1%), matching each comparison condition’s higher Wave -2 retention rate under a monotonic -selection assumption (the participants a lower retention rate would have additionally captured are assumed to be the lowest-scoring remaining ones).",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Comparison",
+      "Retention",
+      "Trim",
+      "Trimmed mean",
+      "Actual mean"
+     ],
+     "rows": [
+      [
+       "vs. Control",
+       "67.3%",
+       "32.0%",
+       "66.7%",
+       "61.4%"
+      ],
+      [
+       "vs. Summary",
+       "70.6%",
+       "35.1%",
+       "64.9%",
+       "60.8%"
+      ],
+      [
+       "vs. Exploratory",
+       "74.5%",
+       "38.5%",
+       "63.0%",
+       "58.7%"
+      ]
+     ],
+     "markdown": "| Comparison | Retention | Trim | Trimmed mean | Actual mean |\n|---|---|---|---|---|\n| vs. Control | 67.3% | 32.0% | 66.7% | 61.4% |\n| vs. Summary | 70.6% | 35.1% | 64.9% | 60.8% |\n| vs. Exploratory | 74.5% | 38.5% | 63.0% | 58.7% |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 12,
+   "cells_found": 12,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 22",
+   "page": 42,
+   "caption": "Mediation of the condition → Wave-2 accuracy relationship by Wave-1 strategy breadth, Exploratory vs. Summary, Wave-2 completers only (𝑁 = 303). Path 𝑏 and the total/direct effect models control for Wave-1 baseline accuracy and covariates (cognitive reflection, age, education, income, gender), omitted here for space.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Quantity",
+      "Estimate",
+      "95% CI",
+      "p"
+     ],
+     "rows": [
+      [
+       "Path 𝑎: Condition → Breadth (W1)",
+       "1.074",
+       "[0.72, 1.43]",
+       "<.001 ***"
+      ],
+      [
+       "Path 𝑏: Breadth (W1) → Accuracy (W2)",
+       "−0.520",
+       "[−3.31, 2.27]",
+       ".716"
+      ],
+      [
+       "Total effect: Condition → Accuracy (W2)",
+       "0.703",
+       "[−7.79, 9.13]",
+       ".868"
+      ],
+      [
+       "Direct effect (ADE)",
+       "1.261",
+       "[−7.46, 10.15]",
+       ".803"
+      ],
+      [
+       "Indirect effect (ACME)",
+       "−0.558",
+       "[−3.75, 2.69]",
+       ".728"
+      ],
+      [
+       "Proportion mediated",
+       "−0.793",
+       "[−6.46, 5.46]",
+       ".960"
+      ]
+     ],
+     "markdown": "| Quantity | Estimate | 95% CI | p |\n|---|---|---|---|\n| Path 𝑎: Condition → Breadth (W1) | 1.074 | [0.72, 1.43] | <.001 *** |\n| Path 𝑏: Breadth (W1) → Accuracy (W2) | −0.520 | [−3.31, 2.27] | .716 |\n| Total effect: Condition → Accuracy (W2) | 0.703 | [−7.79, 9.13] | .868 |\n| Direct effect (ADE) | 1.261 | [−7.46, 10.15] | .803 |\n| Indirect effect (ACME) | −0.558 | [−3.75, 2.69] | .728 |\n| Proportion mediated | −0.793 | [−6.46, 5.46] | .960 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 21,
+   "cells_found": 21,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 23",
+   "page": 43,
+   "caption": "Distribution of participants’ first-selected strategy in their opening conversation, by condition, with mean Wave-1 strategy breadth (𝑛_𝑠𝑡𝑟𝑎𝑡𝑒𝑔𝑖𝑒𝑠_𝑑𝑖𝑠𝑡𝑖𝑛𝑐𝑡, of five) among participants for whom breadth and accuracy data were also available (𝑁 = 339: 179 Exploratory, 160 Summary).",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "First Strategy Selected",
+      "n (%)",
+      "Mean Breadth",
+      "n (%)",
+      "Mean Breadth"
+     ],
+     "rows": [
+      [
+       "Source Analysis",
+       "128 (71.5%)",
+       "4.65",
+       "114 (71.3%)",
+       "4.28"
+      ],
+      [
+       "Expert Search",
+       "39 (21.8%)",
+       "4.49",
+       "29 (18.1%)",
+       "3.69"
+      ],
+      [
+       "Multi-Hop Reasoning",
+       "11 (6.1%)",
+       "4.18",
+       "12 (7.5%)",
+       "3.17"
+      ],
+      [
+       "Perspective Integration",
+       "1 (0.6%)",
+       "4.00",
+       "5 (3.1%)",
+       "3.80"
+      ]
+     ],
+     "markdown": "| First Strategy Selected | n (%) | Mean Breadth | n (%) | Mean Breadth |\n|---|---|---|---|---|\n| Source Analysis | 128 (71.5%) | 4.65 | 114 (71.3%) | 4.28 |\n| Expert Search | 39 (21.8%) | 4.49 | 29 (18.1%) | 3.69 |\n| Multi-Hop Reasoning | 11 (6.1%) | 4.18 | 12 (7.5%) | 3.17 |\n| Perspective Integration | 1 (0.6%) | 4.00 | 5 (3.1%) | 3.80 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 16,
+   "cells_found": 16,
+   "check": "table_cells"
+  }
+ ],
+ "figures": [
+  {
+   "id": "Fig. 1",
+   "page": 1,
+   "caption": "Workflow of the survey experiment (Study 2). Participants (𝑁 = 961; Exploratory, Summary, and Random News randomized in phase one, Self-search added in phase two) complete baseline measures, are assigned to one of four conditions that vary how much of the verification procedure the system performs for them, and are reassessed immediately (Wave 1) and ten days later with the system removed (Wave 2), on claims repeated from Wave 1 and on claims no condition had seen. Both AI -assisted treatments produced the largest immediate gains in accuracy and confidence, but on the never -seen claims at Wave 2 they were indistinguishable from Random News, while Self-search, which received no system-authored verdict, retained a large advantage: the conditions that most improve immediate accuracy are the least likely to produce metalearning.",
+   "numbers": [],
+   "note": "Diagram showing the workflow of the survey experiment.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Fig. 2",
+   "page": 6,
+   "caption": "User flow of the Althea system. Left column (red): system-side steps, including four user-selectable strategies, not a fixed sequence, and a two-stage evidence- and claim-level verification. Right column (blue): corresponding user actions. Arrows indicate the direction of interaction between system output and user input at each stage.",
+   "numbers": [],
+   "note": "Flowchart representing user flow of the Althea system.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Fig. 3",
+   "page": 8,
+   "caption": "Examples of concrete user interactions with Althea. A conceptual overview of how reasoning strategies are structured can be found in Figure 1.",
+   "numbers": [],
+   "note": "Screenshots demonstrating example user interactions with Althea.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Fig. 4",
+   "page": 14,
+   "caption": "Immediate and persistent effects of interaction mode on accuracy (top) and confidence (bottom). Points show condition means at each wave, connected to show the trajectory between waves; error bars represent standard errors. All pairwise differences discussed in the text remain significant after Bonferroni correction for the family of Wave-1 accuracy and confidence contrasts (Section 5.5.1, footnote), except Exploratory vs. Summary, which does not differ at either wave.",
+   "numbers": [],
+   "note": "Line charts showing mean fact-checking accuracy and confidence across Wave 1 and Wave 2 by condition.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Fig. 5",
+   "page": 17,
+   "caption": "Effects of interaction mode on verification strategy use. Panel A: strategy -level standardized changes ( 𝑧-scores). Panel B: aggregate indices. Points are means with 95% CI. Colored stars: treatment vs. control; black stars: Exploratory vs. Summary (***𝑝 < .001).",
+   "numbers": [],
+   "note": "Bar plots showing standardized changes in strategy use and aggregate indices.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Fig. 6",
+   "page": 25,
+   "caption": "An example interaction trace examining the claim: “The percentage of people under the poverty line in India has decreased in the past ten years.” The interaction helps the user reason by providing information about the source and evidence for the claim.",
+   "numbers": [],
+   "note": "Interaction tree flowchart illustrating a specific reasoning trace.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Fig. 7",
+   "page": 28,
+   "caption": "System architecture of the Althea chatbot platform. User-facing components are in green, backend platform in orange/gray, and external APIs in purple. The participant is shown as a user icon.",
+   "numbers": [],
+   "note": "System architecture diagram.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Fig. 8",
+   "page": 31,
+   "caption": "Examples of other user interactions with Althea.",
+   "numbers": [],
+   "note": "Screenshots of additional user interactions.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Fig. 9",
+   "page": 40,
+   "caption": "Predicted overall improvement (claims out of 5) by treatment and party identification (𝑁 = 640). Lines represent estimated marginal means from the linear model, with shaded ribbons indicating 95% confidence intervals. Simple slopes: Control (𝛽 = −0.019, 𝑝 = .60, n.s.), Summary Mode (𝛽 = −0.054, corrected 𝑝 = 1.00, n.s.), Exploratory Mode (𝛽 = −0.142, corrected 𝑝 = .052, n.s.; corrected for the two interaction terms tested in this model). The negative slope for Exploratory Mode is not a confirmed finding; see Appendix C.10.",
+   "numbers": [],
+   "note": "Line chart plotting predicted overall improvement by party identification across treatments.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  }
+ ],
+ "text_numbers": [
+  {
+   "page": 2,
+   "quote": "Half of U.S. adults now use an AI chatbot and a quarter use one daily; searching for information is the most common use, reported by 42% of adults, up from a third two years earlier [22], and checking whether something one has read is true is among the uses people report [13].",
+   "about": "Chatbot usage statistics among US adults",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "A two-wave survey experiment (𝑁 = 961) with four conditions that vary how much of the verification procedure the system performs, and a repeated -versus-novel claim design at the ten -day follow -up that separates object-level learning from metalearning.",
+   "about": "Sample size and conditions of the experiment.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "Both AI -assisted treatments produce the largest immediate gains (𝑑 ≈ 1.0 over the passive baseline) and neither survives the fading test: on claims no condition had seen, they are indistinguishable from Random News, while the unassisted Self-search baseline alone generalizes.",
+   "about": "Immediate accuracy gains of AI-assisted treatments over passive baseline.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "At population scale, an independent analysis of 250,000 real Claude.ai conversations finds that assistants actively teach in two-thirds of interactions, yet leaves open whether this builds genuine understanding or merely fosters cognitive offloading [ 46], precisely the question our longitudinal design is built to answer experimentally.",
+   "about": "Proportion of AI interactions involving teaching in a Claude.ai dataset.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "Rani et al. [42] conducted a month -long, three -wave study (N=67 completers, from 105 recruited) finding that persuasive AI news -verification dialogue produced substantial immediate accuracy gains but a significant decline in unassisted accuracy at four weeks, concentrated on fake-content detection.",
+   "about": "Sample size and timeframe of a prior study on persuasive AI news-verification.",
+   "check": "page"
+  },
+  {
+   "page": 9,
+   "quote": "Althea achieves the best overall Macro-F1 (0.57) and the best score on every label except Refuted, where it trails SynApSe by 0.04.",
+   "about": "Macro-F1 score and gap for Althea compared to SynApSe.",
+   "check": "not_found"
+  },
+  {
+   "page": 9,
+   "quote": "Its clearest advantage is on Nee+Conf (0.23), a 64% relative improvement over the next-best system (SynApSe, 0.14) and more than double GPT-3.5-turbo’s 0.11, though every system’s F1 on that merged category is markedly lower than on Supported and Refuted, a benchmark -wide floor rather than an Althea-specific weakness.",
+   "about": "F1 scores and relative improvements on the Nee+Conf label.",
+   "check": "page"
+  },
+  {
+   "page": 9,
+   "quote": "A total of eight participants (P1–P8), aged 20 to 27 (3 female, 5 male), were recruited via convenience sampling, with one participant (P2) taking part in both rounds.",
+   "about": "Sample size and demographics for Study 1.",
+   "check": "page"
+  },
+  {
+   "page": 9,
+   "quote": "The same two-phase protocol was followed in both rounds: in Phase 1, participants independently fact-checked an assigned claim using general web tools and documented a final verdict with supporting evidence (10–15 minutes); in Phase 2, the researcher introduced Althea through a guided walkthrough of the same claim, demonstrating how the Source, Fact Checking, Evidence, and Controversial strategies structure verification.",
+   "about": "Duration of Phase 1 unassisted fact-checking task.",
+   "check": "table_cells"
+  },
+  {
+   "page": 10,
+   "quote": "Open -ended, semi -structured interviews followed both phases (40 –60 minutes total), emphasizing formative feedback in January and summative UX evaluation in September.",
+   "about": "Duration of interviews in Study 1.",
+   "check": "page"
+  },
+  {
+   "page": 11,
+   "quote": "Phase one randomly assigned 640 participants to Exploratory (𝑛 = 203), Summary (𝑛 = 218), or Random News control (𝑛 = 219); one duplicate submission was excluded (Appendix C.1).",
+   "about": "Participant assignment and sample sizes for phase one conditions.",
+   "check": "page"
+  },
+  {
+   "page": 11,
+   "quote": "Phase two added the Self-search condition ( 𝑛 = 321) using the same recruitment criteria, stimuli, instruments, and follow -up interval, for 𝑁 = 961 total.",
+   "about": "Sample size for the Self-search condition and total study sample.",
+   "check": "page"
+  },
+  {
+   "page": 11,
+   "quote": "Participants were compensated at a rate of $10 per hour (median session length 14 minutes); data handling and storage are described in Appendix A.2.",
+   "about": "Compensation rate and median session length.",
+   "check": "page"
+  },
+  {
+   "page": 13,
+   "quote": "Cognitive load was assessed post-task with the NASA–TLX [23] (𝛼 = .717), and engagement with a 12-item affective/cognitive/behavioral scale (𝛼 = .959), both administered only to Exploratory and Summary participants (𝑁 = 422), the only conditions with direct Althea interaction; cognitive load reflects absolute workload, since no pre-task baseline was collected.",
+   "about": "Reliability alphas and sample size for cognitive load and engagement scales.",
+   "check": "page"
+  },
+  {
+   "page": 15,
+   "quote": "Of the 961 enrolled participants, 601 completed the Wave 2 follow-up (Control 67.3%, Exploratory 74.5%, Summary 70.6%, Self -search 45.8%).",
+   "about": "Number of participants and completion rates for Wave 2 follow-up.",
+   "check": "page"
+  },
+  {
+   "page": 15,
+   "quote": "Across the Exploratory and Summary conditions, participants exchanged 34,120 messages over 2,263 conversations (𝑛 = 416); median message length was 35 characters for human turns and 157 for system turns, confirming substantive engagement with the interface.",
+   "about": "Message exchange counts and median message lengths in the AI-assisted conditions.",
+   "check": "page"
+  },
+  {
+   "page": 15,
+   "quote": "Participants rated the study 4.7 of 5 on the recruitment platform (709 ratings across nine fielding batches); every batch averaged 4.4 or higher except Self -search’s Wave 2 session, rated 3.5 ( 𝑛 = 63), the one session in which participants judged five unfamiliar claims with no tool at all.",
+   "about": "Study ratings on the recruitment platform and specific rating for the Self-search Wave 2 session.",
+   "check": "page"
+  },
+  {
+   "page": 15,
+   "quote": "At Wave 1, both Summary Mode (𝑀 = 84.0%) and Exploratory Mode (𝑀 = 83.5%) substantially outperformed Control (Random News) (𝑀 = 59.1%), with large effect sizes (Summary: 𝑑 = 1.04; Exploratory: 𝑑 = 1.00; both 𝑝 < .001).",
+   "about": "Wave 1 mean accuracy and effect sizes for Summary and Exploratory modes versus Control.",
+   "check": "page"
+  },
+  {
+   "page": 15,
+   "quote": "Self-search also exceeded Control (𝑀 = 73.2%; 𝑝 < .001).",
+   "about": "Wave 1 mean accuracy for Self-search versus Control.",
+   "check": "page"
+  },
+  {
+   "page": 15,
+   "quote": "Exploratory and Summary did not differ from each other at Wave 1 (𝑑 = 0.02, 𝑝 = .811, corrected 𝑝 = 1.00), consistent with both modes delivering equivalent correct-information exposure.",
+   "about": "Comparison of accuracy between Exploratory and Summary modes at Wave 1.",
+   "check": "page"
+  },
+  {
+   "page": 15,
+   "quote": "At Wave 2, accuracy declined for both chatbot conditions but remained above Control: Summary (𝑀 = 57.5%) and Exploratory (𝑀 = 58.3%) both exceeded Control (𝑀 = 49.3%), while Self-search showed the strongest performance (𝑀 = 77.1%), exceeding all other conditions (𝑝 < .001).",
+   "about": "Wave 2 mean accuracies for all conditions.",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "On the repeated items, all three conditions decline from Wave 1 (attrition-corrected completers: Control 58.2% → 49.3%, 𝑡 (146) = 2.78, 𝑝 = .006; Summary 85.2% → 57.5%, 𝑡 (152) = 8.92, 𝑝 < .001; Exploratory 84.1% → 58.3%, 𝑡 (150) = 8.02, 𝑝 < .001), so even belief revision about the specific claims practiced does not fully hold.",
+   "about": "Decline in accuracy from Wave 1 to Wave 2 on repeated items.",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "On the five items none of the four conditions had seen before, judged cold and without any tool at Wave 2, Control ( 𝑀 = 61.4%), Summary ( 𝑀 = 60.8%), and Exploratory ( 𝑀 = 58.7%) are statistically indistinguishable from one another (all pairwise 𝑝 > .49, Bonferroni-corrected 𝑝 = 1.00): none of the immediate Wave-1 gains from Summary or Exploratory transfer to a claim the system never touched.",
+   "about": "Wave 2 accuracy on novel items for Control, Summary, and Exploratory conditions.",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "At Wave 1, Summary (𝑀 = 4.43) and Exploratory (𝑀 = 4.38) led with medium-to-large effects over Control (𝑀 = 3.80; 𝑑 = 0.88, 𝑑 = 0.77; both 𝑝 < .001); at Wave 2, both chatbot conditions decayed toward Control level (Summary 𝑀 = 3.73, Exploratory 𝑀 = 3.77, Control 𝑀 = 3.85), while Self-search remained highest ( 𝑀 = 4.30; 𝑝 < .001).",
+   "about": "Confidence scores at Wave 1 and Wave 2 across conditions.",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "Summary and Exploratory both decayed significantly more than Control (−18.8pp and −16.9pp beyond Control’s own decline, both 𝑝 < .001, Bonferroni-corrected), while Self -search gained 10 .2pp relative to Control ( 𝑝 = .015, corrected 𝑝 = .045), a smaller but consistent version of its advantage mentioned above.",
+   "about": "Difference-in-differences estimates for accuracy changes from Wave 1 to Wave 2.",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "At Wave 1, Exploratory produced large, consistent increases across all five verification strategies ( +1.39 to +1.53 SD above Control; all 𝑝 < .001).",
+   "about": "Standardized increase in strategy use for the Exploratory mode at Wave 1.",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "Exploratory participants engaged a mean of 3.99 distinct strategies (𝑆𝐷 = 1.58, of five available) versus 3.12 (𝑆𝐷 = 1.83) in Summary, or 5.51 versus 2.60 invocations per claim once normalized for claims engaged.",
+   "about": "Number of distinct strategies used by Exploratory and Summary participants.",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "We observe that Perspective integration shows the largest mode difference (Exploratory 1.51 SD vs. Summary 0.41 SD), while Expert search is comparatively strong within Summary (0 .72 SD) —consistent with Summary delivering the fact-check outright.",
+   "about": "Mode differences in Perspective integration and Expert search strategies.",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "Cognitive workload scores were near zero in both conditions (Exploratory: 𝑀 = 0.06, 𝑆𝐸 = 0.06; Summary: 𝑀 = −0.05, 𝑆𝐸 = 0.06; 𝑝 = ns), suggesting comparable cognitive demand regardless of interaction mode.",
+   "about": "Cognitive workload scores for Exploratory and Summary conditions.",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "Treatment had no significant effect on engagement once corrected for the two user-perception tests in this section (Bonferroni), 𝐹 (1, 420) = 4.38, corrected 𝑝 = .074, 𝜂2 = .01 (Summary nominally higher: 𝑀 = 3.62, 𝑆𝐸 = 0.05, vs. Exploratory 𝑀 = 3.47, 𝑆𝐸 = 0.05); we treat this as a trend and not a confirmed difference.",
+   "about": "Effect of treatment on user engagement scores.",
+   "check": "page"
+  },
+  {
+   "page": 18,
+   "quote": "At Wave 1, Summary and Exploratory participants were more confident than Self -search ( 𝑀 = 4.43, 𝑀 = 4.38 vs. 𝑀 = 4.00).",
+   "about": "Confidence scores at Wave 1 for Summary, Exploratory, and Self-search.",
+   "check": "page"
+  },
+  {
+   "page": 32,
+   "quote": "Gender was balanced (54% female, 45% male), with age distributed broadly across cohorts, ensuring representation from younger (18 –24) to older (65+) adults.",
+   "about": "Gender distribution of the full sample.",
+   "check": "elsewhere"
+  },
+  {
+   "page": 32,
+   "quote": "Education levels were skewed toward higher attainment, with nearly 40% holding a bachelor’s degree and 17% a graduate degree, while only a small fraction reported high school or less.",
+   "about": "Education level distribution of the sample.",
+   "check": "elsewhere"
+  },
+  {
+   "page": 32,
+   "quote": "Importantly, political identification spanned the partisan spectrum: 20% identified as strong Democrats, 22% as Democrats, and 20% as lean Democrats, while 11% identified as lean Republicans, 11% as Republicans, and 8% as strong Republicans.",
+   "about": "Political identification breakdown of the sample.",
+   "check": "elsewhere"
+  },
+  {
+   "page": 36,
+   "quote": "Althea and ChatGPT both reached the correct verdict on all ten claims; Perplexity and Google Search each missed two, and Google AI Mode missed one (Table 11).",
+   "about": "Number of correct verdicts by general-purpose tools.",
+   "check": "page"
+  },
+  {
+   "page": 38,
+   "quote": "Baseline difficulty (pre-task accuracy) ranged from 37.9% (STS015) to 79.4% (STS014), confirming meaningful variation in the task’s prior difficulty.",
+   "about": "Range of baseline accuracy across experimental claims.",
+   "check": "page"
+  },
+  {
+   "page": 38,
+   "quote": "Claims with the lowest baseline accuracy showed the largest absolute gains in both Althea conditions: STS015 improved from 37.9% to 93.0% in Summary and 90.1% in Exploratory; STS107 (baseline 43.2%) improved similarly.",
+   "about": "Accuracy improvements for the STS015 claim in Summary and Exploratory conditions.",
+   "check": "page"
+  },
+  {
+   "page": 38,
+   "quote": "The two largest gaps run in opposite directions: Exploratory’s biggest margin is STS106 (72 .3% vs. 62 .7%, +9.6pp), Summary’s is STS017 (81 .8% vs. 70 .0%, +11.8pp).",
+   "about": "Accuracy margin differences between Exploratory and Summary modes on specific claims.",
+   "check": "page"
+  },
+  {
+   "page": 39,
+   "quote": "For Control, Summary, and Exploratory, the correction changes almost nothing: the completers -only Wave -1 mean is within 1.5 percentage points of the full-sample mean for every condition, and the paired tests confirm significant decay in all three (𝑝 = .006, 𝑝 < .001, 𝑝 < .001 respectively).",
+   "about": "Differences between full-sample and completers-only Wave-1 means and significance of decay.",
+   "check": "page"
+  },
+  {
+   "page": 42,
+   "quote": "Path 𝑎 confirms what Section 5.5.2 already reports: Exploratory participants use significantly more distinct strategies than Summary participants (𝑏 = 1.07, 𝑆𝐸 = 0.18, 𝑝 < .001).",
+   "about": "Regression estimate for the difference in number of distinct strategies used between Exploratory and Summary modes.",
+   "check": "page"
+  },
+  {
+   "page": 42,
+   "quote": "Path 𝑏 is null: strategy breadth does not predict Wave-2 accuracy once Wave-1 baseline is controlled (𝑏 = −0.52, 𝑆𝐸 = 1.42, 𝑝 = .72).",
+   "about": "Regression estimate for strategy breadth predicting Wave-2 accuracy.",
+   "check": "page"
+  },
+  {
+   "page": 43,
+   "quote": "An identifiable first strategy was recoverable for 431 of 557 logged-condition participants (77.4%); of these, 339 (179 Exploratory, 160 Summary) had matched Wave -1 breadth and accuracy data and form the analytic sample below.",
+   "about": "Sample sizes for participants with identifiable first strategies and matched breadth and accuracy data.",
+   "check": "not_found"
+  },
+  {
+   "page": 43,
+   "quote": "Source Analysis is the dominant entry point in both conditions: 71–73% of participants open with it, more than three times the next most common choice (Expert Search, 18 –22%), with Multi -Hop Reasoning and Perspective Integration a distant third and fourth in both conditions (Table 23).",
+   "about": "Proportion of participants selecting each first strategy by condition.",
+   "check": "page"
+  },
+  {
+   "page": 43,
+   "quote": "In a model of Wave-1 strategy breadth on entry strategy and condition, entry strategy has a significant effect (𝐹 (3, 334) = 6.82, 𝑝 < .001) net of condition (𝐹 (1, 334) = 21.70, 𝑝 < .001): participants who started with Source Analysis or Expert Search went on to use more distinct strategies than those who started with Multi-Hop Reasoning, in both conditions (Table 23).",
+   "about": "Effect of entry strategy and condition on Wave-1 strategy breadth.",
+   "check": "page"
+  }
+ ]
+}

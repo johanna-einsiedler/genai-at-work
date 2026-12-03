@@ -1,0 +1,704 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "The framework was piloted by the innovation function of a global systemically important bank across three workflows spanning finance controls, wholesale credit and operations knowledge management",
+   "page": 6,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "descriptive",
+   "quote": "The framework was piloted by the innovation function of a global systemically important bank across three workflows spanning finance controls, wholesale credit and operations knowledge management",
+   "page": 6,
+   "proposed": "pilot evaluation",
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "none",
+   "quote": "The pilot did not document harness parity between the two models, so differences cannot be attributed to the models alone, and no timed efficiency comparison was run",
+   "page": 7,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "owners estimated the effort to refine each output to publishable standard and the effort to transform it manually",
+   "page": 7,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "other",
+   "quote": "Ten frequently used procedures were rewritten by two pipeline versions",
+   "page": 7,
+   "proposed": "document or task",
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "experimental_data",
+    "private_admin_data"
+   ],
+   "quote": "The framework was piloted by the innovation function of a global systemically important bank across three workflows spanning finance controls, wholesale credit and operations knowledge management",
+   "page": 6,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": null,
+   "quote": "",
+   "page": 6
+  },
+  "period_start_month": null,
+  "period_end_year": {
+   "value": null,
+   "quote": "",
+   "page": 6
+  },
+  "period_end_month": null,
+  "sample_size": {
+   "value": -1,
+   "quote": "Ten frequently used procedures were rewritten by two pipeline versions; owners estimated the effort",
+   "page": 7,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "no",
+   "quote": "The framework was piloted by the innovation function of a global systemically important bank",
+   "page": 6,
+   "_check": "page"
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 6
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 6
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 6
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "whether that capability can be translated into reliable, measurable, and economically sustainable enterprise outcomes",
+   "page": 1,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 1,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "whether a credit analyst may rely on a generated repayment analysis depends on the firm’s documents, credit policy, citation conventions and reviewer capacity",
+   "page": 1,
+   "_check": "page"
+  },
+  "study_notes": "The paper introduces the EnterpriseVal framework and reports on its pilot across three workflows in a global bank. The quantitative results mainly evaluate AI outputs against manual baselines or another AI model using expert reviewers, rather than a full RCT.",
+  "confidence": {
+   "design": {
+    "level": "medium",
+    "notes": "The study design is an internal pilot without a formal RCT or quasi-experiment setting, matching descriptive observation."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "credit-memo drafting",
+   "task_label": {
+    "value": "analytical_problem_solving",
+    "quote": "Identify and document the primary, secondary and other sources of repayment with specific numerical values and explicit accounting periods.",
+    "page": 12,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "13",
+    "quote": "You are a corporate banking analyst preparing the source-of-repayment section of a credit memo",
+    "page": 12,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "drafting one of 13 memo sections with inline citations",
+    "page": 7,
+    "_check": "near_page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "Analysts upload filings, research and spreads; the platform drafts one of 13 memo sections with inline citations",
+    "page": 7,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Domain knowledge as a corporate banking analyst to prepare the source-of-repayment section of a credit memo.",
+    "quote": "You are a corporate banking analyst preparing the source-of-repayment section of a credit memo for a corporate borrower seeking a revolving credit facility.",
+    "page": 12,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "The objective is to identify and document repayment sources with specific numerical values, align them with debt structure, and follow strict negative constraints (e.g., never present revolving credit facilities as repayment).",
+    "quote": "Identify and document the primary, secondary and other sources of repayment with specific numerical values and explicit accounting periods.",
+    "page": 12,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "The task requires integrating financial facts across the document, adhering strictly to guidance items and verifying outputs.",
+    "quote": "Align repayment sources with the debt structure, distinguishing short- and long-term tenors.",
+    "page": 12,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Requires navigating institutional documents like filings, research, and financial statements.",
+    "quote": "Filings, broker research, internal spreads",
+    "page": 7,
+    "_check": "page"
+   },
+   "task_notes": "The task involves drafting a specific credit memo section which is then human-reviewed.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Llama 4",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "Llama 4",
+      "page": 7,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "analysts",
+      "quote": "Analysts upload filings, research and spreads; the platform drafts one of 13 memo sections with inline citations; the analyst edits",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "corporate banking analyst",
+      "page": 12,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "corporate banking analyst",
+      "page": 12,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Three business functions in a large regulated institution",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "global systemically important bank",
+      "page": 6,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 7
+     },
+     "arm_description": {
+      "value": "drafted credit-memo sections using Llama 4",
+      "quote": "Llama 4",
+      "page": 7
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Llama 4",
+      "quote": "Llama 4",
+      "page": 7,
+      "_check": "table_cells"
+     },
+     "ai_role": {
+      "value": "human_review",
+      "quote": "the platform drafts one of 13 memo sections with inline citations; the analyst edits",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "the platform drafts one of 13 memo sections with inline citations",
+      "page": 7,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "A1",
+      "page": 7,
+      "_check": "table_cells"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "The framework was piloted by the innovation function",
+      "page": 6,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly specified in the text."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Gemini 2.5",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 7,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "analysts",
+      "quote": "Analysts upload filings, research and spreads; the platform drafts one of 13 memo sections with inline citations; the analyst edits",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "corporate banking analyst",
+      "page": 12,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "corporate banking analyst",
+      "page": 12,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Three business functions in a large regulated institution",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "global systemically important bank",
+      "page": 6,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 7
+     },
+     "arm_description": {
+      "value": "drafted credit-memo sections using Gemini 2.5",
+      "quote": "Gemini 2.5",
+      "page": 7
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Gemini 2.5",
+      "quote": "Gemini 2.5",
+      "page": 7,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "human_review",
+      "quote": "the platform drafts one of 13 memo sections with inline citations; the analyst edits",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "the platform drafts one of 13 memo sections with inline citations",
+      "page": 7,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "A1",
+      "page": 7,
+      "_check": "table_cells"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "The framework was piloted by the innovation function",
+      "page": 6,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly specified in the text."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Clear descriptions."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Strong context explicitly given via the rubric instructions."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "procedure transformation",
+   "task_label": {
+    "value": "writing_editing",
+    "quote": "Rewriting frequently used procedures to standardize them.",
+    "page": 7,
+    "proposed": null,
+    "_check": "not_found"
+   },
+   "soc_major_group": {
+    "value": "13",
+    "quote": "procedure owners",
+    "page": 7,
+    "_check": "not_found"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "owners estimated the effort to refine each output to publishable standard",
+    "page": 7,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "Rewriting frequently used procedures to standardize them.",
+    "page": 7,
+    "_check": "not_found"
+   },
+   "knowledge_education": {
+    "value": "Procedure owners required to assess and standardise enterprise procedures.",
+    "quote": "Rewriting frequently used procedures to standardize them.",
+    "page": 7,
+    "_check": "not_found"
+   },
+   "goal_path_specification": {
+    "value": "Refining drafted procedures into a publishable standard.",
+    "quote": "owners estimated the effort to refine each output to publishable standard",
+    "page": 7,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Reviewing an AI-generated rewrite against standard policies and logic.",
+    "quote": "Standardised rewrite",
+    "page": 7,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Large institutional procedural corpora.",
+    "quote": "Existing procedures (30k corpus, 40k users)",
+    "page": 7,
+    "_check": "page"
+   },
+   "task_notes": "Procedure owners estimated the manual transformation time vs. refining AI outputs.",
+   "arms": [
+    {
+     "arm_id": "C2",
+     "arm_label": "Manual",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "Manual transformation, estimated",
+      "page": 8,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "procedure owners",
+      "quote": "procedure owners",
+      "page": 7,
+      "_check": "not_found"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "procedure owners",
+      "page": 7,
+      "proposed": null,
+      "_check": "not_found"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "procedure owners",
+      "page": 7,
+      "_check": "not_found"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Ten frequently used procedures",
+      "page": 7,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "global systemically important bank",
+      "page": 6,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 10,
+      "quote": "Mean (n=10)",
+      "page": 12
+     },
+     "arm_description": {
+      "value": "manual transformation without AI (estimated baseline)",
+      "quote": "Manual transformation, estimated",
+      "page": 8
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "Manual transformation, estimated",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Defined via estimated baseline."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "pipeline v1",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 7,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "procedure owners",
+      "quote": "procedure owners",
+      "page": 7,
+      "_check": "not_found"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "procedure owners",
+      "page": 7,
+      "proposed": null,
+      "_check": "not_found"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "procedure owners",
+      "page": 7,
+      "_check": "not_found"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Ten frequently used procedures",
+      "page": 7,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "global systemically important bank",
+      "page": 6,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 10,
+      "quote": "Ten frequently used procedures were rewritten by two pipeline versions",
+      "page": 7
+     },
+     "arm_description": {
+      "value": "rewrite of procedures by pipeline v1",
+      "quote": "Refine after pipeline v1",
+      "page": 8
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "pipeline v1",
+      "quote": "pipeline v1",
+      "page": 7,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "human_review",
+      "quote": "owners estimated the effort to refine each output to publishable standard",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "Ten frequently used procedures were rewritten by two pipeline versions",
+      "page": 7,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "A1 batch",
+      "page": 7,
+      "_check": "table_cells"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "The framework was piloted by the innovation function",
+      "page": 6,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "pipeline v2",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 7,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "procedure owners",
+      "quote": "procedure owners",
+      "page": 7,
+      "_check": "not_found"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "procedure owners",
+      "page": 7,
+      "proposed": null,
+      "_check": "not_found"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "procedure owners",
+      "page": 7,
+      "_check": "not_found"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Ten frequently used procedures",
+      "page": 7,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "global systemically important bank",
+      "page": 6,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 7,
+      "quote": "Mean (v2 subset, n=7)",
+      "page": 12
+     },
+     "arm_description": {
+      "value": "rewrite of procedures by pipeline v2",
+      "quote": "Refine after pipeline v2",
+      "page": 8
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "pipeline v2",
+      "quote": "pipeline v2",
+      "page": 7,
+      "_check": "other_page"
+     },
+     "ai_role": {
+      "value": "human_review",
+      "quote": "owners estimated the effort to refine each output to publishable standard",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "Ten frequently used procedures were rewritten by two pipeline versions",
+      "page": 7,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "A1 batch",
+      "page": 7,
+      "_check": "table_cells"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "The framework was piloted by the innovation function",
+      "page": 6,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Clearly described task."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Complexity descriptors accurately reflect the task."
+    }
+   }
+  }
+ ]
+}

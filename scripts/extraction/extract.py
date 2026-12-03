@@ -61,6 +61,11 @@ def titles():
     for line in (SCREEN / "decisions.jsonl").open():
         r = json.loads(line)
         out[r["record_id"]] = r.get("title") or ""
+    meta = SCREEN.parent / "scopes" / "no_design" / "release_meta.jsonl"       # the widened search's papers that go on to a release
+    if meta.exists():
+        for line in meta.open(encoding="utf-8"):
+            if line.strip():
+                r = json.loads(line); out.setdefault(r["record_id"], r.get("title") or "")
     return out
 
 

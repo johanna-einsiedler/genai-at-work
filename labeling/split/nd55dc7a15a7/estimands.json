@@ -1,0 +1,210 @@
+{
+ "tasks": [
+  {
+   "quote": "We recruited 640 small business owners in Kenya from a range of sectors — including food and beverage, agriculture, and car-wash services — and ran a randomized controlled trial",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Small business management",
+   "description": "Managing a small business in Kenya, with access to an adviser over a six-month period.",
+   "sample": "small business owners in Kenya",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "the control group received an online business training guide instead of AI access.",
+   "page": 2,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control (online business training guide)",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "the control group received an online business training guide instead of AI access.",
+   "sample": "small business owners in Kenya",
+   "n": 320,
+   "n_quote": "We recruited 640 small business owners in Kenya... half of the participants were given access to a GPT-4-powered AI business adviser",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "fragments"
+  },
+  {
+   "quote": "half of the participants were given access to a GPT-4-powered AI business adviser delivered via WhatsApp, the dominant messaging platform in Kenya.",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI adviser via WhatsApp",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "half of the participants were given access to a GPT-4-powered AI business adviser delivered via WhatsApp",
+   "sample": "small business owners in Kenya",
+   "n": 320,
+   "n_quote": "We recruited 640 small business owners in Kenya... half of the participants were given access to a GPT-4-powered AI business adviser",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "fragments"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Having access to generative AI boosted revenues and profits by 15% among business owners who had already been doing well",
+   "page": 2,
+   "outcome_id": "O1",
+   "measure": "revenues",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "tracked sales and profits over time",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": "financial_performance",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We tracked sales and profits over time, comparing entrepreneurs who got the AI assistant against the control group, who did not.",
+   "page": 2,
+   "outcome_id": "O2",
+   "measure": "profits",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "tracked sales and profits over time",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": "financial_performance",
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "On average, the difference between the control group’s and the experimental group’s business performance was close to zero and not statistically significant.",
+   "page": 2,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Small business management, AI adviser via WhatsApp versus Control (online business training guide) on revenues.",
+   "check": "page"
+  },
+  {
+   "quote": "On average, the difference between the control group’s and the experimental group’s business performance was close to zero and not statistically significant.",
+   "page": 2,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Small business management, AI adviser via WhatsApp versus Control (online business training guide) on profits.",
+   "check": "page"
+  },
+  {
+   "quote": "Having access to generative AI boosted revenues and profits by 15% among business owners who had already been doing well",
+   "page": 2,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "top 50% of performance before the experiment",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Small business management, AI adviser via WhatsApp versus Control (online business training guide) on revenues, for top 50% of performance before the experiment.",
+   "check": "page"
+  },
+  {
+   "quote": "Having access to generative AI boosted revenues and profits by 15% among business owners who had already been doing well",
+   "page": 2,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "top 50% of performance before the experiment",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Small business management, AI adviser via WhatsApp versus Control (online business training guide) on profits, for top 50% of performance before the experiment.",
+   "check": "page"
+  },
+  {
+   "quote": "but among those in the bottom 50%, AI use led to a nearly 10% decline in revenues and profits.",
+   "page": 2,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "bottom 50%",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Small business management, AI adviser via WhatsApp versus Control (online business training guide) on revenues, for bottom 50%.",
+   "check": "page"
+  },
+  {
+   "quote": "but among those in the bottom 50%, AI use led to a nearly 10% decline in revenues and profits.",
+   "page": 2,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "bottom 50%",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Small business management, AI adviser via WhatsApp versus Control (online business training guide) on profits, for bottom 50%.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "(that is, they were in the top 50% of performance before the experiment)",
+   "page": 2,
+   "label": "top 50% of performance before the experiment",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "business owners who were in the top 50% of performance before the experiment",
+   "ordered_by": "prior performance",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "but among those in the bottom 50%, AI use led to a nearly 10% decline in revenues and profits.",
+   "page": 2,
+   "label": "bottom 50%",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "business owners who were in the bottom 50% of performance before the experiment",
+   "ordered_by": "prior performance",
+   "position": "low",
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

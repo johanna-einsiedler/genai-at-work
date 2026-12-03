@@ -1,0 +1,2448 @@
+{
+ "tables": [
+  {
+   "id": "Table S1",
+   "page": 17,
+   "caption": "System and User Prompts for Synthetic Dataset generation.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Role",
+      "Prompt"
+     ],
+     "rows": [
+      [
+       "System",
+       "You are a python expert programmer."
+      ],
+      [
+       "User (Generate description)",
+       "This is a python script in markdown. Describe the task or tasks this script is solving, explaining the input and the output specifications for each function."
+      ],
+      [
+       "User (Code from description)",
+       "This is the description of a python script. Based on the description, write a full code that fulfills that task/tasks. The python script should be organized in a single markdown block. Please return only the code, do not return any clarifications before or after the code."
+      ]
+     ],
+     "markdown": "| Role | Prompt |\n|---|---|\n| System | You are a python expert programmer. |\n| User (Generate description) | This is a python script in markdown. Describe the task or tasks this script is solving, explaining the input and the output specifications for each function. |\n| User (Code from description) | This is the description of a python script. Based on the description, write a full code that fulfills that task/tasks. The python script should be organized in a single markdown block. Please return only the code, do not return any clarifications before or after the code. |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 0,
+   "cells_found": 0,
+   "check": "empty"
+  },
+  {
+   "id": "Table S2",
+   "page": 19,
+   "caption": "Country-specific estimates of the false positive rate, ˆ𝑑hum GT , and true positive rate, ˆ𝑑 𝐴𝐼 𝐺𝑇 .",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Country",
+      "False Positive Rate",
+      "True Positive Rate"
+     ],
+     "rows": [
+      [
+       "United States",
+       "0.2321",
+       "0.9550"
+      ],
+      [
+       "China",
+       "0.2405",
+       "0.9521"
+      ],
+      [
+       "Germany",
+       "0.2397",
+       "0.9516"
+      ],
+      [
+       "India",
+       "0.2296",
+       "0.9520"
+      ],
+      [
+       "Russia",
+       "0.2572",
+       "0.9617"
+      ],
+      [
+       "France",
+       "0.1989",
+       "0.9519"
+      ]
+     ],
+     "markdown": "| Country | False Positive Rate | True Positive Rate |\n|---|---|---|\n| United States | 0.2321 | 0.9550 |\n| China | 0.2405 | 0.9521 |\n| Germany | 0.2397 | 0.9516 |\n| India | 0.2296 | 0.9520 |\n| Russia | 0.2572 | 0.9617 |\n| France | 0.1989 | 0.9519 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 12,
+   "cells_found": 12,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table S3",
+   "page": 20,
+   "caption": "Spearman correlations and associated test statistics measuring the relationship between measures of code verbosity of human written code and the false classification of the code as AI-written.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Variable",
+      "Spearman 𝜌",
+      "t statistic",
+      "p-value"
+     ],
+     "rows": [
+      [
+       "Average line length",
+       "-0.017",
+       "-0.526",
+       "0.599"
+      ],
+      [
+       "Blank ratio",
+       "-0.017",
+       "-0.527",
+       "0.599"
+      ],
+      [
+       "Comment ratio",
+       "-0.006",
+       "-0.186",
+       "0.852"
+      ],
+      [
+       "Docstring length",
+       "-0.141",
+       "-4.515",
+       "< 0.001"
+      ],
+      [
+       "# of Tokens",
+       "0.109",
+       "3.452",
+       "< 0.001"
+      ],
+      [
+       "Composite Verbosity",
+       "-0.042",
+       "-1.326",
+       "0.185"
+      ],
+      [
+       "Composite Verbosity + Size",
+       "-0.010",
+       "-0.309",
+       "0.757"
+      ],
+      [
+       "Templatedness",
+       "0.051",
+       "1.619",
+       "0.106"
+      ]
+     ],
+     "markdown": "| Variable | Spearman 𝜌 | t statistic | p-value |\n|---|---|---|---|\n| Average line length | -0.017 | -0.526 | 0.599 |\n| Blank ratio | -0.017 | -0.527 | 0.599 |\n| Comment ratio | -0.006 | -0.186 | 0.852 |\n| Docstring length | -0.141 | -4.515 | < 0.001 |\n| # of Tokens | 0.109 | 3.452 | < 0.001 |\n| Composite Verbosity | -0.042 | -1.326 | 0.185 |\n| Composite Verbosity + Size | -0.010 | -0.309 | 0.757 |\n| Templatedness | 0.051 | 1.619 | 0.106 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 24,
+   "cells_found": 24,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table S4",
+   "page": 26,
+   "caption": "Average probability of true positives before and after training.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Model",
+      "Before Training",
+      "After Training"
+     ],
+     "rows": [
+      [
+       "DeepSeek-V3",
+       "0.452",
+       "0.561"
+      ],
+      [
+       "Claude-Sonnet-4",
+       "0.630",
+       "0.831"
+      ],
+      [
+       "o3",
+       "0.867",
+       "0.910"
+      ],
+      [
+       "GPT-4.1",
+       "0.763",
+       "0.781"
+      ]
+     ],
+     "markdown": "| Model | Before Training | After Training |\n|---|---|---|\n| DeepSeek-V3 | 0.452 | 0.561 |\n| Claude-Sonnet-4 | 0.630 | 0.831 |\n| o3 | 0.867 | 0.910 |\n| GPT-4.1 | 0.763 | 0.781 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 12,
+   "cells_found": 12,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table S6",
+   "page": 27,
+   "caption": "Comparison of mean adoption rates: t-tests.",
+   "panels": [
+    {
+     "panel": "2019",
+     "header": [
+      "Country",
+      "China",
+      "France",
+      "Germany",
+      "India",
+      "Russia",
+      "United States"
+     ],
+     "rows": [
+      [
+       "China",
+       "–",
+       "(0.647)",
+       "(0.471)",
+       "(0.925)",
+       "(0.333)",
+       "(0.509)"
+      ],
+      [
+       "France",
+       "0.647",
+       "–",
+       "(0.965)",
+       "0.682",
+       "(0.778)",
+       "0.856"
+      ],
+      [
+       "Germany",
+       "0.471",
+       "0.965",
+       "–",
+       "0.505",
+       "(0.753)",
+       "0.700"
+      ],
+      [
+       "India",
+       "0.925",
+       "(0.682)",
+       "(0.505)",
+       "–",
+       "(0.355)",
+       "(0.552)"
+      ],
+      [
+       "Russia",
+       "0.333",
+       "0.778",
+       "0.753",
+       "0.355",
+       "–",
+       "0.472"
+      ],
+      [
+       "United States",
+       "0.509",
+       "(0.856)",
+       "(0.700)",
+       "0.552",
+       "(0.472)",
+       "–"
+      ]
+     ],
+     "markdown": "**2019**\n| Country | China | France | Germany | India | Russia | United States |\n|---|---|---|---|---|---|---|\n| China | – | (0.647) | (0.471) | (0.925) | (0.333) | (0.509) |\n| France | 0.647 | – | (0.965) | 0.682 | (0.778) | 0.856 |\n| Germany | 0.471 | 0.965 | – | 0.505 | (0.753) | 0.700 |\n| India | 0.925 | (0.682) | (0.505) | – | (0.355) | (0.552) |\n| Russia | 0.333 | 0.778 | 0.753 | 0.355 | – | 0.472 |\n| United States | 0.509 | (0.856) | (0.700) | 0.552 | (0.472) | – |"
+    },
+    {
+     "panel": "2020",
+     "header": [
+      "Country",
+      "China",
+      "France",
+      "Germany",
+      "India",
+      "Russia",
+      "United States"
+     ],
+     "rows": [
+      [
+       "China",
+       "–",
+       "0.196",
+       "0.000",
+       "0.217",
+       "0.104",
+       "0.029"
+      ],
+      [
+       "France",
+       "(0.196)",
+       "–",
+       "0.000",
+       "0.935",
+       "0.501",
+       "0.192"
+      ],
+      [
+       "Germany",
+       "( 0.000)",
+       "( 0.000)",
+       "–",
+       "( 0.000)",
+       "( 0.000)",
+       "( 0.000)"
+      ],
+      [
+       "India",
+       "(0.217)",
+       "(0.935)",
+       "0.000",
+       "–",
+       "0.592",
+       "0.401"
+      ],
+      [
+       "Russia",
+       "(0.104)",
+       "(0.501)",
+       "0.000",
+       "(0.592)",
+       "–",
+       "0.987"
+      ],
+      [
+       "United States",
+       "(0.029)",
+       "(0.192)",
+       "0.000",
+       "(0.401)",
+       "(0.987)",
+       "–"
+      ]
+     ],
+     "markdown": "**2020**\n| Country | China | France | Germany | India | Russia | United States |\n|---|---|---|---|---|---|---|\n| China | – | 0.196 | 0.000 | 0.217 | 0.104 | 0.029 |\n| France | (0.196) | – | 0.000 | 0.935 | 0.501 | 0.192 |\n| Germany | ( 0.000) | ( 0.000) | – | ( 0.000) | ( 0.000) | ( 0.000) |\n| India | (0.217) | (0.935) | 0.000 | – | 0.592 | 0.401 |\n| Russia | (0.104) | (0.501) | 0.000 | (0.592) | – | 0.987 |\n| United States | (0.029) | (0.192) | 0.000 | (0.401) | (0.987) | – |"
+    },
+    {
+     "panel": "2021",
+     "header": [
+      "Country",
+      "China",
+      "France",
+      "Germany",
+      "India",
+      "Russia",
+      "United States"
+     ],
+     "rows": [
+      [
+       "China",
+       "–",
+       "(0.395)",
+       "(0.261)",
+       "(0.170)",
+       "(0.533)",
+       "(0.088)"
+      ],
+      [
+       "France",
+       "0.395",
+       "–",
+       "(0.919)",
+       "(0.808)",
+       "0.764",
+       "(0.839)"
+      ],
+      [
+       "Germany",
+       "0.261",
+       "0.919",
+       "–",
+       "(0.870)",
+       "0.640",
+       "(0.919)"
+      ],
+      [
+       "India",
+       "0.170",
+       "0.808",
+       "0.870",
+       "–",
+       "0.511",
+       "0.894"
+      ],
+      [
+       "Russia",
+       "0.533",
+       "(0.764)",
+       "(0.640)",
+       "(0.511)",
+       "–",
+       "(0.458)"
+      ],
+      [
+       "United States",
+       "0.088",
+       "0.839",
+       "0.919",
+       "(0.894)",
+       "0.458",
+       "–"
+      ]
+     ],
+     "markdown": "**2021**\n| Country | China | France | Germany | India | Russia | United States |\n|---|---|---|---|---|---|---|\n| China | – | (0.395) | (0.261) | (0.170) | (0.533) | (0.088) |\n| France | 0.395 | – | (0.919) | (0.808) | 0.764 | (0.839) |\n| Germany | 0.261 | 0.919 | – | (0.870) | 0.640 | (0.919) |\n| India | 0.170 | 0.808 | 0.870 | – | 0.511 | 0.894 |\n| Russia | 0.533 | (0.764) | (0.640) | (0.511) | – | (0.458) |\n| United States | 0.088 | 0.839 | 0.919 | (0.894) | 0.458 | – |"
+    },
+    {
+     "panel": "2022",
+     "header": [
+      "Country",
+      "China",
+      "France",
+      "Germany",
+      "India",
+      "Russia",
+      "United States"
+     ],
+     "rows": [
+      [
+       "China",
+       "–",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.001",
+       "(0.000)"
+      ],
+      [
+       "France",
+       "( 0.000)",
+       "–",
+       "(0.129)",
+       "0.154",
+       "(0.012)",
+       "( 0.000)"
+      ],
+      [
+       "Germany",
+       "( 0.000)",
+       "0.129",
+       "–",
+       "0.008",
+       "(0.421)",
+       "( 0.000)"
+      ],
+      [
+       "India",
+       "( 0.000)",
+       "(0.154)",
+       "( 0.008)",
+       "–",
+       "( 0.000)",
+       "( 0.000)"
+      ],
+      [
+       "Russia",
+       "( 0.001)",
+       "0.012",
+       "0.421",
+       "0.000",
+       "–",
+       "( 0.000)"
+      ],
+      [
+       "United States",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "–"
+      ]
+     ],
+     "markdown": "**2022**\n| Country | China | France | Germany | India | Russia | United States |\n|---|---|---|---|---|---|---|\n| China | – | 0.000 | 0.000 | 0.000 | 0.001 | (0.000) |\n| France | ( 0.000) | – | (0.129) | 0.154 | (0.012) | ( 0.000) |\n| Germany | ( 0.000) | 0.129 | – | 0.008 | (0.421) | ( 0.000) |\n| India | ( 0.000) | (0.154) | ( 0.008) | – | ( 0.000) | ( 0.000) |\n| Russia | ( 0.001) | 0.012 | 0.421 | 0.000 | – | ( 0.000) |\n| United States | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | – |"
+    },
+    {
+     "panel": "2023",
+     "header": [
+      "Country",
+      "China",
+      "France",
+      "Germany",
+      "India",
+      "Russia",
+      "United States"
+     ],
+     "rows": [
+      [
+       "China",
+       "–",
+       "( 0.000)",
+       "( 0.000)",
+       "(0.944)",
+       "( 0.000)",
+       "( 0.000)"
+      ],
+      [
+       "France",
+       "0.000",
+       "–",
+       "( 0.001)",
+       "0.001",
+       "(0.000)",
+       "( 0.000)"
+      ],
+      [
+       "Germany",
+       "0.000",
+       "0.001",
+       "–",
+       "0.000",
+       "0.937",
+       "( 0.000)"
+      ],
+      [
+       "India",
+       "0.944",
+       "( 0.001)",
+       "( 0.000)",
+       "–",
+       "( 0.000)",
+       "( 0.000)"
+      ],
+      [
+       "Russia",
+       "0.000",
+       "0.000",
+       "(0.937)",
+       "0.000",
+       "–",
+       "( 0.000)"
+      ],
+      [
+       "United States",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "–"
+      ]
+     ],
+     "markdown": "**2023**\n| Country | China | France | Germany | India | Russia | United States |\n|---|---|---|---|---|---|---|\n| China | – | ( 0.000) | ( 0.000) | (0.944) | ( 0.000) | ( 0.000) |\n| France | 0.000 | – | ( 0.001) | 0.001 | (0.000) | ( 0.000) |\n| Germany | 0.000 | 0.001 | – | 0.000 | 0.937 | ( 0.000) |\n| India | 0.944 | ( 0.001) | ( 0.000) | – | ( 0.000) | ( 0.000) |\n| Russia | 0.000 | 0.000 | (0.937) | 0.000 | – | ( 0.000) |\n| United States | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | – |"
+    },
+    {
+     "panel": "2024",
+     "header": [
+      "Country",
+      "China",
+      "France",
+      "Germany",
+      "India",
+      "Russia",
+      "United States"
+     ],
+     "rows": [
+      [
+       "China",
+       "–",
+       "( 0.000)",
+       "( 0.000)",
+       "( 0.000)",
+       "( 0.000)",
+       "( 0.000)"
+      ],
+      [
+       "France",
+       "0.000",
+       "–",
+       "(0.852)",
+       "0.000",
+       "0.000",
+       "(0.000)"
+      ],
+      [
+       "Germany",
+       "0.000",
+       "0.852",
+       "–",
+       "0.000",
+       "0.000",
+       "(0.000)"
+      ],
+      [
+       "India",
+       "0.000",
+       "(0.000)",
+       "( 0.000)",
+       "–",
+       "0.000",
+       "(0.000)"
+      ],
+      [
+       "Russia",
+       "0.000",
+       "(0.000)",
+       "( 0.000)",
+       "( 0.000)",
+       "–",
+       "( 0.000)"
+      ],
+      [
+       "United States",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "0.000",
+       "–"
+      ]
+     ],
+     "markdown": "**2024**\n| Country | China | France | Germany | India | Russia | United States |\n|---|---|---|---|---|---|---|\n| China | – | ( 0.000) | ( 0.000) | ( 0.000) | ( 0.000) | ( 0.000) |\n| France | 0.000 | – | (0.852) | 0.000 | 0.000 | (0.000) |\n| Germany | 0.000 | 0.852 | – | 0.000 | 0.000 | (0.000) |\n| India | 0.000 | (0.000) | ( 0.000) | – | 0.000 | (0.000) |\n| Russia | 0.000 | (0.000) | ( 0.000) | ( 0.000) | – | ( 0.000) |\n| United States | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | – |"
+    }
+   ],
+   "notes": "Table S5: Pairwise p-values for differences in AI adoption rates. The table reports p-values of t-tests that compare the mean genAI adoption rate of the row country to the mean adoption rate of the column country in each year between 2019 and 2024. When these differences are statistically significant at the 1% level, p-values are bold. Green colors refer to years in which the row country leads the column country in genAI adoption, red colors the opposite. In the latter case, p-values are put in parentheses.",
+   "cells_checked": 60,
+   "cells_found": 60,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table S7",
+   "page": 31,
+   "caption": "Estimated effects of AI usage rate on commit activity, library usage, and library entry.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "",
+      "All Commits (log+1) (1)",
+      "Multi-file (log+1) (2)",
+      "Imports (log+1) (3)",
+      "Combos (log+1) (4)",
+      "Combos-5k (log+1) (5)",
+      "Combos-cat (log+1) (6)",
+      "Libs. (log+1) (7)",
+      "Combos (log+1) (8)",
+      "Combos-5k (log+1) (9)",
+      "Combos-cat (log+1) (10)",
+      "Libs. (log+1) (11)"
+     ],
+     "rows": [
+      [
+       "AI Use",
+       "0.122*",
+       "0.071*",
+       "0.074*",
+       "0.100*",
+       "0.093*",
+       "0.082*",
+       "0.118*",
+       "0.093*",
+       "0.082*",
+       "0.057",
+       "0.045"
+      ],
+      [
+       "AI Use (SE)",
+       "(0.048)",
+       "(0.032)",
+       "(0.032)",
+       "(0.040)",
+       "(0.039)",
+       "(0.036)",
+       "(0.049)",
+       "(0.040)",
+       "(0.039)",
+       "(0.033)",
+       "(0.041)"
+      ],
+      [
+       "User FE",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x"
+      ],
+      [
+       "Quarter FE",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x"
+      ],
+      [
+       "Obs.",
+       "123,428",
+       "123,428",
+       "123,428",
+       "123,428",
+       "123,428",
+       "123,428",
+       "123,428",
+       "123,428",
+       "123,428",
+       "123,428",
+       "123,428"
+      ],
+      [
+       "S.E. Cluster",
+       "User",
+       "User",
+       "User",
+       "User",
+       "User",
+       "User",
+       "User",
+       "User",
+       "User",
+       "User",
+       "User"
+      ],
+      [
+       "𝑅2",
+       "0.636",
+       "0.621",
+       "0.610",
+       "0.606",
+       "0.604",
+       "0.595",
+       "0.586",
+       "0.596",
+       "0.593",
+       "0.534",
+       "0.497"
+      ]
+     ],
+     "markdown": "|  | All Commits (log+1) (1) | Multi-file (log+1) (2) | Imports (log+1) (3) | Combos (log+1) (4) | Combos-5k (log+1) (5) | Combos-cat (log+1) (6) | Libs. (log+1) (7) | Combos (log+1) (8) | Combos-5k (log+1) (9) | Combos-cat (log+1) (10) | Libs. (log+1) (11) |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| AI Use | 0.122* | 0.071* | 0.074* | 0.100* | 0.093* | 0.082* | 0.118* | 0.093* | 0.082* | 0.057 | 0.045 |\n| AI Use (SE) | (0.048) | (0.032) | (0.032) | (0.040) | (0.039) | (0.036) | (0.049) | (0.040) | (0.039) | (0.033) | (0.041) |\n| User FE | x | x | x | x | x | x | x | x | x | x | x |\n| Quarter FE | x | x | x | x | x | x | x | x | x | x | x |\n| Obs. | 123,428 | 123,428 | 123,428 | 123,428 | 123,428 | 123,428 | 123,428 | 123,428 | 123,428 | 123,428 | 123,428 |\n| S.E. Cluster | User | User | User | User | User | User | User | User | User | User | User |\n| 𝑅2 | 0.636 | 0.621 | 0.610 | 0.606 | 0.604 | 0.595 | 0.586 | 0.596 | 0.593 | 0.534 | 0.497 |"
+    }
+   ],
+   "notes": "Stars denote significance levels: ***𝑝 < 0.001, ** 𝑝 < 0.01, * 𝑝 < 0.05. Standard errors clustered by user are reported in the parentheses.",
+   "cells_checked": 45,
+   "cells_found": 45,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table S8",
+   "page": 32,
+   "caption": "Placebo tests of main regressions.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "",
+      "All Commits (log+1) (1)",
+      "Multi-file (log+1) (2)",
+      "Imports (log+1) (3)",
+      "Combos (log+1) (4)",
+      "Combos-5k (log+1) (5)",
+      "Combos-cat (log+1) (6)",
+      "Libs. (log+1) (7)",
+      "Combos (log+1) (8)",
+      "Combos-5k (log+1) (9)",
+      "Combos-cat (log+1) (10)",
+      "Libs. (log+1) (11)"
+     ],
+     "rows": [
+      [
+       "AI Use",
+       "0.136",
+       "0.008",
+       "0.004",
+       "0.030",
+       "0.027",
+       "0.015",
+       "0.015",
+       "0.027",
+       "0.017",
+       "-0.005",
+       "-0.052"
+      ],
+      [
+       "AI Use (SE)",
+       "(0.085)",
+       "(0.050)",
+       "(0.051)",
+       "(0.064)",
+       "(0.063)",
+       "(0.058)",
+       "(0.080)",
+       "(0.064)",
+       "(0.063)",
+       "(0.055)",
+       "(0.070)"
+      ],
+      [
+       "User FE",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x"
+      ],
+      [
+       "Quarter FE",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x"
+      ],
+      [
+       "Obs.",
+       "123,428",
+       "123,428",
+       "123,428",
+       "123,428",
+       "123,428",
+       "123,428",
+       "123,428",
+       "123,428",
+       "123,428",
+       "123,428",
+       "123,428"
+      ],
+      [
+       "S.E. type",
+       "User",
+       "User",
+       "User",
+       "User",
+       "User",
+       "User",
+       "User",
+       "User",
+       "User",
+       "User",
+       "User"
+      ],
+      [
+       "𝑅2",
+       "0.703",
+       "0.681",
+       "0.675",
+       "0.666",
+       "0.664",
+       "0.651",
+       "0.647",
+       "0.657",
+       "0.653",
+       "0.600",
+       "0.570"
+      ]
+     ],
+     "markdown": "|  | All Commits (log+1) (1) | Multi-file (log+1) (2) | Imports (log+1) (3) | Combos (log+1) (4) | Combos-5k (log+1) (5) | Combos-cat (log+1) (6) | Libs. (log+1) (7) | Combos (log+1) (8) | Combos-5k (log+1) (9) | Combos-cat (log+1) (10) | Libs. (log+1) (11) |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| AI Use | 0.136 | 0.008 | 0.004 | 0.030 | 0.027 | 0.015 | 0.015 | 0.027 | 0.017 | -0.005 | -0.052 |\n| AI Use (SE) | (0.085) | (0.050) | (0.051) | (0.064) | (0.063) | (0.058) | (0.080) | (0.064) | (0.063) | (0.055) | (0.070) |\n| User FE | x | x | x | x | x | x | x | x | x | x | x |\n| Quarter FE | x | x | x | x | x | x | x | x | x | x | x |\n| Obs. | 123,428 | 123,428 | 123,428 | 123,428 | 123,428 | 123,428 | 123,428 | 123,428 | 123,428 | 123,428 | 123,428 |\n| S.E. type | User | User | User | User | User | User | User | User | User | User | User |\n| 𝑅2 | 0.703 | 0.681 | 0.675 | 0.666 | 0.664 | 0.651 | 0.647 | 0.657 | 0.653 | 0.600 | 0.570 |"
+    }
+   ],
+   "notes": "Subsetting our dataset to pre-2022 activity where we expect no AI use, we find no significant relationships between detected AI use and developer behavior. Stars denote significance levels: ***𝑝 < 0.001, ** 𝑝 < 0.01, * 𝑝 < 0.05. Standard errors clustered by user are reported in the parentheses.",
+   "cells_checked": 45,
+   "cells_found": 45,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table S9",
+   "page": 33,
+   "caption": "Estimated effects of AI usage rate by high vs low experience users on commit activity, library usage, and library entry.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "",
+      "All Commits (log+1) (1)",
+      "Multi-file (log+1) (2)",
+      "Imports (log+1) (3)",
+      "Combos (log+1) (4)",
+      "Combos-5k (log+1) (5)",
+      "Combos-cat (log+1) (6)",
+      "Libs. (log+1) (7)",
+      "Combos (log+1) (8)",
+      "Combos-5k (log+1) (9)",
+      "Combos-cat (log+1) (10)",
+      "Libs. (log+1) (11)"
+     ],
+     "rows": [
+      [
+       "High Experience",
+       "-0.027",
+       "-0.028",
+       "-0.016",
+       "-0.030",
+       "-0.029",
+       "-0.022",
+       "-0.024",
+       "-0.035",
+       "-0.035",
+       "-0.023",
+       "-0.026"
+      ],
+      [
+       "High Experience (SE)",
+       "(0.044)",
+       "(0.028)",
+       "(0.029)",
+       "(0.036)",
+       "(0.035)",
+       "(0.032)",
+       "(0.043)",
+       "(0.036)",
+       "(0.035)",
+       "(0.030)",
+       "(0.036)"
+      ],
+      [
+       "AI Use",
+       "0.020",
+       "-0.030",
+       "-0.018",
+       "-0.001",
+       "-0.004",
+       "-0.008",
+       "0.004",
+       "-0.013",
+       "-0.018",
+       "-0.034",
+       "-0.052"
+      ],
+      [
+       "AI Use (SE)",
+       "(0.064)",
+       "(0.040)",
+       "(0.041)",
+       "(0.051)",
+       "(0.051)",
+       "(0.046)",
+       "(0.064)",
+       "(0.051)",
+       "(0.050)",
+       "(0.043)",
+       "(0.055)"
+      ],
+      [
+       "High Experience×AI Use",
+       "0.189*",
+       "0.188***",
+       "0.171**",
+       "0.187**",
+       "0.179**",
+       "0.166**",
+       "0.211*",
+       "0.196**",
+       "0.186**",
+       "0.169**",
+       "0.179*"
+      ],
+      [
+       "High Experience×AI Use (SE)",
+       "(0.086)",
+       "(0.055)",
+       "(0.056)",
+       "(0.071)",
+       "(0.069)",
+       "(0.063)",
+       "(0.086)",
+       "(0.069)",
+       "(0.068)",
+       "(0.059)",
+       "(0.073)"
+      ],
+      [
+       "User FE",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x"
+      ],
+      [
+       "Quarter FE",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x",
+       "x"
+      ],
+      [
+       "Observations",
+       "123,428",
+       "123,428",
+       "123,428",
+       "123,428",
+       "123,428",
+       "123,428",
+       "123,428",
+       "123,428",
+       "123,428",
+       "123,428",
+       "123,428"
+      ],
+      [
+       "S.E. type",
+       "User",
+       "User",
+       "User",
+       "User",
+       "User",
+       "User",
+       "User",
+       "User",
+       "User",
+       "User",
+       "User"
+      ],
+      [
+       "𝑅2",
+       "0.636",
+       "0.621",
+       "0.610",
+       "0.606",
+       "0.605",
+       "0.595",
+       "0.586",
+       "0.597",
+       "0.593",
+       "0.534",
+       "0.497"
+      ]
+     ],
+     "markdown": "|  | All Commits (log+1) (1) | Multi-file (log+1) (2) | Imports (log+1) (3) | Combos (log+1) (4) | Combos-5k (log+1) (5) | Combos-cat (log+1) (6) | Libs. (log+1) (7) | Combos (log+1) (8) | Combos-5k (log+1) (9) | Combos-cat (log+1) (10) | Libs. (log+1) (11) |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| High Experience | -0.027 | -0.028 | -0.016 | -0.030 | -0.029 | -0.022 | -0.024 | -0.035 | -0.035 | -0.023 | -0.026 |\n| High Experience (SE) | (0.044) | (0.028) | (0.029) | (0.036) | (0.035) | (0.032) | (0.043) | (0.036) | (0.035) | (0.030) | (0.036) |\n| AI Use | 0.020 | -0.030 | -0.018 | -0.001 | -0.004 | -0.008 | 0.004 | -0.013 | -0.018 | -0.034 | -0.052 |\n| AI Use (SE) | (0.064) | (0.040) | (0.041) | (0.051) | (0.051) | (0.046) | (0.064) | (0.051) | (0.050) | (0.043) | (0.055) |\n| High Experience×AI Use | 0.189* | 0.188*** | 0.171** | 0.187** | 0.179** | 0.166** | 0.211* | 0.196** | 0.186** | 0.169** | 0.179* |\n| High Experience×AI Use (SE) | (0.086) | (0.055) | (0.056) | (0.071) | (0.069) | (0.063) | (0.086) | (0.069) | (0.068) | (0.059) | (0.073) |\n| User FE | x | x | x | x | x | x | x | x | x | x | x |\n| Quarter FE | x | x | x | x | x | x | x | x | x | x | x |\n| Observations | 123,428 | 123,428 | 123,428 | 123,428 | 123,428 | 123,428 | 123,428 | 123,428 | 123,428 | 123,428 | 123,428 |\n| S.E. type | User | User | User | User | User | User | User | User | User | User | User |\n| 𝑅2 | 0.636 | 0.621 | 0.610 | 0.606 | 0.605 | 0.595 | 0.586 | 0.597 | 0.593 | 0.534 | 0.497 |"
+    }
+   ],
+   "notes": "Stars denote significance levels: *** 𝑝 < 0.001, ** 𝑝 < 0.01, * 𝑝 < 0.05. Standard errors clustered by user are reported in the parentheses.",
+   "cells_checked": 60,
+   "cells_found": 60,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table S10",
+   "page": 34,
+   "caption": "Effect of Experience on AI Share.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Panel",
+      "Panel"
+     ],
+     "rows": [
+      [
+       "Exp 2",
+       "-0.017",
+       "Exp 10",
+       "-0.075***"
+      ],
+      [
+       "Exp 2 (SE)",
+       "(0.013)",
+       "Exp 10 (SE)",
+       "(0.013)"
+      ],
+      [
+       "Exp 4",
+       "-0.026*",
+       "Exp 12",
+       "-0.083***"
+      ],
+      [
+       "Exp 4 (SE)",
+       "(0.013)",
+       "Exp 12 (SE)",
+       "(0.014)"
+      ],
+      [
+       "Exp 6",
+       "-0.052***",
+       "Exp 14",
+       "-0.099***"
+      ],
+      [
+       "Exp 6 (SE)",
+       "(0.013)",
+       "Exp 14 (SE)",
+       "(0.014)"
+      ],
+      [
+       "Exp 8",
+       "-0.066***",
+       "Intercept",
+       "0.371***"
+      ],
+      [
+       "Exp 8 (SE)",
+       "(0.013)",
+       "Intercept (SE)",
+       "(0.012)"
+      ],
+      [
+       "Observations",
+       "27,369",
+       "",
+       ""
+      ],
+      [
+       "𝑅2",
+       "0.008",
+       "",
+       ""
+      ],
+      [
+       "S.E. Clustered by",
+       "User",
+       "",
+       ""
+      ]
+     ],
+     "markdown": "| Panel | Panel |\n|---|---|\n| Exp 2 | -0.017 | Exp 10 | -0.075*** |\n| Exp 2 (SE) | (0.013) | Exp 10 (SE) | (0.013) |\n| Exp 4 | -0.026* | Exp 12 | -0.083*** |\n| Exp 4 (SE) | (0.013) | Exp 12 (SE) | (0.014) |\n| Exp 6 | -0.052*** | Exp 14 | -0.099*** |\n| Exp 6 (SE) | (0.013) | Exp 14 (SE) | (0.014) |\n| Exp 8 | -0.066*** | Intercept | 0.371*** |\n| Exp 8 (SE) | (0.013) | Intercept (SE) | (0.012) |\n| Observations | 27,369 |  |  |\n| 𝑅2 | 0.008 |  |  |\n| S.E. Clustered by | User |  |  |"
+    }
+   ],
+   "notes": "Standard errors clustered at the user level. Significance levels: *** 𝑝 < 0.001, ** 𝑝 < 0.01, * 𝑝 < 0.05.",
+   "cells_checked": 33,
+   "cells_found": 33,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table S11",
+   "page": 34,
+   "caption": "Distribution of US GitHub users across inferred genders in 2024.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Inferred Gender",
+      "Count"
+     ],
+     "rows": [
+      [
+       "“unknown”",
+       "18,809"
+      ],
+      [
+       "“male”",
+       "9,531"
+      ],
+      [
+       "“mostly male”",
+       "1,001"
+      ],
+      [
+       "“female”",
+       "983"
+      ],
+      [
+       "“andy”",
+       "361"
+      ],
+      [
+       "“mostly female”",
+       "204"
+      ]
+     ],
+     "markdown": "| Inferred Gender | Count |\n|---|---|\n| “unknown” | 18,809 |\n| “male” | 9,531 |\n| “mostly male” | 1,001 |\n| “female” | 983 |\n| “andy” | 361 |\n| “mostly female” | 204 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 6,
+   "cells_found": 6,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table S12",
+   "page": 35,
+   "caption": "Relationship between user Gender and AI Share in 2024, US-based developers active in 2024.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "",
+      "AI Share (2024) (1)"
+     ],
+     "rows": [
+      [
+       "Male",
+       "-0.004"
+      ],
+      [
+       "Male (SE)",
+       "(0.013)"
+      ],
+      [
+       "Unknown",
+       "0.009"
+      ],
+      [
+       "Unknown (SE)",
+       "(0.013)"
+      ],
+      [
+       "Intercept (Female)",
+       "0.431***"
+      ],
+      [
+       "Intercept (Female) (SE)",
+       "(0.012)"
+      ],
+      [
+       "Observations",
+       "23,292"
+      ],
+      [
+       "S.E. Clustered",
+       "Robust"
+      ],
+      [
+       "𝑅2",
+       "0.000"
+      ]
+     ],
+     "markdown": "|  | AI Share (2024) (1) |\n|---|---|\n| Male | -0.004 |\n| Male (SE) | (0.013) |\n| Unknown | 0.009 |\n| Unknown (SE) | (0.013) |\n| Intercept (Female) | 0.431*** |\n| Intercept (Female) (SE) | (0.012) |\n| Observations | 23,292 |\n| S.E. Clustered | Robust |\n| 𝑅2 | 0.000 |"
+    }
+   ],
+   "notes": "Robust standard errors. Significance levels: *** 𝑝 < 0.001, ** 𝑝 < 0.01, * 𝑝 < 0.05.",
+   "cells_checked": 9,
+   "cells_found": 9,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table S13",
+   "page": 36,
+   "caption": "Relationship between user Gender and AI Share in 2024, US-based developers active in 2024, using a less strict gender identification method.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "",
+      "AI Share (2024) (1)"
+     ],
+     "rows": [
+      [
+       "Male",
+       "-0.005"
+      ],
+      [
+       "Male (SE)",
+       "(0.011)"
+      ],
+      [
+       "Unknown",
+       "0.004"
+      ],
+      [
+       "Unknown (SE)",
+       "(0.010)"
+      ],
+      [
+       "Intercept (Female)",
+       "0.415***"
+      ],
+      [
+       "Intercept (Female) (SE)",
+       "(0.010)"
+      ],
+      [
+       "Observations",
+       "32,386"
+      ],
+      [
+       "S.E. Type",
+       "Robust"
+      ],
+      [
+       "𝑅2",
+       "0.000"
+      ]
+     ],
+     "markdown": "|  | AI Share (2024) (1) |\n|---|---|\n| Male | -0.005 |\n| Male (SE) | (0.011) |\n| Unknown | 0.004 |\n| Unknown (SE) | (0.010) |\n| Intercept (Female) | 0.415*** |\n| Intercept (Female) (SE) | (0.010) |\n| Observations | 32,386 |\n| S.E. Type | Robust |\n| 𝑅2 | 0.000 |"
+    }
+   ],
+   "notes": "User display names classified by our gender inference tool as “mostly male” and “mostly female” are counted as male and female in this analysis; in the main analysis of the paper these are classified as unknown. Robust standard errors. Significance levels: *** 𝑝 < 0.001, ** 𝑝 < 0.01, * 𝑝 < 0.05.",
+   "cells_checked": 9,
+   "cells_found": 9,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table S14",
+   "page": 39,
+   "caption": "Investigation of potential nonlinearity in the relationship between AI use and commit activity.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "",
+      "All Commits (log +1) (1)",
+      "Multi-file (log +1) (2)",
+      "Imports (log +1) (3)"
+     ],
+     "rows": [
+      [
+       "AI Use 2nd Quint.",
+       "0.065*",
+       "0.037",
+       "0.050*"
+      ],
+      [
+       "AI Use 2nd Quint. (SE)",
+       "(0.033)",
+       "(0.021)",
+       "(0.021)"
+      ],
+      [
+       "AI Use 3rd Quint.",
+       "0.109**",
+       "0.057**",
+       "0.066**"
+      ],
+      [
+       "AI Use 3rd Quint. (SE)",
+       "(0.034)",
+       "(0.021)",
+       "(0.022)"
+      ],
+      [
+       "AI Use 4th Quint.",
+       "0.084*",
+       "0.054*",
+       "0.062**"
+      ],
+      [
+       "AI Use 4th Quint. (SE)",
+       "(0.036)",
+       "(0.023)",
+       "(0.023)"
+      ],
+      [
+       "AI Use 5th Quint.",
+       "0.093*",
+       "0.052*",
+       "0.054*"
+      ],
+      [
+       "AI Use 5th Quint. (SE)",
+       "(0.039)",
+       "(0.026)",
+       "(0.026)"
+      ],
+      [
+       "Quarter FE",
+       "x",
+       "x",
+       "x"
+      ],
+      [
+       "User FE",
+       "x",
+       "x",
+       "x"
+      ],
+      [
+       "Observations",
+       "123,428",
+       "123,428",
+       "123,428"
+      ],
+      [
+       "S.E. clustered on",
+       "User",
+       "User",
+       "User"
+      ],
+      [
+       "𝑅2",
+       "0.636",
+       "0.621",
+       "0.610"
+      ]
+     ],
+     "markdown": "|  | All Commits (log +1) (1) | Multi-file (log +1) (2) | Imports (log +1) (3) |\n|---|---|---|---|\n| AI Use 2nd Quint. | 0.065* | 0.037 | 0.050* |\n| AI Use 2nd Quint. (SE) | (0.033) | (0.021) | (0.021) |\n| AI Use 3rd Quint. | 0.109** | 0.057** | 0.066** |\n| AI Use 3rd Quint. (SE) | (0.034) | (0.021) | (0.022) |\n| AI Use 4th Quint. | 0.084* | 0.054* | 0.062** |\n| AI Use 4th Quint. (SE) | (0.036) | (0.023) | (0.023) |\n| AI Use 5th Quint. | 0.093* | 0.052* | 0.054* |\n| AI Use 5th Quint. (SE) | (0.039) | (0.026) | (0.026) |\n| Quarter FE | x | x | x |\n| User FE | x | x | x |\n| Observations | 123,428 | 123,428 | 123,428 |\n| S.E. clustered on | User | User | User |\n| 𝑅2 | 0.636 | 0.621 | 0.610 |"
+    }
+   ],
+   "notes": "The first (lowest) quintile of AI use serves as reference category. Stars denote significance levels: *** 𝑝 < 0.001, ** 𝑝 < 0.01, * 𝑝 < 0.05.",
+   "cells_checked": 39,
+   "cells_found": 39,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table S15",
+   "page": 42,
+   "caption": "High level library communities.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "ID",
+      "# libs",
+      "description / representative libraries"
+     ],
+     "rows": [
+      [
+       "1",
+       "923",
+       "System & Operating System Utilities: Libraries focusing on interacting with the operating system, file system, process management, and core interpreter functions. os, sys, re, subprocess, io, tempfile, shutil, contextlib, inspect, threading"
+      ],
+      [
+       "2",
+       "903",
+       "Scientific Computing, AI & Machine Learning:Core numerical computation, deep learning frameworks (PyTorch, TensorFlow), and utilities for research and data analysis. torch, functools, argparse, math, random, tensorflow, transformers, PIL, tqdm, absl"
+      ],
+      [
+       "3",
+       "831",
+       "General Application Development & Testing:Tools for code quality, rigorous software testing (pytest, unittest), asynchronous programming, and configuration. typing, future , pytest, unittest, logging, json, collections, dataclasses, tests, homeassistant"
+      ],
+      [
+       "4",
+       "730",
+       "Data Science, Statistics, and Visualization: Foundational libraries for complex data manipulation, statistical modeling, data visualization (matplotlib, seaborn), and scientific research. numpy, warnings, pandas, copy, itertools, matplotlib, scipy, ray, pickle, sklearn"
+      ],
+      [
+       "5",
+       "319",
+       "Web Scraping, Content & Desktop UI: Tools for making HTTP requests, parsing HTML, developing desktop user interfaces (tkinter), and handling multimedia/documents. requests, csv, streamlit, bs4, tkinter, sqlite3, unicodedata, html, odoo, lxml"
+      ],
+      [
+       "6",
+       "273",
+       "Enterprise Web & Backend Development: Frameworks like Django for large-scale web applications, REST APIs, time/date handling, and authentication. datetime, django, decimal, common, rest framework, dateutil, pytz, sentry, core, calendar"
+      ],
+      [
+       "7",
+       "262",
+       "Data Workflow & Web Service Backend: Frameworks for defining and scheduling data pipelines (Airflow), building web APIs (Flask), and interacting with various database backends (SQLAlchemy). airflow, sqlalchemy, flask, app, config, werkzeug, superset, galaxy, lib, pymongo"
+      ],
+      [
+       "8",
+       "211",
+       "Tooling, Packaging, and Documentation: Utilities for code parsing (ast), dependency management (packaging), configuration file handling (toml, yaml), and generating documentation (Sphinx, Jinja2). pathlib, yaml, packaging, ast, pygments, jinja2, sphinx, tornado, docutils, mypy"
+      ],
+      [
+       "9",
+       "153",
+       "Networking, Asynchronous, and Blockchain:Libraries for network programming (Twisted), cryptographic utilities, and tools related to distributed systems and blockchain technologies. mock, attr, twisted, jsonschema, synapse, web3, overrides, zope, eth utils, toolz"
+      ],
+      [
+       "10",
+       "122",
+       "Embedded Systems and IoT: Libraries designed for running on microcontrollers and single-board computers (MicroPython, RPi), handling low-level hardware I/O. time, gc, array, board, secrets, micropython, digitalio, machine, ujson, busio"
+      ],
+      [
+       "11",
+       "92",
+       "Computer-Aided Design (CAD) and GUI: Tools for geometric modeling (FreeCAD, Part), computer graphics, and building advanced, cross-platform graphical user interfaces (PyQt5). PyQt5, FreeCAD, PySide, FreeCADGui, PySide2, mantid, PySide6, PyQt6, angr, gnuradio"
+      ],
+      [
+       "12",
+       "59",
+       "Cloud and Infrastructure Automation: Libraries for interacting with major cloud providers (Azure, OCI), building command-line interfaces (knack), and infrastructure testing. azure, msrest, oci, devtools testutils, knack, msrestazure, jmespath, litex, migen, c7n"
+      ],
+      [
+       "13",
+       "48",
+       "High-Energy Physics & Scientific Simulation: Specialized frameworks (CMSSW, ROOT) used in fields like particle physics for event simulation, data processing, and analysis. FWCore, Configuration, ROOT, Geometry, RecoTracker, DQMServices, PhysicsTools, DQM, L1Trigger, RecoMuon"
+      ],
+      [
+       "14",
+       "32",
+       "Scientific Data Analysis & Crystallography: Tools focused on processing and visualizing scientific data, particularly within crystallography, materials science (cctbx), and image analysis (dxtbx). wx, libtbx, watchdog, dials, iotbx, scitbx, colors, mooseutils, cctbx, gui"
+      ],
+      [
+       "15",
+       "18",
+       "Natural Language Processing (NLP) & ML Tasks:Highly specific wrappers and scripts for common NLP and deep learning tasks like question answering, summarization, and translation. tf keras, run translation, run qa, run ner, run mlm, run clm, run swag, run summarization, run image classification, run generation"
+      ],
+      [
+       "16",
+       "6",
+       "Version Control and Git Workflow:Scripts and utilities dedicated to managing Git repositories, handling pull requests, and automating branch merging processes. gitutils, trymerge, github utils, label utils, trymerge explainer, test trymerge"
+      ],
+      [
+       "17",
+       "6",
+       "Large-Scale Systems Monitoring and Diagnostics: Libraries for health checks, data collection, and diagnostic logging, often used for monitoring complex distributed systems. syscore, sysdata, systems, sysobjects, sysproduction, syslogdiag"
+      ],
+      [
+       "18",
+       "6",
+       "Database Testing and Benchmarking: Tools explicitly designed for creating test harnesses, scenarios, and running rollbacks to validate the behavior of database systems (WiredTiger). wttest, wiredtiger, wtscenario, wtdataset, suite subprocess, test rollback to stable01"
+      ],
+      [
+       "19",
+       "4",
+       "Torch/ML Internal Development & Testing:Internal testing and utility modules for the PyTorch ecosystem, focusing on deep learning performance, dynamic shapes, and core framework stability. test torchinductor, test torchinductor dynamic shapes, test cpu repro, test aot inductor utils"
+      ]
+     ],
+     "markdown": "| ID | # libs | description / representative libraries |\n|---|---|---|\n| 1 | 923 | System & Operating System Utilities: Libraries focusing on interacting with the operating system, file system, process management, and core interpreter functions. os, sys, re, subprocess, io, tempfile, shutil, contextlib, inspect, threading |\n| 2 | 903 | Scientific Computing, AI & Machine Learning:Core numerical computation, deep learning frameworks (PyTorch, TensorFlow), and utilities for research and data analysis. torch, functools, argparse, math, random, tensorflow, transformers, PIL, tqdm, absl |\n| 3 | 831 | General Application Development & Testing:Tools for code quality, rigorous software testing (pytest, unittest), asynchronous programming, and configuration. typing, future , pytest, unittest, logging, json, collections, dataclasses, tests, homeassistant |\n| 4 | 730 | Data Science, Statistics, and Visualization: Foundational libraries for complex data manipulation, statistical modeling, data visualization (matplotlib, seaborn), and scientific research. numpy, warnings, pandas, copy, itertools, matplotlib, scipy, ray, pickle, sklearn |\n| 5 | 319 | Web Scraping, Content & Desktop UI: Tools for making HTTP requests, parsing HTML, developing desktop user interfaces (tkinter), and handling multimedia/documents. requests, csv, streamlit, bs4, tkinter, sqlite3, unicodedata, html, odoo, lxml |\n| 6 | 273 | Enterprise Web & Backend Development: Frameworks like Django for large-scale web applications, REST APIs, time/date handling, and authentication. datetime, django, decimal, common, rest framework, dateutil, pytz, sentry, core, calendar |\n| 7 | 262 | Data Workflow & Web Service Backend: Frameworks for defining and scheduling data pipelines (Airflow), building web APIs (Flask), and interacting with various database backends (SQLAlchemy). airflow, sqlalchemy, flask, app, config, werkzeug, superset, galaxy, lib, pymongo |\n| 8 | 211 | Tooling, Packaging, and Documentation: Utilities for code parsing (ast), dependency management (packaging), configuration file handling (toml, yaml), and generating documentation (Sphinx, Jinja2). pathlib, yaml, packaging, ast, pygments, jinja2, sphinx, tornado, docutils, mypy |\n| 9 | 153 | Networking, Asynchronous, and Blockchain:Libraries for network programming (Twisted), cryptographic utilities, and tools related to distributed systems and blockchain technologies. mock, attr, twisted, jsonschema, synapse, web3, overrides, zope, eth utils, toolz |\n| 10 | 122 | Embedded Systems and IoT: Libraries designed for running on microcontrollers and single-board computers (MicroPython, RPi), handling low-level hardware I/O. time, gc, array, board, secrets, micropython, digitalio, machine, ujson, busio |\n| 11 | 92 | Computer-Aided Design (CAD) and GUI: Tools for geometric modeling (FreeCAD, Part), computer graphics, and building advanced, cross-platform graphical user interfaces (PyQt5). PyQt5, FreeCAD, PySide, FreeCADGui, PySide2, mantid, PySide6, PyQt6, angr, gnuradio |\n| 12 | 59 | Cloud and Infrastructure Automation: Libraries for interacting with major cloud providers (Azure, OCI), building command-line interfaces (knack), and infrastructure testing. azure, msrest, oci, devtools testutils, knack, msrestazure, jmespath, litex, migen, c7n |\n| 13 | 48 | High-Energy Physics & Scientific Simulation: Specialized frameworks (CMSSW, ROOT) used in fields like particle physics for event simulation, data processing, and analysis. FWCore, Configuration, ROOT, Geometry, RecoTracker, DQMServices, PhysicsTools, DQM, L1Trigger, RecoMuon |\n| 14 | 32 | Scientific Data Analysis & Crystallography: Tools focused on processing and visualizing scientific data, particularly within crystallography, materials science (cctbx), and image analysis (dxtbx). wx, libtbx, watchdog, dials, iotbx, scitbx, colors, mooseutils, cctbx, gui |\n| 15 | 18 | Natural Language Processing (NLP) & ML Tasks:Highly specific wrappers and scripts for common NLP and deep learning tasks like question answering, summarization, and translation. tf keras, run translation, run qa, run ner, run mlm, run clm, run swag, run summarization, run image classification, run generation |\n| 16 | 6 | Version Control and Git Workflow:Scripts and utilities dedicated to managing Git repositories, handling pull requests, and automating branch merging processes. gitutils, trymerge, github utils, label utils, trymerge explainer, test trymerge |\n| 17 | 6 | Large-Scale Systems Monitoring and Diagnostics: Libraries for health checks, data collection, and diagnostic logging, often used for monitoring complex distributed systems. syscore, sysdata, systems, sysobjects, sysproduction, syslogdiag |\n| 18 | 6 | Database Testing and Benchmarking: Tools explicitly designed for creating test harnesses, scenarios, and running rollbacks to validate the behavior of database systems (WiredTiger). wttest, wiredtiger, wtscenario, wtdataset, suite subprocess, test rollback to stable01 |\n| 19 | 4 | Torch/ML Internal Development & Testing:Internal testing and utility modules for the PyTorch ecosystem, focusing on deep learning performance, dynamic shapes, and core framework stability. test torchinductor, test torchinductor dynamic shapes, test cpu repro, test aot inductor utils |"
+    }
+   ],
+   "notes": "Labels are generated by Gemini 2.5, based on the libraries that belong to each community. Table contains 19 high-level communities, as well as a list of the 10 most common libraries for each community. The primary statistical analyses in the paper are based on the 124 low-level communities.",
+   "cells_checked": 45,
+   "cells_found": 45,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table S16",
+   "page": 46,
+   "caption": "Scales, description, and weights under the two approaches to turn frequency categories in the Task Ratings O*NET file into duration shares.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "frequency scale",
+      "category description",
+      "weights (distributive)",
+      "weights (relevance)"
+     ],
+     "rows": [
+      [
+       "1",
+       "Yearly or less",
+       "0",
+       "0.5"
+      ],
+      [
+       "2",
+       "More than yearly",
+       "0.02",
+       "1"
+      ],
+      [
+       "3",
+       "More than monthly",
+       "0.05",
+       "4"
+      ],
+      [
+       "4",
+       "More than weekly",
+       "0.08",
+       "48"
+      ],
+      [
+       "5",
+       "Daily",
+       "0.1",
+       "240"
+      ],
+      [
+       "6",
+       "Several times daily",
+       "0.25",
+       "480"
+      ],
+      [
+       "7",
+       "Hourly or more",
+       "0.50",
+       "1920"
+      ]
+     ],
+     "markdown": "| frequency scale | category description | weights (distributive) | weights (relevance) |\n|---|---|---|---|\n| 1 | Yearly or less | 0 | 0.5 |\n| 2 | More than yearly | 0.02 | 1 |\n| 3 | More than monthly | 0.05 | 4 |\n| 4 | More than weekly | 0.08 | 48 |\n| 5 | Daily | 0.1 | 240 |\n| 6 | Several times daily | 0.25 | 480 |\n| 7 | Hourly or more | 0.50 | 1920 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 21,
+   "cells_found": 21,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table S17",
+   "page": 48,
+   "caption": "Estimated wage sum for programming tasks in the US in 2023 in Billions of USD.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "",
+      "distributive BLS",
+      "distributive ACS",
+      "relevance BLS",
+      "relevance ACS"
+     ],
+     "rows": [
+      [
+       "prompt 1",
+       "928 .33 ± 0.10",
+       "1063 .41 ± 0.08",
+       "937 .46 ± 0.09",
+       "1080 .72 ± 0.07"
+      ],
+      [
+       "prompt 2",
+       "637 .28 ± 0.06",
+       "764 .63 ± 0.06",
+       "641 .04 ± 0.06",
+       "772 .12 ± 0.06"
+      ],
+      [
+       "prompt 3",
+       "677 .91 ± 0.09",
+       "760 .64 ± 0.08",
+       "674 .32 ± 0.08",
+       "763 .45 ± 0.07"
+      ]
+     ],
+     "markdown": "|  | distributive BLS | distributive ACS | relevance BLS | relevance ACS |\n|---|---|---|---|---|\n| prompt 1 | 928 .33 ± 0.10 | 1063 .41 ± 0.08 | 937 .46 ± 0.09 | 1080 .72 ± 0.07 |\n| prompt 2 | 637 .28 ± 0.06 | 764 .63 ± 0.06 | 641 .04 ± 0.06 | 772 .12 ± 0.06 |\n| prompt 3 | 677 .91 ± 0.09 | 760 .64 ± 0.08 | 674 .32 ± 0.08 | 763 .45 ± 0.07 |"
+    }
+   ],
+   "notes": "Ranges (±𝑥) reflect 95% simulated confidence intervals based on the uncertainty bands provided by O*NET for task frequencies.",
+   "cells_checked": 15,
+   "cells_found": 15,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table S18",
+   "page": 56,
+   "caption": "Fifteen example tasks and jobs from O*NET with their programming share score and corresponding percentage provided by Llama 3.3 using three different prompts.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Job",
+      "Task",
+      "Prompt 1",
+      "Prompt 2",
+      "Prompt 3"
+     ],
+     "rows": [
+      [
+       "Robotics Engineers",
+       "Write algorithms or programming code for ad hoc robotic applications.",
+       "5 (87.5%)",
+       "5 (88%)",
+       "95 (95%)"
+      ],
+      [
+       "Biostatisticians",
+       "Write program code to analyze data with statistical analysis software.",
+       "5 (87.5%)",
+       "5 (88%)",
+       "90 (90%)"
+      ],
+      [
+       "Computer Systems Engineers/Architects",
+       "Develop efficient and effective system controllers.",
+       "5 (87.5%)",
+       "5 (88%)",
+       "80 (80%)"
+      ],
+      [
+       "Computer and Information Research Scientists",
+       "Analyze problems to develop solutions involving computer hardware and software.",
+       "4 (62.5%)",
+       "4 (63%)",
+       "80 (80%)"
+      ],
+      [
+       "Financial Quantitative Analysts",
+       "Devise or apply independent models or tools to help verify results of analytical systems.",
+       "4 (62.5%)",
+       "4 (63%)",
+       "70 (70%)"
+      ],
+      [
+       "Computer Network Architects",
+       "Develop or recommend network security measures, such as firewalls, network security audits, or automated security probes.",
+       "4 (62.5%)",
+       "3 (38%)",
+       "60 (60%)"
+      ],
+      [
+       "Computer Network Architects",
+       "Design, build, or operate equipment configuration prototypes, including network hardware, software, servers, or server operation systems.",
+       "3 (37.5%)",
+       "3 (38%)",
+       "60 (60%)"
+      ],
+      [
+       "Telecommunications Engineering Specialists",
+       "Implement system renovation projects in collaboration with technical staff, engineering consultants, installers, and vendors.",
+       "2 (12.5%)",
+       "2 (18%)",
+       "40 (40%)"
+      ],
+      [
+       "Logistics Engineers",
+       "Develop or document reverse logistics management processes to ensure maximal efficiency of product recycling, reuse, or final disposal.",
+       "2 (12.5%)",
+       "2 (18%)",
+       "20 (20%)"
+      ],
+      [
+       "Bookkeeping, Accounting, and Auditing Clerks",
+       "Reconcile records of bank transactions.",
+       "2 (12.5%)",
+       "1 (5.5%)",
+       "10 (10%)"
+      ],
+      [
+       "Pump Operators, Except Wellhead Pumpers",
+       "Record operating data such as products and quantities pumped, stocks used, gauging results, and operating times.",
+       "2 (12.5%)",
+       "1 (5.5%)",
+       "5 (5%)"
+      ],
+      [
+       "Operating Engineers and Other Construction Equipment Operators",
+       "Locate underground services, such as pipes or wires, prior to beginning work.",
+       "2 (12.5%)",
+       "1 (5.5%)",
+       "5 (5%)"
+      ],
+      [
+       "Administrative Services Managers",
+       "Set goals and deadlines for the department.",
+       "1 (0%)",
+       "0 (0%)",
+       "0 (0%)"
+      ],
+      [
+       "Cement Masons and Concrete Finishers",
+       "Spread roofing paper on surface of foundation, and spread concrete onto roofing paper with trowel to form terrazzo base.",
+       "1 (0%)",
+       "0 (0%)",
+       "0 (0%)"
+      ],
+      [
+       "First-Line Supervisors of Farming, Fishing, and Forestry Workers",
+       "Treat animal illnesses or injuries, following experience or instructions of veterinarians.",
+       "1 (0%)",
+       "0 (0%)",
+       "0 (0%)"
+      ]
+     ],
+     "markdown": "| Job | Task | Prompt 1 | Prompt 2 | Prompt 3 |\n|---|---|---|---|---|\n| Robotics Engineers | Write algorithms or programming code for ad hoc robotic applications. | 5 (87.5%) | 5 (88%) | 95 (95%) |\n| Biostatisticians | Write program code to analyze data with statistical analysis software. | 5 (87.5%) | 5 (88%) | 90 (90%) |\n| Computer Systems Engineers/Architects | Develop efficient and effective system controllers. | 5 (87.5%) | 5 (88%) | 80 (80%) |\n| Computer and Information Research Scientists | Analyze problems to develop solutions involving computer hardware and software. | 4 (62.5%) | 4 (63%) | 80 (80%) |\n| Financial Quantitative Analysts | Devise or apply independent models or tools to help verify results of analytical systems. | 4 (62.5%) | 4 (63%) | 70 (70%) |\n| Computer Network Architects | Develop or recommend network security measures, such as firewalls, network security audits, or automated security probes. | 4 (62.5%) | 3 (38%) | 60 (60%) |\n| Computer Network Architects | Design, build, or operate equipment configuration prototypes, including network hardware, software, servers, or server operation systems. | 3 (37.5%) | 3 (38%) | 60 (60%) |\n| Telecommunications Engineering Specialists | Implement system renovation projects in collaboration with technical staff, engineering consultants, installers, and vendors. | 2 (12.5%) | 2 (18%) | 40 (40%) |\n| Logistics Engineers | Develop or document reverse logistics management processes to ensure maximal efficiency of product recycling, reuse, or final disposal. | 2 (12.5%) | 2 (18%) | 20 (20%) |\n| Bookkeeping, Accounting, and Auditing Clerks | Reconcile records of bank transactions. | 2 (12.5%) | 1 (5.5%) | 10 (10%) |\n| Pump Operators, Except Wellhead Pumpers | Record operating data such as products and quantities pumped, stocks used, gauging results, and operating times. | 2 (12.5%) | 1 (5.5%) | 5 (5%) |\n| Operating Engineers and Other Construction Equipment Operators | Locate underground services, such as pipes or wires, prior to beginning work. | 2 (12.5%) | 1 (5.5%) | 5 (5%) |\n| Administrative Services Managers | Set goals and deadlines for the department. | 1 (0%) | 0 (0%) | 0 (0%) |\n| Cement Masons and Concrete Finishers | Spread roofing paper on surface of foundation, and spread concrete onto roofing paper with trowel to form terrazzo base. | 1 (0%) | 0 (0%) | 0 (0%) |\n| First-Line Supervisors of Farming, Fishing, and Forestry Workers | Treat animal illnesses or injuries, following experience or instructions of veterinarians. | 1 (0%) | 0 (0%) | 0 (0%) |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 45,
+   "cells_found": 45,
+   "check": "table_cells"
+  }
+ ],
+ "figures": [
+  {
+   "id": "Figure 1",
+   "page": 4,
+   "caption": "Classifying code from functions written in the Python programming language as human or AI generated.",
+   "numbers": [],
+   "note": "A diagram describing the generation and classification of functions.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 2",
+   "page": 6,
+   "caption": "Share of AI-generated Python functions over time.",
+   "numbers": [
+    {
+     "label": "confidence intervals",
+     "value": "95%"
+    },
+    {
+     "label": "year",
+     "value": "2023"
+    },
+    {
+     "label": "random programmers per country-year",
+     "value": "2,000"
+    }
+   ],
+   "note": "Time series of estimated share of AI-generated code.",
+   "numbers_checked": 3,
+   "numbers_found": 3
+  },
+  {
+   "id": "Figure 3",
+   "page": 8,
+   "caption": "A) Intensity of genAI use by gender inferred from GitHub display names (US, 2024). B) Intensity of genAI use by user tenure (US, 2024). C) Estimated effect of genAI use on user activity from a user-quarter panel regression with user and quarter fixed-effects. GenAI use is associated with increased commit activity across all commits, multi-file commits (“Multi-File”) that navigate project interdependencies, and commits adding library imports (“Imports”), which we interpret as adding new features. GenAI is also associated with wider ranges of individual libraries (“Indiv. Libs”) and library combinations (“Combos”), and increased experimentation with new libraries or combinations. Results hold subsetting on the 5,000 most common library combinations (“Combos (Top 5k)”) and coarsened library categories (“Combos (Groups)”). Error bars: 95% confidence intervals (standard errors clustered by user).",
+   "numbers": [
+    {
+     "label": "year",
+     "value": "2024"
+    },
+    {
+     "label": "most common library combinations",
+     "value": "5,000"
+    },
+    {
+     "label": "confidence intervals",
+     "value": "95%"
+    }
+   ],
+   "note": "Bar charts plotting regression results linking AI use to demographics and coding output.",
+   "numbers_checked": 3,
+   "numbers_found": 3
+  },
+  {
+   "id": "Figure S1",
+   "page": 15,
+   "caption": "Location of GitHub users.",
+   "numbers": [],
+   "note": "World maps comparing self-reported location of GitHub users to IP addresses.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure S2",
+   "page": 19,
+   "caption": "Detector Prediction Test.",
+   "numbers": [],
+   "note": "Performance plots for the classifier training and testing.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure S3",
+   "page": 21,
+   "caption": "The relationship between code verbosity, operationalized in three ways, and the likelihood a human-written function is incorrectly classified as AI-written.",
+   "numbers": [
+    {
+     "label": "false positive rate",
+     "value": "10%"
+    }
+   ],
+   "note": "Lines showing false positive classification rates by deciles of various metrics of code verbosity.",
+   "numbers_checked": 1,
+   "numbers_found": 1
+  },
+  {
+   "id": "Figure S4",
+   "page": 24,
+   "caption": "AI detection in functions from WildChat.",
+   "numbers": [
+    {
+     "label": "GPT model",
+     "value": "3.5"
+    },
+    {
+     "label": "GPT model",
+     "value": "4"
+    }
+   ],
+   "note": "Histograms measuring model ability to detect code initially produced in chat interactions.",
+   "numbers_checked": 2,
+   "numbers_found": 2
+  },
+  {
+   "id": "Figure S5",
+   "page": 25,
+   "caption": "Performance of classifier on code generated by recent LLMs.",
+   "numbers": [
+    {
+     "label": "additional training examples",
+     "value": "500"
+    },
+    {
+     "label": "GPT model",
+     "value": "4.1"
+    },
+    {
+     "label": "Claude model",
+     "value": "4"
+    },
+    {
+     "label": "DeepSeek model",
+     "value": "3"
+    }
+   ],
+   "note": "Histograms indicating classification outcomes for code from various recent models, before and after retraining.",
+   "numbers_checked": 4,
+   "numbers_found": 4
+  },
+  {
+   "id": "Figure S6",
+   "page": 38,
+   "caption": "Effect estimates against measurement error.",
+   "numbers": [
+    {
+     "label": "Slope",
+     "value": "-1.39"
+    },
+    {
+     "label": "Slope",
+     "value": "-0.958"
+    },
+    {
+     "label": "Slope",
+     "value": "-1.28"
+    },
+    {
+     "label": "Slope",
+     "value": "-1.89"
+    },
+    {
+     "label": "Slope",
+     "value": "-1.85"
+    },
+    {
+     "label": "Slope",
+     "value": "-1.58"
+    },
+    {
+     "label": "Slope",
+     "value": "-2.21"
+    },
+    {
+     "label": "Slope",
+     "value": "-1.78"
+    },
+    {
+     "label": "Slope",
+     "value": "-1.7"
+    },
+    {
+     "label": "Slope",
+     "value": "-1.26"
+    },
+    {
+     "label": "Slope",
+     "value": "-1.51"
+    },
+    {
+     "label": "confidence intervals",
+     "value": "95%"
+    }
+   ],
+   "note": "Effect estimates for various forms of commits evaluated against 1 / MA window (measurement error).",
+   "numbers_checked": 12,
+   "numbers_found": 12
+  },
+  {
+   "id": "Figure S7",
+   "page": 41,
+   "caption": "Library network with communities detected by a Louvain algorithm.",
+   "numbers": [
+    {
+     "label": "low-level communities",
+     "value": "124"
+    },
+    {
+     "label": "top communities",
+     "value": "10"
+    },
+    {
+     "label": "Gemini model",
+     "value": "2.5"
+    }
+   ],
+   "note": "Visualization of network grouping common modules.",
+   "numbers_checked": 3,
+   "numbers_found": 3
+  },
+  {
+   "id": "Figure S8",
+   "page": 47,
+   "caption": "Programming tasks versus programming skills.",
+   "numbers": [],
+   "note": "Scatter plots examining correlation of programming task assignments under different prompting schemes.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure S9",
+   "page": 58,
+   "caption": "Changes in social surplus due to genAI.",
+   "numbers": [],
+   "note": "Economic diagrams displaying price and quantity shifts.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  }
+ ],
+ "text_numbers": [
+  {
+   "page": 3,
+   "quote": "To do so, we design and implement a machine learning classifier to identify code written with substantial AI assistance in over 30 million software developer contributions, also known as commits, to open-source Python projects on GitHub.",
+   "about": "number of software developer contributions",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "To collect a large dataset of coding activity, we gather all commits by about 100k US GitHub users to Python-based open-source projects, recursively cloning all GitHub directories related to each project.",
+   "about": "US GitHub users in the sample",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "Next, we add commits from a random sample of 2,000 programmers per year for each of five other major countries in software development: China, France, Germany, India and Russia.",
+   "about": "programmers sampled per country-year",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "To do so, we take functions written in 2018, as they predate the release of capable genAI models.",
+   "about": "year functions were written",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "Because programming styles evolve over time, we add functions created in later years from the HumanEval datasets for the years 2022 and 2024.",
+   "about": "years of HumanEval datasets",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "The classifier performs remarkably well, achieving an out-of-sample ROC AUC Score of 0.96 (Fig. S2D) and Average Rate of True positives of 0.95.",
+   "about": "out-of-sample performance of the classifier",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "We apply this classifier to 5 million functions extracted from 31 million contributions to Python projects from the beginning of 2019 to the end of 2024 for the full population of US-based users and the sampled users in the five other countries (Fig. 1D).",
+   "about": "functions and contributions analyzed",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "About 29% of Python functions in the US were generated by AI by the end of 2024, closely followed by 23/24% for Germany and France.",
+   "about": "AI adoption rates in US, Germany, and France",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "India draws close at 20%, after having initially lagged in adoption.",
+   "about": "AI adoption rate in India",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "Fig. 3B shows that whereas the most experienced developers use genAI in 27% of their code, programmers who have just joined the GitHub platform use these tools for 37% of code.",
+   "about": "genAI use by developer experience",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "Moving from 0 to 29% genAI usage—the estimated US adoption rate by the end of 2024—is associated with a 3.6% increase in commit rates across all these commit types.",
+   "about": "estimated US adoption rate and associated increase in commit rates",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "However, these associations with user productivity are fully driven by experienced users, for whom a 29% adoption rate would imply a 6.2% increase in commit rates (Fig. 3D).",
+   "about": "increase in commit rates for experienced users",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "At average end-of-2024 AI use rates for US developers, our models predict that developers will implement 2.7% more new combinations of libraries.",
+   "about": "predicted increase in new combinations of libraries",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "In particular, effects are unlikely due to esoteric libraries (“AI slop”): findings do not change much if we only use the 5,000 most common libraries or if we group libraries into 124 coarse categories first.",
+   "about": "robustness check with common libraries and categories",
+   "check": "page"
+  },
+  {
+   "page": 9,
+   "quote": "Our estimates of the most recent adoption rates in the US of around 29% are remarkably similar to adoption rates claimed for coding work at Microsoft 1 and Amazon 2.",
+   "about": "recent adoption rates in the US",
+   "check": "page"
+  },
+  {
+   "page": 11,
+   "quote": "Based on an analysis of detailed task surveys and wage statistics for about 900 different occupations, we estimate that the US spends between 637 and 1,063B USD on labor costs related to coding activities per year (SI, section S6).",
+   "about": "US labor costs related to coding",
+   "check": "page"
+  },
+  {
+   "page": 11,
+   "quote": "Assuming our estimated diffusion rates of 29% by the end of 2024 (based on open-source Python contributions) are representative of code in general, the annual value generated by genAI coding assistants in the US would depend on how much they increase productivity.",
+   "about": "estimated diffusion rates",
+   "check": "page"
+  },
+  {
+   "page": 11,
+   "quote": "Using our own, conservative, baseline estimates, genAI would have increased the volume of commits by 3.6%.",
+   "about": "increased volume of commits",
+   "check": "page"
+  },
+  {
+   "page": 11,
+   "quote": "Assuming these commits reflect valuable code contributions, our calculation implies that genAI generates 23–38B USD of additional code per year.",
+   "about": "additional code value generated by genAI",
+   "check": "page"
+  },
+  {
+   "page": 11,
+   "quote": "In a more conservative scenario, where productivity effects outside Python are negligible, the value of genAI would drop to about 17% of this figure (approximately 4–6B), using estimates of Python’s share of GitHub code [40].",
+   "about": "value of genAI in a conservative scenario",
+   "check": "page"
+  },
+  {
+   "page": 11,
+   "quote": "Averaging across such studies (see Materials and Methods for details) yields an estimated 6.0%-15.7% increase in productivity at a 29% adoption rate, translating into a range of 38-167B USD for the direct impact of genAI on US coding activities.",
+   "about": "productivity increase and direct impact in USD",
+   "check": "page"
+  },
+  {
+   "page": 14,
+   "quote": "First, we collect all users who have made a commit to public repositories on GitHub using the GHArchive dataset hosted on Google BigQuery, focusing on the period 2019-2024.",
+   "about": "period of GitHub data collection",
+   "check": "page"
+  },
+  {
+   "page": 15,
+   "quote": "Next, in each year, we recursively clone all GitHub directories related to these users and obtain all commits to projects where the user makes over 3 commits in the year.",
+   "about": "minimum commits per year for user inclusion",
+   "check": "page"
+  },
+  {
+   "page": 15,
+   "quote": "From each population, we sample 2,000 programmers per country per year.",
+   "about": "number of sampled programmers per country per year",
+   "check": "page"
+  },
+  {
+   "page": 15,
+   "quote": "This yields a total of 70,000 user-year observations.",
+   "about": "total user-year observations",
+   "check": "page"
+  },
+  {
+   "page": 15,
+   "quote": "We then keep only those functions in which modifications occurred in over 80% of lines of code.",
+   "about": "threshold for modified lines of code",
+   "check": "page"
+  },
+  {
+   "page": 15,
+   "quote": "In particular, we sample python functions created in 2018.",
+   "about": "year of Python functions sampled",
+   "check": "other_page"
+  },
+  {
+   "page": 16,
+   "quote": "All the three dataset combined contain almost 4,000 human-written Python functions.",
+   "about": "human-written functions in combined datasets",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "Next, inspired by [29], we generate a synthetic dataset of Python functions written by different LLMs, using GPT3.5-turbo (50%), GPT-4o-mini (30%) and GPT-4 (20%).",
+   "about": "composition of synthetic dataset by LLMs",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "The total size of the training set amounts to around 8,000 functions.",
+   "about": "total size of the training set",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "Tokenization was performed using GraphCodeBERT’s tokenizer, setting a maximum sequence length of 512 and applying padding and truncation to maintain consistency across inputs.",
+   "about": "sequence length for tokenization",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "Our training configuration includes 10 epochs, a batch size of 32 per device for both training and evaluation and the AdamW optimizer (adamw hf) with a learning rate of 1e-5 and weight decay of 0 .005.",
+   "about": "training configuration parameters",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "We set warmup steps=1000 to help stabilize learning in the early phases.",
+   "about": "warmup steps for training",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "Logging occurs once every 100 steps, with evaluation and model check-pointing at each epoch.",
+   "about": "logging and evaluation frequency",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "For reproducibility, we use a fixed data seed (seed 365 ).",
+   "about": "fixed data seed for reproducibility",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "As shown in Fig. S2, the model manages to effectively identify AI generated code in our ground truth data, reaching an out-of-sample ROC AUC Score of 0.96, Average Precision Score [52] of 0.9685 and Average true positive rate of 0.95 (F1 score 0.8911 with a 0.5 threshold).",
+   "about": "performance metrics of the detection model",
+   "check": "page"
+  },
+  {
+   "page": 20,
+   "quote": "We report two analyses on 1,000 randomly chosen out of sample Python functions written by humans.",
+   "about": "human written functions analyzed",
+   "check": "page"
+  },
+  {
+   "page": 21,
+   "quote": "When human functions are grouped by verbosity, FP rates fluctuate around 10% with no monotonic trend, see Fig.S3.",
+   "about": "false positive rates across human functions by verbosity",
+   "check": "page"
+  },
+  {
+   "page": 21,
+   "quote": "These calculations start from our estimate that, by the end of 2024, 28.6% of functions from US developers were produced by genAI.",
+   "about": "estimated adoption rate for calculations",
+   "check": "page"
+  },
+  {
+   "page": 21,
+   "quote": "Note that we report the estimate as 29% in the main text but carry out all calculations with the more precise estimate of 28.6%.",
+   "about": "precise adoption rate point estimate",
+   "check": "page"
+  },
+  {
+   "page": 21,
+   "quote": "Based on our baseline, conservative point estimate of 0.122 for the effect of genAI on commit volumes, a 29% usage rate will translate into an overall increase of 𝑒0.122∗0.286 − 1 = 3.55% ≈ 3.6%.",
+   "about": "calculation of overall increase in commit volume",
+   "check": "not_found"
+  },
+  {
+   "page": 22,
+   "quote": "If we are willing to assume that (1) our estimated productivity effects (based on open-source Python contributions) are representative of code in general and (2) that the associated increase in commits accurately reflects the underlying causal effect on labor productivity of coders — including that more commits translate into more valuable code — we arrive at a total value of productivity increases in US coding work of between 23 and 38B USD a year.",
+   "about": "total value of productivity increases",
+   "check": "page"
+  },
+  {
+   "page": 22,
+   "quote": "If, instead, productivity effects are negligible outside Python, the value of genAI could be as low as 17% [40], of our most conservative estimate above (i.e., 3.2-5.3B USD).",
+   "about": "genAI value under conservative bounds",
+   "check": "page"
+  },
+  {
+   "page": 22,
+   "quote": "Field experiments that track developers in live codebases report increases of roughly 13.6% in commits and a 26% faster task completion rate [6].",
+   "about": "productivity increases from field experiments",
+   "check": "page"
+  },
+  {
+   "page": 22,
+   "quote": "Natural experiments exploiting the staggered roll-out of GitHub Copilot find that access to Copilot leads to a 6% increase in merged pull-requests [24] and a 5.5% increase in commits [22].",
+   "about": "productivity increases from natural experiments",
+   "check": "page"
+  },
+  {
+   "page": 22,
+   "quote": "In lab experiments, subjects with access to genAI complete software tasks 21-55% faster, translating to a 6.0%-15.7% effect assuming a 28.6% AI use rate [21, 36].",
+   "about": "productivity increases from lab experiments",
+   "check": "page"
+  },
+  {
+   "page": 22,
+   "quote": "Combining the average of the three estimates of improvement in task-completion time from RCTs (55% [21], 21% [36], and 26% [6]) with our estimated 28.6% AI use rate would imply a 9.7% effect and an annual value of $62B-$103B USD.",
+   "about": "implied value from combining multiple improvement estimates",
+   "check": "page"
+  },
+  {
+   "page": 22,
+   "quote": "Relying instead on the average increased commit and merged pull request rates across one RCT and two natural experiments (13.6% [6], 5.5% [22], and 5.6% [24]) with the estimated AI use rate yields an 2.35% increase in productivity or 15B-25B USD in annual value.",
+   "about": "productivity and value estimates relying on commit and pull request rates",
+   "check": "page"
+  },
+  {
+   "page": 23,
+   "quote": "In the SI, section S7, we show that, depending on the exact assumptions about elasticities and market conditions one is willing to make, total welfare effects may lie anywhere between 21B and 126B USD based on our own effect estimates, with even larger gains possible if effects are closer to the ones reported in lab and field experiments.",
+   "about": "range of total welfare effects",
+   "check": "near_page"
+  },
+  {
+   "page": 23,
+   "quote": "WildChat comprises 1M real-world user-AI conversations.",
+   "about": "conversations in WildChat dataset",
+   "check": "page"
+  },
+  {
+   "page": 23,
+   "quote": "We focus on conversations containing Python functions, extracting 21k functions for interactions with GPT-3.5-turbo and 12k functions for interactions with GPT-4.",
+   "about": "extracted Python functions from conversations",
+   "check": "page"
+  },
+  {
+   "page": 23,
+   "quote": "Figure S4 shows how well our detector identifies these functions as AI-generated, using a random sample of 5,000 functions for each LLM.",
+   "about": "random sample of functions per LLM",
+   "check": "page"
+  },
+  {
+   "page": 23,
+   "quote": "The average probability of true positives is very similar across samples at around 0.7 (GPT-3.5 turbo — synthetic: 0.701, assisted: 0.698; GPT-4 — synthetic: 0.675, assisted: 0.651).",
+   "about": "average probability of true positives across samples",
+   "check": "page"
+  },
+  {
+   "page": 24,
+   "quote": "To do so, we reproduced the procedure depicted in Fig. 1 to generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3.",
+   "about": "synthetic functions generated for new LLMs",
+   "check": "page"
+  },
+  {
+   "page": 26,
+   "quote": "In the case of o3, performance comes close to the 0.95 average probability of true positives we observed for our initial sample of synthetic functions.",
+   "about": "performance on detecting o3 generated code",
+   "check": "page"
+  },
+  {
+   "page": 26,
+   "quote": "We focus on US users and drop those users with implausible commit frequencies, either pushing over 10k commits in total or over 2k commits in a single quarter, as likely bots or automated accounts.",
+   "about": "bounds for filtering likely bots",
+   "check": "near_page"
+  },
+  {
+   "page": 28,
+   "quote": "This yields a user-quarter level dataset that describes AI usage rates of 100,097 users over a time span of, on average, 5.1 quarters.",
+   "about": "size of the user-quarter level dataset",
+   "check": "page"
+  },
+  {
+   "page": 28,
+   "quote": "Whenever these averages are based on fewer than 10 functions, the observations are set to missing.",
+   "about": "threshold for observations to be missing",
+   "check": "page"
+  },
+  {
+   "page": 28,
+   "quote": "To avoid this, we instead fill values forward for at most 2 quarters.",
+   "about": "limit on filling values forward",
+   "check": "page"
+  },
+  {
+   "page": 33,
+   "quote": "We classify users with 6 or more years of activity on GitHub as experienced programmers, and those with less than 6 years as less experienced.",
+   "about": "threshold classifying user experience",
+   "check": "other_page"
+  },
+  {
+   "page": 34,
+   "quote": "The ratio of approximately 10:1 men to women on GitHub aligns closely with estimates from previous work on gender and participation in OSS using name-based inference [59] and self-reported gender identity [60].",
+   "about": "ratio of men to women on GitHub",
+   "check": "page"
+  },
+  {
+   "page": 37,
+   "quote": "To avoid interpolations across too long time periods, we drop user-quarter observation whenever two observations are over 184 days apart.",
+   "about": "limit for interpolations of observations",
+   "check": "page"
+  },
+  {
+   "page": 40,
+   "quote": "This yields over 150k libraries whose frequency roughly follows a scale-free distribution.",
+   "about": "number of libraries imported in Python projects",
+   "check": "page"
+  },
+  {
+   "page": 40,
+   "quote": "We then filter the network for the 5,000 most commonly used libraries.",
+   "about": "filtered common libraries",
+   "check": "page"
+  },
+  {
+   "page": 40,
+   "quote": "Dropping two isolated nodes, this yields a network of 4,998 nodes connected by 186,203 edges (see Fig. S7).",
+   "about": "network statistics",
+   "check": "page"
+  },
+  {
+   "page": 40,
+   "quote": "We obtain 124 communities, which can be further aggregated into 19 higher-level communities.",
+   "about": "library communities obtained",
+   "check": "page"
+  },
+  {
+   "page": 44,
+   "quote": "To estimate how much time workers in each of the almost 900 occupations in the SOC classification spend on programming tasks, we rely on data from the Occupational Information Network (O*NET).",
+   "about": "occupations in the SOC classification",
+   "check": "page"
+  },
+  {
+   "page": 45,
+   "quote": "We focus on the Task Ratings file of O*NET 29.2, released in February 2025, which lists around 20 tasks for each occupation, amounting to about 17k distinct tasks.",
+   "about": "distinct tasks in O*NET file",
+   "check": "page"
+  },
+  {
+   "page": 45,
+   "quote": "For example, 34.85% of Online Merchants perform the task Receive and process payments from customers, using electronic transaction services “daily” (level 5), and 23.91% Calculate revenue, sales, and expenses, using financial accounting or spreadsheet software “more than weekly” (level 4).",
+   "about": "example of task frequency distribution",
+   "check": "page"
+  },
+  {
+   "page": 46,
+   "quote": "The graph shows that all approaches yield estimates that correlate strongly with the importance of programming skill requirements, with correlations ranging between .76 and .80.",
+   "about": "correlation range for skill requirements",
+   "check": "page"
+  },
+  {
+   "page": 47,
+   "quote": "The ACS contains a 1% weighted random sample of individuals in the US.",
+   "about": "sample size of the ACS",
+   "check": "page"
+  },
+  {
+   "page": 48,
+   "quote": "About 110 SOC codes in ACS correspond to multiple occupation titles in O*NET.",
+   "about": "SOC codes mapping to multiple titles",
+   "check": "page"
+  },
+  {
+   "page": 48,
+   "quote": "Overall, the wage sums reported in Table S17 imply that 2 ∼ 4% of US GDP is spent on remunerating pure programming work.",
+   "about": "estimated share of US GDP spent on programming",
+   "check": "page"
+  },
+  {
+   "page": 60,
+   "quote": "Combining the 𝜂 = −0.3 estimate for patent-based IP with the average of our range for the coding-related wage sum in the US of 𝑉1 = 787 billion USD and our baseline estimates for the effect on productivity effect of genAI in the US at the end of 2024 of 𝛿 = 𝑒 𝛽𝑏𝑎𝑠𝑒 ∗29% − 1 = 3.6% adoption rate, we arrive at the following estimates for the increases in the social surplus in billions of USD:",
+   "about": "parameters for computing increases in social surplus",
+   "check": "page"
+  }
+ ]
+}

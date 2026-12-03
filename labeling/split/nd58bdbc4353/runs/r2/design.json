@@ -1,0 +1,2960 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "We focus on the effect of the ban on the work of financial analysts",
+   "page": 3,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "natural_experiment",
+   "quote": "we leverage a setting in which, on March 31, 2023, Italian regulators banned ChatGPT within its geographic borders",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "difference_in_differences",
+   "quote": "We then employ a difference-in-differences design to estimate whether the prominence of human writing increases for domestic analysts relative to foreign analysts",
+   "page": 17,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "aggregate the data into a panel at the analyst-month level to investigate how analysts’ utilization of AI changes from the pre-ban period to the ban period",
+   "page": 17,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "aggregate the data into a panel at the analyst-month level",
+   "page": 17,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_cvs",
+    "experimental_data",
+    "other"
+   ],
+   "quote": "We manually search each analyst in our sample on LinkedIn using their names... We obtain data on analyst forecasts with a one-year forecast horizon from I/B/E/S.",
+   "page": 14,
+   "proposed": "commercial financial databases",
+   "_check": "fragments"
+  },
+  "period_start_year": {
+   "value": 2023,
+   "quote": "The pre-ban period consists of three consecutive subperiods with 21 working days (January 2 to March 30)",
+   "page": 15,
+   "_check": "page"
+  },
+  "period_start_month": 1,
+  "period_end_year": {
+   "value": 2023,
+   "quote": "extend our sample to June 2023 and estimate the dynamic treatment effects",
+   "page": 29,
+   "_check": "page"
+  },
+  "period_end_month": 6,
+  "sample_size": {
+   "value": 602,
+   "quote": "After matching data on analyst reports with LinkedIn profiles, we obtain a sample of 1,208 analyst-month observations involving 602 analysts",
+   "page": 14,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "This paper examines whether adopting new tools that reduce informational friction actually improves information flows and the capital market’s informational efficiency.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 1,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "Information production by financial analysts",
+   "page": 10,
+   "_check": "page"
+  },
+  "study_notes": "A quasi-experimental study exploiting the ChatGPT ban in Italy to investigate the effect of generative AI on the information processing activities of financial analysts and the informational efficiency of the capital market. The paper also includes a lab experiment validating that ChatGPT use can be detected in analyst reports.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Natural experiment and difference-in-differences approach are clearly stated."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Drafting analyst reports",
+   "task_label": {
+    "value": "writing_editing",
+    "quote": "investigate whether the ban affects analysts’ utilization of AI in writing their reports",
+    "page": 15,
+    "proposed": null,
+    "_check": "other_page"
+   },
+   "soc_major_group": {
+    "value": "13",
+    "quote": "We focus on the effect of the ban on the work of financial analysts",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "reports authored by domestic analysts exhibit a lower likelihood of AI-generated content",
+    "page": 4,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "office addresses, email domains, or phone numbers",
+    "page": 13,
+    "_check": "other_page"
+   },
+   "knowledge_education": {
+    "value": "Requires advanced financial knowledge and technical skills to prepare and analyze complex information for writing analyst reports.",
+    "quote": "financial analysts with strong technical backgrounds would be more likely to embrace such innovative tools... analysts play a well-documented role in information intermediation",
+    "page": 10,
+    "_check": "fragments"
+   },
+   "goal_path_specification": {
+    "value": "The goal is to draft comprehensive company reports that provide value-relevant insights, which is a subjective and unstandardized process.",
+    "quote": "distilling complex information into reports that provide value-relevant insights.",
+    "page": 10,
+    "_check": "other_page"
+   },
+   "interdependence": {
+    "value": "Writing reports is largely independent, involving processing macro- and micro-level data and compiling it.",
+    "quote": "process macro- and micro-level data, distilling complex information into reports",
+    "page": 10,
+    "_check": "other_page"
+   },
+   "resources_context": {
+    "value": "Analysts use firm-specific and industry-level data to draft their reports.",
+    "quote": "analyze industry-level information in analyst reports",
+    "page": 5,
+    "_check": "page"
+   },
+   "task_notes": "Drafting analyst reports evaluated for the likelihood of AI-generated content using perplexity and burstiness.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Domestic analysts during the ChatGPT ban",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_after",
+      "quote": "The ban took effect after ChatGPT was already widely used in Italy",
+      "page": 3,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "domestic analysts",
+      "quote": "reports authored by domestic analysts exhibit a lower likelihood of AI-generated content during the ban.",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "reports authored by domestic analysts",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "professional analysts",
+      "page": 17,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we obtain a sample of 1,208 analyst-month observations involving 602 analysts",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "To identify domestic (i.e., Italy-based) analysts",
+      "page": 14,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "After matching data on analyst reports with LinkedIn profiles, we obtain a sample of 1,208 analyst-month observations involving 602 analysts",
+      "page": 14
+     },
+     "arm_description": {
+      "value": "Domestic analysts drafting reports during the period when ChatGPT was banned in Italy.",
+      "quote": "reports authored by domestic analysts exhibit a lower likelihood of AI-generated content during the ban.",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "ChatGPT was banned",
+      "page": 30,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "ChatGPT was banned",
+      "page": 30,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "ChatGPT was banned",
+      "page": 30,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "ChatGPT was banned",
+      "page": 30,
+      "_check": "elsewhere"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "ChatGPT was banned",
+      "page": 30,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described reference arm for domestic analysts during the ban."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Domestic analysts before the ChatGPT ban",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "domestic analysts",
+      "quote": "domestic analysts",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "domestic analysts",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "professional analysts",
+      "page": 17,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we obtain a sample of 1,208 analyst-month observations involving 602 analysts",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "To identify domestic (i.e., Italy-based) analysts",
+      "page": 14,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "After matching data on analyst reports with LinkedIn profiles, we obtain a sample of 1,208 analyst-month observations involving 602 analysts",
+      "page": 14
+     },
+     "arm_description": {
+      "value": "Domestic analysts drafting reports before the ChatGPT ban took effect.",
+      "quote": "reports edited with ChatGPT (pre-ban) could differ from those composed without ChatGPT (during the ban)",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "adoption of ChatGPT",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "Analysts can use prompts to guide ChatGPT in efficiently preparing and analyzing information.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "not all analysts use AI technologies, and some may have found workarounds",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "use prompts to guide ChatGPT in efficiently preparing and analyzing information",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "measuring the adoption of new technologies among financial analysts",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment arm for domestic analysts before the ban is well documented."
+      }
+     }
+    },
+    {
+     "arm_id": "C2",
+     "arm_label": "Domestic analysts in Jan 2023 (s=-3)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "January 2023 (s = -3) omitted and used as the benchmark period.",
+      "page": 29,
+      "proposed": "other pre-ban period"
+     },
+     "sample_population": {
+      "value": "domestic analysts",
+      "quote": "domestic analysts",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "domestic analysts",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "professional analysts",
+      "page": 17,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we obtain a sample of 1,208 analyst-month observations involving 602 analysts",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "To identify domestic (i.e., Italy-based) analysts",
+      "page": 14,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "After matching data on analyst reports with LinkedIn profiles, we obtain a sample of 1,208 analyst-month observations involving 602 analysts",
+      "page": 14
+     },
+     "arm_description": {
+      "value": "Domestic analysts drafting reports in January 2023, used as a benchmark for dynamic effects.",
+      "quote": "January 2023 (s = -3) omitted and used as the benchmark period.",
+      "page": 29
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "adoption of ChatGPT",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "Analysts can use prompts to guide ChatGPT in efficiently preparing and analyzing information.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "not all analysts use AI technologies",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "use prompts to guide ChatGPT in efficiently preparing and analyzing information",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "measuring the adoption of new technologies among financial analysts",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Dynamic benchmark explicitly stated."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "Domestic analysts in Feb 2023 (s=-2)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "domestic analysts",
+      "quote": "domestic analysts",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "domestic analysts",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "professional analysts",
+      "page": 17,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we obtain a sample of 1,208 analyst-month observations involving 602 analysts",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "To identify domestic (i.e., Italy-based) analysts",
+      "page": 14,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "After matching data on analyst reports with LinkedIn profiles, we obtain a sample of 1,208 analyst-month observations involving 602 analysts",
+      "page": 14
+     },
+     "arm_description": {
+      "value": "Domestic analysts drafting reports in February 2023.",
+      "quote": "January 2023 (s = -3) omitted and used as the benchmark period.",
+      "page": 29
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "adoption of ChatGPT",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "Analysts can use prompts to guide ChatGPT in efficiently preparing and analyzing information.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "not all analysts use AI technologies",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "use prompts to guide ChatGPT in efficiently preparing and analyzing information",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "measuring the adoption of new technologies among financial analysts",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "Domestic analysts in Mar 2023 (s=-1)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "domestic analysts",
+      "quote": "domestic analysts",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "domestic analysts",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "professional analysts",
+      "page": 17,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we obtain a sample of 1,208 analyst-month observations involving 602 analysts",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "To identify domestic (i.e., Italy-based) analysts",
+      "page": 14,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "After matching data on analyst reports with LinkedIn profiles, we obtain a sample of 1,208 analyst-month observations involving 602 analysts",
+      "page": 14
+     },
+     "arm_description": {
+      "value": "Domestic analysts drafting reports in March 2023.",
+      "quote": "January 2023 (s = -3) omitted and used as the benchmark period.",
+      "page": 29
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "adoption of ChatGPT",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "Analysts can use prompts to guide ChatGPT in efficiently preparing and analyzing information.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "not all analysts use AI technologies",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "use prompts to guide ChatGPT in efficiently preparing and analyzing information",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "measuring the adoption of new technologies among financial analysts",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T4",
+     "arm_label": "Domestic analysts in May 2023 (s=+1)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "domestic analysts",
+      "quote": "domestic analysts",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "domestic analysts",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "professional analysts",
+      "page": 17,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we obtain a sample of 1,208 analyst-month observations involving 602 analysts",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "To identify domestic (i.e., Italy-based) analysts",
+      "page": 14,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "After matching data on analyst reports with LinkedIn profiles, we obtain a sample of 1,208 analyst-month observations involving 602 analysts",
+      "page": 14
+     },
+     "arm_description": {
+      "value": "Domestic analysts drafting reports in May 2023, after ChatGPT access was restored.",
+      "quote": "The post-ban period similarly consists of two consecutive 21-working-day subperiods (April 29 to June 27), referred to as May and June.",
+      "page": 15
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "ChatGPT was reactivated",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "Analysts can use prompts to guide ChatGPT in efficiently preparing and analyzing information.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "not all analysts use AI technologies",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "use prompts to guide ChatGPT in efficiently preparing and analyzing information",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "measuring the adoption of new technologies among financial analysts",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T5",
+     "arm_label": "Domestic analysts in Jun 2023 (s=+2)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "domestic analysts",
+      "quote": "domestic analysts",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "domestic analysts",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "professional analysts",
+      "page": 17,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we obtain a sample of 1,208 analyst-month observations involving 602 analysts",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "To identify domestic (i.e., Italy-based) analysts",
+      "page": 14,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "After matching data on analyst reports with LinkedIn profiles, we obtain a sample of 1,208 analyst-month observations involving 602 analysts",
+      "page": 14
+     },
+     "arm_description": {
+      "value": "Domestic analysts drafting reports in June 2023, after ChatGPT access was restored.",
+      "quote": "The post-ban period similarly consists of two consecutive 21-working-day subperiods (April 29 to June 27), referred to as May and June.",
+      "page": 15
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "ChatGPT was reactivated",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "Analysts can use prompts to guide ChatGPT in efficiently preparing and analyzing information.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "not all analysts use AI technologies",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "use prompts to guide ChatGPT in efficiently preparing and analyzing information",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "measuring the adoption of new technologies among financial analysts",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task and complexity well described."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Complex financial report writing clearly explained in the paper."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "Issuing analyst forecasts",
+   "task_label": {
+    "value": "analytical_problem_solving",
+    "quote": "issue earnings forecasts for firms, which are evaluated for frequency and accuracy.",
+    "page": 3,
+    "proposed": null,
+    "_check": "not_found"
+   },
+   "soc_major_group": {
+    "value": "13",
+    "quote": "financial analysts",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "absolute value of the difference between the actual and forecasted values of earnings per share",
+    "page": 23,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "office addresses, email domains, or phone numbers",
+    "page": 13,
+    "_check": "other_page"
+   },
+   "knowledge_education": {
+    "value": "Requires advanced financial analysis skills to accurately forecast earnings.",
+    "quote": "conduct in-depth firm-specific research. Furthermore, ChatGPT potentially aids in financial statement analysis and earnings predictions",
+    "page": 11,
+    "_check": "near_page"
+   },
+   "goal_path_specification": {
+    "value": "The goal is to accurately predict future earnings per share for a firm, requiring gathering and modeling data.",
+    "quote": "predicting future earnings per share",
+    "page": 6,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Generating forecasts based on gathered public and private information.",
+    "quote": "process macro- and micro-level data, distilling complex information",
+    "page": 10,
+    "_check": "other_page"
+   },
+   "resources_context": {
+    "value": "Financial statements, industry trends, and market data.",
+    "quote": "process macro- and micro-level data",
+    "page": 10,
+    "_check": "other_page"
+   },
+   "task_notes": null,
+   "arms": [
+    {
+     "arm_id": "C3",
+     "arm_label": "Domestic analysts during the ChatGPT ban",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_after",
+      "quote": "during the ban, the number of forecasts by domestic analysts decreases",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "domestic analysts",
+      "quote": "number of forecasts by domestic analysts",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "financial analysts",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "financial analysts",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "involving 155 analysts issuing forecasts for 107 firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "To identify domestic (i.e., Italy-based) analysts",
+      "page": 14,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 49,
+      "quote": "involving 155 analysts issuing forecasts for 107 firms, of whom 49 were domestic analysts",
+      "page": 14
+     },
+     "arm_description": {
+      "value": "Domestic analysts issuing forecasts during the ChatGPT ban.",
+      "quote": "during the ban, the number of forecasts by domestic analysts decreases",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "during the ban",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "during the ban",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "during the ban",
+      "page": 4,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "during the ban",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "during the ban",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Reference group well described."
+      }
+     }
+    },
+    {
+     "arm_id": "T6",
+     "arm_label": "Domestic analysts before the ChatGPT ban",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "domestic analysts",
+      "quote": "domestic analysts",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "domestic analysts",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "financial analysts",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "involving 155 analysts issuing forecasts for 107 firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "To identify domestic (i.e., Italy-based) analysts",
+      "page": 14,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 49,
+      "quote": "49 were domestic analysts",
+      "page": 14
+     },
+     "arm_description": {
+      "value": "Domestic analysts issuing forecasts before the ChatGPT ban.",
+      "quote": "domestic analysts' intermediation activities",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "ChatGPT",
+      "page": 4,
+      "_check": "empty"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "ChatGPT can assist financial analysts by streamlining routine, non-research tasks",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "not all analysts use AI technologies",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "ChatGPT can assist financial analysts by streamlining routine, non-research tasks",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "adoption of ChatGPT",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment arm for domestic analysts before the ban is explicitly described."
+      }
+     }
+    },
+    {
+     "arm_id": "C4",
+     "arm_label": "Domestic analysts in Jan 2023 (s=-3)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "January 2023 (s = -3) omitted and used as the benchmark period.",
+      "page": 29,
+      "proposed": "other pre-ban period"
+     },
+     "sample_population": {
+      "value": "domestic analysts",
+      "quote": "domestic analysts",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "domestic analysts",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "financial analysts",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "involving 155 analysts issuing forecasts for 107 firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "To identify domestic (i.e., Italy-based) analysts",
+      "page": 14,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 49,
+      "quote": "49 were domestic analysts",
+      "page": 14
+     },
+     "arm_description": {
+      "value": "Domestic analysts issuing forecasts in January 2023.",
+      "quote": "January 2023 (s = -3) omitted and used as the benchmark period.",
+      "page": 29
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "ChatGPT",
+      "page": 4,
+      "_check": "empty"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "ChatGPT can assist financial analysts by streamlining routine, non-research tasks",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "not all analysts use AI technologies",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "ChatGPT can assist financial analysts by streamlining routine, non-research tasks",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "adoption of ChatGPT",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T7",
+     "arm_label": "Domestic analysts in Feb 2023 (s=-2)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "domestic analysts",
+      "quote": "domestic analysts",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "domestic analysts",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "financial analysts",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "involving 155 analysts issuing forecasts for 107 firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "To identify domestic (i.e., Italy-based) analysts",
+      "page": 14,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 49,
+      "quote": "49 were domestic analysts",
+      "page": 14
+     },
+     "arm_description": {
+      "value": "Domestic analysts issuing forecasts in February 2023.",
+      "quote": "January 2023 (s = -3) omitted and used as the benchmark period.",
+      "page": 29
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "ChatGPT",
+      "page": 4,
+      "_check": "empty"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "ChatGPT can assist financial analysts by streamlining routine, non-research tasks",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "not all analysts use AI technologies",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "ChatGPT can assist financial analysts by streamlining routine, non-research tasks",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "adoption of ChatGPT",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T8",
+     "arm_label": "Domestic analysts in Mar 2023 (s=-1)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "domestic analysts",
+      "quote": "domestic analysts",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "domestic analysts",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "financial analysts",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "involving 155 analysts issuing forecasts for 107 firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "To identify domestic (i.e., Italy-based) analysts",
+      "page": 14,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 49,
+      "quote": "49 were domestic analysts",
+      "page": 14
+     },
+     "arm_description": {
+      "value": "Domestic analysts issuing forecasts in March 2023.",
+      "quote": "January 2023 (s = -3) omitted and used as the benchmark period.",
+      "page": 29
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "ChatGPT",
+      "page": 4,
+      "_check": "empty"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "ChatGPT can assist financial analysts by streamlining routine, non-research tasks",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "not all analysts use AI technologies",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "ChatGPT can assist financial analysts by streamlining routine, non-research tasks",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "adoption of ChatGPT",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T9",
+     "arm_label": "Domestic analysts in May 2023 (s=+1)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "domestic analysts",
+      "quote": "domestic analysts",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "domestic analysts",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "financial analysts",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "involving 155 analysts issuing forecasts for 107 firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "To identify domestic (i.e., Italy-based) analysts",
+      "page": 14,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 49,
+      "quote": "49 were domestic analysts",
+      "page": 14
+     },
+     "arm_description": {
+      "value": "Domestic analysts issuing forecasts in May 2023, after ChatGPT access was restored.",
+      "quote": "The post-ban period similarly consists of two consecutive 21-working-day subperiods (April 29 to June 27), referred to as May and June.",
+      "page": 15
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "ChatGPT was reactivated",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "ChatGPT can assist financial analysts by streamlining routine, non-research tasks",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "not all analysts use AI technologies",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "ChatGPT can assist financial analysts by streamlining routine, non-research tasks",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "adoption of ChatGPT",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T10",
+     "arm_label": "Domestic analysts in Jun 2023 (s=+2)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "domestic analysts",
+      "quote": "domestic analysts",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "domestic analysts",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "financial analysts",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "involving 155 analysts issuing forecasts for 107 firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "To identify domestic (i.e., Italy-based) analysts",
+      "page": 14,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 49,
+      "quote": "49 were domestic analysts",
+      "page": 14
+     },
+     "arm_description": {
+      "value": "Domestic analysts issuing forecasts in June 2023, after ChatGPT access was restored.",
+      "quote": "The post-ban period similarly consists of two consecutive 21-working-day subperiods (April 29 to June 27), referred to as May and June.",
+      "page": 15
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "ChatGPT was reactivated",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "ChatGPT can assist financial analysts by streamlining routine, non-research tasks",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "not all analysts use AI technologies",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "ChatGPT can assist financial analysts by streamlining routine, non-research tasks",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "adoption of ChatGPT",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "C5",
+     "arm_label": "Foreign analysts during the ChatGPT ban",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "compare domestic analysts’ intermediation activities with those of foreign analysts",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "foreign analysts",
+      "quote": "foreign analysts covering the same firms",
+      "page": 4,
+      "_check": "near_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "foreign analysts",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "foreign analysts",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "155 analysts issuing forecasts for 107 firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "foreign analysts covering the same firms",
+      "page": 4,
+      "_check": "near_page"
+     },
+     "n_arm": {
+      "value": 106,
+      "quote": "involving 155 analysts issuing forecasts for 107 firms, of whom 49 were domestic analysts.",
+      "page": 14
+     },
+     "arm_description": {
+      "value": "Foreign analysts issuing forecasts during the period of the ChatGPT ban in Italy, maintaining uninterrupted access to ChatGPT.",
+      "quote": "compare domestic analysts’ intermediation activities with those of foreign analysts covering the same firms.",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "ChatGPT",
+      "page": 4,
+      "_check": "empty"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "ChatGPT can assist financial analysts by streamlining routine, non-research tasks",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "not all analysts use AI technologies",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "ChatGPT can assist financial analysts by streamlining routine, non-research tasks",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "adoption of ChatGPT",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Foreign analysts serve as a comparison group adopting the AI tool freely."
+      }
+     }
+    },
+    {
+     "arm_id": "T11",
+     "arm_label": "Foreign analysts before the ChatGPT ban",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "foreign analysts",
+      "quote": "foreign analysts covering the same firms",
+      "page": 4,
+      "_check": "near_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "foreign analysts",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "foreign analysts",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "155 analysts issuing forecasts for 107 firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "foreign analysts covering the same firms",
+      "page": 4,
+      "_check": "near_page"
+     },
+     "n_arm": {
+      "value": 106,
+      "quote": "involving 155 analysts issuing forecasts for 107 firms, of whom 49 were domestic analysts.",
+      "page": 14
+     },
+     "arm_description": {
+      "value": "Foreign analysts issuing forecasts before the ChatGPT ban in Italy.",
+      "quote": "compare domestic analysts’ intermediation activities with those of foreign analysts covering the same firms.",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "ChatGPT",
+      "page": 4,
+      "_check": "empty"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "ChatGPT can assist financial analysts by streamlining routine, non-research tasks",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "not all analysts use AI technologies",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "ChatGPT can assist financial analysts by streamlining routine, non-research tasks",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "adoption of ChatGPT",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "C6",
+     "arm_label": "All analysts during the ChatGPT ban",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "total number of forecasts by both domestic and foreign analysts",
+      "page": 44,
+      "proposed": "combined analysts"
+     },
+     "sample_population": {
+      "value": "all analysts",
+      "quote": "total number of forecasts by both domestic and foreign analysts",
+      "page": 44,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "domestic and foreign analysts",
+      "page": 44,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "domestic and foreign analysts",
+      "page": 44,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "155 analysts issuing forecasts",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy",
+       "online, unspecified"
+      ],
+      "quote": "domestic and foreign analysts",
+      "page": 44,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": 155,
+      "quote": "155 analysts issuing forecasts",
+      "page": 14
+     },
+     "arm_description": {
+      "value": "Both domestic and foreign analysts during the ban period.",
+      "quote": "total number of forecasts by both domestic and foreign analysts",
+      "page": 44
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "ChatGPT",
+      "page": 44,
+      "_check": "empty"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "ChatGPT can assist financial analysts by streamlining routine, non-research tasks",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "not all analysts use AI technologies",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "ChatGPT can assist financial analysts by streamlining routine, non-research tasks",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "adoption of ChatGPT",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T12",
+     "arm_label": "All analysts before the ChatGPT ban",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "all analysts",
+      "quote": "total number of forecasts by both domestic and foreign analysts",
+      "page": 44,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "domestic and foreign analysts",
+      "page": 44,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "domestic and foreign analysts",
+      "page": 44,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "155 analysts issuing forecasts",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy",
+       "online, unspecified"
+      ],
+      "quote": "domestic and foreign analysts",
+      "page": 44,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": 155,
+      "quote": "155 analysts issuing forecasts",
+      "page": 14
+     },
+     "arm_description": {
+      "value": "Both domestic and foreign analysts before the ban period.",
+      "quote": "total number of forecasts by both domestic and foreign analysts",
+      "page": 44
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "ChatGPT",
+      "page": 44,
+      "_check": "empty"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "ChatGPT can assist financial analysts by streamlining routine, non-research tasks",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "not all analysts use AI technologies",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "ChatGPT can assist financial analysts by streamlining routine, non-research tasks",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "adoption of ChatGPT",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Forecasting tasks clearly explained."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Financial modeling complexity described."
+    }
+   }
+  },
+  {
+   "task_id": "T3",
+   "task_name": "Stock market trading and pricing",
+   "task_label": {
+    "value": null,
+    "quote": "Firms' stock market outcomes, such as reactions to earnings announcements and liquidity measures, are observed over time.",
+    "page": 2,
+    "proposed": null,
+    "_check": "not_found"
+   },
+   "soc_major_group": {
+    "value": "not_applicable",
+    "quote": "firm-level dataset",
+    "page": 14,
+    "_check": "other_page"
+   },
+   "task_structure": {
+    "value": null,
+    "quote": "firm-level dataset",
+    "page": 14,
+    "_check": "other_page"
+   },
+   "task_embodiment": {
+    "value": null,
+    "quote": "firm-level dataset",
+    "page": 14,
+    "_check": "other_page"
+   },
+   "knowledge_education": {
+    "value": "Not applicable.",
+    "quote": "firm-level dataset comprising firm-level outcomes, such as bid–ask spreads and trading volumes.",
+    "page": 13,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Not applicable.",
+    "quote": "firm-level dataset",
+    "page": 13,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Not applicable.",
+    "quote": "firm-level dataset",
+    "page": 13,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Not applicable.",
+    "quote": "firm-level dataset",
+    "page": 13,
+    "_check": "page"
+   },
+   "task_notes": "This entry measures market outcomes at the firm level rather than a specific task performed by participants.",
+   "arms": [
+    {
+     "arm_id": "C7",
+     "arm_label": "Italian firms during the ChatGPT ban",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_after",
+      "quote": "domestic firms experience weaker market reactions",
+      "page": 28,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Italian firms",
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "Italian firms",
+      "page": 14,
+      "proposed": "firms",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 228,
+      "quote": "228 Italian firms and 228 matched European firms.",
+      "page": 15
+     },
+     "arm_description": {
+      "value": "Italian firms whose stock market outcomes are observed during the ChatGPT ban.",
+      "quote": "We focus on the bid–ask spreads",
+      "page": 28
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "ChatGPT ban",
+      "page": 28,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "ChatGPT ban",
+      "page": 28,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "ChatGPT ban",
+      "page": 28,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "ChatGPT ban",
+      "page": 28,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "ChatGPT ban",
+      "page": 28,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Market outcomes well defined."
+      }
+     }
+    },
+    {
+     "arm_id": "T13",
+     "arm_label": "Italian firms before the ChatGPT ban",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Italian firms",
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "Italian firms",
+      "page": 14,
+      "proposed": "firms",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 228,
+      "quote": "228 Italian firms and 228 matched European firms.",
+      "page": 15
+     },
+     "arm_description": {
+      "value": "Italian firms whose stock market outcomes are observed before the ChatGPT ban.",
+      "quote": "We focus on the bid–ask spreads",
+      "page": 28
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "ChatGPT",
+      "page": 28,
+      "_check": "empty"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "generative AI could help investors process and summarize unstructured information",
+      "page": 39,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "generative AI could help investors process and summarize unstructured information",
+      "page": 39,
+      "_check": "other_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generative AI could help investors process and summarize unstructured information",
+      "page": 39,
+      "_check": "other_page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "adoption of generative AI",
+      "page": 2,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "C8",
+     "arm_label": "Italian firms in Jan 2023 (s=-3)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "January 2023 (s = -3) omitted and used as the benchmark.",
+      "page": 39,
+      "proposed": "other pre-ban period"
+     },
+     "sample_population": {
+      "value": "Italian firms",
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "Italian firms",
+      "page": 14,
+      "proposed": "firms",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 228,
+      "quote": "228 Italian firms and 228 matched European firms.",
+      "page": 15
+     },
+     "arm_description": {
+      "value": "Italian firms whose stock market outcomes are observed in January 2023.",
+      "quote": "January 2023 (s = -3) omitted and used as the benchmark.",
+      "page": 39
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "ChatGPT",
+      "page": 28,
+      "_check": "empty"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "generative AI could help investors process and summarize unstructured information",
+      "page": 39,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "generative AI could help investors process and summarize unstructured information",
+      "page": 39,
+      "_check": "other_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generative AI could help investors process and summarize unstructured information",
+      "page": 39,
+      "_check": "other_page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "adoption of generative AI",
+      "page": 2,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T14",
+     "arm_label": "Italian firms in Feb 2023 (s=-2)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Italian firms",
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "Italian firms",
+      "page": 14,
+      "proposed": "firms",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 228,
+      "quote": "228 Italian firms and 228 matched European firms.",
+      "page": 15
+     },
+     "arm_description": {
+      "value": "Italian firms whose stock market outcomes are observed in February 2023.",
+      "quote": "January 2023 (s = -3) omitted and used as the benchmark.",
+      "page": 39
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "ChatGPT",
+      "page": 28,
+      "_check": "empty"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "generative AI could help investors process and summarize unstructured information",
+      "page": 39,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "generative AI could help investors process and summarize unstructured information",
+      "page": 39,
+      "_check": "other_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generative AI could help investors process and summarize unstructured information",
+      "page": 39,
+      "_check": "other_page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "adoption of generative AI",
+      "page": 2,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T15",
+     "arm_label": "Italian firms in Mar 2023 (s=-1)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Italian firms",
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "Italian firms",
+      "page": 14,
+      "proposed": "firms",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 228,
+      "quote": "228 Italian firms and 228 matched European firms.",
+      "page": 15
+     },
+     "arm_description": {
+      "value": "Italian firms whose stock market outcomes are observed in March 2023.",
+      "quote": "January 2023 (s = -3) omitted and used as the benchmark.",
+      "page": 39
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "ChatGPT",
+      "page": 28,
+      "_check": "empty"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "generative AI could help investors process and summarize unstructured information",
+      "page": 39,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "generative AI could help investors process and summarize unstructured information",
+      "page": 39,
+      "_check": "other_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generative AI could help investors process and summarize unstructured information",
+      "page": 39,
+      "_check": "other_page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "adoption of generative AI",
+      "page": 2,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T16",
+     "arm_label": "Italian firms in May 2023 (s=+1)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Italian firms",
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "Italian firms",
+      "page": 14,
+      "proposed": "firms",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 228,
+      "quote": "228 Italian firms and 228 matched European firms.",
+      "page": 15
+     },
+     "arm_description": {
+      "value": "Italian firms whose stock market outcomes are observed in May 2023, after ChatGPT access was restored.",
+      "quote": "January 2023 (s = -3) omitted and used as the benchmark.",
+      "page": 39
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "ChatGPT",
+      "page": 28,
+      "_check": "empty"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "generative AI could help investors process and summarize unstructured information",
+      "page": 39,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "generative AI could help investors process and summarize unstructured information",
+      "page": 39,
+      "_check": "other_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generative AI could help investors process and summarize unstructured information",
+      "page": 39,
+      "_check": "other_page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "adoption of generative AI",
+      "page": 2,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T17",
+     "arm_label": "Italian firms in Jun 2023 (s=+2)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Italian firms",
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "Italian firms",
+      "page": 14,
+      "proposed": "firms",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Italy"
+      ],
+      "quote": "Italian firms",
+      "page": 14,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 228,
+      "quote": "228 Italian firms and 228 matched European firms.",
+      "page": 15
+     },
+     "arm_description": {
+      "value": "Italian firms whose stock market outcomes are observed in June 2023, after ChatGPT access was restored.",
+      "quote": "January 2023 (s = -3) omitted and used as the benchmark.",
+      "page": 39
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "ChatGPT",
+      "page": 28,
+      "_check": "empty"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "generative AI could help investors process and summarize unstructured information",
+      "page": 39,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "generative AI could help investors process and summarize unstructured information",
+      "page": 39,
+      "_check": "other_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generative AI could help investors process and summarize unstructured information",
+      "page": 39,
+      "_check": "other_page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "adoption of generative AI",
+      "page": 2,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Market outcomes appropriately captured as a pseudo-task."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Not applicable variables filled correctly."
+    }
+   }
+  },
+  {
+   "task_id": "T4",
+   "task_name": "Writing equity reports in a laboratory experiment",
+   "task_label": {
+    "value": "writing_editing",
+    "quote": "instructed to write equity reports in English",
+    "page": 53,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "13",
+    "quote": "write equity reports in English, which mirrors the scenario in which domestic analysts often produce such reports",
+    "page": 53,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "These questions are open-ended yet specific enough to guide the analysis",
+    "page": 53,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "write their reports on university-provided computers using standard text processing software.",
+    "page": 53,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Participants were required to have completed at least two courses in financial analysis or related subjects.",
+    "quote": "Eligibility requires the completion of at least two courses in financial analysis or related subjects to ensure content familiarity.",
+    "page": 53,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Participants had to write a short report answering specific questions about a company's performance and market outlook.",
+    "quote": "Please write a short report based on the earnings call transcript. Your report will answer two questions.",
+    "page": 53,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Independent reading and writing tasks based on provided materials.",
+    "quote": "Each participant receives a packet containing the earnings call transcript",
+    "page": 53,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Participants were given an earnings call transcript, performance statistics, and a glossary of financial terms.",
+    "quote": "earnings call transcript, the 2022 performance statistics of Prada S.p.A. (PRDSY), a glossary of financial terms, and detailed instructions",
+    "page": 53,
+    "_check": "page"
+   },
+   "task_notes": "A laboratory experiment to generate human-written texts, which were then compared against texts polished or entirely generated by ChatGPT.",
+   "arms": [
+    {
+     "arm_id": "C9",
+     "arm_label": "Human-only written reports",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "Starting with human-only written reports",
+      "page": 16,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "participants with backgrounds in accounting and finance",
+      "quote": "35 participants with backgrounds in accounting and finance",
+      "page": 53,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "senior and graduate students in these departments.",
+      "page": 53,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "senior and graduate students in these departments.",
+      "page": 53,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "35 participants",
+      "page": 53,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "experiment takes place in a computer lab at a major research university",
+      "page": 53,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 35,
+      "quote": "35 participants with backgrounds in accounting and finance",
+      "page": 53
+     },
+     "arm_description": {
+      "value": "Participants wrote short equity reports based on an earnings call transcript without AI assistance.",
+      "quote": "Starting with human-only written reports",
+      "page": 16
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "human-only written reports",
+      "page": 16,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "human-only written reports",
+      "page": 16,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "human-only written reports",
+      "page": 16,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "human-only written reports",
+      "page": 16,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "human-only written reports",
+      "page": 16,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Lab experiment clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T18",
+     "arm_label": "AI-polished reports",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "participants with backgrounds in accounting and finance",
+      "quote": "35 participants with backgrounds in accounting and finance",
+      "page": 53,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "senior and graduate students in these departments.",
+      "page": 53,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "senior and graduate students in these departments.",
+      "page": 53,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "35 participants",
+      "page": 53,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "experiment takes place in a computer lab at a major research university",
+      "page": 53,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 35,
+      "quote": "35 participants with backgrounds in accounting and finance",
+      "page": 53
+     },
+     "arm_description": {
+      "value": "Reports that were originally written by human participants but then polished by ChatGPT 3.5.",
+      "quote": "AI-polished reports, where the human-written content was refined by the AI",
+      "page": 16
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT 3.5",
+      "quote": "use ChatGPT 3.5 to generate two additional versions",
+      "page": 16,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "other",
+      "quote": "AI-polished reports, where the human-written content was refined by the AI",
+      "page": 16,
+      "proposed": "AI refines human drafts without human involvement in the AI step",
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "use ChatGPT 3.5 to generate two additional versions",
+      "page": 16,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "use ChatGPT 3.5 to generate two additional versions",
+      "page": 16,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "use ChatGPT 3.5 to generate two additional versions",
+      "page": 16,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Participants did not use the AI themselves; the researchers applied it."
+      }
+     }
+    },
+    {
+     "arm_id": "T19",
+     "arm_label": "AI-only written reports",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "AI",
+      "quote": "AI-only written reports",
+      "page": 16,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "AI-only written reports",
+      "page": 16,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "entirely AI generated",
+      "page": 16,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "AI-only written reports",
+      "page": 16,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "entirely AI generated",
+      "page": 16,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "entirely AI generated",
+      "page": 16
+     },
+     "arm_description": {
+      "value": "Reports entirely generated by ChatGPT 3.5 based on the earnings call transcript.",
+      "quote": "AI-only written reports, which was created by prompting ChatGPT 3.5 to summarize raw earnings call transcripts.",
+      "page": 16
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT 3.5",
+      "quote": "prompting ChatGPT 3.5 to summarize raw earnings call transcripts.",
+      "page": 16,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "AI-only written reports, which was created by prompting ChatGPT 3.5 to summarize raw earnings call transcripts.",
+      "page": 16,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "AI-only written reports",
+      "page": 16,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "prompting ChatGPT 3.5 to summarize raw earnings call transcripts",
+      "page": 16,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "use ChatGPT 3.5 to generate two additional versions",
+      "page": 16,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "AI-only condition clearly stated."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Lab experiment is straightforward."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Requirements for the lab participants clearly listed."
+    }
+   }
+  }
+ ]
+}

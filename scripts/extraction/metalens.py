@@ -41,7 +41,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.extraction"
 
-from ..screening.common import load_pool  # noqa: E402
+from ..screening.common import load_papers as load_pool  # noqa: E402   (the pool and the widened search's papers of a release)
 from ..screening.fulltext_judge import FULLTEXT, load_text  # noqa: E402
 from ..screening.fulltext_metalens import actual_page  # noqa: E402
 from . import schema as S  # noqa: E402
@@ -931,6 +931,15 @@ def write_import_file(out_dir, rid, obj, spec=None, PS=None):
     src = PDF / f"{rid}.pdf"
     if src.exists():
         shutil.copyfile(src, Path(out_dir) / f"{rid}.pdf")
+    elif rid.startswith("nd"):
+        # a paper of the widened search: its PDF lies under pdf/no_design/, or on the external drive (hand downloads). The import
+        # folder gets a link, not a copy: the internal disk had under 1 GB free on 3 Dec 2026, and the engine only reads the file.
+        from ..screening.doc_audit import pdf_of
+        src, dst = pdf_of(rid, "wide"), Path(out_dir) / f"{rid}.pdf"
+        if src.exists():
+            if dst.is_symlink() or dst.exists():
+                dst.unlink()
+            dst.symlink_to(src)
     return n
 
 

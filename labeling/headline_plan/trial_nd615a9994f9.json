@@ -1,0 +1,5079 @@
+{
+ "record_id": "nd615a9994f9",
+ "title": "Design and Implementation of a Generative AI–Based Digital Art Creation Assistant System",
+ "at": "2026-12-03 16:12",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 32748,
+  "output_tokens": 7788,
+  "thinking_tokens": 19995
+ },
+ "cost": 0.398892,
+ "tasks": [
+  {
+   "quote": "We compare our system to three baselines: a traditional graphics toolchain (manual painting with brush presets), a vanilla Stable Diffusion model with default configuration, and a heavier diffusion model similar to SDXL.",
+   "page": 5,
+   "task_id": "T1",
+   "name": "System Benchmarking",
+   "description": "Benchmarking the proposed AI system against baseline models for latency, style match, and quality.",
+   "sample": "System components and generated images",
+   "check": "page"
+  },
+  {
+   "quote": "For the professional cohort (n = 86), participants completed two sessions... produce concept sketches for three briefs (character design, environment, and UI mock-up)",
+   "page": 5,
+   "task_id": "T2",
+   "name": "User Study: Professionals",
+   "description": "Professional creators producing concept sketches for character design, environment, and UI mock-up.",
+   "sample": "86 professional creators (illustrators, concept artists, and game artists)",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the general-user cohort (n = 152), tasks were shorter and focused on poster-like compositions and app icons.",
+   "page": 5,
+   "task_id": "T3",
+   "name": "User Study: General Users and Students",
+   "description": "General users and students completing simpler tasks such as poster mock-ups and icon designs.",
+   "sample": "152 participants with basic digital literacy but no formal art training",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 aggregates key outcomes across both cohorts.",
+   "page": 5,
+   "task_id": "T4",
+   "name": "User Study (Pooled)",
+   "description": "Pooled over T2 and T3: Evaluation of the system across professional and general users on time, iterations, satisfaction, and learning.",
+   "sample": "238 participants (86 professionals and 152 general users)",
+   "check": "page"
+  },
+  {
+   "quote": "To disentangle the effects of individual components, we conducted an ablation study with three configurations",
+   "page": 6,
+   "task_id": "T5",
+   "name": "Ablation Study",
+   "description": "Ablation study evaluating style match, latency, and satisfaction on a subset of tasks to test the effects of multi-scale fusion and cross-attention refinement.",
+   "sample": "System variants and a subset of tasks",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "a traditional graphics toolchain (manual painting with brush presets)",
+   "page": 5,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Traditional toolchain",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "manual painting with brush presets",
+   "sample": "System components",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "a vanilla Stable Diffusion model with default configuration",
+   "page": 5,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Stable Diffusion baseline",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "a vanilla Stable Diffusion model with default configuration",
+   "sample": "System components",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "a heavier diffusion model similar to SDXL",
+   "page": 5,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "SDXL-like heavy model",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "a heavier diffusion model similar to SDXL",
+   "sample": "System components",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Figure 3: Style-transfer match accuracy for SANet-like baseline, attention-enhanced model, and the proposed system, evaluated on 15 curated artistic styles.",
+   "page": 5,
+   "arm_id": "C4",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "SANet-like baseline",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "SANet-like baseline style transfer network",
+   "sample": "System components",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Figure 3: Style-transfer match accuracy for SANet-like baseline, attention-enhanced model, and the proposed system, evaluated on 15 curated artistic styles.",
+   "page": 5,
+   "arm_id": "C5",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Attention-enhanced model",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "attention-enhanced model style transfer network",
+   "sample": "System components",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "...and our integrated system.",
+   "page": 5,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Proposed system",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "the proposed system integrated into one pipeline",
+   "sample": "System components",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "In the baseline session, they used their usual tools to produce concept sketches for three briefs",
+   "page": 5,
+   "arm_id": "C6",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Baseline Tools",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "usual tools",
+   "sample": "86 professional creators",
+   "n": 86,
+   "n_quote": "For the professional cohort (n = 86), participants completed two sessions.",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In the AI-assisted session, held at least one week later to reduce carry-over effects, they used the proposed system integrated into their toolchain",
+   "page": 5,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Proposed System",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "the proposed system integrated into their toolchain",
+   "sample": "86 professional creators",
+   "n": 86,
+   "n_quote": "For the professional cohort (n = 86), participants completed two sessions.",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Each participant first performed two tasks with a simple design tool and clipart library",
+   "page": 5,
+   "arm_id": "C7",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Simple design tool and clipart library",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "simple design tool and clipart library",
+   "sample": "152 general users and students",
+   "n": 152,
+   "n_quote": "For the general-user cohort (n = 152), tasks were shorter and focused on poster-like compositions and app icons.",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "then two tasks with the AI assistant.",
+   "page": 5,
+   "arm_id": "T3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "AI assistant",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "the AI assistant",
+   "sample": "152 general users and students",
+   "n": 152,
+   "n_quote": "For the general-user cohort (n = 152), tasks were shorter and focused on poster-like compositions and app icons.",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Baseline Tools (Mean ± SD)",
+   "page": 6,
+   "arm_id": "C8",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Baseline Tools",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "baseline tools (usual tools or simple design tool)",
+   "sample": "238 participants",
+   "n": 238,
+   "n_quote": "Table 4: Summary of User Study Outcomes (N = 238)",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Proposed System (Mean ± SD)",
+   "page": 6,
+   "arm_id": "T4",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Proposed System",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "the proposed system",
+   "sample": "238 participants",
+   "n": 238,
+   "n_quote": "Table 4: Summary of User Study Outcomes (N = 238)",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "system without multi-scale feature fusion",
+   "page": 6,
+   "arm_id": "C9",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "System without multi-scale feature fusion",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "system without multi-scale feature fusion",
+   "sample": "System variants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "system without cross-attention refinement.",
+   "page": 6,
+   "arm_id": "C10",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "System without cross-attention refinement",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "system without cross-attention refinement",
+   "sample": "System variants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "full system;",
+   "page": 6,
+   "arm_id": "T5",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Full system",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "full system",
+   "sample": "System variants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Metrics include average generation time for 1024×1024 images, style-transfer match, and subjective image quality ratings.",
+   "page": 5,
+   "outcome_id": "O1_1",
+   "measure": "Avg. Time per 1024 × 1024",
+   "unit": "s",
+   "direction": "down",
+   "how_measured": "average generation time for 1024x1024 images",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Style match is measured by fine-tuning a classifier on style labels and by computing perceptual distances between generated images and style exemplars",
+   "page": 5,
+   "outcome_id": "O1_2",
+   "measure": "Style Match",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "fine-tuning a classifier on style labels and computing perceptual distances",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Mean quality ratings are collected from a subset of professional participants who rate batches of anonymized outputs on composition, detail, and style coherence.",
+   "page": 5,
+   "outcome_id": "O1_3",
+   "measure": "Mean Quality",
+   "unit": "scale 1-5",
+   "direction": "up",
+   "how_measured": "mean quality ratings collected from professional participants on composition, detail, and style coherence",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "total time to reach a self-declared “usable draft”;",
+   "page": 5,
+   "outcome_id": "O2_1",
+   "measure": "Time to usable draft",
+   "unit": "min",
+   "direction": "down",
+   "how_measured": "total time to reach a self-declared usable draft",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "number of iterations (images generated or major revisions);",
+   "page": 5,
+   "outcome_id": "O2_2",
+   "measure": "Number of iterations",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "images generated or major revisions",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "effort",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "subjective ratings of satisfaction, perceived control over style, and perceived learning (for the teaching case).",
+   "page": 5,
+   "outcome_id": "O2_3",
+   "measure": "Satisfaction",
+   "unit": "0-100",
+   "direction": "up",
+   "how_measured": "subjective ratings of satisfaction",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Perceived control over style (1–5)",
+   "page": 6,
+   "outcome_id": "O2_4",
+   "measure": "Perceived control over style",
+   "unit": "1-5",
+   "direction": "up",
+   "how_measured": "subjective ratings of perceived control over style",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Perceived learning (students only)",
+   "page": 6,
+   "outcome_id": "O2_5",
+   "measure": "Perceived learning",
+   "unit": "1-5",
+   "direction": "up",
+   "how_measured": "subjective ratings of perceived learning",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We measured style match, latency, and satisfaction on a subset of tasks.",
+   "page": 6,
+   "outcome_id": "O5_1",
+   "measure": "Style match",
+   "unit": "metric",
+   "direction": "up",
+   "how_measured": "measured on a subset of tasks for ablation",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Results are summarized in Figure 5.",
+   "page": 6,
+   "outcome_id": "O5_2",
+   "measure": "Latency",
+   "unit": "s",
+   "direction": "down",
+   "how_measured": "measured on a subset of tasks for ablation",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The ablation confirms that the architectural refinements contribute meaningfully to both objective and subjective metrics, rather than being cosmetic additions.",
+   "page": 6,
+   "outcome_id": "O5_3",
+   "measure": "Satisfaction",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "measured on a subset of tasks for ablation",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "We compare our system to three baselines: a traditional graphics toolchain (manual painting with brush presets), a vanilla Stable Diffusion model with default configuration...",
+   "page": 5,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "ai_vs_non_ai_baseline",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In System Benchmarking, Proposed system versus Traditional toolchain on Avg. Time per 1024 × 1024.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 summarizes the system-level metrics.",
+   "page": 5,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In System Benchmarking, Proposed system versus Stable Diffusion baseline on Avg. Time per 1024 × 1024.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 2 visualizes the latency comparison as a bar chart, making clear that the acceleration layer cuts average inference time roughly in half...",
+   "page": 5,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O1_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In System Benchmarking, Proposed system versus SDXL-like heavy model on Avg. Time per 1024 × 1024.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3: Quantitative Performance of Generation and Style Transfer",
+   "page": 5,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In System Benchmarking, Proposed system versus Stable Diffusion baseline on Style Match.",
+   "check": "page"
+  },
+  {
+   "quote": "These results indicate that the enhanced architecture not only improves throughput but also provides more reliable style control.",
+   "page": 5,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O1_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In System Benchmarking, Proposed system versus SDXL-like heavy model on Style Match.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 3 plots style match accuracy across three model configurations: a baseline style transfer network, a stronger attention-based variant, and our integrated system.",
+   "page": 5,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C4",
+   "outcome_id": "O1_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In System Benchmarking, Proposed system versus SANet-like baseline on Style Match.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 3: Style-transfer match accuracy for SANet-like baseline, attention-enhanced model, and the proposed system, evaluated on 15 curated artistic styles.",
+   "page": 5,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C5",
+   "outcome_id": "O1_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In System Benchmarking, Proposed system versus Attention-enhanced model on Style Match.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean quality ratings are collected from a subset of professional participants who rate batches of anonymized outputs on composition, detail, and style coherence.",
+   "page": 5,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "ai_vs_non_ai_baseline",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In System Benchmarking, Proposed system versus Traditional toolchain on Mean Quality.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3: Quantitative Performance of Generation and Style Transfer columns: Method | Avg. Time per 1024 ×1024 (s) | Style Match (%) | Mean Quality (1–5)",
+   "page": 5,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In System Benchmarking, Proposed system versus Stable Diffusion baseline on Mean Quality.",
+   "check": "near_page"
+  },
+  {
+   "quote": "Table 3: Quantitative Performance of Generation and Style Transfer rows: Traditional toolchain; Stable Diffusion baseline; SDXL-like heavy model; Proposed system (ours)",
+   "page": 5,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O1_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In System Benchmarking, Proposed system versus SDXL-like heavy model on Mean Quality.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Figure 4 presents a side-by-side bar chart comparing efficiency gains and satisfaction between professional and general users.",
+   "page": 6,
+   "estimand_id": "E11",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C6",
+   "outcome_id": "O2_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In User Study: Professionals, Proposed System versus Baseline Tools on Time to usable draft.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 4: User study outcomes for professional creators (n = 86) and general users (n = 152).",
+   "page": 6,
+   "estimand_id": "E12",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C6",
+   "outcome_id": "O2_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In User Study: Professionals, Proposed System versus Baseline Tools on Satisfaction.",
+   "check": "page"
+  },
+  {
+   "quote": "For the professional cohort (n = 86), participants completed two sessions.",
+   "page": 5,
+   "estimand_id": "E13",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C6",
+   "outcome_id": "O2_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In User Study: Professionals, Proposed System versus Baseline Tools on Number of iterations.",
+   "check": "page"
+  },
+  {
+   "quote": "In the baseline session, they used their usual tools to produce concept sketches for three briefs (character design, environment, and UI mock-up), each with a 40-minute time limit.",
+   "page": 5,
+   "estimand_id": "E14",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C6",
+   "outcome_id": "O2_4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In User Study: Professionals, Proposed System versus Baseline Tools on Perceived control over style.",
+   "check": "page"
+  },
+  {
+   "quote": "For the general-user cohort (n = 152), tasks were shorter and focused on poster-like compositions and app icons.",
+   "page": 5,
+   "estimand_id": "E15",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C7",
+   "outcome_id": "O2_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In User Study: General Users and Students, AI assistant versus Simple design tool and clipart library on Time to usable draft.",
+   "check": "page"
+  },
+  {
+   "quote": "Each participant first performed two tasks with a simple design tool and clipart library, then two tasks with the AI assistant.",
+   "page": 5,
+   "estimand_id": "E16",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C7",
+   "outcome_id": "O2_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In User Study: General Users and Students, AI assistant versus Simple design tool and clipart library on Satisfaction.",
+   "check": "page"
+  },
+  {
+   "quote": "In both cohorts, we measured: total time to reach a self-declared “usable draft”; number of iterations (images generated or major revisions);",
+   "page": 5,
+   "estimand_id": "E17",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C7",
+   "outcome_id": "O2_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In User Study: General Users and Students, AI assistant versus Simple design tool and clipart library on Number of iterations.",
+   "check": "page"
+  },
+  {
+   "quote": "...and subjective ratings of satisfaction, perceived control over style, and perceived learning (for the teaching case).",
+   "page": 5,
+   "estimand_id": "E18",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C7",
+   "outcome_id": "O2_4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In User Study: General Users and Students, AI assistant versus Simple design tool and clipart library on Perceived control over style.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 aggregates key outcomes across both cohorts.",
+   "page": 5,
+   "estimand_id": "E19",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C8",
+   "outcome_id": "O2_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In User Study (Pooled), Proposed System versus Baseline Tools on Time to usable draft.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Summary of User Study Outcomes (N = 238)",
+   "page": 6,
+   "estimand_id": "E20",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C8",
+   "outcome_id": "O2_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In User Study (Pooled), Proposed System versus Baseline Tools on Number of iterations.",
+   "check": "page"
+  },
+  {
+   "quote": "Users achieved usable drafts in roughly two-thirds of the time required with their prior tools, while reporting higher satisfaction and perceived control over style.",
+   "page": 6,
+   "estimand_id": "E21",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C8",
+   "outcome_id": "O2_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In User Study (Pooled), Proposed System versus Baseline Tools on Satisfaction.",
+   "check": "page"
+  },
+  {
+   "quote": "Third, users perceive greater control over style and report higher satisfaction, especially when the interface exposes clear, interpretable controls and keeps manual editing in the loop.",
+   "page": 6,
+   "estimand_id": "E22",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C8",
+   "outcome_id": "O2_4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In User Study (Pooled), Proposed System versus Baseline Tools on Perceived control over style.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Summary of User Study Outcomes (N = 238) rows: Time to usable draft (min); Number of iterations; Satisfaction (0–100); Perceived control over style (1–5); Perceived learning (students only)",
+   "page": 6,
+   "estimand_id": "E23",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C8",
+   "outcome_id": "O2_5",
+   "subgroup": "students only",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In User Study (Pooled), Proposed System versus Baseline Tools on Perceived learning, for students only.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "To disentangle the effects of individual components, we conducted an ablation study with three configurations: 1. full system;",
+   "page": 6,
+   "estimand_id": "E24",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C9",
+   "outcome_id": "O5_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Ablation Study, Full system versus System without multi-scale feature fusion on Style match.",
+   "check": "page"
+  },
+  {
+   "quote": "...2. system without multi-scale feature fusion; and 3. system without cross-attention refinement.",
+   "page": 6,
+   "estimand_id": "E25",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C10",
+   "outcome_id": "O5_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Ablation Study, Full system versus System without cross-attention refinement on Style match.",
+   "check": "page"
+  },
+  {
+   "quote": "We measured style match, latency, and satisfaction on a subset of tasks.",
+   "page": 6,
+   "estimand_id": "E26",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C9",
+   "outcome_id": "O5_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Ablation Study, Full system versus System without multi-scale feature fusion on Latency.",
+   "check": "page"
+  },
+  {
+   "quote": "Results are summarized in Figure 5.",
+   "page": 6,
+   "estimand_id": "E27",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C10",
+   "outcome_id": "O5_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Ablation Study, Full system versus System without cross-attention refinement on Latency.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 5: Ablation study of multi-scale fusion and cross-attention refinement.",
+   "page": 6,
+   "estimand_id": "E28",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C9",
+   "outcome_id": "O5_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Ablation Study, Full system versus System without multi-scale feature fusion on Satisfaction.",
+   "check": "page"
+  },
+  {
+   "quote": "The ablation confirms that the architectural refinements contribute meaningfully to both objective and subjective metrics, rather than being cosmetic additions.",
+   "page": 6,
+   "estimand_id": "E29",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C10",
+   "outcome_id": "O5_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Ablation Study, Full system versus System without cross-attention refinement on Satisfaction.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_E1_1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Main system evaluation benchmarking",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Avg. Time per 1024 ×1024 (s)",
+    "row": "Traditional toolchain",
+    "page": 5
+   },
+   "specification": "Per-arm levels",
+   "n_ref": null,
+   "mean_ref": 2.1,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.78,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Traditional toolchain | 2.10 (brush preset render) | – | 3.8",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E2_1",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Main system evaluation benchmarking",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Avg. Time per 1024 ×1024 (s)",
+    "row": "Stable Diffusion baseline",
+    "page": 5
+   },
+   "specification": "Per-arm levels",
+   "n_ref": null,
+   "mean_ref": 1.5,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.78,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E3_1",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Main system evaluation benchmarking",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Avg. Time per 1024 ×1024 (s)",
+    "row": "SDXL-like heavy model",
+    "page": 5
+   },
+   "specification": "Per-arm levels",
+   "n_ref": null,
+   "mean_ref": 1.6,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.78,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E4_1",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Main system evaluation benchmarking",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Style Match (%)",
+    "row": "Stable Diffusion baseline",
+    "page": 5
+   },
+   "specification": "Per-arm levels",
+   "n_ref": null,
+   "mean_ref": 88.2,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 93.1,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E5_1",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Main system evaluation benchmarking",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Style Match (%)",
+    "row": "SDXL-like heavy model",
+    "page": 5
+   },
+   "specification": "Per-arm levels",
+   "n_ref": null,
+   "mean_ref": 90.0,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 93.1,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E8_1",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Main system evaluation benchmarking",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Mean Quality (1–5)",
+    "row": "Traditional toolchain",
+    "page": 5
+   },
+   "specification": "Per-arm levels",
+   "n_ref": null,
+   "mean_ref": 3.8,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 4.5,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Traditional toolchain | 2.10 (brush preset render) | – | 3.8",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E9_1",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Main system evaluation benchmarking",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Mean Quality (1–5)",
+    "row": "Stable Diffusion baseline",
+    "page": 5
+   },
+   "specification": "Per-arm levels",
+   "n_ref": null,
+   "mean_ref": 4.1,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 4.5,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E10_1",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "Main system evaluation benchmarking",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Mean Quality (1–5)",
+    "row": "SDXL-like heavy model",
+    "page": 5
+   },
+   "specification": "Per-arm levels",
+   "n_ref": null,
+   "mean_ref": 4.3,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 4.5,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E19_1",
+   "estimand_id": "E19",
+   "role": "main",
+   "why_role": "Main user study outcome",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Relative Change",
+    "row": "Time to usable draft (min)",
+    "page": 6
+   },
+   "specification": "Relative change across arms",
+   "n_ref": null,
+   "mean_ref": 46.3,
+   "sd_ref": 11.2,
+   "n_treat": null,
+   "mean_treat": 30.4,
+   "sd_treat": 9.1,
+   "n_obs": 238,
+   "effect_reported": "−34.4%",
+   "effect_value": -34.4,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "−34.4%",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Time to usable draft (min) | 46.3 ± 11.2 | 30.4 ± 9.1 | −34.4%",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E20_1",
+   "estimand_id": "E20",
+   "role": "main",
+   "why_role": "Main user study outcome",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Relative Change",
+    "row": "Number of iterations",
+    "page": 6
+   },
+   "specification": "Relative change across arms",
+   "n_ref": null,
+   "mean_ref": 7.1,
+   "sd_ref": 3.0,
+   "n_treat": null,
+   "mean_treat": 12.5,
+   "sd_treat": 4.6,
+   "n_obs": 238,
+   "effect_reported": "+76.1%",
+   "effect_value": 76.1,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "+76.1%",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Number of iterations | 7.1 ± 3.0 | 12.5 ± 4.6 | +76.1%",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E21_1",
+   "estimand_id": "E21",
+   "role": "main",
+   "why_role": "Main user study outcome",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Relative Change",
+    "row": "Satisfaction (0–100)",
+    "page": 6
+   },
+   "specification": "Relative change across arms",
+   "n_ref": null,
+   "mean_ref": 73.1,
+   "sd_ref": 10.5,
+   "n_treat": null,
+   "mean_treat": 88.6,
+   "sd_treat": 7.9,
+   "n_obs": 238,
+   "effect_reported": "+21.2%",
+   "effect_value": 21.2,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "+21.2%",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Satisfaction (0–100) | 73.1 ± 10.5 | 88.6 ± 7.9 | +21.2%",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E22_1",
+   "estimand_id": "E22",
+   "role": "main",
+   "why_role": "Main user study outcome",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Relative Change",
+    "row": "Perceived control over style (1–5)",
+    "page": 6
+   },
+   "specification": "Relative change across arms",
+   "n_ref": null,
+   "mean_ref": 3.1,
+   "sd_ref": 0.8,
+   "n_treat": null,
+   "mean_treat": 4.2,
+   "sd_treat": 0.7,
+   "n_obs": 238,
+   "effect_reported": "+35.5%",
+   "effect_value": 35.5,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "+35.5%",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Perceived control over style (1–5) | 3.1 ± 0.8 | 4.2 ± 0.7 | +35.5%",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E23_1",
+   "estimand_id": "E23",
+   "role": "main",
+   "why_role": "Main user study outcome",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Relative Change",
+    "row": "Perceived learning (students only)",
+    "page": 6
+   },
+   "specification": "Relative change across arms",
+   "n_ref": null,
+   "mean_ref": 3.4,
+   "sd_ref": 0.9,
+   "n_treat": null,
+   "mean_treat": 4.3,
+   "sd_treat": 0.6,
+   "n_obs": 238,
+   "effect_reported": "+26.5%",
+   "effect_value": 26.5,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "+26.5%",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "students only",
+   "placement_page": 6,
+   "quote": "Perceived learning (students only) | 3.4 ± 0.9 | 4.3 ± 0.6 | +26.5%",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T1",
+     "C2"
+    ],
+    [
+     "T1",
+     "C3"
+    ]
+   ],
+   "outcomes": [
+    "O1_1"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "estimates": [
+    "est_E1_1",
+    "est_E2_1",
+    "est_E3_1"
+   ],
+   "attributes": {
+    "level": "other",
+    "unit_size": null,
+    "level_quote": "Metrics include average generation time for 1024×1024 images, style-transfer match, and subjective image quality ratings.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_ai",
+     "other"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Traditional toolchain",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "System components and generated images",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C2",
+      "label": "Stable Diffusion baseline",
+      "is_reference": true,
+      "ai_model": "Stable Diffusion",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "System components and generated images",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C3",
+      "label": "SDXL-like heavy model",
+      "is_reference": true,
+      "ai_model": "diffusion model similar to SDXL",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "System components and generated images",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Proposed system",
+      "is_reference": false,
+      "ai_model": "generative AI–based digital art creation assistant system",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "System components and generated images",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C2"
+    ],
+    [
+     "T1",
+     "C3"
+    ],
+    [
+     "T1",
+     "C4"
+    ],
+    [
+     "T1",
+     "C5"
+    ],
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1_2",
+    "O1_3"
+   ],
+   "estimands": [
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10"
+   ],
+   "estimates": [
+    "est_E4_1",
+    "est_E5_1",
+    "est_E8_1",
+    "est_E9_1",
+    "est_E10_1"
+   ],
+   "attributes": {
+    "level": "other",
+    "unit_size": null,
+    "level_quote": "Metrics include average generation time for 1024×1024 images, style-transfer match, and subjective image quality ratings.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_ai",
+     "other"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Traditional toolchain",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "System components and generated images",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C2",
+      "label": "Stable Diffusion baseline",
+      "is_reference": true,
+      "ai_model": "Stable Diffusion",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "System components and generated images",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C3",
+      "label": "SDXL-like heavy model",
+      "is_reference": true,
+      "ai_model": "diffusion model similar to SDXL",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "System components and generated images",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C4",
+      "label": "SANet-like baseline",
+      "is_reference": true,
+      "ai_model": "baseline style transfer network",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "System components and generated images",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C5",
+      "label": "Attention-enhanced model",
+      "is_reference": true,
+      "ai_model": "attention-enhanced model",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "System components and generated images",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Proposed system",
+      "is_reference": false,
+      "ai_model": "generative AI–based digital art creation assistant system",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "System components and generated images",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T2",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T2",
+     "C6"
+    ]
+   ],
+   "outcomes": [
+    "O2_1"
+   ],
+   "estimands": [
+    "E11"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "User study with professionals. We recruit 86 professional creators (illustrators, concept artists, and game artists) who complete a set of timed tasks, alternating between their usual workflows and the proposed system.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C6",
+      "label": "Baseline Tools",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "professional creators (illustrators, concept artists, and game artists)",
+      "n_arm": 86
+     },
+     {
+      "arm_id": "T2",
+      "label": "Proposed System",
+      "is_reference": false,
+      "ai_model": "generative AI–based digital art creation assistant system",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "professional creators (illustrators, concept artists, and game artists)",
+      "n_arm": 86
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T2",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T2",
+     "C6"
+    ]
+   ],
+   "outcomes": [
+    "O2_3",
+    "O2_4"
+   ],
+   "estimands": [
+    "E12",
+    "E14"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "User study with professionals. We recruit 86 professional creators (illustrators, concept artists, and game artists) who complete a set of timed tasks, alternating between their usual workflows and the proposed system.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C6",
+      "label": "Baseline Tools",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "professional creators (illustrators, concept artists, and game artists)",
+      "n_arm": 86
+     },
+     {
+      "arm_id": "T2",
+      "label": "Proposed System",
+      "is_reference": false,
+      "ai_model": "generative AI–based digital art creation assistant system",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "professional creators (illustrators, concept artists, and game artists)",
+      "n_arm": 86
+     }
+    ]
+   }
+  },
+  {
+   "id": "U5",
+   "task": "T2",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T2",
+     "C6"
+    ]
+   ],
+   "outcomes": [
+    "O2_2"
+   ],
+   "estimands": [
+    "E13"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "User study with professionals. We recruit 86 professional creators (illustrators, concept artists, and game artists) who complete a set of timed tasks, alternating between their usual workflows and the proposed system.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C6",
+      "label": "Baseline Tools",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "professional creators (illustrators, concept artists, and game artists)",
+      "n_arm": 86
+     },
+     {
+      "arm_id": "T2",
+      "label": "Proposed System",
+      "is_reference": false,
+      "ai_model": "generative AI–based digital art creation assistant system",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "professional creators (illustrators, concept artists, and game artists)",
+      "n_arm": 86
+     }
+    ]
+   }
+  },
+  {
+   "id": "U6",
+   "task": "T3",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T3",
+     "C7"
+    ]
+   ],
+   "outcomes": [
+    "O2_1"
+   ],
+   "estimands": [
+    "E15"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "User study with general users and students. We recruit 152 participants with basic digital literacy but no formal art training.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C7",
+      "label": "Simple design tool and clipart library",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "participants with basic digital literacy but no formal art training",
+      "n_arm": 152
+     },
+     {
+      "arm_id": "T3",
+      "label": "AI assistant",
+      "is_reference": false,
+      "ai_model": "generative AI–based digital art creation assistant system",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "participants with basic digital literacy but no formal art training",
+      "n_arm": 152
+     }
+    ]
+   }
+  },
+  {
+   "id": "U7",
+   "task": "T3",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T3",
+     "C7"
+    ]
+   ],
+   "outcomes": [
+    "O2_3",
+    "O2_4"
+   ],
+   "estimands": [
+    "E16",
+    "E18"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "User study with general users and students. We recruit 152 participants with basic digital literacy but no formal art training.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C7",
+      "label": "Simple design tool and clipart library",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "participants with basic digital literacy but no formal art training",
+      "n_arm": 152
+     },
+     {
+      "arm_id": "T3",
+      "label": "AI assistant",
+      "is_reference": false,
+      "ai_model": "generative AI–based digital art creation assistant system",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "participants with basic digital literacy but no formal art training",
+      "n_arm": 152
+     }
+    ]
+   }
+  },
+  {
+   "id": "U8",
+   "task": "T3",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T3",
+     "C7"
+    ]
+   ],
+   "outcomes": [
+    "O2_2"
+   ],
+   "estimands": [
+    "E17"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "User study with general users and students. We recruit 152 participants with basic digital literacy but no formal art training.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C7",
+      "label": "Simple design tool and clipart library",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "participants with basic digital literacy but no formal art training",
+      "n_arm": 152
+     },
+     {
+      "arm_id": "T3",
+      "label": "AI assistant",
+      "is_reference": false,
+      "ai_model": "generative AI–based digital art creation assistant system",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "participants with basic digital literacy but no formal art training",
+      "n_arm": 152
+     }
+    ]
+   }
+  },
+  {
+   "id": "U9",
+   "task": "T4",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T4",
+     "C8"
+    ]
+   ],
+   "outcomes": [
+    "O2_1"
+   ],
+   "estimands": [
+    "E19"
+   ],
+   "estimates": [
+    "est_E19_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "In both cohorts, we measured: • total time to reach a self-declared “usable draft”; • number of iterations (images generated or major revisions); and • subjective ratings of satisfaction, perceived control over style, and perceived learning (for the teaching case).",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C8",
+      "label": "Baseline Tools",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "mixed",
+      "sample_population": "professional creators and general users",
+      "n_arm": 238
+     },
+     {
+      "arm_id": "T4",
+      "label": "Proposed System",
+      "is_reference": false,
+      "ai_model": "generative AI–based digital art creation assistant system",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "general_population",
+      "sample_expertise": "mixed",
+      "sample_population": "professional creators and general users",
+      "n_arm": 238
+     }
+    ]
+   }
+  },
+  {
+   "id": "U10",
+   "task": "T4",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T4",
+     "C8"
+    ]
+   ],
+   "outcomes": [
+    "O2_2"
+   ],
+   "estimands": [
+    "E20"
+   ],
+   "estimates": [
+    "est_E20_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "In both cohorts, we measured: • total time to reach a self-declared “usable draft”; • number of iterations (images generated or major revisions); and • subjective ratings of satisfaction, perceived control over style, and perceived learning (for the teaching case).",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C8",
+      "label": "Baseline Tools",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "mixed",
+      "sample_population": "professional creators and general users",
+      "n_arm": 238
+     },
+     {
+      "arm_id": "T4",
+      "label": "Proposed System",
+      "is_reference": false,
+      "ai_model": "generative AI–based digital art creation assistant system",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "general_population",
+      "sample_expertise": "mixed",
+      "sample_population": "professional creators and general users",
+      "n_arm": 238
+     }
+    ]
+   }
+  },
+  {
+   "id": "U11",
+   "task": "T4",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T4",
+     "C8"
+    ]
+   ],
+   "outcomes": [
+    "O2_3",
+    "O2_4",
+    "O2_5"
+   ],
+   "estimands": [
+    "E21",
+    "E22",
+    "E23"
+   ],
+   "estimates": [
+    "est_E21_1",
+    "est_E22_1",
+    "est_E23_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "In both cohorts, we measured: • total time to reach a self-declared “usable draft”; • number of iterations (images generated or major revisions); and • subjective ratings of satisfaction, perceived control over style, and perceived learning (for the teaching case).",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C8",
+      "label": "Baseline Tools",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "mixed",
+      "sample_population": "professional creators and general users",
+      "n_arm": 238
+     },
+     {
+      "arm_id": "T4",
+      "label": "Proposed System",
+      "is_reference": false,
+      "ai_model": "generative AI–based digital art creation assistant system",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "general_population",
+      "sample_expertise": "mixed",
+      "sample_population": "professional creators and general users",
+      "n_arm": 238
+     }
+    ]
+   }
+  },
+  {
+   "id": "U12",
+   "task": "T5",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T5",
+     "C9"
+    ],
+    [
+     "T5",
+     "C10"
+    ]
+   ],
+   "outcomes": [
+    "O5_1"
+   ],
+   "estimands": [
+    "E24",
+    "E25"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "other",
+    "unit_size": null,
+    "level_quote": "We measured style match, latency, and satisfaction on a subset of tasks.",
+    "level_page": 6,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_variant"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C10",
+      "label": "System without cross-attention refinement",
+      "is_reference": true,
+      "ai_model": "system without cross-attention refinement",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "System variants and a subset of tasks",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C9",
+      "label": "System without multi-scale feature fusion",
+      "is_reference": true,
+      "ai_model": "system without multi-scale feature fusion",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "System variants and a subset of tasks",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T5",
+      "label": "Full system",
+      "is_reference": false,
+      "ai_model": "generative AI–based digital art creation assistant system",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "System variants and a subset of tasks",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U13",
+   "task": "T5",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T5",
+     "C9"
+    ],
+    [
+     "T5",
+     "C10"
+    ]
+   ],
+   "outcomes": [
+    "O5_2"
+   ],
+   "estimands": [
+    "E26",
+    "E27"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "other",
+    "unit_size": null,
+    "level_quote": "We measured style match, latency, and satisfaction on a subset of tasks.",
+    "level_page": 6,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_variant"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C10",
+      "label": "System without cross-attention refinement",
+      "is_reference": true,
+      "ai_model": "system without cross-attention refinement",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "System variants and a subset of tasks",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C9",
+      "label": "System without multi-scale feature fusion",
+      "is_reference": true,
+      "ai_model": "system without multi-scale feature fusion",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "System variants and a subset of tasks",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T5",
+      "label": "Full system",
+      "is_reference": false,
+      "ai_model": "generative AI–based digital art creation assistant system",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "System variants and a subset of tasks",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U14",
+   "task": "T5",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T5",
+     "C9"
+    ],
+    [
+     "T5",
+     "C10"
+    ]
+   ],
+   "outcomes": [
+    "O5_3"
+   ],
+   "estimands": [
+    "E28",
+    "E29"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "We measured style match, latency, and satisfaction on a subset of tasks.",
+    "level_page": 6,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_variant"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C10",
+      "label": "System without cross-attention refinement",
+      "is_reference": true,
+      "ai_model": "system without cross-attention refinement",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "System variants and a subset of tasks",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C9",
+      "label": "System without multi-scale feature fusion",
+      "is_reference": true,
+      "ai_model": "system without multi-scale feature fusion",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "System variants and a subset of tasks",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T5",
+      "label": "Full system",
+      "is_reference": false,
+      "ai_model": "generative AI–based digital art creation assistant system",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "System variants and a subset of tasks",
+      "n_arm": null
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P28",
+    "page": 5,
+    "text": "Table 3: Quantitative Performance of Generation and Style Transfer Method Avg. Time per 1024 ×1024 (s) Style Match (%) Mean Quality (1–5) Traditional toolchain 2.10 (brush preset render) – 3.8 Stable Diffusion baseline 1.50 88.2 4.1 SDXL-like heavy model 1.60 90.0 4.3 Proposed system (ours) 0.78 93.1 4.5 4.1 Experimental Setup The evaluation comprises three parts: 1. System benchmarking. We compare our system to three baselines: a traditional graphics toolchain (manual painting with brush presets), a vanilla Stable Diffusion model with default configuration, and a heavier diffusion model similar to SDXL.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P29",
+    "page": 5,
+    "text": "Metrics include average generation time for 1024×1024 images, style-transfer match, and subjective image quality ratings. User study with professionals. We recruit 86 professional creators (illustrators, concept artists, and game artists) who complete a set of timed tasks, alternating between their usual workflows and the proposed system. User study with general users and students. We recruit 152 participants with basic digital literacy but no formal art training. They complete simpler tasks such as poster mock-ups and icon designs. All experiments run on the same hardware configuration (single modern GPU with 16 GB VRAM) to ensure fair latency comparisons.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "resources_context"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P30",
+    "page": 5,
+    "text": "4.2 System Performance: Latency and Style Accuracy Table 3 summarizes the system-level metrics. Style match is measured by fine-tuning a classifier on style labels and by computing perceptual distances between generated images and style exemplars [4-6]. Mean quality ratings are collected from a subset of professional participants who rate batches of anonymized outputs on composition, detail, and style coherence. Figure 2 visualizes the latency comparison as a bar chart, making clear that the acceleration layer cuts average inference time roughly in half relative to vanilla Stable Diffusion, without sacrificing quality.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 90
+   }
+  ],
+  "T2": [
+   {
+    "chunk": "P29",
+    "page": 5,
+    "text": "Metrics include average generation time for 1024×1024 images, style-transfer match, and subjective image quality ratings. User study with professionals. We recruit 86 professional creators (illustrators, concept artists, and game artists) who complete a set of timed tasks, alternating between their usual workflows and the proposed system. User study with general users and students. We recruit 152 participants with basic digital literacy but no formal art training. They complete simpler tasks such as poster mock-ups and icon designs. All experiments run on the same hardware configuration (single modern GPU with 16 GB VRAM) to ensure fair latency comparisons.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P31",
+    "page": 5,
+    "text": "Figure 3 plots style match accuracy across three model configurations: a baseline style transfer network, a stronger attention-based variant, and our integrated system. These results indicate that the enhanced architecture not only improves throughput but also provides more reliable style control. 4.3 User Study Design For the professional cohort (n = 86), participants completed two sessions. In the baseline session, they used their usual tools to produce concept sketches for three briefs (character design, environment, and UI mock-up), each with a 40-minute time limit. In the AI-assisted session, held at least one week later to reduce carryover effects, they used the proposed system integrated into their toolchain to tackle three new but comparable briefs.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "resources_context",
+     "interdependence"
+    ],
+    "words": 114
+   },
+   {
+    "chunk": "P32",
+    "page": 5,
+    "text": "Figure 2: Stable Diffusion baseline, SDXL-like model, and the proposed system. Figure 3: Style-transfer match accuracy for SANet-like baseline, attention-enhanced model, and the proposed system, evaluated on 15 curated artistic styles. For the general-user cohort (n = 152), tasks were shorter and focused on poster-like compositions and app icons. Each participant first performed two tasks with a simple design tool and clipart library, then two tasks with the AI assistant. In both cohorts, we measured: • total time to reach a self-declared “usable draft”; • number of iterations (images generated or major revisions); and • subjective ratings of satisfaction, perceived control over style, and perceived learning (for the teaching case).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 110
+   }
+  ],
+  "T3": [
+   {
+    "chunk": "P29",
+    "page": 5,
+    "text": "Metrics include average generation time for 1024×1024 images, style-transfer match, and subjective image quality ratings. User study with professionals. We recruit 86 professional creators (illustrators, concept artists, and game artists) who complete a set of timed tasks, alternating between their usual workflows and the proposed system. User study with general users and students. We recruit 152 participants with basic digital literacy but no formal art training. They complete simpler tasks such as poster mock-ups and icon designs. All experiments run on the same hardware configuration (single modern GPU with 16 GB VRAM) to ensure fair latency comparisons.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P32",
+    "page": 5,
+    "text": "Figure 2: Stable Diffusion baseline, SDXL-like model, and the proposed system. Figure 3: Style-transfer match accuracy for SANet-like baseline, attention-enhanced model, and the proposed system, evaluated on 15 curated artistic styles. For the general-user cohort (n = 152), tasks were shorter and focused on poster-like compositions and app icons. Each participant first performed two tasks with a simple design tool and clipart library, then two tasks with the AI assistant. In both cohorts, we measured: • total time to reach a self-declared “usable draft”; • number of iterations (images generated or major revisions); and • subjective ratings of satisfaction, perceived control over style, and perceived learning (for the teaching case).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "resources_context",
+     "interdependence"
+    ],
+    "words": 110
+   }
+  ],
+  "T4": [
+   {
+    "chunk": "P29",
+    "page": 5,
+    "text": "Metrics include average generation time for 1024×1024 images, style-transfer match, and subjective image quality ratings. User study with professionals. We recruit 86 professional creators (illustrators, concept artists, and game artists) who complete a set of timed tasks, alternating between their usual workflows and the proposed system. User study with general users and students. We recruit 152 participants with basic digital literacy but no formal art training. They complete simpler tasks such as poster mock-ups and icon designs. All experiments run on the same hardware configuration (single modern GPU with 16 GB VRAM) to ensure fair latency comparisons.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P31",
+    "page": 5,
+    "text": "Figure 3 plots style match accuracy across three model configurations: a baseline style transfer network, a stronger attention-based variant, and our integrated system. These results indicate that the enhanced architecture not only improves throughput but also provides more reliable style control. 4.3 User Study Design For the professional cohort (n = 86), participants completed two sessions. In the baseline session, they used their usual tools to produce concept sketches for three briefs (character design, environment, and UI mock-up), each with a 40-minute time limit. In the AI-assisted session, held at least one week later to reduce carryover effects, they used the proposed system integrated into their toolchain to tackle three new but comparable briefs.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "resources_context",
+     "interdependence"
+    ],
+    "words": 114
+   },
+   {
+    "chunk": "P32",
+    "page": 5,
+    "text": "Figure 2: Stable Diffusion baseline, SDXL-like model, and the proposed system. Figure 3: Style-transfer match accuracy for SANet-like baseline, attention-enhanced model, and the proposed system, evaluated on 15 curated artistic styles. For the general-user cohort (n = 152), tasks were shorter and focused on poster-like compositions and app icons. Each participant first performed two tasks with a simple design tool and clipart library, then two tasks with the AI assistant. In both cohorts, we measured: • total time to reach a self-declared “usable draft”; • number of iterations (images generated or major revisions); and • subjective ratings of satisfaction, perceived control over style, and perceived learning (for the teaching case).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "resources_context",
+     "interdependence"
+    ],
+    "words": 110
+   }
+  ],
+  "T5": [
+   {
+    "chunk": "P35",
+    "page": 6,
+    "text": "Figure 4 presents a side-by-side bar chart comparing efficiency gains and satisfaction between professional and general users. Interestingly, the number of iterations increases under the AI condition. Participants generate more variants in less time, which they describe as “trying out more what-ifs. ” This matches reports that generative tools expand the space of explored ideas [4], [7-9]. 4.5 Ablation Study To disentangle the effects of individual components, we conducted an ablation study with three configurations: 1. full system; 2. system without multi-scale feature fusion; and 3. system without cross-attention refinement.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P36",
+    "page": 6,
+    "text": "We measured style match, latency, and satisfaction on a subset of tasks. Results are summarized in Figure 5. The ablation confirms that the architectural refinements contribute meaningfully to both objective and subjective metrics, rather than being cosmetic additions. 4.6 Discussion The empirical results support three main observations. First, integrating an optimized diffusion backbone with a curated style bank yields practical gains in both latency and style fidelity, which directly affects user experience (Table 3, Figures 2 and 3). Second, when embedded into a teaching and practice context, the system encourages more iterations and broader style exploration while Figure 5: Ablation study of multi-scale fusion and crossattention refinement. shortening the time needed to produce usable drafts (Table 4, Figure 4).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 119
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": false,
+  "pointers": []
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   9,
+   29
+  ],
+  "text": " To address the recurring problems of missing inspiration, high technical barriers, and low efficiency in digital art creation, this paper designs and implements a generative AI–based digital art creation assistant system. The system is built around an improved Stable Diffusion backbone and integrates three core modules: text-to-image generation, multi-style transfer, and intelligent asset optimization. A cross-attention enhancement and multi-scale feature fusion strategy are used to improve detail fidelity and style consistency, while a lightweight acceleration layer shortens end-to-end latency. Experiments show that the system supports precise transfer for 15 predefined artistic styles, with an average generation time of 0.78 s for 1024 ×1024 images and a style-transfer match rate of 93.1%. In a mixed user study with 86 professional creators and 152 general users, the system improves creation efficiency by 51.4% compared with traditional tools, and yields a mean satisfaction score of 88.6/100. A teaching case further illustrates how the system can be embedded into digital art education. The results suggest that the proposed system can be widely applied to illustration, game art, and visual effects production, lowering the entry barrier and providing efficient, personalized assistance for creators."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "To address the recurring problems of missing inspiration, high technical barriers, and low efficiency in digital art creation, this paper designs and implements a generative AI–based digital art creation assistant system.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "States both the background problem and the paper's contribution.",
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "The system is built around an improved Stable Diffusion backbone and integrates three core modules: text-to-image generation, multi-style transfer, and intelligent asset optimization.",
+   "kind": "method",
+   "numbers": [
+    "three"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "A cross-attention enhancement and multi-scale feature fusion strategy are used to improve detail fidelity and style consistency, while a lightweight acceleration layer shortens end-to-end latency.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Experiments show that the system supports precise transfer for 15 predefined artistic styles, with an average generation time of 0.78 s for 1024 ×1024 images and a style-transfer match rate of 93.1%.",
+   "kind": "result",
+   "numbers": [
+    "15",
+    "0.78",
+    "1024",
+    "1024",
+    "93.1%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "The experimental performance metrics (time, match rate) are not restated in the introduction. The 15 styles are mentioned in I45 as a system feature rather than an experimental finding.",
+   "estimate_ids": [
+    "est_E1_1",
+    "est_E2_1",
+    "est_E3_1",
+    "est_E4_1",
+    "est_E5_1"
+   ],
+   "coverage": "partial",
+   "why": "The record confirms the average generation time of 0.78 s for 1024x1024 images and the style-transfer match rate of 93.1%, but does not contain the number 15 for predefined artistic styles.",
+   "number_checks": [
+    {
+     "number": "15",
+     "value": 15.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "0.78",
+     "value": 0.78,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E1_1",
+     "field": "mean_treat"
+    },
+    {
+     "number": "1024",
+     "value": 1024.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "93.1%",
+     "value": 93.1,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E4_1",
+     "field": "mean_treat"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "2/4",
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "In a mixed user study with 86 professional creators and 152 general users, the system improves creation efficiency by 51.4% compared with traditional tools, and yields a mean satisfaction score of 88.6/100.",
+   "kind": "result",
+   "numbers": [
+    "86",
+    "152",
+    "51.4%",
+    "88.6",
+    "100"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I54",
+     "page": 2,
+     "text": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+    }
+   ],
+   "intro_has_number": true,
+   "note": "The introduction restates the user study sample and qualitative findings but omits the exact efficiency percentage and satisfaction score.",
+   "estimate_ids": [
+    "est_E19_1",
+    "est_E21_1"
+   ],
+   "coverage": "partial",
+   "why": "The record confirms the sample sizes (86 professionals, 152 general users) in the task descriptions and the mean satisfaction score of 88.6 out of 100, but it lacks the 51.4% figure for improvement in creation efficiency, instead reporting a 34.4% relative reduction in time to a usable draft.",
+   "number_checks": [
+    {
+     "number": "86",
+     "value": 86.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "152",
+     "value": 152.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "51.4%",
+     "value": 51.4,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "88.6",
+     "value": 88.6,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E21_1",
+     "field": "mean_treat"
+    },
+    {
+     "number": "100",
+     "value": 100.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E21_1",
+     "field": "quote"
+    },
+    {
+     "number": "86",
+     "value": 86.0,
+     "from": "I54",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "152",
+     "value": 152.0,
+     "from": "I54",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "7",
+     "value": 7.0,
+     "from": "I54",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "8",
+     "value": 8.0,
+     "from": "I54",
+     "found": "rounded",
+     "in": "est_E21_1",
+     "field": "sd_treat"
+    },
+    {
+     "number": "12",
+     "value": 12.0,
+     "from": "I54",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "15",
+     "value": 15.0,
+     "from": "I54",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "3/11",
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "A teaching case further illustrates how the system can be embedded into digital art education.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "Describes a teaching case included in the paper.",
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "The results suggest that the proposed system can be widely applied to illustration, game art, and visual effects production, lowering the entry barrier and providing efficient, personalized assistance for creators.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "C1",
+   "sentence_id": "A4",
+   "statement": "average generation time for 1024 × 1024 images on the system benchmarking task: 0.78 s",
+   "unit_id": "U1",
+   "number": "0.78 s",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D9"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D9",
+     "page": 6,
+     "text": "On the system side, the enhanced architecture supports 15 curated artistic styles with a style-match accuracy of 93.1% and an average generation time of 0.78 s for 1024 ×1024 images."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0.78",
+    "1024",
+    "15",
+    "93.1%"
+   ]
+  },
+  {
+   "id": "C2",
+   "sentence_id": "A4",
+   "statement": "style-transfer match rate on the system benchmarking task: 93.1%",
+   "unit_id": "U2",
+   "number": "93.1%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D9"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D9",
+     "page": 6,
+     "text": "On the system side, the enhanced architecture supports 15 curated artistic styles with a style-match accuracy of 93.1% and an average generation time of 0.78 s for 1024 ×1024 images."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0.78",
+    "1024",
+    "15",
+    "93.1%"
+   ]
+  },
+  {
+   "id": "C3",
+   "sentence_id": "A5",
+   "statement": "creation efficiency (time taken) on the pooled user study task: improved by 51.4% compared with traditional tools",
+   "unit_id": "U9",
+   "number": "51.4%",
+   "direction": "better",
+   "subgroup_or_horizon": "mixed user study (86 professionals and 152 general users)",
+   "intro_ids": [
+    "I54"
+   ],
+   "conclusion_ids": [
+    "D8",
+    "D10"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I54",
+     "page": 2,
+     "text": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D8",
+     "page": 6,
+     "text": "Empirical evaluation with 86 professional creators and 152 general users demonstrated the practical impact of the system."
+    },
+    {
+     "id": "D10",
+     "page": 6,
+     "text": "On the human side, users achieved usable drafts in roughly two-thirds of the time required with their prior tools, while reporting higher satisfaction and perceived control over style."
+    }
+   ],
+   "numbers_in_restatements": [
+    "12",
+    "15",
+    "152",
+    "7",
+    "8",
+    "86",
+    "two"
+   ]
+  },
+  {
+   "id": "C4",
+   "sentence_id": "A5",
+   "statement": "mean satisfaction score on the pooled user study task: 88.6/100",
+   "unit_id": "U11",
+   "number": "88.6/100",
+   "direction": "better",
+   "subgroup_or_horizon": "mixed user study (86 professionals and 152 general users)",
+   "intro_ids": [
+    "I54"
+   ],
+   "conclusion_ids": [
+    "D8",
+    "D10"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I54",
+     "page": 2,
+     "text": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D8",
+     "page": 6,
+     "text": "Empirical evaluation with 86 professional creators and 152 general users demonstrated the practical impact of the system."
+    },
+    {
+     "id": "D10",
+     "page": 6,
+     "text": "On the human side, users achieved usable drafts in roughly two-thirds of the time required with their prior tools, while reporting higher satisfaction and perceived control over style."
+    }
+   ],
+   "numbers_in_restatements": [
+    "12",
+    "15",
+    "152",
+    "7",
+    "8",
+    "86",
+    "two"
+   ]
+  },
+  {
+   "id": "d1",
+   "sentence_id": "D10",
+   "statement": "users achieved usable drafts in roughly two-thirds of the time required with their prior tools",
+   "unit_id": "U3",
+   "number": "two-thirds",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I54"
+   ],
+   "conclusion_ids": [
+    "D3"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I54",
+     "page": 2,
+     "text": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 6,
+     "text": "Second, when embedded into a teaching and practice context, the system encourages more iterations and broader style exploration while Figure 5: Ablation study of multi-scale fusion and crossattention refinement. shortening the time needed to produce usable drafts (Table 4, Figure 4)."
+    }
+   ],
+   "numbers_in_restatements": [
+    "12",
+    "15",
+    "152",
+    "4",
+    "4,",
+    "5",
+    "7",
+    "8",
+    "86"
+   ]
+  },
+  {
+   "id": "d2",
+   "sentence_id": "D10",
+   "statement": "reporting higher satisfaction and perceived control over style",
+   "unit_id": "U4",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I54"
+   ],
+   "conclusion_ids": [
+    "D4"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I54",
+     "page": 2,
+     "text": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D4",
+     "page": 6,
+     "text": "Third, users perceive greater control over style and report higher satisfaction, especially when the interface exposes clear, interpretable controls and keeps manual editing in the loop."
+    }
+   ],
+   "numbers_in_restatements": [
+    "12",
+    "15",
+    "152",
+    "7",
+    "8",
+    "86"
+   ]
+  },
+  {
+   "id": "d3",
+   "sentence_id": "D3",
+   "statement": "the system encourages more iterations",
+   "unit_id": "U5",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I54"
+   ],
+   "conclusion_ids": [
+    "D11",
+    "D12"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I54",
+     "page": 2,
+     "text": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D11",
+     "page": 6,
+     "text": "The system also encouraged more 183"
+    },
+    {
+     "id": "D12",
+     "page": 7,
+     "text": "Design and Implementation of a Generative AI–Based Digital Art Creation Assistant System DTM 2025, December 26–28, 2025, Foshan, China iterations and more varied stylistic exploration, suggesting that it expands the creative search space rather than simply speeding up existing routines."
+    }
+   ],
+   "numbers_in_restatements": [
+    "12",
+    "15",
+    "152",
+    "183",
+    "26",
+    "28,",
+    "7",
+    "8",
+    "86"
+   ]
+  },
+  {
+   "id": "d4",
+   "sentence_id": "D10",
+   "statement": "users achieved usable drafts in roughly two-thirds of the time required with their prior tools",
+   "unit_id": "U6",
+   "number": "two-thirds",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I54"
+   ],
+   "conclusion_ids": [
+    "D3"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I54",
+     "page": 2,
+     "text": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 6,
+     "text": "Second, when embedded into a teaching and practice context, the system encourages more iterations and broader style exploration while Figure 5: Ablation study of multi-scale fusion and crossattention refinement. shortening the time needed to produce usable drafts (Table 4, Figure 4)."
+    }
+   ],
+   "numbers_in_restatements": [
+    "12",
+    "15",
+    "152",
+    "4",
+    "4,",
+    "5",
+    "7",
+    "8",
+    "86"
+   ]
+  },
+  {
+   "id": "d5",
+   "sentence_id": "D10",
+   "statement": "reporting higher satisfaction and perceived control over style",
+   "unit_id": "U7",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I54"
+   ],
+   "conclusion_ids": [
+    "D4"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I54",
+     "page": 2,
+     "text": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D4",
+     "page": 6,
+     "text": "Third, users perceive greater control over style and report higher satisfaction, especially when the interface exposes clear, interpretable controls and keeps manual editing in the loop."
+    }
+   ],
+   "numbers_in_restatements": [
+    "12",
+    "15",
+    "152",
+    "7",
+    "8",
+    "86"
+   ]
+  },
+  {
+   "id": "d6",
+   "sentence_id": "D3",
+   "statement": "the system encourages more iterations",
+   "unit_id": "U8",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I54"
+   ],
+   "conclusion_ids": [
+    "D11",
+    "D12"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I54",
+     "page": 2,
+     "text": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D11",
+     "page": 6,
+     "text": "The system also encouraged more 183"
+    },
+    {
+     "id": "D12",
+     "page": 7,
+     "text": "Design and Implementation of a Generative AI–Based Digital Art Creation Assistant System DTM 2025, December 26–28, 2025, Foshan, China iterations and more varied stylistic exploration, suggesting that it expands the creative search space rather than simply speeding up existing routines."
+    }
+   ],
+   "numbers_in_restatements": [
+    "12",
+    "15",
+    "152",
+    "183",
+    "26",
+    "28,",
+    "7",
+    "8",
+    "86"
+   ]
+  },
+  {
+   "id": "d7",
+   "sentence_id": "D3",
+   "statement": "the system encourages more iterations",
+   "unit_id": "U10",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I54"
+   ],
+   "conclusion_ids": [
+    "D11",
+    "D12"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I54",
+     "page": 2,
+     "text": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D11",
+     "page": 6,
+     "text": "The system also encouraged more 183"
+    },
+    {
+     "id": "D12",
+     "page": 7,
+     "text": "Design and Implementation of a Generative AI–Based Digital Art Creation Assistant System DTM 2025, December 26–28, 2025, Foshan, China iterations and more varied stylistic exploration, suggesting that it expands the creative search space rather than simply speeding up existing routines."
+    }
+   ],
+   "numbers_in_restatements": [
+    "12",
+    "15",
+    "152",
+    "183",
+    "26",
+    "28,",
+    "7",
+    "8",
+    "86"
+   ]
+  },
+  {
+   "id": "d8",
+   "sentence_id": "D9",
+   "statement": "with a style-match accuracy of 93.1%",
+   "unit_id": "U12",
+   "number": "93.1%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I44"
+   ],
+   "conclusion_ids": [
+    "D2"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I44",
+     "page": 2,
+     "text": "A cross-attention refinement mechanism and multi-scale feature fusion are used to enhance detail fidelity and style consistency, while a lightweight acceleration layer reduces end-to-end latency [ 1], [4-6], [14]."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 6,
+     "text": "First, integrating an optimized diffusion backbone with a curated style bank yields practical gains in both latency and style fidelity, which directly affects user experience (Table 3, Figures 2 and 3)."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1",
+    "14",
+    "2",
+    "3",
+    "3,",
+    "4",
+    "6"
+   ]
+  },
+  {
+   "id": "d9",
+   "sentence_id": "D9",
+   "statement": "an average generation time of 0.78 s for 1024 ×1024 images",
+   "unit_id": "U13",
+   "number": "0.78 s",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I44"
+   ],
+   "conclusion_ids": [
+    "D2"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I44",
+     "page": 2,
+     "text": "A cross-attention refinement mechanism and multi-scale feature fusion are used to enhance detail fidelity and style consistency, while a lightweight acceleration layer reduces end-to-end latency [ 1], [4-6], [14]."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 6,
+     "text": "First, integrating an optimized diffusion backbone with a curated style bank yields practical gains in both latency and style fidelity, which directly affects user experience (Table 3, Figures 2 and 3)."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1",
+    "14",
+    "2",
+    "3",
+    "3,",
+    "4",
+    "6"
+   ]
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 6,
+   "text": "4.6 Discussion The empirical results support three main observations."
+  },
+  {
+   "id": "D2",
+   "page": 6,
+   "text": "First, integrating an optimized diffusion backbone with a curated style bank yields practical gains in both latency and style fidelity, which directly affects user experience (Table 3, Figures 2 and 3)."
+  },
+  {
+   "id": "D3",
+   "page": 6,
+   "text": "Second, when embedded into a teaching and practice context, the system encourages more iterations and broader style exploration while Figure 5: Ablation study of multi-scale fusion and crossattention refinement. shortening the time needed to produce usable drafts (Table 4, Figure 4)."
+  },
+  {
+   "id": "D4",
+   "page": 6,
+   "text": "Third, users perceive greater control over style and report higher satisfaction, especially when the interface exposes clear, interpretable controls and keeps manual editing in the loop."
+  },
+  {
+   "id": "D5",
+   "page": 6,
+   "text": "5 CONCLUSION This paper presented a generative AI–based assistant system for digital art creation and examined its use both in professional practice and in a teaching context."
+  },
+  {
+   "id": "D6",
+   "page": 6,
+   "text": "Building on latent diffusion models and recent advances in neural style transfer, we designed an architecture that integrates prompt and context intake, style bank retrieval, an improved Stable Diffusion backbone, style-transfer modules, and intelligent asset optimization into a coherent workflow."
+  },
+  {
+   "id": "D7",
+   "page": 6,
+   "text": "Rather than exposing low-level model parameters, the system organizes interaction around creator-centric concepts such as style families, composition variants, and text legibility."
+  },
+  {
+   "id": "D8",
+   "page": 6,
+   "text": "Empirical evaluation with 86 professional creators and 152 general users demonstrated the practical impact of the system."
+  },
+  {
+   "id": "D9",
+   "page": 6,
+   "text": "On the system side, the enhanced architecture supports 15 curated artistic styles with a style-match accuracy of 93.1% and an average generation time of 0.78 s for 1024 ×1024 images."
+  },
+  {
+   "id": "D10",
+   "page": 6,
+   "text": "On the human side, users achieved usable drafts in roughly two-thirds of the time required with their prior tools, while reporting higher satisfaction and perceived control over style."
+  },
+  {
+   "id": "D11",
+   "page": 6,
+   "text": "The system also encouraged more 183"
+  },
+  {
+   "id": "D12",
+   "page": 7,
+   "text": "Design and Implementation of a Generative AI–Based Digital Art Creation Assistant System DTM 2025, December 26–28, 2025, Foshan, China iterations and more varied stylistic exploration, suggesting that it expands the creative search space rather than simply speeding up existing routines."
+  },
+  {
+   "id": "D13",
+   "page": 7,
+   "text": "Overall, the study supports a pragmatic view of generative AI in digital art."
+  },
+  {
+   "id": "D14",
+   "page": 7,
+   "text": "When carefully designed, such systems can lower technical barriers, increase exploration, and support both professionals and learners."
+  },
+  {
+   "id": "D15",
+   "page": 7,
+   "text": "They do not eliminate the need for human skill, judgment, and taste; instead, they reshape how time is allocated across ideation, experimentation, and refinement."
+  },
+  {
+   "id": "D16",
+   "page": 7,
+   "text": "We hope that the architecture, teaching case, and empirical findings presented here provide a useful reference for researchers, educators, and practitioners who seek to build AI-assisted tools that respect and extend human creativity."
+  }
+ ],
+ "uncovered_units": [
+  "U3",
+  "U4",
+  "U5",
+  "U6",
+  "U7",
+  "U8",
+  "U10",
+  "U12",
+  "U13",
+  "U14"
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "C1",
+   "number": "0.78 s",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "average generation time for 1024 × 1024 images on the system benchmarking task: 0.78 s"
+  },
+  {
+   "claim_id": "C2",
+   "number": "93.1%",
+   "unit_id": "U2",
+   "from": "abstract",
+   "statement": "style-transfer match rate on the system benchmarking task: 93.1%"
+  },
+  {
+   "claim_id": "C3",
+   "number": "51.4%",
+   "unit_id": "U9",
+   "from": "abstract",
+   "statement": "creation efficiency (time taken) on the pooled user study task: improved by 51.4% compared with traditional tools"
+  },
+  {
+   "claim_id": "C4",
+   "number": "88.6/100",
+   "unit_id": "U11",
+   "from": "abstract",
+   "statement": "mean satisfaction score on the pooled user study task: 88.6/100"
+  },
+  {
+   "claim_id": "d1",
+   "number": "two-thirds",
+   "unit_id": "U3",
+   "from": "discussion",
+   "statement": "users achieved usable drafts in roughly two-thirds of the time required with their prior tools"
+  },
+  {
+   "claim_id": "d2/I54",
+   "number": "86",
+   "unit_id": "U4",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d2/I54#2",
+   "number": "152",
+   "unit_id": "U4",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d2/I54#3",
+   "number": "7",
+   "unit_id": "U4",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d2/I54#4",
+   "number": "8",
+   "unit_id": "U4",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d2/I54#5",
+   "number": "12",
+   "unit_id": "U4",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d2/I54#6",
+   "number": "15",
+   "unit_id": "U4",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d3/I54",
+   "number": "86",
+   "unit_id": "U5",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d3/I54#2",
+   "number": "152",
+   "unit_id": "U5",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d3/I54#3",
+   "number": "7",
+   "unit_id": "U5",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d3/I54#4",
+   "number": "8",
+   "unit_id": "U5",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d3/I54#5",
+   "number": "12",
+   "unit_id": "U5",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d3/I54#6",
+   "number": "15",
+   "unit_id": "U5",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d3/D11",
+   "number": "183",
+   "unit_id": "U5",
+   "from": "D11",
+   "statement": "The system also encouraged more 183"
+  },
+  {
+   "claim_id": "d3/D12",
+   "number": "26",
+   "unit_id": "U5",
+   "from": "D12",
+   "statement": "Design and Implementation of a Generative AI–Based Digital Art Creation Assistant System DTM 2025, December 26–28, 2025, Foshan, China iterations and more varied stylistic exploration, suggesting that it expands the creative search space rather than simply speeding up existing routines."
+  },
+  {
+   "claim_id": "d3/D12#2",
+   "number": "28,",
+   "unit_id": "U5",
+   "from": "D12",
+   "statement": "Design and Implementation of a Generative AI–Based Digital Art Creation Assistant System DTM 2025, December 26–28, 2025, Foshan, China iterations and more varied stylistic exploration, suggesting that it expands the creative search space rather than simply speeding up existing routines."
+  },
+  {
+   "claim_id": "d4",
+   "number": "two-thirds",
+   "unit_id": "U6",
+   "from": "discussion",
+   "statement": "users achieved usable drafts in roughly two-thirds of the time required with their prior tools"
+  },
+  {
+   "claim_id": "d5/I54",
+   "number": "86",
+   "unit_id": "U7",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d5/I54#2",
+   "number": "152",
+   "unit_id": "U7",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d5/I54#3",
+   "number": "7",
+   "unit_id": "U7",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d5/I54#4",
+   "number": "8",
+   "unit_id": "U7",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d5/I54#5",
+   "number": "12",
+   "unit_id": "U7",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d5/I54#6",
+   "number": "15",
+   "unit_id": "U7",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d6/I54",
+   "number": "86",
+   "unit_id": "U8",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d6/I54#2",
+   "number": "152",
+   "unit_id": "U8",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d6/I54#3",
+   "number": "7",
+   "unit_id": "U8",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d6/I54#4",
+   "number": "8",
+   "unit_id": "U8",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d6/I54#5",
+   "number": "12",
+   "unit_id": "U8",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d6/I54#6",
+   "number": "15",
+   "unit_id": "U8",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d6/D11",
+   "number": "183",
+   "unit_id": "U8",
+   "from": "D11",
+   "statement": "The system also encouraged more 183"
+  },
+  {
+   "claim_id": "d6/D12",
+   "number": "26",
+   "unit_id": "U8",
+   "from": "D12",
+   "statement": "Design and Implementation of a Generative AI–Based Digital Art Creation Assistant System DTM 2025, December 26–28, 2025, Foshan, China iterations and more varied stylistic exploration, suggesting that it expands the creative search space rather than simply speeding up existing routines."
+  },
+  {
+   "claim_id": "d6/D12#2",
+   "number": "28,",
+   "unit_id": "U8",
+   "from": "D12",
+   "statement": "Design and Implementation of a Generative AI–Based Digital Art Creation Assistant System DTM 2025, December 26–28, 2025, Foshan, China iterations and more varied stylistic exploration, suggesting that it expands the creative search space rather than simply speeding up existing routines."
+  },
+  {
+   "claim_id": "d7/I54",
+   "number": "86",
+   "unit_id": "U10",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d7/I54#2",
+   "number": "152",
+   "unit_id": "U10",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d7/I54#3",
+   "number": "7",
+   "unit_id": "U10",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d7/I54#4",
+   "number": "8",
+   "unit_id": "U10",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d7/I54#5",
+   "number": "12",
+   "unit_id": "U10",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d7/I54#6",
+   "number": "15",
+   "unit_id": "U10",
+   "from": "I54",
+   "statement": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15]."
+  },
+  {
+   "claim_id": "d7/D11",
+   "number": "183",
+   "unit_id": "U10",
+   "from": "D11",
+   "statement": "The system also encouraged more 183"
+  },
+  {
+   "claim_id": "d7/D12",
+   "number": "26",
+   "unit_id": "U10",
+   "from": "D12",
+   "statement": "Design and Implementation of a Generative AI–Based Digital Art Creation Assistant System DTM 2025, December 26–28, 2025, Foshan, China iterations and more varied stylistic exploration, suggesting that it expands the creative search space rather than simply speeding up existing routines."
+  },
+  {
+   "claim_id": "d7/D12#2",
+   "number": "28,",
+   "unit_id": "U10",
+   "from": "D12",
+   "statement": "Design and Implementation of a Generative AI–Based Digital Art Creation Assistant System DTM 2025, December 26–28, 2025, Foshan, China iterations and more varied stylistic exploration, suggesting that it expands the creative search space rather than simply speeding up existing routines."
+  },
+  {
+   "claim_id": "d8",
+   "number": "93.1%",
+   "unit_id": "U12",
+   "from": "discussion",
+   "statement": "with a style-match accuracy of 93.1%"
+  },
+  {
+   "claim_id": "d9",
+   "number": "0.78 s",
+   "unit_id": "U13",
+   "from": "discussion",
+   "statement": "an average generation time of 0.78 s for 1024 ×1024 images"
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "C1",
+   "number": "0.78 s",
+   "estimate_ids": [
+    "est_E1_1"
+   ],
+   "printed_in": "est_E1_1.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The average generation time is directly printed as the mean of the treatment arm.",
+   "unit_id": "U1",
+   "claimed_value": 0.78,
+   "verified": true,
+   "computed": 0.78,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E1_1",
+     "field": "mean_treat",
+     "value": 0.78,
+     "source": "Table 3, col Avg. Time per 1024 ×1024 (s), row Traditional toolchain",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "C2",
+   "number": "93.1%",
+   "estimate_ids": [
+    "est_E4_1"
+   ],
+   "printed_in": "est_E4_1.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The style-transfer match rate is directly printed as the mean of the treatment arm.",
+   "unit_id": "U2",
+   "claimed_value": 93.1,
+   "verified": true,
+   "computed": 93.1,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E4_1",
+     "field": "mean_treat",
+     "value": 93.1,
+     "source": "Table 3, col Style Match (%), row Stable Diffusion baseline",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "C3",
+   "number": "51.4%",
+   "estimate_ids": [
+    "est_E19_1"
+   ],
+   "printed_in": null,
+   "formula": "(mean_ref - mean_treat) / mean_treat",
+   "inputs": [
+    {
+     "name": "mean_ref",
+     "estimate_id": "est_E19_1",
+     "field": "mean_ref"
+    },
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E19_1",
+     "field": "mean_treat"
+    }
+   ],
+   "why": "Creation efficiency is the reciprocal of time taken; the relative improvement is approximated by (mean_ref - mean_treat) / mean_treat.",
+   "unit_id": "U9",
+   "claimed_value": 51.4,
+   "verified": false,
+   "computed": 0.5230263157894737,
+   "cells": [
+    {
+     "name": "mean_ref",
+     "estimate_id": "est_E19_1",
+     "field": "mean_ref",
+     "value": 46.3,
+     "source": "Table 4, col Relative Change, row Time to usable draft (min)",
+     "page": 6
+    },
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E19_1",
+     "field": "mean_treat",
+     "value": 30.4,
+     "source": "Table 4, col Relative Change, row Time to usable draft (min)",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "claim_id": "C4",
+   "number": "88.6/100",
+   "estimate_ids": [
+    "est_E21_1"
+   ],
+   "printed_in": "est_E21_1.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The mean satisfaction score is directly printed as the mean of the treatment arm.",
+   "unit_id": "U11",
+   "claimed_value": 88.6,
+   "verified": true,
+   "computed": 88.6,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E21_1",
+     "field": "mean_treat",
+     "value": 88.6,
+     "source": "Table 4, col Relative Change, row Satisfaction (0–100)",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "claim_id": "d1",
+   "number": "two-thirds",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "No estimates are provided for this estimand.",
+   "unit_id": "U3",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d2/I54",
+   "number": "86",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number is a count of participants (professional creators), not derived from any provided estimates.",
+   "unit_id": "U4",
+   "claimed_value": 86.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d2/I54#2",
+   "number": "152",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number is a count of participants (general users), not derived from any provided estimates.",
+   "unit_id": "U4",
+   "claimed_value": 152.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d2/I54#3",
+   "number": "7",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a citation index, not derived from any provided estimates.",
+   "unit_id": "U4",
+   "claimed_value": 7.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d2/I54#4",
+   "number": "8",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a citation index, not derived from any provided estimates.",
+   "unit_id": "U4",
+   "claimed_value": 8.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d2/I54#5",
+   "number": "12",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a citation index, not derived from any provided estimates.",
+   "unit_id": "U4",
+   "claimed_value": 12.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d2/I54#6",
+   "number": "15",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a citation index, not derived from any provided estimates.",
+   "unit_id": "U4",
+   "claimed_value": 15.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d3/I54",
+   "number": "86",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number is a count of participants, not derived from any provided estimates.",
+   "unit_id": "U5",
+   "claimed_value": 86.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d3/I54#2",
+   "number": "152",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number is a count of participants, not derived from any provided estimates.",
+   "unit_id": "U5",
+   "claimed_value": 152.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d3/I54#3",
+   "number": "7",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a citation index, not derived from any provided estimates.",
+   "unit_id": "U5",
+   "claimed_value": 7.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d3/I54#4",
+   "number": "8",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a citation index, not derived from any provided estimates.",
+   "unit_id": "U5",
+   "claimed_value": 8.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d3/I54#5",
+   "number": "12",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a citation index, not derived from any provided estimates.",
+   "unit_id": "U5",
+   "claimed_value": 12.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d3/I54#6",
+   "number": "15",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a citation index, not derived from any provided estimates.",
+   "unit_id": "U5",
+   "claimed_value": 15.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d3/D11",
+   "number": "183",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number is an external value or parsing artifact, not derived from any provided estimates.",
+   "unit_id": "U5",
+   "claimed_value": 183.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d3/D12",
+   "number": "26",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number is part of a date/metadata, not derived from any provided estimates.",
+   "unit_id": "U5",
+   "claimed_value": 26.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d3/D12#2",
+   "number": "28,",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number is part of a date/metadata, not derived from any provided estimates.",
+   "unit_id": "U5",
+   "claimed_value": 28.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d4",
+   "number": "two-thirds",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "No estimates are provided for this estimand.",
+   "unit_id": "U6",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d5/I54",
+   "number": "86",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number is a participant count, not derived from any provided estimates.",
+   "unit_id": "U7",
+   "claimed_value": 86.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d5/I54#2",
+   "number": "152",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number is a participant count, not derived from any provided estimates.",
+   "unit_id": "U7",
+   "claimed_value": 152.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d5/I54#3",
+   "number": "7",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a citation index, not derived from any provided estimates.",
+   "unit_id": "U7",
+   "claimed_value": 7.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d5/I54#4",
+   "number": "8",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a citation index, not derived from any provided estimates.",
+   "unit_id": "U7",
+   "claimed_value": 8.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d5/I54#5",
+   "number": "12",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a citation index, not derived from any provided estimates.",
+   "unit_id": "U7",
+   "claimed_value": 12.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d5/I54#6",
+   "number": "15",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a citation index, not derived from any provided estimates.",
+   "unit_id": "U7",
+   "claimed_value": 15.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d6/I54",
+   "number": "86",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number is a participant count, not derived from any provided estimates.",
+   "unit_id": "U8",
+   "claimed_value": 86.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d6/I54#2",
+   "number": "152",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number is a participant count, not derived from any provided estimates.",
+   "unit_id": "U8",
+   "claimed_value": 152.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d6/I54#3",
+   "number": "7",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a citation index, not derived from any provided estimates.",
+   "unit_id": "U8",
+   "claimed_value": 7.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d6/I54#4",
+   "number": "8",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a citation index, not derived from any provided estimates.",
+   "unit_id": "U8",
+   "claimed_value": 8.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d6/I54#5",
+   "number": "12",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a citation index, not derived from any provided estimates.",
+   "unit_id": "U8",
+   "claimed_value": 12.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d6/I54#6",
+   "number": "15",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a citation index, not derived from any provided estimates.",
+   "unit_id": "U8",
+   "claimed_value": 15.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d6/D11",
+   "number": "183",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number is an external value or parsing artifact, not derived from any provided estimates.",
+   "unit_id": "U8",
+   "claimed_value": 183.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d6/D12",
+   "number": "26",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number is part of a date/metadata, not derived from any provided estimates.",
+   "unit_id": "U8",
+   "claimed_value": 26.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d6/D12#2",
+   "number": "28,",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number is part of a date/metadata, not derived from any provided estimates.",
+   "unit_id": "U8",
+   "claimed_value": 28.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d7/I54",
+   "number": "86",
+   "estimate_ids": [
+    "est_E20_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number is a count of participants (professional creators), not derived from the printed values of the iterations estimate.",
+   "unit_id": "U10",
+   "claimed_value": 86.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d7/I54#2",
+   "number": "152",
+   "estimate_ids": [
+    "est_E20_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number is a count of participants (general users), not derived from the printed values of the iterations estimate.",
+   "unit_id": "U10",
+   "claimed_value": 152.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d7/I54#3",
+   "number": "7",
+   "estimate_ids": [
+    "est_E20_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a citation index, not derived from the provided estimates.",
+   "unit_id": "U10",
+   "claimed_value": 7.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d7/I54#4",
+   "number": "8",
+   "estimate_ids": [
+    "est_E20_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a citation index, not derived from the provided estimates.",
+   "unit_id": "U10",
+   "claimed_value": 8.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d7/I54#5",
+   "number": "12",
+   "estimate_ids": [
+    "est_E20_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a citation index, not derived from the provided estimates.",
+   "unit_id": "U10",
+   "claimed_value": 12.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d7/I54#6",
+   "number": "15",
+   "estimate_ids": [
+    "est_E20_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a citation index, not derived from the provided estimates.",
+   "unit_id": "U10",
+   "claimed_value": 15.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d7/D11",
+   "number": "183",
+   "estimate_ids": [
+    "est_E20_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number is an external value or parsing artifact, not derived from the provided estimates.",
+   "unit_id": "U10",
+   "claimed_value": 183.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d7/D12",
+   "number": "26",
+   "estimate_ids": [
+    "est_E20_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number is part of a date/metadata, not derived from the provided estimates.",
+   "unit_id": "U10",
+   "claimed_value": 26.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d7/D12#2",
+   "number": "28,",
+   "estimate_ids": [
+    "est_E20_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number is part of a date/metadata, not derived from the provided estimates.",
+   "unit_id": "U10",
+   "claimed_value": 28.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d8",
+   "number": "93.1%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "No estimates are provided for the ablation study style match estimands.",
+   "unit_id": "U12",
+   "claimed_value": 93.1,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d9",
+   "number": "0.78 s",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "No estimates are provided for the ablation study latency estimands.",
+   "unit_id": "U13",
+   "claimed_value": 0.78,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "C1"
+   ],
+   "numeric_claims": [
+    "C1"
+   ],
+   "branch": "one claim, numeric → printed",
+   "main": [
+    "est_E1_1"
+   ],
+   "chain": "C1",
+   "note": "",
+   "aggregate": [
+    "O1_1: Avg. Time per 1024 × 1024 — average generation time for 1024x1024 images"
+   ]
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "C2"
+   ],
+   "numeric_claims": [
+    "C2"
+   ],
+   "branch": "one claim, numeric → printed",
+   "main": [
+    "est_E4_1"
+   ],
+   "chain": "C2",
+   "note": ""
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "d1"
+   ],
+   "numeric_claims": [
+    "d1"
+   ],
+   "branch": "no abstract claim → the discussion's: one claim, numeric → no chain found → results lead",
+   "main": [],
+   "chain": null,
+   "note": "the claimed number was not traced to an estimate of this unit"
+  },
+  {
+   "unit": "U4",
+   "claims": [
+    "d2"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+   "main": [],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U5",
+   "claims": [
+    "d3"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+   "main": [],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U6",
+   "claims": [
+    "d4"
+   ],
+   "numeric_claims": [
+    "d4"
+   ],
+   "branch": "no abstract claim → the discussion's: one claim, numeric → no chain found → results lead",
+   "main": [],
+   "chain": null,
+   "note": "the claimed number was not traced to an estimate of this unit"
+  },
+  {
+   "unit": "U7",
+   "claims": [
+    "d5"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+   "main": [],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U8",
+   "claims": [
+    "d6"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+   "main": [],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U9",
+   "claims": [
+    "C3"
+   ],
+   "numeric_claims": [
+    "C3"
+   ],
+   "branch": "one claim, numeric → derived by formula",
+   "main": [
+    "est_E19_1"
+   ],
+   "chain": "C3",
+   "note": ""
+  },
+  {
+   "unit": "U10",
+   "claims": [
+    "d7"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_E20_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U11",
+   "claims": [
+    "C4"
+   ],
+   "numeric_claims": [
+    "C4"
+   ],
+   "branch": "one claim, numeric → printed",
+   "main": [
+    "est_E21_1"
+   ],
+   "chain": "C4",
+   "note": ""
+  },
+  {
+   "unit": "U12",
+   "claims": [
+    "d8"
+   ],
+   "numeric_claims": [
+    "d8"
+   ],
+   "branch": "no abstract claim → the discussion's: one claim, numeric → no chain found → results lead",
+   "main": [],
+   "chain": null,
+   "note": "the claimed number was not traced to an estimate of this unit"
+  },
+  {
+   "unit": "U13",
+   "claims": [
+    "d9"
+   ],
+   "numeric_claims": [
+    "d9"
+   ],
+   "branch": "no abstract claim → the discussion's: one claim, numeric → no chain found → results lead",
+   "main": [],
+   "chain": null,
+   "note": "the claimed number was not traced to an estimate of this unit"
+  },
+  {
+   "unit": "U14",
+   "claims": [],
+   "numeric_claims": [],
+   "branch": "no claim in the abstract or the discussion → results lead",
+   "main": [],
+   "chain": null,
+   "note": "no headline claim anywhere; the specification the results section leads with"
+  }
+ ]
+}

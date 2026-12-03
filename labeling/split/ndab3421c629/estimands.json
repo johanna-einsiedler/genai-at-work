@@ -1,0 +1,900 @@
+{
+ "tasks": [
+  {
+   "quote": "In Stage 1, participants were asked to complete a creative writing task based on the following prompt, originally proposed by Charness and Grieco (2019): “If you had the talent to invent things just by thinking of them, what would you create?”",
+   "page": 6,
+   "task_id": "T1",
+   "name": "Creative writing and competition entry",
+   "description": "Participants completed a short creative composition, selected between piece-rate and tournament compensation schemes, and guessed their expected rank in a competitive group.",
+   "sample": "primarily university students, native Italian speakers",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "In the Piece Rate treatment (PR), participants received 0.6 euros multiplied by the average creativity score assigned by external evaluators.",
+   "page": 6,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Piece Rate",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Participants completed the task without AI and were compensated via a piece-rate scheme based on their creativity score.",
+   "sample": "primarily university students",
+   "n": 52,
+   "n_quote": "Observations | 52 | 47 | 88 | 62",
+   "n_page": 10,
+   "check": "near_page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In the Tournament treatment (T), participants were randomly assigned to groups of four participants composed of two women and two men.",
+   "page": 6,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Tournament",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Participants completed the task without AI and were assigned to a gender-balanced competitive tournament scheme.",
+   "sample": "primarily university students",
+   "n": 47,
+   "n_quote": "Observations | 52 | 47 | 88 | 62",
+   "n_page": 10,
+   "check": "near_page",
+   "n_check": "page"
+  },
+  {
+   "quote": "We implement a 22 experimental design, varying the incentive scheme under which subjects performed the task (Piece Rate vs Tournament) and whether Artificial Intelligence was available or not (AI vs No-AI).",
+   "page": 6,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "No AI (pooled PR and T)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Participants completed the task without access to the generative AI assistant (pooled across incentive schemes).",
+   "sample": "primarily university students",
+   "n": 99,
+   "n_quote": "Observations 99 99 99",
+   "n_page": 13,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "participants in treatments PR and PR&AI were informed that, should they choose the tournament scheme, they would be matched with three participants from the corresponding tournament treatment",
+   "page": 6,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Piece Rate & AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Participants completed the task with access to the AI assistant and were compensated via a piece-rate scheme.",
+   "sample": "primarily university students",
+   "n": 88,
+   "n_quote": "Observations | 52 | 47 | 88 | 62",
+   "n_page": 10,
+   "check": "not_found",
+   "n_check": "page"
+  },
+  {
+   "quote": "Participants could interact freely with the AI assistant during the task, with no restrictions on the number of prompts submitted.",
+   "page": 6,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Tournament & AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Participants completed the task with access to the AI assistant and were assigned to a competitive tournament scheme.",
+   "sample": "primarily university students",
+   "n": 62,
+   "n_quote": "Observations | 52 | 47 | 88 | 62",
+   "n_page": 10,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Participants assigned to AI treatments (PR&AI and T&AI) were provided with access to a generative AI assistant implemented through the GPT-4.2 API and integrated directly into the experimental interface.",
+   "page": 6,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI (pooled PR&AI and T&AI)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Participants completed the task with access to the generative AI assistant (pooled across incentive schemes).",
+   "sample": "primarily university students",
+   "n": 150,
+   "n_quote": "Observations 150",
+   "n_page": 13,
+   "check": "page",
+   "n_check": "table_cells"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Creative performance is the mean of the four creativity scores assigned to the participant’s writing by independent external evaluators in the survey experiment.",
+   "page": 11,
+   "outcome_id": "O1",
+   "measure": "Creative performance",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "average creativity score from 0 to 10 assigned by four independent external evaluators",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Competition entry is a dummy equal to 1 if the participant chooses the tournament compensation scheme in Stage 2.",
+   "page": 11,
+   "outcome_id": "O2",
+   "measure": "Competition entry",
+   "unit": "dummy",
+   "direction": "neutral",
+   "how_measured": "whether the participant selected the tournament incentive over the piece rate",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "willingness to compete",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Underconfidence is then measured as the difference between the participant’s subjective rank belief and this modal rank.",
+   "page": 17,
+   "outcome_id": "O3",
+   "measure": "Underconfidence",
+   "unit": "difference in rank",
+   "direction": "neutral",
+   "how_measured": "difference between the participant's subjective expected rank and a modal benchmark simulated rank",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "performance does not differ significantly between Tournament and Piece Rate (column 2)",
+   "page": 11,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "incentive",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Creative writing and competition entry, Tournament versus Piece Rate on Creative performance.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we find no statistically significant difference between the Tournament and Piece-Rate treatments (p = 0.510)",
+   "page": 11,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Women",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "incentive",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Creative writing and competition entry, Tournament versus Piece Rate on Creative performance, for Women.",
+   "check": "near_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Column (3) includes the interaction between and . Column",
+   "page": 13,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Men",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "incentive",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Creative writing and competition entry, Tournament versus Piece Rate on Creative performance, for Men.",
+   "model_quote": "Column (3) includes the interaction between T and Male.",
+   "check": "snapped",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "nor does the effect of the incentive scheme differ significantly between women and men (column 3)",
+   "page": 11,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Men vs Women",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Creative writing and competition entry, Tournament versus Piece Rate on Creative performance, for Men vs Women.",
+   "check": "page"
+  },
+  {
+   "quote": "In Column (4), we observe that the coefficient on is positive and statistically significant",
+   "page": 11,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Creative writing and competition entry, AI (pooled PR&AI and T&AI) versus No AI (pooled PR and T) on Creative performance.",
+   "model_quote": "In Column (4), we observe that the coefficient on AI is positive and statistically significant (p = 0.003)",
+   "check": "snapped"
+  },
+  {
+   "quote": "Column (5) investigates whether the association between AI and performance differs across treatments by replacing the aggregate AI indicator with treatment-specific indicators",
+   "page": 12,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "incentive",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Creative writing and competition entry, Piece Rate versus Tournament on Creative performance.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "the coefficient on is positive but statistically insignificant",
+   "page": 12,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "ai and incentive",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Creative writing and competition entry, Piece Rate & AI versus Tournament on Creative performance.",
+   "model_quote": "Relative to T, the coefficient on PR&AI is positive but statistically insignificant",
+   "check": "snapped",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "the coefficient on T&AI is positive and statistically significant",
+   "page": 12,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Creative writing and competition entry, Tournament & AI versus Tournament on Creative performance.",
+   "check": "near_page"
+  },
+  {
+   "quote": "In Column (6), we observe that none of these treatment effects vary by gender as the treatment-by-gender interactions are not statistically significant.",
+   "page": 12,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Women",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "incentive",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Creative writing and competition entry, Piece Rate versus Tournament on Creative performance, for Women.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Column (6) includes the interactions between Male and the treatment indicators.",
+   "page": 13,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Women",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "ai and incentive",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Creative writing and competition entry, Piece Rate & AI versus Tournament on Creative performance, for Women.",
+   "check": "near_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Therefore, AI does not generate a statistically different response to the two incentive schemes for either gender.",
+   "page": 12,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Women",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Creative writing and competition entry, Tournament & AI versus Tournament on Creative performance, for Women.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 Creative performance",
+   "page": 12,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Men",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "incentive",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Creative writing and competition entry, Piece Rate versus Tournament on Creative performance, for Men.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "panel Full sample: columns: | (1) | (2) | (3) | (4) | (5) | (6) | (7) | (8) | (9)",
+   "page": 12,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Men",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "ai and incentive",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Creative writing and competition entry, Piece Rate & AI versus Tournament on Creative performance, for Men.",
+   "check": "not_found",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "rows: Male; Male (SE);",
+   "page": 12,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Men",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Creative writing and competition entry, Tournament & AI versus Tournament on Creative performance, for Men.",
+   "check": "not_found"
+  },
+  {
+   "quote": "This table reports OLS estimates with robust standard errors in parentheses.",
+   "page": 13,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Men vs Women",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Creative writing and competition entry, Piece Rate versus Tournament on Creative performance, for Men vs Women.",
+   "check": "page"
+  },
+  {
+   "quote": "The dependent variable is the participant’s Creative performance, computed as the mean of the four evaluations assigned by independent external evaluators.",
+   "page": 13,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Men vs Women",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Creative writing and competition entry, Piece Rate & AI versus Tournament on Creative performance, for Men vs Women.",
+   "check": "page"
+  },
+  {
+   "quote": "Columns (1)–(3) use the subsample of participants without AI.",
+   "page": 13,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Men vs Women",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Creative writing and competition entry, Tournament & AI versus Tournament on Creative performance, for Men vs Women.",
+   "check": "page"
+  },
+  {
+   "quote": "Relative to participants without access to AI, active AI users achieve significantly higher creativity scores.",
+   "page": 13,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O1",
+   "subgroup": "Active AI users",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Creative writing and competition entry, AI (pooled PR&AI and T&AI) versus No AI (pooled PR and T) on Creative performance, for Active AI users.",
+   "check": "page"
+  },
+  {
+   "quote": "whereas the coefficient on AI no-use is close to zero and statistically insignificant",
+   "page": 13,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O1",
+   "subgroup": "AI non-users",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Creative writing and competition entry, AI (pooled PR&AI and T&AI) versus No AI (pooled PR and T) on Creative performance, for AI non-users.",
+   "check": "near_page"
+  },
+  {
+   "quote": "In the absence of AI, women who enter competition have a slightly higher average creative-performance score than women who do not enter",
+   "page": 22,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Women competitors",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Creative writing and competition entry, Tournament & AI versus Tournament on Creative performance, for Women competitors.",
+   "check": "page"
+  },
+  {
+   "quote": "The difference is 0.5 points in the absence of AI and 0.43 points when AI is available.",
+   "page": 23,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Men competitors",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Creative writing and competition entry, Tournament & AI versus Tournament on Creative performance, for Men competitors.",
+   "check": "near_page"
+  },
+  {
+   "quote": "When AI is available, this difference disappears and becomes slightly negative",
+   "page": 22,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Women non-competitors",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Creative writing and competition entry, Tournament & AI versus Tournament on Creative performance, for Women non-competitors.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 6 Creative Performance and Ranking by Treatment, Gender, and Competition Choice",
+   "page": 23,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Men non-competitors",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Creative writing and competition entry, Tournament & AI versus Tournament on Creative performance, for Men non-competitors.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 Gender differences in competition entry",
+   "page": 15,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "Women",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 4"
+   ],
+   "statement": "In Creative writing and competition entry, Tournament & AI versus Tournament on Competition entry, for Women.",
+   "check": "page"
+  },
+  {
+   "quote": "In column (4), we examine whether this pattern is robust to controlling for risk attitude, competitive preference, self-esteem, cultural capital, and prior exposure to AI technologies.",
+   "page": 16,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "Men",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 4"
+   ],
+   "statement": "In Creative writing and competition entry, Tournament & AI versus Tournament on Competition entry, for Men.",
+   "check": "page"
+  },
+  {
+   "quote": "the estimated gender gap decreases from percentage points in T to percentage points in . Thus, the point",
+   "page": 16,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "Men vs Women",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 4"
+   ],
+   "statement": "In Creative writing and competition entry, Tournament & AI versus Tournament on Competition entry, for Men vs Women.",
+   "model_quote": "The estimated gender gap decreases from 34.6 percentage points in T to 7.7 percentage points in T&AI.",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 4 Underconfidence and competition entry",
+   "page": 18,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Women",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 4"
+   ],
+   "statement": "In Creative writing and competition entry, Piece Rate & AI versus Piece Rate on Competition entry, for Women.",
+   "check": "page"
+  },
+  {
+   "quote": "Column (1) reproduces the baseline specification reported in Table 3, including treatment-by-gender interactions",
+   "page": 18,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Men",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 4"
+   ],
+   "statement": "In Creative writing and competition entry, Piece Rate & AI versus Piece Rate on Competition entry, for Men.",
+   "check": "page"
+  },
+  {
+   "quote": "a similar difference is observed also in the PR treatment and in the PR&AI treatment, although the estimated magnitudes become progressively smaller.",
+   "page": 16,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Men vs Women",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 4"
+   ],
+   "statement": "In Creative writing and competition entry, Piece Rate & AI versus Piece Rate on Competition entry, for Men vs Women.",
+   "check": "near_page"
+  },
+  {
+   "quote": "Table 5 Determinants of underconfidence",
+   "page": 20,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Creative writing and competition entry, AI (pooled PR&AI and T&AI) versus No AI (pooled PR and T) on Underconfidence.",
+   "check": "page"
+  },
+  {
+   "quote": "The estimated AI effect is negative and statistically significant among women",
+   "page": 21,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3",
+   "subgroup": "Women",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Creative writing and competition entry, AI (pooled PR&AI and T&AI) versus No AI (pooled PR and T) on Underconfidence, for Women.",
+   "model_quote": "The estimated AI effect is negative and statistically significant among women (p = 0.037)",
+   "check": "snapped"
+  },
+  {
+   "quote": "whereas the corresponding estimate for men is also negative but statistically insignificant (p = 0.150).",
+   "page": 21,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3",
+   "subgroup": "Men",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Creative writing and competition entry, AI (pooled PR&AI and T&AI) versus No AI (pooled PR and T) on Underconfidence, for Men.",
+   "check": "near_page"
+  },
+  {
+   "quote": "In Column (2) we examine whether the association between AI and underconfidence differs by gender.",
+   "page": 20,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3",
+   "subgroup": "Men vs Women",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Creative writing and competition entry, AI (pooled PR&AI and T&AI) versus No AI (pooled PR and T) on Underconfidence, for Men vs Women.",
+   "check": "other_page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "In Columns (2), (3), (5), and (6), treatment PR and female participants are the reference categories.",
+   "page": 13,
+   "label": "Women",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "female participants",
+   "ordered_by": null,
+   "position": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "Male is a dummy equal to 1 for male participants.",
+   "page": 11,
+   "label": "Men",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "male participants",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Column (1) provides an aggregate comparison of willingness to compete between men and women, pooling observations across the four experimental treatments.",
+   "page": 15,
+   "label": "Men vs Women",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "male participants compared to female participants",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "AI use is a dummy equal to one if the participant used the AI tool",
+   "page": 13,
+   "label": "Active AI users",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "participants who submitted at least one prompt to the AI assistant",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "AI no-use is a dummy equal to one if no prompt was submitted.",
+   "page": 13,
+   "label": "AI non-users",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "participants who had access to AI but did not submit any prompt",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Among women who select tournament compensation, the distribution also appears to shift moderately to the right when AI is available.",
+   "page": 22,
+   "label": "Women competitors",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "female participants who select tournament compensation",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "In both treatments, men who enter competition have higher average creative-performance scores than men who do not.",
+   "page": 23,
+   "label": "Men competitors",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "male participants who select tournament compensation",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "women who enter competition have an average score of 6.188, compared with 6.366 among women who do not enter.",
+   "page": 22,
+   "label": "Women non-competitors",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "female participants who do not select tournament compensation",
+   "ordered_by": null,
+   "position": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "The left panel refers to participants who do not select tournament compensation, whereas the right panel refers to those who enter competition.",
+   "page": 21,
+   "label": "Men non-competitors",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "male participants who do not select tournament compensation",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

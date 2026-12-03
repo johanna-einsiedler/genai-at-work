@@ -1,0 +1,363 @@
+{
+ "tables": [
+  {
+   "id": "Table 1",
+   "page": 4,
+   "caption": "Table 1: Module-Level Design of the Digital Art Creation Assistant",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Module",
+      "Main Input",
+      "Main Output",
+      "Key Functions"
+     ],
+     "rows": [
+      [
+       "Prompt & Context Intake",
+       "Text prompt, tags, project metadata",
+       "Normalized prompt representation",
+       "Prompt cleaning, stop-word removal, tagging"
+      ],
+      [
+       "Asset Inputs",
+       "Sketches, reference images",
+       "Image embeddings",
+       "Image encoding, content masks"
+      ],
+      [
+       "Style Bank & Retrieval",
+       "Style labels, tags",
+       "Style embeddings, examples",
+       "Style profile lookup and ranking"
+      ],
+      [
+       "Stable Diffusion Core",
+       "Latents, text and style embeddings",
+       "Latent image samples",
+       "Conditional denoising with cross-attention"
+      ],
+      [
+       "Style Transfer Layer",
+       "Intermediate features, style embeddings",
+       "Stylized features",
+       "Attention-based feature modulation"
+      ],
+      [
+       "Asset Optimization",
+       "Generated images",
+       "Optimized images",
+       "Upscaling, denoising, palette, text enhancement"
+      ],
+      [
+       "Safety & Content Filters",
+       "Optimized images",
+       "Filtered/flagged images",
+       "NSFW detection, watermarking"
+      ],
+      [
+       "Creator UI",
+       "Images, metadata, logs",
+       "User actions, feedback logs",
+       "Browsing, comparison, versioning, export"
+      ]
+     ],
+     "markdown": "| Module | Main Input | Main Output | Key Functions |\n|---|---|---|---|\n| Prompt & Context Intake | Text prompt, tags, project metadata | Normalized prompt representation | Prompt cleaning, stop-word removal, tagging |\n| Asset Inputs | Sketches, reference images | Image embeddings | Image encoding, content masks |\n| Style Bank & Retrieval | Style labels, tags | Style embeddings, examples | Style profile lookup and ranking |\n| Stable Diffusion Core | Latents, text and style embeddings | Latent image samples | Conditional denoising with cross-attention |\n| Style Transfer Layer | Intermediate features, style embeddings | Stylized features | Attention-based feature modulation |\n| Asset Optimization | Generated images | Optimized images | Upscaling, denoising, palette, text enhancement |\n| Safety & Content Filters | Optimized images | Filtered/flagged images | NSFW detection, watermarking |\n| Creator UI | Images, metadata, logs | User actions, feedback logs | Browsing, comparison, versioning, export |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 0,
+   "cells_found": 0,
+   "check": "empty"
+  },
+  {
+   "id": "Table 2",
+   "page": 4,
+   "caption": "Table 2: Teaching Implementation Plan for the AI-Assisted Module",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Week",
+      "Focus",
+      "In-Class Activities",
+      "Out-of-Class Tasks",
+      "System Use in Experimental Group"
+     ],
+     "rows": [
+      [
+       "1",
+       "Prompt and style awareness",
+       "Lecture on prompts and style families; live demo",
+       "Collect style references; write 10 prompts",
+       "Prompt panel and style bank exploration"
+      ],
+      [
+       "2",
+       "Style transfer and iteration",
+       "Guided style transfer exercises; group critique",
+       "Produce 6–8 style variations from 2 prompts",
+       "Text-to-image, style sliders, iteration panel"
+      ],
+      [
+       "3",
+       "Composition and storytelling",
+       "Lecture on framing; iteration on a chosen narrative",
+       "Refine 2–3 scenes with different compositions",
+       "Image-to-image, composition variants"
+      ],
+      [
+       "4",
+       "Integration and reflection",
+       "Critique session; discussion on authorship and ethics",
+       "Final piece combining AI and manual painting",
+       "Asset export; layered editing in painting SW"
+      ]
+     ],
+     "markdown": "| Week | Focus | In-Class Activities | Out-of-Class Tasks | System Use in Experimental Group |\n|---|---|---|---|---|\n| 1 | Prompt and style awareness | Lecture on prompts and style families; live demo | Collect style references; write 10 prompts | Prompt panel and style bank exploration |\n| 2 | Style transfer and iteration | Guided style transfer exercises; group critique | Produce 6–8 style variations from 2 prompts | Text-to-image, style sliders, iteration panel |\n| 3 | Composition and storytelling | Lecture on framing; iteration on a chosen narrative | Refine 2–3 scenes with different compositions | Image-to-image, composition variants |\n| 4 | Integration and reflection | Critique session; discussion on authorship and ethics | Final piece combining AI and manual painting | Asset export; layered editing in painting SW |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 7,
+   "cells_found": 7,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 3",
+   "page": 5,
+   "caption": "Table 3: Quantitative Performance of Generation and Style Transfer",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Method",
+      "Avg. Time per 1024 ×1024 (s)",
+      "Style Match (%)",
+      "Mean Quality (1–5)"
+     ],
+     "rows": [
+      [
+       "Traditional toolchain",
+       "2.10 (brush preset render)",
+       "–",
+       "3.8"
+      ],
+      [
+       "Stable Diffusion baseline",
+       "1.50",
+       "88.2",
+       "4.1"
+      ],
+      [
+       "SDXL-like heavy model",
+       "1.60",
+       "90.0",
+       "4.3"
+      ],
+      [
+       "Proposed system (ours)",
+       "0.78",
+       "93.1",
+       "4.5"
+      ]
+     ],
+     "markdown": "| Method | Avg. Time per 1024 ×1024 (s) | Style Match (%) | Mean Quality (1–5) |\n|---|---|---|---|\n| Traditional toolchain | 2.10 (brush preset render) | – | 3.8 |\n| Stable Diffusion baseline | 1.50 | 88.2 | 4.1 |\n| SDXL-like heavy model | 1.60 | 90.0 | 4.3 |\n| Proposed system (ours) | 0.78 | 93.1 | 4.5 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 11,
+   "cells_found": 11,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 4",
+   "page": 6,
+   "caption": "Table 4: Summary of User Study Outcomes (N = 238)",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Measure",
+      "Baseline Tools (Mean ± SD)",
+      "Proposed System (Mean ± SD)",
+      "Relative Change"
+     ],
+     "rows": [
+      [
+       "Time to usable draft (min)",
+       "46.3 ± 11.2",
+       "30.4 ± 9.1",
+       "−34.4%"
+      ],
+      [
+       "Number of iterations",
+       "7.1 ± 3.0",
+       "12.5 ± 4.6",
+       "+76.1%"
+      ],
+      [
+       "Satisfaction (0–100)",
+       "73.1 ± 10.5",
+       "88.6 ± 7.9",
+       "+21.2%"
+      ],
+      [
+       "Perceived control over style (1–5)",
+       "3.1 ± 0.8",
+       "4.2 ± 0.7",
+       "+35.5%"
+      ],
+      [
+       "Perceived learning (students only)",
+       "3.4 ± 0.9",
+       "4.3 ± 0.6",
+       "+26.5%"
+      ]
+     ],
+     "markdown": "| Measure | Baseline Tools (Mean ± SD) | Proposed System (Mean ± SD) | Relative Change |\n|---|---|---|---|\n| Time to usable draft (min) | 46.3 ± 11.2 | 30.4 ± 9.1 | −34.4% |\n| Number of iterations | 7.1 ± 3.0 | 12.5 ± 4.6 | +76.1% |\n| Satisfaction (0–100) | 73.1 ± 10.5 | 88.6 ± 7.9 | +21.2% |\n| Perceived control over style (1–5) | 3.1 ± 0.8 | 4.2 ± 0.7 | +35.5% |\n| Perceived learning (students only) | 3.4 ± 0.9 | 4.3 ± 0.6 | +26.5% |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 17,
+   "cells_found": 17,
+   "check": "table_cells"
+  }
+ ],
+ "figures": [
+  {
+   "id": "Figure 1",
+   "page": 3,
+   "caption": "Figure 1: System architecture and path framework of the generative AI–assisted digital art creation assistant.",
+   "numbers": [],
+   "note": "Flowchart of the system architecture and path framework without quantitative data.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 2",
+   "page": 5,
+   "caption": "Figure 2: Stable Diffusion baseline, SDXL-like model, and the proposed system.",
+   "numbers": [],
+   "note": "Bar chart comparing latency models, missing explicitly readable printed data points.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 3",
+   "page": 5,
+   "caption": "Figure 3: Style-transfer match accuracy for SANet-like baseline, attention-enhanced model, and the proposed system, evaluated on 15 curated artistic styles.",
+   "numbers": [],
+   "note": "Chart displaying style-transfer match accuracy, missing explicitly readable printed data points.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 4",
+   "page": 6,
+   "caption": "Figure 4: User study outcomes for professional creators (n = 86) and general users (n = 152).",
+   "numbers": [
+    {
+     "label": "professional creators",
+     "value": "n = 86"
+    },
+    {
+     "label": "general users",
+     "value": "n = 152"
+    }
+   ],
+   "note": "Bar chart comparing user study outcomes, with sample sizes specified in the caption.",
+   "numbers_checked": 2,
+   "numbers_found": 2
+  },
+  {
+   "id": "Figure 5",
+   "page": 6,
+   "caption": "Figure 5: Ablation study of multi-scale fusion and cross-attention refinement.",
+   "numbers": [],
+   "note": "Charts presenting the ablation study results on style match, latency, and satisfaction, without explicitly readable printed data points.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  }
+ ],
+ "text_numbers": [
+  {
+   "page": 2,
+   "quote": "A curated style bank exposes 15 representative artistic styles with interpretable controls, allowing creators to mix and adjust styles without modifying the underlying model.",
+   "about": "number of curated artistic styles exposed by the style bank",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "Third, we report an empirical evaluation involving 86 professional creators and 152 general users, showing that the system improves creation efficiency, increases the number of stylistic variations explored, and yields high satisfaction while maintaining a sense of human authorship [7], [8], [12], [15].",
+   "about": "sample size of the empirical evaluation",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "A style bank stores 15 curated style profiles (e.g., watercolor, cel shading, concept art, comic ink, low-poly).",
+   "about": "number of curated style profiles stored",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "The course runs for 16 weeks; the AI-supported module spans four weeks in the middle of the semester and focuses on style exploration and visual storytelling rather than technical mastery of the model.",
+   "about": "duration of the course and the AI-supported module",
+   "check": "other_page"
+  },
+  {
+   "page": 5,
+   "quote": "We recruit 86 professional creators (illustrators, concept artists, and game artists) who complete a set of timed tasks, alternating between their usual workflows and the proposed system.",
+   "about": "sample size of professional creators recruited for the user study",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "We recruit 152 participants with basic digital literacy but no formal art training.",
+   "about": "sample size of general users recruited for the user study",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "All experiments run on the same hardware configuration (single modern GPU with 16 GB VRAM) to ensure fair latency comparisons.",
+   "about": "VRAM specification of the GPU used for experiments",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "For the professional cohort (n = 86), participants completed two sessions.",
+   "about": "sample size of the professional cohort",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "In the baseline session, they used their usual tools to produce concept sketches for three briefs (character design, environment, and UI mock-up), each with a 40-minute time limit.",
+   "about": "number of briefs and time limit per brief in the baseline session",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "For the general-user cohort (n = 152), tasks were shorter and focused on poster-like compositions and app icons.",
+   "about": "sample size of the general-user cohort",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Empirical evaluation with 86 professional creators and 152 gen-eral users demonstrated the practical impact of the system.",
+   "about": "sample size of the empirical evaluation",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "On the system side, the enhanced architecture supports 15 curated artistic styles with a style-match accuracy of 93.1% and an average generation time of 0.78 s for 1024 ×1024 images.",
+   "about": "system performance metrics including number of styles, match accuracy, and generation time",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "On the human side, users achieved usable drafts in roughly two-thirds of the time required with their prior tools, while reporting higher satisfaction and perceived control over style.",
+   "about": "fraction of time required to achieve usable drafts compared to prior tools",
+   "check": "page"
+  }
+ ]
+}

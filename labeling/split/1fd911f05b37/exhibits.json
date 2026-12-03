@@ -1,0 +1,290 @@
+{
+ "tables": [
+  {
+   "id": "Table 1",
+   "page": 6,
+   "caption": "Table 1. Aggregate SDID Estimates",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Outcome Variable",
+      "ATT Estimate",
+      "p-value"
+     ],
+     "rows": [
+      [
+       "Weekly Submissions",
+       "-0.00587",
+       "0.647"
+      ],
+      [
+       "Weekly Avg. Difficulty",
+       "0.00046***",
+       "< 0.001"
+      ]
+     ],
+     "markdown": "| Outcome Variable | ATT Estimate | p-value |\n|---|---|---|\n| Weekly Submissions | -0.00587 | 0.647 |\n| Weekly Avg. Difficulty | 0.00046*** | < 0.001 |"
+    }
+   ],
+   "notes": "Notes: Standard errors were obtained via Bootstrap (50 repetitions). *** p < 0.01, ** p < 0.05, * p < 0.10.",
+   "cells_checked": 4,
+   "cells_found": 4,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 2",
+   "page": 6,
+   "caption": "Table 2. SDID Heterogeneity Analysis",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Dimension",
+      "Group",
+      "Outcome",
+      "ATT Estimate",
+      "p-value"
+     ],
+     "rows": [
+      [
+       "Skill Tier",
+       "Low-skill",
+       "Weekly Submissions",
+       "0.01063",
+       "0.420"
+      ],
+      [
+       "",
+       "High-skill",
+       "Weekly Submissions",
+       "-0.22447**",
+       "0.020"
+      ],
+      [
+       "",
+       "Low-skill",
+       "Weekly Avg. Difficulty",
+       "0.00081***",
+       "< 0.001"
+      ],
+      [
+       "",
+       "High-skill",
+       "Weekly Avg. Difficulty",
+       "-0.00074",
+       "0.610"
+      ],
+      [
+       "User Platform Tenure",
+       "Newcomers",
+       "Weekly Submissions",
+       "0.00901",
+       "0.488"
+      ],
+      [
+       "",
+       "Incumbents",
+       "Weekly Submissions",
+       "-0.08038***",
+       "< 0.001"
+      ],
+      [
+       "",
+       "Newcomers",
+       "Weekly Avg. Difficulty",
+       "0.00017",
+       "0.406"
+      ],
+      [
+       "",
+       "Incumbents",
+       "Weekly Avg. Difficulty",
+       "0.00028",
+       "0.533"
+      ]
+     ],
+     "markdown": "| Dimension | Group | Outcome | ATT Estimate | p-value |\n|---|---|---|---|---|\n| Skill Tier | Low-skill | Weekly Submissions | 0.01063 | 0.420 |\n|  | High-skill | Weekly Submissions | -0.22447** | 0.020 |\n|  | Low-skill | Weekly Avg. Difficulty | 0.00081*** | < 0.001 |\n|  | High-skill | Weekly Avg. Difficulty | -0.00074 | 0.610 |\n| User Platform Tenure | Newcomers | Weekly Submissions | 0.00901 | 0.488 |\n|  | Incumbents | Weekly Submissions | -0.08038*** | < 0.001 |\n|  | Newcomers | Weekly Avg. Difficulty | 0.00017 | 0.406 |\n|  | Incumbents | Weekly Avg. Difficulty | 0.00028 | 0.533 |"
+    }
+   ],
+   "notes": "Notes: Standard errors were obtained via Bootstrap (50 repetitions). *** p < 0.01, ** p < 0.05, * p < 0.10.",
+   "cells_checked": 16,
+   "cells_found": 16,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 3",
+   "page": 7,
+   "caption": "Table 3. Alternative Explanation Test: The Impact of Profile Completeness",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Group",
+      "Outcome",
+      "ATT Estimate",
+      "p-value"
+     ],
+     "rows": [
+      [
+       "With alternative signaling",
+       "Weekly Submissions",
+       "0.10026",
+       "0.144"
+      ],
+      [
+       "",
+       "Weekly Avg. Difficulty",
+       "0.00153",
+       "0.185"
+      ],
+      [
+       "Without alternative signaling",
+       "Weekly Submissions",
+       "-0.02438*",
+       "0.080"
+      ],
+      [
+       "",
+       "Weekly Avg. Difficulty",
+       "0.00032*",
+       "0.090"
+      ]
+     ],
+     "markdown": "| Group | Outcome | ATT Estimate | p-value |\n|---|---|---|---|\n| With alternative signaling | Weekly Submissions | 0.10026 | 0.144 |\n|  | Weekly Avg. Difficulty | 0.00153 | 0.185 |\n| Without alternative signaling | Weekly Submissions | -0.02438* | 0.080 |\n|  | Weekly Avg. Difficulty | 0.00032* | 0.090 |"
+    }
+   ],
+   "notes": "Notes: Standard errors were obtained via Bootstrap (50 repetitions). *** p < 0.01, ** p < 0.05, * p < 0.10.",
+   "cells_checked": 8,
+   "cells_found": 8,
+   "check": "table_cells"
+  }
+ ],
+ "figures": [
+  {
+   "id": "Figure 1",
+   "page": 8,
+   "caption": "Figure 1. Pre-treatment Fit and Parallel Trends",
+   "numbers": [],
+   "note": "Panel A (left) displays the Weekly Submissions fit; Panel B (right) displays the Weekly Avg. Difficulty fit. The gray ribbon represents the residual difference between groups in the pre-treatment period.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  }
+ ],
+ "text_numbers": [
+  {
+   "page": 5,
+   "quote": "We obtained a comprehensive dataset of 806,109 users via web scraping from HackerRank.",
+   "about": "Initial user dataset size",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "To robustly identify the causal impact of the GAI shock, we constructed a strictly balanced week-level panel spanning 27 weeks (August 29, 2022, to March 5, 2023), centered around ChatGPT's public relea se (November 30, 2022) as Week 0.",
+   "about": "Duration and dates of the panel data",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "During data cleaning, we applied strict quality controls: standardizing timestamps to UTC, excluding users without pre -treatment activity to mitigate reverse survivor bias, and truncating the top 5% of weekly submissions to remove potential bot activity.",
+   "about": "Percentage cutoff for removing outliers",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "To mitigate attrition bias and accurately capture both intensive (output volume) and extensive (participation) margins of signaling behavior, we retained all selected users across the entire 27 -week window, applying zero -filling for weeks without successfu l activity.",
+   "about": "Number of weeks in the window",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "Consequently, we employed stratified random sampling —ensuring baseline skill and geographical representativeness—to select 20,000 treated users to match with all 12,400 control users.",
+   "about": "Sample size for treated and control groups",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "The final balanced panel contains 32,400 users and 874,800 observations (32,400 * 27).",
+   "about": "Total users and observations in final panel",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "For heterogeneity analysis, we define Skill Tier as a dummy for the top 25% of users based on pre -shock cumulative difficulty, and User Platform Tenure to distinguish Incumbents (registered before Jan 1, 2022) from Newcomers.",
+   "about": "Threshold for defining top skill tier",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "Users with < = 3 fields are classified as \"signal-vulnerable\" (lacking external endorsements), while those with > 3 fields are considered \"signal - insulated.\"",
+   "about": "Number of fields defining signal-vulnerable vs insulated",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "To ensure transparency and rule out outlier -driven results, we extracted the SDID weights: the donor pool distribution is highly dispersed, with no single control unit accounting for more than 0.02% of the weight, confirming a robust  synthetic counterfactual.",
+   "about": "Maximum weight of any individual control unit",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Finally, in -time placebo tests assigning artificial treatment dates (weeks -4, -8, and -11) yielded statistically insignificant estimates, ruling out anticipation effects.",
+   "about": "Weeks used for in-time placebo tests",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "To rule out the possibility that incumbents are predominantly high -skill users, we conducted a cross-tabulation and independence test on the raw  sample (N = 806,109).",
+   "about": "Sample size used for independence test",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "The analysis yielded a Cramér’s V of 0.038, indicating an extremely weak association.",
+   "about": "Cramér's V score assessing association",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Following the GAI shock, we observe a significant increase in average task difficulty (ATT Estimate = 0.00046, p < 0.001), while overall practice intensity remains statistically unchanged (ATT Estimate = -0.00587, p = 0.647).",
+   "about": "ATT estimates and p-values for difficulty and practice intensity",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Regarding Skill Tier, the escalation in difficulty is primarily driven by low -skill users (ATT Estimate = 0.00081, p < 0.001).",
+   "about": "ATT estimate for low-skill users' difficulty increase",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Conversely, high-skill users exhibited a significant reduction in practice intensity (ATT Estimate = -0.22447, p = 0.020), consistent with the \"strategic withdrawal\" prediction (H2 & H3).",
+   "about": "ATT estimate for high-skill users' practice intensity reduction",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Regarding Platform Tenure, incumbents (established users) significantly reduced their submission volume (ATT Estimate = -0.08038, p < 0.001), while newcomers showed no significant change.",
+   "about": "ATT estimate for incumbents' submission volume reduction",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "To ensure transparency, we extracted the underlying weights: the donor pool distribution is highly dispersed, with no single control unit accounting for more than 0.02% of the weight.",
+   "about": "Maximum individual control unit weight",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "In both dimensions, the trajectories are nearly identical prior to the shock (Submissions: p = 0.15; Difficulty: p = 0.22).",
+   "about": "P-values supporting parallel pre-trends",
+   "check": "page"
+  },
+  {
+   "page": 9,
+   "quote": "SDID estimation on massive panels is intensive; our 50 bootstrap repetitions provide preliminary significance.",
+   "about": "Number of bootstrap repetitions performed",
+   "check": "page"
+  }
+ ]
+}

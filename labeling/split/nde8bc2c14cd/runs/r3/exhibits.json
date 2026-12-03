@@ -1,0 +1,533 @@
+{
+ "tables": [
+  {
+   "id": "Table 1",
+   "page": 3,
+   "caption": "Comparison of aggregation performance.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Data",
+      "Embedding model",
+      "Precision",
+      "Recall",
+      "𝐹1-score"
+     ],
+     "rows": [
+      [
+       "Raw",
+       "acge [22]",
+       "0.163",
+       "0.332",
+       "0.219"
+      ],
+      [
+       "Raw",
+       "conan_v1 [29]",
+       "0.141",
+       "0.416",
+       "0.211"
+      ],
+      [
+       "Raw",
+       "xiaobu_v2 [42]",
+       "0.134",
+       "0.437",
+       "0.205"
+      ],
+      [
+       "Discriminative",
+       "acge",
+       "0.657",
+       "0.835",
+       "0.735"
+      ],
+      [
+       "Discriminative",
+       "conan_v1",
+       "0.635",
+       "0.826",
+       "0.718"
+      ],
+      [
+       "Discriminative",
+       "xiaobu_v2",
+       "0.644",
+       "0.823",
+       "0.723"
+      ]
+     ],
+     "markdown": "| Data | Embedding model | Precision | Recall | 𝐹1-score |\n|---|---|---|---|---|\n| Raw | acge [22] | 0.163 | 0.332 | 0.219 |\n| Raw | conan_v1 [29] | 0.141 | 0.416 | 0.211 |\n| Raw | xiaobu_v2 [42] | 0.134 | 0.437 | 0.205 |\n| Discriminative | acge | 0.657 | 0.835 | 0.735 |\n| Discriminative | conan_v1 | 0.635 | 0.826 | 0.718 |\n| Discriminative | xiaobu_v2 | 0.644 | 0.823 | 0.723 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 23,
+   "cells_found": 23,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 2",
+   "page": 6,
+   "caption": "Performance comparison of different methods.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Method",
+      "Precision",
+      "Recall",
+      "𝐹1-score"
+     ],
+     "rows": [
+      [
+       "DBSCAN",
+       "0.107",
+       "0.599",
+       "0.181"
+      ],
+      [
+       "LiDAR",
+       "0.135",
+       "0.379",
+       "0.199"
+      ],
+      [
+       "iPACK",
+       "0.124",
+       "0.348",
+       "0.182"
+      ],
+      [
+       "COLA",
+       "0.203",
+       "0.657",
+       "0.310"
+      ],
+      [
+       "TixFusion",
+       "0.657",
+       "0.835",
+       "0.735"
+      ]
+     ],
+     "markdown": "| Method | Precision | Recall | 𝐹1-score |\n|---|---|---|---|\n| DBSCAN | 0.107 | 0.599 | 0.181 |\n| LiDAR | 0.135 | 0.379 | 0.199 |\n| iPACK | 0.124 | 0.348 | 0.182 |\n| COLA | 0.203 | 0.657 | 0.310 |\n| TixFusion | 0.657 | 0.835 | 0.735 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 15,
+   "cells_found": 15,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 3",
+   "page": 7,
+   "caption": "Effectiveness of each component in TixFusion.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Method",
+      "Precision",
+      "Recall",
+      "𝐹1-score"
+     ],
+     "rows": [
+      [
+       "TixFusion w/o EM",
+       "0.163",
+       "0.332",
+       "0.219"
+      ],
+      [
+       "TixFusion w/o ICL-e",
+       "0.586",
+       "0.714",
+       "0.643"
+      ],
+      [
+       "TixFusion w/o 2R-DBSCAN",
+       "0.656",
+       "0.812",
+       "0.726"
+      ],
+      [
+       "TixFusion w/o Image",
+       "0.654",
+       "0.830",
+       "0.732"
+      ],
+      [
+       "TixFusion",
+       "0.657",
+       "0.835",
+       "0.735"
+      ]
+     ],
+     "markdown": "| Method | Precision | Recall | 𝐹1-score |\n|---|---|---|---|\n| TixFusion w/o EM | 0.163 | 0.332 | 0.219 |\n| TixFusion w/o ICL-e | 0.586 | 0.714 | 0.643 |\n| TixFusion w/o 2R-DBSCAN | 0.656 | 0.812 | 0.726 |\n| TixFusion w/o Image | 0.654 | 0.830 | 0.732 |\n| TixFusion | 0.657 | 0.835 | 0.735 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 16,
+   "cells_found": 16,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 4",
+   "page": 8,
+   "caption": "Comparison of labeling methods.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Labeling",
+      "Step 1 Prop.",
+      "Step 2 Prop.",
+      "Time Consumption"
+     ],
+     "rows": [
+      [
+       "Connections",
+       "0.15",
+       "0.85",
+       "9.6 person-days"
+      ],
+      [
+       "Discriminative",
+       "0.5",
+       "0.5",
+       "2.0 person-days"
+      ]
+     ],
+     "markdown": "| Labeling | Step 1 Prop. | Step 2 Prop. | Time Consumption |\n|---|---|---|---|\n| Connections | 0.15 | 0.85 | 9.6 person-days |\n| Discriminative | 0.5 | 0.5 | 2.0 person-days |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 6,
+   "cells_found": 6,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 5",
+   "page": 8,
+   "caption": "Comparison of embedding models and LLMs.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Method",
+      "Precision",
+      "Recall",
+      "𝐹1-score"
+     ],
+     "rows": [
+      [
+       "ICL-xiaobu_v2 [42]",
+       "0.644",
+       "0.823",
+       "0.723"
+      ],
+      [
+       "ICL-conan_v1 [29]",
+       "0.635",
+       "0.826",
+       "0.718"
+      ],
+      [
+       "ICL-acge [22]",
+       "0.657",
+       "0.835",
+       "0.735"
+      ],
+      [
+       "Clustering-xiaobu_v2 [42]",
+       "0.581",
+       "0.729",
+       "0.647"
+      ],
+      [
+       "Clustering-conan_v1 [29]",
+       "0.554",
+       "0.676",
+       "0.609"
+      ],
+      [
+       "Clustering-acge [22]",
+       "0.657",
+       "0.835",
+       "0.735"
+      ],
+      [
+       "LLM-Qwen-2.5-7B [44]",
+       "0.569",
+       "0.669",
+       "0.615"
+      ],
+      [
+       "LLM-InternLM-2.5-7B [2]",
+       "0.574",
+       "0.626",
+       "0.599"
+      ],
+      [
+       "LLM-GLM-4-9B [16]",
+       "0.657",
+       "0.835",
+       "0.735"
+      ]
+     ],
+     "markdown": "| Method | Precision | Recall | 𝐹1-score |\n|---|---|---|---|\n| ICL-xiaobu_v2 [42] | 0.644 | 0.823 | 0.723 |\n| ICL-conan_v1 [29] | 0.635 | 0.826 | 0.718 |\n| ICL-acge [22] | 0.657 | 0.835 | 0.735 |\n| Clustering-xiaobu_v2 [42] | 0.581 | 0.729 | 0.647 |\n| Clustering-conan_v1 [29] | 0.554 | 0.676 | 0.609 |\n| Clustering-acge [22] | 0.657 | 0.835 | 0.735 |\n| LLM-Qwen-2.5-7B [44] | 0.569 | 0.669 | 0.615 |\n| LLM-InternLM-2.5-7B [2] | 0.574 | 0.626 | 0.599 |\n| LLM-GLM-4-9B [16] | 0.657 | 0.835 | 0.735 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 36,
+   "cells_found": 36,
+   "check": "table_cells"
+  }
+ ],
+ "figures": [
+  {
+   "id": "Figure 1",
+   "page": 2,
+   "caption": "Illustration of duplicate tickets and overview of the ticket handling system.",
+   "numbers": [],
+   "note": "Flowchart diagram illustrating duplicate tickets and the process of the ticket handling system; contains timestamps and IDs but no analysis numbers.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 2",
+   "page": 4,
+   "caption": "The framework of TixFusion.",
+   "numbers": [],
+   "note": "Diagram illustrating the offline and online processing pipeline of the TixFusion framework.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 3",
+   "page": 5,
+   "caption": "Illustration of knowledge base construction.",
+   "numbers": [],
+   "note": "Diagram explaining how knowledge examples are constructed from descriptions.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 4",
+   "page": 7,
+   "caption": "The ranking given by triage engineers.",
+   "numbers": [
+    {
+     "label": "Rank",
+     "value": "1"
+    },
+    {
+     "label": "Rank",
+     "value": "2"
+    },
+    {
+     "label": "Rank",
+     "value": "3"
+    }
+   ],
+   "note": "A stacked bar chart mapping combinations of explanation types to the ranking scores (1, 2, and 3).",
+   "numbers_checked": 3,
+   "numbers_found": 3
+  },
+  {
+   "id": "Figure 5",
+   "page": 8,
+   "caption": "The deployment of TixFusion on the ticket handling system.",
+   "numbers": [],
+   "note": "Diagram depicting how TixFusion is deployed into the system workflow.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 6",
+   "page": 9,
+   "caption": "The workflow of an example.",
+   "numbers": [],
+   "note": "Example illustration showing 5 tickets being processed, grouped, and explained.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 7",
+   "page": 9,
+   "caption": "Similarity matrices of the example.",
+   "numbers": [
+    {
+     "label": "colorbar tick",
+     "value": "0.6"
+    },
+    {
+     "label": "colorbar tick",
+     "value": "0.7"
+    },
+    {
+     "label": "colorbar tick",
+     "value": "0.8"
+    },
+    {
+     "label": "colorbar tick",
+     "value": "0.9"
+    },
+    {
+     "label": "colorbar tick",
+     "value": "1.0"
+    }
+   ],
+   "note": "Heatmap matrices showing cosine similarities between original descriptions and extracted discriminative information.",
+   "numbers_checked": 5,
+   "numbers_found": 5
+  }
+ ],
+ "text_numbers": [
+  {
+   "page": 1,
+   "quote": "With the advancement of mobile Internet technology, the global user base of smart mobile devices has exceeded 4.3 billion [ 17].",
+   "about": "Global user base of smart mobile devices",
+   "check": "page"
+  },
+  {
+   "page": 1,
+   "quote": "This defect affected approximately 1.5 billion Android users, severely harming Google’s reputation [45].",
+   "about": "Number of Android users affected by the MediaProvider defect",
+   "check": "page"
+  },
+  {
+   "page": 1,
+   "quote": "A vast volume of tickets is generated every day (e.g., over 3,000 in a top-tier global mobile OS provider).",
+   "about": "Number of tickets generated daily",
+   "check": "page"
+  },
+  {
+   "page": 1,
+   "quote": "On average, an experienced triage engineer can process only about 40 tickets per day.",
+   "about": "Number of tickets processed per day by an engineer",
+   "check": "other_page"
+  },
+  {
+   "page": 2,
+   "quote": "The 𝐹1-score of TixFusion demonstrates a significant improvement of 0.44 compared to baseline methods.",
+   "about": "F1-score improvement compared to baseline methods",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "Furthermore, TixFusion has been deployed in Huawei for over three months, processing more than 200,000 tickets, and improving the processing speed of triage engineers by 3.78 times.",
+   "about": "Duration of deployment, tickets processed, and speed improvement",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "The ticket handling system of Huawei generates over 3,000 tickets per day, presenting a significant challenge to the efficiency of triage engineers.",
+   "about": "Number of tickets generated daily by Huawei",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "Our evaluation in Section5.4 reveals that preparing the dataset for large-scale deployment of existing methods would require over 1,000 person-days.",
+   "about": "Estimated person-days required to prepare the dataset",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "The DBSCAN clustering algorithm is tested with three embedding models from a widely recognized text embedding benchmark MTEB [36] on a test set comprising 1,479 tickets collected from Huawei.",
+   "about": "Size of the test set used",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "In contrast, when discriminative information extracted by the LLM is employed, the average 𝐹1-score improves by 0.514, demonstrating the significant enhancement in aggregation performance achieved by this extraction strategy.",
+   "about": "Average F1-score improvement with LLM extraction",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "The review process is time-consuming, requiring engineers to examine 20% to 30% of the tickets in each group to confirm assignments, with each ticket review taking about one minute.",
+   "about": "Percentage of tickets examined per group and review duration",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "Therefore, we request experienced triage engineers to label a small number (e.g., 10,000 in our scenario) of tickets and extract their knowledge from these labels.",
+   "about": "Number of tickets labeled to construct the knowledge base",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "We collect a total of 11,431 tickets from the production environment of Huawei.",
+   "about": "Total number of tickets collected",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Among these, 9,952 tickets are used for training, and the remaining 1,479 tickets are utilized to evaluate aggregation performance.",
+   "about": "Number of tickets assigned to training and evaluation sets",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "To ensure comparability between the labor costs of labeling training data for baseline methods and TixFusion, the size of the baseline training dataset is fixed at 2,000 tickets.",
+   "about": "Size of the baseline training dataset",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "The comparative analysis, summarized in Table 2, highlights the superior performance of TixFusion, which achieves an 𝐹1-score of 0.735, significantly outperforming the baseline approaches.",
+   "about": "F1-score achieved by TixFusion",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "As shown in Figure 4, explanations integrating both text and image data are rated as the most effective and readable in over 86% of groups.",
+   "about": "Percentage of groups rating combined explanations as highly effective",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "To evaluate TixFusion’s effectiveness in reducing labeling labor costs, we conducted a study involving two groups of triage engineers tasked with labeling 1,200 tickets using two distinct methods.",
+   "about": "Number of tickets labeled during the labor cost study",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "Labeling discriminative information for 1,200 tickets using TixFusion’s method required only 2.0 person-days, reflecting a 79% reduction in labor compared to labeling connections.",
+   "about": "Person-days and reduction in labor for labeling discriminative information",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "For TixFusion, we estimate that approximately 100,000 labeled tickets will be required to ensure robust performance in large-scale deployment.",
+   "about": "Estimated number of labeled tickets needed for large-scale deployment",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "Based on this scale, we project that TixFusion will require 167 person-days to label the dataset, representing an 89% reduction compared to the 1,480 person-days required by baseline methods.",
+   "about": "Projected person-days and labor reduction for large-scale dataset labeling",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "Over a stable operation period exceeding three months, TixFusion has processed more than 200,000 tickets and has improved the efficiency of triage engineers by 3.78 times.",
+   "about": "Processing period, total tickets handled, and efficiency increase",
+   "check": "page"
+  },
+  {
+   "page": 9,
+   "quote": "The group comprises five tickets, all reporting the same system defect: the unresponsiveness or malfunction of the “AI navigation bar”.",
+   "about": "Number of duplicate tickets in the sample group",
+   "check": "page"
+  },
+  {
+   "page": 10,
+   "quote": "Additionally, TixFusion has been deployed in Huawei for over three months, during which it has achieved a 3.78-fold increase in the processing efficiency of triage engineers.",
+   "about": "Deployment duration and processing efficiency boost",
+   "check": "page"
+  }
+ ]
+}

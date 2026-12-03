@@ -3,7 +3,7 @@ import { loadRelease } from "../lib/metalens-dash.js";
 import { buildModel, labelFor, code } from "./derive.js";
 import { acronyms } from "./charts/shared.js";
 
-export async function loadAll() {
+export async function loadAll(opts = {}) {
   const DATA = new URL("../data/", import.meta.url);              // the same folder from index.html, papers.html and papers/<rid>.html
   const cfg = await (await fetch(new URL("config.json", DATA), { cache: "no-cache" })).json();
   // ?release=<folder under data/> shows another release (the headless dump of scripts/analysis/section_summary.py reads the
@@ -92,7 +92,20 @@ export async function loadAll() {
     const lab = sc && sc.labels && sc.labels[column] && sc.labels[column].options && sc.labels[column].options[code(value)];
     return pretty(lab || String(code(value)));
   };
-  return { cfg, release, meta, tables, studies, subgroups, model, labelOf, pretty, taskTypes, complexity, exclusions };
+  // the reader's choice of papers (opts.papers: a Set of study ids, js/paper-filter.js), applied once the model is complete: `full`
+  // keeps every paper (the "Find studies" filters are built on it), the model keeps only the chosen ones, so every figure, count
+  // and table of the page is drawn from the same subset
+  const full = { rows: model.rows, papers: model.papers, leftOut: model.leftOut };
+  model.chosen = null;
+  const pick = opts.papers ? new Set(model.papers.filter((p) => p.rid && opts.papers.has(p.rid)).map((p) => p.title)) : null;
+  if (pick && pick.size) {
+    model.chosen = new Set(opts.papers);
+    model.rows = model.rows.filter((d) => pick.has(d.title));
+    model.papers = model.papers.filter((p) => pick.has(p.title));
+    const outE = outEntries.filter((e) => pick.has(e.get("_title")));
+    model.leftOut = { entries: outE.length, estimates: outRows.filter((d) => d.role !== "reference" && pick.has(d.title)).length, papers: new Set(outE.map((e) => e.get("_title"))).size };
+  }
+  return { cfg, release, meta, tables, studies, subgroups, model, full, labelOf, pretty, taskTypes, complexity, exclusions };
 }
 
 export function statusLine(ctx) {

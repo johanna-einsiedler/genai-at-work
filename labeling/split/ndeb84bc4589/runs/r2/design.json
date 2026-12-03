@@ -1,0 +1,1009 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "we conduct a randomized experiment on Prolific. In our experiment, participants are recruited to form groups and complete a series of recidivism risk prediction tasks in groups.",
+   "page": 2,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "online_rct",
+   "quote": "we conduct a randomized experiment on Prolific.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "random_assignment",
+   "quote": "we conduct a randomized experiment on Prolific.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "across_person",
+   "quote": "participants were assigned to one of the 5 experimental treatments",
+   "page": 6,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "team",
+   "quote": "The accuracy of a group's final decision in a task.",
+   "page": 8,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "experimental_data"
+   ],
+   "quote": "We conducted our experiment on Prolific, an online experimentation platform",
+   "page": 5,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": null,
+   "quote": "",
+   "page": 2
+  },
+  "period_start_month": null,
+  "period_end_year": {
+   "value": null,
+   "quote": "",
+   "page": 2
+  },
+  "period_end_month": null,
+  "sample_size": {
+   "value": 350,
+   "quote": "In total, we collected data from 350 participants who were able to complete all formal tasks in our experiment within a group",
+   "page": 8,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 2
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 2
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 2
+  },
+  "incentivized": {
+   "value": "yes",
+   "quote": "we also informed them that they could earn a $0.4 USD bonus on a formal task if their group made a correct final decision",
+   "page": 8,
+   "_check": "page"
+  },
+  "focus_topic": {
+   "value": "substitute_complement",
+   "quote": "Our experimental results show that when introducing LLM-powered devil's advocates that challenge the correctness of AI recommendations, the interactive version that dynamically responds to group members' arguments helps groups significantly increase their appropriate reliance on AI assistance",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 2,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "Our experimental results show that when introducing LLM-powered devil's advocates that challenge the correctness of AI recommendations, the interactive version that dynamically responds to group members' arguments helps groups significantly increase their appropriate reliance on AI assistance",
+   "page": 2,
+   "_check": "page"
+  },
+  "study_notes": "The study analyzes individual participants' predictions but mainly focuses on group-level decisions and group reliance on AI recommendations across different conditions.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "The scale and research design are explicitly stated in the paper."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "recidivism risk prediction tasks",
+   "task_label": {
+    "value": "evaluating_classifying",
+    "quote": "assess how likely different defendants would re-offend within 2 years of their most recent charge.",
+    "page": 4,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "23",
+    "quote": "assessing the recidivism risk for a defendant",
+    "page": 5,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "The accuracy of a group's final decision in a task.",
+    "page": 8,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "We conducted our experiment on Prolific, an online experimentation platform",
+    "page": 5,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Participants did not need specific domain training to complete the task; they only needed basic reasoning skills to interpret a defendant's profile, including demographics, criminal history, and current charge, to assess the likelihood of recidivism.",
+    "quote": "assess how likely different defendants would re-offend within 2 years of their most recent charge.",
+    "page": 4,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Participants first made an independent prediction on recidivism. Then they reviewed the AI's prediction and engaged in group discussion via chat to reach a consensus, ending with a final prediction decided by the majority vote of the group.",
+    "quote": "make an independent prediction on whether this defendant would reoffend within 2 years. Then, participants were presented with a recidivism prediction made by an AI model named 'RiskComp', and they were asked to discuss this defendant's case within their group to deliberate on both each group member's assessment and the prediction made by RiskComp.",
+    "page": 4,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "The task involved independent individual predictions followed by a collaborative group discussion phase where participants exchanged views and could update their individual predictions based on the group's deliberation.",
+    "quote": "After reviewing the defendant's profile, each participant first needed to make an independent prediction... discuss this defendant's case within their group... update their final prediction.",
+    "page": 4,
+    "_check": "fragments"
+   },
+   "resources_context": {
+    "value": "Participants were provided with a profile of a criminal defendant from the COMPAS dataset, which included eight attributes such as gender, age, race, prior crime counts, and details of the most recent charge.",
+    "quote": "profile of a criminal defendant consisting of eight attributes... demographic information (e.g., gender, age, and race) and the defendant's criminal history",
+    "page": 4,
+    "_check": "fragments"
+   },
+   "task_notes": "Groups received an AI prediction and then discussed the case before making a final group decision. The task measures rely on the group's final decision.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Control",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "In the Control treatment, we did not introduce the LLM-powered devil's advocate to the group decision making processes",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "participants who were able to complete all formal tasks in our experiment within a group",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "We conducted our experiment on Prolific",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We conducted our experiment on Prolific, an online experimentation platform",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "Participants completed the task utilizing the RiskComp model but without any intervention from an LLM-powered devil's advocate, discussing the case among themselves.",
+      "quote": "In the Control treatment, we did not introduce the LLM-powered devil's advocate to the group decision making processes, thus participants in each group were asked to discuss the defendant's case for each task by themselves.",
+      "page": 4
+     },
+     "arm_notes": "The control group uses the baseline AI model (RiskComp) but not the LLM-powered devil's advocate.",
+     "ai_model": {
+      "value": "RiskComp",
+      "quote": "prediction made by an AI model named 'RiskComp'",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "presented with a recidivism prediction made by an AI model named 'RiskComp'",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "presented with a recidivism prediction made by an AI model named 'RiskComp'",
+      "page": 4,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "prediction made by an AI model named 'RiskComp'",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "In the Control treatment, we did not introduce the LLM-powered devil's advocate",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arm setup and descriptions are explicitly described in the methodology section."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Static-Majority",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "participants who were able to complete all formal tasks in our experiment within a group",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "We conducted our experiment on Prolific",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We conducted our experiment on Prolific, an online experimentation platform",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "A non-interactive LLM-powered devil's advocate challenged the initial majority prediction of the group by presenting three short critiques at the beginning of the discussion.",
+      "quote": "Static-Majority treatment, we provided another prompt to the LLM summarizing the initial recidivism prediction... requested the LLM to generate 3 short critiques challenging the correctness of the group's initial majority prediction... presented to participants only at the beginning",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "OpenAI's GPT-3.5-turbo model",
+      "quote": "The devil's advocates that we used in our experiment were designed based on OpenAI's GPT-3.5-turbo model",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_as_counterpart",
+      "quote": "generate 3 short critiques challenging the correctness of the group's initial majority prediction",
+      "page": 5,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "requested the LLM to generate 3 short critiques challenging the correctness of the group's initial majority prediction",
+      "page": 5,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generate 3 short critiques challenging the correctness of the group's initial majority prediction... presented to participants only at the beginning",
+      "page": 5,
+      "_check": "fragments"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Static-Majority treatment, we provided another prompt to the LLM",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment details are well-defined."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "Static-AI",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "participants who were able to complete all formal tasks in our experiment within a group",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "We conducted our experiment on Prolific",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We conducted our experiment on Prolific, an online experimentation platform",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "A non-interactive LLM-powered devil's advocate provided three short critiques targeting the AI model RiskComp's recommendation at the beginning of the discussion.",
+      "quote": "Static-AI treatment, we used another prompt to inform the LLM about the recidivism prediction made by the AI model RiskComp, and asked it to generate 3 short critiques challenging the correctness of the AI model's prediction... presented to participants only at the beginning",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "OpenAI's GPT-3.5-turbo model",
+      "quote": "The devil's advocates that we used in our experiment were designed based on OpenAI's GPT-3.5-turbo model",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_as_counterpart",
+      "quote": "asked it to generate 3 short critiques challenging the correctness of the AI model's prediction",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "asked it to generate 3 short critiques challenging the correctness of the AI model's prediction",
+      "page": 5,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "asked it to generate 3 short critiques challenging the correctness of the AI model's prediction... presented to participants only at the beginning",
+      "page": 5,
+      "_check": "fragments"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Static-AI treatment, we used another prompt to inform the LLM",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Detailed treatment parameters are stated."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "Dynamic-Majority",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "participants who were able to complete all formal tasks in our experiment within a group",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "We conducted our experiment on Prolific",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We conducted our experiment on Prolific, an online experimentation platform",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "An interactive LLM-powered devil's advocate participated dynamically in the chat, continually evaluating members' inputs and generating comments to challenge the majority opinion of the group.",
+      "quote": "Dynamic-Majority treatment... the devil's advocate was designed to actively participate in the group discussions and respond to the arguments made by participants in the group in an online fashion... challenge the correctness of the initial majority prediction",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "OpenAI's GPT-3.5-turbo model",
+      "quote": "The devil's advocates that we used in our experiment were designed based on OpenAI's GPT-3.5-turbo model",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_as_counterpart",
+      "quote": "actively participate in the group discussions and respond to the arguments made by participants",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "actively participate in the group discussions and respond to the arguments made by participants",
+      "page": 5,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "actively participate in the group discussions and respond to the arguments made by participants",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "the two treatments involving interactive devil's advocate",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment instructions clearly presented."
+      }
+     }
+    },
+    {
+     "arm_id": "T4",
+     "arm_label": "Dynamic-AI",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "participants who were able to complete all formal tasks in our experiment within a group",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "We conducted our experiment on Prolific",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We conducted our experiment on Prolific, an online experimentation platform",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "An interactive LLM-powered devil's advocate participated dynamically in the chat and challenged the AI model's recommendation in response to participants' arguments.",
+      "quote": "for the two treatments involving interactive devil's advocate, the devil's advocate was designed to actively participate in the group discussions and respond to the arguments made by participants... challenge the correctness of... the AI model's prediction",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "OpenAI's GPT-3.5-turbo model",
+      "quote": "The devil's advocates that we used in our experiment were designed based on OpenAI's GPT-3.5-turbo model",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_as_counterpart",
+      "quote": "actively participate in the group discussions and respond to the arguments made by participants",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "actively participate in the group discussions and respond to the arguments made by participants",
+      "page": 5,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "actively participate in the group discussions and respond to the arguments made by participants",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "the two treatments involving interactive devil's advocate",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment instructions clearly presented."
+      }
+     }
+    },
+    {
+     "arm_id": "C2",
+     "arm_label": "Pooled Static",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "For treatments with non-interactive devil's advocate... presented to participants only at the beginning of the group discussion",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "participants who were able to complete all formal tasks in our experiment within a group",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "We conducted our experiment on Prolific",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We conducted our experiment on Prolific, an online experimentation platform",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "Data pooled from the Static-Majority and Static-AI treatments involving the non-interactive LLM-powered devil's advocate.",
+      "quote": "For treatments with non-interactive devil's advocate... presented to participants only at the beginning of the group discussion",
+      "page": 5
+     },
+     "arm_notes": "Represents the pooled baseline of static arms.",
+     "ai_model": {
+      "value": "OpenAI's GPT-3.5-turbo model",
+      "quote": "The devil's advocates that we used in our experiment were designed based on OpenAI's GPT-3.5-turbo model",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_as_counterpart",
+      "quote": "presented to participants only at the beginning of the group discussion",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "presented to participants only at the beginning of the group discussion",
+      "page": 5,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "presented to participants only at the beginning of the group discussion",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "For treatments with non-interactive devil's advocate",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "The pooled arm combines elements defined for underlying individual treatments."
+      }
+     }
+    },
+    {
+     "arm_id": "T5",
+     "arm_label": "Pooled Dynamic",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "participants who were able to complete all formal tasks in our experiment within a group",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "We conducted our experiment on Prolific",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We conducted our experiment on Prolific, an online experimentation platform",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "Data pooled from the Dynamic-Majority and Dynamic-AI treatments involving the interactive LLM-powered devil's advocate.",
+      "quote": "treatments involving interactive devil's advocate, the devil's advocate was designed to actively participate in the group discussions and respond to the arguments made by participants in the group in an online fashion.",
+      "page": 5
+     },
+     "arm_notes": "Represents the pooled interactive treatments.",
+     "ai_model": {
+      "value": "OpenAI's GPT-3.5-turbo model",
+      "quote": "The devil's advocates that we used in our experiment were designed based on OpenAI's GPT-3.5-turbo model",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_as_counterpart",
+      "quote": "actively participate in the group discussions and respond to the arguments made by participants",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "actively participate in the group discussions and respond to the arguments made by participants",
+      "page": 5,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "actively participate in the group discussions and respond to the arguments made by participants",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "treatments involving interactive devil's advocate",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Pools conditions with dynamic interactions."
+      }
+     }
+    },
+    {
+     "arm_id": "C3",
+     "arm_label": "Pooled Target Majority",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "LLM-powered devil's advocate was designed to present critique questions and comments to argue for a position that is the opposite of... what the majority of the group members initially predicted (i.e., targeted at the Majority)",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "participants who were able to complete all formal tasks in our experiment within a group",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "We conducted our experiment on Prolific",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We conducted our experiment on Prolific, an online experimentation platform",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "Data pooled from the Static-Majority and Dynamic-Majority treatments targeting the group's initial opinion.",
+      "quote": "LLM-powered devil's advocate was designed to present critique questions and comments to argue for a position that is the opposite of... what the majority of the group members initially predicted (i.e., targeted at the Majority)",
+      "page": 4
+     },
+     "arm_notes": "Baseline for the target-of-objection contrast.",
+     "ai_model": {
+      "value": "OpenAI's GPT-3.5-turbo model",
+      "quote": "The devil's advocates that we used in our experiment were designed based on OpenAI's GPT-3.5-turbo model",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_as_counterpart",
+      "quote": "argue for a position that is the opposite of... what the majority of the group members initially predicted",
+      "page": 4,
+      "proposed": null,
+      "_check": "fragments"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "argue for a position that is the opposite of... what the majority of the group members initially predicted",
+      "page": 4,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "argue for a position that is the opposite of... what the majority of the group members initially predicted",
+      "page": 4,
+      "_check": "fragments"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "LLM-powered devil's advocate was designed to present critique questions and comments",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Pools two distinct conditions."
+      }
+     }
+    },
+    {
+     "arm_id": "T6",
+     "arm_label": "Pooled Target AI",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "participants who were able to complete all formal tasks in our experiment within a group",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "We conducted our experiment on Prolific",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "participants who were able to complete all formal tasks in our experiment within a group",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We conducted our experiment on Prolific, an online experimentation platform",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "Data pooled from the Static-AI and Dynamic-AI treatments where the LLM challenged the AI model's recommendation.",
+      "quote": "devil's advocate was required to object to the AI model's recommendation in order to encourage the group of participants to carefully assess whether the AI recommendation is trustworthy.",
+      "page": 4
+     },
+     "arm_notes": "Treatment for the target-of-objection contrast.",
+     "ai_model": {
+      "value": "OpenAI's GPT-3.5-turbo model",
+      "quote": "The devil's advocates that we used in our experiment were designed based on OpenAI's GPT-3.5-turbo model",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_as_counterpart",
+      "quote": "object to the AI model's recommendation",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "object to the AI model's recommendation",
+      "page": 4,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "object to the AI model's recommendation",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "devil's advocate was required to object to the AI model's recommendation",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Pools conditions where AI targets the AI model."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task type and procedures are documented in detail."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Details of the experimental tasks and their constraints are explicitly detailed."
+    }
+   }
+  }
+ ]
+}

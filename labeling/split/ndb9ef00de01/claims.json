@@ -1,0 +1,710 @@
+{
+ "record_id": "ndb9ef00de01",
+ "title": "Leveraging Large Language Models for Event Storming in Domain-Driven Design: A Controlled Experiment",
+ "status": "done",
+ "at": "2026-12-03 16:03",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 14229,
+  "output_tokens": 749,
+  "thinking_tokens": 4758
+ },
+ "cost": 0.094542,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   13,
+   39
+  ],
+  "text": "—Event Storming (ES), as the key modeling technique within the Domain-Driven Design (DDD) methodology, provides teams with a fast, visual approach that helps them deeply understand and explore complex business domains, thereby enabling more effective software system design and development. Compared to traditional UML modeling techniques, ES emphasizes collaborative exploration and rapid iteration. However, its effectiveness is highly dependent on the facilitation of domain experts. Moreover, since ES sessions are typically conducted using physical or digital whiteboards, they often incur high coordination costs, especially in distributed or asynchronous environments. With the recent advances in Large Language Models (LLMs), there is growing interest in leveraging their reasoning and text generation capabilities to support software modeling tasks. This paper presents a controlled experiment to investigate the effectiveness of LLMs in facilitating ES modeling. A total of 240 postgraduate participants (60 teams) were assigned to three conditions: manual ES, LLM-assisted ES with basic prompts, and LLM-assisted ES with optimized prompts. The generated models were quantitatively evaluated in terms of Accuracy, Completeness, and Consistency. The findings show that while LLM-generated ES elements are generally reliable, LLMs tend to overlook or omit a substantial number of critical model elements. Optimized prompts can effectively steer LLMs towards inferring previously missing elements; however, for complex business logic, a single optimized prompt remains insufficient to achieve consistently high-quality modeling."
+ },
+ "intro": {
+  "lines": [
+   40,
+   280
+  ],
+  "pages": [
+   1,
+   3
+  ],
+  "how": "heading: IV. RESEARCH DESIGN",
+  "chars": 13634
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "—Event Storming (ES), as the key modeling technique within the Domain-Driven Design (DDD) methodology, provides teams with a fast, visual approach that helps them deeply understand and explore complex business domains, thereby enabling more effective software system design and development.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "Compared to traditional UML modeling techniques, ES emphasizes collaborative exploration and rapid iteration.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "However, its effectiveness is highly dependent on the facilitation of domain experts.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Moreover, since ES sessions are typically conducted using physical or digital whiteboards, they often incur high coordination costs, especially in distributed or asynchronous environments.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "With the recent advances in Large Language Models (LLMs), there is growing interest in leveraging their reasoning and text generation capabilities to support software modeling tasks.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "This paper presents a controlled experiment to investigate the effectiveness of LLMs in facilitating ES modeling.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "A total of 240 postgraduate participants (60 teams) were assigned to three conditions: manual ES, LLM-assisted ES with basic prompts, and LLM-assisted ES with optimized prompts.",
+   "kind": "method",
+   "numbers": [
+    "240",
+    "60",
+    "three"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "The generated models were quantitatively evaluated in terms of Accuracy, Completeness, and Consistency.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "The findings show that while LLM-generated ES elements are generally reliable, LLMs tend to overlook or omit a substantial number of critical model elements.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I28",
+     "page": 2,
+     "text": "The results suggest that: (1) in ES modeling, LLM-generated elements are generally reliable, but LLMs tend to overlook or ignore a significant number of critical model components; (2) carefully optimized prompts can effectively guide LLMs to infer previously overlooked elements; and (3) for complex business logic, a single optimized prompt may not be sufficient to improve modeling consistency."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "E1_main",
+    "E2_main"
+   ],
+   "coverage": "partial",
+   "why": "The record contains p-values for the comparisons between LLM-based and manual ES on Accuracy and Completeness, but lacks the estimated means or directions to show that the elements are 'generally reliable' or that LLMs 'omit a substantial number' of them.",
+   "number_checks": [
+    {
+     "number": "1",
+     "value": 1.0,
+     "from": "I28",
+     "found": "rounded",
+     "in": "E2_main",
+     "field": "p_value"
+    },
+    {
+     "number": "2",
+     "value": 2.0,
+     "from": "I28",
+     "found": "exact",
+     "in": "E2_main",
+     "field": "text_quote"
+    },
+    {
+     "number": "3",
+     "value": 3.0,
+     "from": "I28",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "2/3",
+   "flag": null
+  },
+  {
+   "id": "A10",
+   "page": 1,
+   "text": "Optimized prompts can effectively steer LLMs towards inferring previously missing elements; however, for complex business logic, a single optimized prompt remains insufficient to achieve consistently high-quality modeling.",
+   "kind": "result",
+   "numbers": [
+    "a single"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I26",
+     "page": 2,
+     "text": "With optimized prompts, both mean Accuracyand Completenessincrease."
+    },
+    {
+     "id": "I27",
+     "page": 2,
+     "text": "Consistencydoes not improve for any LLM, and the average improvement does not differ significantly across LLMs."
+    },
+    {
+     "id": "I28",
+     "page": 2,
+     "text": "The results suggest that: (1) in ES modeling, LLM-generated elements are generally reliable, but LLMs tend to overlook or ignore a significant number of critical model components; (2) carefully optimized prompts can effectively guide LLMs to infer previously overlooked elements; and (3) for complex business logic, a single optimized prompt may not be sufficient to improve modeling consistency."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "E4_main",
+    "E5_main",
+    "E6_main"
+   ],
+   "coverage": "partial",
+   "why": "The record reports p-values showing significant differences for Accuracy and Completeness and no significant difference for Consistency when comparing optimized prompts to basic ones, but it lacks the point estimates or means to confirm the direction of these effects (i.e., that Accuracy and Completeness increased).",
+   "number_checks": [
+    {
+     "number": "1",
+     "value": 1.0,
+     "from": "I28",
+     "found": "rounded",
+     "in": "E6_main",
+     "field": "p_value"
+    },
+    {
+     "number": "2",
+     "value": 2.0,
+     "from": "I28",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "3",
+     "value": 3.0,
+     "from": "I28",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "1/3",
+   "flag": null
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "Index Terms —event storming, large language models, controlled experiment, modeling, domain-driven design I. I NTRODUCTION As a software design philosophy centered on business domain modeling, Domain-Driven Design (DDD) emphasizes that developers should work closely with domain experts to collaboratively build system models that are semantically aligned with the business and capable of evolving over time [1]."
+  },
+  {
+   "id": "I2",
+   "page": 1,
+   "text": "In this context, Alberto Brandolini introduced Event Storming (ES) in 2013 [2]."
+  },
+  {
+   "id": "I3",
+   "page": 1,
+   "text": "Since then, it has emerged as a flexible and lightweight workshop-based method."
+  },
+  {
+   "id": "I4",
+   "page": 1,
+   "text": "ES facilitates the exploration of complex business domains through intensive collaboration among stakeholders."
+  },
+  {
+   "id": "I5",
+   "page": 1,
+   "text": "One of its most common applications is to bring together developers and domain experts to co-construct a shared understanding of the business domain, typically resulting in a comprehensive business flow model and helping practitioners quickly identify bounded contexts and aggregates [3]."
+  },
+  {
+   "id": "I6",
+   "page": 1,
+   "text": "However, the effectiveness of ES is highly dependent on the facilitation by domain experts [4]."
+  },
+  {
+   "id": "I7",
+   "page": 1,
+   "text": "Furthermore, ES meetings, which are typically conducted using physical or digital whiteboards, often incur significant coordination costs, particularly in distributed or asynchronous environments."
+  },
+  {
+   "id": "I8",
+   "page": 1,
+   "text": "Recent advances in Large Language Models (LLMs) offer a promising solution to these challenges."
+  },
+  {
+   "id": "I9",
+   "page": 1,
+   "text": "LLMs excel at natural language processing, enabling them to interpret requirements formulated in natural language and assist in defining important elements such as domain events."
+  },
+  {
+   "id": "I10",
+   "page": 1,
+   "text": "This capability can reduce the reliance on domain experts and facilitate the efficient generation of initial business domain models."
+  },
+  {
+   "id": "I11",
+   "page": 1,
+   "text": "In addition, the flexible interaction modes of LLMs can enhance distributed collaboration and lower coordination costs."
+  },
+  {
+   "id": "I12",
+   "page": 1,
+   "text": "With the rapid evolution of LLMs, researchers and practitioners have increasingly explored their potential across various stages of software engineering [5]–[8], such as software architecture design [9]–[13], code generation [14]–[16], and software testing [17]–[19]."
+  },
+  {
+   "id": "I13",
+   "page": 1,
+   "text": "The impressive performance of LLMs in these tasks has opened up new avenues for automating system modeling tasks [20]–[22]."
+  },
+  {
+   "id": "I14",
+   "page": 1,
+   "text": "However, existing research and tools have primarily focused on LLM-based UML modeling, with limited attention to their capabilities in business domain modeling."
+  },
+  {
+   "id": "I15",
+   "page": 1,
+   "text": "At the same time, the effective implementation of DDD has long been limited by high coordination costs and a strong reliance on domain experts during its core modeling phase."
+  },
+  {
+   "id": "I16",
+   "page": 1,
+   "text": "This challenge is especially evident when employing ES."
+  },
+  {
+   "id": "I17",
+   "page": 1,
+   "text": "This highlights the potential of LLMs to facilitate ES modeling."
+  },
+  {
+   "id": "I18",
+   "page": 1,
+   "text": "Notably, Eric Evans, the author of Domain-Driven Design [1], has emphasized the importance of exploring innovative approaches to integrating LLMs into DDD practices [23]."
+  },
+  {
+   "id": "I19",
+   "page": 1,
+   "text": "323 2026 IEEE 23rd International Conference on Software Architecture (ICSA) 2835-7043/26/$31.00 ©2026 IEEE DOI 10.1109/ICSA66085.2026.00039 2026 IEEE 23rd International Conference on Software Architecture (ICSA) | 979-8-3315-5740-9/26/$31.00 ©2026 IEEE | DOI: 10.1109/ICSA66085.2026.00039"
+  },
+  {
+   "id": "I20",
+   "page": 2,
+   "text": "This paper presents a controlled experiment to systematically evaluate the effectiveness of LLMs in ES-based domain modeling tasks."
+  },
+  {
+   "id": "I21",
+   "page": 2,
+   "text": "A total of 240 postgraduate participants were randomly assigned to 60 teams, and each team completed the three conditions sequentially: manual ES, LLM-assisted ES with basic prompts, and LLM-assisted ES with optimized prompts."
+  },
+  {
+   "id": "I22",
+   "page": 2,
+   "text": "To assess the quality of the generated domain models, we adopt three evaluation criteria:Accuracy, Completeness, and Consistency."
+  },
+  {
+   "id": "I23",
+   "page": 2,
+   "text": "The resulting models were qualitatively evaluated along these three quality dimensions."
+  },
+  {
+   "id": "I24",
+   "page": 2,
+   "text": "The results show that, compared to manual ES, LLM support with basic prompts leads to significant differences in Accuracyand Consistencybut not in Completeness."
+  },
+  {
+   "id": "I25",
+   "page": 2,
+   "text": "The performance of the six popular LLMs does not differ significantly at this stage."
+  },
+  {
+   "id": "I26",
+   "page": 2,
+   "text": "With optimized prompts, both mean Accuracyand Completenessincrease."
+  },
+  {
+   "id": "I27",
+   "page": 2,
+   "text": "Consistencydoes not improve for any LLM, and the average improvement does not differ significantly across LLMs."
+  },
+  {
+   "id": "I28",
+   "page": 2,
+   "text": "The results suggest that: (1) in ES modeling, LLM-generated elements are generally reliable, but LLMs tend to overlook or ignore a significant number of critical model components; (2) carefully optimized prompts can effectively guide LLMs to infer previously overlooked elements; and (3) for complex business logic, a single optimized prompt may not be sufficient to improve modeling consistency."
+  },
+  {
+   "id": "I29",
+   "page": 2,
+   "text": "In summary, the contributions of this paper are as follows: • A novel conceptual framework for integrating and evaluating the use of LLMs in ES. • A structured evaluation approach for assessing the quality of LLM-generated models in the ES context. • Empirical evidence from a controlled experiment on the use of LLMs in ES."
+  },
+  {
+   "id": "I30",
+   "page": 2,
+   "text": "The replication package [24] is provided to support future research and enable reproducibility."
+  },
+  {
+   "id": "I31",
+   "page": 2,
+   "text": "The remainder of this paper is organized as follows."
+  },
+  {
+   "id": "I32",
+   "page": 2,
+   "text": "Section II provides background on domain modeling with ES, and Section III reviews the related work."
+  },
+  {
+   "id": "I33",
+   "page": 2,
+   "text": "Section IV describes the research design, including the research objective, research questions, experiment design, and analysis method."
+  },
+  {
+   "id": "I34",
+   "page": 2,
+   "text": "Section V presents the experimental results answering the two research questions."
+  },
+  {
+   "id": "I35",
+   "page": 2,
+   "text": "Section VI discusses the research findings."
+  },
+  {
+   "id": "I36",
+   "page": 2,
+   "text": "Section VII outlines the study’s limitations."
+  },
+  {
+   "id": "I37",
+   "page": 2,
+   "text": "Section VIII concludes the paper and outlines directions for future work."
+  },
+  {
+   "id": "I38",
+   "page": 2,
+   "text": "B ACKGROUND: DOMAIN MODELING WITH ES Domain modeling is a core activity in software development."
+  },
+  {
+   "id": "I39",
+   "page": 2,
+   "text": "Its primary goal is to build a shared body of knowledge that accurately reflects the complexity, rules, and processes of a business domain [25]."
+  },
+  {
+   "id": "I40",
+   "page": 2,
+   "text": "In this context, DDD provides a comprehensive set of strategic and tactical patterns designed to address the challenges of complex software systems by enhancing the alignment between software implementation and the core business domain [1]."
+  },
+  {
+   "id": "I41",
+   "page": 2,
+   "text": "Among various DDD practices, ES stands out as a particularly effective and intuitive collaborative modeling technique [2]."
+  },
+  {
+   "id": "I42",
+   "page": 2,
+   "text": "Conceptually, it resembles a brainstorming session focused on business processes, where sticky notes of different colors serve as the primary modeling tools."
+  },
+  {
+   "id": "I43",
+   "page": 2,
+   "text": "During an ES workshop, participants place different sticky notes representing domain elements along a wall in chronological order, collectively constructing a clear and visual timeline of the business process."
+  },
+  {
+   "id": "I44",
+   "page": 2,
+   "text": "ES introduces several key modeling elements to construct business domain models: • Domain Events: These represent significant business occurrences that have already taken place within the domain."
+  },
+  {
+   "id": "I45",
+   "page": 2,
+   "text": "Crucially, domain events should serve as universal language units recognizable to all stakeholders [26]. • Command:These are the triggers that cause domain events to occur."
+  },
+  {
+   "id": "I46",
+   "page": 2,
+   "text": "Commands represent actions written in the present tense and are directly responsible for initiating domain events. • Actor: This refers to the entity initiating a command."
+  },
+  {
+   "id": "I47",
+   "page": 2,
+   "text": "Actors can be human users interacting with the system through a user interface (UI), or other digital systems that interface with the application. • Policy:These are predefined rules applied after a domain event occurs, determining what should happen next in the process. • Hotspots:These are elements in the business event flow that require special attention, such as branches that are not yet clearly defined, domain events that are contested or debated, or specific events and business logic that need to be highlighted."
+  },
+  {
+   "id": "I48",
+   "page": 2,
+   "text": "To accommodate varying modeling depths and objectives, Alberto Brandolini classifies ES into two levels: Big Picture ES (BPES) at the macro level and Design-level ES (DLES) at the micro level [2]."
+  },
+  {
+   "id": "I49",
+   "page": 2,
+   "text": "These two levels closely correspond to the Strategic Design and Tactical Design phases in DDD, respectively."
+  },
+  {
+   "id": "I50",
+   "page": 2,
+   "text": "As a prominent practice within the DDD ecosystem, ES leverages its highly visual and collaborative nature to effectively bring together participants with diverse domain knowledge, enabling them to collectively explore and clarify complex business domains."
+  },
+  {
+   "id": "I51",
+   "page": 2,
+   "text": "However, the success of traditional ES is heavily dependent on in-person, physical collaboration and effective facilitation by domain experts."
+  },
+  {
+   "id": "I52",
+   "page": 2,
+   "text": "It requires team members to convene around a physical or digital whiteboard and is significantly influenced by the quality of expert guidance, which in turn constrains its overall efficiency and effectiveness due to organizational and temporal costs."
+  },
+  {
+   "id": "I53",
+   "page": 2,
+   "text": "At the micro level, DLES often suffers from a lack of standardized and unified methodologies."
+  },
+  {
+   "id": "I54",
+   "page": 2,
+   "text": "As a result, practitioners tend to rely heavily on personal experience when defining aggregates and bounded contexts [27], [28]."
+  },
+  {
+   "id": "I55",
+   "page": 2,
+   "text": "In contrast, BPES operates at a higher level of abstraction, focusing on overarching business processes and key domain events."
+  },
+  {
+   "id": "I56",
+   "page": 2,
+   "text": "While BPES depends on experts to clarify complex business logic or validate event flows, its relatively fixed patterns align more naturally with the logic of extracting information from requirement documents, making it inherently well-suited to the capabilities of LLMs."
+  },
+  {
+   "id": "I57",
+   "page": 3,
+   "text": "Leveraging their advanced natural language processing abilities, LLMs are well-suited to efficiently identify key domain events, generate domain models, and reduce reliance on human experts."
+  },
+  {
+   "id": "I58",
+   "page": 3,
+   "text": "Moreover, the structured nature of BPES offers a more suitable and predictable environment for the effective application of LLMs."
+  },
+  {
+   "id": "I59",
+   "page": 3,
+   "text": "Therefore, this study focuses on evaluating the effectiveness and potential of LLMs in supporting ES modeling during the Strategic Design phase, laying the groundwork for future extensions to the more complex and nuanced ES modeling in the Tactical Design phase."
+  },
+  {
+   "id": "I60",
+   "page": 3,
+   "text": "R ELATED WORK Software architecture design services as a critical bridge between requirements and system implementation [29]."
+  },
+  {
+   "id": "I61",
+   "page": 3,
+   "text": "This process is not only complex and time-consuming but also heavily dependent on domain knowledge."
+  },
+  {
+   "id": "I62",
+   "page": 3,
+   "text": "Therefore, how to automate architectural design tasks, particularly by leveraging emerging LLMs, has become an important research direction in the field of software engineering [30]–[33]."
+  },
+  {
+   "id": "I63",
+   "page": 3,
+   "text": "At present, research on leveraging LLMs to empower software architecture spans multiple topics, ranging from the automated generation of modeling diagrams [34]–[36] to supporting architectural design decisions [10], [11], [37]."
+  },
+  {
+   "id": "I64",
+   "page": 3,
+   "text": "For example, Tagliaferro et al. [38] investigated the performance of LLMs in generating UML component diagrams from informal specifications, highlighting the potential of LLMbased approaches in software architecture design."
+  },
+  {
+   "id": "I65",
+   "page": 3,
+   "text": "Ferrari et al. [34] examined the capacity of LLMs to generate UML sequence diagrams from natural language requirements, reporting that the generated models exhibited acceptable levels of syntactic correctness and comprehensibility."
+  },
+  {
+   "id": "I66",
+   "page": 3,
+   "text": "An evaluation conducted on UML class diagram modeling exercises revealed that solutions generated by LLMs exhibit the same level of understandability as those created by humans, and show a similar frequency of rule violations in class diagram construction [39]."
+  },
+  {
+   "id": "I67",
+   "page": 3,
+   "text": "Several studies involving student populations have also found that LLMs can serve as effective assistive tools for novice analysts or undergraduate students in performing UML modeling tasks, such as creating use case diagrams, class diagrams, and sequence diagrams [35], [40]."
+  },
+  {
+   "id": "I68",
+   "page": 3,
+   "text": "However, C´amara et al. [36] highlighted that current ChatGPT exhibits numerous syntactic and semantic deficiencies, response inconsistencies, and scalability limitations in building UML class diagrams enriched with OCL constraints."
+  },
+  {
+   "id": "I69",
+   "page": 3,
+   "text": "Chen et al. [41] found that the typical performance pattern of LLMs in domain modeling tasks is characterized by high precision but low recall."
+  },
+  {
+   "id": "I70",
+   "page": 3,
+   "text": "While the elements generated by LLMs are generally reliable, they often omit a significant number of critical elements and rarely adhere to established modeling best practices."
+  },
+  {
+   "id": "I71",
+   "page": 3,
+   "text": "One possible reason is that end-to-end LLM-based automated upstream architectural modeling activities lack support for intermediate steps in business domain modeling and analysis, making it difficult to effectively capture the deep, implicit rules and logic within specific business domains."
+  },
+  {
+   "id": "I72",
+   "page": 3,
+   "text": "Our investigation of existing research indicates that there is currently no work specifically targeting business domain modeling and DDD."
+  },
+  {
+   "id": "I73",
+   "page": 3,
+   "text": "However, business domain modeling plays a critical role in software architecture."
+  },
+  {
+   "id": "I74",
+   "page": 3,
+   "text": "It structures requirement knowledge, clarifies core business semantics, and provides a reliable foundation for subsequent architectural decisions."
+  },
+  {
+   "id": "I75",
+   "page": 3,
+   "text": "As a central software design philosophy, DDD is limited by high coordination costs and a strong reliance on domain experts during the business modeling phase."
+  },
+  {
+   "id": "I76",
+   "page": 3,
+   "text": "Addressing this gap, we designed and conducted a controlled experiment to evaluate the effectiveness of LLMs in ES–based business modeling tasks, thereby exploring their feasibility for automating early-stage architectural design."
+  },
+  {
+   "id": "I77",
+   "page": 3,
+   "text": "The main contribution of this study lies in the early phase of software architecture design."
+  },
+  {
+   "id": "I78",
+   "page": 3,
+   "text": "Automating the business domain modeling tasks enables architects to rapidly understand and master complex business logic without relying on domain experts, and with reduced collaboration costs."
+  }
+ ],
+ "estimates_claimed": {
+  "E1_main": [
+   "A9"
+  ],
+  "E2_main": [
+   "A9"
+  ],
+  "E4_main": [
+   "A10"
+  ],
+  "E5_main": [
+   "A10"
+  ],
+  "E6_main": [
+   "A10"
+  ]
+ },
+ "main_unclaimed": [
+  "E3_main",
+  "E7_main",
+  "E8_main",
+  "E9_main"
+ ],
+ "counts": {
+  "sentences": 10,
+  "results": 2,
+  "with_number": 1,
+  "without_number": 1,
+  "intro_gives_number": 1,
+  "restated": 2,
+  "exact": 0,
+  "consistent": 0,
+  "partial": 2,
+  "none": 0,
+  "numbers_stated": 6,
+  "numbers_found": 3
+ }
+}

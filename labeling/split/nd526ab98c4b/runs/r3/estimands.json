@@ -1,0 +1,278 @@
+{
+ "tasks": [
+  {
+   "quote": "a 1.5-hour prompt engineering session where participants first worked individually to create textbook-level prompts, then collaborated by upvoting and refining each other’s prompts",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Usability and Cognitive Load Study",
+   "description": "Subject matter experts authored hints using manual methods and then using PromptHive, assessing cognitive load, time, and usability.",
+   "sample": "10 subject matter experts (SMEs) with prior experience curating hint content",
+   "check": "page"
+  },
+  {
+   "quote": "Participants completed a college algebra sequence consisting of: (1) a three-question pre-test with no hints or correctness feedback, (2) a five-question acquisition phase",
+   "page": 2,
+   "task_id": "T2",
+   "name": "Learning Gains Study",
+   "description": "College students completed a college algebra sequence with an acquisition phase receiving either manually curated or PromptHive-generated hints.",
+   "sample": "358 current college students via Prolific",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "a 30-minute pre-interview session during which participants completed the NASA-TLX instrument to assess the workload of manually authoring hints for OATutor;",
+   "page": 2,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Manual authoring",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "manually authoring hints for OATutor",
+   "sample": "subject matter experts",
+   "n": 10,
+   "n_quote": "we recruited ten subject matter experts (SMEs) with prior experience curating hint content",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "a 30-minute post-interview session in which participants completed the NASA-TLX instrument again—this time to assess the workload of authoring hints using PromptHive",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "PromptHive authoring",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "authoring hints using PromptHive",
+   "sample": "subject matter experts",
+   "n": 10,
+   "n_quote": "we recruited ten subject matter experts (SMEs) with prior experience curating hint content",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In comparison, prior studies report significantly lower usability scores for spreadsheet-based (40/100)",
+   "page": 2,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Spreadsheet-based tools",
+   "is_reference": true,
+   "control_type": "external_norm",
+   "treatment": "spreadsheet-based hint authoring tools",
+   "sample": "participants in prior studies",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "scores for spreadsheet-based (40/100) and graphical interface-based (62/100) hint authoring tools [12].",
+   "page": 2,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Graphical interface-based tools",
+   "is_reference": true,
+   "control_type": "external_norm",
+   "treatment": "graphical interface-based hint authoring tools",
+   "sample": "participants in prior studies",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "We recruited 358 current college students via Prolific, a popular crowdsourcing platform, to compare the learning gains associated with manually curated hints",
+   "page": 2,
+   "arm_id": "C4",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Manually curated hints",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "manually curated hints",
+   "sample": "college students",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "a five-question acquisition phase in which they received either manually curated or PromptHive-generated hints, and (3) a three-question post-test",
+   "page": 2,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "PromptHive-generated hints",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "PromptHive-generated hints",
+   "sample": "college students",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "participants completed the NASA-TLX instrument to assess the workload of manually authoring hints for OATutor",
+   "page": 2,
+   "outcome_id": "O1",
+   "measure": "Cognitive load",
+   "unit": "NASA-TLX score",
+   "direction": "down",
+   "how_measured": "NASA-TLX instrument",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Additionally, PromptHive reduced cognitive load by 50% and decreased hint creation time from months to hours.",
+   "page": 2,
+   "outcome_id": "O2",
+   "measure": "Hint creation time",
+   "unit": "time",
+   "direction": "down",
+   "how_measured": "time taken to create hints",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the System Usability Scale (SUS) [5] and the XAI Trust Scale adapted from Hoffman et al. [3].",
+   "page": 2,
+   "outcome_id": "O3",
+   "measure": "Usability score",
+   "unit": "score out of 100",
+   "direction": "up",
+   "how_measured": "System Usability Scale (SUS)",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Learning gain was calculated as the difference between post-test and pre-test scores.",
+   "page": 2,
+   "outcome_id": "O4",
+   "measure": "Learning gains",
+   "unit": "difference in score",
+   "direction": "up",
+   "how_measured": "difference between post-test and pre-test scores",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Additionally, PromptHive reduced cognitive load by 50% and decreased hint creation time from months to hours.",
+   "page": 2,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Usability and Cognitive Load Study, PromptHive authoring versus Manual authoring on Cognitive load.",
+   "check": "page"
+  },
+  {
+   "quote": "Additionally, PromptHive reduced cognitive load by 50% and decreased hint creation time from months to hours.",
+   "page": 2,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Usability and Cognitive Load Study, PromptHive authoring versus Manual authoring on Hint creation time.",
+   "check": "page"
+  },
+  {
+   "quote": "PromptHive received a usability score of 89 out of 100 from subject matter experts. In comparison, prior studies report significantly lower usability scores for spreadsheet-based",
+   "page": 2,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Usability and Cognitive Load Study, PromptHive authoring versus Spreadsheet-based tools on Usability score.",
+   "check": "page"
+  },
+  {
+   "quote": "In comparison, prior studies report significantly lower usability scores for spreadsheet-based (40/100) and graphical interface-based (62/100) hint authoring tools [12].",
+   "page": 2,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Usability and Cognitive Load Study, PromptHive authoring versus Graphical interface-based tools on Usability score.",
+   "check": "page"
+  },
+  {
+   "quote": "Results showed that participants experienced statistically significant learning gains, with no statistically significant difference between the PromptHive-generated and human-authored hints.",
+   "page": 2,
+   "estimand_id": "E5",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Learning Gains Study, PromptHive-generated hints versus Manually curated hints on Learning gains.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [],
+ "horizons": []
+}

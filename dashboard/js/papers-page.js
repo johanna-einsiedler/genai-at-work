@@ -85,7 +85,7 @@ async function main() {
   });
   let t = 0;
   $("#db-q").addEventListener("input", (e) => { clearTimeout(t); t = setTimeout(() => { state.q = norm(e.target.value).trim(); render(); }, 120); });
-  for (const b of document.querySelectorAll(".db-view .seg")) b.addEventListener("click", () => { state.view = b.dataset.view; render(); });
+  for (const b of document.querySelectorAll("#experimental .db-view .seg")) b.addEventListener("click", () => { state.view = b.dataset.view; render(); });
 
   // the groups of the current view: [{ id, label, colour, studies }]
   const groupsOf = (shown) => {
@@ -119,7 +119,7 @@ async function main() {
     const nSel = FILTERS.reduce((n, { key }) => n + state.sel[key].size, 0);
     $("#db-nsel").textContent = nSel ? `(${nSel})` : "";
     $("#db-count").innerHTML = filtering ? `<strong>${shown.length}</strong> of ${papers.length} studies match` : `<strong>${papers.length}</strong> studies`;
-    for (const b of document.querySelectorAll(".db-view .seg")) { const on = b.dataset.view === state.view; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }
+    for (const b of document.querySelectorAll("#experimental .db-view .seg")) { const on = b.dataset.view === state.view; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }
 
     // the counts beside each filter option: what that option would leave, given the search and the other filters
     for (const { key } of FILTERS) {

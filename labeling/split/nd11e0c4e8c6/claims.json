@@ -1,0 +1,442 @@
+{
+ "record_id": "nd11e0c4e8c6",
+ "title": "GitHub Copilot and Developer Productivity: An Observational Dose-Response Analysis",
+ "status": "done",
+ "at": "2026-12-03 15:59",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 7233,
+  "output_tokens": 838,
+  "thinking_tokens": 6094
+ },
+ "cost": 0.09765,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   16,
+   42
+  ],
+  "text": " Does GitHub Copilot (GHCP) make engineers more productive, or do the engineers who use it more differ from those who use it less? And even within a single engineer, are GHCP-heavy weeks just busy weeks in which more of everything gets done? We study these questions using 43 weeks of data from 16,223 software engineers across Microsoft’s Cloud+AI organization. Engineer fixed effects address the first concern by comparing each engineer against themselves rather than against other engineers, eliminating timeinvariant differences in skill, role, and team. Active coding time and browser time then enter a Poisson Pseudo-Maximum Likelihood model with two-way fixed effects to address the harder, within-engineer confound: that GHCP-heavy weeks coincide with high-effort weeks. This defines our estimand as an efficiency effect: more pull requests completed at equivalent levels of coding time. Engineers are estimated to complete 40.5% more PRs in their highest GHCP usage weeks relative to their zero-usage weeks, holding measured development effort constant. The gradient is monotonic with diminishing returns at high intensity. Seven robustness and falsification tests target the remaining plausible alternative explanations (non-coding AI engagement, team-level shocks, within-week task reallocation, cross-week contamination, PR slicing into smaller units, shifts toward easier task types, and sensitivity to how the treatment is operationalized). Under an explicitly stated conditionalindependence assumption, the within-engineer design estimates a tool-specific efficiency effect that is consistent with all seven robustness tests."
+ },
+ "intro": {
+  "lines": [
+   43,
+   132
+  ],
+  "pages": [
+   1,
+   2
+  ],
+  "how": "heading: 2 Methodology",
+  "chars": 4810
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Does GitHub Copilot (GHCP) make engineers more productive, or do the engineers who use it more differ from those who use it less?",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "And even within a single engineer, are GHCP-heavy weeks just busy weeks in which more of everything gets done?",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "We study these questions using 43 weeks of data from 16,223 software engineers across Microsoft’s Cloud+AI organization.",
+   "kind": "method",
+   "numbers": [
+    "43",
+    "16,223"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Engineer fixed effects address the first concern by comparing each engineer against themselves rather than against other engineers, eliminating timeinvariant differences in skill, role, and team.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "Active coding time and browser time then enter a Poisson Pseudo-Maximum Likelihood model with two-way fixed effects to address the harder, within-engineer confound: that GHCP-heavy weeks coincide with high-effort weeks.",
+   "kind": "method",
+   "numbers": [
+    "two"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "This defines our estimand as an efficiency effect: more pull requests completed at equivalent levels of coding time.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "Engineers are estimated to complete 40.5% more PRs in their highest GHCP usage weeks relative to their zero-usage weeks, holding measured development effort constant.",
+   "kind": "result",
+   "numbers": [
+    "40.5%",
+    "zero"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "The introduction does not restate the paper's quantitative findings.",
+   "estimate_ids": [
+    "est_E3_main"
+   ],
+   "coverage": "exact",
+   "why": "40.5% in est_E3_main",
+   "number_checks": [
+    {
+     "number": "40.5%",
+     "value": 40.5,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E3_main",
+     "field": "effect_reported"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "1/1",
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "The gradient is monotonic with diminishing returns at high intensity.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_E1_main",
+    "est_E2_main",
+    "est_E3_main"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "Seven robustness and falsification tests target the remaining plausible alternative explanations (non-coding AI engagement, team-level shocks, within-week task reallocation, cross-week contamination, PR slicing into smaller units, shifts toward easier task types, and sensitivity to how the treatment is operationalized).",
+   "kind": "method",
+   "numbers": [
+    "Seven"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A10",
+   "page": 1,
+   "text": "Under an explicitly stated conditionalindependence assumption, the within-engineer design estimates a tool-specific efficiency effect that is consistent with all seven robustness tests.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "Excluded 'seven' as it is the count of tests, not a quantity of the finding itself.",
+   "estimate_ids": [
+    "est_E6_robust",
+    "est_E9_robust",
+    "est_E28_robust",
+    "est_E29_robust",
+    "est_E30_robust",
+    "est_E34_robust",
+    "est_E35_robust",
+    "est_E36_robust"
+   ],
+   "coverage": "partial",
+   "why": "a qualitative statement about the consistency of seven robustness tests; the record provides estimates for several robustness checks (placebo, breadth, subsets) but does not enumerate seven tests or summarize their overall consistency",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "CCS Concepts •Software and its engineering → Software development process management;•Applied computing → Enterprise computing."
+  },
+  {
+   "id": "I2",
+   "page": 1,
+   "text": "Keywords developer productivity, GitHub Copilot, LLM coding assistants, causal inference, dose-response, fixed effects, PPML 1 Introduction & Motivation Measuring the productivity impact of LLM coding assistants is deceptively difficult."
+  },
+  {
+   "id": "I3",
+   "page": 1,
+   "text": "A growing empirical literature examines how Copilot affects developer work, including controlled experiments by Peng et al. [6], quasi-experiments on task allocation by Hoffmann et al. [4], and randomized field experiments by Cui et al. [2] reporting productivity gains."
+  },
+  {
+   "id": "I4",
+   "page": 1,
+   "text": "Extending these findings from initial adoption to the steady-state productivity of a ubiquitous tool requires a new methodology."
+  },
+  {
+   "id": "I5",
+   "page": 1,
+   "text": "Why not an A/B test?The gold standard for causal inference is not feasible here."
+  },
+  {
+   "id": "I6",
+   "page": 1,
+   "text": "GHCP is already widely deployed, and removing an established tool from a random subset of engineers raises practical and ethical concerns."
+  },
+  {
+   "id": "I7",
+   "page": 1,
+   "text": "This would disrupt workflows, drive engineers to an alternative, and measure the cost of losing a tool rather than the benefit of having one."
+  },
+  {
+   "id": "I8",
+   "page": 1,
+   "text": "One could A/B test an incremental GHCP feature (e.g., a new model version), but that only measures the marginal improvement, not the overall productivity impact of GHCP."
+  },
+  {
+   "id": "I9",
+   "page": 1,
+   "text": "1.1 Two Layers of Confounding The motivating question hides two distinct confounds, and our design addresses them in two stages."
+  },
+  {
+   "id": "I10",
+   "page": 1,
+   "text": "Between-engineer selection.The engineers who use GHCP more may differ systematically from those who use it less—more skilled, on different teams, working on PR-friendly task mixes, or simply more receptive to new tools."
+  },
+  {
+   "id": "I11",
+   "page": 1,
+   "text": "Any cross-sectional comparison conflates these differences with the tool’s effect."
+  },
+  {
+   "id": "I12",
+   "page": 1,
+   "text": "Within-engineer, time-varying confounding.Even for a fixed engineer, the weeks in which they use GHCP heavily may not be comparable to the weeks in which they use it lightly."
+  },
+  {
+   "id": "I13",
+   "page": 1,
+   "text": "A heads-down crunch week, a large feature landing, or a productive stretch could plausibly raise both GHCP usage and PR output for reasons unrelated to the tool’s marginal contribution."
+  },
+  {
+   "id": "I14",
+   "page": 1,
+   "text": "1.2 Approach: Within-Engineer Dose-Response This analysis exploits within-engineer, week-to-week variation in GHCP usage intensity to address both layers."
+  },
+  {
+   "id": "I15",
+   "page": 1,
+   "text": "Engineer fixed effects fully absorb the time-invariant between-engineer selection problem."
+  },
+  {
+   "id": "I16",
+   "page": 1,
+   "text": "We compare each engineer against themselves, not against other engineers, so any time-invariant difference in ability, role, team, or task allocation is differenced out."
+  },
+  {
+   "id": "I17",
+   "page": 1,
+   "text": "Active coding time and browser time then address the harder within-engineer confound by holding measured development effort constant in the same week."
+  },
+  {
+   "id": "I18",
+   "page": 1,
+   "text": "Week fixed effects absorb shocks shared across the population."
+  },
+  {
+   "id": "I19",
+   "page": 1,
+   "text": "Assumption 1 (Conditional independence).Conditional on engineer fixed effects, week fixed effects, coding time, and browser time, an engineer’s GHCP usage intensity is not systematically driven by the same unobserved factors that independently determine their PR output that week."
+  },
+  {
+   "id": "I20",
+   "page": 1,
+   "text": "Like any non-experimental identification, this assumption cannot be tested directly."
+  },
+  {
+   "id": "I21",
+   "page": 1,
+   "text": "Section 4 probes its plausibility through a seven-test falsification battery, and Section 5 characterizes the threats it cannot rule out. arXiv:2606.00438v1 [cs.SE] 30 May 2026"
+  },
+  {
+   "id": "I22",
+   "page": 2,
+   "text": "1.3 Causal Inference Context Pearl’s “Ladder of Causation” distinguishes three levels of causal reasoning, each requiring progressively stronger evidence [5]."
+  },
+  {
+   "id": "I23",
+   "page": 2,
+   "text": "(1) Association:observing that GHCP users complete more PRs."
+  },
+  {
+   "id": "I24",
+   "page": 2,
+   "text": "(2) Intervention:what would happen if wemadean engineer use GHCP more?"
+  },
+  {
+   "id": "I25",
+   "page": 2,
+   "text": "Only a randomized experiment answers this directly."
+  },
+  {
+   "id": "I26",
+   "page": 2,
+   "text": "(3) Counterfactual:whatwould havehappened to this specific engineer in this specific week had they not used GHCP?"
+  },
+  {
+   "id": "I27",
+   "page": 2,
+   "text": "A randomized A/B test would place us on rung 2."
+  },
+  {
+   "id": "I28",
+   "page": 2,
+   "text": "That is not feasible here for the reasons described above."
+  },
+  {
+   "id": "I29",
+   "page": 2,
+   "text": "We therefore operate on rung 1, but with design choices that narrow the gap toward rung 2: • Within-engineer comparison.Engineer fixed effects eliminate all time-invariant confounds (ability, experience, team, role, coding style)."
+  },
+  {
+   "id": "I30",
+   "page": 2,
+   "text": "We compare thesame personacross weeks, not different people. • Calendar fixed effects.Week fixed effects absorb timevarying shocks that are common to the population (deadlines, holidays, reorgs). • Effort controls as estimand choice.Coding time and browser time enter the model as controls, which defines the estimand as anefficiencyeffect: the association between GHCP usage and PR output, holding measured development effort constant."
+  },
+  {
+   "id": "I31",
+   "page": 2,
+   "text": "If GHCP reduces the time needed to complete a task, that channel is absorbed by the controls, making our estimates conservative (see Section 2.4). • Falsification battery.Sections 4.1–4.7 systematically test whether the remaining time-varying confounds can explain the gradient."
+  }
+ ],
+ "estimates_claimed": {
+  "est_E3_main": [
+   "A7",
+   "A8"
+  ],
+  "est_E1_main": [
+   "A8"
+  ],
+  "est_E2_main": [
+   "A8"
+  ],
+  "est_E6_robust": [
+   "A10"
+  ],
+  "est_E9_robust": [
+   "A10"
+  ],
+  "est_E28_robust": [
+   "A10"
+  ],
+  "est_E29_robust": [
+   "A10"
+  ],
+  "est_E30_robust": [
+   "A10"
+  ],
+  "est_E34_robust": [
+   "A10"
+  ],
+  "est_E35_robust": [
+   "A10"
+  ],
+  "est_E36_robust": [
+   "A10"
+  ]
+ },
+ "main_unclaimed": [],
+ "counts": {
+  "sentences": 10,
+  "results": 3,
+  "with_number": 1,
+  "without_number": 2,
+  "intro_gives_number": 0,
+  "restated": 0,
+  "exact": 1,
+  "consistent": 1,
+  "partial": 1,
+  "none": 0,
+  "numbers_stated": 1,
+  "numbers_found": 1
+ }
+}

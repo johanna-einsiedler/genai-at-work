@@ -1,0 +1,3756 @@
+{
+ "record_id": "nd311fab396a",
+ "title": "Investigating the Relative Impact of Generative AI vs. Humans on Voluntary Knowledge Contributions",
+ "status": "done",
+ "mode": "split",
+ "model": "gemini-3.1-pro-preview",
+ "prompt_hash": "db533ee319",
+ "run": "r2",
+ "schema_hash": "2a02427da9",
+ "extracted_at": "2026-12-03 05:44",
+ "rescored": false,
+ "abstract_withheld": true,
+ "n_tasks": 1,
+ "n_arms": 2,
+ "n_results": 30,
+ "quotes_total": 93,
+ "quotes_failed": 0,
+ "issues_fail": 0,
+ "issues_warn": 92,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 25,
+  "referenced": 4,
+  "ratio": 0.16
+ },
+ "unmatched_reasons": {},
+ "usage": {
+  "input_tokens": 33200,
+  "output_tokens": 3124,
+  "thinking_tokens": 6557
+ },
+ "record": {
+  "study": {
+   "scale": {
+    "value": "micro",
+    "quote": "we are interested in investigating the relative impact of GAI vs. humans on voluntary knowledge contribution",
+    "page": 4,
+    "_check": "page"
+   },
+   "research_design": {
+    "value": "observational",
+    "quote": "we use OpenAI GPT-2 Output Detector to identify the responses using GAI-ChatGPT",
+    "page": 3,
+    "proposed": null,
+    "_check": "page"
+   },
+   "identification_strategy": {
+    "value": "matching",
+    "quote": "To address the potential selection to use GAI for a particular answer, we conduct propensity score matching (PSM) and coarse exact matching (CEM) to mitigate the potential biases",
+    "page": 4,
+    "proposed": null,
+    "_check": "page"
+   },
+   "experimental_design": {
+    "value": "within_person",
+    "quote": "controlling for answer-level and answer-generator-level fixed effects.",
+    "page": 4,
+    "_check": "page"
+   },
+   "unit_of_analysis": {
+    "value": "other",
+    "quote": "The unit of analysis of this study is an answer level.",
+    "page": 4,
+    "proposed": "answer",
+    "_check": "page"
+   },
+   "data_source": {
+    "value": [
+     "online_platform_data"
+    ],
+    "quote": "we collected data from the SO platform during the period from the launch of ChatGPT on November 30, 2022",
+    "page": 3,
+    "proposed": null,
+    "_check": "page"
+   },
+   "period_start_year": {
+    "value": 2022,
+    "quote": "from the launch of ChatGPT on November 30, 2022, until December 4, 2022",
+    "page": 3,
+    "_check": "page"
+   },
+   "period_start_month": 11,
+   "period_end_year": {
+    "value": 2022,
+    "quote": "until December 4, 2022",
+    "page": 3,
+    "_check": "page"
+   },
+   "period_end_month": 12,
+   "sample_size": {
+    "value": 14534,
+    "quote": "The collected dataset contains 17,916 questions and 60,668 answers from 14,534 users.",
+    "page": 3,
+    "_check": "page"
+   },
+   "preregistered": {
+    "value": "not_stated",
+    "quote": "The collected dataset contains 17,916 questions and 60,668 answers from 14,534 users.",
+    "page": 3,
+    "_check": "page"
+   },
+   "preregistration_id": {
+    "value": null,
+    "quote": "",
+    "page": 1
+   },
+   "also_reported_in": {
+    "value": null,
+    "quote": "",
+    "page": 1
+   },
+   "incentivized": {
+    "value": "no",
+    "quote": "Voluntary knowledge contribution on Q&A platforms",
+    "page": 1,
+    "_check": "page"
+   },
+   "focus_topic": {
+    "value": "substitute_complement",
+    "quote": "we do not know if GAI can contribute as well as humans to Q&A platforms.",
+    "page": 1,
+    "proposed": null,
+    "_check": "page"
+   },
+   "focus_topic_secondary": {
+    "value": [],
+    "quote": "",
+    "page": 1,
+    "proposed": null
+   },
+   "focus_dimension": {
+    "value": [
+     "supply"
+    ],
+    "quote": "investigating the relative impact of GAI vs. humans on voluntary knowledge contribution",
+    "page": 4,
+    "_check": "page"
+   },
+   "study_notes": "The paper uses propensity score and coarsened exact matching combined with user fixed effects to examine observational use of GAI on Stack Overflow.",
+   "confidence": {
+    "design": {
+     "level": "high",
+     "notes": "Clear descriptions of the data sources, design, and empirical methods."
+    }
+   }
+  },
+  "tasks": [
+   {
+    "task_id": "T1",
+    "task_name": "Voluntary knowledge contribution on Stack Overflow",
+    "task_label": {
+     "value": "analytical_problem_solving",
+     "quote": "SO is a question-and-answer (Q&A) platform for developers",
+     "page": 3,
+     "proposed": null,
+     "_check": "page"
+    },
+    "soc_major_group": {
+     "value": "15",
+     "quote": "SO is a question-and-answer (Q&A) platform for developers",
+     "page": 3,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "open_ended",
+     "quote": "we measure the quality from two dimensions: the community acceptance of the answer (answer score) and the textual quality of the answer.",
+     "page": 3,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "SO is a question-and-answer (Q&A) platform for developers that was launched in 2008.",
+     "page": 3,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "Participants needed to possess domain-specific technical knowledge relevant to software development in order to understand and answer technical queries.",
+     "quote": "SO is a question-and-answer (Q&A) platform for developers",
+     "page": 3,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "The goal is to provide a helpful and correct technical answer to a posted question. The path involves understanding the problem, formulating a solution, and writing out the response.",
+     "quote": "registered users can voluntarily ask and answer questions on the platform",
+     "page": 3,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "The task consists of independent Q&A interactions. Feedback is received after posting via community upvotes or comments.",
+     "quote": "We measure community acceptance using the number of upvotes received for the answer",
+     "page": 3,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "Users may need to consult external technical documentation, use coding environments to test solutions, or rely on their own expertise.",
+     "quote": "answer questions about SO within the developer community",
+     "page": 3,
+     "_check": "page"
+    },
+    "task_notes": "The task is generating answers to posted technical questions on the Stack Overflow platform.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Task correctly identified."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Task domain properties derived from description of SO platform use."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "O1",
+      "outcome_name": "Community acceptance (answer score)",
+      "how_measured": "measured using the number of upvotes received for the answer",
+      "outcome_unit": "upvotes",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "rating",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O2",
+      "outcome_name": "Answer length",
+      "how_measured": "counted as the number of words of the answer",
+      "outcome_unit": "words",
+      "outcome_direction": "neutral",
+      "outcome_type": "performance",
+      "outcome_finding": "other",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O3",
+      "outcome_name": "Answer readability (Gunning-fog)",
+      "how_measured": "measured using the gunning-fog measure, indicating years of formal education needed to understand it",
+      "outcome_unit": "years of formal education",
+      "outcome_direction": "neutral",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O4",
+      "outcome_name": "Answer sentiment",
+      "how_measured": "computed using Python NLTK and lexicon to indicate positive or negative tones",
+      "outcome_unit": "sentiment score",
+      "outcome_direction": "neutral",
+      "outcome_type": "performance",
+      "outcome_finding": "other",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O5",
+      "outcome_name": "Answer subjectivity",
+      "how_measured": "computed using Python TextBlob to indicate whether the content is subjective or objective",
+      "outcome_unit": "subjectivity score",
+      "outcome_direction": "neutral",
+      "outcome_type": "performance",
+      "outcome_finding": "other",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "arm_label": "Human users",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_concurrent",
+       "quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "responses to the same questions not generated by GAI as human responses",
+       "quote": "responses to the same questions not generated by GAI as human responses (control group).",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "SO is a question-and-answer (Q&A) platform for developers",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "SO is a question-and-answer (Q&A) platform for developers",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "we collected data from the SO platform during the period from the launch of ChatGPT on November 30, 2022, until December 4, 2022",
+       "page": 3,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "we collected data from the SO platform",
+       "page": 3,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Answers to the same questions not generated by GAI as human responses",
+       "quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_notes": "The number of unique users contributing to this arm is not explicitly parsed out from the total 14,534 users.",
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 3
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "responses to the same questions not generated by GAI as human responses (control group).",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 3
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 3
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 3
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Clear description of the human benchmark arm."
+       }
+      }
+     },
+     {
+      "arm_id": "T1",
+      "arm_label": "GAI (ChatGPT)",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "In this study , we use OpenAI GPT -2 Output Detector to identify the responses using GAI -ChatGPT because the text on SO is usually short",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "ChatGPT-generated responses as GAI responses",
+       "quote": "We identify ChatGPT-generated responses as GAI responses (treatment group)",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "SO is a question-and-answer (Q&A) platform for developers",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "SO is a question-and-answer (Q&A) platform for developers",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "we collected data from the SO platform during the period from the launch of ChatGPT on November 30, 2022, until December 4, 2022",
+       "page": 3,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "we collected data from the SO platform",
+       "page": 3,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 16715,
+       "quote": "Using our strategy to identify answers generated by GAI, we find that th ere are 16,715 answers generated by GAI for 3,791 questions.",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Responses identified as generated by GAI (ChatGPT) using the OpenAI GPT-2 Output Detector",
+       "quote": "In this study , we use OpenAI GPT -2 Output Detector to identify the responses using GAI -ChatGPT because the text on SO is usually short",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_notes": "The dataset identifies instances of optional ChatGPT use by users submitting answers.",
+      "ai_model": {
+       "value": "ChatGPT",
+       "quote": "We identify ChatGPT-generated responses as GAI responses (treatment group)",
+       "page": 3,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "open_ended_assistance",
+       "quote": "many SO users have used it to answer questions.",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "optional",
+       "quote": "many SO users have used it to answer questions.",
+       "page": 3,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "many SO users have used it to answer questions.",
+       "page": 3,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "observed_usage",
+       "quote": "we use OpenAI GPT-2 Output Detector to identify the responses using GAI-ChatGPT",
+       "page": 3,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Details well documented."
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Community acceptance (answer score)",
+      "measure_unit": "upvotes",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 3, col (1) score, row GAI",
+      "outcome": "O1",
+      "estimate": "E1_main",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E1_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Community acceptance (answer score)",
+      "measure_unit": "upvotes",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 3, col (1) score, row GAI",
+      "outcome": "O1",
+      "estimate": "E1_main",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "association",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": 40023,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.02**",
+      "effect_value": -0.02,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "upvotes",
+      "se": 0.01,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "**",
+      "is_main": true,
+      "_cell_as_printed": "-0.02**",
+      "_se_cell_as_printed": "(0.01)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Fixed effects regression — Main specification in Table 3.",
+      "stats_quote": "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+      "stats_page": 5,
+      "effect_quote": "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+      "effect_page": 5,
+      "estimate_id": "E1_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Community acceptance (answer score)",
+      "measure_unit": "upvotes",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 4, col (1) score, row GAI",
+      "outcome": "O1",
+      "estimate": "E1_psm",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "association",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": 33430,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.02**",
+      "effect_value": -0.02,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "upvotes",
+      "se": 0.01,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "**",
+      "is_main": false,
+      "_cell_as_printed": "-0.02**",
+      "_se_cell_as_printed": "(0.01)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "robustness: Propensity score matching",
+      "stats_quote": "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+      "stats_page": 6,
+      "effect_quote": "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+      "effect_page": 6,
+      "estimate_id": "E1_psm",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Community acceptance (answer score)",
+      "measure_unit": "upvotes",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 5, col (1) score, row GAI",
+      "outcome": "O1",
+      "estimate": "E1_cem",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 5"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "association",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": 39992,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.03***",
+      "effect_value": -0.03,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "upvotes",
+      "se": 0.01,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": false,
+      "_cell_as_printed": "-0.03***",
+      "_se_cell_as_printed": "(0.01)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "robustness: Coarsened exact matching",
+      "stats_quote": "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+      "stats_page": 6,
+      "effect_quote": "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+      "effect_page": 6,
+      "estimate_id": "E1_cem",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Answer length",
+      "measure_unit": "words",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "content length"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "word count"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 3, col (2) Lengt h, row GAI",
+      "outcome": "O2",
+      "estimate": "E2_main",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E2_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Answer length",
+      "measure_unit": "words",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "content length"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "word count"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 3, col (2) Lengt h, row GAI",
+      "outcome": "O2",
+      "estimate": "E2_main",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "association",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": 40023,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-7.30***",
+      "effect_value": -7.3,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "words",
+      "se": 0.31,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": true,
+      "_cell_as_printed": "-7.30***",
+      "_se_cell_as_printed": "(0.31)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Fixed effects regression — Main specification in Table 3.",
+      "stats_quote": "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+      "stats_page": 5,
+      "effect_quote": "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+      "effect_page": 5,
+      "estimate_id": "E2_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Answer length",
+      "measure_unit": "words",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "content length"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "word count"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 4, col (2) Lengt h, row GAI",
+      "outcome": "O2",
+      "estimate": "E2_psm",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "association",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": 33430,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-7.32***",
+      "effect_value": -7.32,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "words",
+      "se": 0.24,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": false,
+      "_cell_as_printed": "-7.32***",
+      "_se_cell_as_printed": "(0.24)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "robustness: Propensity score matching",
+      "stats_quote": "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+      "stats_page": 6,
+      "effect_quote": "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+      "effect_page": 6,
+      "estimate_id": "E2_psm",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Answer length",
+      "measure_unit": "words",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "content length"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "word count"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 5, col (2) Lengt h, row GAI",
+      "outcome": "O2",
+      "estimate": "E2_cem",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 5"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "association",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": 39992,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-8.00***",
+      "effect_value": -8.0,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "words",
+      "se": 0.22,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": false,
+      "_cell_as_printed": "-8.00***",
+      "_se_cell_as_printed": "(0.22)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "robustness: Coarsened exact matching",
+      "stats_quote": "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+      "stats_page": 6,
+      "effect_quote": "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+      "effect_page": 6,
+      "estimate_id": "E2_cem",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Answer readability (Gunning-fog)",
+      "measure_unit": "years of formal education",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "index"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 3, col (3) GF, row GAI",
+      "outcome": "O3",
+      "estimate": "E3_main",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E3_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Answer readability (Gunning-fog)",
+      "measure_unit": "years of formal education",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "index"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 3, col (3) GF, row GAI",
+      "outcome": "O3",
+      "estimate": "E3_main",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "association",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": 40023,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.78***",
+      "effect_value": -0.78,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "years of formal education",
+      "se": 0.12,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": true,
+      "_cell_as_printed": "-0.78***",
+      "_se_cell_as_printed": "(0.12)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Fixed effects regression — Main specification in Table 3.",
+      "stats_quote": "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+      "stats_page": 5,
+      "effect_quote": "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+      "effect_page": 5,
+      "estimate_id": "E3_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Answer readability (Gunning-fog)",
+      "measure_unit": "years of formal education",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "index"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 4, col (3) GF, row GAI",
+      "outcome": "O3",
+      "estimate": "E3_psm",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "association",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": 33430,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.78***",
+      "effect_value": -0.78,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "years of formal education",
+      "se": 0.09,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": false,
+      "_cell_as_printed": "-0.78***",
+      "_se_cell_as_printed": "(0.09)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "robustness: Propensity score matching",
+      "stats_quote": "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+      "stats_page": 6,
+      "effect_quote": "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+      "effect_page": 6,
+      "estimate_id": "E3_psm",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Answer readability (Gunning-fog)",
+      "measure_unit": "years of formal education",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "index"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 5, col (3) GF, row GAI",
+      "outcome": "O3",
+      "estimate": "E3_cem",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 5"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "association",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": 39992,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.84***",
+      "effect_value": -0.84,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "years of formal education",
+      "se": 0.09,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": false,
+      "_cell_as_printed": "-0.84***",
+      "_se_cell_as_printed": "(0.09)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "robustness: Coarsened exact matching",
+      "stats_quote": "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+      "stats_page": 6,
+      "effect_quote": "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+      "effect_page": 6,
+      "estimate_id": "E3_cem",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Answer sentiment",
+      "measure_unit": "sentiment score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "sentiment"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "sentiment score"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 3, col (4) Sentim ent, row GAI",
+      "outcome": "O4",
+      "estimate": "E4_main",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E4_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Answer sentiment",
+      "measure_unit": "sentiment score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "sentiment"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "sentiment score"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 3, col (4) Sentim ent, row GAI",
+      "outcome": "O4",
+      "estimate": "E4_main",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "association",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": 40023,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.003+",
+      "effect_value": 0.003,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "sentiment score",
+      "se": 0,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "+",
+      "is_main": true,
+      "_cell_as_printed": "0.003+",
+      "_se_cell_as_printed": "(0.00)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Fixed effects regression — Main specification in Table 3.",
+      "stats_quote": "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+      "stats_page": 5,
+      "effect_quote": "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+      "effect_page": 5,
+      "estimate_id": "E4_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Answer sentiment",
+      "measure_unit": "sentiment score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "sentiment"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "sentiment score"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 4, col (4) Sentim ent, row GAI",
+      "outcome": "O4",
+      "estimate": "E4_psm",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "association",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": 33430,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.004**",
+      "effect_value": 0.004,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "sentiment score",
+      "se": 0,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "**",
+      "is_main": false,
+      "_cell_as_printed": "0.004**",
+      "_se_cell_as_printed": "(0.00)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "robustness: Propensity score matching",
+      "stats_quote": "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+      "stats_page": 6,
+      "effect_quote": "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+      "effect_page": 6,
+      "estimate_id": "E4_psm",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Answer sentiment",
+      "measure_unit": "sentiment score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "sentiment"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "sentiment score"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 5, col (4) Sentim ent, row GAI",
+      "outcome": "O4",
+      "estimate": "E4_cem",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 5"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "association",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": 39992,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.003*",
+      "effect_value": 0.003,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "sentiment score",
+      "se": 0,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": false,
+      "_cell_as_printed": "0.003*",
+      "_se_cell_as_printed": "(0.00)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "robustness: Coarsened exact matching",
+      "stats_quote": "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+      "stats_page": 6,
+      "effect_quote": "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+      "effect_page": 6,
+      "estimate_id": "E4_cem",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Answer subjectivity",
+      "measure_unit": "subjectivity score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "subjectivity"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "subjectivity score"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 3, col (5) Subjecti vity, row GAI",
+      "outcome": "O5",
+      "estimate": "E5_main",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E5_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Answer subjectivity",
+      "measure_unit": "subjectivity score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "subjectivity"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "subjectivity score"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 3, col (5) Subjecti vity, row GAI",
+      "outcome": "O5",
+      "estimate": "E5_main",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "association",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": 40023,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.03***",
+      "effect_value": -0.03,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "subjectivity score",
+      "se": 0,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": true,
+      "_cell_as_printed": "-0.03***",
+      "_se_cell_as_printed": "(0.00)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Fixed effects regression — Main specification in Table 3.",
+      "stats_quote": "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+      "stats_page": 5,
+      "effect_quote": "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+      "effect_page": 5,
+      "estimate_id": "E5_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Answer subjectivity",
+      "measure_unit": "subjectivity score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "subjectivity"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "subjectivity score"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 4, col (5) Subjecti vity, row GAI",
+      "outcome": "O5",
+      "estimate": "E5_psm",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "association",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": 33430,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.02***",
+      "effect_value": -0.02,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "subjectivity score",
+      "se": 0,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": false,
+      "_cell_as_printed": "-0.02***",
+      "_se_cell_as_printed": "(0.00)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "robustness: Propensity score matching",
+      "stats_quote": "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+      "stats_page": 6,
+      "effect_quote": "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+      "effect_page": 6,
+      "estimate_id": "E5_psm",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Answer subjectivity",
+      "measure_unit": "subjectivity score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "subjectivity"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "subjectivity score"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 5, col (5) Subjecti vity, row GAI",
+      "outcome": "O5",
+      "estimate": "E5_cem",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table 5"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "association",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": 39992,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.04***",
+      "effect_value": -0.04,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "subjectivity score",
+      "se": 0,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "***",
+      "is_main": false,
+      "_cell_as_printed": "-0.04***",
+      "_se_cell_as_printed": "(0.00)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "robustness: Coarsened exact matching",
+      "stats_quote": "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+      "stats_page": 6,
+      "effect_quote": "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+      "effect_page": 6,
+      "estimate_id": "E5_cem",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Community acceptance (answer score)",
+      "measure_unit": "upvotes",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "higher vs lower community reputation",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 6, col (1) score, row GAI × Reputatio n_std",
+      "outcome": "O1",
+      "estimate": "E6_main",
+      "estimand_id": "E6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 6"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E6_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Community acceptance (answer score)",
+      "measure_unit": "upvotes",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "higher vs lower community reputation",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 6, col (1) score, row GAI × Reputatio n_std",
+      "outcome": "O1",
+      "estimate": "E6_main",
+      "estimand_id": "E6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 6"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": 40023,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.02*",
+      "effect_value": -0.02,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "upvotes",
+      "se": 0.01,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "_cell_as_printed": "-0.02*",
+      "_se_cell_as_printed": "(0.01)",
+      "_placement_quote": "Estimation Results of Interaction Effect of Users' Community Reputation.",
+      "_placement_page": 7,
+      "result_notes": "main: Fixed effects regression with reputation interaction — Main interaction results, Table 6. — regressor: interaction — sign unverified: the sentence that states it says the opposite",
+      "stats_quote": "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002** | Specifically, if human users have one standard deviation higher reputation, the relative impact of generativ e AI vs. human on a nswer score and length is enhanced by 0.0223 and 0.0559 , respectively.",
+      "stats_page": 8,
+      "effect_quote": "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002** | Specifically, if human users have one standard deviation higher reputation, the relative impact of generativ e AI vs. human on a nswer score and length is enhanced by 0.0223 and 0.0559 , respectively.",
+      "effect_page": 7,
+      "estimate_id": "E6_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002**",
+        7
+       ],
+       [
+        "Specifically, if human users have one standard deviation higher reputation, the relative impact of generativ e AI vs. human on a nswer score and length is enhanced by 0.0223 and 0.0559 , respectively.",
+        8
+       ]
+      ]
+     },
+     {
+      "measure": "Answer length",
+      "measure_unit": "words",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "content length"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "word count"
+      },
+      "direction": "neutral",
+      "subgroup": "higher vs lower community reputation",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 6, col (2) Lengt h, row GAI × Reputatio n_std",
+      "outcome": "O2",
+      "estimate": "E7_main",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 6"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E7_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Answer length",
+      "measure_unit": "words",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "content length"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "word count"
+      },
+      "direction": "neutral",
+      "subgroup": "higher vs lower community reputation",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 6, col (2) Lengt h, row GAI × Reputatio n_std",
+      "outcome": "O2",
+      "estimate": "E7_main",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 6"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": 40023,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.62*",
+      "effect_value": -0.62,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "words",
+      "se": 0.25,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "_cell_as_printed": "-0.62*",
+      "_se_cell_as_printed": "(0.25)",
+      "_placement_quote": "Estimation Results of Interaction Effect of Users' Community Reputation.",
+      "_placement_page": 7,
+      "result_notes": "main: Fixed effects regression with reputation interaction — Main interaction results, Table 6. — regressor: interaction — sign unverified: the sentence that states it says the opposite",
+      "stats_quote": "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002** | Specifically, if human users have one standard deviation higher reputation, the relative impact of generativ e AI vs. human on a nswer score and length is enhanced by 0.0223 and 0.0559 , respectively.",
+      "stats_page": 8,
+      "effect_quote": "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002** | Specifically, if human users have one standard deviation higher reputation, the relative impact of generativ e AI vs. human on a nswer score and length is enhanced by 0.0223 and 0.0559 , respectively.",
+      "effect_page": 7,
+      "estimate_id": "E7_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002**",
+        7
+       ],
+       [
+        "Specifically, if human users have one standard deviation higher reputation, the relative impact of generativ e AI vs. human on a nswer score and length is enhanced by 0.0223 and 0.0559 , respectively.",
+        8
+       ]
+      ]
+     },
+     {
+      "measure": "Answer readability (Gunning-fog)",
+      "measure_unit": "years of formal education",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "index"
+      },
+      "direction": "neutral",
+      "subgroup": "higher vs lower community reputation",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 6, col (3) GF, row GAI × Reputatio n_std",
+      "outcome": "O3",
+      "estimate": "E8_main",
+      "estimand_id": "E8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 6"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E8_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Answer readability (Gunning-fog)",
+      "measure_unit": "years of formal education",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "index"
+      },
+      "direction": "neutral",
+      "subgroup": "higher vs lower community reputation",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 6, col (3) GF, row GAI × Reputatio n_std",
+      "outcome": "O3",
+      "estimate": "E8_main",
+      "estimand_id": "E8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 6"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": 40023,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.16",
+      "effect_value": 0.16,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "years of formal education",
+      "se": 0.11,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "0.16",
+      "_se_cell_as_printed": "(0.11)",
+      "_placement_quote": "Estimation Results of Interaction Effect of Users' Community Reputation.",
+      "_placement_page": 7,
+      "result_notes": "main: Fixed effects regression with reputation interaction — Main interaction results, Table 6. — regressor: interaction",
+      "stats_quote": "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002**",
+      "stats_page": 7,
+      "effect_quote": "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002**",
+      "effect_page": 7,
+      "estimate_id": "E8_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002**",
+        7
+       ]
+      ]
+     },
+     {
+      "measure": "Answer sentiment",
+      "measure_unit": "sentiment score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "sentiment"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "sentiment score"
+      },
+      "direction": "neutral",
+      "subgroup": "higher vs lower community reputation",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 6, col (4) Senti ment, row GAI × Reputatio n_std",
+      "outcome": "O4",
+      "estimate": "E9_main",
+      "estimand_id": "E9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 6"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E9_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Answer sentiment",
+      "measure_unit": "sentiment score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "sentiment"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "sentiment score"
+      },
+      "direction": "neutral",
+      "subgroup": "higher vs lower community reputation",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 6, col (4) Senti ment, row GAI × Reputatio n_std",
+      "outcome": "O4",
+      "estimate": "E9_main",
+      "estimand_id": "E9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 6"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": 40023,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "-0.06+",
+      "effect_value": -0.06,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "sentiment score",
+      "se": 0.03,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "+",
+      "is_main": true,
+      "_cell_as_printed": "-0.06+",
+      "_se_cell_as_printed": "(0.03)",
+      "_placement_quote": "Estimation Results of Interaction Effect of Users' Community Reputation.",
+      "_placement_page": 7,
+      "result_notes": "main: Fixed effects regression with reputation interaction — Main interaction results, Table 6. — regressor: interaction — sign unverified: the sentence that states it says the opposite",
+      "stats_quote": "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002** | Specifica lly, if users have one standar d deviation higher reputation, the relative impact of generative AI vs. human on answer sentiment and subjectivity is weakened by 0.0559 and 0.00274 , respectively.",
+      "stats_page": 7,
+      "effect_quote": "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002** | Specifica lly, if users have one standar d deviation higher reputation, the relative impact of generative AI vs. human on answer sentiment and subjectivity is weakened by 0.0559 and 0.00274 , respectively.",
+      "effect_page": 7,
+      "estimate_id": "E9_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002**",
+        7
+       ],
+       [
+        "Specifica lly, if users have one standar d deviation higher reputation, the relative impact of generative AI vs. human on answer sentiment and subjectivity is weakened by 0.0559 and 0.00274 , respectively.",
+        8
+       ]
+      ]
+     },
+     {
+      "measure": "Answer subjectivity",
+      "measure_unit": "subjectivity score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "subjectivity"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "subjectivity score"
+      },
+      "direction": "neutral",
+      "subgroup": "higher vs lower community reputation",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 6, col (5) Subject ivity, row GAI × Reputatio n_std",
+      "outcome": "O5",
+      "estimate": "E10_main",
+      "estimand_id": "E10",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 6"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E10_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Answer subjectivity",
+      "measure_unit": "subjectivity score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "subjectivity"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "subjectivity score"
+      },
+      "direction": "neutral",
+      "subgroup": "higher vs lower community reputation",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "user",
+      "estimated": false,
+      "source": "Table 6, col (5) Subject ivity, row GAI × Reputatio n_std",
+      "outcome": "O5",
+      "estimate": "E10_main",
+      "estimand_id": "E10",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 6"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": 40023,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.002**",
+      "effect_value": 0.002,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "subjectivity score",
+      "se": 0,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "**",
+      "is_main": true,
+      "_cell_as_printed": "0.002**",
+      "_se_cell_as_printed": "(0.00)",
+      "_placement_quote": "Estimation Results of Interaction Effect of Users' Community Reputation.",
+      "_placement_page": 7,
+      "result_notes": "main: Fixed effects regression with reputation interaction — Main interaction results, Table 6. — regressor: interaction",
+      "stats_quote": "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002** | Specifica lly, if users have one standar d deviation higher reputation, the relative impact of generative AI vs. human on answer sentiment and subjectivity is weakened by 0.0559 and 0.00274 , respectively.",
+      "stats_page": 7,
+      "effect_quote": "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002** | Specifica lly, if users have one standar d deviation higher reputation, the relative impact of generative AI vs. human on answer sentiment and subjectivity is weakened by 0.0559 and 0.00274 , respectively.",
+      "effect_page": 7,
+      "estimate_id": "E10_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002**",
+        7
+       ],
+       [
+        "Specifica lly, if users have one standar d deviation higher reputation, the relative impact of generative AI vs. human on answer sentiment and subjectivity is weakened by 0.0559 and 0.00274 , respectively.",
+        8
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "quotes": [
+  {
+   "path": "study.scale",
+   "quote": "we are interested in investigating the relative impact of GAI vs. humans on voluntary knowledge contribution",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.research_design",
+   "quote": "we use OpenAI GPT-2 Output Detector to identify the responses using GAI-ChatGPT",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.identification_strategy",
+   "quote": "To address the potential selection to use GAI for a particular answer, we conduct propensity score matching (PSM) and coarse exact matching (CEM) to mitigate the potential biases",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.experimental_design",
+   "quote": "controlling for answer-level and answer-generator-level fixed effects.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.unit_of_analysis",
+   "quote": "The unit of analysis of this study is an answer level.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.data_source",
+   "quote": "we collected data from the SO platform during the period from the launch of ChatGPT on November 30, 2022",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.period_start_year",
+   "quote": "from the launch of ChatGPT on November 30, 2022, until December 4, 2022",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.period_end_year",
+   "quote": "until December 4, 2022",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.sample_size",
+   "quote": "The collected dataset contains 17,916 questions and 60,668 answers from 14,534 users.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.preregistered",
+   "quote": "The collected dataset contains 17,916 questions and 60,668 answers from 14,534 users.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.incentivized",
+   "quote": "Voluntary knowledge contribution on Q&A platforms",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic",
+   "quote": "we do not know if GAI can contribute as well as humans to Q&A platforms.",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_dimension",
+   "quote": "investigating the relative impact of GAI vs. humans on voluntary knowledge contribution",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_label",
+   "quote": "SO is a question-and-answer (Q&A) platform for developers",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].soc_major_group",
+   "quote": "SO is a question-and-answer (Q&A) platform for developers",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_structure",
+   "quote": "we measure the quality from two dimensions: the community acceptance of the answer (answer score) and the textual quality of the answer.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_embodiment",
+   "quote": "SO is a question-and-answer (Q&A) platform for developers that was launched in 2008.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].knowledge_education",
+   "quote": "SO is a question-and-answer (Q&A) platform for developers",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].goal_path_specification",
+   "quote": "registered users can voluntarily ask and answer questions on the platform",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].interdependence",
+   "quote": "We measure community acceptance using the number of upvotes received for the answer",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].resources_context",
+   "quote": "answer questions about SO within the developer community",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].control_type",
+   "quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population",
+   "quote": "responses to the same questions not generated by GAI as human responses (control group).",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population_type",
+   "quote": "SO is a question-and-answer (Q&A) platform for developers",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_expertise",
+   "quote": "SO is a question-and-answer (Q&A) platform for developers",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_representativeness",
+   "quote": "we collected data from the SO platform during the period from the launch of ChatGPT on November 30, 2022, until December 4, 2022",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].countries",
+   "quote": "we collected data from the SO platform",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].n_arm",
+   "quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].arm_description",
+   "quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_role",
+   "quote": "responses to the same questions not generated by GAI as human responses (control group).",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].control_type",
+   "quote": "In this study , we use OpenAI GPT -2 Output Detector to identify the responses using GAI -ChatGPT because the text on SO is usually short",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population",
+   "quote": "We identify ChatGPT-generated responses as GAI responses (treatment group)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population_type",
+   "quote": "SO is a question-and-answer (Q&A) platform for developers",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_expertise",
+   "quote": "SO is a question-and-answer (Q&A) platform for developers",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_representativeness",
+   "quote": "we collected data from the SO platform during the period from the launch of ChatGPT on November 30, 2022, until December 4, 2022",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].countries",
+   "quote": "we collected data from the SO platform",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].n_arm",
+   "quote": "Using our strategy to identify answers generated by GAI, we find that th ere are 16,715 answers generated by GAI for 3,791 questions.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].arm_description",
+   "quote": "In this study , we use OpenAI GPT -2 Output Detector to identify the responses using GAI -ChatGPT because the text on SO is usually short",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_model",
+   "quote": "We identify ChatGPT-generated responses as GAI responses (treatment group)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_role",
+   "quote": "many SO users have used it to answer questions.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_use_required",
+   "quote": "many SO users have used it to answer questions.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].is_agentic",
+   "quote": "many SO users have used it to answer questions.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_measure",
+   "quote": "we use OpenAI GPT-2 Output Detector to identify the responses using GAI-ChatGPT",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[0].stats",
+   "quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[1].stats",
+   "quote": "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[1].effect",
+   "quote": "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[2].stats",
+   "quote": "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[2].effect",
+   "quote": "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[3].stats",
+   "quote": "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[3].effect",
+   "quote": "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[4].stats",
+   "quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[5].stats",
+   "quote": "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[5].effect",
+   "quote": "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[6].stats",
+   "quote": "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[6].effect",
+   "quote": "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[7].stats",
+   "quote": "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[7].effect",
+   "quote": "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[8].stats",
+   "quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[9].stats",
+   "quote": "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[9].effect",
+   "quote": "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[10].stats",
+   "quote": "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[10].effect",
+   "quote": "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[11].stats",
+   "quote": "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[11].effect",
+   "quote": "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[12].stats",
+   "quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[13].stats",
+   "quote": "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[13].effect",
+   "quote": "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[14].stats",
+   "quote": "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[14].effect",
+   "quote": "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[15].stats",
+   "quote": "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[15].effect",
+   "quote": "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[16].stats",
+   "quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[17].stats",
+   "quote": "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[17].effect",
+   "quote": "GAI | -0.02** | -7.30*** | -0.78*** | 0.003+ | -0.03***",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[18].stats",
+   "quote": "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[18].effect",
+   "quote": "GAI | -0.02** | -7.32*** | -0.78*** | 0.004** | -0.02***",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[19].stats",
+   "quote": "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[19].effect",
+   "quote": "GAI | -0.03*** | -8.00*** | -0.84*** | 0.003* | -0.04***",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[20].stats",
+   "quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[21].stats",
+   "quote": "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002** | Specifically, if human users have one standard deviation higher reputation, the relative impact of generativ e AI vs. human on a nswer score and length is enhanced by 0.0223 and 0.0559 , respectively.",
+   "page": 8,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[21].effect",
+   "quote": "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002** | Specifically, if human users have one standard deviation higher reputation, the relative impact of generativ e AI vs. human on a nswer score and length is enhanced by 0.0223 and 0.0559 , respectively.",
+   "page": 7,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[22].stats",
+   "quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[23].stats",
+   "quote": "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002** | Specifically, if human users have one standard deviation higher reputation, the relative impact of generativ e AI vs. human on a nswer score and length is enhanced by 0.0223 and 0.0559 , respectively.",
+   "page": 8,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[23].effect",
+   "quote": "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002** | Specifically, if human users have one standard deviation higher reputation, the relative impact of generativ e AI vs. human on a nswer score and length is enhanced by 0.0223 and 0.0559 , respectively.",
+   "page": 7,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[24].stats",
+   "quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[25].stats",
+   "quote": "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002**",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[25].effect",
+   "quote": "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002**",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[26].stats",
+   "quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[27].stats",
+   "quote": "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002** | Specifica lly, if users have one standar d deviation higher reputation, the relative impact of generative AI vs. human on answer sentiment and subjectivity is weakened by 0.0559 and 0.00274 , respectively.",
+   "page": 7,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[27].effect",
+   "quote": "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002** | Specifica lly, if users have one standar d deviation higher reputation, the relative impact of generative AI vs. human on answer sentiment and subjectivity is weakened by 0.0559 and 0.00274 , respectively.",
+   "page": 7,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[28].stats",
+   "quote": "We identify ChatGPT -generated responses as GAI responses (treatment group) and responses to the same questions not generated by GAI as human responses (control grou p).",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[29].stats",
+   "quote": "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002** | Specifica lly, if users have one standar d deviation higher reputation, the relative impact of generative AI vs. human on answer sentiment and subjectivity is weakened by 0.0559 and 0.00274 , respectively.",
+   "page": 7,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[29].effect",
+   "quote": "GAI × Reputatio n_std | -0.02* | -0.62* | 0.16 | -0.06+ | 0.002** | Specifica lly, if users have one standar d deviation higher reputation, the relative impact of generative AI vs. human on answer sentiment and subjectivity is weakened by 0.0559 and 0.00274 , respectively.",
+   "page": 7,
+   "check": "fragments"
+  }
+ ],
+ "issues": [
+  {
+   "path": "tasks[0].results[1].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 40023 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[1].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.01 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[2].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 33430 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[2].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.01 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[3].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 39992 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[3].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.01 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[5].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 40023 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[5].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.31 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[6].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 33430 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[6].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.24 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[7].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 39992 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[7].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.22 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[9].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 40023 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[9].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.12 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[10].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 33430 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[10].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.09 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[11].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 39992 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[11].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.09 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[13].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 40023 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[13].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[14].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 33430 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[14].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[15].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 39992 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[15].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[17].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 40023 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[17].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[18].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 33430 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[18].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[19].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 39992 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[19].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[21].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 40023 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[21].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.01 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[23].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 40023 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[23].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.25 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[25].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 40023 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[25].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.11 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[27].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 40023 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[27].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0.03 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[29].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 40023 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[29].effect:se",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "se = 0 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[13].se",
+   "code": "se_rounds_to_zero",
+   "severity": "warn",
+   "message": "the SE is printed as zero: unusable as a variance (the CI or p, if printed, is not)"
+  },
+  {
+   "path": "tasks[0].results[14].se",
+   "code": "se_rounds_to_zero",
+   "severity": "warn",
+   "message": "the SE is printed as zero: unusable as a variance (the CI or p, if printed, is not)"
+  },
+  {
+   "path": "tasks[0].results[15].se",
+   "code": "se_rounds_to_zero",
+   "severity": "warn",
+   "message": "the SE is printed as zero: unusable as a variance (the CI or p, if printed, is not)"
+  },
+  {
+   "path": "tasks[0].results[17].se",
+   "code": "se_rounds_to_zero",
+   "severity": "warn",
+   "message": "the SE is printed as zero: unusable as a variance (the CI or p, if printed, is not)"
+  },
+  {
+   "path": "tasks[0].results[18].se",
+   "code": "se_rounds_to_zero",
+   "severity": "warn",
+   "message": "the SE is printed as zero: unusable as a variance (the CI or p, if printed, is not)"
+  },
+  {
+   "path": "tasks[0].results[19].se",
+   "code": "se_rounds_to_zero",
+   "severity": "warn",
+   "message": "the SE is printed as zero: unusable as a variance (the CI or p, if printed, is not)"
+  },
+  {
+   "path": "tasks[0].results[29].se",
+   "code": "se_rounds_to_zero",
+   "severity": "warn",
+   "message": "the SE is printed as zero: unusable as a variance (the CI or p, if printed, is not)"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E1_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.23 is not in the cited row “GAI” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E1_psm]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.23 is not in the cited row “GAI” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E1_cem]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.23 is not in the cited row “GAI” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E2_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 27.6 is not in the cited row “GAI” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E2_psm]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 27.6 is not in the cited row “GAI” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E2_cem]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 27.6 is not in the cited row “GAI” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E3_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 10.37 is not in the cited row “GAI” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E3_psm]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 10.37 is not in the cited row “GAI” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E3_cem]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 10.37 is not in the cited row “GAI” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E4_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.001 is not in the cited row “GAI” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E4_psm]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.001 is not in the cited row “GAI” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E4_cem]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.001 is not in the cited row “GAI” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E5_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.34 is not in the cited row “GAI” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E5_psm]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.34 is not in the cited row “GAI” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E5_cem]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.34 is not in the cited row “GAI” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E6_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.23 is not in the cited row “GAI × Reputatio n_std” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E7_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 27.6 is not in the cited row “GAI × Reputatio n_std” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E8_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 10.37 is not in the cited row “GAI × Reputatio n_std” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E9_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.001 is not in the cited row “GAI × Reputatio n_std” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E10_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.34 is not in the cited row “GAI × Reputatio n_std” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[3]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Tenur e” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[5]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Morni ng” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[7]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “GF” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[9]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Lengt h” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[11]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Const ant” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[3]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Tenur e” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[5]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Morni ng” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[7]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “GF” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[9]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Lengt h” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].rows[11]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Const ant” of Table 4 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[3]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Tenur e” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[5]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Morni ng” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[7]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “GF” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[9]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Lengt h” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 5].panels[0].rows[11]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Const ant” of Table 5 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 6].panels[0].rows[3]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “GAI” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[5]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Tenure” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[7]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Morning” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[9]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “GF” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[11]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Length” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 6].panels[0].rows[13]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Constant” of Table 6 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E1_main]",
+   "code": "duplicate_numbers_across_estimands",
+   "message": "the same numbers (effect_value = -0.02, se = 0.01, mean_ref = 0.23) under estimands E1, E6: E1_main, E1_psm, E6_main"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E6_main]",
+   "code": "sign_vs_text",
+   "message": "effect -0.02 but the sentence says it went up: “Specifically, if human users have one standard deviation higher reputation, the relative impact of g”"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E7_main]",
+   "code": "sign_vs_text",
+   "message": "effect -0.62 but the sentence says it went up: “Specifically, if human users have one standard deviation higher reputation, the relative impact of g”"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E9_main]",
+   "code": "sign_vs_text",
+   "message": "effect -0.06 but the sentence says it went up: “Specifica lly, if users have one standar d deviation higher reputation, the relative impact of gener”"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E1_main]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a pooled mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E1_psm]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a pooled mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E1_cem]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a pooled mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E2_main]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a pooled mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E2_psm]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a pooled mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E2_cem]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a pooled mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E3_main]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a pooled mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E3_psm]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a pooled mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E3_cem]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a pooled mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E4_main]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a pooled mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E4_psm]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a pooled mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E4_cem]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a pooled mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E5_main]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a pooled mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E5_psm]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a pooled mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E5_cem]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a pooled mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E6_main]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a pooled mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E7_main]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a pooled mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E8_main]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a pooled mean"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E9_main]",
+   "code": "difference_exceeds_reference_mean",
+   "message": "effect -0.06 against a reference mean of 0.001: the two are not in the same units, or the mean is not this outcome's"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E9_main]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a pooled mean"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E10_main]",
+   "code": "mean_ref_not_outcome_mean",
+   "message": "the reference mean is a pooled mean"
+  }
+ ]
+}

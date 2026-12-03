@@ -1,0 +1,1987 @@
+{
+ "tasks": [
+  {
+   "quote": "In this paper, we use the AIDev dataset [28] to examine how agentic coding tools affect software development velocity and quality at the repository level",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Open-source software development",
+   "description": "Longitudinal development activity and software quality of open-source GitHub repositories adopting autonomous coding agents.",
+   "sample": "GitHub repositories with >= 10 stars",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "later adopters serve as controls for earlier adopters prior to adoption; never-adopters provide additional counterfactuals.",
+   "page": 3,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control repositories (matched)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "GitHub repositories without agentic tool adoption, matched on propensity scores, or treated repositories prior to their adoption month.",
+   "sample": "GitHub repositories with >= 10 stars",
+   "n": 679,
+   "n_quote": "After filtering, our heterogeneous samples contain 401 AF repositories matched to 606 controls and 117 IF repositories matched to 73 controls.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "We estimate the causal effects of adopting LLM-based coding agents on project-level development velocity and software quality",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Agentic coding tool adoption",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Adoption of LLM-based autonomous coding agents at the repository level.",
+   "sample": "GitHub repositories with >= 10 stars",
+   "n": 518,
+   "n_quote": "After filtering, our heterogeneous samples contain 401 AF repositories matched to 606 controls and 117 IF repositories matched to 73 controls.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "We measure development velocity via monthly commit counts and lines added",
+   "page": 3,
+   "outcome_id": "O1",
+   "measure": "Commits",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "monthly commit counts ... from GHArchive",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We measure development velocity via monthly commit counts and lines added;",
+   "page": 3,
+   "outcome_id": "O2",
+   "measure": "Lines Added",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "lines added ... from SonarQube",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "software quality via static-analysis warnings, duplicated-line density, and cognitive complexity using SonarQube[11].",
+   "page": 3,
+   "outcome_id": "O3",
+   "measure": "Duplicate Line Density",
+   "unit": "density",
+   "direction": "down",
+   "how_measured": "duplicated-line density ... using SonarQube",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Comment density diverges across groups: IF repositories show substantial and sustained increases",
+   "page": 4,
+   "outcome_id": "O4",
+   "measure": "Comment Line Density",
+   "unit": "density",
+   "direction": "neutral",
+   "how_measured": "comment line density",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "code_commenting",
+   "measure_kind_proposed": "comment_density",
+   "check": "page"
+  },
+  {
+   "quote": "software quality via static-analysis warnings, duplicated-line density, and cognitive complexity using SonarQube",
+   "page": 3,
+   "outcome_id": "O5",
+   "measure": "Static Analysis Warnings",
+   "unit": "count",
+   "direction": "down",
+   "how_measured": "static-analysis warnings ... using SonarQube",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "cognitive complexity using SonarQube[11].",
+   "page": 3,
+   "outcome_id": "O6",
+   "measure": "Code Complexity",
+   "unit": "score",
+   "direction": "down",
+   "how_measured": "cognitive complexity using SonarQube",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "complexity_score",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "AF",
+   "horizon": "average post-adoption",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for AF, at average post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "AF",
+   "horizon": "month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for AF, at month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "AF",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for AF, at month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "AF",
+   "horizon": "month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for AF, at month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "AF",
+   "horizon": "month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for AF, at month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "AF",
+   "horizon": "month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for AF, at month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "AF",
+   "horizon": "month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for AF, at month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "AF",
+   "horizon": "month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for AF, at month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "IF",
+   "horizon": "average post-adoption",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for IF, at average post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "IF",
+   "horizon": "month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for IF, at month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "IF",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for IF, at month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "IF",
+   "horizon": "month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for IF, at month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "IF",
+   "horizon": "month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for IF, at month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "IF",
+   "horizon": "month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for IF, at month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "IF",
+   "horizon": "month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for IF, at month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "IF",
+   "horizon": "month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for IF, at month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "AF",
+   "horizon": "average post-adoption",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for AF, at average post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "AF",
+   "horizon": "month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for AF, at month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "AF",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for AF, at month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "AF",
+   "horizon": "month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for AF, at month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "AF",
+   "horizon": "month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for AF, at month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "AF",
+   "horizon": "month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for AF, at month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "AF",
+   "horizon": "month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for AF, at month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "AF",
+   "horizon": "month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for AF, at month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "IF",
+   "horizon": "average post-adoption",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for IF, at average post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "IF",
+   "horizon": "month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for IF, at month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "IF",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for IF, at month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "IF",
+   "horizon": "month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for IF, at month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "IF",
+   "horizon": "month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for IF, at month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "IF",
+   "horizon": "month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for IF, at month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "IF",
+   "horizon": "month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for IF, at month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "IF",
+   "horizon": "month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for IF, at month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "AF",
+   "horizon": "average post-adoption",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for AF, at average post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "AF",
+   "horizon": "month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for AF, at month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "AF",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for AF, at month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "AF",
+   "horizon": "month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for AF, at month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "AF",
+   "horizon": "month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for AF, at month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "AF",
+   "horizon": "month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for AF, at month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "AF",
+   "horizon": "month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for AF, at month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "AF",
+   "horizon": "month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for AF, at month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "IF",
+   "horizon": "average post-adoption",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for IF, at average post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E42",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "IF",
+   "horizon": "month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for IF, at month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E43",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "IF",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for IF, at month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E44",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "IF",
+   "horizon": "month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for IF, at month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E45",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "IF",
+   "horizon": "month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for IF, at month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E46",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "IF",
+   "horizon": "month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for IF, at month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E47",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "IF",
+   "horizon": "month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for IF, at month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E48",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "IF",
+   "horizon": "month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for IF, at month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E49",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "AF",
+   "horizon": "average post-adoption",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for AF, at average post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E50",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "AF",
+   "horizon": "month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for AF, at month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E51",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "AF",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for AF, at month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E52",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "AF",
+   "horizon": "month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for AF, at month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E53",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "AF",
+   "horizon": "month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for AF, at month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E54",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "AF",
+   "horizon": "month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for AF, at month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E55",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "AF",
+   "horizon": "month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for AF, at month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E56",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "AF",
+   "horizon": "month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for AF, at month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E57",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "IF",
+   "horizon": "average post-adoption",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for IF, at average post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E58",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "IF",
+   "horizon": "month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for IF, at month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "IF",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for IF, at month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E60",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "IF",
+   "horizon": "month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for IF, at month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E61",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "IF",
+   "horizon": "month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for IF, at month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E62",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "IF",
+   "horizon": "month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for IF, at month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E63",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "IF",
+   "horizon": "month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for IF, at month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E64",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "IF",
+   "horizon": "month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for IF, at month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E65",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "AF",
+   "horizon": "average post-adoption",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for AF, at average post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E66",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "AF",
+   "horizon": "month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for AF, at month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E67",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "AF",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for AF, at month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E68",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "AF",
+   "horizon": "month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for AF, at month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E69",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "AF",
+   "horizon": "month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for AF, at month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E70",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "AF",
+   "horizon": "month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for AF, at month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E71",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "AF",
+   "horizon": "month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for AF, at month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E72",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "AF",
+   "horizon": "month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for AF, at month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E73",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "IF",
+   "horizon": "average post-adoption",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for IF, at average post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E74",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "IF",
+   "horizon": "month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for IF, at month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "IF",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for IF, at month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E76",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "IF",
+   "horizon": "month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for IF, at month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E77",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "IF",
+   "horizon": "month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for IF, at month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E78",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "IF",
+   "horizon": "month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for IF, at month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E79",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "IF",
+   "horizon": "month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for IF, at month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E80",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "IF",
+   "horizon": "month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for IF, at month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E81",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "AF",
+   "horizon": "average post-adoption",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for AF, at average post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E82",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "AF",
+   "horizon": "month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for AF, at month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E83",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "AF",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for AF, at month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E84",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "AF",
+   "horizon": "month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for AF, at month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E85",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "AF",
+   "horizon": "month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for AF, at month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E86",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "AF",
+   "horizon": "month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for AF, at month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E87",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "AF",
+   "horizon": "month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for AF, at month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E88",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "AF",
+   "horizon": "month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for AF, at month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E89",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "IF",
+   "horizon": "average post-adoption",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for IF, at average post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E90",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "IF",
+   "horizon": "month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for IF, at month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E91",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "IF",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for IF, at month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E92",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "IF",
+   "horizon": "month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for IF, at month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E93",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "IF",
+   "horizon": "month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for IF, at month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E94",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "IF",
+   "horizon": "month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for IF, at month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E95",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "IF",
+   "horizon": "month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for IF, at month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E96",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "IF",
+   "horizon": "month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for IF, at month 6",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "we partition treated repositories into agent-first (AF), which show no traces of AI IDEs throughout the collection time period",
+   "page": 3,
+   "label": "AF",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Repositories with no traces of AI IDEs throughout the collection time period",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "and IDE-first (IF), which exhibit IDE activity prior to agent adoption.",
+   "page": 3,
+   "label": "IF",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Repositories which exhibit IDE activity prior to agent adoption",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "Table 2: The Borusyak et al. [18] estimated average post-adoption treatment effects of agentic coding tools separated by prior AI exposure.",
+   "page": 3,
+   "label": "average post-adoption",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Average post-adoption effect across all observed post-treatment months.",
+   "check": "page"
+  },
+  {
+   "quote": "AF repositories experience a spike at t=0 (about +111% commits; +216% lines added) and persistently elevated activity",
+   "page": 4,
+   "label": "month 0",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "0 months relative to agent adoption",
+   "check": "page"
+  },
+  {
+   "quote": "event-study plots of dynamic treatment effects on outcomes across six months pre- and post-adoption, partitioned by prior AI exposure.",
+   "page": 2,
+   "label": "month 1",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "1 month relative to agent adoption",
+   "check": "not_found"
+  },
+  {
+   "quote": "IF repositories show only a short-lived bump around adoption (commits +16–28% at t=0–2) before estimates return near zero",
+   "page": 4,
+   "label": "month 2",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "2 months relative to agent adoption",
+   "check": "page"
+  },
+  {
+   "quote": "We estimate average and dynamic treatment effects using the imputation-based DiD estimator of Borusyak et al.",
+   "page": 3,
+   "label": "month 3",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "3 months relative to agent adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Warning growth is somewhat noisier but similarly persistent (∼ +22–+31% in AF by t=4–5",
+   "page": 4,
+   "label": "month 4",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "4 months relative to agent adoption",
+   "check": "page"
+  },
+  {
+   "quote": "reach ∼ +49% by t=5, while IF repositories become significantly elevated as early as t=−2",
+   "page": 4,
+   "label": "month 5",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "5 months relative to agent adoption",
+   "check": "page"
+  },
+  {
+   "quote": "with lines added remaining roughly +49–+109% through t=6.",
+   "page": 4,
+   "label": "month 6",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "6 months relative to agent adoption",
+   "check": "page"
+  }
+ ]
+}

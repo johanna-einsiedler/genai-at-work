@@ -1,0 +1,902 @@
+{
+ "tasks": [
+  {
+   "quote": "6-month controlled study: Baseline (months 1–2, 347 incidents), RAG intervention (months 3-4), comparative analysis (months 5-6) with randomized method assignment.",
+   "page": 4,
+   "task_id": "T1",
+   "name": "Fault diagnosis in enterprise systems",
+   "description": "Engineers diagnose faults in enterprise software systems using synthetic and partner data incident logs.",
+   "sample": "Engineers and simulated/partner enterprise incidents",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+   "page": 3,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Traditional Method",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Traditional debugging using manual analysis, logs, and performance metrics without AI assistance.",
+   "sample": "Incidents and engineers in the baseline/traditional condition",
+   "n": 347,
+   "n_quote": "6-month controlled study: Baseline (months 1–2, 347 incidents), RAG intervention (months 3-4)",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The RAG-based Code Intelligence Framework consists of five core components designed to work synergistically for real-time fault diagnosis",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "RAG-Based",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "RAG-based Code Intelligence Framework combining static code analysis, dynamic logs, and performance test data.",
+   "sample": "Incidents and engineers using the full RAG-based framework",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "With vs No Reranking: Reranking improved accuracy by 12% (89% vs 77%).",
+   "page": 4,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "RAG without Reranking",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "RAG framework without the reranking component for retrieved context items.",
+   "sample": "Incidents in the ablation study without reranking",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Tree-sitter vs Naive: 30% MTTR improvement from semantic chunking.",
+   "page": 4,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Naive chunking",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "RAG framework using naive chunking instead of semantic Tree-sitter parsing.",
+   "sample": "Incidents in the ablation study using naive chunking",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost",
+   "page": 4,
+   "arm_id": "C4",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Mistral-7B",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "RAG framework utilizing the Mistral-7B model as the LLM engine.",
+   "sample": "Incidents in the ablation study using Mistral-7B",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The system supports both OpenAI’s GPT-4 and open-source alternatives like Mistral-7B, allowing organizations to choose",
+   "page": 3,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "GPT-4",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "RAG framework utilizing the GPT-4 model as the LLM engine.",
+   "sample": "Incidents in the ablation study using GPT-4",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Mean Time to Resolution 4.2±1.8 hours 1.6±0.7 hours",
+   "page": 4,
+   "outcome_id": "O_MTTR",
+   "measure": "Mean Time to Resolution",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "Time taken to successfully resolve a software incident.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Diagnostic Accuracy: Percentage where RAG’s top-3 recommendations matched ground truth validated by senior engineers.",
+   "page": 4,
+   "outcome_id": "O_Acc",
+   "measure": "Fix Accuracy",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Percentage of generated top-3 recommendations matching the ground truth resolution, validated by senior engineers.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Developer Trust: Composite score from confidence, reuse likelihood, explanation quality (1–10 scales).",
+   "page": 4,
+   "outcome_id": "O_Trust",
+   "measure": "Developer Trust Score",
+   "unit": "1-10",
+   "direction": "up",
+   "how_measured": "A composite score summarizing confidence, reuse likelihood, and explanation quality on 1 to 10 scales.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The reduction in false positive rates demonstrates that the ranking mechanisms effectively filter irrelevant context",
+   "page": 5,
+   "outcome_id": "O_FPR",
+   "measure": "False Positive Rate",
+   "unit": "%",
+   "direction": "down",
+   "how_measured": "The percentage of retrieved or generated suggestions that were false positives.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "error_rate",
+   "check": "page"
+  },
+  {
+   "quote": "Context Relevance: Proportion of retrieved documents rated ≥ 3/5 by engineers.",
+   "page": 4,
+   "outcome_id": "O_Context",
+   "measure": "Context Relevance",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "The proportion of documents retrieved by the system that were rated at least 3 out of 5 by evaluating engineers.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "First-Try Success Rate 42% 71% +69%",
+   "page": 4,
+   "outcome_id": "O_FirstTry",
+   "measure": "First-Try Success Rate",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "The percentage of faults successfully diagnosed or fixed on the first attempt.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Knowledge Transfer Score 5.8/10 8.4/10 +45%",
+   "page": 4,
+   "outcome_id": "O_Knowledge",
+   "measure": "Knowledge Transfer Score",
+   "unit": "1-10",
+   "direction": "up",
+   "how_measured": "A score measuring knowledge transfer to the engineers.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table I summarizes the quantitative results from the evaluation, demonstrating significant improvements across all measured dimensions.",
+   "page": 4,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_MTTR",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE I",
+    "Fig. 4"
+   ],
+   "statement": "In T1, T_RAG versus C on O_MTTR.",
+   "check": "page"
+  },
+  {
+   "quote": "The improvement in diagnostic accuracy from 65% to 89% indicates that the RAG-based approach not only works faster but also produces more reliable results",
+   "page": 5,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE I",
+    "Fig. 4"
+   ],
+   "statement": "In T1, T_RAG versus C on O_Acc.",
+   "check": "page"
+  },
+  {
+   "quote": "Developer trust scores improved significantly, with post-incident surveys indicating that engineers found the AI-generated explanations helpful and actionable.",
+   "page": 5,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Trust",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE I",
+    "Fig. 4"
+   ],
+   "statement": "In T1, T_RAG versus C on O_Trust.",
+   "check": "page"
+  },
+  {
+   "quote": "False Positive Rate 28% 12% -57%",
+   "page": 4,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_FPR",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE I",
+    "Fig. 4"
+   ],
+   "statement": "In T1, T_RAG versus C on O_FPR.",
+   "check": "page"
+  },
+  {
+   "quote": "Context relevance scores highlight the effectiveness of the retrieval strategy, with 78% of retrieved documents being deemed relevant",
+   "page": 5,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Context",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE I",
+    "Fig. 4"
+   ],
+   "statement": "In T1, T_RAG versus C on O_Context.",
+   "check": "page"
+  },
+  {
+   "quote": "First-Try Success Rate 42% 71% +69%",
+   "page": 4,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_FirstTry",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE I",
+    "Fig. 4"
+   ],
+   "statement": "In T1, T_RAG versus C on O_FirstTry.",
+   "check": "page"
+  },
+  {
+   "quote": "Knowledge Transfer Score 5.8/10 8.4/10 +45%",
+   "page": 4,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Knowledge",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE I",
+    "Fig. 4"
+   ],
+   "statement": "In T1, T_RAG versus C on O_Knowledge.",
+   "check": "page"
+  },
+  {
+   "quote": "Database Issues 47 68% 92%",
+   "page": 5,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_MTTR",
+   "subgroup": "Database Issues",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE II",
+    "Fig. 5"
+   ],
+   "statement": "In T1, T_RAG versus C on O_MTTR, for Database Issues.",
+   "check": "page"
+  },
+  {
+   "quote": "Memory Leaks 32 71% 94%",
+   "page": 5,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_MTTR",
+   "subgroup": "Memory Leaks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE II",
+    "Fig. 5"
+   ],
+   "statement": "In T1, T_RAG versus C on O_MTTR, for Memory Leaks.",
+   "check": "page"
+  },
+  {
+   "quote": "API Rate Limiting 28 55% 85%",
+   "page": 5,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_MTTR",
+   "subgroup": "API Rate Limiting",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE II",
+    "Fig. 5"
+   ],
+   "statement": "In T1, T_RAG versus C on O_MTTR, for API Rate Limiting.",
+   "check": "page"
+  },
+  {
+   "quote": "Microservice Comm. 41 59% 87%",
+   "page": 5,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_MTTR",
+   "subgroup": "Microservice Comm.",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE II",
+    "Fig. 5"
+   ],
+   "statement": "In T1, T_RAG versus C on O_MTTR, for Microservice Comm.",
+   "check": "page"
+  },
+  {
+   "quote": "Deadlocks 19 74% 89%",
+   "page": 5,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_MTTR",
+   "subgroup": "Deadlocks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE II",
+    "Fig. 5"
+   ],
+   "statement": "In T1, T_RAG versus C on O_MTTR, for Deadlocks.",
+   "check": "page"
+  },
+  {
+   "quote": "Cache Issues 25 49% 82%",
+   "page": 5,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_MTTR",
+   "subgroup": "Cache Issues",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE II",
+    "Fig. 5"
+   ],
+   "statement": "In T1, T_RAG versus C on O_MTTR, for Cache Issues.",
+   "check": "page"
+  },
+  {
+   "quote": "Configuration Drift 33 63% 91%",
+   "page": 5,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_MTTR",
+   "subgroup": "Configuration Drift",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE II",
+    "Fig. 5"
+   ],
+   "statement": "In T1, T_RAG versus C on O_MTTR, for Configuration Drift.",
+   "check": "page"
+  },
+  {
+   "quote": "Race Conditions 21 52% 79%",
+   "page": 5,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_MTTR",
+   "subgroup": "Race Conditions",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE II",
+    "Fig. 5"
+   ],
+   "statement": "In T1, T_RAG versus C on O_MTTR, for Race Conditions.",
+   "check": "page"
+  },
+  {
+   "quote": "The performance for database issues (68%), memory leaks (71%), and microservice communication (59%) directly correspond",
+   "page": 5,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "Database Issues",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE II",
+    "Fig. 5"
+   ],
+   "statement": "In T1, T_RAG versus C on O_Acc, for Database Issues.",
+   "check": "page"
+  },
+  {
+   "quote": "The framework demonstrated exceptional performance for deterministic issues like deadlocks (74%) and memory leaks (71%)",
+   "page": 5,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "Memory Leaks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE II",
+    "Fig. 5"
+   ],
+   "statement": "In T1, T_RAG versus C on O_Acc, for Memory Leaks.",
+   "check": "page"
+  },
+  {
+   "quote": "Table II presents performance metrics segmented by fault categories, revealing varying effectiveness across different problem domains.",
+   "page": 5,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "API Rate Limiting",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE II",
+    "Fig. 5"
+   ],
+   "statement": "In T1, T_RAG versus C on O_Acc, for API Rate Limiting.",
+   "check": "page"
+  },
+  {
+   "quote": "while showing moderate effectiveness for timing-dependent issues like race conditions (52%) and cache invalidation problems (49%).",
+   "page": 5,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "Microservice Comm.",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE II",
+    "Fig. 5"
+   ],
+   "statement": "In T1, T_RAG versus C on O_Acc, for Microservice Comm.",
+   "check": "page"
+  },
+  {
+   "quote": "Deadlocks 19 74% 89%",
+   "page": 5,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "Deadlocks",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE II",
+    "Fig. 5"
+   ],
+   "statement": "In T1, T_RAG versus C on O_Acc, for Deadlocks.",
+   "check": "page"
+  },
+  {
+   "quote": "Cache Issues 25 49% 82%",
+   "page": 5,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "Cache Issues",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE II",
+    "Fig. 5"
+   ],
+   "statement": "In T1, T_RAG versus C on O_Acc, for Cache Issues.",
+   "check": "page"
+  },
+  {
+   "quote": "Configuration Drift 33 63% 91%",
+   "page": 5,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "Configuration Drift",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE II",
+    "Fig. 5"
+   ],
+   "statement": "In T1, T_RAG versus C on O_Acc, for Configuration Drift.",
+   "check": "page"
+  },
+  {
+   "quote": "Race Conditions 21 52% 79%",
+   "page": 5,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "Race Conditions",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE II",
+    "Fig. 5"
+   ],
+   "statement": "In T1, T_RAG versus C on O_Acc, for Race Conditions.",
+   "check": "page"
+  },
+  {
+   "quote": "showing 78% improvement in diagnostic accuracy compared to 23% for senior engineers.",
+   "page": 5,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "Junior engineers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, T_RAG versus C on O_Acc, for Junior engineers.",
+   "check": "page"
+  },
+  {
+   "quote": "compared to 23% for senior engineers.",
+   "page": 5,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "Senior engineers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, T_RAG versus C on O_Acc, for Senior engineers.",
+   "check": "page"
+  },
+  {
+   "quote": "Junior engineers particularly benefited from this filtering, showing 78% improvement in diagnostic accuracy compared to 23% for senior engineers.",
+   "page": 5,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "Junior vs Senior engineers",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, T_RAG versus C on O_Acc, for Junior vs Senior engineers.",
+   "check": "page"
+  },
+  {
+   "quote": "With vs No Reranking: Reranking improved accuracy by 12% (89% vs 77%).",
+   "page": 4,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, T_RAG versus T_NoReranking on O_Acc.",
+   "check": "page"
+  },
+  {
+   "quote": "Tree-sitter vs Naive: 30% MTTR improvement from semantic chunking.",
+   "page": 4,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_MTTR",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, T_RAG versus T_Naive on O_MTTR.",
+   "check": "page"
+  },
+  {
+   "quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost ($2.40 vs $0.15/incident).",
+   "page": 4,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_MTTR",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, T_GPT4 versus T_Mistral on O_MTTR.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "Database Issues 47 68% 92%",
+   "page": 5,
+   "label": "Database Issues",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Faults categorized as Database Issues.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Memory Leaks 32 71% 94%",
+   "page": 5,
+   "label": "Memory Leaks",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Faults categorized as Memory Leaks.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "API Rate Limiting 28 55% 85%",
+   "page": 5,
+   "label": "API Rate Limiting",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Faults categorized as API Rate Limiting.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Microservice Comm. 41 59% 87%",
+   "page": 5,
+   "label": "Microservice Comm.",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Faults categorized as Microservice Comm.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Deadlocks 19 74% 89%",
+   "page": 5,
+   "label": "Deadlocks",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Faults categorized as Deadlocks.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Cache Issues 25 49% 82%",
+   "page": 5,
+   "label": "Cache Issues",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Faults categorized as Cache Issues.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Configuration Drift 33 63% 91%",
+   "page": 5,
+   "label": "Configuration Drift",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Faults categorized as Configuration Drift.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Race Conditions 21 52% 79%",
+   "page": 5,
+   "label": "Race Conditions",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Faults categorized as Race Conditions.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Junior engineers particularly benefited from this filtering",
+   "page": 5,
+   "label": "Junior engineers",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Engineers with junior experience level.",
+   "ordered_by": "seniority",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "compared to 23% for senior engineers.",
+   "page": 5,
+   "label": "Senior engineers",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Engineers with senior experience level.",
+   "ordered_by": "seniority",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "Junior engineers particularly benefited from this filtering, showing 78% improvement in diagnostic accuracy compared to 23% for senior engineers.",
+   "page": 5,
+   "label": "Junior vs Senior engineers",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Difference in AI effect between Junior and Senior engineers.",
+   "ordered_by": "seniority",
+   "position": "low",
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

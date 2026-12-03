@@ -1,0 +1,5670 @@
+{
+ "record_id": "nd615a9994f9",
+ "title": "Design and Implementation of a Generative AI–Based Digital Art Creation Assistant System",
+ "status": "done",
+ "mode": "split",
+ "model": "gemini-3.1-pro-preview",
+ "prompt_hash": "db533ee319",
+ "run": "r2",
+ "schema_hash": "2a02427da9",
+ "extracted_at": "2026-12-03 05:50",
+ "rescored": false,
+ "abstract_withheld": true,
+ "n_tasks": 5,
+ "n_arms": 15,
+ "n_results": 26,
+ "quotes_total": 256,
+ "quotes_failed": 0,
+ "issues_fail": 17,
+ "issues_warn": 17,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 8,
+  "referenced": 7,
+  "ratio": 0.875
+ },
+ "unmatched_reasons": {
+  "figure_no_numbers": 12,
+  "not_estimated": 4
+ },
+ "usage": {
+  "input_tokens": 26903,
+  "output_tokens": 13152,
+  "thinking_tokens": 4190
+ },
+ "record": {
+  "study": {
+   "scale": {
+    "value": "micro",
+    "quote": "We recruit 86 professional creators... We recruit 152 participants",
+    "page": 5,
+    "_check": "fragments"
+   },
+   "research_design": {
+    "value": "quasi_experiment",
+    "quote": "In the baseline session, they used their usual tools... In the AI-assisted session, held at least one week later",
+    "page": 5,
+    "proposed": null,
+    "_check": "fragments"
+   },
+   "identification_strategy": {
+    "value": "pre_post",
+    "quote": "In the baseline session, they used their usual tools... In the AI-assisted session, held at least one week later to reduce carry-over effects",
+    "page": 5,
+    "proposed": null,
+    "_check": "fragments"
+   },
+   "experimental_design": {
+    "value": "within_person",
+    "quote": "participants completed two sessions. In the baseline session... In the AI-assisted session",
+    "page": 5,
+    "_check": "fragments"
+   },
+   "unit_of_analysis": {
+    "value": "individual",
+    "quote": "For the professional cohort (n = 86), participants completed two sessions.",
+    "page": 5,
+    "proposed": null,
+    "_check": "page"
+   },
+   "data_source": {
+    "value": [
+     "experimental_data"
+    ],
+    "quote": "The evaluation comprises three parts: ... User study with professionals.",
+    "page": 5,
+    "proposed": null,
+    "_check": "fragments"
+   },
+   "period_start_year": {
+    "value": null,
+    "quote": "",
+    "page": 5
+   },
+   "period_start_month": null,
+   "period_end_year": {
+    "value": null,
+    "quote": "",
+    "page": 5
+   },
+   "period_end_month": null,
+   "sample_size": {
+    "value": 238,
+    "quote": "Summary of User Study Outcomes (N = 238)",
+    "page": 6,
+    "_check": "page"
+   },
+   "preregistered": {
+    "value": "not_stated",
+    "quote": "",
+    "page": 5
+   },
+   "preregistration_id": {
+    "value": null,
+    "quote": "",
+    "page": 5
+   },
+   "also_reported_in": {
+    "value": null,
+    "quote": "",
+    "page": 5
+   },
+   "incentivized": {
+    "value": "not_stated",
+    "quote": "",
+    "page": 5
+   },
+   "focus_topic": {
+    "value": "productivity",
+    "quote": "improves creation efficiency, increases the number of stylistic variations explored",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "focus_topic_secondary": {
+    "value": [],
+    "quote": "",
+    "page": 2,
+    "proposed": null
+   },
+   "focus_dimension": {
+    "value": [
+     "supply"
+    ],
+    "quote": "users achieved usable drafts in roughly two-thirds of the time required with their prior tools",
+    "page": 6,
+    "_check": "page"
+   },
+   "study_notes": null,
+   "confidence": {
+    "design": {
+     "level": "high",
+     "notes": "Within-subject design clearly described."
+    }
+   }
+  },
+  "tasks": [
+   {
+    "task_id": "T1",
+    "task_name": "System Benchmarking",
+    "task_label": {
+     "value": null,
+     "quote": "",
+     "page": 5,
+     "proposed": null
+    },
+    "soc_major_group": {
+     "value": "not_applicable",
+     "quote": "System benchmarking. We compare our system to three baselines",
+     "page": 5,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "open_ended",
+     "quote": "subjective image quality ratings",
+     "page": 5,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "average generation time for 1024×1024 images",
+     "page": 5,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "AI model benchmarking task requiring no human participation.",
+     "quote": "System benchmarking. We compare our system to three baselines",
+     "page": 5,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "Evaluate model outputs based on latency, style match, and quality.",
+     "quote": "Metrics include average generation time for 1024×1024 images, style-transfer match, and subjective image quality ratings.",
+     "page": 5,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "Independent image generations.",
+     "quote": "average generation time for 1024×1024 images",
+     "page": 5,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "AI models generating images autonomously.",
+     "quote": "average generation time for 1024×1024 images",
+     "page": 5,
+     "_check": "page"
+    },
+    "task_notes": "AI only system benchmarking.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Clear description."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Not applicable."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "O1_1",
+      "outcome_name": "Avg. Time per 1024 × 1024",
+      "how_measured": "average generation time for 1024x1024 images",
+      "outcome_unit": "s",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "duration",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O1_2",
+      "outcome_name": "Style Match",
+      "how_measured": "fine-tuning a classifier on style labels and computing perceptual distances",
+      "outcome_unit": "%",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "pass_rate",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O1_3",
+      "outcome_name": "Mean Quality",
+      "how_measured": "mean quality ratings collected from professional participants on composition, detail, and style coherence",
+      "outcome_unit": "scale 1-5",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "rating",
+      "outcome_measured_on": "output"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "arm_label": "Traditional toolchain",
+      "is_baseline": true,
+      "control_type": {
+       "value": "other",
+       "quote": "a traditional graphics toolchain (manual painting with brush presets)",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "1024×1024 images",
+       "quote": "average generation time for 1024×1024 images",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "ai_alone",
+       "quote": "System benchmarking. We compare our system to three baselines",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "not_applicable",
+       "quote": "System benchmarking. We compare our system to three baselines",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "not_applicable",
+       "quote": "System benchmarking. We compare our system to three baselines",
+       "page": 5,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "System benchmarking. We compare our system to three baselines",
+       "page": 5,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "a traditional graphics toolchain (manual painting with brush presets)",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "manual painting with brush presets",
+       "quote": "a traditional graphics toolchain (manual painting with brush presets)",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 5
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "traditional graphics toolchain (manual painting with brush presets)",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 5
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 5
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 5
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Clearly described as a baseline."
+       }
+      }
+     },
+     {
+      "arm_id": "C2",
+      "arm_label": "Stable Diffusion baseline",
+      "is_baseline": true,
+      "control_type": {
+       "value": "other_ai",
+       "quote": "a vanilla Stable Diffusion model with default configuration",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "1024×1024 images",
+       "quote": "average generation time for 1024×1024 images",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "ai_alone",
+       "quote": "vanilla Stable Diffusion model with default configuration",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "not_applicable",
+       "quote": "vanilla Stable Diffusion model with default configuration",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "not_applicable",
+       "quote": "vanilla Stable Diffusion model with default configuration",
+       "page": 5,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "vanilla Stable Diffusion model with default configuration",
+       "page": 5,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "a vanilla Stable Diffusion model with default configuration",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "a vanilla Stable Diffusion model with default configuration",
+       "quote": "a vanilla Stable Diffusion model with default configuration",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "Stable Diffusion",
+       "quote": "vanilla Stable Diffusion model with default configuration",
+       "page": 5,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_only",
+       "quote": "vanilla Stable Diffusion model with default configuration",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "not_stated",
+       "quote": "",
+       "page": 5
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "vanilla Stable Diffusion model with default configuration",
+       "page": 5,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "vanilla Stable Diffusion model with default configuration",
+       "page": 5,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Clearly described as a model baseline."
+       }
+      }
+     },
+     {
+      "arm_id": "C3",
+      "arm_label": "SDXL-like heavy model",
+      "is_baseline": true,
+      "control_type": {
+       "value": "other_ai",
+       "quote": "a heavier diffusion model similar to SDXL",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "1024×1024 images",
+       "quote": "average generation time for 1024×1024 images",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "ai_alone",
+       "quote": "heavier diffusion model similar to SDXL",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "not_applicable",
+       "quote": "heavier diffusion model similar to SDXL",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "not_applicable",
+       "quote": "heavier diffusion model similar to SDXL",
+       "page": 5,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "heavier diffusion model similar to SDXL",
+       "page": 5,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "a heavier diffusion model similar to SDXL",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "a heavier diffusion model similar to SDXL",
+       "quote": "a heavier diffusion model similar to SDXL",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "SDXL-like",
+       "quote": "heavier diffusion model similar to SDXL",
+       "page": 5,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_only",
+       "quote": "heavier diffusion model similar to SDXL",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "not_stated",
+       "quote": "",
+       "page": 5
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "heavier diffusion model similar to SDXL",
+       "page": 5,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "heavier diffusion model similar to SDXL",
+       "page": 5,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Clearly described as a model baseline."
+       }
+      }
+     },
+     {
+      "arm_id": "C4",
+      "arm_label": "SANet-like baseline",
+      "is_baseline": true,
+      "control_type": {
+       "value": "other_ai",
+       "quote": "Figure 3: Style-transfer match accuracy for SANet-like baseline, attention-enhanced model, and the proposed system, evaluated on 15 curated artistic styles.",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "1024×1024 images",
+       "quote": "average generation time for 1024×1024 images",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "ai_alone",
+       "quote": "baseline style transfer network",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "not_applicable",
+       "quote": "baseline style transfer network",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "not_applicable",
+       "quote": "baseline style transfer network",
+       "page": 5,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "baseline style transfer network",
+       "page": 5,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "Figure 3: Style-transfer match accuracy for SANet-like baseline, attention-enhanced model, and the proposed system, evaluated on 15 curated artistic styles.",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "SANet-like baseline style transfer network",
+       "quote": "Figure 3: Style-transfer match accuracy for SANet-like baseline, attention-enhanced model, and the proposed system, evaluated on 15 curated artistic styles.",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "SANet-like",
+       "quote": "baseline style transfer network",
+       "page": 5,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_only",
+       "quote": "baseline style transfer network",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "not_stated",
+       "quote": "",
+       "page": 5
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "baseline style transfer network",
+       "page": 5,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "baseline style transfer network",
+       "page": 5,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Clearly described."
+       }
+      }
+     },
+     {
+      "arm_id": "C5",
+      "arm_label": "Attention-enhanced model",
+      "is_baseline": true,
+      "control_type": {
+       "value": "other_ai",
+       "quote": "Figure 3: Style-transfer match accuracy for SANet-like baseline, attention-enhanced model, and the proposed system, evaluated on 15 curated artistic styles.",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "1024×1024 images",
+       "quote": "average generation time for 1024×1024 images",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "ai_alone",
+       "quote": "stronger attention-based variant",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "not_applicable",
+       "quote": "stronger attention-based variant",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "not_applicable",
+       "quote": "stronger attention-based variant",
+       "page": 5,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "stronger attention-based variant",
+       "page": 5,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "Figure 3: Style-transfer match accuracy for SANet-like baseline, attention-enhanced model, and the proposed system, evaluated on 15 curated artistic styles.",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "attention-enhanced model style transfer network",
+       "quote": "Figure 3: Style-transfer match accuracy for SANet-like baseline, attention-enhanced model, and the proposed system, evaluated on 15 curated artistic styles.",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "Attention-enhanced model",
+       "quote": "stronger attention-based variant",
+       "page": 5,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_only",
+       "quote": "stronger attention-based variant",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "not_stated",
+       "quote": "",
+       "page": 5
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "stronger attention-based variant",
+       "page": 5,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "stronger attention-based variant",
+       "page": 5,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Clearly described."
+       }
+      }
+     },
+     {
+      "arm_id": "T1",
+      "arm_label": "Proposed system",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "...and our integrated system.",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "1024×1024 images",
+       "quote": "average generation time for 1024×1024 images",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "ai_alone",
+       "quote": "Proposed system (ours)",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "not_applicable",
+       "quote": "Proposed system (ours)",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "not_applicable",
+       "quote": "Proposed system (ours)",
+       "page": 5,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "Proposed system (ours)",
+       "page": 5,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "...and our integrated system.",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "the proposed system integrated into one pipeline",
+       "quote": "...and our integrated system.",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "Proposed system",
+       "quote": "Proposed system (ours)",
+       "page": 5,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_only",
+       "quote": "Proposed system (ours)",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "not_stated",
+       "quote": "",
+       "page": 5
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "Proposed system (ours)",
+       "page": 5,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "Proposed system (ours)",
+       "page": 5,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Clearly described."
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Avg. Time per 1024 × 1024",
+      "measure_unit": "s",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Avg. Time per 1024 ×1024 (s), row Traditional toolchain",
+      "outcome": "O1_1",
+      "estimate": "est_E1_1",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 2.1,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Traditional toolchain | 2.10 (brush preset render) | – | 3.8",
+      "stats_page": 5,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_E1_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Traditional toolchain | 2.10 (brush preset render) | – | 3.8",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Avg. Time per 1024 × 1024",
+      "measure_unit": "s",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Avg. Time per 1024 ×1024 (s), row Traditional toolchain",
+      "outcome": "O1_1",
+      "estimate": "est_E1_1",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "other",
+       "proposed": "ai_vs_non_ai_baseline"
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 0.78,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Per-arm levels — Main system evaluation benchmarking",
+      "stats_quote": "Traditional toolchain | 2.10 (brush preset render) | – | 3.8",
+      "stats_page": 5,
+      "effect_quote": "Traditional toolchain | 2.10 (brush preset render) | – | 3.8",
+      "effect_page": 5,
+      "estimate_id": "est_E1_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Traditional toolchain | 2.10 (brush preset render) | – | 3.8",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Avg. Time per 1024 × 1024",
+      "measure_unit": "s",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Avg. Time per 1024 ×1024 (s), row Stable Diffusion baseline",
+      "outcome": "O1_1",
+      "estimate": "est_E2_1",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 1.5,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+      "stats_page": 5,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_E2_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Avg. Time per 1024 × 1024",
+      "measure_unit": "s",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Avg. Time per 1024 ×1024 (s), row Stable Diffusion baseline",
+      "outcome": "O1_1",
+      "estimate": "est_E2_1",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 0.78,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Per-arm levels — Main system evaluation benchmarking",
+      "stats_quote": "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+      "stats_page": 5,
+      "effect_quote": "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+      "effect_page": 5,
+      "estimate_id": "est_E2_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Avg. Time per 1024 × 1024",
+      "measure_unit": "s",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Avg. Time per 1024 ×1024 (s), row SDXL-like heavy model",
+      "outcome": "O1_1",
+      "estimate": "est_E3_1",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C3",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 1.6,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+      "stats_page": 5,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_E3_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Avg. Time per 1024 × 1024",
+      "measure_unit": "s",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Avg. Time per 1024 ×1024 (s), row SDXL-like heavy model",
+      "outcome": "O1_1",
+      "estimate": "est_E3_1",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C3",
+      "contrast_type": {
+       "value": "ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 0.78,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Per-arm levels — Main system evaluation benchmarking",
+      "stats_quote": "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+      "stats_page": 5,
+      "effect_quote": "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+      "effect_page": 5,
+      "estimate_id": "est_E3_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Style Match",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Style Match (%), row Stable Diffusion baseline",
+      "outcome": "O1_2",
+      "estimate": "est_E4_1",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 88.2,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+      "stats_page": 5,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_E4_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Style Match",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Style Match (%), row Stable Diffusion baseline",
+      "outcome": "O1_2",
+      "estimate": "est_E4_1",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 93.1,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Per-arm levels — Main system evaluation benchmarking",
+      "stats_quote": "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+      "stats_page": 5,
+      "effect_quote": "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+      "effect_page": 5,
+      "estimate_id": "est_E4_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Style Match",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Style Match (%), row SDXL-like heavy model",
+      "outcome": "O1_2",
+      "estimate": "est_E5_1",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C3",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 90.0,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+      "stats_page": 5,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_E5_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Style Match",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Style Match (%), row SDXL-like heavy model",
+      "outcome": "O1_2",
+      "estimate": "est_E5_1",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C3",
+      "contrast_type": {
+       "value": "ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 93.1,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Per-arm levels — Main system evaluation benchmarking",
+      "stats_quote": "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+      "stats_page": 5,
+      "effect_quote": "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+      "effect_page": 5,
+      "estimate_id": "est_E5_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Mean Quality",
+      "measure_unit": "scale 1-5",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Mean Quality (1–5), row Traditional toolchain",
+      "outcome": "O1_3",
+      "estimate": "est_E8_1",
+      "estimand_id": "E8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 3.8,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Traditional toolchain | 2.10 (brush preset render) | – | 3.8",
+      "stats_page": 5,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_E8_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Traditional toolchain | 2.10 (brush preset render) | – | 3.8",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Mean Quality",
+      "measure_unit": "scale 1-5",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Mean Quality (1–5), row Traditional toolchain",
+      "outcome": "O1_3",
+      "estimate": "est_E8_1",
+      "estimand_id": "E8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "other",
+       "proposed": "ai_vs_non_ai_baseline"
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 4.5,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Per-arm levels — Main system evaluation benchmarking",
+      "stats_quote": "Traditional toolchain | 2.10 (brush preset render) | – | 3.8",
+      "stats_page": 5,
+      "effect_quote": "Traditional toolchain | 2.10 (brush preset render) | – | 3.8",
+      "effect_page": 5,
+      "estimate_id": "est_E8_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Traditional toolchain | 2.10 (brush preset render) | – | 3.8",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Mean Quality",
+      "measure_unit": "scale 1-5",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Mean Quality (1–5), row Stable Diffusion baseline",
+      "outcome": "O1_3",
+      "estimate": "est_E9_1",
+      "estimand_id": "E9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 4.1,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+      "stats_page": 5,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_E9_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Mean Quality",
+      "measure_unit": "scale 1-5",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Mean Quality (1–5), row Stable Diffusion baseline",
+      "outcome": "O1_3",
+      "estimate": "est_E9_1",
+      "estimand_id": "E9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 4.5,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Per-arm levels — Main system evaluation benchmarking",
+      "stats_quote": "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+      "stats_page": 5,
+      "effect_quote": "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+      "effect_page": 5,
+      "estimate_id": "est_E9_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Mean Quality",
+      "measure_unit": "scale 1-5",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Mean Quality (1–5), row SDXL-like heavy model",
+      "outcome": "O1_3",
+      "estimate": "est_E10_1",
+      "estimand_id": "E10",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C3",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 4.3,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+      "stats_page": 5,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_E10_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Mean Quality",
+      "measure_unit": "scale 1-5",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Mean Quality (1–5), row SDXL-like heavy model",
+      "outcome": "O1_3",
+      "estimate": "est_E10_1",
+      "estimand_id": "E10",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C3",
+      "contrast_type": {
+       "value": "ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 4.5,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Per-arm levels — Main system evaluation benchmarking",
+      "stats_quote": "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+      "stats_page": 5,
+      "effect_quote": "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+      "effect_page": 5,
+      "estimate_id": "est_E10_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+        5
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "task_id": "T2",
+    "task_name": "Professional creators producing concept sketches",
+    "task_label": {
+     "value": "thinking_creatively",
+     "quote": "produce concept sketches for three briefs (character design, environment, and UI mock-up)",
+     "page": 5,
+     "proposed": null,
+     "_check": "page"
+    },
+    "soc_major_group": {
+     "value": "27",
+     "quote": "professional creators (illustrators, concept artists, and game artists)",
+     "page": 5,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "open_ended",
+     "quote": "produce concept sketches for three briefs",
+     "page": 5,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "digital art creation assistant system",
+     "page": 2,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "Professional illustrators and artists with digital painting skills.",
+     "quote": "professional creators (illustrators, concept artists, and game artists)",
+     "page": 5,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "Create concept sketches for character design, environment, and UI mock-ups.",
+     "quote": "produce concept sketches for three briefs (character design, environment, and UI mock-up)",
+     "page": 5,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "Iterative sketching and generation.",
+     "quote": "total time to reach a self-declared “usable draft”",
+     "page": 5,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "Briefs for character design, environment, and UI mock-up.",
+     "quote": "tackle three new but comparable briefs",
+     "page": 5,
+     "_check": "page"
+    },
+    "task_notes": "Within-person comparison of professional creators with and without AI assistance.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Tasks clearly stated."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Described from text."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "O2_1",
+      "outcome_name": "Time to usable draft",
+      "how_measured": "total time to reach a self-declared usable draft",
+      "outcome_unit": "min",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "duration",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O2_2",
+      "outcome_name": "Number of iterations",
+      "how_measured": "images generated or major revisions",
+      "outcome_unit": "count",
+      "outcome_direction": "neutral",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O2_3",
+      "outcome_name": "Satisfaction",
+      "how_measured": "subjective ratings of satisfaction",
+      "outcome_unit": "0-100",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O2_4",
+      "outcome_name": "Perceived control over style",
+      "how_measured": "subjective ratings of perceived control over style",
+      "outcome_unit": "1-5",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C6",
+      "arm_label": "Baseline Tools",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_prior",
+       "quote": "In the baseline session, they used their usual tools to produce concept sketches for three briefs",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "professional creators (illustrators, concept artists, and game artists)",
+       "quote": "professional creators (illustrators, concept artists, and game artists)",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "professional creators (illustrators, concept artists, and game artists)",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "professional creators (illustrators, concept artists, and game artists)",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "We recruit 86 professional creators",
+       "page": 5,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "We recruit 86 professional creators",
+       "page": 5,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 86,
+       "quote": "For the professional cohort (n = 86), participants completed two sessions.",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "usual tools",
+       "quote": "In the baseline session, they used their usual tools to produce concept sketches for three briefs",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 5
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "In the baseline session, they used their usual tools to produce concept sketches",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 5
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 5
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 5
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Clearly described."
+       }
+      }
+     },
+     {
+      "arm_id": "T2",
+      "arm_label": "Proposed System",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "In the AI-assisted session, held at least one week later to reduce carry-over effects, they used the proposed system integrated into their toolchain",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "professional creators (illustrators, concept artists, and game artists)",
+       "quote": "professional creators (illustrators, concept artists, and game artists)",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "professional creators (illustrators, concept artists, and game artists)",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "professional creators (illustrators, concept artists, and game artists)",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "We recruit 86 professional creators",
+       "page": 5,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "We recruit 86 professional creators",
+       "page": 5,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 86,
+       "quote": "For the professional cohort (n = 86), participants completed two sessions.",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "the proposed system integrated into their toolchain",
+       "quote": "In the AI-assisted session, held at least one week later to reduce carry-over effects, they used the proposed system integrated into their toolchain",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "Proposed system",
+       "quote": "they used the proposed system integrated into their toolchain",
+       "page": 5,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "open_ended_assistance",
+       "quote": "they used the proposed system integrated into their toolchain to tackle three new but comparable briefs",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "required",
+       "quote": "In the AI-assisted session... they used the proposed system integrated into their toolchain",
+       "page": 5,
+       "_check": "fragments"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "they used the proposed system integrated into their toolchain",
+       "page": 5,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "In the AI-assisted session... they used the proposed system integrated into their toolchain",
+       "page": 5,
+       "_check": "fragments"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Clearly described."
+       }
+      }
+     }
+    ],
+    "results": []
+   },
+   {
+    "task_id": "T3",
+    "task_name": "General users and students completing poster mock-ups and icon designs",
+    "task_label": {
+     "value": "thinking_creatively",
+     "quote": "complete simpler tasks such as poster mock-ups and icon designs",
+     "page": 5,
+     "proposed": null,
+     "_check": "page"
+    },
+    "soc_major_group": {
+     "value": "27",
+     "quote": "poster mock-ups and icon designs",
+     "page": 5,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "open_ended",
+     "quote": "poster mock-ups and icon designs",
+     "page": 5,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "digital art creation assistant system",
+     "page": 2,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "Basic digital literacy but no formal art training.",
+     "quote": "participants with basic digital literacy but no formal art training",
+     "page": 5,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "Create poster mock-ups and icon designs.",
+     "quote": "complete simpler tasks such as poster mock-ups and icon designs",
+     "page": 5,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "Iterative design process.",
+     "quote": "total time to reach a self-declared “usable draft”",
+     "page": 5,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "Simple design tool, clipart library, or the AI assistant.",
+     "quote": "simple design tool and clipart library, then two tasks with the AI assistant",
+     "page": 5,
+     "_check": "page"
+    },
+    "task_notes": null,
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Clearly described."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Inferred from task descriptions."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "O2_1",
+      "outcome_name": "Time to usable draft",
+      "how_measured": "total time to reach a self-declared usable draft",
+      "outcome_unit": "min",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "duration",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O2_2",
+      "outcome_name": "Number of iterations",
+      "how_measured": "images generated or major revisions",
+      "outcome_unit": "count",
+      "outcome_direction": "neutral",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O2_3",
+      "outcome_name": "Satisfaction",
+      "how_measured": "subjective ratings of satisfaction",
+      "outcome_unit": "0-100",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O2_4",
+      "outcome_name": "Perceived control over style",
+      "how_measured": "subjective ratings of perceived control over style",
+      "outcome_unit": "1-5",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C7",
+      "arm_label": "Simple design tool and clipart library",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_prior",
+       "quote": "Each participant first performed two tasks with a simple design tool and clipart library",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "participants with basic digital literacy but no formal art training",
+       "quote": "participants with basic digital literacy but no formal art training",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "general_population",
+       "quote": "participants with basic digital literacy but no formal art training",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "participants with basic digital literacy but no formal art training",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "We recruit 152 participants",
+       "page": 5,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "We recruit 152 participants",
+       "page": 5,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 152,
+       "quote": "For the general-user cohort (n = 152), tasks were shorter and focused on poster-like compositions and app icons.",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "simple design tool and clipart library",
+       "quote": "Each participant first performed two tasks with a simple design tool and clipart library",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 5
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "performed two tasks with a simple design tool and clipart library",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 5
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 5
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 5
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Clearly stated."
+       }
+      }
+     },
+     {
+      "arm_id": "T3",
+      "arm_label": "AI assistant",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "then two tasks with the AI assistant.",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "participants with basic digital literacy but no formal art training",
+       "quote": "participants with basic digital literacy but no formal art training",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "general_population",
+       "quote": "participants with basic digital literacy but no formal art training",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "participants with basic digital literacy but no formal art training",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "We recruit 152 participants",
+       "page": 5,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "We recruit 152 participants",
+       "page": 5,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 152,
+       "quote": "For the general-user cohort (n = 152), tasks were shorter and focused on poster-like compositions and app icons.",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "the AI assistant",
+       "quote": "then two tasks with the AI assistant.",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "Proposed system",
+       "quote": "then two tasks with the AI assistant",
+       "page": 5,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "open_ended_assistance",
+       "quote": "then two tasks with the AI assistant",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "required",
+       "quote": "then two tasks with the AI assistant",
+       "page": 5,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "then two tasks with the AI assistant",
+       "page": 5,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "then two tasks with the AI assistant",
+       "page": 5,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Clearly stated."
+       }
+      }
+     }
+    ],
+    "results": []
+   },
+   {
+    "task_id": "T4",
+    "task_name": "User Study (Pooled)",
+    "task_label": {
+     "value": null,
+     "quote": "",
+     "page": 6,
+     "proposed": null
+    },
+    "soc_major_group": {
+     "value": "27",
+     "quote": "Summary of User Study Outcomes",
+     "page": 6,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "open_ended",
+     "quote": "Summary of User Study Outcomes",
+     "page": 6,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "Summary of User Study Outcomes",
+     "page": 6,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "Professionals and general users.",
+     "quote": "Summary of User Study Outcomes (N = 238)",
+     "page": 6,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "Produce drafts for concept sketches and mock-ups.",
+     "quote": "Summary of User Study Outcomes (N = 238)",
+     "page": 6,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "Iterative design.",
+     "quote": "Summary of User Study Outcomes (N = 238)",
+     "page": 6,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "Toolsets provided in respective tasks.",
+     "quote": "Summary of User Study Outcomes (N = 238)",
+     "page": 6,
+     "_check": "page"
+    },
+    "task_notes": "Pooled results of professional and general user cohorts.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Pooled task."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Pooled complexity."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "O2_1",
+      "outcome_name": "Time to usable draft",
+      "how_measured": "total time to reach a self-declared usable draft",
+      "outcome_unit": "min",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "duration",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O2_2",
+      "outcome_name": "Number of iterations",
+      "how_measured": "images generated or major revisions",
+      "outcome_unit": "count",
+      "outcome_direction": "neutral",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O2_3",
+      "outcome_name": "Satisfaction",
+      "how_measured": "subjective ratings of satisfaction",
+      "outcome_unit": "0-100",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O2_4",
+      "outcome_name": "Perceived control over style",
+      "how_measured": "subjective ratings of perceived control over style",
+      "outcome_unit": "1-5",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O2_5",
+      "outcome_name": "Perceived learning",
+      "how_measured": "subjective ratings of perceived learning",
+      "outcome_unit": "1-5",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C8",
+      "arm_label": "Baseline Tools",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_prior",
+       "quote": "Baseline Tools (Mean ± SD)",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "participants",
+       "quote": "Summary of User Study Outcomes (N = 238)",
+       "page": 6,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "general_population",
+       "quote": "Summary of User Study Outcomes (N = 238)",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "mixed",
+       "quote": "Summary of User Study Outcomes (N = 238)",
+       "page": 6,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "Summary of User Study Outcomes (N = 238)",
+       "page": 6,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "Summary of User Study Outcomes (N = 238)",
+       "page": 6,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 238,
+       "quote": "Table 4: Summary of User Study Outcomes (N = 238)",
+       "page": 6,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "baseline tools (usual tools or simple design tool)",
+       "quote": "Baseline Tools (Mean ± SD)",
+       "page": 6,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 6
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "Baseline Tools (Mean ± SD)",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 6
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 6
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 6
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Pooled baseline."
+       }
+      }
+     },
+     {
+      "arm_id": "T4",
+      "arm_label": "Proposed System",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "Proposed System (Mean ± SD)",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "participants",
+       "quote": "Summary of User Study Outcomes (N = 238)",
+       "page": 6,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "general_population",
+       "quote": "Summary of User Study Outcomes (N = 238)",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "mixed",
+       "quote": "Summary of User Study Outcomes (N = 238)",
+       "page": 6,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "Summary of User Study Outcomes (N = 238)",
+       "page": 6,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "Summary of User Study Outcomes (N = 238)",
+       "page": 6,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 238,
+       "quote": "Table 4: Summary of User Study Outcomes (N = 238)",
+       "page": 6,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "the proposed system",
+       "quote": "Proposed System (Mean ± SD)",
+       "page": 6,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "Proposed system",
+       "quote": "Proposed System (Mean ± SD)",
+       "page": 6,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "open_ended_assistance",
+       "quote": "Proposed System (Mean ± SD)",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "required",
+       "quote": "Proposed System (Mean ± SD)",
+       "page": 6,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "Proposed System (Mean ± SD)",
+       "page": 6,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "Proposed System (Mean ± SD)",
+       "page": 6,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Pooled treatment."
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Time to usable draft",
+      "measure_unit": "min",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Relative Change, row Time to usable draft (min)",
+      "outcome": "O2_1",
+      "estimate": "est_E19_1",
+      "estimand_id": "E19",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C8",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 46.3,
+      "sd": 11.2,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Time to usable draft (min) | 46.3 ± 11.2 | 30.4 ± 9.1 | −34.4%",
+      "stats_page": 6,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_E19_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Time to usable draft (min) | 46.3 ± 11.2 | 30.4 ± 9.1 | −34.4%",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Time to usable draft",
+      "measure_unit": "min",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Relative Change, row Time to usable draft (min)",
+      "outcome": "O2_1",
+      "estimate": "est_E19_1",
+      "estimand_id": "E19",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T4",
+      "vs_arm": "C8",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 238,
+      "mean": 30.4,
+      "sd": 9.1,
+      "effect_reported": "−34.4%",
+      "effect_value": -34.4,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "−34.4%",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Relative change across arms — Main user study outcome",
+      "stats_quote": "Time to usable draft (min) | 46.3 ± 11.2 | 30.4 ± 9.1 | −34.4%",
+      "stats_page": 6,
+      "effect_quote": "Time to usable draft (min) | 46.3 ± 11.2 | 30.4 ± 9.1 | −34.4%",
+      "effect_page": 6,
+      "estimate_id": "est_E19_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Time to usable draft (min) | 46.3 ± 11.2 | 30.4 ± 9.1 | −34.4%",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Number of iterations",
+      "measure_unit": "count",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "effort"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Relative Change, row Number of iterations",
+      "outcome": "O2_2",
+      "estimate": "est_E20_1",
+      "estimand_id": "E20",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C8",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 7.1,
+      "sd": 3.0,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Number of iterations | 7.1 ± 3.0 | 12.5 ± 4.6 | +76.1%",
+      "stats_page": 6,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_E20_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Number of iterations | 7.1 ± 3.0 | 12.5 ± 4.6 | +76.1%",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Number of iterations",
+      "measure_unit": "count",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "effort"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Relative Change, row Number of iterations",
+      "outcome": "O2_2",
+      "estimate": "est_E20_1",
+      "estimand_id": "E20",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T4",
+      "vs_arm": "C8",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 238,
+      "mean": 12.5,
+      "sd": 4.6,
+      "effect_reported": "+76.1%",
+      "effect_value": 76.1,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "+76.1%",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Relative change across arms — Main user study outcome",
+      "stats_quote": "Number of iterations | 7.1 ± 3.0 | 12.5 ± 4.6 | +76.1%",
+      "stats_page": 6,
+      "effect_quote": "Number of iterations | 7.1 ± 3.0 | 12.5 ± 4.6 | +76.1%",
+      "effect_page": 6,
+      "estimate_id": "est_E20_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Number of iterations | 7.1 ± 3.0 | 12.5 ± 4.6 | +76.1%",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Satisfaction",
+      "measure_unit": "0-100",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Relative Change, row Satisfaction (0–100)",
+      "outcome": "O2_3",
+      "estimate": "est_E21_1",
+      "estimand_id": "E21",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C8",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 73.1,
+      "sd": 10.5,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Satisfaction (0–100) | 73.1 ± 10.5 | 88.6 ± 7.9 | +21.2%",
+      "stats_page": 6,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_E21_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Satisfaction (0–100) | 73.1 ± 10.5 | 88.6 ± 7.9 | +21.2%",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Satisfaction",
+      "measure_unit": "0-100",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Relative Change, row Satisfaction (0–100)",
+      "outcome": "O2_3",
+      "estimate": "est_E21_1",
+      "estimand_id": "E21",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T4",
+      "vs_arm": "C8",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 238,
+      "mean": 88.6,
+      "sd": 7.9,
+      "effect_reported": "+21.2%",
+      "effect_value": 21.2,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "+21.2%",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Relative change across arms — Main user study outcome",
+      "stats_quote": "Satisfaction (0–100) | 73.1 ± 10.5 | 88.6 ± 7.9 | +21.2%",
+      "stats_page": 6,
+      "effect_quote": "Satisfaction (0–100) | 73.1 ± 10.5 | 88.6 ± 7.9 | +21.2%",
+      "effect_page": 6,
+      "estimate_id": "est_E21_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Satisfaction (0–100) | 73.1 ± 10.5 | 88.6 ± 7.9 | +21.2%",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Perceived control over style",
+      "measure_unit": "1-5",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Relative Change, row Perceived control over style (1–5)",
+      "outcome": "O2_4",
+      "estimate": "est_E22_1",
+      "estimand_id": "E22",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C8",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 3.1,
+      "sd": 0.8,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Perceived control over style (1–5) | 3.1 ± 0.8 | 4.2 ± 0.7 | +35.5%",
+      "stats_page": 6,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_E22_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Perceived control over style (1–5) | 3.1 ± 0.8 | 4.2 ± 0.7 | +35.5%",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Perceived control over style",
+      "measure_unit": "1-5",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Relative Change, row Perceived control over style (1–5)",
+      "outcome": "O2_4",
+      "estimate": "est_E22_1",
+      "estimand_id": "E22",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T4",
+      "vs_arm": "C8",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 238,
+      "mean": 4.2,
+      "sd": 0.7,
+      "effect_reported": "+35.5%",
+      "effect_value": 35.5,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "+35.5%",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Relative change across arms — Main user study outcome",
+      "stats_quote": "Perceived control over style (1–5) | 3.1 ± 0.8 | 4.2 ± 0.7 | +35.5%",
+      "stats_page": 6,
+      "effect_quote": "Perceived control over style (1–5) | 3.1 ± 0.8 | 4.2 ± 0.7 | +35.5%",
+      "effect_page": 6,
+      "estimate_id": "est_E22_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Perceived control over style (1–5) | 3.1 ± 0.8 | 4.2 ± 0.7 | +35.5%",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Perceived learning",
+      "measure_unit": "1-5",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "students only",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Relative Change, row Perceived learning (students only)",
+      "outcome": "O2_5",
+      "estimate": "est_E23_1",
+      "estimand_id": "E23",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C8",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 3.4,
+      "sd": 0.9,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Perceived learning (students only) | 3.4 ± 0.9 | 4.3 ± 0.6 | +26.5%",
+      "stats_page": 6,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_E23_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Perceived learning (students only) | 3.4 ± 0.9 | 4.3 ± 0.6 | +26.5%",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Perceived learning",
+      "measure_unit": "1-5",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "students only",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Relative Change, row Perceived learning (students only)",
+      "outcome": "O2_5",
+      "estimate": "est_E23_1",
+      "estimand_id": "E23",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T4",
+      "vs_arm": "C8",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 238,
+      "mean": 4.3,
+      "sd": 0.6,
+      "effect_reported": "+26.5%",
+      "effect_value": 26.5,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "+26.5%",
+      "_se_cell_as_printed": null,
+      "_placement_quote": "students only",
+      "_placement_page": 6,
+      "result_notes": "main: Relative change across arms — Main user study outcome",
+      "stats_quote": "Perceived learning (students only) | 3.4 ± 0.9 | 4.3 ± 0.6 | +26.5%",
+      "stats_page": 6,
+      "effect_quote": "Perceived learning (students only) | 3.4 ± 0.9 | 4.3 ± 0.6 | +26.5%",
+      "effect_page": 6,
+      "estimate_id": "est_E23_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Perceived learning (students only) | 3.4 ± 0.9 | 4.3 ± 0.6 | +26.5%",
+        6
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "task_id": "T5",
+    "task_name": "Ablation Study",
+    "task_label": {
+     "value": null,
+     "quote": "",
+     "page": 6,
+     "proposed": null
+    },
+    "soc_major_group": {
+     "value": "not_applicable",
+     "quote": "conducted an ablation study with three configurations",
+     "page": 6,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "open_ended",
+     "quote": "conducted an ablation study with three configurations",
+     "page": 6,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "conducted an ablation study with three configurations",
+     "page": 6,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "Ablation study without human participation.",
+     "quote": "conducted an ablation study with three configurations",
+     "page": 6,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "Compare models on metrics.",
+     "quote": "measured style match, latency, and satisfaction on a subset of tasks",
+     "page": 6,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "System ablation tests.",
+     "quote": "measured style match, latency, and satisfaction on a subset of tasks",
+     "page": 6,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "Model ablation components.",
+     "quote": "measured style match, latency, and satisfaction on a subset of tasks",
+     "page": 6,
+     "_check": "page"
+    },
+    "task_notes": "AI only task.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Clearly stated."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Not applicable."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "O5_1",
+      "outcome_name": "Style match",
+      "how_measured": "measured on a subset of tasks for ablation",
+      "outcome_unit": "metric",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "pass_rate",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O5_2",
+      "outcome_name": "Latency",
+      "how_measured": "measured on a subset of tasks for ablation",
+      "outcome_unit": "s",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "duration",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O5_3",
+      "outcome_name": "Satisfaction",
+      "how_measured": "measured on a subset of tasks for ablation",
+      "outcome_unit": "score",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C9",
+      "arm_label": "System without multi-scale feature fusion",
+      "is_baseline": true,
+      "control_type": {
+       "value": "other_ai",
+       "quote": "system without multi-scale feature fusion",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "subset of tasks",
+       "quote": "measured style match, latency, and satisfaction on a subset of tasks",
+       "page": 6,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "ai_alone",
+       "quote": "conducted an ablation study with three configurations",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "not_applicable",
+       "quote": "conducted an ablation study with three configurations",
+       "page": 6,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "not_applicable",
+       "quote": "conducted an ablation study with three configurations",
+       "page": 6,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "conducted an ablation study with three configurations",
+       "page": 6,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "system without multi-scale feature fusion",
+       "page": 6,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "system without multi-scale feature fusion",
+       "quote": "system without multi-scale feature fusion",
+       "page": 6,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "system without multi-scale feature fusion",
+       "quote": "system without multi-scale feature fusion",
+       "page": 6,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_only",
+       "quote": "system without multi-scale feature fusion",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "not_stated",
+       "quote": "",
+       "page": 6
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "system without multi-scale feature fusion",
+       "page": 6,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "system without multi-scale feature fusion",
+       "page": 6,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Clearly stated."
+       }
+      }
+     },
+     {
+      "arm_id": "C10",
+      "arm_label": "System without cross-attention refinement",
+      "is_baseline": true,
+      "control_type": {
+       "value": "other_ai",
+       "quote": "system without cross-attention refinement.",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "subset of tasks",
+       "quote": "measured style match, latency, and satisfaction on a subset of tasks",
+       "page": 6,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "ai_alone",
+       "quote": "conducted an ablation study with three configurations",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "not_applicable",
+       "quote": "conducted an ablation study with three configurations",
+       "page": 6,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "not_applicable",
+       "quote": "conducted an ablation study with three configurations",
+       "page": 6,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "conducted an ablation study with three configurations",
+       "page": 6,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "system without cross-attention refinement.",
+       "page": 6,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "system without cross-attention refinement",
+       "quote": "system without cross-attention refinement.",
+       "page": 6,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "system without cross-attention refinement",
+       "quote": "system without cross-attention refinement",
+       "page": 6,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_only",
+       "quote": "system without cross-attention refinement",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "not_stated",
+       "quote": "",
+       "page": 6
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "system without cross-attention refinement",
+       "page": 6,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "system without cross-attention refinement",
+       "page": 6,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Clearly stated."
+       }
+      }
+     },
+     {
+      "arm_id": "T5",
+      "arm_label": "Full system",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "full system;",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "subset of tasks",
+       "quote": "measured style match, latency, and satisfaction on a subset of tasks",
+       "page": 6,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "ai_alone",
+       "quote": "conducted an ablation study with three configurations",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "not_applicable",
+       "quote": "conducted an ablation study with three configurations",
+       "page": 6,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "not_applicable",
+       "quote": "conducted an ablation study with three configurations",
+       "page": 6,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "conducted an ablation study with three configurations",
+       "page": 6,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "full system;",
+       "page": 6,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "full system",
+       "quote": "full system;",
+       "page": 6,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "Full system",
+       "quote": "full system",
+       "page": 6,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_only",
+       "quote": "full system",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "not_stated",
+       "quote": "",
+       "page": 6
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "full system",
+       "page": 6,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "full system",
+       "page": 6,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Clearly stated."
+       }
+      }
+     }
+    ],
+    "results": []
+   }
+  ]
+ },
+ "quotes": [
+  {
+   "path": "study.scale",
+   "quote": "We recruit 86 professional creators... We recruit 152 participants",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "study.research_design",
+   "quote": "In the baseline session, they used their usual tools... In the AI-assisted session, held at least one week later",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "study.identification_strategy",
+   "quote": "In the baseline session, they used their usual tools... In the AI-assisted session, held at least one week later to reduce carry-over effects",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "study.experimental_design",
+   "quote": "participants completed two sessions. In the baseline session... In the AI-assisted session",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "study.unit_of_analysis",
+   "quote": "For the professional cohort (n = 86), participants completed two sessions.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "study.data_source",
+   "quote": "The evaluation comprises three parts: ... User study with professionals.",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "study.sample_size",
+   "quote": "Summary of User Study Outcomes (N = 238)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic",
+   "quote": "improves creation efficiency, increases the number of stylistic variations explored",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_dimension",
+   "quote": "users achieved usable drafts in roughly two-thirds of the time required with their prior tools",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].soc_major_group",
+   "quote": "System benchmarking. We compare our system to three baselines",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_structure",
+   "quote": "subjective image quality ratings",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_embodiment",
+   "quote": "average generation time for 1024×1024 images",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].knowledge_education",
+   "quote": "System benchmarking. We compare our system to three baselines",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].goal_path_specification",
+   "quote": "Metrics include average generation time for 1024×1024 images, style-transfer match, and subjective image quality ratings.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].interdependence",
+   "quote": "average generation time for 1024×1024 images",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].resources_context",
+   "quote": "average generation time for 1024×1024 images",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].control_type",
+   "quote": "a traditional graphics toolchain (manual painting with brush presets)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population",
+   "quote": "average generation time for 1024×1024 images",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population_type",
+   "quote": "System benchmarking. We compare our system to three baselines",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_expertise",
+   "quote": "System benchmarking. We compare our system to three baselines",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_representativeness",
+   "quote": "System benchmarking. We compare our system to three baselines",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].countries",
+   "quote": "System benchmarking. We compare our system to three baselines",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].n_arm",
+   "quote": "a traditional graphics toolchain (manual painting with brush presets)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].arm_description",
+   "quote": "a traditional graphics toolchain (manual painting with brush presets)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_role",
+   "quote": "traditional graphics toolchain (manual painting with brush presets)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].control_type",
+   "quote": "a vanilla Stable Diffusion model with default configuration",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population",
+   "quote": "average generation time for 1024×1024 images",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population_type",
+   "quote": "vanilla Stable Diffusion model with default configuration",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_expertise",
+   "quote": "vanilla Stable Diffusion model with default configuration",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_representativeness",
+   "quote": "vanilla Stable Diffusion model with default configuration",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].countries",
+   "quote": "vanilla Stable Diffusion model with default configuration",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].n_arm",
+   "quote": "a vanilla Stable Diffusion model with default configuration",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].arm_description",
+   "quote": "a vanilla Stable Diffusion model with default configuration",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_model",
+   "quote": "vanilla Stable Diffusion model with default configuration",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_role",
+   "quote": "vanilla Stable Diffusion model with default configuration",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].is_agentic",
+   "quote": "vanilla Stable Diffusion model with default configuration",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_measure",
+   "quote": "vanilla Stable Diffusion model with default configuration",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].control_type",
+   "quote": "a heavier diffusion model similar to SDXL",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population",
+   "quote": "average generation time for 1024×1024 images",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population_type",
+   "quote": "heavier diffusion model similar to SDXL",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_expertise",
+   "quote": "heavier diffusion model similar to SDXL",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_representativeness",
+   "quote": "heavier diffusion model similar to SDXL",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].countries",
+   "quote": "heavier diffusion model similar to SDXL",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].n_arm",
+   "quote": "a heavier diffusion model similar to SDXL",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].arm_description",
+   "quote": "a heavier diffusion model similar to SDXL",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_model",
+   "quote": "heavier diffusion model similar to SDXL",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_role",
+   "quote": "heavier diffusion model similar to SDXL",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].is_agentic",
+   "quote": "heavier diffusion model similar to SDXL",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_measure",
+   "quote": "heavier diffusion model similar to SDXL",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].control_type",
+   "quote": "Figure 3: Style-transfer match accuracy for SANet-like baseline, attention-enhanced model, and the proposed system, evaluated on 15 curated artistic styles.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_population",
+   "quote": "average generation time for 1024×1024 images",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_population_type",
+   "quote": "baseline style transfer network",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_expertise",
+   "quote": "baseline style transfer network",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_representativeness",
+   "quote": "baseline style transfer network",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].countries",
+   "quote": "baseline style transfer network",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].n_arm",
+   "quote": "Figure 3: Style-transfer match accuracy for SANet-like baseline, attention-enhanced model, and the proposed system, evaluated on 15 curated artistic styles.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].arm_description",
+   "quote": "Figure 3: Style-transfer match accuracy for SANet-like baseline, attention-enhanced model, and the proposed system, evaluated on 15 curated artistic styles.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].ai_model",
+   "quote": "baseline style transfer network",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].ai_role",
+   "quote": "baseline style transfer network",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].is_agentic",
+   "quote": "baseline style transfer network",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].ai_measure",
+   "quote": "baseline style transfer network",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].control_type",
+   "quote": "Figure 3: Style-transfer match accuracy for SANet-like baseline, attention-enhanced model, and the proposed system, evaluated on 15 curated artistic styles.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].sample_population",
+   "quote": "average generation time for 1024×1024 images",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].sample_population_type",
+   "quote": "stronger attention-based variant",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].sample_expertise",
+   "quote": "stronger attention-based variant",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].sample_representativeness",
+   "quote": "stronger attention-based variant",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].countries",
+   "quote": "stronger attention-based variant",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].n_arm",
+   "quote": "Figure 3: Style-transfer match accuracy for SANet-like baseline, attention-enhanced model, and the proposed system, evaluated on 15 curated artistic styles.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].arm_description",
+   "quote": "Figure 3: Style-transfer match accuracy for SANet-like baseline, attention-enhanced model, and the proposed system, evaluated on 15 curated artistic styles.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].ai_model",
+   "quote": "stronger attention-based variant",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].ai_role",
+   "quote": "stronger attention-based variant",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].is_agentic",
+   "quote": "stronger attention-based variant",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].ai_measure",
+   "quote": "stronger attention-based variant",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].control_type",
+   "quote": "...and our integrated system.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].sample_population",
+   "quote": "average generation time for 1024×1024 images",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].sample_population_type",
+   "quote": "Proposed system (ours)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].sample_expertise",
+   "quote": "Proposed system (ours)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].sample_representativeness",
+   "quote": "Proposed system (ours)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].countries",
+   "quote": "Proposed system (ours)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].n_arm",
+   "quote": "...and our integrated system.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].arm_description",
+   "quote": "...and our integrated system.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].ai_model",
+   "quote": "Proposed system (ours)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].ai_role",
+   "quote": "Proposed system (ours)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].is_agentic",
+   "quote": "Proposed system (ours)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].ai_measure",
+   "quote": "Proposed system (ours)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].task_label",
+   "quote": "produce concept sketches for three briefs (character design, environment, and UI mock-up)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].soc_major_group",
+   "quote": "professional creators (illustrators, concept artists, and game artists)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].task_structure",
+   "quote": "produce concept sketches for three briefs",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].task_embodiment",
+   "quote": "digital art creation assistant system",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].knowledge_education",
+   "quote": "professional creators (illustrators, concept artists, and game artists)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].goal_path_specification",
+   "quote": "produce concept sketches for three briefs (character design, environment, and UI mock-up)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].interdependence",
+   "quote": "total time to reach a self-declared “usable draft”",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].resources_context",
+   "quote": "tackle three new but comparable briefs",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].control_type",
+   "quote": "In the baseline session, they used their usual tools to produce concept sketches for three briefs",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_population",
+   "quote": "professional creators (illustrators, concept artists, and game artists)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_population_type",
+   "quote": "professional creators (illustrators, concept artists, and game artists)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_expertise",
+   "quote": "professional creators (illustrators, concept artists, and game artists)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_representativeness",
+   "quote": "We recruit 86 professional creators",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].countries",
+   "quote": "We recruit 86 professional creators",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].n_arm",
+   "quote": "For the professional cohort (n = 86), participants completed two sessions.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].arm_description",
+   "quote": "In the baseline session, they used their usual tools to produce concept sketches for three briefs",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].ai_role",
+   "quote": "In the baseline session, they used their usual tools to produce concept sketches",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].control_type",
+   "quote": "In the AI-assisted session, held at least one week later to reduce carry-over effects, they used the proposed system integrated into their toolchain",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_population",
+   "quote": "professional creators (illustrators, concept artists, and game artists)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_population_type",
+   "quote": "professional creators (illustrators, concept artists, and game artists)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_expertise",
+   "quote": "professional creators (illustrators, concept artists, and game artists)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_representativeness",
+   "quote": "We recruit 86 professional creators",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].countries",
+   "quote": "We recruit 86 professional creators",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].n_arm",
+   "quote": "For the professional cohort (n = 86), participants completed two sessions.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].arm_description",
+   "quote": "In the AI-assisted session, held at least one week later to reduce carry-over effects, they used the proposed system integrated into their toolchain",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_model",
+   "quote": "they used the proposed system integrated into their toolchain",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_role",
+   "quote": "they used the proposed system integrated into their toolchain to tackle three new but comparable briefs",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_use_required",
+   "quote": "In the AI-assisted session... they used the proposed system integrated into their toolchain",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].arms[1].is_agentic",
+   "quote": "they used the proposed system integrated into their toolchain",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_measure",
+   "quote": "In the AI-assisted session... they used the proposed system integrated into their toolchain",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[2].task_label",
+   "quote": "complete simpler tasks such as poster mock-ups and icon designs",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].soc_major_group",
+   "quote": "poster mock-ups and icon designs",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].task_structure",
+   "quote": "poster mock-ups and icon designs",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].task_embodiment",
+   "quote": "digital art creation assistant system",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].knowledge_education",
+   "quote": "participants with basic digital literacy but no formal art training",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].goal_path_specification",
+   "quote": "complete simpler tasks such as poster mock-ups and icon designs",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].interdependence",
+   "quote": "total time to reach a self-declared “usable draft”",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].resources_context",
+   "quote": "simple design tool and clipart library, then two tasks with the AI assistant",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].control_type",
+   "quote": "Each participant first performed two tasks with a simple design tool and clipart library",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].sample_population",
+   "quote": "participants with basic digital literacy but no formal art training",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].sample_population_type",
+   "quote": "participants with basic digital literacy but no formal art training",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].sample_expertise",
+   "quote": "participants with basic digital literacy but no formal art training",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].sample_representativeness",
+   "quote": "We recruit 152 participants",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].countries",
+   "quote": "We recruit 152 participants",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].n_arm",
+   "quote": "For the general-user cohort (n = 152), tasks were shorter and focused on poster-like compositions and app icons.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].arm_description",
+   "quote": "Each participant first performed two tasks with a simple design tool and clipart library",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[0].ai_role",
+   "quote": "performed two tasks with a simple design tool and clipart library",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].control_type",
+   "quote": "then two tasks with the AI assistant.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].sample_population",
+   "quote": "participants with basic digital literacy but no formal art training",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].sample_population_type",
+   "quote": "participants with basic digital literacy but no formal art training",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].sample_expertise",
+   "quote": "participants with basic digital literacy but no formal art training",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].sample_representativeness",
+   "quote": "We recruit 152 participants",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].countries",
+   "quote": "We recruit 152 participants",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].n_arm",
+   "quote": "For the general-user cohort (n = 152), tasks were shorter and focused on poster-like compositions and app icons.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].arm_description",
+   "quote": "then two tasks with the AI assistant.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].ai_model",
+   "quote": "then two tasks with the AI assistant",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].ai_role",
+   "quote": "then two tasks with the AI assistant",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].ai_use_required",
+   "quote": "then two tasks with the AI assistant",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].is_agentic",
+   "quote": "then two tasks with the AI assistant",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].arms[1].ai_measure",
+   "quote": "then two tasks with the AI assistant",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].soc_major_group",
+   "quote": "Summary of User Study Outcomes",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].task_structure",
+   "quote": "Summary of User Study Outcomes",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].task_embodiment",
+   "quote": "Summary of User Study Outcomes",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].knowledge_education",
+   "quote": "Summary of User Study Outcomes (N = 238)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].goal_path_specification",
+   "quote": "Summary of User Study Outcomes (N = 238)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].interdependence",
+   "quote": "Summary of User Study Outcomes (N = 238)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].resources_context",
+   "quote": "Summary of User Study Outcomes (N = 238)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].control_type",
+   "quote": "Baseline Tools (Mean ± SD)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].sample_population",
+   "quote": "Summary of User Study Outcomes (N = 238)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].sample_population_type",
+   "quote": "Summary of User Study Outcomes (N = 238)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].sample_expertise",
+   "quote": "Summary of User Study Outcomes (N = 238)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].sample_representativeness",
+   "quote": "Summary of User Study Outcomes (N = 238)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].countries",
+   "quote": "Summary of User Study Outcomes (N = 238)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].n_arm",
+   "quote": "Table 4: Summary of User Study Outcomes (N = 238)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].arm_description",
+   "quote": "Baseline Tools (Mean ± SD)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].ai_role",
+   "quote": "Baseline Tools (Mean ± SD)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].control_type",
+   "quote": "Proposed System (Mean ± SD)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].sample_population",
+   "quote": "Summary of User Study Outcomes (N = 238)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].sample_population_type",
+   "quote": "Summary of User Study Outcomes (N = 238)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].sample_expertise",
+   "quote": "Summary of User Study Outcomes (N = 238)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].sample_representativeness",
+   "quote": "Summary of User Study Outcomes (N = 238)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].countries",
+   "quote": "Summary of User Study Outcomes (N = 238)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].n_arm",
+   "quote": "Table 4: Summary of User Study Outcomes (N = 238)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].arm_description",
+   "quote": "Proposed System (Mean ± SD)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].ai_model",
+   "quote": "Proposed System (Mean ± SD)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].ai_role",
+   "quote": "Proposed System (Mean ± SD)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].ai_use_required",
+   "quote": "Proposed System (Mean ± SD)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].is_agentic",
+   "quote": "Proposed System (Mean ± SD)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].ai_measure",
+   "quote": "Proposed System (Mean ± SD)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].soc_major_group",
+   "quote": "conducted an ablation study with three configurations",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].task_structure",
+   "quote": "conducted an ablation study with three configurations",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].task_embodiment",
+   "quote": "conducted an ablation study with three configurations",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].knowledge_education",
+   "quote": "conducted an ablation study with three configurations",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].goal_path_specification",
+   "quote": "measured style match, latency, and satisfaction on a subset of tasks",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].interdependence",
+   "quote": "measured style match, latency, and satisfaction on a subset of tasks",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].resources_context",
+   "quote": "measured style match, latency, and satisfaction on a subset of tasks",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[0].control_type",
+   "quote": "system without multi-scale feature fusion",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[0].sample_population",
+   "quote": "measured style match, latency, and satisfaction on a subset of tasks",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[0].sample_population_type",
+   "quote": "conducted an ablation study with three configurations",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[0].sample_expertise",
+   "quote": "conducted an ablation study with three configurations",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[0].sample_representativeness",
+   "quote": "conducted an ablation study with three configurations",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[0].countries",
+   "quote": "conducted an ablation study with three configurations",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[0].n_arm",
+   "quote": "system without multi-scale feature fusion",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[0].arm_description",
+   "quote": "system without multi-scale feature fusion",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[0].ai_model",
+   "quote": "system without multi-scale feature fusion",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[0].ai_role",
+   "quote": "system without multi-scale feature fusion",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[0].is_agentic",
+   "quote": "system without multi-scale feature fusion",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[0].ai_measure",
+   "quote": "system without multi-scale feature fusion",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[1].control_type",
+   "quote": "system without cross-attention refinement.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[1].sample_population",
+   "quote": "measured style match, latency, and satisfaction on a subset of tasks",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[1].sample_population_type",
+   "quote": "conducted an ablation study with three configurations",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[1].sample_expertise",
+   "quote": "conducted an ablation study with three configurations",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[1].sample_representativeness",
+   "quote": "conducted an ablation study with three configurations",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[1].countries",
+   "quote": "conducted an ablation study with three configurations",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[1].n_arm",
+   "quote": "system without cross-attention refinement.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[1].arm_description",
+   "quote": "system without cross-attention refinement.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[1].ai_model",
+   "quote": "system without cross-attention refinement",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[1].ai_role",
+   "quote": "system without cross-attention refinement",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[1].is_agentic",
+   "quote": "system without cross-attention refinement",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[1].ai_measure",
+   "quote": "system without cross-attention refinement",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[2].control_type",
+   "quote": "full system;",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[2].sample_population",
+   "quote": "measured style match, latency, and satisfaction on a subset of tasks",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[2].sample_population_type",
+   "quote": "conducted an ablation study with three configurations",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[2].sample_expertise",
+   "quote": "conducted an ablation study with three configurations",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[2].sample_representativeness",
+   "quote": "conducted an ablation study with three configurations",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[2].countries",
+   "quote": "conducted an ablation study with three configurations",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[2].n_arm",
+   "quote": "full system;",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[2].arm_description",
+   "quote": "full system;",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[2].ai_model",
+   "quote": "full system",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[2].ai_role",
+   "quote": "full system",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[2].is_agentic",
+   "quote": "full system",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[4].arms[2].ai_measure",
+   "quote": "full system",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[0].stats",
+   "quote": "Traditional toolchain | 2.10 (brush preset render) | – | 3.8",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[1].stats",
+   "quote": "Traditional toolchain | 2.10 (brush preset render) | – | 3.8",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[1].effect",
+   "quote": "Traditional toolchain | 2.10 (brush preset render) | – | 3.8",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[2].stats",
+   "quote": "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[3].stats",
+   "quote": "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[3].effect",
+   "quote": "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[4].stats",
+   "quote": "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[5].stats",
+   "quote": "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[5].effect",
+   "quote": "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[6].stats",
+   "quote": "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[7].stats",
+   "quote": "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[7].effect",
+   "quote": "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[8].stats",
+   "quote": "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[9].stats",
+   "quote": "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[9].effect",
+   "quote": "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[10].stats",
+   "quote": "Traditional toolchain | 2.10 (brush preset render) | – | 3.8",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[11].stats",
+   "quote": "Traditional toolchain | 2.10 (brush preset render) | – | 3.8",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[11].effect",
+   "quote": "Traditional toolchain | 2.10 (brush preset render) | – | 3.8",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[12].stats",
+   "quote": "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[13].stats",
+   "quote": "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[13].effect",
+   "quote": "Stable Diffusion baseline | 1.50 | 88.2 | 4.1",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[14].stats",
+   "quote": "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[15].stats",
+   "quote": "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[15].effect",
+   "quote": "SDXL-like heavy model | 1.60 | 90.0 | 4.3",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[0].stats",
+   "quote": "Time to usable draft (min) | 46.3 ± 11.2 | 30.4 ± 9.1 | −34.4%",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[1].stats",
+   "quote": "Time to usable draft (min) | 46.3 ± 11.2 | 30.4 ± 9.1 | −34.4%",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[1].effect",
+   "quote": "Time to usable draft (min) | 46.3 ± 11.2 | 30.4 ± 9.1 | −34.4%",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[2].stats",
+   "quote": "Number of iterations | 7.1 ± 3.0 | 12.5 ± 4.6 | +76.1%",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[3].stats",
+   "quote": "Number of iterations | 7.1 ± 3.0 | 12.5 ± 4.6 | +76.1%",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[3].effect",
+   "quote": "Number of iterations | 7.1 ± 3.0 | 12.5 ± 4.6 | +76.1%",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[4].stats",
+   "quote": "Satisfaction (0–100) | 73.1 ± 10.5 | 88.6 ± 7.9 | +21.2%",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[5].stats",
+   "quote": "Satisfaction (0–100) | 73.1 ± 10.5 | 88.6 ± 7.9 | +21.2%",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[5].effect",
+   "quote": "Satisfaction (0–100) | 73.1 ± 10.5 | 88.6 ± 7.9 | +21.2%",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[6].stats",
+   "quote": "Perceived control over style (1–5) | 3.1 ± 0.8 | 4.2 ± 0.7 | +35.5%",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[7].stats",
+   "quote": "Perceived control over style (1–5) | 3.1 ± 0.8 | 4.2 ± 0.7 | +35.5%",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[7].effect",
+   "quote": "Perceived control over style (1–5) | 3.1 ± 0.8 | 4.2 ± 0.7 | +35.5%",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[8].stats",
+   "quote": "Perceived learning (students only) | 3.4 ± 0.9 | 4.3 ± 0.6 | +26.5%",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[9].stats",
+   "quote": "Perceived learning (students only) | 3.4 ± 0.9 | 4.3 ± 0.6 | +26.5%",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[9].effect",
+   "quote": "Perceived learning (students only) | 3.4 ± 0.9 | 4.3 ± 0.6 | +26.5%",
+   "page": 6,
+   "check": "page"
+  }
+ ],
+ "issues": [
+  {
+   "path": "tasks[0].results[1].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 0.78 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[3].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 0.78 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[5].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 0.78 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[7].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 93.1 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[9].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 93.1 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[11].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 4.5 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[13].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 4.5 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[15].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 4.5 does not appear in its quote"
+  },
+  {
+   "path": "tasks[3].results[1].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 238 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[3].results[3].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 238 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[3].results[5].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 238 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[3].results[7].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 238 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[3].results[9].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 238 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].arms[0].control_type",
+   "code": "other_without_term",
+   "severity": "warn",
+   "message": "control_type is other without a proposed term"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_representativeness",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'not_applicable' is not a category of sample_representativeness"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_representativeness",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'not_applicable' is not a category of sample_representativeness"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_representativeness",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'not_applicable' is not a category of sample_representativeness"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_representativeness",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'not_applicable' is not a category of sample_representativeness"
+  },
+  {
+   "path": "tasks[0].arms[4].sample_representativeness",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'not_applicable' is not a category of sample_representativeness"
+  },
+  {
+   "path": "tasks[0].arms[5].sample_representativeness",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'not_applicable' is not a category of sample_representativeness"
+  },
+  {
+   "path": "tasks[4].arms[0].sample_representativeness",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'not_applicable' is not a category of sample_representativeness"
+  },
+  {
+   "path": "tasks[4].arms[1].sample_representativeness",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'not_applicable' is not a category of sample_representativeness"
+  },
+  {
+   "path": "tasks[4].arms[2].sample_representativeness",
+   "code": "not_in_options",
+   "severity": "fail",
+   "message": "'not_applicable' is not a category of sample_representativeness"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E1_1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 0.78 is not in the cited row “Traditional toolchain” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E2_1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 0.78 is not in the cited row “Stable Diffusion baseline” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E3_1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 0.78 is not in the cited row “SDXL-like heavy model” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E4_1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 93.1 is not in the cited row “Stable Diffusion baseline” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E5_1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 93.1 is not in the cited row “SDXL-like heavy model” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E8_1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 4.5 is not in the cited row “Traditional toolchain” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E9_1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 4.5 is not in the cited row “Stable Diffusion baseline” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_E10_1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 4.5 is not in the cited row “SDXL-like heavy model” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[3]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Proposed system (ours)” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Baseline Tools (Mean ± SD)” of Table 4 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].header[2]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Proposed System (Mean ± SD)” of Table 4 is never cited although the panel is in use"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O1_2"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C4 on O1_1"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C4 on O1_3"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C5 on O1_1"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C5 on O1_3"
+  }
+ ]
+}

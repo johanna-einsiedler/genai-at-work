@@ -1,0 +1,2952 @@
+{
+ "tasks": [
+  {
+   "quote": "We construct an author-level panel of peer-reviewed publications from 2019 to 2025 in Economics, Psychology, and the Other Social Sciences",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Scientific publication",
+   "description": "Researchers authoring and publishing peer-reviewed journal articles over the period 2019-2025.",
+   "sample": "Authors with at least one publication before and after ChatGPT release in Economics, Psychology, and Other Social Sciences.",
+   "check": "other_page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "We implement one-to-one nearest-neighbor propensity-score matching to construct a comparison group of researchers with similar pre-treatment characteristics.",
+   "page": 16,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Non-writers",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Did not show post-ChatGPT increase in GenAI-associated linguistic markers",
+   "sample": "Matched comparison authors",
+   "n": 53709,
+   "n_quote": "The final sample comprises 107,418 researchers, consisting of 53,709 researchers classified as GenAI-assisted writers and an equal number of matched comparison authors.",
+   "n_page": 17,
+   "check": "other_page",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "we classify authors as GenAI-assisted writers when these markers become more prevalent in their publication titles and abstracts relative to their own pre-ChatGPT baseline.",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "GenAI-assisted writers",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "GenAI-assisted writing, identified by increased post-ChatGPT use of selected lexical markers",
+   "sample": "Researchers whose published writing shows evidence consistent with GenAI assistance",
+   "n": 53709,
+   "n_quote": "The final sample comprises 107,418 researchers, consisting of 53,709 researchers classified as GenAI-assisted writers and an equal number of matched comparison authors.",
+   "n_page": 17,
+   "check": "other_page",
+   "n_check": "other_page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Scientific productivity is measured by the annual number of peer-reviewed articles, including author-years with zero output.",
+   "page": 10,
+   "outcome_id": "O_prod",
+   "measure": "Scientific productivity",
+   "unit": "annual number of publications",
+   "direction": "up",
+   "how_measured": "annual number of peer-reviewed articles, including author-years with zero output",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "For every author-year, we calculate the mean SJR across the articles the author published that year",
+   "page": 11,
+   "outcome_id": "O_jp_mean",
+   "measure": "Average journal placement",
+   "unit": "mean SCImago Journal Rank (SJR)",
+   "direction": "up",
+   "how_measured": "calculated as the mean SJR across the articles the author published that year",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "For publication counts, we distinguish between papers in top-5% journals, as defined in Section 3.1, and papers outside this tier.",
+   "page": 25,
+   "outcome_id": "O_top5",
+   "measure": "Publications in top-5% journals",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "annual number of papers published in journals ranked in the top 5% of their field",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Column (1) counts publications outside the top 5% of journals within the field",
+   "page": 61,
+   "outcome_id": "O_other_pubs",
+   "measure": "Publications outside top-5% journals",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "annual number of papers published in journals outside the top 5%",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "For journal placement, we track the maximum, mean, and minimum SJR across the journals in which an author publishes each year",
+   "page": 25,
+   "outcome_id": "O_jp_max",
+   "measure": "Maximum journal placement",
+   "unit": "maximum SJR",
+   "direction": "up",
+   "how_measured": "the maximum SJR across the journals in which an author publishes each year",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Minimum placement falls by approximately 1.8%, 2.3%, and 3.3%, respectively.",
+   "page": 25,
+   "outcome_id": "O_jp_min",
+   "measure": "Minimum journal placement",
+   "unit": "minimum SJR",
+   "direction": "up",
+   "how_measured": "the minimum SJR across the journals in which an author publishes each year",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "The first, the annual number of distinct coauthors, reflects the extent of researchers’ collaboration networks in a given year.",
+   "page": 28,
+   "outcome_id": "O_coauthors",
+   "measure": "Scientific collaboration",
+   "unit": "number of distinct coauthors",
+   "direction": "neutral",
+   "how_measured": "calculated directly from each author's publication record",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "collaboration network size",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "The second, the annual number of single-authored papers, captures whether increased output also appears in work produced without coauthors.",
+   "page": 28,
+   "outcome_id": "O_single",
+   "measure": "Single-authored output",
+   "unit": "annual number of single-authored papers",
+   "direction": "up",
+   "how_measured": "calculated directly from each author's publication record",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "we compute the Measure of Textual Lexical Diversity (MTLD), which is constructed without reference to the selected terms.",
+   "page": 14,
+   "outcome_id": "O_mtld",
+   "measure": "Textual Lexical Diversity",
+   "unit": "MTLD score",
+   "direction": "neutral",
+   "how_measured": "how long a text can sustain a given type-token ratio before repeated words push it below that level",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": "lexical diversity",
+   "measure_kind_proposed": "lexical diversity",
+   "check": "other_page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Our results show that GenAI-assisted writing is associated with substantial and growing",
+   "page": 3,
+   "estimand_id": "E_prod_full_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "full sample",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3",
+    "Table A10",
+    "Table A14",
+    "Table A15",
+    "Table A17",
+    "Table A18",
+    "Table A19",
+    "Table A20",
+    "Table A21",
+    "Table A22",
+    "Table A23",
+    "Table A24",
+    "Figure 2"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for full sample, at 2023",
+   "model_quote": "Our results show that GenAI-assisted writing is associated with substantial and growing productivity benefits.",
+   "check": "snapped"
+  },
+  {
+   "quote": "Relative to comparison authors, publication output rises by approximately 19% in 2023, 42% in 2024, and 72% in 2025.",
+   "page": 3,
+   "estimand_id": "E_prod_full_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "full sample",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3",
+    "Table A10",
+    "Table A14",
+    "Table A15",
+    "Table A17",
+    "Table A18",
+    "Table A19",
+    "Table A20",
+    "Table A21",
+    "Table A22",
+    "Table A23",
+    "Table A24",
+    "Figure 2"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for full sample, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table A3: Effect of GenAI-Assisted Writing on Scientific Productivity and Journal placement",
+   "page": 60,
+   "estimand_id": "E_prod_full_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "full sample",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3",
+    "Table A10",
+    "Table A14",
+    "Table A15",
+    "Table A17",
+    "Table A18",
+    "Table A19",
+    "Table A20",
+    "Table A21",
+    "Table A22",
+    "Table A23",
+    "Table A24",
+    "Figure 2"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for full sample, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "At the same time, mean journal placement does not change significantly in 2023 but increases modestly, by approximately 1%, in both 2024 and 2025.",
+   "page": 3,
+   "estimand_id": "E_jp_mean_full_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "full sample",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3",
+    "Table A5",
+    "Table A10",
+    "Table A11",
+    "Table A12",
+    "Table A14",
+    "Table A15",
+    "Table A17",
+    "Table A18",
+    "Table A19",
+    "Table A20",
+    "Table A21",
+    "Table A22",
+    "Table A23",
+    "Table A24",
+    "Figure 2",
+    "Figure 3"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for full sample, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "The transformed estimate is approximately 0.25% in 2023 and is statistically insignificant. It rises to approximately 1% in both 2024 and 2025",
+   "page": 24,
+   "estimand_id": "E_jp_mean_full_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "full sample",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3",
+    "Table A5",
+    "Table A10",
+    "Table A11",
+    "Table A12",
+    "Table A14",
+    "Table A15",
+    "Table A17",
+    "Table A18",
+    "Table A19",
+    "Table A20",
+    "Table A21",
+    "Table A22",
+    "Table A23",
+    "Table A24",
+    "Figure 2",
+    "Figure 3"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for full sample, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "The dependent variable is either the annual number of papers (Productivity) or the annual mean journal impact measure (Journal placement).",
+   "page": 60,
+   "estimand_id": "E_jp_mean_full_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "full sample",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3",
+    "Table A5",
+    "Table A10",
+    "Table A11",
+    "Table A12",
+    "Table A14",
+    "Table A15",
+    "Table A17",
+    "Table A18",
+    "Table A19",
+    "Table A20",
+    "Table A21",
+    "Table A22",
+    "Table A23",
+    "Table A24",
+    "Figure 2",
+    "Figure 3"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for full sample, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "Publications outside the top-5% tier increase by approximately 19% in 2023, 42% in 2024, and 71% in 2025",
+   "page": 25,
+   "estimand_id": "E_other_pubs_full_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_other_pubs",
+   "subgroup": "full sample",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A4",
+    "Table A13",
+    "Figure 3"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_other_pubs, for full sample, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table A4: Effect on Publication Counts by Journal Impact",
+   "page": 61,
+   "estimand_id": "E_other_pubs_full_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_other_pubs",
+   "subgroup": "full sample",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A4",
+    "Table A13",
+    "Figure 3"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_other_pubs, for full sample, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "The dependent variable is the annual number of papers.",
+   "page": 61,
+   "estimand_id": "E_other_pubs_full_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_other_pubs",
+   "subgroup": "full sample",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A4",
+    "Table A13",
+    "Figure 3"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_other_pubs, for full sample, at 2025",
+   "check": "near_page"
+  },
+  {
+   "quote": "and publications in top-5% journals increase by approximately 19%, 42%, and 81%, respectively.",
+   "page": 25,
+   "estimand_id": "E_top5_full_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_top5",
+   "subgroup": "full sample",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A4",
+    "Table A13",
+    "Figure 3"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_top5, for full sample, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "Column (2) counts publications in top 5% journals within the field.",
+   "page": 61,
+   "estimand_id": "E_top5_full_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_top5",
+   "subgroup": "full sample",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A4",
+    "Table A13",
+    "Figure 3"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_top5, for full sample, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "The dependent variable in column (2) is the number of publications in the top 5% of the journal-impact distribution.",
+   "page": 71,
+   "estimand_id": "E_top5_full_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_top5",
+   "subgroup": "full sample",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A4",
+    "Table A13",
+    "Figure 3"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_top5, for full sample, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "Maximum placement rises by approximately 2.2% in 2023, 4.0% in 2024, and 5.0% in 2025, roughly five times the effect on the average.",
+   "page": 25,
+   "estimand_id": "E_jp_max_full_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_max",
+   "subgroup": "full sample",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5",
+    "Table A11",
+    "Table A12",
+    "Figure 3"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_max, for full sample, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table A5: Effect on Publication Portfolios’ Journal Impact Metrics",
+   "page": 62,
+   "estimand_id": "E_jp_max_full_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_max",
+   "subgroup": "full sample",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5",
+    "Table A11",
+    "Table A12",
+    "Figure 3"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_max, for full sample, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "The dependent variables are the mean, maximum, and minimum journal impact measure of the journals in which a researcher publishes in a given year.",
+   "page": 62,
+   "estimand_id": "E_jp_max_full_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_max",
+   "subgroup": "full sample",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5",
+    "Table A11",
+    "Table A12",
+    "Figure 3"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_max, for full sample, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "The upper- and lower-tail estimates are statistically significant in every post-treatment year.",
+   "page": 25,
+   "estimand_id": "E_jp_min_full_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_min",
+   "subgroup": "full sample",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5",
+    "Table A11",
+    "Table A12",
+    "Figure 3"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_min, for full sample, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "The dependent variables are the mean, maximum, and minimum journal placement in the author’s annual publication portfolio",
+   "page": 69,
+   "estimand_id": "E_jp_min_full_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_min",
+   "subgroup": "full sample",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5",
+    "Table A11",
+    "Table A12",
+    "Figure 3"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_min, for full sample, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table A11: Effect of GenAI-Assisted Writing on Journal Placement Distribution: Without Collaboration-Mode Controls",
+   "page": 69,
+   "estimand_id": "E_jp_min_full_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_min",
+   "subgroup": "full sample",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5",
+    "Table A11",
+    "Table A12",
+    "Figure 3"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_min, for full sample, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "The transformed estimates imply increases of approximately 7% in 2023, 12% in 2024, and 17% in 2025 relative to matched comparison authors.",
+   "page": 29,
+   "estimand_id": "E_coauthors_full_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_coauthors",
+   "subgroup": "full sample",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6",
+    "Figure 4"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_coauthors, for full sample, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table A6: Effect of GenAI-Assisted Writing on Collaboration",
+   "page": 63,
+   "estimand_id": "E_coauthors_full_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_coauthors",
+   "subgroup": "full sample",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6",
+    "Figure 4"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_coauthors, for full sample, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "The dependent variables are the annual number of distinct coauthors and the annual number of single-authored papers.",
+   "page": 63,
+   "estimand_id": "E_coauthors_full_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_coauthors",
+   "subgroup": "full sample",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6",
+    "Figure 4"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_coauthors, for full sample, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "papers are insignificant in 2023 but become positive and statistically significant in 2024 and 2025",
+   "page": 31,
+   "estimand_id": "E_single_full_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_single",
+   "subgroup": "full sample",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6",
+    "Figure 4"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_single, for full sample, at 2023",
+   "model_quote": "The estimates for single-authored papers are insignificant in 2023 but become positive and statistically significant in 2024 and 2025.",
+   "check": "snapped"
+  },
+  {
+   "quote": "In proportional terms, the number of single-authored papers increases by roughly 13% in 2024 and 36% in 2025.",
+   "page": 30,
+   "estimand_id": "E_single_full_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_single",
+   "subgroup": "full sample",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6",
+    "Figure 4"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_single, for full sample, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "The specification for single-authored output analogously controls for the annual number of distinct coauthors.",
+   "page": 29,
+   "estimand_id": "E_single_full_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_single",
+   "subgroup": "full sample",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6",
+    "Figure 4"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_single, for full sample, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "MTLD increases by nearly 1.5% in 2023, 4% in 2024, and 10% in 2025.",
+   "page": 39,
+   "estimand_id": "E_mtld_full_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_mtld",
+   "subgroup": "full sample",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A16",
+    "Figure A3"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_mtld, for full sample, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table A16: Effect of GenAI-Assisted Writing on Lexical Shift",
+   "page": 74,
+   "estimand_id": "E_mtld_full_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_mtld",
+   "subgroup": "full sample",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A16",
+    "Figure A3"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_mtld, for full sample, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "The treatment indicator identifies researchers classified as GenAI-assisted writers based on an increase in the prevalence of GenAI-related terms following the introduction of ChatGPT.",
+   "page": 74,
+   "estimand_id": "E_mtld_full_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_mtld",
+   "subgroup": "full sample",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A16",
+    "Figure A3"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_mtld, for full sample, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table A8: Heterogeneous Effects of GenAI-Assisted Writing",
+   "page": 65,
+   "estimand_id": "E_prod_native_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Native",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Native, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "The figure reports estimates of the baseline PPML specification separately for the indicated subsamples.",
+   "page": 33,
+   "estimand_id": "E_prod_native_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Native",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Native, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel (a) compares researchers in native English-speaking countries with those in countries classified as linguistically distant from English.",
+   "page": 33,
+   "estimand_id": "E_prod_native_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Native",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Native, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel A distinguishes native English-speaking and linguistically distant countries based on the CLE index",
+   "page": 66,
+   "estimand_id": "E_jp_mean_native_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Native",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Native, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "Each column reports estimates for the subsample specified in the corresponding column heading.",
+   "page": 66,
+   "estimand_id": "E_jp_mean_native_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Native",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Native, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "The corresponding estimates for researchers in native English-speaking countries are small, negative, and statistically insignificant.",
+   "page": 35,
+   "estimand_id": "E_jp_mean_native_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Native",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Native, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "2025 estimates correspond to productivity increases of approximately 57% for researchers in native English-speaking countries and 97% for researchers in linguistically distant countries",
+   "page": 35,
+   "estimand_id": "E_prod_distant_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Distant",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Distant, at 2023",
+   "model_quote": "In the linguistic-distance analysis, the transformed 2025 estimates correspond to productivity increases of approximately 57% for researchers in native English-speaking countries and 97% for researchers in linguistically distant countries.",
+   "check": "snapped"
+  },
+  {
+   "quote": "The corresponding 95% confidence intervals are transformed analogously.",
+   "page": 33,
+   "estimand_id": "E_prod_distant_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Distant",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Distant, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "Coefficients are transformed into percentage effects",
+   "page": 33,
+   "estimand_id": "E_prod_distant_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Distant",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Distant, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "For researchers in linguistically distant countries, average placement increases by around 1.6% in 2023, 2.2% in 2024, and 2.3% in 2025, with all three estimates statistically significant.",
+   "page": 35,
+   "estimand_id": "E_jp_mean_distant_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Distant",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Distant, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "The outcomes are annual publication counts (Productivity) and the mean journal placement across an author’s publications.",
+   "page": 33,
+   "estimand_id": "E_jp_mean_distant_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Distant",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Distant, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "All specifications include researcher and year fixed effects and control for the annual number of coauthors and single-author publication status.",
+   "page": 33,
+   "estimand_id": "E_jp_mean_distant_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Distant",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Distant, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "The difference of roughly 40 percentage points is statistically significant at the 1% level.",
+   "page": 34,
+   "estimand_id": "E_prod_dist_vs_nat_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Distant vs Native",
+   "horizon": "2023",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Distant vs Native, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "D reports the difference between subgroup effects in 2025, expressed in percentage points based on the transformed PPML estimates.",
+   "page": 33,
+   "estimand_id": "E_prod_dist_vs_nat_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Distant vs Native",
+   "horizon": "2024",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Distant vs Native, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "Statistical significance of these differences is tested on the underlying untransformed PPML coefficients using a two-sided z-test.",
+   "page": 33,
+   "estimand_id": "E_prod_dist_vs_nat_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Distant vs Native",
+   "horizon": "2025",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Distant vs Native, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "Significance levels for coefficient differences: *p < 0.10, **p < 0.05, and ***p < 0.01.",
+   "page": 33,
+   "estimand_id": "E_jp_mean_dist_vs_nat_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Distant vs Native",
+   "horizon": "2023",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Distant vs Native, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "Thus, the linguistic-distance results indicate not only larger publication-output gains but also a modest relative improvement in average journal placement among researchers facing greater linguistic distance from English.",
+   "page": 35,
+   "estimand_id": "E_jp_mean_dist_vs_nat_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Distant vs Native",
+   "horizon": "2024",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Distant vs Native, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "This pattern is consistent with the view that GenAI-assisted writing may be especially useful in settings where publishing in English creates additional barriers.",
+   "page": 34,
+   "estimand_id": "E_jp_mean_dist_vs_nat_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Distant vs Native",
+   "horizon": "2025",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Distant vs Native, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel (b) compares early-career and senior researchers.",
+   "page": 33,
+   "estimand_id": "E_prod_early_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Early",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Early, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel B distinguishes early-career and senior researchers",
+   "page": 66,
+   "estimand_id": "E_prod_early_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Early",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Early, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "By career stage, average placement increases modestly for senior researchers in 2024 and 2025, by approximately 1.6% and 1.5%, respectively, and the estimates for early-career researchers remain statistically insignificant.",
+   "page": 35,
+   "estimand_id": "E_prod_early_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Early",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Early, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "This distinction captures key differences in professional experience, publication networks, and exposure to digital tools",
+   "page": 31,
+   "estimand_id": "E_jp_mean_early_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Early",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Early, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "which may moderate both the likelihood of GenAI adoption and its impact on productivity.",
+   "page": 31,
+   "estimand_id": "E_jp_mean_early_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Early",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Early, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "The 2025 difference between the career groups is itself not statistically significant.",
+   "page": 35,
+   "estimand_id": "E_jp_mean_early_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Early",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Early, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "Established researchers likely face fewer writing-related constraints to begin with",
+   "page": 47,
+   "estimand_id": "E_prod_senior_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Senior",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Senior, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "and their placement gains are more consistent with a larger stock of ongoing projects that additional writing capacity helps bring to completion.",
+   "page": 47,
+   "estimand_id": "E_prod_senior_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Senior",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Senior, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "Career stage is measured by the number of years since a researcher’s first recorded publication.",
+   "page": 31,
+   "estimand_id": "E_prod_senior_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Senior",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Senior, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "The seniority pattern, however, points to a different mechanism.",
+   "page": 47,
+   "estimand_id": "E_jp_mean_senior_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Senior",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Senior, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "This may reflect the value of writing assistance for scholars with less accumulated publishing experience, but it may also capture differences in the propensity to adopt new digital tools.",
+   "page": 34,
+   "estimand_id": "E_jp_mean_senior_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Senior",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Senior, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "And established researchers hold a larger stock of ongoing projects that additional writing capacity can bring to completion, which pulls in the opposite direction.",
+   "page": 9,
+   "estimand_id": "E_jp_mean_senior_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Senior",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Senior, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "The prediction concerns the net effect of these forces.",
+   "page": 9,
+   "estimand_id": "E_prod_early_vs_sen_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Early vs Senior",
+   "horizon": "2023",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Early vs Senior, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "This yields our fourth hypothesis.",
+   "page": 9,
+   "estimand_id": "E_prod_early_vs_sen_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Early vs Senior",
+   "horizon": "2024",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Early vs Senior, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "Productivity gains from GenAI-assisted writing are larger for earlier-career researchers and for authors in linguistically distant countries, the groups facing the highest writing costs.",
+   "page": 9,
+   "estimand_id": "E_prod_early_vs_sen_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Early vs Senior",
+   "horizon": "2025",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Early vs Senior, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "This supports Hypothesis 4, although a larger effect among earlier-career researchers may also reflect greater familiarity with new digital tools rather than greater writing need.",
+   "page": 36,
+   "estimand_id": "E_jp_mean_early_vs_sen_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Early vs Senior",
+   "horizon": "2023",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Early vs Senior, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "The larger gains among early-career researchers and authors from linguistically distant countries suggest that GenAI may reduce some writing-related barriers rather than reinforce a Matthew effect",
+   "page": 48,
+   "estimand_id": "E_jp_mean_early_vs_sen_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Early vs Senior",
+   "horizon": "2024",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Early vs Senior, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "Early-career researchers may therefore benefit particularly strongly because initial productivity gains can compound into greater opportunities later in their careers.",
+   "page": 47,
+   "estimand_id": "E_jp_mean_early_vs_sen_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Early vs Senior",
+   "horizon": "2025",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Early vs Senior, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel (c) compares female and male researchers.",
+   "page": 33,
+   "estimand_id": "E_prod_female_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Female",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Female, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel C distinguishes female and male researchers",
+   "page": 66,
+   "estimand_id": "E_prod_female_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Female",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Female, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "Gender is included in our analysis to explore potential gender differences in the uptake and effects of GenAI",
+   "page": 31,
+   "estimand_id": "E_prod_female_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Female",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Female, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "Understanding whether GenAI narrows or amplifies these gaps is relevant from both an equity and policy perspective.",
+   "page": 31,
+   "estimand_id": "E_jp_mean_female_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Female",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Female, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "We also find similar effects for female and male authors classified as GenAI-assisted writers.",
+   "page": 48,
+   "estimand_id": "E_jp_mean_female_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Female",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Female, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "This does not necessarily contradict Tang et al. (2025), who examine aggregate post-ChatGPT productivity growth.",
+   "page": 48,
+   "estimand_id": "E_jp_mean_female_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Female",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Female, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "Our empirical strategy estimates post-launch returns among GenAI-assisted writers, not adoption.",
+   "page": 48,
+   "estimand_id": "E_prod_male_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Male",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Male, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "Aggregate gender gaps may therefore reflect differences in uptake, access, or group composition.",
+   "page": 48,
+   "estimand_id": "E_prod_male_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Male",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Male, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "Prior evidence suggests that GenAI may affect academic productivity of males and females unevenly.",
+   "page": 34,
+   "estimand_id": "E_prod_male_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Male",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Male, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "Our analysis, however, estimates a different margin—we examine the effect of GenAI-assisted writing separately within female and male researcher subsamples",
+   "page": 34,
+   "estimand_id": "E_jp_mean_male_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Male",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Male, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "using annual peer-reviewed publication outcomes and a treatment definition based on linguistic evidence of GenAI-assisted writing.",
+   "page": 34,
+   "estimand_id": "E_jp_mean_male_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Male",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Male, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "The similar estimates for female and male researchers therefore do not imply that gender differences in GenAI adoption are absent.",
+   "page": 34,
+   "estimand_id": "E_jp_mean_male_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Male",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Male, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "Rather, they suggest that GenAI-assisted writing is associated with comparable publication gains for both female and male researchers.",
+   "page": 34,
+   "estimand_id": "E_prod_fem_vs_male_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Female vs Male",
+   "horizon": "2023",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Female vs Male, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "Effects do not differ meaningfully by gender or broad scientific field, and are significantly larger in coding-intensive than in writing-intensive subfields.",
+   "page": 36,
+   "estimand_id": "E_prod_fem_vs_male_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Female vs Male",
+   "horizon": "2024",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Female vs Male, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "The field-specific results are more mixed.",
+   "page": 35,
+   "estimand_id": "E_prod_fem_vs_male_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Female vs Male",
+   "horizon": "2025",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Female vs Male, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table A9: Field-Specific Effects of GenAI-Assisted Writing",
+   "page": 67,
+   "estimand_id": "E_jp_mean_fem_vs_male_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Female vs Male",
+   "horizon": "2023",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Female vs Male, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "The dependent variable is the annual number of publications by researcher in the productivity models and the average journal impact measure of the researcher’s publications in a given year in the journal placement models.",
+   "page": 67,
+   "estimand_id": "E_jp_mean_fem_vs_male_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Female vs Male",
+   "horizon": "2024",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Female vs Male, at 2024",
+   "check": "near_page"
+  },
+  {
+   "quote": "Estimates are obtained from the PPML event-study specification in Equation (1), estimated separately by researchers’ main field.",
+   "page": 67,
+   "estimand_id": "E_jp_mean_fem_vs_male_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Female vs Male",
+   "horizon": "2025",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Female vs Male, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "All outcomes enter the PPML models in levels.",
+   "page": 67,
+   "estimand_id": "E_prod_econ_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Economics",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A9",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Economics, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "The omitted reference year is 2022.",
+   "page": 67,
+   "estimand_id": "E_prod_econ_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Economics",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A9",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Economics, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel (d) estimates the effects separately for Economics, Psychology, and the Other Social Sciences.",
+   "page": 33,
+   "estimand_id": "E_prod_econ_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Economics",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A9",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Economics, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "We examine field heterogeneity by estimating the event-study specification separately for Economics, Psychology, and the Other Social Sciences.",
+   "page": 30,
+   "estimand_id": "E_jp_mean_econ_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Economics",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A9",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Economics, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "Economics and Psychology tend to rely more heavily on formal modeling, statistical inference, experimental or quasi-experimental designs, and computational tools",
+   "page": 30,
+   "estimand_id": "E_jp_mean_econ_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Economics",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A9",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Economics, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "whereas the Other Social Sciences include a broader mix of quantitative, qualitative, theoretical, and interpretive approaches.",
+   "page": 30,
+   "estimand_id": "E_jp_mean_econ_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Economics",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A9",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Economics, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "GenAI-assisted writing are concentrated in more technical research environments or also emerge in fields where argument and narrative exposition play a larger role",
+   "page": 32,
+   "estimand_id": "E_prod_psych_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Psychology",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A9",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Psychology, at 2023",
+   "model_quote": "The field-specific estimates therefore show whether the productivity effects of GenAI-assisted writing are concentrated in more technical research environments or also emerge in fields where argument and narrative exposition play a larger role.",
+   "check": "snapped"
+  },
+  {
+   "quote": "The field-specific estimates also indicate broad-based productivity increases.",
+   "page": 34,
+   "estimand_id": "E_prod_psych_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Psychology",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A9",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Psychology, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "so the differences across fields are negligible.",
+   "page": 34,
+   "estimand_id": "E_prod_psych_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Psychology",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A9",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Psychology, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "In 2025, average placement increases by nearly 2.4% in Economics and 1.1% in the Other Social Sciences",
+   "page": 35,
+   "estimand_id": "E_jp_mean_psych_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Psychology",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A9",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Psychology, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "although both estimates are statistically significant only at the 10% level.",
+   "page": 36,
+   "estimand_id": "E_jp_mean_psych_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Psychology",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A9",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Psychology, at 2024",
+   "check": "page"
+  },
+  {
+   "quote": "The estimate for Psychology is slightly negative, at roughly −0.4%.",
+   "page": 35,
+   "estimand_id": "E_jp_mean_psych_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Psychology",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A9",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Psychology, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "\"D (see notes)\" in Panel (d) refers to pairwise differences in treatment effects relative to Economics",
+   "page": 33,
+   "estimand_id": "E_prod_other_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Other Social Sciences",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A9",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Other Social Sciences, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "calculated as the comparison field minus Economics in 2025.",
+   "page": 33,
+   "estimand_id": "E_prod_other_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Other Social Sciences",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A9",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Other Social Sciences, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "For Psychology, (D=0.2) for productivity and (D=-2.8) for journal placement.",
+   "page": 33,
+   "estimand_id": "E_prod_other_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Other Social Sciences",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A9",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Other Social Sciences, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "For the Other Social Sciences, (D=3.0) for productivity and (D=-1.3) for journal placement.",
+   "page": 33,
+   "estimand_id": "E_jp_mean_other_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Other Social Sciences",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A9",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Other Social Sciences, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "Placement effects are concentrated in writing-intensive subfields, among researchers in linguistically distant countries, in Economics and the Other Social Sciences, and among senior researchers.",
+   "page": 36,
+   "estimand_id": "E_jp_mean_other_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Other Social Sciences",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A9",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Other Social Sciences, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "They remain much smaller than the productivity effects, so the support for Hypothesis 2a rests on specific groups rather than on a broad-based improvement across researchers.",
+   "page": 36,
+   "estimand_id": "E_jp_mean_other_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Other Social Sciences",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A9",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Other Social Sciences, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel (e) compares researchers affiliated with writing-intensive and coding-intensive subfields.",
+   "page": 33,
+   "estimand_id": "E_prod_psych_vs_econ_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Psychology vs Economics",
+   "horizon": "2023",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Psychology vs Economics, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "The exploratory task orientation analysis shows positive productivity effects in both writing- and coding-intensive subfields.",
+   "page": 32,
+   "estimand_id": "E_prod_psych_vs_econ_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Psychology vs Economics",
+   "horizon": "2024",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Psychology vs Economics, at 2024",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "By 2025, the transformed estimate is nearly 62% for writing-intensive researchers and 97% for coding-intensive researchers.",
+   "page": 34,
+   "estimand_id": "E_prod_psych_vs_econ_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Psychology vs Economics",
+   "horizon": "2025",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Psychology vs Economics, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "The difference of around 35 percentage points is statistically significant at the 5% level.",
+   "page": 34,
+   "estimand_id": "E_jp_mean_psych_vs_econ_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Psychology vs Economics",
+   "horizon": "2023",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Psychology vs Economics, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "This pattern could reflect several explanations, including an increase over time in the usefulness of GenAI for coding and data analysis or slower initial adoption in coding-intensive subfields.",
+   "page": 35,
+   "estimand_id": "E_jp_mean_psych_vs_econ_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Psychology vs Economics",
+   "horizon": "2024",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Psychology vs Economics, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "The larger gains observed by 2025 in coding-intensive environments are therefore consistent with productivity effects extending beyond writing-intensive research",
+   "page": 35,
+   "estimand_id": "E_jp_mean_psych_vs_econ_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Psychology vs Economics",
+   "horizon": "2025",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Psychology vs Economics, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "although they do not identify the underlying task-specific mechanism.",
+   "page": 35,
+   "estimand_id": "E_prod_other_vs_econ_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Other Social Sciences vs Economics",
+   "horizon": "2023",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Other Social Sciences vs Economics, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "Notably, this divergence does not appear across the broad field categories, where the effects are similar in magnitude.",
+   "page": 35,
+   "estimand_id": "E_prod_other_vs_econ_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Other Social Sciences vs Economics",
+   "horizon": "2024",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Other Social Sciences vs Economics, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "The task-orientation split may therefore reveal heterogeneity in research environments that broad disciplinary categories do not capture.",
+   "page": 35,
+   "estimand_id": "E_prod_other_vs_econ_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Other Social Sciences vs Economics",
+   "horizon": "2025",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Other Social Sciences vs Economics, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "Task orientation produces the sharpest contrast in average placement.",
+   "page": 36,
+   "estimand_id": "E_jp_mean_other_vs_econ_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Other Social Sciences vs Economics",
+   "horizon": "2023",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Other Social Sciences vs Economics, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "Among researchers in writing-intensive subfields, average placement increases by approximately 1.6% in 2023, 3.1% in 2024, and 3.4% in 2025.",
+   "page": 36,
+   "estimand_id": "E_jp_mean_other_vs_econ_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Other Social Sciences vs Economics",
+   "horizon": "2024",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Other Social Sciences vs Economics, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "The latter two estimates are statistically significant at the 1% level.",
+   "page": 36,
+   "estimand_id": "E_jp_mean_other_vs_econ_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Other Social Sciences vs Economics",
+   "horizon": "2025",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Other Social Sciences vs Economics, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "The estimates for researchers in coding-intensive subfields are statistically insignificant and become negative by 2025.",
+   "page": 36,
+   "estimand_id": "E_prod_writing_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Writing-intensive",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Writing-intensive, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "Given the relatively small coding-intensive subsample and the exploratory nature of the classification, this difference should be interpreted cautiously.",
+   "page": 36,
+   "estimand_id": "E_prod_writing_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Writing-intensive",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Writing-intensive, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "Taken together, the heterogeneity results show that the productivity gains extend across a wide range of researchers and research environments",
+   "page": 36,
+   "estimand_id": "E_prod_writing_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Writing-intensive",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Writing-intensive, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "Panel D distinguishes writing- and coding-intensive subfield affiliations.",
+   "page": 66,
+   "estimand_id": "E_jp_mean_writing_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Writing-intensive",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Writing-intensive, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table A7: Classification of Subfields by Task Orientation",
+   "page": 64,
+   "estimand_id": "E_jp_mean_writing_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Writing-intensive",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Writing-intensive, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "The table lists the Scopus subfields used to classify researchers by task orientation.",
+   "page": 64,
+   "estimand_id": "E_jp_mean_writing_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Writing-intensive",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Writing-intensive, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "Coding-intensive subfields capture areas more closely associated with programming, data processing, computational methods, or formal analytical tools.",
+   "page": 64,
+   "estimand_id": "E_prod_coding_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Coding-intensive",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Coding-intensive, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "Writing-intensive subfields capture areas more closely associated with conceptual development, argumentation, and narrative exposition.",
+   "page": 64,
+   "estimand_id": "E_prod_coding_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Coding-intensive",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Coding-intensive, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "A final heterogeneity analysis examines whether the estimated effects differ across researchers’ broader task environments.",
+   "page": 32,
+   "estimand_id": "E_prod_coding_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Coding-intensive",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Coding-intensive, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "This analysis is motivated by an important limitation of our treatment measure.",
+   "page": 32,
+   "estimand_id": "E_jp_mean_coding_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Coding-intensive",
+   "horizon": "2023",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Coding-intensive, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "Linguistic markers in titles and abstracts capture GenAI-assisted writing, but they do not proxy the use of GenAI for other research tasks such as coding",
+   "page": 32,
+   "estimand_id": "E_jp_mean_coding_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Coding-intensive",
+   "horizon": "2024",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Coding-intensive, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "We therefore use Scopus journal-level subject classifications to distinguish researchers affiliated with coding-intensive from those in writing-intensive subfields.",
+   "page": 32,
+   "estimand_id": "E_jp_mean_coding_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Coding-intensive",
+   "horizon": "2025",
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A8",
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Coding-intensive, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "The classification identifies 2,122 of 107,418 researchers, or approximately 2.0%, as coding-intensive",
+   "page": 32,
+   "estimand_id": "E_prod_coding_vs_writing_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Coding-intensive vs Writing-intensive",
+   "horizon": "2023",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Coding-intensive vs Writing-intensive, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "and 17,820 researchers, or approximately 16.6%, as writing-intensive.",
+   "page": 32,
+   "estimand_id": "E_prod_coding_vs_writing_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Coding-intensive vs Writing-intensive",
+   "horizon": "2024",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Coding-intensive vs Writing-intensive, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "We therefore interpret this split as a targeted comparison between researchers affiliated with clearly coding- or writing-intensive subfields",
+   "page": 32,
+   "estimand_id": "E_prod_coding_vs_writing_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Coding-intensive vs Writing-intensive",
+   "horizon": "2025",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_prod, for Coding-intensive vs Writing-intensive, at 2025",
+   "check": "other_page"
+  },
+  {
+   "quote": "The heterogeneity results in Figure 5 show that the post-2022 productivity coefficients are positive across all examined subsamples.",
+   "page": 32,
+   "estimand_id": "E_jp_mean_coding_vs_writing_2023",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Coding-intensive vs Writing-intensive",
+   "horizon": "2023",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Coding-intensive vs Writing-intensive, at 2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "They provide modest support for Hypothesis 2a",
+   "page": 46,
+   "estimand_id": "E_jp_mean_coding_vs_writing_2024",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Coding-intensive vs Writing-intensive",
+   "horizon": "2024",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Coding-intensive vs Writing-intensive, at 2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "and they support Hypothesis 2c (portfolio widening)",
+   "page": 46,
+   "estimand_id": "E_jp_mean_coding_vs_writing_2025",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_jp_mean",
+   "subgroup": "Coding-intensive vs Writing-intensive",
+   "horizon": "2025",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Task_1, T1 versus C1 on O_jp_mean, for Coding-intensive vs Writing-intensive, at 2025",
+   "check": "other_page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "We distinguish between native English-speaking countries (United States, United Kingdom, Canada, Australia, Ireland, and New Zealand) and countries that are linguistically more distant",
+   "page": 31,
+   "label": "Native",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "Researchers in native English-speaking countries",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "countries that are linguistically more distant from English, such as China, Japan, and South Korea.",
+   "page": 31,
+   "label": "Distant",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "Researchers in countries linguistically distant from English",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "In 2025, the placement-effect difference between the two groups is about 3.3 percentage points",
+   "page": 35,
+   "label": "Distant vs Native",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "Researchers in linguistically distant countries versus native English-speaking countries",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "We distinguish early-career researchers (≤7 years) from more established scholars",
+   "page": 31,
+   "label": "Early",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "Early-career researchers (<=7 years since first publication)",
+   "ordered_by": "Career stage",
+   "position": "low",
+   "check": "other_page"
+  },
+  {
+   "quote": "A similar pattern appears by career stage where the 2025 estimates imply productivity increases of about 82% for early-career researchers and 64% for senior researchers.",
+   "page": 34,
+   "label": "Senior",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "Senior researchers (>7 years since first publication)",
+   "ordered_by": "Career stage",
+   "position": "high",
+   "check": "other_page"
+  },
+  {
+   "quote": "The approximately 18-percentage-point difference is statistically significant at the 1% level.",
+   "page": 34,
+   "label": "Early vs Senior",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "Early-career researchers versus senior researchers",
+   "ordered_by": "Career stage",
+   "position": "low",
+   "check": "other_page"
+  },
+  {
+   "quote": "A binary gender proxy is inferred from author names using the supervised-learning procedure",
+   "page": 11,
+   "label": "Female",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "Female researchers",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "By gender, the estimates are very similar, with 2025 effects of about 72% for both female and male researchers.",
+   "page": 34,
+   "label": "Male",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "Male researchers",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Likewise, average-placement effects do not differ significantly by gender.",
+   "page": 35,
+   "label": "Female vs Male",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "Female researchers versus male researchers",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "These correspond to the All Science Journal Classification (ASJC) major subject categories Economics",
+   "page": 10,
+   "label": "Economics",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "Researchers in Economics",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Psychology (ASJC 32)",
+   "page": 10,
+   "label": "Psychology",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "Researchers in Psychology",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Social Sciences (ASJC 33).",
+   "page": 10,
+   "label": "Other Social Sciences",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "Researchers in Other Social Sciences",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "It is therefore about 2.8 percentage points below the Economics estimate, a difference that is statistically significant",
+   "page": 36,
+   "label": "Psychology vs Economics",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "Researchers in Psychology versus Economics",
+   "ordered_by": null,
+   "position": null,
+   "check": "table_cells"
+  },
+  {
+   "quote": "The difference between the Other Social Sciences and Economics is smaller and statistically insignificant.",
+   "page": 36,
+   "label": "Other Social Sciences vs Economics",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "Researchers in Other Social Sciences versus Economics",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "classify a researcher as coding-intensive or writing-intensive if at least one publication appears in a subfield of the corresponding type.",
+   "page": 32,
+   "label": "Writing-intensive",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "Researchers in writing-intensive subfields",
+   "ordered_by": "Task orientation",
+   "position": "low",
+   "check": "other_page"
+  },
+  {
+   "quote": "clearly coding-intensive subfields remain relatively uncommon.",
+   "page": 32,
+   "label": "Coding-intensive",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "Researchers in coding-intensive subfields",
+   "ordered_by": "Task orientation",
+   "position": "high",
+   "check": "other_page"
+  },
+  {
+   "quote": "The 2025 coding-minus-writing difference is nearly −5.9 percentage points and statistically significant at the 10% level.",
+   "page": 36,
+   "label": "Coding-intensive vs Writing-intensive",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "Researchers in coding-intensive versus writing-intensive subfields",
+   "ordered_by": "Task orientation",
+   "position": "high",
+   "check": "other_page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "Relative to comparison authors, publication output rises by approximately 19% in 2023",
+   "page": 3,
+   "label": "2023",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "Year 2023, post-treatment",
+   "check": "other_page"
+  },
+  {
+   "quote": "42% in 2024",
+   "page": 3,
+   "label": "2024",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "Year 2024, post-treatment",
+   "check": "other_page"
+  },
+  {
+   "quote": "and 72% in 2025.",
+   "page": 3,
+   "label": "2025",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "Year 2025, post-treatment",
+   "check": "other_page"
+  }
+ ]
+}

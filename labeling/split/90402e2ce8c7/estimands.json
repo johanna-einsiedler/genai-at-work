@@ -1,0 +1,1589 @@
+{
+ "tasks": [
+  {
+   "quote": "Atrium Health conducted a rigorous outcomes evaluation of using DAX in primary care settings, to determine whether using DAX improves efficiency for clinicians (as measured by EHR use metrics) and financial performance for the health system.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Routine clinical work and documentation",
+   "description": "Outpatient clinicians conducted patient visits and documented the encounters in the EHR over a 180-day period.",
+   "sample": "215 clinicians specializing in family medicine, internal medicine, and general pediatrics",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "A control group not utilizing DAX was also recruited in five waves using two methods aimed at matching practice locations and specialties with the intervention group",
+   "page": 2,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Routine clinical documentation without DAX",
+   "sample": "clinicians specializing in family medicine, internal medicine, and general pediatrics",
+   "n": 103,
+   "n_quote": "The final analytic sample included 112 clinicians in the intervention group and 103 clinicians in the control group.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "This study enrolled 238 clinicians specializing in family medicine, internal medicine, and general pediatrics (including physicians and advanced practice providers) from outpatient clinics in North Carolina and Georgia.",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "DAX Users",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "DAX Copilot, an electronic health record (EHR)–integrated AI-enabled scribe software",
+   "sample": "clinicians specializing in family medicine, internal medicine, and general pediatrics",
+   "n": 112,
+   "n_quote": "The final analytic sample included 112 clinicians in the intervention group and 103 clinicians in the control group.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "EHR use metrics include time in EHR (EHR-Time 8 ), work time outside of work (WOW 8 ), time in note (Note-Time 8 ), completed appointment rate, same-day closure rate, and note length.",
+   "page": 3,
+   "outcome_id": "O1",
+   "measure": "Time in EHR (EHR-Time8)",
+   "unit": "Means ratio",
+   "direction": "down",
+   "how_measured": "Log-transformed, using 8 hours of scheduled patient time to normalize time spent in the EHR",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "EHR-Time8 , WOW8 , and Note-Time8 used 8 hours of scheduled patient time to normalize time spent in the EHR as described by the American Medical Association (AMA).",
+   "page": 3,
+   "outcome_id": "O2",
+   "measure": "Work time outside of work (WOW8)",
+   "unit": "Means ratio",
+   "direction": "down",
+   "how_measured": "Log-transformed, using 8 hours of scheduled patient time to normalize time spent in the EHR",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Outcomes (except for completed appointment rate and same-day closure rate) were log-transformed to handle substantial skewness in their distributions.",
+   "page": 4,
+   "outcome_id": "O3",
+   "measure": "Time in note (Note-Time8)",
+   "unit": "Means ratio",
+   "direction": "down",
+   "how_measured": "Log-transformed, using 8 hours of scheduled patient time to normalize time spent in the EHR",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "DAX also showed small effects on completed appointment rates among high-volume clinicians (mean difference [MD] 2.62%, 95% CI 1.33 to 3.90) and on same-day closure rate",
+   "page": 6,
+   "outcome_id": "O4",
+   "measure": "Completed appointment rate",
+   "unit": "Percentage",
+   "direction": "up",
+   "how_measured": "Analyzed as percentages without log-transformation",
+   "finding_type": "productivity_time",
+   "measure_kind": "completion_share",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Completed appointment rate and same-day closure rate were analyzed as percentages.",
+   "page": 5,
+   "outcome_id": "O5",
+   "measure": "Same-day closure rate",
+   "unit": "Percentage",
+   "direction": "up",
+   "how_measured": "Analyzed as percentages without log-transformation",
+   "finding_type": "productivity_time",
+   "measure_kind": "completion_share",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Financial metrics include gross revenue per visit and work relative value units (wRVUs) per visit.",
+   "page": 3,
+   "outcome_id": "O6",
+   "measure": "Gross revenue per visit",
+   "unit": "Means ratio",
+   "direction": "up",
+   "how_measured": "Extracted from billing data, log-transformed",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": "financial performance",
+   "measure_kind_proposed": "revenue",
+   "check": "page"
+  },
+  {
+   "quote": "Clinical, user action log, and billing data were extracted using the same approach from both Epic installations.",
+   "page": 2,
+   "outcome_id": "O7",
+   "measure": "wRVU per visit",
+   "unit": "Means ratio",
+   "direction": "up",
+   "how_measured": "Extracted from billing data, log-transformed",
+   "finding_type": "productivity_time",
+   "measure_kind": "throughput",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The rest of the metrics were analyzed using non-normalized data.",
+   "page": 3,
+   "outcome_id": "O8",
+   "measure": "Progress note length",
+   "unit": "Means ratio",
+   "direction": "neutral",
+   "how_measured": "Extracted from EHR, log-transformed",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "output length",
+   "measure_kind_proposed": "length",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 2. Linear Mixed Models on EHR Use Metrics and Financial Metrics.*",
+   "page": 5,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Time in EHR (EHR-Time8), for full sample, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Linear Mixed Models on EHR Use Metrics and Financial Metrics.*",
+   "page": 5,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Active DAX Users",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Time in EHR (EHR-Time8), for Active DAX Users, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Linear Mixed Models on EHR Use Metrics and Financial Metrics.*",
+   "page": 5,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High DAX Users",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Time in EHR (EHR-Time8), for High DAX Users, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Patient Volume.*",
+   "page": 5,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Low Volume",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Time in EHR (EHR-Time8), for Low Volume, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Patient Volume.*",
+   "page": 5,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Medium Volume",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Time in EHR (EHR-Time8), for Medium Volume, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Patient Volume.*",
+   "page": 5,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High Volume",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Time in EHR (EHR-Time8), for High Volume, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Clinician Specialty.*",
+   "page": 6,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Family Medicine",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Time in EHR (EHR-Time8), for Family Medicine, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Clinician Specialty.*",
+   "page": 6,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Internal Medicine",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Time in EHR (EHR-Time8), for Internal Medicine, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Clinician Specialty.*",
+   "page": 6,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Pediatrics",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Time in EHR (EHR-Time8), for Pediatrics, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Linear Mixed Models on EHR Use Metrics and Financial Metrics.*",
+   "page": 5,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Work time outside of work (WOW8), for full sample, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Linear Mixed Models on EHR Use Metrics and Financial Metrics.*",
+   "page": 5,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Active DAX Users",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Work time outside of work (WOW8), for Active DAX Users, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Linear Mixed Models on EHR Use Metrics and Financial Metrics.*",
+   "page": 5,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "High DAX Users",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Work time outside of work (WOW8), for High DAX Users, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Patient Volume.*",
+   "page": 5,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Low Volume",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Work time outside of work (WOW8), for Low Volume, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Patient Volume.*",
+   "page": 5,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Medium Volume",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Work time outside of work (WOW8), for Medium Volume, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Patient Volume.*",
+   "page": 5,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "High Volume",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Work time outside of work (WOW8), for High Volume, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Clinician Specialty.*",
+   "page": 6,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Family Medicine",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Work time outside of work (WOW8), for Family Medicine, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Clinician Specialty.*",
+   "page": 6,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Internal Medicine",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Work time outside of work (WOW8), for Internal Medicine, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Clinician Specialty.*",
+   "page": 6,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Pediatrics",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Work time outside of work (WOW8), for Pediatrics, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Linear Mixed Models on EHR Use Metrics and Financial Metrics.*",
+   "page": 5,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Time in note (Note-Time8), for full sample, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Linear Mixed Models on EHR Use Metrics and Financial Metrics.*",
+   "page": 5,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Active DAX Users",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Time in note (Note-Time8), for Active DAX Users, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Linear Mixed Models on EHR Use Metrics and Financial Metrics.*",
+   "page": 5,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "High DAX Users",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Time in note (Note-Time8), for High DAX Users, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Patient Volume.*",
+   "page": 5,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Low Volume",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Time in note (Note-Time8), for Low Volume, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Patient Volume.*",
+   "page": 5,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Medium Volume",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Time in note (Note-Time8), for Medium Volume, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Patient Volume.*",
+   "page": 5,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "High Volume",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Time in note (Note-Time8), for High Volume, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Clinician Specialty.*",
+   "page": 6,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Family Medicine",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Time in note (Note-Time8), for Family Medicine, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Clinician Specialty.*",
+   "page": 6,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Internal Medicine",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Time in note (Note-Time8), for Internal Medicine, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Clinician Specialty.*",
+   "page": 6,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Pediatrics",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Time in note (Note-Time8), for Pediatrics, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Linear Mixed Models on EHR Use Metrics and Financial Metrics.*",
+   "page": 5,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Completed appointment rate, for full sample, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Linear Mixed Models on EHR Use Metrics and Financial Metrics.*",
+   "page": 5,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Active DAX Users",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Completed appointment rate, for Active DAX Users, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Linear Mixed Models on EHR Use Metrics and Financial Metrics.*",
+   "page": 5,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "High DAX Users",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Completed appointment rate, for High DAX Users, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Patient Volume.*",
+   "page": 5,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Low Volume",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Completed appointment rate, for Low Volume, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Patient Volume.*",
+   "page": 5,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Medium Volume",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Completed appointment rate, for Medium Volume, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Patient Volume.*",
+   "page": 5,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "High Volume",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Completed appointment rate, for High Volume, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Clinician Specialty.*",
+   "page": 6,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Family Medicine",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Completed appointment rate, for Family Medicine, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Clinician Specialty.*",
+   "page": 6,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Internal Medicine",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Completed appointment rate, for Internal Medicine, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Clinician Specialty.*",
+   "page": 6,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Pediatrics",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Completed appointment rate, for Pediatrics, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Linear Mixed Models on EHR Use Metrics and Financial Metrics.*",
+   "page": 5,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Same-day closure rate, for full sample, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Linear Mixed Models on EHR Use Metrics and Financial Metrics.*",
+   "page": 5,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Active DAX Users",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Same-day closure rate, for Active DAX Users, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Linear Mixed Models on EHR Use Metrics and Financial Metrics.*",
+   "page": 5,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "High DAX Users",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Same-day closure rate, for High DAX Users, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Patient Volume.*",
+   "page": 5,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Low Volume",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Same-day closure rate, for Low Volume, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Patient Volume.*",
+   "page": 5,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Medium Volume",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Same-day closure rate, for Medium Volume, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Patient Volume.*",
+   "page": 5,
+   "estimand_id": "E42",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "High Volume",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Same-day closure rate, for High Volume, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Clinician Specialty.*",
+   "page": 6,
+   "estimand_id": "E43",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Family Medicine",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Same-day closure rate, for Family Medicine, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Clinician Specialty.*",
+   "page": 6,
+   "estimand_id": "E44",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Internal Medicine",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Same-day closure rate, for Internal Medicine, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Clinician Specialty.*",
+   "page": 6,
+   "estimand_id": "E45",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Pediatrics",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Same-day closure rate, for Pediatrics, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Linear Mixed Models on EHR Use Metrics and Financial Metrics.*",
+   "page": 5,
+   "estimand_id": "E46",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Gross revenue per visit, for full sample, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Linear Mixed Models on EHR Use Metrics and Financial Metrics.*",
+   "page": 5,
+   "estimand_id": "E47",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Active DAX Users",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Gross revenue per visit, for Active DAX Users, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Linear Mixed Models on EHR Use Metrics and Financial Metrics.*",
+   "page": 5,
+   "estimand_id": "E48",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "High DAX Users",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Gross revenue per visit, for High DAX Users, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Patient Volume.*",
+   "page": 5,
+   "estimand_id": "E49",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Low Volume",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Gross revenue per visit, for Low Volume, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Patient Volume.*",
+   "page": 5,
+   "estimand_id": "E50",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Medium Volume",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Gross revenue per visit, for Medium Volume, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Patient Volume.*",
+   "page": 5,
+   "estimand_id": "E51",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "High Volume",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Gross revenue per visit, for High Volume, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Clinician Specialty.*",
+   "page": 6,
+   "estimand_id": "E52",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Family Medicine",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Gross revenue per visit, for Family Medicine, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Clinician Specialty.*",
+   "page": 6,
+   "estimand_id": "E53",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Internal Medicine",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Gross revenue per visit, for Internal Medicine, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Clinician Specialty.*",
+   "page": 6,
+   "estimand_id": "E54",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Pediatrics",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Gross revenue per visit, for Pediatrics, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Linear Mixed Models on EHR Use Metrics and Financial Metrics.*",
+   "page": 5,
+   "estimand_id": "E55",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on wRVU per visit, for full sample, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Linear Mixed Models on EHR Use Metrics and Financial Metrics.*",
+   "page": 5,
+   "estimand_id": "E56",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Active DAX Users",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on wRVU per visit, for Active DAX Users, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Linear Mixed Models on EHR Use Metrics and Financial Metrics.*",
+   "page": 5,
+   "estimand_id": "E57",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "High DAX Users",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on wRVU per visit, for High DAX Users, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Patient Volume.*",
+   "page": 5,
+   "estimand_id": "E58",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Low Volume",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on wRVU per visit, for Low Volume, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Patient Volume.*",
+   "page": 5,
+   "estimand_id": "E59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Medium Volume",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on wRVU per visit, for Medium Volume, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Patient Volume.*",
+   "page": 5,
+   "estimand_id": "E60",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "High Volume",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on wRVU per visit, for High Volume, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Clinician Specialty.*",
+   "page": 6,
+   "estimand_id": "E61",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Family Medicine",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on wRVU per visit, for Family Medicine, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Clinician Specialty.*",
+   "page": 6,
+   "estimand_id": "E62",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Internal Medicine",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on wRVU per visit, for Internal Medicine, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Clinician Specialty.*",
+   "page": 6,
+   "estimand_id": "E63",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Pediatrics",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on wRVU per visit, for Pediatrics, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Linear Mixed Models on EHR Use Metrics and Financial Metrics.*",
+   "page": 5,
+   "estimand_id": "E64",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Progress note length, for full sample, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Linear Mixed Models on EHR Use Metrics and Financial Metrics.*",
+   "page": 5,
+   "estimand_id": "E65",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Active DAX Users",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Progress note length, for Active DAX Users, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Linear Mixed Models on EHR Use Metrics and Financial Metrics.*",
+   "page": 5,
+   "estimand_id": "E66",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "High DAX Users",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Progress note length, for High DAX Users, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Patient Volume.*",
+   "page": 5,
+   "estimand_id": "E67",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Low Volume",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Progress note length, for Low Volume, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Patient Volume.*",
+   "page": 5,
+   "estimand_id": "E68",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Medium Volume",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Progress note length, for Medium Volume, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Patient Volume.*",
+   "page": 5,
+   "estimand_id": "E69",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "High Volume",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Progress note length, for High Volume, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Clinician Specialty.*",
+   "page": 6,
+   "estimand_id": "E70",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Family Medicine",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Progress note length, for Family Medicine, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Clinician Specialty.*",
+   "page": 6,
+   "estimand_id": "E71",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Internal Medicine",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Progress note length, for Internal Medicine, at 180 days post-index date",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Linear Mixed Models on EHR Use Metrics and Financial Metrics by Clinician Specialty.*",
+   "page": 6,
+   "estimand_id": "E72",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Pediatrics",
+   "horizon": "180 days post-index date",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Routine clinical work and documentation, DAX Users versus Control on Progress note length, for Pediatrics, at 180 days post-index date",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "Among all DAX users, clinicians who transferred more than 25% of their DAX notes to EHR system were defined as active DAX users",
+   "page": 2,
+   "label": "Active DAX Users",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "clinicians who transferred more than 25% of their DAX notes to EHR system",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "and those who transferred more than 60% of their DAX notes were considered high DAX users. 8",
+   "page": 2,
+   "label": "High DAX Users",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "those who transferred more than 60% of their DAX notes",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "the low-volume group included clinicians with patient volume in the first quartile",
+   "page": 3,
+   "label": "Low Volume",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "clinicians with patient volume in the first quartile",
+   "ordered_by": "patient volume",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "a medium-volume group combined clinicians in the second and third quartiles",
+   "page": 3,
+   "label": "Medium Volume",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "clinicians in the second and third quartiles",
+   "ordered_by": "patient volume",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "and a high-volume group included clinicians with patient volume in the fourth quartile.",
+   "page": 3,
+   "label": "High Volume",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "clinicians with patient volume in the fourth quartile",
+   "ordered_by": "patient volume",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "This study enrolled 238 clinicians specializing in family medicine, internal medicine, and general pediatrics (including physicians and advanced practice providers) from outpatient clinics",
+   "page": 2,
+   "label": "Family Medicine",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "clinicians specializing in family medicine",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Participants’ specialties were 54.0% family medicine, 24.7% internal medicine, and 21.4% pediatrics.",
+   "page": 5,
+   "label": "Internal Medicine",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "clinicians specializing in internal medicine",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "For exploratory subgroup analyses, additional LMMs were fitted to compare the control group and DAX users on data stratified by patient volume and clinician specialty.",
+   "page": 5,
+   "label": "Pediatrics",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "clinicians specializing in general pediatrics",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "Our quantitative endpoints measured 180 days post-index date among both groups.",
+   "page": 3,
+   "label": "180 days post-index date",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Our quantitative endpoints measured 180 days post-index date among both groups.",
+   "check": "page"
+  }
+ ]
+}

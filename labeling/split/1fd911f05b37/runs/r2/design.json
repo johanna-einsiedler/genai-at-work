@@ -1,0 +1,366 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "This study examines how the generative AI (GAI) shock reshapes user behavior on online programming platforms (OPPs).",
+   "page": 8,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "natural_experiment",
+   "quote": "treat the public release of ChatGPT as an exogenous shock and leverage its initial geographic access restrictions to construct a quasi -natural experiment.",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "difference_in_differences",
+   "quote": "Using a comprehensive dataset from HackerRank and the synthetic difference-in-differences (SDID) method",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "across_person",
+   "quote": "The control group comprises users from geo -blocked regions (e.g., China and Russia) based on OpenAI's access list, while the treated group consists of users from GAI-accessible regions.",
+   "page": 5,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "The final balanced panel contains 32,400 users",
+   "page": 5,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_platform_data"
+   ],
+   "quote": "We obtained a comprehensive dataset of 806,109 users via web scraping from HackerRank.",
+   "page": 5,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2022,
+   "quote": "August 29, 2022, to March 5, 2023",
+   "page": 5,
+   "_check": "page"
+  },
+  "period_start_month": 8,
+  "period_end_year": {
+   "value": 2023,
+   "quote": "August 29, 2022, to March 5, 2023",
+   "page": 5,
+   "_check": "page"
+  },
+  "period_end_month": 3,
+  "sample_size": {
+   "value": 32400,
+   "quote": "The final balanced panel contains 32,400 users",
+   "page": 5,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "focus_topic": {
+   "value": "other",
+   "quote": "How does the GAI shock reshape the practice strategies and signaling investments of OPP users?",
+   "page": 3,
+   "proposed": "signaling behavior",
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [
+    "productivity"
+   ],
+   "quote": "GAI primarily acts as a powerful productivity empowerment tool, drastically reducing the marginal costs of",
+   "page": 3,
+   "proposed": null,
+   "model_quote": "GAI primarily acts as a powerful productivity empowerment tool, drastically reducing the marginal costs of code generation and debugging",
+   "_check": "snapped"
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "How does the GAI shock reshape the practice strategies and signaling investments of OPP users?",
+   "page": 3,
+   "_check": "page"
+  },
+  "study_notes": "The study uses the public release of ChatGPT as a natural experiment to analyze changes in user behavior (task difficulty and submission volume) on HackerRank.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Research design and identification strategy are explicitly detailed in the methodology."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "HackerRank algorithm submissions",
+   "task_label": {
+    "value": "programming",
+    "quote": "These platforms allow developers to solve algorithmic challenges and build public portfolios",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "The recruitment of software engineering talent is characterized by significant information asymmetry",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "We exclusively measured \"accepted submissions,\" as only successful solutions become public reputation signals",
+    "page": 5,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "Online Programming Platforms (OPPs) —such as HackerRank and LeetCode —have emerged as vital intermediaries.",
+    "page": 2,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Users need sufficient programming knowledge and algorithmic understanding to independently write and debug code.",
+    "quote": "significant time investment required to independently write and debug code",
+    "page": 3,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Users must write and debug code to pass the platform's test cases and achieve accepted submissions.",
+    "quote": "We exclusively measured \"accepted submissions,\" as only successful solutions become public reputation signals",
+    "page": 5,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Each coding challenge is a standalone algorithmic problem where users receive feedback upon submission.",
+    "quote": "solve algorithmic challenges and build public portfolios that record granular behavioral traces, including submission counts, problem -solving success",
+    "page": 2,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Users utilize the HackerRank online platform, their own development tools, and potentially access to ChatGPT.",
+    "quote": "Online Programming Platforms (OPPs) —such as HackerRank and LeetCode —have emerged as vital intermediaries.",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_notes": "Users solve coding challenges of varying difficulty on HackerRank, resulting in accepted submissions which are tracked.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Geo-blocked users",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "The control group comprises users from geo -blocked regions (e.g., China and Russia) based on OpenAI's access list",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "users from geo -blocked regions (e.g., China and Russia)",
+      "quote": "users from geo -blocked regions (e.g., China and Russia) based on OpenAI's access list",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "obtained a comprehensive dataset of 806,109 users via web scraping from HackerRank.",
+      "page": 5,
+      "proposed": "platform users",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "mixed",
+      "quote": "heterogeneity analyses across skill levels",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "stratified random sampling... to select 20,000 treated users to match with all 12,400 control users",
+      "page": 5,
+      "_check": "fragments"
+     },
+     "countries": {
+      "value": [
+       "China",
+       "Russia"
+      ],
+      "quote": "users from geo -blocked regions (e.g., China and Russia)",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 12400,
+      "quote": "match with all 12,400 control users",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "The control group comprises users from geo-blocked regions where ChatGPT access was restricted.",
+      "quote": "The control group comprises users from geo -blocked regions (e.g., China and Russia) based on OpenAI's access list",
+      "page": 5
+     },
+     "arm_notes": "These users served as the synthetic counterfactual for those exposed to ChatGPT.",
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 5
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 5,
+      "proposed": null
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 5
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 5
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 5
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "The control arm specifications are clearly reported."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "GAI-accessible users",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "users from GAI-accessible regions",
+      "quote": "the treated group consists of users from GAI-accessible regions.",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "obtained a comprehensive dataset of 806,109 users via web scraping from HackerRank.",
+      "page": 5,
+      "proposed": "platform users",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "mixed",
+      "quote": "heterogeneity analyses across skill levels",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "select 20,000 treated users to match with all 12,400 control users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "users from GAI-accessible regions.",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 20000,
+      "quote": "select 20,000 treated users",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "Users from regions without geographic restrictions to ChatGPT.",
+      "quote": "the treated group consists of users from GAI-accessible regions.",
+      "page": 5
+     },
+     "arm_notes": "These users experienced the public rollout of ChatGPT and could freely use it.",
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "centered around ChatGPT's public release",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "Tools like ChatGPT have drastically reduced the marginal cost of code generation and debugging",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "enables users to inflate their quantity -based metrics with minimal effort",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Tools like ChatGPT have drastically reduced the marginal cost of code generation and debugging",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "The control group comprises users from geo -blocked regions (e.g., China and Russia) based on OpenAI's access list, while the treated group consists of users from GAI-accessible regions.",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arm definition strictly follows regional availability logic detailed by the authors."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task components align clearly with the platform's core algorithmic challenge solving mechanics."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Complexity is appropriately derived from the descriptions of difficulty and required effort."
+    }
+   }
+  }
+ ]
+}

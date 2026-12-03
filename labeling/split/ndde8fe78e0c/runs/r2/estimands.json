@@ -1,0 +1,1018 @@
+{
+ "tasks": [
+  {
+   "quote": "In the experiment, every team mimics a new company specializing in package and food delivery using drones. The company must maximize proﬁt by designing and operating a drone ﬂeet to succeed.",
+   "page": 6,
+   "task_id": "T1",
+   "name": "Drone design and operations planning",
+   "description": "Teams of six participants mimic a delivery company by designing drones, generating operation plans, and selecting markets to maximize profit within a budget.",
+   "sample": "264 participants forming 44 teams of 6 members each (mostly undergraduate and graduate engineering students)",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Data is obtained from 44 teams, resulting in 11 teams per condition.",
+   "page": 11,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Human-only teams",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Participants complete the task without access to the assistive AI agents.",
+   "sample": "Human-only teams",
+   "n": 132,
+   "n_quote": "Data is obtained from 44 teams, resulting in 11 teams per condition.",
+   "n_page": 11,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Two assistive AI agents are also incorporated in HyForm: a design agent, which aids designers in creating drones, and an operations agent, which aids operations planners in building and operating drone ﬂeets.",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI-assisted human teams",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Participants have access to a design AI agent to assist in creating drones and an operations AI agent to assist in building and operating drone fleets.",
+   "sample": "AI-assisted human teams",
+   "n": 132,
+   "n_quote": "Data is obtained from 44 teams, resulting in 11 teams per condition.",
+   "n_page": 11,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Therefore, the team-level performance is evaluated through each team’s highest proﬁt.",
+   "page": 12,
+   "outcome_id": "O1",
+   "measure": "Highest team profit",
+   "unit": "USD",
+   "direction": "up",
+   "how_measured": "The highest profit achieved by the team's operations plan over the course of the experiment, tracked by the platform.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "profit",
+   "check": "page"
+  },
+  {
+   "quote": "we use the rate of change of team performance over time as a proxy of team agility with respect to evolving changes.",
+   "page": 15,
+   "outcome_id": "O2",
+   "measure": "Rate of change of team profit",
+   "unit": "USD per time",
+   "direction": "up",
+   "how_measured": "The slope of the fitting line for team profit over time.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "slope",
+   "check": "page"
+  },
+  {
+   "quote": "The average drone quality of each team measures team performance in the design discipline.",
+   "page": 13,
+   "outcome_id": "O3",
+   "measure": "Average drone quality",
+   "unit": "index",
+   "direction": "up",
+   "how_measured": "A utility function calculated based on drone range, velocity, payload, and cost, normalized across designs.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We measure the quality of an operations plan as the proﬁt made by the plan.",
+   "page": 13,
+   "outcome_id": "O4",
+   "measure": "Operations plan profit",
+   "unit": "USD",
+   "direction": "up",
+   "how_measured": "The calculated profit of an operations plan based on delivered package and food masses minus costs.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "profit",
+   "check": "page"
+  },
+  {
+   "quote": "we only measure the discipline-level performance for the design and operations disciplines.",
+   "page": 12,
+   "outcome_id": "O5",
+   "measure": "Number of drone designs",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "The count of valid drone designs produced by the design discipline.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "although the AI-assisted human teams and the human-only teams achieve a similar number of drone designs and operations plans",
+   "page": 16,
+   "outcome_id": "O6",
+   "measure": "Number of operations plans",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "The count of operations plans generated by the operations discipline.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "every communication sent through each channel, and each generated solution is tracked by HyForm for later analysis.",
+   "page": 6,
+   "outcome_id": "O7",
+   "measure": "Communication count",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "The volume of textual messages sent through the platform's communication channels.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "communication volume",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "During the experiment, every action performed through each module, every communication sent through each channel... is tracked by HyForm",
+   "page": 6,
+   "outcome_id": "O8",
+   "measure": "Action count",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "The volume of actions performed by users in the platform's modules.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "action volume",
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "These change ratios are computed as the ratios of action or communication counts after and before the structural reconﬁgurations",
+   "page": 15,
+   "outcome_id": "O9",
+   "measure": "Action change ratio",
+   "unit": "ratio",
+   "direction": "down",
+   "how_measured": "The ratio of action counts after the structural reconfiguration to before it.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "agility",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "These ratios are derived by dividing the action/communication count after a reconﬁguration by that before the reconﬁguration.",
+   "page": 17,
+   "outcome_id": "O10",
+   "measure": "Communication change ratio",
+   "unit": "ratio",
+   "direction": "down",
+   "how_measured": "The ratio of communication counts after the structural reconfiguration to before it.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "agility",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "they also evolve their operations plans more eﬃciently, indicated through the steeper ( p < 0.001) slope of the ﬁtting line for plan proﬁt.",
+   "page": 19,
+   "outcome_id": "O11",
+   "measure": "Operations plan profit slope",
+   "unit": "slope",
+   "direction": "up",
+   "how_measured": "The slope of the linear regression fitting line for operations plan profit over time.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "slope",
+   "check": "page"
+  },
+  {
+   "quote": "the AI-assisted teams obtain more eﬀective drones over the experiment, indicated by the higher intercept (p < 0.001) of the ﬁtting line for drone quality",
+   "page": 19,
+   "outcome_id": "O12",
+   "measure": "Drone quality intercept",
+   "unit": "index",
+   "direction": "up",
+   "how_measured": "The intercept of the linear regression fitting line for drone quality over time.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "There is a negative correlation between the action count and communication count for the human-only teams",
+   "page": 19,
+   "outcome_id": "O13",
+   "measure": "Correlation between action and communication counts",
+   "unit": "correlation coefficient",
+   "direction": "neutral",
+   "how_measured": "The statistical correlation between action count and communication count.",
+   "finding_type": "performance_dispersion",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Figure 10 shows the percentage of team activities within each hidden state in 10-min periods.",
+   "page": 19,
+   "outcome_id": "O14",
+   "measure": "Percentage of team activities",
+   "unit": "percentage",
+   "direction": "neutral",
+   "how_measured": "The percentage of design actions and communications corresponding to specific hidden states inferred by a Hidden Markov Model.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "activity allocation",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Latent Semantic Analysis (LSA) ( Landauer et al., 1998 ) is utilized to compare the content of the team communications across the diﬀerent communication channels.",
+   "page": 14,
+   "outcome_id": "O15",
+   "measure": "Semantic distance",
+   "unit": "distance",
+   "direction": "down",
+   "how_measured": "The cosine distance between document vectors of team communications computed via Latent Semantic Analysis.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "communication cohesion",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Team communications containing the corresponding keywords are identiﬁed as team coordination directly relevant to problem solving",
+   "page": 20,
+   "outcome_id": "O16",
+   "measure": "Problem-solving team coordination",
+   "unit": "frequency",
+   "direction": "up",
+   "how_measured": "The occurrence of specific keywords indicating problem-solving relevance in team chat messages.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "communication content",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the AI-assisted human teams design more complex and often better-performing drones by adding components at distant locations.",
+   "page": 21,
+   "outcome_id": "O17",
+   "measure": "Drone design space exploration",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "The aggregate spatial configurations of components (e.g., airfoils) applied in the drone designs.",
+   "finding_type": "output_diversity",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the AI-assisted human teams search more of the operations design space by serving more customers than the human-only teams.",
+   "page": 23,
+   "outcome_id": "O18",
+   "measure": "Operations design space exploration",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "The number and location distance of customers served by operations plans.",
+   "finding_type": "output_diversity",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "not_found"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "However, the AI-assisted human teams improve their proﬁts more rapidly over the experiment, as indicated by the steeper ( p < 0.001) slope of the ﬁtting line for team proﬁt.",
+   "page": 16,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Rate of change of team profit.",
+   "check": "page"
+  },
+  {
+   "quote": "With the AI assistance, the AI-assisted human teams achieve signiﬁcantly higher ﬁnal performance than the human-only teams on average",
+   "page": 16,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Highest team profit.",
+   "check": "page"
+  },
+  {
+   "quote": "Signiﬁcant performance improvements are also observed at the discipline level in terms of drone quality (p < 0.001, Figure 6 C)",
+   "page": 16,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Average drone quality.",
+   "check": "page"
+  },
+  {
+   "quote": "Signiﬁcant performance improvements are also observed at the discipline level in terms of drone quality (p < 0.001, Figure 6 C) and plan proﬁt (p < 0.001, Figure 6 D)",
+   "page": 16,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Operations plan profit.",
+   "check": "page"
+  },
+  {
+   "quote": "although the AI-assisted human teams and the human-only teams achieve a similar number of drone designs",
+   "page": 16,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Number of drone designs.",
+   "check": "page"
+  },
+  {
+   "quote": "although the AI-assisted human teams and the human-only teams achieve a similar number of drone designs and operations plans (p > 0.05, Figure 6E,F).",
+   "page": 16,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Number of operations plans.",
+   "check": "page"
+  },
+  {
+   "quote": "When teams face the restricting reconﬁguration, the AI assistance enables the operations planners to increase their communication count ( p ¼ 0.005, Figure 7A)",
+   "page": 16,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "operations planners during restricting reconfiguration",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Communication count, for operations planners during restricting reconfiguration.",
+   "check": "page"
+  },
+  {
+   "quote": "When teams face the restricting reconﬁguration, the AI assistance enables the operations planners to increase their communication count ( p ¼ 0.005, Figure 7A) with a similar action count (Figure 7B)",
+   "page": 16,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "operations planners during restricting reconfiguration",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Action count, for operations planners during restricting reconfiguration.",
+   "check": "page"
+  },
+  {
+   "quote": "When teams face the opening reconﬁguration, the AI assistance allows the drone designers to increase their communication count ( p ¼ 0.029, Figure 7 C)",
+   "page": 16,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "drone designers during opening reconfiguration",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Communication count, for drone designers during opening reconfiguration.",
+   "check": "page"
+  },
+  {
+   "quote": "When teams face the opening reconﬁguration, the AI assistance allows the drone designers to increase their communication count ( p ¼ 0.029, Figure 7 C) in response to increased information sources while performing an unaﬀected number of actions ( Figure 7 D).",
+   "page": 16,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "drone designers during opening reconfiguration",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Action count, for drone designers during opening reconfiguration.",
+   "check": "page"
+  },
+  {
+   "quote": "The AI-assisted human teams see no signiﬁcant diﬀerences in change ratios, whereas the human-only teams exhibit signiﬁcant diﬀerences in both action and communication change ratios",
+   "page": 17,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "restricting reconfiguration",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Action change ratio, for restricting reconfiguration.",
+   "check": "page"
+  },
+  {
+   "quote": "The AI-assisted human teams see no signiﬁcant diﬀerences in change ratios, whereas the human-only teams exhibit signiﬁcant diﬀerences in both action and communication change ratios between the opening and restricting reconﬁgurations.",
+   "page": 17,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "opening reconfiguration",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Action change ratio, for opening reconfiguration.",
+   "check": "page"
+  },
+  {
+   "quote": "The AI-assisted human teams see no signiﬁcant diﬀerences in change ratios, whereas the human-only teams exhibit signiﬁcant diﬀerences in both action and communication change ratios",
+   "page": 17,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "restricting reconfiguration",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Communication change ratio, for restricting reconfiguration.",
+   "check": "page"
+  },
+  {
+   "quote": "The AI-assisted human teams see no signiﬁcant diﬀerences in change ratios, whereas the human-only teams exhibit signiﬁcant diﬀerences in both action and communication change ratios between the opening and restricting reconﬁgurations.",
+   "page": 17,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "opening reconfiguration",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Communication change ratio, for opening reconfiguration.",
+   "check": "page"
+  },
+  {
+   "quote": "the AI-assisted teams obtain more eﬀective drones over the experiment, indicated by the higher intercept (p < 0.001) of the ﬁtting line for drone quality",
+   "page": 19,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Drone quality intercept.",
+   "check": "page"
+  },
+  {
+   "quote": "they also evolve their operations plans more eﬃciently, indicated through the steeper ( p < 0.001) slope of the ﬁtting line for plan proﬁt.",
+   "page": 19,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Operations plan profit slope.",
+   "check": "page"
+  },
+  {
+   "quote": "the comparison of the action count and the communication count ( Figure 8 C,D) shows that the designers in the AI-assisted human teams perform fewer actions ( p ¼ 0.031, Figure 8D) compared to the human-only teams on average.",
+   "page": 19,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "drone designers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Action count, for drone designers.",
+   "check": "page"
+  },
+  {
+   "quote": "the comparison of the action count and the communication count ( Figure 8 C,D) shows that the designers in the AI-assisted human teams perform fewer actions",
+   "page": 19,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "drone designers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Communication count, for drone designers.",
+   "check": "page"
+  },
+  {
+   "quote": "There is a negative correlation between the action count and communication count for the human-only teams ( p ¼ 0.002, Figure 8 E), while such correlation is not signiﬁcant for the AI-assisted human teams ( p > 0.05).",
+   "page": 19,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Correlation between action and communication counts.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 10: Comparison in the percentage of design activities within each hidden state between the human-only and AI-assisted human teams.",
+   "page": 22,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "information handling state",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Percentage of team activities, for information handling state.",
+   "check": "page"
+  },
+  {
+   "quote": "The diﬀerences between the human-only and AI-assisted teams with p-values < 0.1 are shown in the plots",
+   "page": 22,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "drone parameter design state",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Percentage of team activities, for drone parameter design state.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparison in the percentage of design activities within each hidden state between the human-only and AI-assisted human teams.",
+   "page": 22,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "path planning state",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Percentage of team activities, for path planning state.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparison in the percentage of design activities within each hidden state between the human-only and AI-assisted human teams. The diﬀerences between the human-only and AI-assisted teams with p-values < 0.1 are shown in the plots",
+   "page": 22,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "drone configuration design state",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Percentage of team activities, for drone configuration design state.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 10: Comparison in the percentage of design activities within each hidden state between the human-only and AI-assisted human teams. The diﬀerences between the human-only and AI-assisted teams with p-values < 0.1 are shown in the plots",
+   "page": 22,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "scenario generation state",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Percentage of team activities, for scenario generation state.",
+   "check": "page"
+  },
+  {
+   "quote": "The semantic distance matrices ( Figure 11 ) illustrate that the distance value in each cell of the matrix for the AI-assisted human teams is smaller (i.e., higher cohesion) than its corresponding value for the human-only teams",
+   "page": 19,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 11"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Semantic distance.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 12 suggests that the AI assistance enables more information sharing and assimilation directly related to problem solving for the AI-assisted teams",
+   "page": 20,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Problem-solving team coordination.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 13A shows that the human-only teams concentrate on minor modiﬁcations... In contrast, the AI-assisted human teams design more complex and often better-performing drones by adding components at distant locations.",
+   "page": 21,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 13"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Drone design space exploration.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Together, Figure 14 A,B show that the AI-assisted human teams search more of the operations design space by serving more customers than the human-only teams.",
+   "page": 22,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Operations design space exploration.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "The AI-assisted human teams see no signiﬁcant diﬀerences in change ratios, whereas the human-only teams exhibit signiﬁcant diﬀerences in both action and communication change ratios between the opening and restricting reconﬁgurations.",
+   "page": 17,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "restricting vs opening reconfiguration",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Action change ratio, for restricting vs opening reconfiguration.",
+   "check": "page"
+  },
+  {
+   "quote": "The AI-assisted human teams see no signiﬁcant diﬀerences in change ratios, whereas the human-only teams exhibit signiﬁcant diﬀerences in both action and communication change ratios between the opening and restricting reconﬁgurations.",
+   "page": 17,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "restricting vs opening reconfiguration",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Communication change ratio, for restricting vs opening reconfiguration.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "When teams face the restricting reconﬁguration, the AI assistance enables the operations planners to increase their communication count ( p ¼ 0.005, Figure 7A) with a similar action count",
+   "page": 16,
+   "label": "operations planners during restricting reconfiguration",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Participants taking the operations planners role while their team undergoes the transition from the open team structure to the restrictive team structure.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "When teams face the opening reconﬁguration, the AI assistance allows the drone designers to increase their communication count ( p ¼ 0.029, Figure 7 C)",
+   "page": 16,
+   "label": "drone designers during opening reconfiguration",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Participants taking the drone designers role while their team undergoes the transition from the restrictive structure to the open structure.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "The transition from the open team structure to the restrictive team structure is referred to as a restricting reconﬁguration (the degree of communication reduces)",
+   "page": 11,
+   "label": "restricting reconfiguration",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The transition from the open team structure to the restrictive team structure midway through the task.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "while the transition from the restrictive structure to the open structure is called an opening reconﬁguration (the degree of communication increases).",
+   "page": 11,
+   "label": "opening reconfiguration",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The transition from the restrictive structure to the open team structure midway through the task.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "the designers in the AI-assisted human teams perform fewer actions ( p ¼ 0.031, Figure 8D) compared to the human-only teams on average.",
+   "page": 19,
+   "label": "drone designers",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Participants assigned to the drone designer role within their team.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "The AI-assisted human teams allocate more activities toward information handling and less toward drone parameter design.",
+   "page": 19,
+   "label": "information handling state",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The hidden state representing information handling activities derived from the Hidden Markov Model on design process data.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "The AI-assisted human teams allocate more activities toward information handling and less toward drone parameter design.",
+   "page": 19,
+   "label": "drone parameter design state",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The hidden state representing drone parameter design activities derived from the Hidden Markov Model.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "resulting in ﬁve hidden states associated with path planning, drone conﬁguration design, information handling, drone parameter design, and scenario generation, respectively.",
+   "page": 19,
+   "label": "path planning state",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The hidden state representing path planning activities derived from the Hidden Markov Model.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "resulting in ﬁve hidden states associated with path planning, drone conﬁguration design, information handling, drone parameter design, and scenario generation, respectively.",
+   "page": 19,
+   "label": "drone configuration design state",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The hidden state representing drone configuration design activities derived from the Hidden Markov Model.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "resulting in ﬁve hidden states associated with path planning, drone conﬁguration design, information handling, drone parameter design, and scenario generation, respectively.",
+   "page": 19,
+   "label": "scenario generation state",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The hidden state representing scenario generation activities derived from the Hidden Markov Model.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "The AI-assisted human teams see no signiﬁcant diﬀerences in change ratios, whereas the human-only teams exhibit signiﬁcant diﬀerences in both action and communication change ratios between the opening and restricting reconﬁgurations.",
+   "page": 17,
+   "label": "restricting vs opening reconfiguration",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The comparison of teams undergoing the restricting structural reconfiguration to those undergoing the opening structural reconfiguration.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

@@ -9,7 +9,7 @@ import { describeEstimate } from "./charts/shared.js";
 
 const d3 = window.d3;
 const SECTION_EL = { covered: "#covered", effects: "#effects", overtime: "#over-time", subgroups: "#subgroups", expertise: "#expertise", complexity: "#complexity" };
-const RID = /^[0-9a-f]{12}$/, EST = /^([0-9a-f]{12}):(.+)$/;
+const RID = /^(?:[0-9a-f]{12}|nd[0-9a-f]{10})$/, EST = /^([0-9a-f]{12}|nd[0-9a-f]{10}):(.+)$/;      // a paper of the widened search has an id that starts with nd
 const FIG_LABEL = {
   "covered.tasks_roles": "tasks × AI role", "covered.sample_population_type": "who did the tasks", "covered.sample_expertise": "expertise",
   "effects.percent": "percent strip", "effects.over_time": "size by year", "effects.over_time_counts": "count by year", "effects.pooled": "pooled estimates",

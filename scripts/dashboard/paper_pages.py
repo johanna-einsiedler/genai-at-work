@@ -20,7 +20,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from scripts.extraction import taxonomy as T                       # noqa: E402
 from scripts.extraction.split import OUT as SPLIT                   # noqa: E402
-from scripts.screening.common import load_pool                      # noqa: E402
+from scripts.screening.common import load_papers as load_pool                      # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 PLAN = ROOT / "labeling" / "headline_plan"
@@ -510,7 +510,7 @@ class Page:
 </header>
 <nav class="topnav wrap" aria-label="Pages">
   <span class="brand">metalens · evidence</span>
-  <a href="../index.html">Home</a><a href="../analysis.html">Experimental Evidence</a><a href="../adoption.html">Adoption &amp; Exposure</a><a href="../papers.html">Database</a><a href="../about.html">About</a><a class="nav-beta" href="../explore.html">Explore with AI <span class="beta">Beta</span></a><a href="../methods.html">Methods</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
+  <a href="../index.html">Home</a><a href="../analysis.html">Experimental Evidence</a><a href="../adoption.html">Adoption &amp; Exposure</a><a href="../labor_market.html">Labor Market Impacts</a><a href="../papers.html">Database</a><a href="../about.html">About</a><a class="nav-beta" href="../explore.html">Explore with AI <span class="beta">Beta</span></a><a href="../methods.html">Methods</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
 </nav>
 {jump}<main>
 <h2 id="study-overview">Overview</h2>

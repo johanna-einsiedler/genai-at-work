@@ -1,0 +1,3340 @@
+{
+ "tasks": [
+  {
+   "quote": "The final sample includes 7,637 projects, with 4,491 in the treatment group and 3,146 in the control group.",
+   "page": 16,
+   "task_id": "T1",
+   "name": "Main Sample Analysis",
+   "description": "Active open-source software projects on GitHub with at least three developers, monitored over a two-year timeframe from January 2021 to December 2022.",
+   "sample": "Open-source software projects on GitHub",
+   "check": "other_page"
+  },
+  {
+   "quote": "we conduct the analysis by only focusing on projects using Copilot-supported IDEs and further restricting the treatment versus control group comparison within the same Copilot-supported IDE.",
+   "page": 54,
+   "task_id": "T2",
+   "name": "Within-IDE Analysis",
+   "description": "A restricted sample of projects using Copilot-supported IDEs to isolate variation in adoption timing.",
+   "sample": "Projects using Copilot-supported IDEs",
+   "check": "other_page"
+  },
+  {
+   "quote": "pairing each treated project that adopted Copilot with a single control project that did not use Copilot.",
+   "page": 56,
+   "task_id": "T3",
+   "name": "PSM and DID Analysis",
+   "description": "A matched sample of treated and control projects using propensity score matching combined with difference-in-differences estimation.",
+   "sample": "Propensity score matched projects",
+   "check": "other_page"
+  },
+  {
+   "quote": "Our instrument exploits variation in developers’ exposure to Copilot through their past collaborators outside the focal project.",
+   "page": 60,
+   "task_id": "T4",
+   "name": "Instrumental Variable Analysis",
+   "description": "Projects analyzed using an instrumental variable approach based on developers' exposure to early Copilot adopters.",
+   "sample": "Projects connected to prior external collaborators",
+   "check": "other_page"
+  },
+  {
+   "quote": "we refine our sample to exclusively assess the impact of Copilot on projects where no developer is involved in both groups.",
+   "page": 63,
+   "task_id": "T5",
+   "name": "Refined Sample Analysis",
+   "description": "Projects excluding any developer overlap between the treatment and control groups to eliminate spillover effects.",
+   "sample": "Projects with no overlapping developers",
+   "check": "other_page"
+  },
+  {
+   "quote": "we conduct an analysis that excludes projects exhibiting unusually high or low values in terms of the number of merged PRs and the average time",
+   "page": 63,
+   "task_id": "T6",
+   "name": "Outlier Removal Analysis",
+   "description": "A sample of projects excluding extreme outliers in merged pull requests and merge times.",
+   "sample": "Projects excluding outliers",
+   "check": "other_page"
+  },
+  {
+   "quote": "we conduct a robustness check by excluding projects associated with AI-related topics and re-estimate the models using the remaining sample.",
+   "page": 64,
+   "task_id": "T7",
+   "name": "Non-AI Topic Projects Analysis",
+   "description": "A sample of projects specifically excluding those associated with artificial intelligence topics.",
+   "sample": "Non-AI related projects",
+   "check": "other_page"
+  },
+  {
+   "quote": "We also validate our results using a two-way fixed effects model applied to the full sample.",
+   "page": 66,
+   "task_id": "T8",
+   "name": "Full Sample TWFE Analysis",
+   "description": "The full initial dataset of active OSS projects modeled without GSCM matching.",
+   "sample": "All identified active OSS projects",
+   "check": "other_page"
+  },
+  {
+   "quote": "we also examine the robustness of our results using an expanded sample that includes projects with two developers.",
+   "page": 66,
+   "task_id": "T9",
+   "name": "Expanded Sample (Two Developers)",
+   "description": "A broader sample of projects expanded to include those with at least two developers.",
+   "sample": "Projects with at least two developers",
+   "check": "other_page"
+  },
+  {
+   "quote": "we replicate the analysis by including all project-month observations, regardless of whether any PRs were merged.",
+   "page": 67,
+   "task_id": "T10",
+   "name": "Expanded Sample (Including Zero PRs)",
+   "description": "A sample that includes all project-month observations, even those with zero merged pull requests.",
+   "sample": "Project-month observations including zero-merge months",
+   "check": "other_page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "those using unsupported IDEs and not using Copilot as our control group.",
+   "page": 16,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control (Main Sample)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Projects developed with unsupported IDEs where Copilot was not used.",
+   "sample": "Projects not using Copilot",
+   "n": 3146,
+   "n_quote": "with 4,491 in the treatment group and 3,146 in the control group.",
+   "n_page": 16,
+   "check": "other_page",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "projects with developers who used Copilot and one of the supported IDEs as our treatment group",
+   "page": 16,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Copilot Treatment (Main Sample)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Projects where developers used GitHub Copilot within supported IDEs.",
+   "sample": "Projects using Copilot",
+   "n": 4491,
+   "n_quote": "with 4,491 in the treatment group and 3,146 in the control group.",
+   "n_page": 16,
+   "check": "other_page",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "projects that adopted Copilot after March 2022 can be considered as the control group.",
+   "page": 54,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Control (Within-IDE)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Projects using Copilot-supported IDEs but not yet using Copilot.",
+   "sample": "Projects using supported IDEs without Copilot",
+   "n": 1247,
+   "n_quote": "includes 3,215 projects in the treatment group and 1,247 projects in the control group",
+   "n_page": 54,
+   "check": "other_page",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "projects that adopted Copilot in the first half of the period from July 2021 to December 2022",
+   "page": 54,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Copilot Treatment (Within-IDE)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Projects using Copilot-supported IDEs that adopted Copilot.",
+   "sample": "Projects using supported IDEs with Copilot",
+   "n": 3215,
+   "n_quote": "includes 3,215 projects in the treatment group and 1,247 projects in the control group",
+   "n_page": 54,
+   "check": "other_page",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "single control project that did not use Copilot.",
+   "page": 56,
+   "arm_id": "C3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Control (Matched)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Matched projects where Copilot was not used.",
+   "sample": "Matched non-Copilot projects",
+   "n": 1061,
+   "n_quote": "dataset comprising 2,122 projects, consisting of 1,061 treatments and 1,061 controls.",
+   "n_page": 56,
+   "check": "other_page",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "treated project that adopted Copilot",
+   "page": 56,
+   "arm_id": "T3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Copilot Treatment (Matched)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Matched projects that adopted Copilot.",
+   "sample": "Matched Copilot projects",
+   "n": 1061,
+   "n_quote": "dataset comprising 2,122 projects, consisting of 1,061 treatments and 1,061 controls.",
+   "n_page": 56,
+   "check": "other_page",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "those using unsupported IDEs and not using Copilot as our control group.",
+   "page": 16,
+   "arm_id": "C4",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Control (IV)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Projects without Copilot exposure through collaborators.",
+   "sample": "Projects lacking early adopter exposure",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "projects with developers who used Copilot and one of the supported IDEs as our treatment group",
+   "page": 16,
+   "arm_id": "T4",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Copilot Treatment (IV)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Projects adopting Copilot, instrumented by external collaborator exposure.",
+   "sample": "Projects with early adopter exposure",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "those using unsupported IDEs and not using Copilot as our control group.",
+   "page": 16,
+   "arm_id": "C5",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Control (Refined)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Projects without Copilot and without developers who also worked on treated projects.",
+   "sample": "Non-overlapping projects",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "projects with developers who used Copilot and one of the supported IDEs as our treatment group",
+   "page": 16,
+   "arm_id": "T5",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Copilot Treatment (Refined)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Projects using Copilot without developers who also worked on control projects.",
+   "sample": "Non-overlapping projects",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "those using unsupported IDEs and not using Copilot as our control group.",
+   "page": 16,
+   "arm_id": "C6",
+   "task_ids": [
+    "T6"
+   ],
+   "label": "Control (Outlier)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Non-Copilot projects excluding performance outliers.",
+   "sample": "Non-outlier projects",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "projects with developers who used Copilot and one of the supported IDEs as our treatment group",
+   "page": 16,
+   "arm_id": "T6",
+   "task_ids": [
+    "T6"
+   ],
+   "label": "Copilot Treatment (Outlier)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Copilot projects excluding performance outliers.",
+   "sample": "Non-outlier projects",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "those using unsupported IDEs and not using Copilot as our control group.",
+   "page": 16,
+   "arm_id": "C7",
+   "task_ids": [
+    "T7"
+   ],
+   "label": "Control (Non-AI)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Non-Copilot projects with no AI topics.",
+   "sample": "Non-AI topic projects",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "projects with developers who used Copilot and one of the supported IDEs as our treatment group",
+   "page": 16,
+   "arm_id": "T7",
+   "task_ids": [
+    "T7"
+   ],
+   "label": "Copilot Treatment (Non-AI)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Copilot projects with no AI topics.",
+   "sample": "Non-AI topic projects",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "those using unsupported IDEs and not using Copilot as our control group.",
+   "page": 16,
+   "arm_id": "C8",
+   "task_ids": [
+    "T8"
+   ],
+   "label": "Control (TWFE)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Control units for two-way fixed effects on the full sample.",
+   "sample": "Full sample control projects",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "projects with developers who used Copilot and one of the supported IDEs as our treatment group",
+   "page": 16,
+   "arm_id": "T8",
+   "task_ids": [
+    "T8"
+   ],
+   "label": "Copilot Treatment (TWFE)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Treated units for two-way fixed effects on the full sample.",
+   "sample": "Full sample treated projects",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "those using unsupported IDEs and not using Copilot as our control group.",
+   "page": 16,
+   "arm_id": "C9",
+   "task_ids": [
+    "T9"
+   ],
+   "label": "Control (Two Devs)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Non-Copilot projects with at least two developers.",
+   "sample": "Projects with 2+ devs",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "projects with developers who used Copilot and one of the supported IDEs as our treatment group",
+   "page": 16,
+   "arm_id": "T9",
+   "task_ids": [
+    "T9"
+   ],
+   "label": "Copilot Treatment (Two Devs)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Copilot projects with at least two developers.",
+   "sample": "Projects with 2+ devs",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "those using unsupported IDEs and not using Copilot as our control group.",
+   "page": 16,
+   "arm_id": "C10",
+   "task_ids": [
+    "T10"
+   ],
+   "label": "Control (Zero PR)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Non-Copilot project-months including those with zero merged PRs.",
+   "sample": "Project-months with and without PRs",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "projects with developers who used Copilot and one of the supported IDEs as our treatment group",
+   "page": 16,
+   "arm_id": "T10",
+   "task_ids": [
+    "T10"
+   ],
+   "label": "Copilot Treatment (Zero PR)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Copilot project-months including those with zero merged PRs.",
+   "sample": "Project-months with and without PRs",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "The number of code contributions (i.e., merged PRs).",
+   "page": 40,
+   "outcome_id": "O_merged_pr",
+   "measure": "Number of merged pull requests",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Count of successfully merged pull requests at the project-month level.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "The average time taken (in hours) to accept a code submission.",
+   "page": 40,
+   "outcome_id": "O_merge_time",
+   "measure": "Average time to accept a PR",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "Duration between submission and acceptance of each PR, averaged per project per month.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "The number of distinct developers with code contributions.",
+   "page": 40,
+   "outcome_id": "O_num_devs",
+   "measure": "Developer coding participation",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Count of unique developers whose PRs have been merged.",
+   "finding_type": "labor_demand",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "worker count",
+   "check": "other_page"
+  },
+  {
+   "quote": "The average number of code contributions per developer.",
+   "page": 40,
+   "outcome_id": "O_pr_per_dev",
+   "measure": "Individual productivity",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Average number of merged PRs per developer.",
+   "finding_type": "productivity_time",
+   "measure_kind": "throughput",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "The average number of comments per code contribution.",
+   "page": 40,
+   "outcome_id": "O_comments_per_pr",
+   "measure": "Code discussion volume",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "Average number of total comments per merged PR.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "coordination communication",
+   "measure_kind_proposed": "comment volume",
+   "check": "other_page"
+  },
+  {
+   "quote": "The average number of developers who provided comments per code contribution.",
+   "page": 40,
+   "outcome_id": "O_devs_commenting",
+   "measure": "Code discussion participation",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "Average number of unique developers who left comments per merged PR.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "coordination communication",
+   "measure_kind_proposed": "commenter count",
+   "check": "other_page"
+  },
+  {
+   "quote": "The average number of comments per developer per code contribution.",
+   "page": 40,
+   "outcome_id": "O_comments_per_dev",
+   "measure": "Code discussion intensity",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "Average number of comments left by each developer per merged PR.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "coordination communication",
+   "measure_kind_proposed": "comment intensity",
+   "check": "other_page"
+  },
+  {
+   "quote": "The number of total reviews of core developers.",
+   "page": 40,
+   "outcome_id": "O_total_reviews",
+   "measure": "Total reviews",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Total number of code reviews completed by core developers.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "review effort",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "The average number of reviews per core developer.",
+   "page": 40,
+   "outcome_id": "O_reviews_per_core",
+   "measure": "Individual review productivity",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Average reviews completed per individual core developer.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "review effort",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "The number of core developers who reviewed code submissions.",
+   "page": 40,
+   "outcome_id": "O_core_with_reviews",
+   "measure": "Developer review participation",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Count of unique core developers performing reviews.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "review effort",
+   "measure_kind_proposed": "reviewer count",
+   "check": "other_page"
+  },
+  {
+   "quote": "The number of code submissions accepted within one day.",
+   "page": 40,
+   "outcome_id": "O_pr_1d",
+   "measure": "Timely Merged PRs (1 Day)",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Number of pull requests merged within 24 hours.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "The number of code submissions accepted within three days.",
+   "page": 40,
+   "outcome_id": "O_pr_3d",
+   "measure": "Timely Merged PRs (3 Days)",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Number of pull requests merged within three days.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "The number of code submissions accepted within ten days.",
+   "page": 40,
+   "outcome_id": "O_pr_10d",
+   "measure": "Timely Merged PRs (10 Days)",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Number of pull requests merged within ten days.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "The number of total issues.",
+   "page": 40,
+   "outcome_id": "O_issues",
+   "measure": "Total issues",
+   "unit": "count",
+   "direction": "down",
+   "how_measured": "Total number of issues reported in the project.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "The number of total bug-related issues.",
+   "page": 40,
+   "outcome_id": "O_bugs",
+   "measure": "Total bugs",
+   "unit": "count",
+   "direction": "down",
+   "how_measured": "Total number of bug-related issues reported.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "The average number of total issues per code contribution.",
+   "page": 40,
+   "outcome_id": "O_issues_per_pr",
+   "measure": "Total issues per PR",
+   "unit": "count",
+   "direction": "down",
+   "how_measured": "Normalized measure of total issues relative to the number of merged PRs.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "The average number of total bug-related issues per code contribution.",
+   "page": 40,
+   "outcome_id": "O_bugs_per_pr",
+   "measure": "Total bugs per PR",
+   "unit": "count",
+   "direction": "down",
+   "how_measured": "Normalized measure of bug-related issues relative to the number of merged PRs.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "The monthly increase of stars.",
+   "page": 40,
+   "outcome_id": "O_stars",
+   "measure": "Stars",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Count of new stars received by the project per month.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "The monthly increase of forks.",
+   "page": 40,
+   "outcome_id": "O_forks",
+   "measure": "Forks",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Count of new forks generated by the community per month.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "derivative projects",
+   "check": "other_page"
+  },
+  {
+   "quote": "The share of code contributions from core developers.",
+   "page": 40,
+   "outcome_id": "O_core_pr_share",
+   "measure": "Core developer PR share",
+   "unit": "share",
+   "direction": "neutral",
+   "how_measured": "Proportion of merged PRs originating from core developers.",
+   "finding_type": "productivity_time",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "output share",
+   "check": "other_page"
+  },
+  {
+   "quote": "The ratio of the average time taken (in hours) to accept a code submission from peripheral developers to the average time taken to accept a code submission from all developers.",
+   "page": 40,
+   "outcome_id": "O_peri_time_ratio",
+   "measure": "Peripheral merge time ratio",
+   "unit": "ratio",
+   "direction": "neutral",
+   "how_measured": "Ratio of merge time for peripheral developers compared to the project average.",
+   "finding_type": "productivity_time",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "duration ratio",
+   "check": "other_page"
+  },
+  {
+   "quote": "The share of code submissions from peripheral developers and accepted within one day.",
+   "page": 40,
+   "outcome_id": "O_peri_pr_1d_share",
+   "measure": "Peripheral timely merge 1D share",
+   "unit": "share",
+   "direction": "neutral",
+   "how_measured": "Proportion of peripheral PRs merged within one day.",
+   "finding_type": "productivity_time",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "output share",
+   "check": "other_page"
+  },
+  {
+   "quote": "The share of code submissions from peripheral developers and accepted within three days.",
+   "page": 40,
+   "outcome_id": "O_peri_pr_3d_share",
+   "measure": "Peripheral timely merge 3D share",
+   "unit": "share",
+   "direction": "neutral",
+   "how_measured": "Proportion of peripheral PRs merged within three days.",
+   "finding_type": "productivity_time",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "output share",
+   "check": "other_page"
+  },
+  {
+   "quote": "The share of code submissions from peripheral developers and accepted within ten days.",
+   "page": 40,
+   "outcome_id": "O_peri_pr_10d_share",
+   "measure": "Peripheral timely merge 10D share",
+   "unit": "share",
+   "direction": "neutral",
+   "how_measured": "Proportion of peripheral PRs merged within ten days.",
+   "finding_type": "productivity_time",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "output share",
+   "check": "other_page"
+  },
+  {
+   "quote": "The share of core developers with code contributions to all developers with code contributions.",
+   "page": 40,
+   "outcome_id": "O_core_dev_share",
+   "measure": "Core developer participation share",
+   "unit": "share",
+   "direction": "neutral",
+   "how_measured": "Proportion of participating developers who are classified as core.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "developer composition",
+   "measure_kind_proposed": "worker share",
+   "check": "other_page"
+  },
+  {
+   "quote": "The ratio of the average code contributions per core developer to the average code contributions per developer of both types (peripheral and core).",
+   "page": 40,
+   "outcome_id": "O_core_pr_dev_ratio",
+   "measure": "Core relative productivity",
+   "unit": "ratio",
+   "direction": "neutral",
+   "how_measured": "Ratio of core developer PRs per dev against the project average PRs per dev.",
+   "finding_type": "productivity_time",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "throughput ratio",
+   "check": "other_page"
+  },
+  {
+   "quote": "The share of new feature related code contributions by core developers relative to total number of new feature related code contributions",
+   "page": 40,
+   "outcome_id": "O_core_feature_ratio",
+   "measure": "Core feature contribution share",
+   "unit": "share",
+   "direction": "neutral",
+   "how_measured": "Proportion of feature-related PRs submitted by core developers.",
+   "finding_type": "productivity_time",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "output share",
+   "check": "other_page"
+  },
+  {
+   "quote": "The ratio of average number of comments per peripheral developers’ merged PR to average number of comments per merged PR.",
+   "page": 40,
+   "outcome_id": "O_peri_comment_ratio",
+   "measure": "Peripheral comment volume ratio",
+   "unit": "ratio",
+   "direction": "neutral",
+   "how_measured": "Ratio of comments on peripheral PRs against the project average.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "coordination communication",
+   "measure_kind_proposed": "comment ratio",
+   "check": "other_page"
+  },
+  {
+   "quote": "The ratio of average number of developers who provided comments per peripheral developers’ merged PR to average number of developers who provided comments per merged PR.",
+   "page": 40,
+   "outcome_id": "O_peri_comment_dev_ratio",
+   "measure": "Peripheral discussion participation ratio",
+   "unit": "ratio",
+   "direction": "neutral",
+   "how_measured": "Ratio of unique commenters on peripheral PRs against project average.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "coordination communication",
+   "measure_kind_proposed": "commenter ratio",
+   "check": "other_page"
+  },
+  {
+   "quote": "The ratio of average number of comments per developer per peripheral developers’ merged PR to the average number of comments per developer per merged PR.",
+   "page": 40,
+   "outcome_id": "O_peri_comment_intensity",
+   "measure": "Peripheral discussion intensity ratio",
+   "unit": "ratio",
+   "direction": "neutral",
+   "how_measured": "Ratio of comment intensity per developer for peripheral PRs against project average.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "coordination communication",
+   "measure_kind_proposed": "intensity ratio",
+   "check": "other_page"
+  },
+  {
+   "quote": "examine alternative measures, including submitted PRs and commits for project-level code contributions",
+   "page": 64,
+   "outcome_id": "O_submitted_prs",
+   "measure": "Submitted PRs",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Total number of pull requests submitted, regardless of merge status.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "examine alternative measures, including submitted PRs and commits for project-level code contributions",
+   "page": 64,
+   "outcome_id": "O_commits",
+   "measure": "Commits",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Total number of code commits to the project.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "time intervals in days and minutes for coordination time.",
+   "page": 64,
+   "outcome_id": "O_merge_days",
+   "measure": "Merge time in days",
+   "unit": "days",
+   "direction": "down",
+   "how_measured": "Time taken to merge a PR converted to days.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "time intervals in days and minutes for coordination time.",
+   "page": 64,
+   "outcome_id": "O_merge_minutes",
+   "measure": "Merge time in minutes",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "Time taken to merge a PR measured in minutes.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "entropy of topic distribution",
+   "page": 69,
+   "outcome_id": "O_entropy",
+   "measure": "Discussion topic entropy",
+   "unit": "score",
+   "direction": "neutral",
+   "how_measured": "Entropy score of topics extracted via LDA from PR comments.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "coordination communication",
+   "measure_kind_proposed": "entropy",
+   "check": "other_page"
+  },
+  {
+   "quote": "number of topics discussed per merged PR",
+   "page": 69,
+   "outcome_id": "O_topics",
+   "measure": "Discussion topics count",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "Count of distinct LDA topics identified in PR discussions.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "coordination communication",
+   "measure_kind_proposed": "topic count",
+   "check": "other_page"
+  },
+  {
+   "quote": "number of iterative rounds of discussion concerning the same proposed changes within a single merged PR.",
+   "page": 70,
+   "outcome_id": "O_cycles",
+   "measure": "Discussion cycles per merged PR",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "Count of discussion iterations prior to merging.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "coordination communication",
+   "measure_kind_proposed": "cycle count",
+   "check": "other_page"
+  },
+  {
+   "quote": "proportion of new peripheral developers relative to the total number of peripheral developers",
+   "page": 75,
+   "outcome_id": "O_new_dev_pct",
+   "measure": "New peripheral developers proportion",
+   "unit": "share",
+   "direction": "neutral",
+   "how_measured": "Ratio of first-time peripheral developers to all peripheral developers.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "developer composition",
+   "measure_kind_proposed": "worker share",
+   "check": "other_page"
+  },
+  {
+   "quote": "increase in new peripheral developer participation as well",
+   "page": 75,
+   "outcome_id": "O_new_dev_count",
+   "measure": "New peripheral developers count",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Absolute count of first-time peripheral developers contributing.",
+   "finding_type": "labor_demand",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "worker count",
+   "check": "other_page"
+  },
+  {
+   "quote": "ratio of code contributions made by high familiarity developers",
+   "page": 77,
+   "outcome_id": "O_high_fam_pr_ratio",
+   "measure": "High familiarity developer PR ratio",
+   "unit": "ratio",
+   "direction": "neutral",
+   "how_measured": "Share of merged PRs produced by developers with high project familiarity.",
+   "finding_type": "productivity_time",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "output share",
+   "check": "other_page"
+  },
+  {
+   "quote": "coordination time required to merge their contributions compared to the project level average",
+   "page": 79,
+   "outcome_id": "O_high_fam_time_ratio",
+   "measure": "High familiarity merge time ratio",
+   "unit": "ratio",
+   "direction": "neutral",
+   "how_measured": "Ratio of merge time for high familiarity developers compared to the project average.",
+   "finding_type": "productivity_time",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "duration ratio",
+   "model_quote": "coordination time required to merge their contributions relative to the project average",
+   "check": "snapped"
+  },
+  {
+   "quote": "measure coordination time as the duration from the first review to final acceptance, thereby excluding any waiting time",
+   "page": 81,
+   "outcome_id": "O_review_to_merge",
+   "measure": "Review to merge duration",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "Time elapsed from the first code review comment until the PR is merged.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "peripheral developers exhibited a larger increase in this duration",
+   "page": 81,
+   "outcome_id": "O_review_to_merge_ratio",
+   "measure": "Peripheral review to merge ratio",
+   "unit": "ratio",
+   "direction": "neutral",
+   "how_measured": "Ratio of the review-to-merge duration for peripheral PRs compared to core PRs.",
+   "finding_type": "productivity_time",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "duration ratio",
+   "check": "elsewhere"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 2: The Impact of Copilot on Project-Level Code Contributions and Coordination Time",
+   "page": 41,
+   "estimand_id": "E_T1_PR",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Number of merged pull requests.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 2: The Impact of Copilot on Project-Level Code Contributions and Coordination Time",
+   "page": 41,
+   "estimand_id": "E_T1_Time",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_merge_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table G.5"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Average time to accept a PR.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 3: The Impact of Copilot on Project-Level Code Contributions (Mechanism)",
+   "page": 41,
+   "estimand_id": "E_T1_Devs",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_num_devs",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Developer coding participation.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 3: The Impact of Copilot on Project-Level Code Contributions (Mechanism)",
+   "page": 41,
+   "estimand_id": "E_T1_PR_per_dev",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_pr_per_dev",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Individual productivity.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 4: The Impact of Copilot on Project-Level Coordination Time (Mechanism)",
+   "page": 41,
+   "estimand_id": "E_T1_Comments",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_comments_per_pr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Code discussion volume.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 4: The Impact of Copilot on Project-Level Coordination Time (Mechanism)",
+   "page": 41,
+   "estimand_id": "E_T1_Devs_Comment",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_devs_commenting",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Code discussion participation.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 4: The Impact of Copilot on Project-Level Coordination Time (Mechanism)",
+   "page": 41,
+   "estimand_id": "E_T1_Comments_Intensity",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_comments_per_dev",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Code discussion intensity.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 5: The Impact of Copilot on Core Developers’ Review Activities",
+   "page": 41,
+   "estimand_id": "E_T1_Reviews",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_total_reviews",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Total reviews.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 5: The Impact of Copilot on Core Developers’ Review Activities",
+   "page": 41,
+   "estimand_id": "E_T1_Reviews_per_core",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_reviews_per_core",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Individual review productivity.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 5: The Impact of Copilot on Core Developers’ Review Activities",
+   "page": 41,
+   "estimand_id": "E_T1_Core_with_reviews",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_core_with_reviews",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Developer review participation.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 6: The Impact of Copilot on Project-Level Timely Merge of Code Contributions",
+   "page": 42,
+   "estimand_id": "E_T1_PR_1D",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_pr_1d",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Timely Merged PRs (1 Day).",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 6: The Impact of Copilot on Project-Level Timely Merge of Code Contributions",
+   "page": 42,
+   "estimand_id": "E_T1_PR_3D",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_pr_3d",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Timely Merged PRs (3 Days).",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 6: The Impact of Copilot on Project-Level Timely Merge of Code Contributions",
+   "page": 42,
+   "estimand_id": "E_T1_PR_10D",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_pr_10d",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Timely Merged PRs (10 Days).",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 7: The Impact of Copilot on Project-Level Code Quality",
+   "page": 42,
+   "estimand_id": "E_T1_Issues",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_issues",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Total issues.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 7: The Impact of Copilot on Project-Level Code Quality",
+   "page": 42,
+   "estimand_id": "E_T1_Bugs",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_bugs",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Total bugs.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 7: The Impact of Copilot on Project-Level Code Quality",
+   "page": 42,
+   "estimand_id": "E_T1_Issues_PR",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_issues_per_pr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Total issues per PR.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 7: The Impact of Copilot on Project-Level Code Quality",
+   "page": 42,
+   "estimand_id": "E_T1_Bugs_PR",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_bugs_per_pr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Total bugs per PR.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 7: The Impact of Copilot on Project-Level Code Quality",
+   "page": 42,
+   "estimand_id": "E_T1_Stars",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_stars",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Stars.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 7: The Impact of Copilot on Project-Level Code Quality",
+   "page": 42,
+   "estimand_id": "E_T1_Forks",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_forks",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Forks.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 8: Heterogeneous Effect of Copilot on Core versus Peripheral Developers",
+   "page": 42,
+   "estimand_id": "E_T1_Core_share",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_core_pr_share",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Core developer PR share.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 8: Heterogeneous Effect of Copilot on Core versus Peripheral Developers",
+   "page": 42,
+   "estimand_id": "E_T1_Peri_time_ratio",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_peri_time_ratio",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Peripheral merge time ratio.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 8: Heterogeneous Effect of Copilot on Core versus Peripheral Developers",
+   "page": 42,
+   "estimand_id": "E_T1_Peri_PR_1D",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_peri_pr_1d_share",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Peripheral timely merge 1D share.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 8: Heterogeneous Effect of Copilot on Core versus Peripheral Developers",
+   "page": 42,
+   "estimand_id": "E_T1_Peri_PR_3D",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_peri_pr_3d_share",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Peripheral timely merge 3D share.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 8: Heterogeneous Effect of Copilot on Core versus Peripheral Developers",
+   "page": 42,
+   "estimand_id": "E_T1_Peri_PR_10D",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_peri_pr_10d_share",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Peripheral timely merge 10D share.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 9: Heterogeneous Effect of Copilot on Core versus Peripheral Developers",
+   "page": 42,
+   "estimand_id": "E_T1_Core_dev_share",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_core_dev_share",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Core developer participation share.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 9: Heterogeneous Effect of Copilot on Core versus Peripheral Developers",
+   "page": 42,
+   "estimand_id": "E_T1_Core_PR_ratio",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_core_pr_dev_ratio",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Core relative productivity.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 9: Heterogeneous Effect of Copilot on Core versus Peripheral Developers",
+   "page": 42,
+   "estimand_id": "E_T1_Core_feature",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_core_feature_ratio",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Core feature contribution share.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 10: Heterogeneous Effect of Copilot on Core versus Peripheral Developers (Coordination Time Mechanism)",
+   "page": 43,
+   "estimand_id": "E_T1_Peri_comment_ratio",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_peri_comment_ratio",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Peripheral comment volume ratio.",
+   "check": "near_page"
+  },
+  {
+   "quote": "Table 10: Heterogeneous Effect of Copilot on Core versus Peripheral Developers (Coordination Time Mechanism)",
+   "page": 43,
+   "estimand_id": "E_T1_Peri_comment_dev",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_peri_comment_dev_ratio",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Peripheral discussion participation ratio.",
+   "check": "near_page"
+  },
+  {
+   "quote": "Table 10: Heterogeneous Effect of Copilot on Core versus Peripheral Developers (Coordination Time Mechanism)",
+   "page": 43,
+   "estimand_id": "E_T1_Peri_intensity",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_peri_comment_intensity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Peripheral discussion intensity ratio.",
+   "check": "near_page"
+  },
+  {
+   "quote": "Table D.1: The Impact of Copilot on Project-Level Code Contributions and Coordination Time (Within-IDE Analysis)",
+   "page": 55,
+   "estimand_id": "E_T2_PR",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D.1"
+   ],
+   "statement": "In Within-IDE Analysis, Copilot Treatment (Within-IDE) versus Control (Within-IDE) on Number of merged pull requests.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table D.1: The Impact of Copilot on Project-Level Code Contributions and Coordination Time (Within-IDE Analysis)",
+   "page": 55,
+   "estimand_id": "E_T2_Time",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_merge_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table D.1",
+    "Table G.5"
+   ],
+   "statement": "In Within-IDE Analysis, Copilot Treatment (Within-IDE) versus Control (Within-IDE) on Average time to accept a PR.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table E.2: The Impact of Copilot on Project-Level Code Contributions and Coordination Time (PSM and DID)",
+   "page": 57,
+   "estimand_id": "E_T3_PR",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.2"
+   ],
+   "statement": "In PSM and DID Analysis, Copilot Treatment (Matched) versus Control (Matched) on Number of merged pull requests.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table E.2: The Impact of Copilot on Project-Level Code Contributions and Coordination Time (PSM and DID)",
+   "page": 57,
+   "estimand_id": "E_T3_Time",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_merge_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.2",
+    "Table G.5"
+   ],
+   "statement": "In PSM and DID Analysis, Copilot Treatment (Matched) versus Control (Matched) on Average time to accept a PR.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Pre4m",
+   "page": 59,
+   "estimand_id": "E_T3_PR_Pre4m",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "full sample",
+   "horizon": "Pre4m",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.3"
+   ],
+   "statement": "In PSM and DID Analysis, Copilot Treatment (Matched) versus Control (Matched) on Number of merged pull requests, at Pre4m.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Pre3m",
+   "page": 59,
+   "estimand_id": "E_T3_PR_Pre3m",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "full sample",
+   "horizon": "Pre3m",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.3"
+   ],
+   "statement": "In PSM and DID Analysis, Copilot Treatment (Matched) versus Control (Matched) on Number of merged pull requests, at Pre3m.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Pre2m",
+   "page": 59,
+   "estimand_id": "E_T3_PR_Pre2m",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "full sample",
+   "horizon": "Pre2m",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.3"
+   ],
+   "statement": "In PSM and DID Analysis, Copilot Treatment (Matched) versus Control (Matched) on Number of merged pull requests, at Pre2m.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Pre1m",
+   "page": 59,
+   "estimand_id": "E_T3_PR_Pre1m",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "full sample",
+   "horizon": "Pre1m",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.3"
+   ],
+   "statement": "In PSM and DID Analysis, Copilot Treatment (Matched) versus Control (Matched) on Number of merged pull requests, at Pre1m.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Post0m",
+   "page": 59,
+   "estimand_id": "E_T3_PR_Post0m",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "full sample",
+   "horizon": "Post0m",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.3"
+   ],
+   "statement": "In PSM and DID Analysis, Copilot Treatment (Matched) versus Control (Matched) on Number of merged pull requests, at Post0m.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Post1m",
+   "page": 59,
+   "estimand_id": "E_T3_PR_Post1m",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "full sample",
+   "horizon": "Post1m",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.3"
+   ],
+   "statement": "In PSM and DID Analysis, Copilot Treatment (Matched) versus Control (Matched) on Number of merged pull requests, at Post1m.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Post2m",
+   "page": 59,
+   "estimand_id": "E_T3_PR_Post2m",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "full sample",
+   "horizon": "Post2m",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.3"
+   ],
+   "statement": "In PSM and DID Analysis, Copilot Treatment (Matched) versus Control (Matched) on Number of merged pull requests, at Post2m.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Post3m",
+   "page": 59,
+   "estimand_id": "E_T3_PR_Post3m",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "full sample",
+   "horizon": "Post3m",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.3"
+   ],
+   "statement": "In PSM and DID Analysis, Copilot Treatment (Matched) versus Control (Matched) on Number of merged pull requests, at Post3m.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Post4m",
+   "page": 59,
+   "estimand_id": "E_T3_PR_Post4m",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "full sample",
+   "horizon": "Post4m",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.3"
+   ],
+   "statement": "In PSM and DID Analysis, Copilot Treatment (Matched) versus Control (Matched) on Number of merged pull requests, at Post4m.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Post5m+",
+   "page": 59,
+   "estimand_id": "E_T3_PR_Post5m_plus",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "full sample",
+   "horizon": "Post5m+",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.3"
+   ],
+   "statement": "In PSM and DID Analysis, Copilot Treatment (Matched) versus Control (Matched) on Number of merged pull requests, at Post5m+.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Pre4m",
+   "page": 59,
+   "estimand_id": "E_T3_Time_Pre4m",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_merge_time",
+   "subgroup": "full sample",
+   "horizon": "Pre4m",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.3"
+   ],
+   "statement": "In PSM and DID Analysis, Copilot Treatment (Matched) versus Control (Matched) on Average time to accept a PR, at Pre4m.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Pre3m",
+   "page": 59,
+   "estimand_id": "E_T3_Time_Pre3m",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_merge_time",
+   "subgroup": "full sample",
+   "horizon": "Pre3m",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.3"
+   ],
+   "statement": "In PSM and DID Analysis, Copilot Treatment (Matched) versus Control (Matched) on Average time to accept a PR, at Pre3m.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Pre2m",
+   "page": 59,
+   "estimand_id": "E_T3_Time_Pre2m",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_merge_time",
+   "subgroup": "full sample",
+   "horizon": "Pre2m",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.3"
+   ],
+   "statement": "In PSM and DID Analysis, Copilot Treatment (Matched) versus Control (Matched) on Average time to accept a PR, at Pre2m.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Pre1m",
+   "page": 59,
+   "estimand_id": "E_T3_Time_Pre1m",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_merge_time",
+   "subgroup": "full sample",
+   "horizon": "Pre1m",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.3"
+   ],
+   "statement": "In PSM and DID Analysis, Copilot Treatment (Matched) versus Control (Matched) on Average time to accept a PR, at Pre1m.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Post0m",
+   "page": 59,
+   "estimand_id": "E_T3_Time_Post0m",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_merge_time",
+   "subgroup": "full sample",
+   "horizon": "Post0m",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.3"
+   ],
+   "statement": "In PSM and DID Analysis, Copilot Treatment (Matched) versus Control (Matched) on Average time to accept a PR, at Post0m.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Post1m",
+   "page": 59,
+   "estimand_id": "E_T3_Time_Post1m",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_merge_time",
+   "subgroup": "full sample",
+   "horizon": "Post1m",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.3"
+   ],
+   "statement": "In PSM and DID Analysis, Copilot Treatment (Matched) versus Control (Matched) on Average time to accept a PR, at Post1m.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Post2m",
+   "page": 59,
+   "estimand_id": "E_T3_Time_Post2m",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_merge_time",
+   "subgroup": "full sample",
+   "horizon": "Post2m",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.3"
+   ],
+   "statement": "In PSM and DID Analysis, Copilot Treatment (Matched) versus Control (Matched) on Average time to accept a PR, at Post2m.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Post3m",
+   "page": 59,
+   "estimand_id": "E_T3_Time_Post3m",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_merge_time",
+   "subgroup": "full sample",
+   "horizon": "Post3m",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.3"
+   ],
+   "statement": "In PSM and DID Analysis, Copilot Treatment (Matched) versus Control (Matched) on Average time to accept a PR, at Post3m.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Post4m",
+   "page": 59,
+   "estimand_id": "E_T3_Time_Post4m",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_merge_time",
+   "subgroup": "full sample",
+   "horizon": "Post4m",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.3"
+   ],
+   "statement": "In PSM and DID Analysis, Copilot Treatment (Matched) versus Control (Matched) on Average time to accept a PR, at Post4m.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Post5m+",
+   "page": 59,
+   "estimand_id": "E_T3_Time_Post5m_plus",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_merge_time",
+   "subgroup": "full sample",
+   "horizon": "Post5m+",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table E.3"
+   ],
+   "statement": "In PSM and DID Analysis, Copilot Treatment (Matched) versus Control (Matched) on Average time to accept a PR, at Post5m+.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table F.1: The Impact of Copilot on Project-Level Code Contributions and Coordination Time (Instrumental Variable Analysis)",
+   "page": 62,
+   "estimand_id": "E_T4_PR",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table F.1"
+   ],
+   "statement": "In Instrumental Variable Analysis, Copilot Treatment (IV) versus Control (IV) on Number of merged pull requests.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table F.1: The Impact of Copilot on Project-Level Code Contributions and Coordination Time (Instrumental Variable Analysis)",
+   "page": 62,
+   "estimand_id": "E_T4_Time",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_merge_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table F.1"
+   ],
+   "statement": "In Instrumental Variable Analysis, Copilot Treatment (IV) versus Control (IV) on Average time to accept a PR.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table G.1: The Impact of Copilot on Project-Level Code Contributions and Coordination Time (Refined Sample)",
+   "page": 63,
+   "estimand_id": "E_T5_PR",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C5",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table G.1"
+   ],
+   "statement": "In Refined Sample Analysis, Copilot Treatment (Refined) versus Control (Refined) on Number of merged pull requests.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table G.1: The Impact of Copilot on Project-Level Code Contributions and Coordination Time (Refined Sample)",
+   "page": 63,
+   "estimand_id": "E_T5_Time",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C5",
+   "outcome_id": "O_merge_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table G.1",
+    "Table G.5"
+   ],
+   "statement": "In Refined Sample Analysis, Copilot Treatment (Refined) versus Control (Refined) on Average time to accept a PR.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table G.2: The Impact of Copilot on Project-Level Code Contributions and Coordination Time (Outlier Removal)",
+   "page": 64,
+   "estimand_id": "E_T6_PR",
+   "task_id": "T6",
+   "arm_id": "T6",
+   "vs_arm_id": "C6",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table G.2"
+   ],
+   "statement": "In Outlier Removal Analysis, Copilot Treatment (Outlier) versus Control (Outlier) on Number of merged pull requests.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table G.2: The Impact of Copilot on Project-Level Code Contributions and Coordination Time (Outlier Removal)",
+   "page": 64,
+   "estimand_id": "E_T6_Time",
+   "task_id": "T6",
+   "arm_id": "T6",
+   "vs_arm_id": "C6",
+   "outcome_id": "O_merge_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table G.2",
+    "Table G.5"
+   ],
+   "statement": "In Outlier Removal Analysis, Copilot Treatment (Outlier) versus Control (Outlier) on Average time to accept a PR.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table G.3: The Impact of Copilot on Project-Level Code Contributions and Coordination Time (Non-AI Topic Projects)",
+   "page": 64,
+   "estimand_id": "E_T7_PR",
+   "task_id": "T7",
+   "arm_id": "T7",
+   "vs_arm_id": "C7",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table G.3"
+   ],
+   "statement": "In Non-AI Topic Projects Analysis, Copilot Treatment (Non-AI) versus Control (Non-AI) on Number of merged pull requests.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table G.3: The Impact of Copilot on Project-Level Code Contributions and Coordination Time (Non-AI Topic Projects)",
+   "page": 64,
+   "estimand_id": "E_T7_Time",
+   "task_id": "T7",
+   "arm_id": "T7",
+   "vs_arm_id": "C7",
+   "outcome_id": "O_merge_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table G.3",
+    "Table G.5"
+   ],
+   "statement": "In Non-AI Topic Projects Analysis, Copilot Treatment (Non-AI) versus Control (Non-AI) on Average time to accept a PR.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table G.4.1: The Impact of Copilot on Project-Level Code Contributions (Alternative Measures of Code Contributions)",
+   "page": 65,
+   "estimand_id": "E_T1_Submitted_PRs",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_submitted_prs",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table G.4.1"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Submitted PRs.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table G.4.1: The Impact of Copilot on Project-Level Code Contributions (Alternative Measures of Code Contributions)",
+   "page": 65,
+   "estimand_id": "E_T1_Commits",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_commits",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table G.4.1"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Commits.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table G.4.2: The Impact of Copilot on Project-Level Coordination Time (Alternative Measures of Coordination Time)",
+   "page": 65,
+   "estimand_id": "E_T1_Merge_days",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_merge_days",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table G.4.2"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Merge time in days.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table G.4.2: The Impact of Copilot on Project-Level Coordination Time (Alternative Measures of Coordination Time)",
+   "page": 65,
+   "estimand_id": "E_T1_Merge_minutes",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_merge_minutes",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table G.4.2"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Merge time in minutes.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table G.6: The Impact of Copilot on Project-Level Code Contributions and Coordination Time (Two-way Fixed Effects with Full Sample)",
+   "page": 66,
+   "estimand_id": "E_T8_PR",
+   "task_id": "T8",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table G.6"
+   ],
+   "statement": "In Full Sample TWFE Analysis, Copilot Treatment (TWFE) versus Control (TWFE) on Number of merged pull requests.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table G.6: The Impact of Copilot on Project-Level Code Contributions and Coordination Time (Two-way Fixed Effects with Full Sample)",
+   "page": 66,
+   "estimand_id": "E_T8_Time",
+   "task_id": "T8",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_merge_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table G.6"
+   ],
+   "statement": "In Full Sample TWFE Analysis, Copilot Treatment (TWFE) versus Control (TWFE) on Average time to accept a PR.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table G.7: The Impact of Copilot on Project-Level Code Contributions and Coordination Time (Expanded Sample that Includes Projects with Two Developers)",
+   "page": 67,
+   "estimand_id": "E_T9_PR",
+   "task_id": "T9",
+   "arm_id": "T9",
+   "vs_arm_id": "C9",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table G.7"
+   ],
+   "statement": "In Expanded Sample (Two Developers), Copilot Treatment (Two Devs) versus Control (Two Devs) on Number of merged pull requests.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table G.7: The Impact of Copilot on Project-Level Code Contributions and Coordination Time (Expanded Sample that Includes Projects with Two Developers)",
+   "page": 67,
+   "estimand_id": "E_T9_Time",
+   "task_id": "T9",
+   "arm_id": "T9",
+   "vs_arm_id": "C9",
+   "outcome_id": "O_merge_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table G.7"
+   ],
+   "statement": "In Expanded Sample (Two Developers), Copilot Treatment (Two Devs) versus Control (Two Devs) on Average time to accept a PR.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table G.8: The Impact of Copilot on Project-Level Code Contributions (Expanded Sample that Includes Project-month Observations with Zero Merged PR)",
+   "page": 67,
+   "estimand_id": "E_T10_PR",
+   "task_id": "T10",
+   "arm_id": "T10",
+   "vs_arm_id": "C10",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table G.8"
+   ],
+   "statement": "In Expanded Sample (Including Zero PRs), Copilot Treatment (Zero PR) versus Control (Zero PR) on Number of merged pull requests.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table I.1: The Impact of Copilot on Project-Level Code Discussion Content Per Merged PR",
+   "page": 70,
+   "estimand_id": "E_T1_Entropy",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_entropy",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table I.1"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Discussion topic entropy.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table I.1: The Impact of Copilot on Project-Level Code Discussion Content Per Merged PR",
+   "page": 70,
+   "estimand_id": "E_T1_Topics",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_topics",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table I.1"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Discussion topics count.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table I.2: The Effect of Copilot on Discussion Cycles per Merged PR",
+   "page": 70,
+   "estimand_id": "E_T1_Cycles",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_cycles",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table I.2"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Discussion cycles per merged PR.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table J.1: The Impact of Copilot on Simple Projects",
+   "page": 72,
+   "estimand_id": "E_T1_Simple_PR",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "Simple projects",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table J.1"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Number of merged pull requests, for Simple projects.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table J.1: The Impact of Copilot on Simple Projects",
+   "page": 72,
+   "estimand_id": "E_T1_Simple_Time",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_merge_time",
+   "subgroup": "Simple projects",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table J.1"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Average time to accept a PR, for Simple projects.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table J.1: The Impact of Copilot on Simple Projects",
+   "page": 72,
+   "estimand_id": "E_T1_Simple_PR1D",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_pr_1d",
+   "subgroup": "Simple projects",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table J.1"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Timely Merged PRs (1 Day), for Simple projects.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table J.1: The Impact of Copilot on Simple Projects",
+   "page": 72,
+   "estimand_id": "E_T1_Simple_PR3D",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_pr_3d",
+   "subgroup": "Simple projects",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table J.1"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Timely Merged PRs (3 Days), for Simple projects.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table J.1: The Impact of Copilot on Simple Projects",
+   "page": 72,
+   "estimand_id": "E_T1_Simple_PR10D",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_pr_10d",
+   "subgroup": "Simple projects",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table J.1"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Timely Merged PRs (10 Days), for Simple projects.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table J.2: The Impact of Copilot on Complex Projects",
+   "page": 72,
+   "estimand_id": "E_T1_Complex_PR",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "Complex projects",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table J.2"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Number of merged pull requests, for Complex projects.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table J.2: The Impact of Copilot on Complex Projects",
+   "page": 72,
+   "estimand_id": "E_T1_Complex_Time",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_merge_time",
+   "subgroup": "Complex projects",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table J.2"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Average time to accept a PR, for Complex projects.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table J.2: The Impact of Copilot on Complex Projects",
+   "page": 72,
+   "estimand_id": "E_T1_Complex_PR1D",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_pr_1d",
+   "subgroup": "Complex projects",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table J.2"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Timely Merged PRs (1 Day), for Complex projects.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table J.2: The Impact of Copilot on Complex Projects",
+   "page": 72,
+   "estimand_id": "E_T1_Complex_PR3D",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_pr_3d",
+   "subgroup": "Complex projects",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table J.2"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Timely Merged PRs (3 Days), for Complex projects.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table J.2: The Impact of Copilot on Complex Projects",
+   "page": 72,
+   "estimand_id": "E_T1_Complex_PR10D",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_pr_10d",
+   "subgroup": "Complex projects",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table J.2"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Timely Merged PRs (10 Days), for Complex projects.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table J.3: The Impact of Copilot on Project Complexity (PSM and DID)",
+   "page": 72,
+   "estimand_id": "E_T3_Complex_Interaction_PR",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "Complex vs Simple projects",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table J.3"
+   ],
+   "statement": "In PSM and DID Analysis, Copilot Treatment (Matched) versus Control (Matched) on Number of merged pull requests, for Complex vs Simple projects.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table J.3: The Impact of Copilot on Project Complexity (PSM and DID)",
+   "page": 72,
+   "estimand_id": "E_T3_Complex_Interaction_Time",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_merge_time",
+   "subgroup": "Complex vs Simple projects",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table J.3"
+   ],
+   "statement": "In PSM and DID Analysis, Copilot Treatment (Matched) versus Control (Matched) on Average time to accept a PR, for Complex vs Simple projects.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table K.1: The Effect of Copilot on Core Developers (Absolute Changes)",
+   "page": 74,
+   "estimand_id": "E_T1_Core_PR",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "Core developers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table K.1"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Number of merged pull requests, for Core developers.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table K.1: The Effect of Copilot on Core Developers (Absolute Changes)",
+   "page": 74,
+   "estimand_id": "E_T1_Core_Time",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_merge_time",
+   "subgroup": "Core developers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table K.1"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Average time to accept a PR, for Core developers.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table K.1: The Effect of Copilot on Core Developers (Absolute Changes)",
+   "page": 74,
+   "estimand_id": "E_T1_Core_PR1D",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_pr_1d",
+   "subgroup": "Core developers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table K.1"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Timely Merged PRs (1 Day), for Core developers.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table K.1: The Effect of Copilot on Core Developers (Absolute Changes)",
+   "page": 74,
+   "estimand_id": "E_T1_Core_PR3D",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_pr_3d",
+   "subgroup": "Core developers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table K.1"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Timely Merged PRs (3 Days), for Core developers.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table K.1: The Effect of Copilot on Core Developers (Absolute Changes)",
+   "page": 74,
+   "estimand_id": "E_T1_Core_PR10D",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_pr_10d",
+   "subgroup": "Core developers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table K.1"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Timely Merged PRs (10 Days), for Core developers.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table K.2: The Effect of Copilot on Peripheral Developers (Absolute Changes)",
+   "page": 74,
+   "estimand_id": "E_T1_Peri_PR",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_merged_pr",
+   "subgroup": "Peripheral developers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table K.2",
+    "Table M.2"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Number of merged pull requests, for Peripheral developers.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table K.2: The Effect of Copilot on Peripheral Developers (Absolute Changes)",
+   "page": 74,
+   "estimand_id": "E_T1_Peri_Time",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_merge_time",
+   "subgroup": "Peripheral developers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table K.2"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Average time to accept a PR, for Peripheral developers.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table K.2: The Effect of Copilot on Peripheral Developers (Absolute Changes)",
+   "page": 74,
+   "estimand_id": "E_T1_Peri_Abs_PR1D",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_pr_1d",
+   "subgroup": "Peripheral developers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table K.2"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Timely Merged PRs (1 Day), for Peripheral developers.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table K.2: The Effect of Copilot on Peripheral Developers (Absolute Changes)",
+   "page": 74,
+   "estimand_id": "E_T1_Peri_Abs_PR3D",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_pr_3d",
+   "subgroup": "Peripheral developers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table K.2"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Timely Merged PRs (3 Days), for Peripheral developers.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table K.2: The Effect of Copilot on Peripheral Developers (Absolute Changes)",
+   "page": 74,
+   "estimand_id": "E_T1_Peri_Abs_PR10D",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_pr_10d",
+   "subgroup": "Peripheral developers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table K.2"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Timely Merged PRs (10 Days), for Peripheral developers.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table K.3: The Effect of Copilot on Core Developers (Absolute Changes, Mechanism Analyses)",
+   "page": 75,
+   "estimand_id": "E_T1_Core_Devs",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_num_devs",
+   "subgroup": "Core developers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table K.3"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Developer coding participation, for Core developers.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table K.3: The Effect of Copilot on Core Developers (Absolute Changes, Mechanism Analyses)",
+   "page": 75,
+   "estimand_id": "E_T1_Core_PR_per_dev",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_pr_per_dev",
+   "subgroup": "Core developers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table K.3"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Individual productivity, for Core developers.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table K.3: The Effect of Copilot on Core Developers (Absolute Changes, Mechanism Analyses)",
+   "page": 75,
+   "estimand_id": "E_T1_Core_Comments",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_comments_per_pr",
+   "subgroup": "Core developers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table K.3"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Code discussion volume, for Core developers.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table K.3: The Effect of Copilot on Core Developers (Absolute Changes, Mechanism Analyses)",
+   "page": 75,
+   "estimand_id": "E_T1_Core_Devs_Comment",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_devs_commenting",
+   "subgroup": "Core developers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table K.3"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Code discussion participation, for Core developers.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table K.3: The Effect of Copilot on Core Developers (Absolute Changes, Mechanism Analyses)",
+   "page": 75,
+   "estimand_id": "E_T1_Core_Comments_Intensity",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_comments_per_dev",
+   "subgroup": "Core developers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table K.3"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Code discussion intensity, for Core developers.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table K.4: The Effect of Copilot on Peripheral Developers (Absolute Changes, Mechanism Analyses)",
+   "page": 75,
+   "estimand_id": "E_T1_Peri_Devs",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_num_devs",
+   "subgroup": "Peripheral developers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table K.4"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Developer coding participation, for Peripheral developers.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table K.4: The Effect of Copilot on Peripheral Developers (Absolute Changes, Mechanism Analyses)",
+   "page": 75,
+   "estimand_id": "E_T1_Peri_PR_per_dev",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_pr_per_dev",
+   "subgroup": "Peripheral developers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table K.4"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Individual productivity, for Peripheral developers.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table K.4: The Effect of Copilot on Peripheral Developers (Absolute Changes, Mechanism Analyses)",
+   "page": 75,
+   "estimand_id": "E_T1_Peri_Comments",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_comments_per_pr",
+   "subgroup": "Peripheral developers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table K.4"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Code discussion volume, for Peripheral developers.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table K.4: The Effect of Copilot on Peripheral Developers (Absolute Changes, Mechanism Analyses)",
+   "page": 75,
+   "estimand_id": "E_T1_Peri_Devs_Comment",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_devs_commenting",
+   "subgroup": "Peripheral developers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table K.4"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Code discussion participation, for Peripheral developers.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table K.4: The Effect of Copilot on Peripheral Developers (Absolute Changes, Mechanism Analyses)",
+   "page": 75,
+   "estimand_id": "E_T1_Peri_Comments_Intensity",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_comments_per_dev",
+   "subgroup": "Peripheral developers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table K.4"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Code discussion intensity, for Peripheral developers.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table K.5: The Effect of Copilot on New and Existing Peripheral Developers Participation",
+   "page": 76,
+   "estimand_id": "E_T1_New_Dev_Pct",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_new_dev_pct",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table K.5"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on New peripheral developers proportion.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table K.5: The Effect of Copilot on New and Existing Peripheral Developers Participation",
+   "page": 76,
+   "estimand_id": "E_T1_New_Dev_Count",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_new_dev_count",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table K.5"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on New peripheral developers count.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table L.2: Heterogeneous Effect of Copilot on Developers with High vs. Low Project Familiarity",
+   "page": 78,
+   "estimand_id": "E_T1_HighFam_PR_Ratio",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_high_fam_pr_ratio",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table L.2"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on High familiarity developer PR ratio.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table L.2: Heterogeneous Effect of Copilot on Developers with High vs. Low Project Familiarity",
+   "page": 78,
+   "estimand_id": "E_T1_HighFam_Time_Ratio",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_high_fam_time_ratio",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table L.2"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on High familiarity merge time ratio.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table M.3: The Effect of Copilot on Review Duration for Core and Peripheral Developers",
+   "page": 82,
+   "estimand_id": "E_T1_Core_Review_Duration",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_review_to_merge",
+   "subgroup": "Core developers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table M.3"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Review to merge duration, for Core developers.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table M.3: The Effect of Copilot on Review Duration for Core and Peripheral Developers",
+   "page": 82,
+   "estimand_id": "E_T1_Peri_Review_Duration",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_review_to_merge",
+   "subgroup": "Peripheral developers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table M.3"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Review to merge duration, for Peripheral developers.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table M.3: The Effect of Copilot on Review Duration for Core and Peripheral Developers",
+   "page": 82,
+   "estimand_id": "E_T1_Peri_Review_Duration_Ratio",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_review_to_merge_ratio",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table M.3"
+   ],
+   "statement": "In Main Sample Analysis, Copilot Treatment (Main Sample) versus Control (Main Sample) on Peripheral review to merge ratio.",
+   "check": "other_page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "core developers, who often include the projects’ administrators and key maintainers, are responsible for defining the overarching objectives",
+   "page": 12,
+   "label": "Core developers",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Administrators and key maintainers who guide the long-term development of the project.",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "peripheral developers ... mainly focus on enhancing the existing codebase such as fixing bugs and adding new features",
+   "page": 12,
+   "label": "Peripheral developers",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Developers who contribute code on a more irregular basis, focusing on bug fixes and incremental feature additions.",
+   "ordered_by": null,
+   "position": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "projects below the median [lines of code] as simple",
+   "page": 71,
+   "label": "Simple projects",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Projects with lines of code below the median value prior to Copilot adoption.",
+   "ordered_by": "lines of code",
+   "position": "low",
+   "check": "not_found"
+  },
+  {
+   "quote": "classifying projects above the median as complex",
+   "page": 71,
+   "label": "Complex projects",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Projects with lines of code above the median value prior to Copilot adoption.",
+   "ordered_by": "lines of code",
+   "position": "high",
+   "check": "other_page"
+  },
+  {
+   "quote": "projects above the median as complex and those below the median as simple",
+   "page": 71,
+   "label": "Complex vs Simple projects",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "The differential effect between projects above the median lines of code versus those below.",
+   "ordered_by": "lines of code",
+   "position": "high",
+   "check": "other_page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "Copilot×Pre4m",
+   "page": 59,
+   "label": "Pre4m",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Four months prior to the first availability date of Copilot.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Pre3m",
+   "page": 59,
+   "label": "Pre3m",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Three months prior to the first availability date of Copilot.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Pre2m",
+   "page": 59,
+   "label": "Pre2m",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Two months prior to the first availability date of Copilot.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Pre1m",
+   "page": 59,
+   "label": "Pre1m",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "One month prior to the first availability date of Copilot.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Post0m",
+   "page": 59,
+   "label": "Post0m",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "The month of the first availability date of Copilot.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Post1m",
+   "page": 59,
+   "label": "Post1m",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "One month after the first availability date of Copilot.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Post2m",
+   "page": 59,
+   "label": "Post2m",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Two months after the first availability date of Copilot.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Post3m",
+   "page": 59,
+   "label": "Post3m",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Three months after the first availability date of Copilot.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Post4m",
+   "page": 59,
+   "label": "Post4m",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Four months after the first availability date of Copilot.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Copilot×Post5m+",
+   "page": 59,
+   "label": "Post5m+",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Five or more months after the first availability date of Copilot.",
+   "check": "other_page"
+  }
+ ]
+}

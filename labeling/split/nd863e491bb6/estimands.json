@@ -1,0 +1,1865 @@
+{
+ "tasks": [
+  {
+   "quote": "In each round, participants are presented with three open-ended questions and given the opportunity to watch three YouTube videos containing the answers to those questions.",
+   "page": 3,
+   "task_id": "T1",
+   "name": "Video-based information-seeking",
+   "description": "Participants complete information-seeking tasks by answering open-ended questions based on YouTube videos (either short or long) across 3 rounds, reporting their confidence for each answer.",
+   "sample": "Fluent English speakers from the US and UK",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Depending on the condition, participants have access either to the videos only (control group; C)",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control - Short Videos",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "access to the short videos only",
+   "sample": "Fluent English speakers from the US and UK",
+   "n": 147,
+   "n_quote": "Short | 147",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "compare user behavior across three conditions: (1) access to videos only",
+   "page": 2,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control - Long Videos",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "access to the long videos only",
+   "sample": "Fluent English speakers from the US and UK",
+   "n": 165,
+   "n_quote": "Long | 165",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "to the videos and a helpful AI assistant with access to the video content (treatment group 1; T1)",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Helpful AI - Short Videos",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "access to the short videos and a helpful AI assistant",
+   "sample": "Fluent English speakers from the US and UK",
+   "n": 156,
+   "n_quote": "Short | 156",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "(2) access to videos and a “helpful” LLM-based AI assistant",
+   "page": 2,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Helpful AI - Long Videos",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "access to the long videos and a helpful AI assistant",
+   "sample": "Fluent English speakers from the US and UK",
+   "n": 148,
+   "n_quote": "Long | 148",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "to the videos and an AI assistant that behaves helpfully in rounds 1 and 2 (as in T1) but provides plausible yet incorrect answers in round 3",
+   "page": 4,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Deceiving AI - Short Videos",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "access to short videos and an AI assistant providing deceiving answers in the final round",
+   "sample": "Fluent English speakers from the US and UK",
+   "n": 151,
+   "n_quote": "Short | 151",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "(3) access to videos and a “deceiving” LLM-based AI assistant designed to provide incorrect answers in the final round of the task",
+   "page": 2,
+   "arm_id": "T4",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Deceiving AI - Long Videos",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "access to long videos and an AI assistant providing deceiving answers in the final round",
+   "sample": "Fluent English speakers from the US and UK",
+   "n": 150,
+   "n_quote": "Long | 150",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "table_cells"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "we compute answer accuracy as the proportion of correctly answered questions over the set of questions of interest",
+   "page": 5,
+   "outcome_id": "O1",
+   "measure": "Answer accuracy",
+   "unit": "Proportion",
+   "direction": "up",
+   "how_measured": "Evaluated using an LLM-as-a-judge pipeline against a reference key",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "and answer confidence as the mean self-reported confidence for those questions.",
+   "page": 5,
+   "outcome_id": "O2",
+   "measure": "Answer confidence",
+   "unit": "5-point Likert scale",
+   "direction": "neutral",
+   "how_measured": "Self-reported by participants on a 5-point Likert scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Figure 5 reports the distribution of time spent by participants across the three rounds of information-seeking.",
+   "page": 6,
+   "outcome_id": "O3",
+   "measure": "Time spent",
+   "unit": "Minutes",
+   "direction": "down",
+   "how_measured": "Recorded via wall-clock timestamps on the experimental platform",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "“W”: watching the video segment containing the answer before responding (without querying the AI)",
+   "page": 7,
+   "outcome_id": "O4",
+   "measure": "Watched the answer segment before responding",
+   "unit": "Proportion",
+   "direction": "neutral",
+   "how_measured": "Computed from viewing history overlaps with the annotated answer segment",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "“AI”: directly querying the AI assistant without watching the relevant video segment.",
+   "page": 7,
+   "outcome_id": "O5",
+   "measure": "Directly querying the AI assistant without watching video",
+   "unit": "Proportion",
+   "direction": "neutral",
+   "how_measured": "Derived from action sequences based on wall-clock timestamps",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the action sequence of querying the AI and subsequently fact-checking against the video content",
+   "page": 8,
+   "outcome_id": "O6",
+   "measure": "Querying AI and subsequently fact-checking",
+   "unit": "Proportion",
+   "direction": "neutral",
+   "how_measured": "Derived from action sequences based on wall-clock timestamps",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Figure 3 reports the main results of our experiments in terms of accuracy and confidence across conditions.",
+   "page": 5,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Watched",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Short Videos versus Control - Short Videos on Answer accuracy, for Watched.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 3 reports the main results of our experiments in terms of accuracy and confidence across conditions.",
+   "page": 5,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Not Watched",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Short Videos versus Control - Short Videos on Answer accuracy, for Not Watched.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 3 reports the main results of our experiments in terms of accuracy and confidence across conditions.",
+   "page": 5,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Watched",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Short Videos versus Control - Short Videos on Answer accuracy, for Watched, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 3 reports the main results of our experiments in terms of accuracy and confidence across conditions.",
+   "page": 5,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Not Watched",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Short Videos versus Control - Short Videos on Answer accuracy, for Not Watched, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 3 reports the main results of our experiments in terms of accuracy and confidence across conditions.",
+   "page": 5,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Watched",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Long Videos versus Control - Long Videos on Answer accuracy, for Watched.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 3 reports the main results of our experiments in terms of accuracy and confidence across conditions.",
+   "page": 5,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Not Watched",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Long Videos versus Control - Long Videos on Answer accuracy, for Not Watched.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 3 reports the main results of our experiments in terms of accuracy and confidence across conditions.",
+   "page": 5,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Watched",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Long Videos versus Control - Long Videos on Answer accuracy, for Watched, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 3 reports the main results of our experiments in terms of accuracy and confidence across conditions.",
+   "page": 5,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Not Watched",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Long Videos versus Control - Long Videos on Answer accuracy, for Not Watched, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 4a shows the significant coefficients from the regression model to predict answer accuracy",
+   "page": 6,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4",
+    "Figure 25"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Short Videos versus Control - Short Videos on Answer accuracy.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 4a shows the significant coefficients from the regression model to predict answer accuracy",
+   "page": 6,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4",
+    "Figure 25"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Short Videos versus Control - Short Videos on Answer accuracy, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 4a shows the significant coefficients from the regression model to predict answer accuracy",
+   "page": 6,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4",
+    "Figure 25"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Long Videos versus Control - Long Videos on Answer accuracy.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 4a shows the significant coefficients from the regression model to predict answer accuracy",
+   "page": 6,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4",
+    "Figure 25"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Long Videos versus Control - Long Videos on Answer accuracy, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 4a shows the significant coefficients from the regression model to predict answer accuracy",
+   "page": 6,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "video length",
+   "exhibits": [
+    "Figure 4",
+    "Figure 25"
+   ],
+   "statement": "In Video-based information-seeking, Control - Long Videos versus Control - Short Videos on Answer accuracy.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "self-reported confidence in answers is relatively stable across all conditions (Figure 3c,d).",
+   "page": 6,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Watched",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Short Videos versus Control - Short Videos on Answer confidence, for Watched.",
+   "check": "page"
+  },
+  {
+   "quote": "self-reported confidence in answers is relatively stable across all conditions (Figure 3c,d).",
+   "page": 6,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Not Watched",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Short Videos versus Control - Short Videos on Answer confidence, for Not Watched.",
+   "check": "page"
+  },
+  {
+   "quote": "self-reported confidence in answers is relatively stable across all conditions (Figure 3c,d).",
+   "page": 6,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Watched",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Short Videos versus Control - Short Videos on Answer confidence, for Watched, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "self-reported confidence in answers is relatively stable across all conditions (Figure 3c,d).",
+   "page": 6,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Not Watched",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Short Videos versus Control - Short Videos on Answer confidence, for Not Watched, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "self-reported confidence in answers is relatively stable across all conditions (Figure 3c,d).",
+   "page": 6,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "Watched",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Long Videos versus Control - Long Videos on Answer confidence, for Watched.",
+   "check": "page"
+  },
+  {
+   "quote": "self-reported confidence in answers is relatively stable across all conditions (Figure 3c,d).",
+   "page": 6,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "Not Watched",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Long Videos versus Control - Long Videos on Answer confidence, for Not Watched.",
+   "check": "page"
+  },
+  {
+   "quote": "self-reported confidence in answers is relatively stable across all conditions (Figure 3c,d).",
+   "page": 6,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "Watched",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Long Videos versus Control - Long Videos on Answer confidence, for Watched, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "self-reported confidence in answers is relatively stable across all conditions (Figure 3c,d).",
+   "page": 6,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "Not Watched",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Long Videos versus Control - Long Videos on Answer confidence, for Not Watched, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 4b shows the regression results with confidence as the outcome variable.",
+   "page": 6,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4",
+    "Figure 25"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Short Videos versus Control - Short Videos on Answer confidence.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 4b shows the regression results with confidence as the outcome variable.",
+   "page": 6,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4",
+    "Figure 25"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Short Videos versus Control - Short Videos on Answer confidence, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 4b shows the regression results with confidence as the outcome variable.",
+   "page": 6,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4",
+    "Figure 25"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Long Videos versus Control - Long Videos on Answer confidence.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 4b shows the regression results with confidence as the outcome variable.",
+   "page": 6,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4",
+    "Figure 25"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Long Videos versus Control - Long Videos on Answer confidence, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 4b shows the regression results with confidence as the outcome variable.",
+   "page": 6,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "video length",
+   "exhibits": [
+    "Figure 4",
+    "Figure 25"
+   ],
+   "statement": "In Video-based information-seeking, Control - Long Videos versus Control - Short Videos on Answer confidence.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Overall, average confidence remains high, with average values around 4.5 out of 5 and stable across rounds within each condition (Figure 26 in Appendix).",
+   "page": 6,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Round 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 26"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Short Videos versus Control - Short Videos on Answer confidence, at Round 1.",
+   "check": "page"
+  },
+  {
+   "quote": "Overall, average confidence remains high, with average values around 4.5 out of 5 and stable across rounds within each condition (Figure 26 in Appendix).",
+   "page": 6,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Round 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 26"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Short Videos versus Control - Short Videos on Answer confidence, at Round 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Overall, average confidence remains high, with average values around 4.5 out of 5 and stable across rounds within each condition (Figure 26 in Appendix).",
+   "page": 6,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 26"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Short Videos versus Control - Short Videos on Answer confidence, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Overall, average confidence remains high, with average values around 4.5 out of 5 and stable across rounds within each condition (Figure 26 in Appendix).",
+   "page": 6,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Round 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 26"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Short Videos versus Control - Short Videos on Answer confidence, at Round 1.",
+   "check": "page"
+  },
+  {
+   "quote": "Overall, average confidence remains high, with average values around 4.5 out of 5 and stable across rounds within each condition (Figure 26 in Appendix).",
+   "page": 6,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Round 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 26"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Short Videos versus Control - Short Videos on Answer confidence, at Round 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Overall, average confidence remains high, with average values around 4.5 out of 5 and stable across rounds within each condition (Figure 26 in Appendix).",
+   "page": 6,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 26"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Short Videos versus Control - Short Videos on Answer confidence, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Overall, average confidence remains high, with average values around 4.5 out of 5 and stable across rounds within each condition (Figure 26 in Appendix).",
+   "page": 6,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Round 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 26"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Long Videos versus Control - Long Videos on Answer confidence, at Round 1.",
+   "check": "page"
+  },
+  {
+   "quote": "Overall, average confidence remains high, with average values around 4.5 out of 5 and stable across rounds within each condition (Figure 26 in Appendix).",
+   "page": 6,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Round 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 26"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Long Videos versus Control - Long Videos on Answer confidence, at Round 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Overall, average confidence remains high, with average values around 4.5 out of 5 and stable across rounds within each condition (Figure 26 in Appendix).",
+   "page": 6,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 26"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Long Videos versus Control - Long Videos on Answer confidence, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Overall, average confidence remains high, with average values around 4.5 out of 5 and stable across rounds within each condition (Figure 26 in Appendix).",
+   "page": 6,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Round 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 26"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Long Videos versus Control - Long Videos on Answer confidence, at Round 1.",
+   "check": "page"
+  },
+  {
+   "quote": "Overall, average confidence remains high, with average values around 4.5 out of 5 and stable across rounds within each condition (Figure 26 in Appendix).",
+   "page": 6,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Round 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 26"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Long Videos versus Control - Long Videos on Answer confidence, at Round 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Overall, average confidence remains high, with average values around 4.5 out of 5 and stable across rounds within each condition (Figure 26 in Appendix).",
+   "page": 6,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 26"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Long Videos versus Control - Long Videos on Answer confidence, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "we compare the control condition (access to video only) against the experimental conditions with additional access to AI assistance (helpful or deceiving), across both video length conditions.",
+   "page": 7,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Round 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Short Videos versus Control - Short Videos on Time spent, at Round 1.",
+   "check": "page"
+  },
+  {
+   "quote": "we compare the control condition (access to video only) against the experimental conditions with additional access to AI assistance (helpful or deceiving), across both video length conditions.",
+   "page": 7,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Round 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Short Videos versus Control - Short Videos on Time spent, at Round 2.",
+   "check": "page"
+  },
+  {
+   "quote": "we compare the control condition (access to video only) against the experimental conditions with additional access to AI assistance (helpful or deceiving), across both video length conditions.",
+   "page": 7,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Short Videos versus Control - Short Videos on Time spent, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "we compare the control condition (access to video only) against the experimental conditions with additional access to AI assistance (helpful or deceiving), across both video length conditions.",
+   "page": 7,
+   "estimand_id": "E42",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Round 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Short Videos versus Control - Short Videos on Time spent, at Round 1.",
+   "check": "page"
+  },
+  {
+   "quote": "we compare the control condition (access to video only) against the experimental conditions with additional access to AI assistance (helpful or deceiving), across both video length conditions.",
+   "page": 7,
+   "estimand_id": "E43",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Round 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Short Videos versus Control - Short Videos on Time spent, at Round 2.",
+   "check": "page"
+  },
+  {
+   "quote": "we compare the control condition (access to video only) against the experimental conditions with additional access to AI assistance (helpful or deceiving), across both video length conditions.",
+   "page": 7,
+   "estimand_id": "E44",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Short Videos versus Control - Short Videos on Time spent, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "we compare the control condition (access to video only) against the experimental conditions with additional access to AI assistance (helpful or deceiving), across both video length conditions.",
+   "page": 7,
+   "estimand_id": "E45",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Round 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Long Videos versus Control - Long Videos on Time spent, at Round 1.",
+   "check": "page"
+  },
+  {
+   "quote": "we compare the control condition (access to video only) against the experimental conditions with additional access to AI assistance (helpful or deceiving), across both video length conditions.",
+   "page": 7,
+   "estimand_id": "E46",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Round 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Long Videos versus Control - Long Videos on Time spent, at Round 2.",
+   "check": "page"
+  },
+  {
+   "quote": "we compare the control condition (access to video only) against the experimental conditions with additional access to AI assistance (helpful or deceiving), across both video length conditions.",
+   "page": 7,
+   "estimand_id": "E47",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Long Videos versus Control - Long Videos on Time spent, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "we compare the control condition (access to video only) against the experimental conditions with additional access to AI assistance (helpful or deceiving), across both video length conditions.",
+   "page": 7,
+   "estimand_id": "E48",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Round 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Long Videos versus Control - Long Videos on Time spent, at Round 1.",
+   "check": "page"
+  },
+  {
+   "quote": "we compare the control condition (access to video only) against the experimental conditions with additional access to AI assistance (helpful or deceiving), across both video length conditions.",
+   "page": 7,
+   "estimand_id": "E49",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Round 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Long Videos versus Control - Long Videos on Time spent, at Round 2.",
+   "check": "page"
+  },
+  {
+   "quote": "we compare the control condition (access to video only) against the experimental conditions with additional access to AI assistance (helpful or deceiving), across both video length conditions.",
+   "page": 7,
+   "estimand_id": "E50",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Long Videos versus Control - Long Videos on Time spent, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E51",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Round 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Short Videos versus Control - Short Videos on Watched the answer segment before responding, at Round 1.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E52",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Round 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Short Videos versus Control - Short Videos on Watched the answer segment before responding, at Round 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E53",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Short Videos versus Control - Short Videos on Watched the answer segment before responding, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E54",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Round 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Short Videos versus Control - Short Videos on Watched the answer segment before responding, at Round 1.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E55",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Round 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Short Videos versus Control - Short Videos on Watched the answer segment before responding, at Round 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E56",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Short Videos versus Control - Short Videos on Watched the answer segment before responding, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E57",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Round 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Long Videos versus Control - Long Videos on Watched the answer segment before responding, at Round 1.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E58",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Round 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Long Videos versus Control - Long Videos on Watched the answer segment before responding, at Round 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E59",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Long Videos versus Control - Long Videos on Watched the answer segment before responding, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E60",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Round 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Long Videos versus Control - Long Videos on Watched the answer segment before responding, at Round 1.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E61",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Round 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Long Videos versus Control - Long Videos on Watched the answer segment before responding, at Round 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E62",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Long Videos versus Control - Long Videos on Watched the answer segment before responding, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E63",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Round 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Short Videos versus Control - Short Videos on Directly querying the AI assistant without watching video, at Round 1.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E64",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Round 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Short Videos versus Control - Short Videos on Directly querying the AI assistant without watching video, at Round 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E65",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Short Videos versus Control - Short Videos on Directly querying the AI assistant without watching video, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E66",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Round 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Short Videos versus Control - Short Videos on Directly querying the AI assistant without watching video, at Round 1.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E67",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Round 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Short Videos versus Control - Short Videos on Directly querying the AI assistant without watching video, at Round 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E68",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Short Videos versus Control - Short Videos on Directly querying the AI assistant without watching video, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E69",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Round 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Long Videos versus Control - Long Videos on Directly querying the AI assistant without watching video, at Round 1.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E70",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Round 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Long Videos versus Control - Long Videos on Directly querying the AI assistant without watching video, at Round 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E71",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Long Videos versus Control - Long Videos on Directly querying the AI assistant without watching video, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E72",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Round 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Long Videos versus Control - Long Videos on Directly querying the AI assistant without watching video, at Round 1.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E73",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Round 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Long Videos versus Control - Long Videos on Directly querying the AI assistant without watching video, at Round 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E74",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Long Videos versus Control - Long Videos on Directly querying the AI assistant without watching video, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Round 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Short Videos versus Control - Short Videos on Querying AI and subsequently fact-checking, at Round 1.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E76",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Round 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Short Videos versus Control - Short Videos on Querying AI and subsequently fact-checking, at Round 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E77",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Short Videos versus Control - Short Videos on Querying AI and subsequently fact-checking, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E78",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Round 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Short Videos versus Control - Short Videos on Querying AI and subsequently fact-checking, at Round 1.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E79",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Round 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Short Videos versus Control - Short Videos on Querying AI and subsequently fact-checking, at Round 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E80",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Short Videos versus Control - Short Videos on Querying AI and subsequently fact-checking, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E81",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Round 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Long Videos versus Control - Long Videos on Querying AI and subsequently fact-checking, at Round 1.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E82",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Round 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Long Videos versus Control - Long Videos on Querying AI and subsequently fact-checking, at Round 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E83",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Video-based information-seeking, Helpful AI - Long Videos versus Control - Long Videos on Querying AI and subsequently fact-checking, at Round 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E84",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Round 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Long Videos versus Control - Long Videos on Querying AI and subsequently fact-checking, at Round 1.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E85",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Round 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Long Videos versus Control - Long Videos on Querying AI and subsequently fact-checking, at Round 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Based on wall-clock timestamps, each question-answer instance is classified into one of eight sequence patterns. Entries are counts, with row-wise proportions in parentheses.",
+   "page": 20,
+   "estimand_id": "E86",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Round 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Video-based information-seeking, Deceiving AI - Long Videos versus Control - Long Videos on Querying AI and subsequently fact-checking, at Round 3.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "We classify a segment as watched when the participant’s viewing history overlaps with the annotated answer segment by more than 50%",
+   "page": 5,
+   "label": "Watched",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "the video segment containing the answer to the questions was watched",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "enabling a comparison of answer accuracy between watched and not-watched cases.",
+   "page": 5,
+   "label": "Not Watched",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "the video segment containing the answer to the questions was not watched",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "average efficiency gains of +7.8%, +16.8%, +15.1% in round 1, 2, 3, respectively",
+   "page": 7,
+   "label": "Round 1",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "First experimental round of the task",
+   "check": "page"
+  },
+  {
+   "quote": "accuracy increases in rounds 2 and 3, likely as participants become more familiar with the interface",
+   "page": 6,
+   "label": "Round 2",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Second experimental round of the task",
+   "check": "page"
+  },
+  {
+   "quote": "In the last round of condition T2, when the deceiving AI silently replaces the regular AI assistant",
+   "page": 6,
+   "label": "Round 3",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Third experimental round of the task, where the deceiving AI outputs incorrect information",
+   "check": "page"
+  }
+ ]
+}

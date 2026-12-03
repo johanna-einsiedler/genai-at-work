@@ -1,0 +1,643 @@
+{
+ "record_id": "nd259a7cc951",
+ "title": "The Maintainability Footprint of AI-Assisted Development: An Analysis of Student Software Projects",
+ "status": "done",
+ "at": "2026-12-03 16:04",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 8702,
+  "output_tokens": 898,
+  "thinking_tokens": 8673
+ },
+ "cost": 0.132256,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   17,
+   47
+  ],
+  "text": "—Across three consecutive yearly cohorts of undergraduate teams working under the same assignment brief, the same technology stack, and the same automated quality gates, the share of student repositories whose aggregate per-file cyclomatic complexity sits above McCabe’s risk threshold rises from 17% in 2024 to 67% in 2026, and the share with a Maintainability Index in the recognised “at-risk” band climbs from 57% to 87% — direction opposite to recent reports of AI-assisted refactoring reducing complexity [1], [2]. Under the same assignment, the 2026 cohort writes more than twice as much code as 2024 (Cliff’sδ = −0.69), estimated implementation effort grows nearly seven-fold (δ = −0.79), and structural complexity nearly triples (δ = −0.75); all six metrics differ across cohorts under Kruskal– Wallis with Holm-corrected pairwise tests. Normalised by size, most of the complexity growth is volume, while Halstead-effort density and Maintainability Index still worsen. The per-function complexity gate the course actively enforces is largely respected — yet the file- and repository-level aggregate climbs anyway. A voluntary 2026 survey records 82.6% AI-tool use; comparable per-team measurement is not available for 2024–2025, so cohort year acts as a natural-experiment proxy for the rapid rise of AI-assisted development rather than a per-repository treatment indicator. The direction is consistent with AI lowering the cost of producing code without lowering the cost of keeping it clean — a gap now visible at the repository scale, not only in practitioner anecdote, and one that software-maintenance research needs to track. The immediate practical implication is direct: the perfunction quality gate, though respected here, does not by itself constrain this repository-level drift; extending the gate panel to size-normalised repository signals such as Halstead-effort and Maintainability Index would make it visible."
+ },
+ "intro": {
+  "lines": [
+   48,
+   192
+  ],
+  "pages": [
+   1,
+   2
+  ],
+  "how": "heading: III. S TUDY DESIGN",
+  "chars": 8510
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "—Across three consecutive yearly cohorts of undergraduate teams working under the same assignment brief, the same technology stack, and the same automated quality gates, the share of student repositories whose aggregate per-file cyclomatic complexity sits above McCabe’s risk threshold rises from 17% in 2024 to 67% in 2026, and the share with a Maintainability Index in the recognised “at-risk” band climbs from 57% to 87% — direction opposite to recent reports of AI-assisted refactoring reducing complexity [1], [2].",
+   "kind": "result",
+   "numbers": [
+    "17%",
+    "67%",
+    "57%",
+    "87%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I17",
+     "page": 1,
+     "text": "The share of repositories whose code crosses the cyclomaticcomplexity threshold the course explicitly enforces in CI climbs from 17% in 2024 to 67% in 2026; the share with maintainability index in the recognised “at-risk” band grows from 57% to 87%."
+    },
+    {
+     "id": "I19",
+     "page": 2,
+     "text": "If AI assistants were primarily being used to refactor and tighten the code, maintainability should hold or rise — existing studies of AI-assisted refactoring report exactly that trajectory [1], [2]."
+    }
+   ],
+   "intro_has_number": true,
+   "note": "I17 restates the percentages, and I19 restates the direction being opposite to recent refactoring studies.",
+   "estimate_ids": [
+    "est_20",
+    "est_23"
+   ],
+   "coverage": "exact",
+   "why": "17% and 67% in est_20, 57% and 87% in est_23",
+   "number_checks": [
+    {
+     "number": "17%",
+     "value": 17.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_20",
+     "field": "mean_ref"
+    },
+    {
+     "number": "67%",
+     "value": 67.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_20",
+     "field": "mean_treat"
+    },
+    {
+     "number": "57%",
+     "value": 57.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_23",
+     "field": "mean_ref"
+    },
+    {
+     "number": "87%",
+     "value": 87.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_23",
+     "field": "mean_treat"
+    },
+    {
+     "number": "17%",
+     "value": 17.0,
+     "from": "I17",
+     "found": "exact",
+     "in": "est_20",
+     "field": "mean_ref"
+    },
+    {
+     "number": "67%",
+     "value": 67.0,
+     "from": "I17",
+     "found": "exact",
+     "in": "est_20",
+     "field": "mean_treat"
+    },
+    {
+     "number": "57%",
+     "value": 57.0,
+     "from": "I17",
+     "found": "exact",
+     "in": "est_23",
+     "field": "mean_ref"
+    },
+    {
+     "number": "87%",
+     "value": 87.0,
+     "from": "I17",
+     "found": "exact",
+     "in": "est_23",
+     "field": "mean_treat"
+    },
+    {
+     "number": "1",
+     "value": 1.0,
+     "from": "I19",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "2",
+     "value": 2.0,
+     "from": "I19",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "8/10",
+   "flag": null
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "Under the same assignment, the 2026 cohort writes more than twice as much code as 2024 (Cliff’sδ = −0.69), estimated implementation effort grows nearly seven-fold (δ = −0.79), and structural complexity nearly triples (δ = −0.75); all six metrics differ across cohorts under Kruskal– Wallis with Holm-corrected pairwise tests.",
+   "kind": "result",
+   "numbers": [
+    "twice",
+    "−0.69",
+    "seven-fold",
+    "−0.79",
+    "triples",
+    "−0.75"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I16",
+     "page": 1,
+     "text": "Working under identical requirements, more recent cohorts ship repositories that are substantially larger, substantially more complex, and substantially less maintainable than their predecessors."
+    }
+   ],
+   "intro_has_number": false,
+   "note": "I16 restates the finding qualitatively without the specific numerical multipliers or effect sizes.",
+   "estimate_ids": [
+    "est_2",
+    "est_8",
+    "est_11",
+    "est_14"
+   ],
+   "coverage": "exact",
+   "why": "-0.69 in est_2 and est_8, -0.79 in est_11, and -0.75 in est_14, where the treated means are respectively more than twice, nearly seven-fold, and nearly triple the reference means",
+   "number_checks": [
+    {
+     "number": "twice",
+     "value": 2.0,
+     "from": "abstract",
+     "found": "rounded",
+     "in": "est_2",
+     "field": "text_quote"
+    },
+    {
+     "number": "−0.69",
+     "value": 0.69,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_2",
+     "field": "effect_reported"
+    },
+    {
+     "number": "seven",
+     "value": 7.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_11",
+     "field": "text_quote"
+    },
+    {
+     "number": "−0.79",
+     "value": 0.79,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_11",
+     "field": "effect_reported"
+    },
+    {
+     "number": "−0.75",
+     "value": 0.75,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_14",
+     "field": "effect_reported"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "5/5",
+   "flag": null
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "Normalised by size, most of the complexity growth is volume, while Halstead-effort density and Maintainability Index still worsen.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_17",
+    "est_28",
+    "est_29"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "The per-function complexity gate the course actively enforces is largely respected — yet the file- and repository-level aggregate climbs anyway.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I17",
+     "page": 1,
+     "text": "The share of repositories whose code crosses the cyclomaticcomplexity threshold the course explicitly enforces in CI climbs from 17% in 2024 to 67% in 2026; the share with maintainability index in the recognised “at-risk” band grows from 57% to 87%."
+    }
+   ],
+   "intro_has_number": true,
+   "note": "I17 restates the aggregate climbing, though it does not explicitly contrast it with the respected per-function gate.",
+   "estimate_ids": [
+    "est_14",
+    "est_20"
+   ],
+   "coverage": "partial",
+   "why": "the record lacks an estimate for compliance with the per-function complexity gate, although it confirms that file- and repository-level aggregate complexity climbs",
+   "number_checks": [
+    {
+     "number": "17%",
+     "value": 17.0,
+     "from": "I17",
+     "found": "exact",
+     "in": "est_20",
+     "field": "mean_ref"
+    },
+    {
+     "number": "67%",
+     "value": 67.0,
+     "from": "I17",
+     "found": "exact",
+     "in": "est_20",
+     "field": "mean_treat"
+    },
+    {
+     "number": "57%",
+     "value": 57.0,
+     "from": "I17",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "87%",
+     "value": 87.0,
+     "from": "I17",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "2/4",
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "A voluntary 2026 survey records 82.6% AI-tool use; comparable per-team measurement is not available for 2024–2025, so cohort year acts as a natural-experiment proxy for the rapid rise of AI-assisted development rather than a per-repository treatment indicator.",
+   "kind": "method",
+   "numbers": [
+    "2026",
+    "82.6%",
+    "2024–2025"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "The direction is consistent with AI lowering the cost of producing code without lowering the cost of keeping it clean — a gap now visible at the repository scale, not only in practitioner anecdote, and one that software-maintenance research needs to track.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "The immediate practical implication is direct: the perfunction quality gate, though respected here, does not by itself constrain this repository-level drift; extending the gate panel to size-normalised repository signals such as Halstead-effort and Maintainability Index would make it visible.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "Index Terms—AI-assisted software development, vibe coding, software quality metrics, repository mining, software engineering education I. I NTRODUCTION In three years, the way software gets written has changed faster than at any point since the introduction of version control."
+  },
+  {
+   "id": "I2",
+   "page": 1,
+   "text": "Large-language-model assistants have moved from a novelty into the default workspace: developers ask, the model Per IEEE policy on AI-generated content: Anthropic Claude (Claude Code) and GitHub Copilot were used to assist with drafting and revising the prose of this manuscript and with reviewing the analysis code; all generated content was reviewed and verified by the authors."
+  },
+  {
+   "id": "I3",
+   "page": 1,
+   "text": "No AI tools were used to fabricate, alter, or interpret the experimental measurements; all metrics in Tables I–III were computed by the Radon pipeline described in §III. proposes, the human accepts, revises, or moves on [3]–[5]."
+  },
+  {
+   "id": "I4",
+   "page": 1,
+   "text": "The casual label vibe coding now describes a mode of work in which the programmer’s job is no longer to type a controlflow graph out of their head, but to orchestrate, validate, and integrate a stream of suggestions from a tool that does not understand the project it is helping to build."
+  },
+  {
+   "id": "I5",
+   "page": 1,
+   "text": "The empirical literature has begun to characterise the immediate effects of this shift: productivity gains and acceptance rates of AI suggestions [4]–[6], security weaknesses in generated snippets [7], [8], and the distinct structural fingerprint that AI-touched code carries relative to human-authored code [1], [2], [9], [10]."
+  },
+  {
+   "id": "I6",
+   "page": 1,
+   "text": "But the long-run question is different and harder."
+  },
+  {
+   "id": "I7",
+   "page": 1,
+   "text": "What does a real software project , accumulated over weeks of AI-assisted work, look like a year or two on?"
+  },
+  {
+   "id": "I8",
+   "page": 1,
+   "text": "Existing studies almost all stop at the snippet, method, or single-commit level; recent surveys explicitly flag the absence of repositoryscale longitudinal evidence as a critical gap [11]."
+  },
+  {
+   "id": "I9",
+   "page": 1,
+   "text": "For software maintenance, this is the consequential question: snippets are written once, but codebases are inhabited for years."
+  },
+  {
+   "id": "I10",
+   "page": 1,
+   "text": "This paper offers an emerging-results study aimed at that gap."
+  },
+  {
+   "id": "I11",
+   "page": 1,
+   "text": "We compare three consecutive cohorts of undergraduate teams (2024, 2025, 2026) working under the same assignment brief and the same automated quality gates at one university."
+  },
+  {
+   "id": "I12",
+   "page": 1,
+   "text": "Each team chooses its own project topic, so the surface application varies within each cohort while the engineering brief is held constant across years."
+  },
+  {
+   "id": "I13",
+   "page": 1,
+   "text": "The 2024 cohort started before AI coding assistants reached widespread adoption; the 2025 cohort overlapped with their mainstreaming; the 2026 cohort began with these tools already an assumed part of the toolchain."
+  },
+  {
+   "id": "I14",
+   "page": 1,
+   "text": "Cohort year therefore acts as a natural-experiment proxy for AI adoption."
+  },
+  {
+   "id": "I15",
+   "page": 1,
+   "text": "The contribution is a counter-intuitive finding."
+  },
+  {
+   "id": "I16",
+   "page": 1,
+   "text": "Working under identical requirements, more recent cohorts ship repositories that are substantially larger, substantially more complex, and substantially less maintainable than their predecessors."
+  },
+  {
+   "id": "I17",
+   "page": 1,
+   "text": "The share of repositories whose code crosses the cyclomaticcomplexity threshold the course explicitly enforces in CI climbs from 17% in 2024 to 67% in 2026; the share with maintainability index in the recognised “at-risk” band grows from 57% to 87%."
+  },
+  {
+   "id": "I18",
+   "page": 1,
+   "text": "A voluntary 2026 survey records 82.6% 936 2026 IEEE International Conference on Software Maintenance and Evolution (ICSME) 2576-3148/26/$31.00 ©2026 IEEE DOI 10.1109/ICSME67971.2026.00106 2026 IEEE International Conference on Software Maintenance and Evolution (ICSME) | 979-8-3195-3255-8/26/$31.00 ©2026 IEEE | DOI: 10.1109/ICSME67971.2026.00106"
+  },
+  {
+   "id": "I19",
+   "page": 2,
+   "text": "If AI assistants were primarily being used to refactor and tighten the code, maintainability should hold or rise — existing studies of AI-assisted refactoring report exactly that trajectory [1], [2]."
+  },
+  {
+   "id": "I20",
+   "page": 2,
+   "text": "The opposite drift observed here is consistent with AI adoption, at the project scale, lowering the cost of producing code without lowering the cost of keeping it clean."
+  },
+  {
+   "id": "I21",
+   "page": 2,
+   "text": "We frame these findings as an observational account of how student repositories evolved across a period in which AI tools became mainstream — evidence for a research direction worth pursuing, not a causal claim — and discuss what is needed to move from the present association-based design to mechanistic explanations."
+  },
+  {
+   "id": "I22",
+   "page": 2,
+   "text": "R ELATED WORK The empirical comparison of AI-generated and humanauthored code is a small but rapidly maturing literature; see Jiang et al. [12] for a recent landscape survey."
+  },
+  {
+   "id": "I23",
+   "page": 2,
+   "text": "Three threads are directly relevant to this paper."
+  },
+  {
+   "id": "I24",
+   "page": 2,
+   "text": "AI adoption and productivity.Large-scale telemetry from GitHub Copilot reports overall suggestion acceptance rates around 27–30%, with Python sitting slightly above the average and acceptance rate acting as the single strongest predictor of self-reported productivity [5]."
+  },
+  {
+   "id": "I25",
+   "page": 2,
+   "text": "Controlled experiments [4] and independent evaluations [3], [6] confirm a positive but heterogeneous productivity effect, and industry analyses project that AI assistants will write a majority of new code by the end of the decade [13]."
+  },
+  {
+   "id": "I26",
+   "page": 2,
+   "text": "Structural fingerprint of AI code."
+  },
+  {
+   "id": "I27",
+   "page": 2,
+   "text": "A growing body of work documents that AI-touched code is structurally distinguishable from human code, although the direction of the shift depends on the population studied."
+  },
+  {
+   "id": "I28",
+   "page": 2,
+   "text": "On greenfield tasks, GPT-4 Python code has mean Cyclomatic Complexity 61% higher than a fourth-year student baseline (p < 0.05) [9]."
+  },
+  {
+   "id": "I29",
+   "page": 2,
+   "text": "In refactoring settings the direction inverts: evaluating five LLMs refactoring 30 Java projects, Cordeiro et al. report structuralmetric improvements— cyclomatic complexity reduced by 16.5–18.9% and coupling by 19.9–22.3% [1], and large-scale studies of agentic refactoring show statistically significant but practically negligible structural improvements [2]."
+  },
+  {
+   "id": "I30",
+   "page": 2,
+   "text": "In novicestudent settings the direction inverts again: ChatGPT-assisted novices produce code with lower CC than the unassisted control (5.91 vs. 8.67, Wilcoxon, p < 0.005) [10]."
+  },
+  {
+   "id": "I31",
+   "page": 2,
+   "text": "Della Porta et al. [14] apply Radon-based metrics with Kruskal– Wallis + Holm to LLM-generated Python snippets and provide the closest methodological precedent for the present study, but compare model output to human output at the snippet level; the design here holds the assignment constant across years and measures whole repositories accumulated by teams under AI-assisted development."
+  },
+  {
+   "id": "I32",
+   "page": 2,
+   "text": "Licorish et al.’s [9] +61% CC comparison and Haindl and Weinberger’s [10] novice study likewise stop at the single-output / single-exercise level."
+  },
+  {
+   "id": "I33",
+   "page": 2,
+   "text": "Closest to this study, He et al. [15] track 806 open-source projects around Cursor adoption (difference-in-differences) and find a transient velocity gain but a persistent ∼30% rise in static-analysis warnings and ∼41% in complexity — the strongest repository-scale evidence that AI assistance accumulates structural cost."
+  },
+  {
+   "id": "I34",
+   "page": 2,
+   "text": "Ours instead observes whole cohorts building the same assignment year over year under an enforced per-function gate, with cohort year as an adoption proxy, not an observed per-repository treatment."
+  },
+  {
+   "id": "I35",
+   "page": 2,
+   "text": "Securityfocused replications confirm that AI-completed code carries elevated vulnerability rates in both synthetic [7] and realworld GitHub settings [8], and Recupito et al. [16] report that practitioners viewunderstandabilityas the AI-induced quality attribute most often degraded."
+  },
+  {
+   "id": "I36",
+   "page": 2,
+   "text": "At the snippet level, Liu et al. [17] find 47% of 4,066 ChatGPT-generated programs carry maintainability defects (45% even when correct), though a feedback loop self-repairs 20–60%."
+  },
+  {
+   "id": "I37",
+   "page": 2,
+   "text": "Industry telemetry agrees: GitClear’s analysis of ∼211M changed lines (2020–2024) reports copy-pasted code at a record high and refactored code down nearly 40% year-overyear [18]."
+  },
+  {
+   "id": "I38",
+   "page": 2,
+   "text": "Across this corpus, most studies operate at snippet, method, or commit granularity rather than at the repository level, and mono-language designs dominate (Java mostly, then Python); the repository-scale exception, He et al. [15], still relies on individual projects opting into a tool rather than on a cohort held to a fixed brief and enforced quality gates."
+  },
+  {
+   "id": "I39",
+   "page": 2,
+   "text": "The systematic review of Martinez et al. [11] confirms the prevailing snippet-level bias."
+  },
+  {
+   "id": "I40",
+   "page": 2,
+   "text": "Foundational metric work [19]– [21] is well established, but methodology surveys [22], [23] caution that any single Radon-style number under-represents compound constructs such as “maintainability”, motivating the multi-metric panel used here."
+  },
+  {
+   "id": "I41",
+   "page": 2,
+   "text": "This paper contributes the multiyear student-cohort natural-experiment view of that drift."
+  }
+ ],
+ "estimates_claimed": {
+  "est_20": [
+   "A1",
+   "A4"
+  ],
+  "est_23": [
+   "A1"
+  ],
+  "est_2": [
+   "A2"
+  ],
+  "est_8": [
+   "A2"
+  ],
+  "est_11": [
+   "A2"
+  ],
+  "est_14": [
+   "A2",
+   "A4"
+  ],
+  "est_17": [
+   "A3"
+  ],
+  "est_28": [
+   "A3"
+  ],
+  "est_29": [
+   "A3"
+  ]
+ },
+ "main_unclaimed": [
+  "est_1",
+  "est_3",
+  "est_4",
+  "est_5",
+  "est_6",
+  "est_7",
+  "est_9",
+  "est_10",
+  "est_12",
+  "est_13",
+  "est_15",
+  "est_16",
+  "est_18",
+  "est_19",
+  "est_21",
+  "est_22",
+  "est_24",
+  "est_25",
+  "est_26",
+  "est_27",
+  "est_30"
+ ],
+ "counts": {
+  "sentences": 7,
+  "results": 4,
+  "with_number": 2,
+  "without_number": 2,
+  "intro_gives_number": 1,
+  "restated": 3,
+  "exact": 2,
+  "consistent": 1,
+  "partial": 1,
+  "none": 0,
+  "numbers_stated": 19,
+  "numbers_found": 15
+ }
+}

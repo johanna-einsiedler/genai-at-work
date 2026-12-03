@@ -1,0 +1,5890 @@
+{
+ "record_id": "nda42173426e",
+ "title": "Does Working with AI Agents Change How Developers Code, Test, and Review?",
+ "status": "done",
+ "mode": "split",
+ "model": "gemini-3.1-pro-preview",
+ "prompt_hash": "db533ee319",
+ "run": null,
+ "schema_hash": "2a02427da9",
+ "extracted_at": "2026-12-03 05:34",
+ "rescored": false,
+ "abstract_withheld": true,
+ "n_tasks": 1,
+ "n_arms": 3,
+ "n_results": 56,
+ "quotes_total": 133,
+ "quotes_failed": 0,
+ "issues_fail": 2,
+ "issues_warn": 39,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 11,
+  "referenced": 11,
+  "ratio": 1.0
+ },
+ "unmatched_reasons": {},
+ "usage": {
+  "input_tokens": 71700,
+  "output_tokens": 32704,
+  "thinking_tokens": 46631
+ },
+ "record": {
+  "study": {
+   "scale": {
+    "value": "micro",
+    "quote": "Behavioral changes are analyzed at the developer level",
+    "page": 3,
+    "_check": "page"
+   },
+   "research_design": {
+    "value": "observational",
+    "quote": "We investigate the effects of AI agent adoption on developer behavior using a longitudinal within-subject quasi-experimental design",
+    "page": 3,
+    "proposed": null,
+    "_check": "page"
+   },
+   "identification_strategy": {
+    "value": "difference_in_differences",
+    "quote": "complemented with a DiD analysis [6] to better distinguish agent-related changes",
+    "page": 3,
+    "proposed": null,
+    "_check": "page"
+   },
+   "experimental_design": {
+    "value": "within_person",
+    "quote": "allowing each developer to serve as their own baseline",
+    "page": 3,
+    "_check": "page"
+   },
+   "unit_of_analysis": {
+    "value": "individual",
+    "quote": "Behavioral changes are analyzed at the developer level",
+    "page": 3,
+    "proposed": null,
+    "_check": "page"
+   },
+   "data_source": {
+    "value": [
+     "online_platform_data"
+    ],
+    "quote": "Our analysis is based on the AIDev dataset [11].",
+    "page": 3,
+    "proposed": null,
+    "_check": "page"
+   },
+   "period_start_year": {
+    "value": null,
+    "quote": "",
+    "page": 0
+   },
+   "period_start_month": null,
+   "period_end_year": {
+    "value": null,
+    "quote": "",
+    "page": 0
+   },
+   "period_end_month": null,
+   "sample_size": {
+    "value": 897,
+    "quote": "Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories and 228 pairs from 148 control repositories.",
+    "page": 4,
+    "_check": "page"
+   },
+   "preregistered": {
+    "value": "not_stated",
+    "quote": "Does Working with AI Agents Change How",
+    "page": 1,
+    "_check": "page"
+   },
+   "preregistration_id": {
+    "value": null,
+    "quote": "",
+    "page": 0
+   },
+   "also_reported_in": {
+    "value": null,
+    "quote": "",
+    "page": 0
+   },
+   "incentivized": {
+    "value": "not_stated",
+    "quote": "Our analysis is based on the AIDev dataset",
+    "page": 3,
+    "_check": "page"
+   },
+   "focus_topic": {
+    "value": "other",
+    "quote": "How does the observable adoption of AI coding agents reshape developers’ coding effort, testing practices, and code review behavior?",
+    "page": 2,
+    "proposed": "developer behavior",
+    "_check": "page"
+   },
+   "focus_topic_secondary": {
+    "value": [],
+    "quote": "Beyond productivity, prior work has examined core development practices such as code review and testing",
+    "page": 2,
+    "proposed": null,
+    "_check": "page",
+    "settled_by": "r2"
+   },
+   "focus_dimension": {
+    "value": [
+     "supply"
+    ],
+    "quote": "How does the observable adoption of AI coding agents reshape developers’ coding effort, testing practices, and code review behavior?",
+    "page": 2,
+    "_check": "page"
+   },
+   "study_notes": "Observational Difference-in-Differences study using the AIDev dataset.",
+   "confidence": {
+    "design": {
+     "level": "high",
+     "notes": "The research design, sample sizes, and identification strategy are clearly detailed in the methodology section."
+    }
+   },
+   "_runs": {
+    "found": 2,
+    "of": 3,
+    "alt": {
+     "focus_topic_secondary": [
+      [
+       "('productivity',)",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "tasks": [
+   {
+    "task_id": "T1",
+    "task_name": "Software Development and Code Review",
+    "task_label": {
+     "value": "programming",
+     "quote": "",
+     "page": 0,
+     "proposed": null,
+     "settled_by": "r2",
+     "source": "task card"
+    },
+    "soc_major_group": {
+     "value": "15",
+     "quote": "developers who contributed at least five merged PRs",
+     "page": 3,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "open_ended",
+     "quote": "code quality depends not only on generated artifacts, but also on how developers review, test, document, and maintain oversight",
+     "page": 2,
+     "_check": "near_page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "developers who contributed at least five merged PRs in both periods within the same repository",
+     "page": 3,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "The task requires professional software engineering knowledge, including familiarity with writing code, creating tests, and evaluating code through code reviews.",
+     "quote": "",
+     "page": 0
+    },
+    "goal_path_specification": {
+     "value": "The route is undiscovered or complex, comprising real-world open-ended repository contributions, documentation, and peer reviewing.",
+     "quote": "",
+     "page": 0
+    },
+    "interdependence": {
+     "value": "Highly interdependent activities, as developers write code, test it, submit it via pull requests, and review code submitted by their peers, intertwining individual and team feedback.",
+     "quote": "",
+     "page": 0
+    },
+    "resources_context": {
+     "value": "Requires complete access to the respective software repository, its development environment, issue trackers, and pre-existing codebases.",
+     "quote": "",
+     "page": 0
+    },
+    "task_notes": "This entry is treated as general work covering software development, documentation, testing, and reviewing over a longitudinal period without being restricted to a singular, defined test task.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "General work activities for observational developer behaviors are well-described."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "The requirements for standard open-ended repository contributions are evident."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "O1",
+      "outcome_name": "PR Size",
+      "how_measured": "Median per developer",
+      "outcome_unit": "volume",
+      "outcome_direction": "neutral",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "output_count",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O2",
+      "outcome_name": "Files Changed",
+      "how_measured": "Median per developer",
+      "outcome_unit": "files",
+      "outcome_direction": "neutral",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "output_count",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O3",
+      "outcome_name": "Commits per PR",
+      "how_measured": "Median per developer",
+      "outcome_unit": "commits",
+      "outcome_direction": "neutral",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "output_count",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O4",
+      "outcome_name": "PR Description Length",
+      "how_measured": "Median per developer",
+      "outcome_unit": "characters",
+      "outcome_direction": "neutral",
+      "outcome_type": "performance",
+      "outcome_finding": "other",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O5",
+      "outcome_name": "Test File Ratio",
+      "how_measured": "Mean per developer",
+      "outcome_unit": "ratio",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "completion_share",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O6",
+      "outcome_name": "Co-change Rate",
+      "how_measured": "Mean per developer",
+      "outcome_unit": "ratio",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "completion_share",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O7",
+      "outcome_name": "Production-Conditioned Co-change Rate",
+      "how_measured": "Mean per developer",
+      "outcome_unit": "ratio",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "completion_share",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O8",
+      "outcome_name": "Inline Comments",
+      "how_measured": "Median per developer",
+      "outcome_unit": "comments",
+      "outcome_direction": "neutral",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "output_count",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O9",
+      "outcome_name": "Review Turnaround Time",
+      "how_measured": "Median per developer",
+      "outcome_unit": "hours",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "duration",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O10",
+      "outcome_name": "Changes-Requested Ratio",
+      "how_measured": "Mean per developer",
+      "outcome_unit": "ratio",
+      "outcome_direction": "neutral",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O11",
+      "outcome_name": "Approval Rate",
+      "how_measured": "Mean per developer",
+      "outcome_unit": "ratio",
+      "outcome_direction": "neutral",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "pass_rate",
+      "outcome_measured_on": "worker"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "arm_label": "Treatment group before adoption",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_prior",
+       "quote": "For each treatment repository, we define the adoption point as the timestamp of the first observable agent-authored pull request",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "669 developer–repository pairs from 103 treatment repositories",
+       "quote": "669 developer–repository pairs from 103 treatment repositories",
+       "page": 4,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "669 developer–repository pairs from 103 treatment repositories",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "developers who contributed at least five merged PRs",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "669 developer–repository pairs from 103 treatment repositories",
+       "page": 4,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "Our analysis is based on the AIDev dataset",
+       "page": 3,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 669,
+       "quote": "Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Pre-adoption period with no autonomous AI-agent participation",
+       "quote": "For each treatment repository, we define the adoption point as the timestamp of the first observable agent-authored pull request",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "earliest repository-level evidence of autonomous AI-agent participation",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Arm clearly defined as the prior period for treatment developers."
+       }
+      },
+      "_runs": {
+       "found": 3,
+       "of": 3,
+       "alt": {}
+      }
+     },
+     {
+      "arm_id": "T1",
+      "arm_label": "Treatment group after adoption",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "first observable agent-authored pull request, representing the earliest repository-level evidence of autonomous AI-agent participation.",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "669 developer–repository pairs from 103 treatment repositories",
+       "quote": "669 developer–repository pairs from 103 treatment repositories",
+       "page": 4,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "669 developer–repository pairs from 103 treatment repositories",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "developers who contributed at least five merged PRs",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "669 developer–repository pairs from 103 treatment repositories",
+       "page": 4,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "Our analysis is based on the AIDev dataset",
+       "page": 3,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 669,
+       "quote": "Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Observable adoption of AI coding agents",
+       "quote": "first observable agent-authored pull request, representing the earliest repository-level evidence of autonomous AI-agent participation.",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "earliest repository-level evidence of autonomous AI-agent participation",
+       "page": 3,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_as_counterpart",
+       "quote": "agents now act as semi-autonomous collaborators that submit pull requests",
+       "page": 1,
+       "proposed": null,
+       "_check": "page",
+       "settled_by": "r2"
+      },
+      "ai_use_required": {
+       "value": "optional",
+       "quote": "observable adoption of AI coding agents",
+       "page": 2,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": true,
+       "quote": "agents now act as semi-autonomous collaborators that submit pull requests",
+       "page": 1,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "adoption",
+       "quote": "observable adoption of AI coding agents",
+       "page": 2,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Treatment arm characterized by observed repository-level deployment of autonomous coding agents."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "ai_model": [
+         [
+          "GitHub Copilot, Cursor, and Claude Code",
+          1
+         ]
+        ],
+        "ai_role": [
+         [
+          "ai_acts_human_oversees",
+          1
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "arm_id": "C2",
+      "arm_label": "Control group",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_concurrent",
+       "quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "228 pairs from 148 control repositories",
+       "quote": "228 pairs from 148 control repositories",
+       "page": 4,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "228 pairs from 148 control repositories",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "developers who contributed at least five merged PRs",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "228 pairs from 148 control repositories",
+       "page": 4,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "Our analysis is based on the AIDev dataset",
+       "page": 3,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 228,
+       "quote": "and 228 pairs from 148 control repositories.",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "No agent activity (post pseudo-adoption period used for DiD)",
+       "quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "148 repositories with no agent activity",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Concurrent control group clearly isolated."
+       }
+      },
+      "_runs": {
+       "found": 3,
+       "of": 3,
+       "alt": {}
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "PR Size",
+      "measure_unit": "volume",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Treat. ∆, row PR Size",
+      "outcome": "O1",
+      "estimate": "E1_ws_main",
+      "estimand_id": "E1_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "For each treatment repository, we define the adoption point as the timestamp of the first observable agent-authored pull request",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E1_ws_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "PR Size",
+      "measure_unit": "volume",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Treat. ∆, row PR Size",
+      "outcome": "O1",
+      "estimate": "E1_ws_main",
+      "estimand_id": "E1_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "+0.0",
+      "effect_value": 0.0,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "volume",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.805,
+      "p_reported": "0.805",
+      "is_main": true,
+      "_cell_as_printed": "+0.0",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Within-subject difference — Main table reporting the within-subject effect.",
+      "stats_quote": "PR Size | +0.0 | −10.5 | +10.5 | 0.053 | −0.101 | No | | PR Size. shows no significant change (pad j = 0.805, r = 0.011, negligible).",
+      "stats_page": 6,
+      "effect_quote": "PR Size | +0.0 | −10.5 | +10.5 | 0.053 | −0.101 | No | | PR Size. shows no significant change (pad j = 0.805, r = 0.011, negligible).",
+      "effect_page": 6,
+      "estimate_id": "E1_ws_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "PR Size | +0.0 | −10.5 | +10.5 | 0.053 | −0.101 | No |",
+        6
+       ],
+       [
+        "PR Size. shows no significant change (pad j = 0.805, r = 0.011, negligible).",
+        5
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "PR Size",
+      "measure_unit": "volume",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col DiD, row PR Size",
+      "outcome": "O1",
+      "estimate": "E1_did_main",
+      "estimand_id": "E1_did",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E1_did_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "PR Size",
+      "measure_unit": "volume",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col DiD, row PR Size",
+      "outcome": "O1",
+      "estimate": "E1_did_main",
+      "estimand_id": "E1_did",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "difference-in-differences"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "+10.5",
+      "effect_value": 10.5,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "volume",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.053,
+      "p_reported": "0.053",
+      "is_main": true,
+      "_cell_as_printed": "+10.5",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference-in-differences — Main table reporting the DiD effect.",
+      "stats_quote": "PR Size | +0.0 | −10.5 | +10.5 | 0.053 | −0.101 | No |",
+      "stats_page": 6,
+      "effect_quote": "PR Size | +0.0 | −10.5 | +10.5 | 0.053 | −0.101 | No |",
+      "effect_page": 6,
+      "estimate_id": "E1_did_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "PR Size | +0.0 | −10.5 | +10.5 | 0.053 | −0.101 | No |",
+        6
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Files Changed",
+      "measure_unit": "files",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Treat. ∆, row Files Changed",
+      "outcome": "O2",
+      "estimate": "E2_ws_main",
+      "estimand_id": "E2_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "For each treatment repository, we define the adoption point as the timestamp of the first observable agent-authored pull request",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E2_ws_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Files Changed",
+      "measure_unit": "files",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Treat. ∆, row Files Changed",
+      "outcome": "O2",
+      "estimate": "E2_ws_main",
+      "estimand_id": "E2_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "+0.0",
+      "effect_value": 0.0,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "files",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.004,
+      "p_reported": "0.004",
+      "is_main": true,
+      "_cell_as_printed": "+0.0",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Within-subject difference — Main table reporting the within-subject effect.",
+      "stats_quote": "Files Changed | +0.0 | +0.0 | +0.0 | 0.877 | 0.007 | No | | Similarly,Files Changed and Commits per PR shows statistically significant within-subject differences (pad j = 0.004 and 0.022, small effects) despite identical medians.",
+      "stats_page": 5,
+      "effect_quote": "Files Changed | +0.0 | +0.0 | +0.0 | 0.877 | 0.007 | No | | Similarly,Files Changed and Commits per PR shows statistically significant within-subject differences (pad j = 0.004 and 0.022, small effects) despite identical medians.",
+      "effect_page": 6,
+      "estimate_id": "E2_ws_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Files Changed | +0.0 | +0.0 | +0.0 | 0.877 | 0.007 | No |",
+        6
+       ],
+       [
+        "Similarly,Files Changed and Commits per PR shows statistically significant within-subject differences (pad j = 0.004 and 0.022, small effects) despite identical medians.",
+        5
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Files Changed",
+      "measure_unit": "files",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col DiD, row Files Changed",
+      "outcome": "O2",
+      "estimate": "E2_did_main",
+      "estimand_id": "E2_did",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E2_did_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Files Changed",
+      "measure_unit": "files",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col DiD, row Files Changed",
+      "outcome": "O2",
+      "estimate": "E2_did_main",
+      "estimand_id": "E2_did",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "difference-in-differences"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "+0.0",
+      "effect_value": 0.0,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "files",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.877,
+      "p_reported": "0.877",
+      "is_main": true,
+      "_cell_as_printed": "+0.0",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference-in-differences — Main table reporting the DiD effect.",
+      "stats_quote": "Files Changed | +0.0 | +0.0 | +0.0 | 0.877 | 0.007 | No |",
+      "stats_page": 6,
+      "effect_quote": "Files Changed | +0.0 | +0.0 | +0.0 | 0.877 | 0.007 | No |",
+      "effect_page": 6,
+      "estimate_id": "E2_did_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Files Changed | +0.0 | +0.0 | +0.0 | 0.877 | 0.007 | No |",
+        6
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Commits per PR",
+      "measure_unit": "commits",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Treat. ∆, row Commits/PR",
+      "outcome": "O3",
+      "estimate": "E3_ws_main",
+      "estimand_id": "E3_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "For each treatment repository, we define the adoption point as the timestamp of the first observable agent-authored pull request",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E3_ws_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Commits per PR",
+      "measure_unit": "commits",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Treat. ∆, row Commits/PR",
+      "outcome": "O3",
+      "estimate": "E3_ws_main",
+      "estimand_id": "E3_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "+0.0",
+      "effect_value": 0.0,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "commits",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.022,
+      "p_reported": "0.022",
+      "is_main": true,
+      "_cell_as_printed": "+0.0",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Within-subject difference — Main table reporting the within-subject effect.",
+      "stats_quote": "Commits/PR | +0.0 | +0.0 | +0.0 | 0.836 | −0.018 | No | | Similarly,Files Changed and Commits per PR shows statistically significant within-subject differences (pad j = 0.004 and 0.022, small effects) despite identical medians.",
+      "stats_page": 5,
+      "effect_quote": "Commits/PR | +0.0 | +0.0 | +0.0 | 0.836 | −0.018 | No | | Similarly,Files Changed and Commits per PR shows statistically significant within-subject differences (pad j = 0.004 and 0.022, small effects) despite identical medians.",
+      "effect_page": 6,
+      "estimate_id": "E3_ws_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Commits/PR | +0.0 | +0.0 | +0.0 | 0.836 | −0.018 | No |",
+        6
+       ],
+       [
+        "Similarly,Files Changed and Commits per PR shows statistically significant within-subject differences (pad j = 0.004 and 0.022, small effects) despite identical medians.",
+        5
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Commits per PR",
+      "measure_unit": "commits",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col DiD, row Commits/PR",
+      "outcome": "O3",
+      "estimate": "E3_did_main",
+      "estimand_id": "E3_did",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E3_did_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Commits per PR",
+      "measure_unit": "commits",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col DiD, row Commits/PR",
+      "outcome": "O3",
+      "estimate": "E3_did_main",
+      "estimand_id": "E3_did",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "difference-in-differences"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "+0.0",
+      "effect_value": 0.0,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "commits",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.836,
+      "p_reported": "0.836",
+      "is_main": true,
+      "_cell_as_printed": "+0.0",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference-in-differences — Main table reporting the DiD effect.",
+      "stats_quote": "Commits/PR | +0.0 | +0.0 | +0.0 | 0.836 | −0.018 | No |",
+      "stats_page": 6,
+      "effect_quote": "Commits/PR | +0.0 | +0.0 | +0.0 | 0.836 | −0.018 | No |",
+      "effect_page": 6,
+      "estimate_id": "E3_did_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Commits/PR | +0.0 | +0.0 | +0.0 | 0.836 | −0.018 | No |",
+        6
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "PR Description Length",
+      "measure_unit": "characters",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "documentation effort"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "character count"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Treat. ∆, row PR Description",
+      "outcome": "O4",
+      "estimate": "E4_ws_main",
+      "estimand_id": "E4_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 304.0,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from text",
+      "stats_quote": "The median increases from 304.0 to 537.5 characters (+76.8%, pad j < 0.001, r = 0.561, large)",
+      "stats_page": 5,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E4_ws_main",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "The median increases from 304.0 to 537.5 characters (+76.8%, pad j < 0.001, r = 0.561, large)",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "PR Description Length",
+      "measure_unit": "characters",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "documentation effort"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "character count"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Treat. ∆, row PR Description",
+      "outcome": "O4",
+      "estimate": "E4_ws_main",
+      "estimand_id": "E4_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 537.5,
+      "sd": null,
+      "effect_reported": "+121.5",
+      "effect_value": 121.5,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "characters",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "< 0.001",
+      "is_main": true,
+      "_cell_as_printed": "+121.5",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Within-subject difference — Main table reporting the within-subject effect.",
+      "stats_quote": "PR Description | +121.5 | +0.0 | +121.5 | <0.001 | −0.323 | Y es | | The median increases from 304.0 to 537.5 characters (+76.8%, pad j < 0.001, r = 0.561, large), with 65.3% of developers increasing their descriptions and a median paired difference of +117 characters.",
+      "stats_page": 5,
+      "effect_quote": "PR Description | +121.5 | +0.0 | +121.5 | <0.001 | −0.323 | Y es | | The median increases from 304.0 to 537.5 characters (+76.8%, pad j < 0.001, r = 0.561, large), with 65.3% of developers increasing their descriptions and a median paired difference of +117 characters.",
+      "effect_page": 5,
+      "estimate_id": "E4_ws_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "PR Description | +121.5 | +0.0 | +121.5 | <0.001 | −0.323 | Y es |",
+        6
+       ],
+       [
+        "The median increases from 304.0 to 537.5 characters (+76.8%, pad j < 0.001, r = 0.561, large), with 65.3% of developers increasing their descriptions and a median paired difference of +117 characters.",
+        5
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "PR Description Length",
+      "measure_unit": "characters",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "documentation effort"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "character count"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O4",
+      "estimate": "E4_ws_text",
+      "estimand_id": "E4_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 537.5,
+      "sd": null,
+      "effect_reported": "+117",
+      "effect_value": 117.0,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "characters",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "< 0.001",
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "supporting: Median paired difference",
+      "stats_quote": "The median increases from 304.0 to 537.5 characters (+76.8%, pad j < 0.001, r = 0.561, large), with 65.3% of developers increasing their descriptions and a median paired difference of +117 characters.",
+      "stats_page": 5,
+      "effect_quote": "The median increases from 304.0 to 537.5 characters (+76.8%, pad j < 0.001, r = 0.561, large), with 65.3% of developers increasing their descriptions and a median paired difference of +117 characters.",
+      "effect_page": 5,
+      "estimate_id": "E4_ws_text",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "The median increases from 304.0 to 537.5 characters (+76.8%, pad j < 0.001, r = 0.561, large), with 65.3% of developers increasing their descriptions and a median paired difference of +117 characters.",
+        5
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "PR Description Length",
+      "measure_unit": "characters",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "documentation effort"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "character count"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col DiD, row PR Description",
+      "outcome": "O4",
+      "estimate": "E4_did_main",
+      "estimand_id": "E4_did",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E4_did_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "PR Description Length",
+      "measure_unit": "characters",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "documentation effort"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "character count"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col DiD, row PR Description",
+      "outcome": "O4",
+      "estimate": "E4_did_main",
+      "estimand_id": "E4_did",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "difference-in-differences"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "+121.5",
+      "effect_value": 121.5,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "characters",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": "+121.5",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference-in-differences — Main table reporting the DiD effect.",
+      "stats_quote": "PR Description | +121.5 | +0.0 | +121.5 | <0.001 | −0.323 | Y es | | Treatment developers increase descriptions by+121.5 characters, while control developers show no change (pad j< 0.001, r =−0.323, medium effect).",
+      "stats_page": 5,
+      "effect_quote": "PR Description | +121.5 | +0.0 | +121.5 | <0.001 | −0.323 | Y es | | Treatment developers increase descriptions by+121.5 characters, while control developers show no change (pad j< 0.001, r =−0.323, medium effect).",
+      "effect_page": 5,
+      "estimate_id": "E4_did_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "PR Description | +121.5 | +0.0 | +121.5 | <0.001 | −0.323 | Y es |",
+        6
+       ],
+       [
+        "Treatment developers increase descriptions by+121.5 characters, while control developers show no change (pad j< 0.001, r =−0.323, medium effect).",
+        5
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "PR Description Length",
+      "measure_unit": "characters",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "documentation effort"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "character count"
+      },
+      "direction": "neutral",
+      "subgroup": "low exposure",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O4",
+      "estimate": "E4_low_main",
+      "estimand_id": "E4_low",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "For each treatment repository, we define the adoption point as the timestamp of the first observable agent-authored pull request",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E4_low_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "PR Description Length",
+      "measure_unit": "characters",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "documentation effort"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "character count"
+      },
+      "direction": "neutral",
+      "subgroup": "low exposure",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O4",
+      "estimate": "E4_low_main",
+      "estimand_id": "E4_low",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "+67.5%",
+      "effect_value": 67.5,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "< 0.001",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "Low-exposure developers",
+      "_placement_page": 6,
+      "result_notes": "main: Within-subject difference, low exposure — Reported in text as main subgroup finding.",
+      "stats_quote": "Low-exposure developers increase description length by+67.5% (p< 0.001, r = 0.601)",
+      "stats_page": 6,
+      "effect_quote": "Low-exposure developers increase description length by+67.5% (p< 0.001, r = 0.601)",
+      "effect_page": 6,
+      "estimate_id": "E4_low_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Low-exposure developers increase description length by+67.5% (p< 0.001, r = 0.601)",
+        6
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "PR Description Length",
+      "measure_unit": "characters",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "documentation effort"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "character count"
+      },
+      "direction": "neutral",
+      "subgroup": "high exposure",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O4",
+      "estimate": "E4_high_main",
+      "estimand_id": "E4_high",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "For each treatment repository, we define the adoption point as the timestamp of the first observable agent-authored pull request",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E4_high_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "PR Description Length",
+      "measure_unit": "characters",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "documentation effort"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "character count"
+      },
+      "direction": "neutral",
+      "subgroup": "high exposure",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O4",
+      "estimate": "E4_high_main",
+      "estimand_id": "E4_high",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "+107.4%",
+      "effect_value": 107.4,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "< 0.001",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "high-exposure developers",
+      "_placement_page": 6,
+      "result_notes": "main: Within-subject difference, high exposure — Reported in text as main subgroup finding.",
+      "stats_quote": "while high-exposure developers increase by+107.4% (p < 0.001, r = 0.545)",
+      "stats_page": 6,
+      "effect_quote": "while high-exposure developers increase by+107.4% (p < 0.001, r = 0.545)",
+      "effect_page": 6,
+      "estimate_id": "E4_high_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "while high-exposure developers increase by+107.4% (p < 0.001, r = 0.545)",
+        6
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "PR Description Length",
+      "measure_unit": "characters",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "documentation effort"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "character count"
+      },
+      "direction": "neutral",
+      "subgroup": "high vs low exposure",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O4",
+      "estimate": "E4_diff_main",
+      "estimand_id": "E4_diff",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "For each treatment repository, we define the adoption point as the timestamp of the first observable agent-authored pull request",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E4_diff_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "PR Description Length",
+      "measure_unit": "characters",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "documentation effort"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "character count"
+      },
+      "direction": "neutral",
+      "subgroup": "high vs low exposure",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O4",
+      "estimate": "E4_diff_main",
+      "estimand_id": "E4_diff",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "interaction",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "+39.8",
+      "effect_value": 39.8,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "percentage points",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "a difference of+39.8 percentage points",
+      "_placement_page": 6,
+      "result_notes": "main: Difference in percentage points between high and low exposure — Reported in text as main interaction finding. — regressor: interaction",
+      "stats_quote": "a difference of+39.8 percentage points.",
+      "stats_page": 6,
+      "effect_quote": "a difference of+39.8 percentage points.",
+      "effect_page": 6,
+      "estimate_id": "E4_diff_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "a difference of+39.8 percentage points.",
+        6
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Test File Ratio",
+      "measure_unit": "ratio",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "completion_share",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Treat. ∆, row Test File Ratio",
+      "outcome": "O5",
+      "estimate": "E5_ws_main",
+      "estimand_id": "E5_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 0.0,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from text",
+      "stats_quote": "The median test file ratio is zero in both periods",
+      "stats_page": 6,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E5_ws_main",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "The median test file ratio is zero in both periods",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Test File Ratio",
+      "measure_unit": "ratio",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "completion_share",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Treat. ∆, row Test File Ratio",
+      "outcome": "O5",
+      "estimate": "E5_ws_main",
+      "estimand_id": "E5_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 0.0,
+      "sd": null,
+      "effect_reported": "0.0",
+      "effect_value": 0.0,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "ratio",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.021,
+      "p_reported": "0.021",
+      "is_main": true,
+      "_cell_as_printed": "0.0",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Within-subject difference — Main table reporting the within-subject effect.",
+      "stats_quote": "Test File Ratio | 0.0 | 0.0 | 0.0 | <0.001 | −0.158 | Y es | | Nevertheless, a statistically significant difference is observed (pad j = 0.021,r = 0.203, small).",
+      "stats_page": 7,
+      "effect_quote": "Test File Ratio | 0.0 | 0.0 | 0.0 | <0.001 | −0.158 | Y es | | Nevertheless, a statistically significant difference is observed (pad j = 0.021,r = 0.203, small).",
+      "effect_page": 7,
+      "estimate_id": "E5_ws_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Test File Ratio | 0.0 | 0.0 | 0.0 | <0.001 | −0.158 | Y es |",
+        7
+       ],
+       [
+        "Nevertheless, a statistically significant difference is observed (pad j = 0.021,r = 0.203, small).",
+        6
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Test File Ratio",
+      "measure_unit": "ratio",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "completion_share",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col DiD, row Test File Ratio",
+      "outcome": "O5",
+      "estimate": "E5_did_main",
+      "estimand_id": "E5_did",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E5_did_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Test File Ratio",
+      "measure_unit": "ratio",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "completion_share",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col DiD, row Test File Ratio",
+      "outcome": "O5",
+      "estimate": "E5_did_main",
+      "estimand_id": "E5_did",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "difference-in-differences"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.0",
+      "effect_value": 0.0,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "ratio",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": "0.0",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference-in-differences — Main table reporting the DiD effect.",
+      "stats_quote": "Test File Ratio | 0.0 | 0.0 | 0.0 | <0.001 | −0.158 | Y es |",
+      "stats_page": 7,
+      "effect_quote": "Test File Ratio | 0.0 | 0.0 | 0.0 | <0.001 | −0.158 | Y es |",
+      "effect_page": 7,
+      "estimate_id": "E5_did_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Test File Ratio | 0.0 | 0.0 | 0.0 | <0.001 | −0.158 | Y es |",
+        7
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Co-change Rate",
+      "measure_unit": "ratio",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "completion_share",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Treat. ∆, row Co-change Rate",
+      "outcome": "O6",
+      "estimate": "E6_ws_main",
+      "estimand_id": "E6_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 0.15,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from text",
+      "stats_quote": "The co-change rate increases from a median of 0.150 to 0.200",
+      "stats_page": 7,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E6_ws_main",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "The co-change rate increases from a median of 0.150 to 0.200",
+        7
+       ]
+      ]
+     },
+     {
+      "measure": "Co-change Rate",
+      "measure_unit": "ratio",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "completion_share",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Treat. ∆, row Co-change Rate",
+      "outcome": "O6",
+      "estimate": "E6_ws_main",
+      "estimand_id": "E6_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 0.2,
+      "sd": null,
+      "effect_reported": "0.0",
+      "effect_value": 0.0,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "ratio",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.008,
+      "p_reported": "0.008",
+      "is_main": true,
+      "_cell_as_printed": "0.0",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Within-subject difference — Main table reporting the within-subject effect.",
+      "stats_quote": "Co-change Rate | 0.0 | 0.0 | 0.0 | <0.001 | −0.157 | Y es | | The co-change rate increases from a median of 0.150 to 0.200, corresponding to a 33.3% relative increase (pad j = 0.008, r = 0.144, small).",
+      "stats_page": 7,
+      "effect_quote": "Co-change Rate | 0.0 | 0.0 | 0.0 | <0.001 | −0.157 | Y es | | The co-change rate increases from a median of 0.150 to 0.200, corresponding to a 33.3% relative increase (pad j = 0.008, r = 0.144, small).",
+      "effect_page": 7,
+      "estimate_id": "E6_ws_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Co-change Rate | 0.0 | 0.0 | 0.0 | <0.001 | −0.157 | Y es |",
+        7
+       ],
+       [
+        "The co-change rate increases from a median of 0.150 to 0.200, corresponding to a 33.3% relative increase (pad j = 0.008, r = 0.144, small).",
+        7
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Co-change Rate",
+      "measure_unit": "ratio",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "completion_share",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O6",
+      "estimate": "E6_ws_text",
+      "estimand_id": "E6_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 0.2,
+      "sd": null,
+      "effect_reported": "33.3%",
+      "effect_value": 33.3,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.008,
+      "p_reported": "0.008",
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "supporting: Relative increase",
+      "stats_quote": "The co-change rate increases from a median of 0.150 to 0.200, corresponding to a 33.3% relative increase (pad j = 0.008, r = 0.144, small).",
+      "stats_page": 7,
+      "effect_quote": "The co-change rate increases from a median of 0.150 to 0.200, corresponding to a 33.3% relative increase (pad j = 0.008, r = 0.144, small).",
+      "effect_page": 7,
+      "estimate_id": "E6_ws_text",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "The co-change rate increases from a median of 0.150 to 0.200, corresponding to a 33.3% relative increase (pad j = 0.008, r = 0.144, small).",
+        7
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Co-change Rate",
+      "measure_unit": "ratio",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "completion_share",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col DiD, row Co-change Rate",
+      "outcome": "O6",
+      "estimate": "E6_did_main",
+      "estimand_id": "E6_did",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E6_did_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Co-change Rate",
+      "measure_unit": "ratio",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "completion_share",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col DiD, row Co-change Rate",
+      "outcome": "O6",
+      "estimate": "E6_did_main",
+      "estimand_id": "E6_did",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "difference-in-differences"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.0",
+      "effect_value": 0.0,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "ratio",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": "0.0",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference-in-differences — Main table reporting the DiD effect.",
+      "stats_quote": "Co-change Rate | 0.0 | 0.0 | 0.0 | <0.001 | −0.157 | Y es |",
+      "stats_page": 7,
+      "effect_quote": "Co-change Rate | 0.0 | 0.0 | 0.0 | <0.001 | −0.157 | Y es |",
+      "effect_page": 7,
+      "estimate_id": "E6_did_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Co-change Rate | 0.0 | 0.0 | 0.0 | <0.001 | −0.157 | Y es |",
+        7
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Production-Conditioned Co-change Rate",
+      "measure_unit": "ratio",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "completion_share",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Treat. ∆, row Prod. Co-change",
+      "outcome": "O7",
+      "estimate": "E7_ws_main",
+      "estimand_id": "E7_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 0.211,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from text",
+      "stats_quote": "When restricted to PRs that modify production code, the co-change rate increases from 0.211 to 0.231",
+      "stats_page": 7,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E7_ws_main",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "When restricted to PRs that modify production code, the co-change rate increases from 0.211 to 0.231",
+        7
+       ]
+      ]
+     },
+     {
+      "measure": "Production-Conditioned Co-change Rate",
+      "measure_unit": "ratio",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "completion_share",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Treat. ∆, row Prod. Co-change",
+      "outcome": "O7",
+      "estimate": "E7_ws_main",
+      "estimand_id": "E7_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 0.231,
+      "sd": null,
+      "effect_reported": "0.0",
+      "effect_value": 0.0,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "ratio",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.01,
+      "p_reported": "0.010",
+      "is_main": true,
+      "_cell_as_printed": "0.0",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Within-subject difference — Main table reporting the within-subject effect.",
+      "stats_quote": "Prod. Co-change | 0.0 | 0.0 | 0.0 | 0.006 | −0.139 | Y es | | When restricted to PRs that modify production code, the co-change rate increases from 0.211 to 0.231 (+9.6%,pad j = 0.010, r = 0.137, small).",
+      "stats_page": 7,
+      "effect_quote": "Prod. Co-change | 0.0 | 0.0 | 0.0 | 0.006 | −0.139 | Y es | | When restricted to PRs that modify production code, the co-change rate increases from 0.211 to 0.231 (+9.6%,pad j = 0.010, r = 0.137, small).",
+      "effect_page": 7,
+      "estimate_id": "E7_ws_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Prod. Co-change | 0.0 | 0.0 | 0.0 | 0.006 | −0.139 | Y es |",
+        7
+       ],
+       [
+        "When restricted to PRs that modify production code, the co-change rate increases from 0.211 to 0.231 (+9.6%,pad j = 0.010, r = 0.137, small).",
+        7
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Production-Conditioned Co-change Rate",
+      "measure_unit": "ratio",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "completion_share",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O7",
+      "estimate": "E7_ws_text",
+      "estimand_id": "E7_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 0.231,
+      "sd": null,
+      "effect_reported": "+9.6%",
+      "effect_value": 9.6,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.01,
+      "p_reported": "0.010",
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "supporting: Relative increase",
+      "stats_quote": "When restricted to PRs that modify production code, the co-change rate increases from 0.211 to 0.231 (+9.6%,pad j = 0.010, r = 0.137, small).",
+      "stats_page": 7,
+      "effect_quote": "When restricted to PRs that modify production code, the co-change rate increases from 0.211 to 0.231 (+9.6%,pad j = 0.010, r = 0.137, small).",
+      "effect_page": 7,
+      "estimate_id": "E7_ws_text",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "When restricted to PRs that modify production code, the co-change rate increases from 0.211 to 0.231 (+9.6%,pad j = 0.010, r = 0.137, small).",
+        7
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Production-Conditioned Co-change Rate",
+      "measure_unit": "ratio",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "completion_share",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col DiD, row Prod. Co-change",
+      "outcome": "O7",
+      "estimate": "E7_did_main",
+      "estimand_id": "E7_did",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E7_did_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Production-Conditioned Co-change Rate",
+      "measure_unit": "ratio",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "completion_share",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col DiD, row Prod. Co-change",
+      "outcome": "O7",
+      "estimate": "E7_did_main",
+      "estimand_id": "E7_did",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "difference-in-differences"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.0",
+      "effect_value": 0.0,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "ratio",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.006,
+      "p_reported": "0.006",
+      "is_main": true,
+      "_cell_as_printed": "0.0",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference-in-differences — Main table reporting the DiD effect.",
+      "stats_quote": "Prod. Co-change | 0.0 | 0.0 | 0.0 | 0.006 | −0.139 | Y es |",
+      "stats_page": 7,
+      "effect_quote": "Prod. Co-change | 0.0 | 0.0 | 0.0 | 0.006 | −0.139 | Y es |",
+      "effect_page": 7,
+      "estimate_id": "E7_did_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Prod. Co-change | 0.0 | 0.0 | 0.0 | 0.006 | −0.139 | Y es |",
+        7
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Inline Comments",
+      "measure_unit": "comments",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Treat. ∆, row Inline Comments",
+      "outcome": "O8",
+      "estimate": "E8_ws_main",
+      "estimand_id": "E8_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 5.0,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from text",
+      "stats_quote": "The median number of inline comments per review decreases from 5.0 to 4.0",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E8_ws_main",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "The median number of inline comments per review decreases from 5.0 to 4.0",
+        8
+       ]
+      ]
+     },
+     {
+      "measure": "Inline Comments",
+      "measure_unit": "comments",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Treat. ∆, row Inline Comments",
+      "outcome": "O8",
+      "estimate": "E8_ws_main",
+      "estimand_id": "E8_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 4.0,
+      "sd": null,
+      "effect_reported": "−1.00",
+      "effect_value": -1.0,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "comments",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "< 0.001",
+      "is_main": true,
+      "_cell_as_printed": "−1.00",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Within-subject difference — Main table reporting the within-subject effect.",
+      "stats_quote": "Inline Comments | −1.00 | +0.00 | −1.00 | 0.649 | −0.039 | No | | The median number of inline comments per review decreases from 5.0 to 4.0 (−20.0%, pad j< 0.001, r = 0.244).",
+      "stats_page": 8,
+      "effect_quote": "Inline Comments | −1.00 | +0.00 | −1.00 | 0.649 | −0.039 | No | | The median number of inline comments per review decreases from 5.0 to 4.0 (−20.0%, pad j< 0.001, r = 0.244).",
+      "effect_page": 8,
+      "estimate_id": "E8_ws_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Inline Comments | −1.00 | +0.00 | −1.00 | 0.649 | −0.039 | No |",
+        8
+       ],
+       [
+        "The median number of inline comments per review decreases from 5.0 to 4.0 (−20.0%, pad j< 0.001, r = 0.244).",
+        8
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Inline Comments",
+      "measure_unit": "comments",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O8",
+      "estimate": "E8_ws_text",
+      "estimand_id": "E8_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 4.0,
+      "sd": null,
+      "effect_reported": "−20.0%",
+      "effect_value": -20.0,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "< 0.001",
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "supporting: Relative decrease",
+      "stats_quote": "The median number of inline comments per review decreases from 5.0 to 4.0 (−20.0%, pad j< 0.001, r = 0.244).",
+      "stats_page": 8,
+      "effect_quote": "The median number of inline comments per review decreases from 5.0 to 4.0 (−20.0%, pad j< 0.001, r = 0.244).",
+      "effect_page": 8,
+      "estimate_id": "E8_ws_text",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "The median number of inline comments per review decreases from 5.0 to 4.0 (−20.0%, pad j< 0.001, r = 0.244).",
+        8
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Inline Comments",
+      "measure_unit": "comments",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col DiD, row Inline Comments",
+      "outcome": "O8",
+      "estimate": "E8_did_main",
+      "estimand_id": "E8_did",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E8_did_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Inline Comments",
+      "measure_unit": "comments",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col DiD, row Inline Comments",
+      "outcome": "O8",
+      "estimate": "E8_did_main",
+      "estimand_id": "E8_did",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "difference-in-differences"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "−1.00",
+      "effect_value": -1.0,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "comments",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.649,
+      "p_reported": "0.649",
+      "is_main": true,
+      "_cell_as_printed": "−1.00",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference-in-differences — Main table reporting the DiD effect.",
+      "stats_quote": "Inline Comments | −1.00 | +0.00 | −1.00 | 0.649 | −0.039 | No |",
+      "stats_page": 8,
+      "effect_quote": "Inline Comments | −1.00 | +0.00 | −1.00 | 0.649 | −0.039 | No |",
+      "effect_page": 8,
+      "estimate_id": "E8_did_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Inline Comments | −1.00 | +0.00 | −1.00 | 0.649 | −0.039 | No |",
+        8
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Review Turnaround Time",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Treat. ∆, row Turnaround (h)",
+      "outcome": "O9",
+      "estimate": "E9_ws_main",
+      "estimand_id": "E9_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 20.43,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from text",
+      "stats_quote": "Median turnaround time decreases from 20.43 to 16.75 hours",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E9_ws_main",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Median turnaround time decreases from 20.43 to 16.75 hours",
+        8
+       ]
+      ]
+     },
+     {
+      "measure": "Review Turnaround Time",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Treat. ∆, row Turnaround (h)",
+      "outcome": "O9",
+      "estimate": "E9_ws_main",
+      "estimand_id": "E9_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 16.75,
+      "sd": null,
+      "effect_reported": "−1.59",
+      "effect_value": -1.59,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "hours",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "< 0.001",
+      "is_main": true,
+      "_cell_as_printed": "−1.59",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Within-subject difference — Main table reporting the within-subject effect.",
+      "stats_quote": "Turnaround (h) | −1.59 | −0.05 | −1.54 | 0.090 | 0.094 | No | | Review Turnaround Time:Median turnaround time decreases from 20.43 to 16.75 hours (−18.0%, pad j< 0.001, r = 0.192)",
+      "stats_page": 8,
+      "effect_quote": "Turnaround (h) | −1.59 | −0.05 | −1.54 | 0.090 | 0.094 | No | | Review Turnaround Time:Median turnaround time decreases from 20.43 to 16.75 hours (−18.0%, pad j< 0.001, r = 0.192)",
+      "effect_page": 8,
+      "estimate_id": "E9_ws_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Turnaround (h) | −1.59 | −0.05 | −1.54 | 0.090 | 0.094 | No |",
+        8
+       ],
+       [
+        "Review Turnaround Time:Median turnaround time decreases from 20.43 to 16.75 hours (−18.0%, pad j< 0.001, r = 0.192)",
+        8
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Review Turnaround Time",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O9",
+      "estimate": "E9_ws_text",
+      "estimand_id": "E9_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 16.75,
+      "sd": null,
+      "effect_reported": "−18.0%",
+      "effect_value": -18.0,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "< 0.001",
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "supporting: Relative decrease",
+      "stats_quote": "Review Turnaround Time:Median turnaround time decreases from 20.43 to 16.75 hours (−18.0%, pad j< 0.001, r = 0.192)",
+      "stats_page": 8,
+      "effect_quote": "Review Turnaround Time:Median turnaround time decreases from 20.43 to 16.75 hours (−18.0%, pad j< 0.001, r = 0.192)",
+      "effect_page": 8,
+      "estimate_id": "E9_ws_text",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "Review Turnaround Time:Median turnaround time decreases from 20.43 to 16.75 hours (−18.0%, pad j< 0.001, r = 0.192)",
+        8
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Review Turnaround Time",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col DiD, row Turnaround (h)",
+      "outcome": "O9",
+      "estimate": "E9_did_main",
+      "estimand_id": "E9_did",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E9_did_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Review Turnaround Time",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col DiD, row Turnaround (h)",
+      "outcome": "O9",
+      "estimate": "E9_did_main",
+      "estimand_id": "E9_did",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "difference-in-differences"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "−1.54",
+      "effect_value": -1.54,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "hours",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.09,
+      "p_reported": "0.090",
+      "is_main": true,
+      "_cell_as_printed": "−1.54",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference-in-differences — Main table reporting the DiD effect.",
+      "stats_quote": "Turnaround (h) | −1.59 | −0.05 | −1.54 | 0.090 | 0.094 | No |",
+      "stats_page": 8,
+      "effect_quote": "Turnaround (h) | −1.59 | −0.05 | −1.54 | 0.090 | 0.094 | No |",
+      "effect_page": 8,
+      "estimate_id": "E9_did_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Turnaround (h) | −1.59 | −0.05 | −1.54 | 0.090 | 0.094 | No |",
+        8
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Changes-Requested Ratio",
+      "measure_unit": "ratio",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "revision request rate"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Treat. ∆, row Changes Req’d",
+      "outcome": "O10",
+      "estimate": "E10_ws_main",
+      "estimand_id": "E10_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 3.5,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from text",
+      "stats_quote": "The proportion of reviews requesting changes declines (3.5%→2.6%",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E10_ws_main",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "The proportion of reviews requesting changes declines (3.5%→2.6%",
+        8
+       ]
+      ]
+     },
+     {
+      "measure": "Changes-Requested Ratio",
+      "measure_unit": "ratio",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "revision request rate"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Treat. ∆, row Changes Req’d",
+      "outcome": "O10",
+      "estimate": "E10_ws_main",
+      "estimand_id": "E10_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 2.6,
+      "sd": null,
+      "effect_reported": "+0.00",
+      "effect_value": 0.0,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "ratio",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "< 0.001",
+      "is_main": true,
+      "_cell_as_printed": "+0.00",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Within-subject difference. Text states percentages (3.5% to 2.6%). — Main table reporting the within-subject effect.",
+      "stats_quote": "Changes Req’d | +0.00 | +0.00 | +0.00 | 0.828 | 0.022 | No | | The proportion of reviews requesting changes declines (3.5%→2.6%, pad j< 0.001, r = 0.259).",
+      "stats_page": 8,
+      "effect_quote": "Changes Req’d | +0.00 | +0.00 | +0.00 | 0.828 | 0.022 | No | | The proportion of reviews requesting changes declines (3.5%→2.6%, pad j< 0.001, r = 0.259).",
+      "effect_page": 8,
+      "estimate_id": "E10_ws_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Changes Req’d | +0.00 | +0.00 | +0.00 | 0.828 | 0.022 | No |",
+        8
+       ],
+       [
+        "The proportion of reviews requesting changes declines (3.5%→2.6%, pad j< 0.001, r = 0.259).",
+        8
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Changes-Requested Ratio",
+      "measure_unit": "ratio",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "revision request rate"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col DiD, row Changes Req’d",
+      "outcome": "O10",
+      "estimate": "E10_did_main",
+      "estimand_id": "E10_did",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E10_did_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Changes-Requested Ratio",
+      "measure_unit": "ratio",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "revision request rate"
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col DiD, row Changes Req’d",
+      "outcome": "O10",
+      "estimate": "E10_did_main",
+      "estimand_id": "E10_did",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "difference-in-differences"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "+0.00",
+      "effect_value": 0.0,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "ratio",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.828,
+      "p_reported": "0.828",
+      "is_main": true,
+      "_cell_as_printed": "+0.00",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference-in-differences — Main table reporting the DiD effect.",
+      "stats_quote": "Changes Req’d | +0.00 | +0.00 | +0.00 | 0.828 | 0.022 | No |",
+      "stats_page": 8,
+      "effect_quote": "Changes Req’d | +0.00 | +0.00 | +0.00 | 0.828 | 0.022 | No |",
+      "effect_page": 8,
+      "estimate_id": "E10_did_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Changes Req’d | +0.00 | +0.00 | +0.00 | 0.828 | 0.022 | No |",
+        8
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Approval Rate",
+      "measure_unit": "ratio",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Treat. ∆, row Approval Rate",
+      "outcome": "O11",
+      "estimate": "E11_ws_main",
+      "estimand_id": "E11_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 0.333,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from text",
+      "stats_quote": "The approval rate increases from 0.333 to 0.441",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E11_ws_main",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "The approval rate increases from 0.333 to 0.441",
+        8
+       ]
+      ]
+     },
+     {
+      "measure": "Approval Rate",
+      "measure_unit": "ratio",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Treat. ∆, row Approval Rate",
+      "outcome": "O11",
+      "estimate": "E11_ws_main",
+      "estimand_id": "E11_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 0.441,
+      "sd": null,
+      "effect_reported": "+0.05",
+      "effect_value": 0.05,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "ratio",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "< 0.001",
+      "is_main": true,
+      "_cell_as_printed": "+0.05",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Within-subject difference — Main table reporting the within-subject effect.",
+      "stats_quote": "Approval Rate | +0.05 | +0.00 | +0.05 | 0.877 | −0.009 | No | | The approval rate increases from 0.333 to 0.441 (+32.2%, pad j< 0.001, r = 0.411)",
+      "stats_page": 8,
+      "effect_quote": "Approval Rate | +0.05 | +0.00 | +0.05 | 0.877 | −0.009 | No | | The approval rate increases from 0.333 to 0.441 (+32.2%, pad j< 0.001, r = 0.411)",
+      "effect_page": 8,
+      "estimate_id": "E11_ws_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Approval Rate | +0.05 | +0.00 | +0.05 | 0.877 | −0.009 | No |",
+        8
+       ],
+       [
+        "The approval rate increases from 0.333 to 0.441 (+32.2%, pad j< 0.001, r = 0.411)",
+        8
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Approval Rate",
+      "measure_unit": "ratio",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O11",
+      "estimate": "E11_ws_text",
+      "estimand_id": "E11_ws",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 0.441,
+      "sd": null,
+      "effect_reported": "+32.2%",
+      "effect_value": 32.2,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "< 0.001",
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "supporting: Relative increase",
+      "stats_quote": "The approval rate increases from 0.333 to 0.441 (+32.2%, pad j< 0.001, r = 0.411)",
+      "stats_page": 8,
+      "effect_quote": "The approval rate increases from 0.333 to 0.441 (+32.2%, pad j< 0.001, r = 0.411)",
+      "effect_page": 8,
+      "estimate_id": "E11_ws_text",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "The approval rate increases from 0.333 to 0.441 (+32.2%, pad j< 0.001, r = 0.411)",
+        8
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Approval Rate",
+      "measure_unit": "ratio",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col DiD, row Approval Rate",
+      "outcome": "O11",
+      "estimate": "E11_did_main",
+      "estimand_id": "E11_did",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E11_did_main",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Approval Rate",
+      "measure_unit": "ratio",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col DiD, row Approval Rate",
+      "outcome": "O11",
+      "estimate": "E11_did_main",
+      "estimand_id": "E11_did",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "difference-in-differences"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "+0.05",
+      "effect_value": 0.05,
+      "effect_type": {
+       "value": "difference_in_differences",
+       "proposed": null
+      },
+      "effect_units": "ratio",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.877,
+      "p_reported": "0.877",
+      "is_main": true,
+      "_cell_as_printed": "+0.05",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference-in-differences — Main table reporting the DiD effect.",
+      "stats_quote": "Approval Rate | +0.05 | +0.00 | +0.05 | 0.877 | −0.009 | No |",
+      "stats_page": 8,
+      "effect_quote": "Approval Rate | +0.05 | +0.00 | +0.05 | 0.877 | −0.009 | No |",
+      "effect_page": 8,
+      "estimate_id": "E11_did_main",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Approval Rate | +0.05 | +0.00 | +0.05 | 0.877 | −0.009 | No |",
+        8
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     }
+    ],
+    "_runs": {
+     "found": 2,
+     "of": 3,
+     "alt": {
+      "task_label": [
+       [
+        "None",
+        1
+       ]
+      ]
+     }
+    },
+    "task_label_d": "programming",
+    "entry_type": {
+     "value": "single_task",
+     "source": "task card",
+     "settled_by": "two runs"
+    },
+    "task_label_components": [],
+    "task_label_runs": {
+     "found": 2,
+     "of": 2,
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 0.9
+    }
+   }
+  ],
+  "_runs": {
+   "found": 2,
+   "of": 2,
+   "alt": {
+    "focus_topic_secondary": [
+     [
+      [],
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "quotes": [
+  {
+   "path": "study.scale",
+   "quote": "Behavioral changes are analyzed at the developer level",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.research_design",
+   "quote": "We investigate the effects of AI agent adoption on developer behavior using a longitudinal within-subject quasi-experimental design",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.identification_strategy",
+   "quote": "complemented with a DiD analysis [6] to better distinguish agent-related changes",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.experimental_design",
+   "quote": "allowing each developer to serve as their own baseline",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.unit_of_analysis",
+   "quote": "Behavioral changes are analyzed at the developer level",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.data_source",
+   "quote": "Our analysis is based on the AIDev dataset [11].",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.sample_size",
+   "quote": "Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories and 228 pairs from 148 control repositories.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.preregistered",
+   "quote": "Does Working with AI Agents Change How",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "study.incentivized",
+   "quote": "Our analysis is based on the AIDev dataset",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic",
+   "quote": "How does the observable adoption of AI coding agents reshape developers’ coding effort, testing practices, and code review behavior?",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic_secondary",
+   "quote": "Beyond productivity, prior work has examined core development practices such as code review and testing",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_dimension",
+   "quote": "How does the observable adoption of AI coding agents reshape developers’ coding effort, testing practices, and code review behavior?",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].soc_major_group",
+   "quote": "developers who contributed at least five merged PRs",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_structure",
+   "quote": "code quality depends not only on generated artifacts, but also on how developers review, test, document, and maintain oversight",
+   "page": 2,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[0].task_embodiment",
+   "quote": "developers who contributed at least five merged PRs in both periods within the same repository",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].control_type",
+   "quote": "For each treatment repository, we define the adoption point as the timestamp of the first observable agent-authored pull request",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population",
+   "quote": "669 developer–repository pairs from 103 treatment repositories",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population_type",
+   "quote": "669 developer–repository pairs from 103 treatment repositories",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_expertise",
+   "quote": "developers who contributed at least five merged PRs",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_representativeness",
+   "quote": "669 developer–repository pairs from 103 treatment repositories",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].countries",
+   "quote": "Our analysis is based on the AIDev dataset",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].n_arm",
+   "quote": "Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].arm_description",
+   "quote": "For each treatment repository, we define the adoption point as the timestamp of the first observable agent-authored pull request",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_role",
+   "quote": "earliest repository-level evidence of autonomous AI-agent participation",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].control_type",
+   "quote": "first observable agent-authored pull request, representing the earliest repository-level evidence of autonomous AI-agent participation.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population",
+   "quote": "669 developer–repository pairs from 103 treatment repositories",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population_type",
+   "quote": "669 developer–repository pairs from 103 treatment repositories",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_expertise",
+   "quote": "developers who contributed at least five merged PRs",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_representativeness",
+   "quote": "669 developer–repository pairs from 103 treatment repositories",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].countries",
+   "quote": "Our analysis is based on the AIDev dataset",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].n_arm",
+   "quote": "Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].arm_description",
+   "quote": "first observable agent-authored pull request, representing the earliest repository-level evidence of autonomous AI-agent participation.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_model",
+   "quote": "earliest repository-level evidence of autonomous AI-agent participation",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_role",
+   "quote": "agents now act as semi-autonomous collaborators that submit pull requests",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_use_required",
+   "quote": "observable adoption of AI coding agents",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].is_agentic",
+   "quote": "agents now act as semi-autonomous collaborators that submit pull requests",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_measure",
+   "quote": "observable adoption of AI coding agents",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].control_type",
+   "quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population",
+   "quote": "228 pairs from 148 control repositories",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population_type",
+   "quote": "228 pairs from 148 control repositories",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_expertise",
+   "quote": "developers who contributed at least five merged PRs",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_representativeness",
+   "quote": "228 pairs from 148 control repositories",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].countries",
+   "quote": "Our analysis is based on the AIDev dataset",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].n_arm",
+   "quote": "and 228 pairs from 148 control repositories.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].arm_description",
+   "quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_role",
+   "quote": "148 repositories with no agent activity",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[0].stats",
+   "quote": "For each treatment repository, we define the adoption point as the timestamp of the first observable agent-authored pull request",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[1].stats",
+   "quote": "PR Size | +0.0 | −10.5 | +10.5 | 0.053 | −0.101 | No | | PR Size. shows no significant change (pad j = 0.805, r = 0.011, negligible).",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[1].effect",
+   "quote": "PR Size | +0.0 | −10.5 | +10.5 | 0.053 | −0.101 | No | | PR Size. shows no significant change (pad j = 0.805, r = 0.011, negligible).",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[2].stats",
+   "quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[3].stats",
+   "quote": "PR Size | +0.0 | −10.5 | +10.5 | 0.053 | −0.101 | No |",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[3].effect",
+   "quote": "PR Size | +0.0 | −10.5 | +10.5 | 0.053 | −0.101 | No |",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[4].stats",
+   "quote": "For each treatment repository, we define the adoption point as the timestamp of the first observable agent-authored pull request",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[5].stats",
+   "quote": "Files Changed | +0.0 | +0.0 | +0.0 | 0.877 | 0.007 | No | | Similarly,Files Changed and Commits per PR shows statistically significant within-subject differences (pad j = 0.004 and 0.022, small effects) despite identical medians.",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[5].effect",
+   "quote": "Files Changed | +0.0 | +0.0 | +0.0 | 0.877 | 0.007 | No | | Similarly,Files Changed and Commits per PR shows statistically significant within-subject differences (pad j = 0.004 and 0.022, small effects) despite identical medians.",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[6].stats",
+   "quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[7].stats",
+   "quote": "Files Changed | +0.0 | +0.0 | +0.0 | 0.877 | 0.007 | No |",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[7].effect",
+   "quote": "Files Changed | +0.0 | +0.0 | +0.0 | 0.877 | 0.007 | No |",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[8].stats",
+   "quote": "For each treatment repository, we define the adoption point as the timestamp of the first observable agent-authored pull request",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[9].stats",
+   "quote": "Commits/PR | +0.0 | +0.0 | +0.0 | 0.836 | −0.018 | No | | Similarly,Files Changed and Commits per PR shows statistically significant within-subject differences (pad j = 0.004 and 0.022, small effects) despite identical medians.",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[9].effect",
+   "quote": "Commits/PR | +0.0 | +0.0 | +0.0 | 0.836 | −0.018 | No | | Similarly,Files Changed and Commits per PR shows statistically significant within-subject differences (pad j = 0.004 and 0.022, small effects) despite identical medians.",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[10].stats",
+   "quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[11].stats",
+   "quote": "Commits/PR | +0.0 | +0.0 | +0.0 | 0.836 | −0.018 | No |",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[11].effect",
+   "quote": "Commits/PR | +0.0 | +0.0 | +0.0 | 0.836 | −0.018 | No |",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[12].stats",
+   "quote": "The median increases from 304.0 to 537.5 characters (+76.8%, pad j < 0.001, r = 0.561, large)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[13].stats",
+   "quote": "PR Description | +121.5 | +0.0 | +121.5 | <0.001 | −0.323 | Y es | | The median increases from 304.0 to 537.5 characters (+76.8%, pad j < 0.001, r = 0.561, large), with 65.3% of developers increasing their descriptions and a median paired difference of +117 characters.",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[13].effect",
+   "quote": "PR Description | +121.5 | +0.0 | +121.5 | <0.001 | −0.323 | Y es | | The median increases from 304.0 to 537.5 characters (+76.8%, pad j < 0.001, r = 0.561, large), with 65.3% of developers increasing their descriptions and a median paired difference of +117 characters.",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[14].stats",
+   "quote": "The median increases from 304.0 to 537.5 characters (+76.8%, pad j < 0.001, r = 0.561, large), with 65.3% of developers increasing their descriptions and a median paired difference of +117 characters.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[14].effect",
+   "quote": "The median increases from 304.0 to 537.5 characters (+76.8%, pad j < 0.001, r = 0.561, large), with 65.3% of developers increasing their descriptions and a median paired difference of +117 characters.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[15].stats",
+   "quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[16].stats",
+   "quote": "PR Description | +121.5 | +0.0 | +121.5 | <0.001 | −0.323 | Y es | | Treatment developers increase descriptions by+121.5 characters, while control developers show no change (pad j< 0.001, r =−0.323, medium effect).",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[16].effect",
+   "quote": "PR Description | +121.5 | +0.0 | +121.5 | <0.001 | −0.323 | Y es | | Treatment developers increase descriptions by+121.5 characters, while control developers show no change (pad j< 0.001, r =−0.323, medium effect).",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[17].stats",
+   "quote": "For each treatment repository, we define the adoption point as the timestamp of the first observable agent-authored pull request",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[18].stats",
+   "quote": "Low-exposure developers increase description length by+67.5% (p< 0.001, r = 0.601)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[18].effect",
+   "quote": "Low-exposure developers increase description length by+67.5% (p< 0.001, r = 0.601)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[19].stats",
+   "quote": "For each treatment repository, we define the adoption point as the timestamp of the first observable agent-authored pull request",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[20].stats",
+   "quote": "while high-exposure developers increase by+107.4% (p < 0.001, r = 0.545)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[20].effect",
+   "quote": "while high-exposure developers increase by+107.4% (p < 0.001, r = 0.545)",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[21].stats",
+   "quote": "For each treatment repository, we define the adoption point as the timestamp of the first observable agent-authored pull request",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[22].stats",
+   "quote": "a difference of+39.8 percentage points.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[22].effect",
+   "quote": "a difference of+39.8 percentage points.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[23].stats",
+   "quote": "The median test file ratio is zero in both periods",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[24].stats",
+   "quote": "Test File Ratio | 0.0 | 0.0 | 0.0 | <0.001 | −0.158 | Y es | | Nevertheless, a statistically significant difference is observed (pad j = 0.021,r = 0.203, small).",
+   "page": 7,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[24].effect",
+   "quote": "Test File Ratio | 0.0 | 0.0 | 0.0 | <0.001 | −0.158 | Y es | | Nevertheless, a statistically significant difference is observed (pad j = 0.021,r = 0.203, small).",
+   "page": 7,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[25].stats",
+   "quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[26].stats",
+   "quote": "Test File Ratio | 0.0 | 0.0 | 0.0 | <0.001 | −0.158 | Y es |",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[26].effect",
+   "quote": "Test File Ratio | 0.0 | 0.0 | 0.0 | <0.001 | −0.158 | Y es |",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[27].stats",
+   "quote": "The co-change rate increases from a median of 0.150 to 0.200",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[28].stats",
+   "quote": "Co-change Rate | 0.0 | 0.0 | 0.0 | <0.001 | −0.157 | Y es | | The co-change rate increases from a median of 0.150 to 0.200, corresponding to a 33.3% relative increase (pad j = 0.008, r = 0.144, small).",
+   "page": 7,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[28].effect",
+   "quote": "Co-change Rate | 0.0 | 0.0 | 0.0 | <0.001 | −0.157 | Y es | | The co-change rate increases from a median of 0.150 to 0.200, corresponding to a 33.3% relative increase (pad j = 0.008, r = 0.144, small).",
+   "page": 7,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[29].stats",
+   "quote": "The co-change rate increases from a median of 0.150 to 0.200, corresponding to a 33.3% relative increase (pad j = 0.008, r = 0.144, small).",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[29].effect",
+   "quote": "The co-change rate increases from a median of 0.150 to 0.200, corresponding to a 33.3% relative increase (pad j = 0.008, r = 0.144, small).",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[30].stats",
+   "quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[31].stats",
+   "quote": "Co-change Rate | 0.0 | 0.0 | 0.0 | <0.001 | −0.157 | Y es |",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[31].effect",
+   "quote": "Co-change Rate | 0.0 | 0.0 | 0.0 | <0.001 | −0.157 | Y es |",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[32].stats",
+   "quote": "When restricted to PRs that modify production code, the co-change rate increases from 0.211 to 0.231",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[33].stats",
+   "quote": "Prod. Co-change | 0.0 | 0.0 | 0.0 | 0.006 | −0.139 | Y es | | When restricted to PRs that modify production code, the co-change rate increases from 0.211 to 0.231 (+9.6%,pad j = 0.010, r = 0.137, small).",
+   "page": 7,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[33].effect",
+   "quote": "Prod. Co-change | 0.0 | 0.0 | 0.0 | 0.006 | −0.139 | Y es | | When restricted to PRs that modify production code, the co-change rate increases from 0.211 to 0.231 (+9.6%,pad j = 0.010, r = 0.137, small).",
+   "page": 7,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[34].stats",
+   "quote": "When restricted to PRs that modify production code, the co-change rate increases from 0.211 to 0.231 (+9.6%,pad j = 0.010, r = 0.137, small).",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[34].effect",
+   "quote": "When restricted to PRs that modify production code, the co-change rate increases from 0.211 to 0.231 (+9.6%,pad j = 0.010, r = 0.137, small).",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[35].stats",
+   "quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[36].stats",
+   "quote": "Prod. Co-change | 0.0 | 0.0 | 0.0 | 0.006 | −0.139 | Y es |",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[36].effect",
+   "quote": "Prod. Co-change | 0.0 | 0.0 | 0.0 | 0.006 | −0.139 | Y es |",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[37].stats",
+   "quote": "The median number of inline comments per review decreases from 5.0 to 4.0",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[38].stats",
+   "quote": "Inline Comments | −1.00 | +0.00 | −1.00 | 0.649 | −0.039 | No | | The median number of inline comments per review decreases from 5.0 to 4.0 (−20.0%, pad j< 0.001, r = 0.244).",
+   "page": 8,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[38].effect",
+   "quote": "Inline Comments | −1.00 | +0.00 | −1.00 | 0.649 | −0.039 | No | | The median number of inline comments per review decreases from 5.0 to 4.0 (−20.0%, pad j< 0.001, r = 0.244).",
+   "page": 8,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[39].stats",
+   "quote": "The median number of inline comments per review decreases from 5.0 to 4.0 (−20.0%, pad j< 0.001, r = 0.244).",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[39].effect",
+   "quote": "The median number of inline comments per review decreases from 5.0 to 4.0 (−20.0%, pad j< 0.001, r = 0.244).",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[40].stats",
+   "quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[41].stats",
+   "quote": "Inline Comments | −1.00 | +0.00 | −1.00 | 0.649 | −0.039 | No |",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[41].effect",
+   "quote": "Inline Comments | −1.00 | +0.00 | −1.00 | 0.649 | −0.039 | No |",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[42].stats",
+   "quote": "Median turnaround time decreases from 20.43 to 16.75 hours",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[43].stats",
+   "quote": "Turnaround (h) | −1.59 | −0.05 | −1.54 | 0.090 | 0.094 | No | | Review Turnaround Time:Median turnaround time decreases from 20.43 to 16.75 hours (−18.0%, pad j< 0.001, r = 0.192)",
+   "page": 8,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[43].effect",
+   "quote": "Turnaround (h) | −1.59 | −0.05 | −1.54 | 0.090 | 0.094 | No | | Review Turnaround Time:Median turnaround time decreases from 20.43 to 16.75 hours (−18.0%, pad j< 0.001, r = 0.192)",
+   "page": 8,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[44].stats",
+   "quote": "Review Turnaround Time:Median turnaround time decreases from 20.43 to 16.75 hours (−18.0%, pad j< 0.001, r = 0.192)",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[44].effect",
+   "quote": "Review Turnaround Time:Median turnaround time decreases from 20.43 to 16.75 hours (−18.0%, pad j< 0.001, r = 0.192)",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[45].stats",
+   "quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[46].stats",
+   "quote": "Turnaround (h) | −1.59 | −0.05 | −1.54 | 0.090 | 0.094 | No |",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[46].effect",
+   "quote": "Turnaround (h) | −1.59 | −0.05 | −1.54 | 0.090 | 0.094 | No |",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[47].stats",
+   "quote": "The proportion of reviews requesting changes declines (3.5%→2.6%",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[48].stats",
+   "quote": "Changes Req’d | +0.00 | +0.00 | +0.00 | 0.828 | 0.022 | No | | The proportion of reviews requesting changes declines (3.5%→2.6%, pad j< 0.001, r = 0.259).",
+   "page": 8,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[48].effect",
+   "quote": "Changes Req’d | +0.00 | +0.00 | +0.00 | 0.828 | 0.022 | No | | The proportion of reviews requesting changes declines (3.5%→2.6%, pad j< 0.001, r = 0.259).",
+   "page": 8,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[49].stats",
+   "quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[50].stats",
+   "quote": "Changes Req’d | +0.00 | +0.00 | +0.00 | 0.828 | 0.022 | No |",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[50].effect",
+   "quote": "Changes Req’d | +0.00 | +0.00 | +0.00 | 0.828 | 0.022 | No |",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[51].stats",
+   "quote": "The approval rate increases from 0.333 to 0.441",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[52].stats",
+   "quote": "Approval Rate | +0.05 | +0.00 | +0.05 | 0.877 | −0.009 | No | | The approval rate increases from 0.333 to 0.441 (+32.2%, pad j< 0.001, r = 0.411)",
+   "page": 8,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[52].effect",
+   "quote": "Approval Rate | +0.05 | +0.00 | +0.05 | 0.877 | −0.009 | No | | The approval rate increases from 0.333 to 0.441 (+32.2%, pad j< 0.001, r = 0.411)",
+   "page": 8,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[53].stats",
+   "quote": "The approval rate increases from 0.333 to 0.441 (+32.2%, pad j< 0.001, r = 0.411)",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[53].effect",
+   "quote": "The approval rate increases from 0.333 to 0.441 (+32.2%, pad j< 0.001, r = 0.411)",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[54].stats",
+   "quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[55].stats",
+   "quote": "Approval Rate | +0.05 | +0.00 | +0.05 | 0.877 | −0.009 | No |",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[55].effect",
+   "quote": "Approval Rate | +0.05 | +0.00 | +0.05 | 0.877 | −0.009 | No |",
+   "page": 8,
+   "check": "page"
+  }
+ ],
+ "issues": [
+  {
+   "path": "study.sample_size",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "sample_size = 897 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[23].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 0.0 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[13].effect_value",
+   "code": "effect_vs_means",
+   "severity": "warn",
+   "message": "a raw difference of 121.5 but the means 537.5 vs 304.0 differ by 233.5"
+  },
+  {
+   "path": "tasks[0].results[14].effect_value",
+   "code": "effect_vs_means",
+   "severity": "warn",
+   "message": "a raw difference of 117.0 but the means 537.5 vs 304.0 differ by 233.5"
+  },
+  {
+   "path": "tasks[0].results[28].effect_value",
+   "code": "effect_vs_means",
+   "severity": "warn",
+   "message": "a raw difference of 0.0 but the means 0.2 vs 0.15 differ by 0.05"
+  },
+  {
+   "path": "tasks[0].results[33].effect_value",
+   "code": "effect_vs_means",
+   "severity": "warn",
+   "message": "a raw difference of 0.0 but the means 0.231 vs 0.211 differ by 0.02"
+  },
+  {
+   "path": "tasks[0].results[43].effect_value",
+   "code": "effect_vs_means",
+   "severity": "warn",
+   "message": "a raw difference of -1.59 but the means 16.75 vs 20.43 differ by -3.68"
+  },
+  {
+   "path": "tasks[0].results[48].effect_value",
+   "code": "effect_vs_means",
+   "severity": "warn",
+   "message": "a raw difference of 0.0 but the means 2.6 vs 3.5 differ by -0.9"
+  },
+  {
+   "path": "tasks[0].results[52].effect_value",
+   "code": "effect_vs_means",
+   "severity": "warn",
+   "message": "a raw difference of 0.05 but the means 0.441 vs 0.333 differ by 0.108"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E1_ws_main]",
+   "code": "number_not_in_source_row",
+   "message": "p_value = 0.805 is not in the cited row “PR Size” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E2_ws_main]",
+   "code": "number_not_in_source_row",
+   "message": "p_value = 0.004 is not in the cited row “Files Changed” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E3_ws_main]",
+   "code": "number_not_in_source_row",
+   "message": "p_value = 0.022 is not in the cited row “Commits/PR” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E4_ws_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 304.0 is not in the cited row “PR Description” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E4_ws_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 537.5 is not in the cited row “PR Description” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E5_ws_main]",
+   "code": "number_not_in_source_row",
+   "message": "p_value = 0.021 is not in the cited row “Test File Ratio” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E6_ws_main]",
+   "code": "number_not_in_source_row",
+   "message": "p_value = 0.008 is not in the cited row “Co-change Rate” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E6_ws_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.15 is not in the cited row “Co-change Rate” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E6_ws_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 0.2 is not in the cited row “Co-change Rate” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E7_ws_main]",
+   "code": "number_not_in_source_row",
+   "message": "p_value = 0.01 is not in the cited row “Prod. Co-change” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E7_ws_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.211 is not in the cited row “Prod. Co-change” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E7_ws_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 0.231 is not in the cited row “Prod. Co-change” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E8_ws_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 5.0 is not in the cited row “Inline Comments” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E8_ws_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 4.0 is not in the cited row “Inline Comments” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E9_ws_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 20.43 is not in the cited row “Turnaround (h)” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E9_ws_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 16.75 is not in the cited row “Turnaround (h)” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E10_ws_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 3.5 is not in the cited row “Changes Req’d” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E10_ws_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 2.6 is not in the cited row “Changes Req’d” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E11_ws_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.333 is not in the cited row “Approval Rate” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E11_ws_main]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 0.441 is not in the cited row “Approval Rate” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 2].panels[0].header[2]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Ctrl. ∆” of Table 2 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 2].panels[0].header[4]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “pad j” of Table 2 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 2].panels[0].header[5]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “r” of Table 2 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 2].panels[0].header[6]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Agent-Sp.” of Table 2 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].header[2]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Ctrl. ∆” of Table 3 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].header[4]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “pad j” of Table 3 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].header[5]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “r” of Table 3 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].header[6]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Agent-Sp.” of Table 3 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].header[2]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Ctrl. ∆” of Table 4 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].header[4]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “pad j” of Table 4 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].header[5]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “r” of Table 4 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].header[6]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Agent-Sp.” of Table 4 is never cited although the panel is in use"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E1_ws_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E1_did_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E2_ws_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E2_did_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E3_ws_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E3_did_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E4_did_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E4_diff_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E5_did_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E6_did_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E7_did_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E8_did_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E9_did_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E10_did_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[E11_did_main]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "study.focus_topic_secondary",
+   "code": "runs_settled",
+   "message": "() by 2 of 3 readings; also ('productivity',) (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[1].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: None | GitHub Copilot, Cursor, and Claude Code"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[1].ai_role",
+   "code": "runs_settled",
+   "message": "'ai_as_counterpart' by 2 of 3 readings; also ai_acts_human_oversees (1)"
+  }
+ ],
+ "stability": {
+  "run": "r2",
+  "tasks_primary": 1,
+  "tasks_run": 1,
+  "tasks_matched": 1,
+  "arms_primary": 3,
+  "arms_matched": 3,
+  "outcomes_primary": 11,
+  "outcomes_matched": 11,
+  "estimands_both": 25,
+  "estimands_only_primary": 0,
+  "estimands_only_run": 0,
+  "estimates_primary": 31,
+  "estimates_stable": 31,
+  "estimates_differ": 0,
+  "estimates_missing": 0,
+  "estimates_extra_in_run": 0,
+  "estimates_other_estimand": 0,
+  "share_unstable_estimates": 0.0,
+  "estimands_model_paired": 0,
+  "estimands_run_only_missed": 0,
+  "design_agreement": {
+   "study": [
+    13,
+    14
+   ],
+   "tasks": [
+    3,
+    4
+   ],
+   "arms": [
+    22,
+    24
+   ]
+  },
+  "design_majority": {
+   "runs": [
+    "r2",
+    "r3"
+   ],
+   "agree": 38,
+   "settled": 3,
+   "wording": 1
+  }
+ }
+}

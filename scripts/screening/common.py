@@ -266,6 +266,19 @@ def load_pool(path=None):
     return out
 
 
+def load_papers():
+    """The pool and, beside it, the papers of the widened search that go on to a release, in the pool's shape
+    (screening/scopes/no_design/release_meta.jsonl, written by scripts/screening/widened_meta.py: authors, venue and kind
+    of document looked up by DOI). For the steps after the extraction: the import, the study pages, a paper's name.
+    Screening reads load_pool(), which holds the first pool only."""
+    out = dict(load_pool())
+    p = ROOT / "screening" / "scopes" / "no_design" / "release_meta.jsonl"
+    if p.exists():
+        for e in read_jsonl(p):
+            out.setdefault(e["record_id"], e)
+    return out
+
+
 def load_sample():
     """labels_sample.csv keyed by record_id (stratum, weight, split, tiers)."""
     p = SCREEN / "labels_sample.csv"

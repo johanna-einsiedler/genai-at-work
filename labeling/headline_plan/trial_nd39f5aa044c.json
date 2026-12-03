@@ -1,0 +1,1966 @@
+{
+ "record_id": "nd39f5aa044c",
+ "title": "The Dynamics of Collective Creativity in Human-AI Hybrid Societies",
+ "at": "2026-12-03 16:06",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 17515,
+  "output_tokens": 1142,
+  "thinking_tokens": 5949
+ },
+ "cost": 0.120122,
+ "tasks": [
+  {
+   "quote": "We conducted large-scale online experiments on collective creativity, where participants (either human or AI) were embedded in a 5 ×5 social network and engaged in a creative storytelling task.",
+   "page": 3,
+   "task_id": "T1",
+   "name": "Collective Storytelling Task",
+   "description": "Participants were embedded in a 5x5 social network where they selected, modified, and transmitted short stories over 25 iterations.",
+   "sample": "879 human participants and 996 GPT-4o calls",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "human-only, where all nodes were occupied by human participants (N=625)",
+   "page": 3,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Human-only network",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "All nodes in the network were occupied by human participants.",
+   "sample": "Human participants",
+   "n": 625,
+   "n_quote": "human-only, where all nodes were occupied by human participants (N=625)",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "AI-only, where all nodes were simulated using GPT-4o (625 calls to the OpenAI API",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI-only network",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "All nodes in the network were simulated using GPT-4o.",
+   "sample": "GPT-4o agents",
+   "n": 625,
+   "n_quote": "AI-only, where all nodes were simulated using GPT-4o (625 calls to the OpenAI API",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "human-AI, consisting of an equal distribution of human participants (N=254, 50%) and GPT-4o agents (50%).",
+   "page": 3,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Human-AI network",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Equal distribution of human participants and GPT-4o agents (50% each).",
+   "sample": "Human participants and GPT-4o agents",
+   "n": 254,
+   "n_quote": "human-AI, consisting of an equal distribution of human participants (N=254, 50%) and GPT-4o agents (50%).",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Creativity and diversity gain: The improvement in measured creativity and diversity from the first iteration to the last.",
+   "page": 4,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Descriptive baseline",
+   "is_reference": true,
+   "control_type": "none",
+   "treatment": "Zero change over time (used as a reference for within-group gain estimates).",
+   "sample": "Stories",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "asked to rate their creativity on a 5-point scale, ranging from 1 (not creative at all) to 5 (extremely creative).",
+   "page": 4,
+   "outcome_id": "O1",
+   "measure": "Creativity ratings",
+   "unit": "5-point scale",
+   "direction": "up",
+   "how_measured": "Evaluated by a separate group of 100 human participants.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Diversity was operationalized as the inverse of the mean cosine similarity, with lower similarity indicating greater diversity.",
+   "page": 4,
+   "outcome_id": "O2",
+   "measure": "Diversity of stories",
+   "unit": "Inverse mean cosine similarity",
+   "direction": "up",
+   "how_measured": "Calculated pairwise cosine similarity between stories using TF-IDF vectorization.",
+   "finding_type": "output_diversity",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "showing a significantly positive gain by the end of the experiment",
+   "page": 4,
+   "outcome_id": "O3",
+   "measure": "Creativity gain",
+   "unit": "Difference in 5-point scale rating",
+   "direction": "up",
+   "how_measured": "Difference in mean creativity ratings from the first iteration to the last.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "over iterations, diversity steadily declined, with a drop of M = -0.034, SD = 0.17, 95% CI: [-0.047, -0.021]",
+   "page": 4,
+   "outcome_id": "O4",
+   "measure": "Diversity gain",
+   "unit": "Difference in inverse similarity",
+   "direction": "up",
+   "how_measured": "Difference in diversity scores from the first iteration to the last.",
+   "finding_type": "output_diversity",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The AI-only condition exhibited the highest creativity rating ... significantly higher than both Human-only and Human-AI conditions",
+   "page": 4,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, AI-only network versus Human-only network on creativity ratings.",
+   "check": "fragments"
+  },
+  {
+   "quote": "The AI-only condition exhibited the highest creativity rating ... significantly higher than both Human-only and Human-AI conditions",
+   "page": 4,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, AI-only network versus Human-AI network on creativity ratings.",
+   "check": "fragments"
+  },
+  {
+   "quote": "The average creativity ratings in the Human-only condition ... were similar to the Human-AI condition",
+   "page": 4,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, Human-AI network versus Human-only network on creativity ratings.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Here, the AI-only condition exhibited the highest diversity ... followed by Human-AI ..., and Human-only, which showed the lowest diversity",
+   "page": 4,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, AI-only network versus Human-only network on diversity of stories.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Here, the AI-only condition exhibited the highest diversity ... followed by Human-AI ..., and Human-only, which showed the lowest diversity",
+   "page": 4,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, Human-AI network versus Human-only network on diversity of stories.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Here, the AI-only condition exhibited the highest diversity ... followed by Human-AI ..., and Human-only, which showed the lowest diversity",
+   "page": 4,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, AI-only network versus Human-AI network on diversity of stories.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Initially (iteration 1-5), stories in the AI-only network were the highest in creativity and diversity",
+   "page": 4,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Initial (iteration 1-5)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, AI-only network versus Human-only network on creativity ratings, at Initial (iteration 1-5).",
+   "check": "page"
+  },
+  {
+   "quote": "Initially (iteration 1-5), stories in the AI-only network were the highest in creativity and diversity",
+   "page": 4,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Initial (iteration 1-5)",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, AI-only network versus Human-AI network on creativity ratings, at Initial (iteration 1-5).",
+   "check": "page"
+  },
+  {
+   "quote": "Initially (iteration 1-5), stories in the AI-only network were the highest in creativity and diversity",
+   "page": 4,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Initial (iteration 1-5)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, AI-only network versus Human-only network on diversity of stories, at Initial (iteration 1-5).",
+   "check": "page"
+  },
+  {
+   "quote": "Initially (iteration 1-5), stories in the AI-only network were the highest in creativity and diversity",
+   "page": 4,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Initial (iteration 1-5)",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, AI-only network versus Human-AI network on diversity of stories, at Initial (iteration 1-5).",
+   "check": "page"
+  },
+  {
+   "quote": "In contrast, the Human-AI network started with lower collective diversity (similar levels to Human-only)",
+   "page": 4,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Initial (iteration 1-5)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, Human-AI network versus Human-only network on diversity of stories, at Initial (iteration 1-5).",
+   "check": "page"
+  },
+  {
+   "quote": "exhibited the largest increase over time ... ultimately achieving the highest overall diversity score in the final iterations.",
+   "page": 4,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Final iterations",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, Human-AI network versus AI-only network on diversity of stories, at Final iterations.",
+   "check": "fragments"
+  },
+  {
+   "quote": "exhibited the largest increase over time ... ultimately achieving the highest overall diversity score in the final iterations.",
+   "page": 4,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Final iterations",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, Human-AI network versus Human-only network on diversity of stories, at Final iterations.",
+   "check": "fragments"
+  },
+  {
+   "quote": "AI-only and Human-AI networks consistently improved over time, showing a significantly positive gain by the end of the experiment",
+   "page": 4,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "change over time",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, AI-only network versus Descriptive baseline on creativity gain.",
+   "check": "page"
+  },
+  {
+   "quote": "AI-only and Human-AI networks consistently improved over time, showing a significantly positive gain by the end of the experiment",
+   "page": 4,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "change over time",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, Human-AI network versus Descriptive baseline on creativity gain.",
+   "check": "page"
+  },
+  {
+   "quote": "but Human-only networks did not improve over time (M = -0.133, SD = 0.067, p = 1.000)",
+   "page": 4,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "change over time",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, Human-only network versus Descriptive baseline on creativity gain.",
+   "check": "page"
+  },
+  {
+   "quote": "over iterations, diversity steadily declined, with a drop of M = -0.034, SD = 0.17, 95% CI: [-0.047, -0.021]",
+   "page": 4,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "change over time",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, AI-only network versus Descriptive baseline on diversity gain.",
+   "check": "page"
+  },
+  {
+   "quote": "exhibited the largest increase over time ( M = 0.098, SD = 0.039, 95% CI: [0.064, 0.131])",
+   "page": 4,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "change over time",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, Human-AI network versus Descriptive baseline on diversity gain.",
+   "check": "page"
+  },
+  {
+   "quote": "exhibited the largest increase over time ( M = 0.098, SD = 0.039, 95% CI: [0.064, 0.131])",
+   "page": 4,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, Human-AI network versus AI-only network on diversity gain.",
+   "check": "page"
+  },
+  {
+   "quote": "exhibited the largest increase over time ( M = 0.098, SD = 0.039, 95% CI: [0.064, 0.131])",
+   "page": 4,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, Human-AI network versus Human-only network on diversity gain.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "E1_est1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "The text reports this as the main finding for creativity ratings across conditions.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "Raw means",
+   "n_ref": null,
+   "mean_ref": 2.482,
+   "sd_ref": 1.026,
+   "n_treat": null,
+   "mean_treat": 3.571,
+   "sd_treat": 1.026,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< .001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The AI-only condition exhibited the highest creativity rating (M = 3.571, SD = 1.026, 95% CI: [3.491, 3.652]), significantly higher than both Human-only and Human-AI conditions ( p < .001). The average creativity ratings in the Human-only condition ( M = 2.482, SD = 1.026, 95% CI: [2.389, 2.576]) were similar to the Human-AI condition (M = 2.327, SD = 1.159, 95% CI: [2.184, 2.576]; p < .001).",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page"
+  },
+  {
+   "estimate_id": "E2_est1",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "The text reports this as the main finding for creativity ratings across conditions.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "Raw means",
+   "n_ref": null,
+   "mean_ref": 2.327,
+   "sd_ref": 1.159,
+   "n_treat": null,
+   "mean_treat": 3.571,
+   "sd_treat": 1.026,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< .001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The AI-only condition exhibited the highest creativity rating (M = 3.571, SD = 1.026, 95% CI: [3.491, 3.652]), significantly higher than both Human-only and Human-AI conditions ( p < .001). The average creativity ratings in the Human-only condition ( M = 2.482, SD = 1.026, 95% CI: [2.389, 2.576]) were similar to the Human-AI condition (M = 2.327, SD = 1.159, 95% CI: [2.184, 2.576]; p < .001).",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page"
+  },
+  {
+   "estimate_id": "E3_est1",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "The text reports this as the main finding for creativity ratings across conditions.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "Raw means",
+   "n_ref": null,
+   "mean_ref": 2.482,
+   "sd_ref": 1.026,
+   "n_treat": null,
+   "mean_treat": 2.327,
+   "sd_treat": 1.159,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< .001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The AI-only condition exhibited the highest creativity rating (M = 3.571, SD = 1.026, 95% CI: [3.491, 3.652]), significantly higher than both Human-only and Human-AI conditions ( p < .001). The average creativity ratings in the Human-only condition ( M = 2.482, SD = 1.026, 95% CI: [2.389, 2.576]) were similar to the Human-AI condition (M = 2.327, SD = 1.159, 95% CI: [2.184, 2.576]; p < .001).",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page"
+  },
+  {
+   "estimate_id": "E4_est1",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Main results section reports the overall diversity ratings.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "Raw means",
+   "n_ref": null,
+   "mean_ref": 0.823,
+   "sd_ref": 0.019,
+   "n_treat": null,
+   "mean_treat": 0.88,
+   "sd_treat": 0.017,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Here, the AI-only condition exhibited the highest diversity ( M = 0.880, SD = 0.017, 95% CI: [0.859, 0.900]), followed by Human-AI (M = 0.860, SD = 0.043, 95% CI: [0.806, 0.913]), and Human-only, which showed the lowest diversity ( M = 0.823, SD = 0.019, 95% CI: [0.800, 0.900]).",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E5_est1",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Main results section reports the overall diversity ratings.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "Raw means",
+   "n_ref": null,
+   "mean_ref": 0.823,
+   "sd_ref": 0.019,
+   "n_treat": null,
+   "mean_treat": 0.86,
+   "sd_treat": 0.043,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Here, the AI-only condition exhibited the highest diversity ( M = 0.880, SD = 0.017, 95% CI: [0.859, 0.900]), followed by Human-AI (M = 0.860, SD = 0.043, 95% CI: [0.806, 0.913]), and Human-only, which showed the lowest diversity ( M = 0.823, SD = 0.019, 95% CI: [0.800, 0.900]).",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E6_est1",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Main results section reports the overall diversity ratings.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "Raw means",
+   "n_ref": null,
+   "mean_ref": 0.86,
+   "sd_ref": 0.043,
+   "n_treat": null,
+   "mean_treat": 0.88,
+   "sd_treat": 0.017,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Here, the AI-only condition exhibited the highest diversity ( M = 0.880, SD = 0.017, 95% CI: [0.859, 0.900]), followed by Human-AI (M = 0.860, SD = 0.043, 95% CI: [0.806, 0.913]), and Human-only, which showed the lowest diversity ( M = 0.823, SD = 0.019, 95% CI: [0.800, 0.900]).",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E14_est1",
+   "estimand_id": "E14",
+   "role": "main",
+   "why_role": "Main text reporting creativity gains.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "Mean difference over time",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.464,
+   "sd_treat": 0.154,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": 0.464,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Interestingly, AI-only and Human-AI networks consistently improved over time, showing a significantly positive gain by the end of the experiment (GPT: M = 0.464, SD = 0.154, p < 0.001, Human-AI: M = 0.264, SD = 0.175, p < 0.001), but Human-only networks did not improve over time (M = −0.133, SD = 0.067, p = 1.000) (Figure 2C).",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E15_est1",
+   "estimand_id": "E15",
+   "role": "main",
+   "why_role": "Main text reporting creativity gains.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "Mean difference over time",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.264,
+   "sd_treat": 0.175,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": 0.264,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Interestingly, AI-only and Human-AI networks consistently improved over time, showing a significantly positive gain by the end of the experiment (GPT: M = 0.464, SD = 0.154, p < 0.001, Human-AI: M = 0.264, SD = 0.175, p < 0.001), but Human-only networks did not improve over time (M = −0.133, SD = 0.067, p = 1.000) (Figure 2C).",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E16_est1",
+   "estimand_id": "E16",
+   "role": "main",
+   "why_role": "Main text reporting creativity gains.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "Mean difference over time",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": -0.133,
+   "sd_treat": 0.067,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": -0.133,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "1.000",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Interestingly, AI-only and Human-AI networks consistently improved over time, showing a significantly positive gain by the end of the experiment (GPT: M = 0.464, SD = 0.154, p < 0.001, Human-AI: M = 0.264, SD = 0.175, p < 0.001), but Human-only networks did not improve over time (M = −0.133, SD = 0.067, p = 1.000) (Figure 2C).",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E17_est1",
+   "estimand_id": "E17",
+   "role": "main",
+   "why_role": "Main text reporting diversity gains.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "Mean difference over time",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": -0.034,
+   "sd_treat": 0.17,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": -0.034,
+   "effect_type": "mean_difference",
+   "effect_units": "inverse mean cosine similarity",
+   "se": null,
+   "ci_low": -0.047,
+   "ci_high": -0.021,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Initially (iteration 1-5), stories in the AI-only network were the highest in creativity and diversity, but over iterations, diversity steadily declined, with a drop of M = −0.034, SD = 0.17, 95% CI: [-0.047, -0.021] (Figure 2D).",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E18_est1",
+   "estimand_id": "E18",
+   "role": "main",
+   "why_role": "Main text reporting diversity gains.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "Mean difference over time",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.098,
+   "sd_treat": 0.039,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": 0.098,
+   "effect_type": "mean_difference",
+   "effect_units": "inverse mean cosine similarity",
+   "se": null,
+   "ci_low": 0.064,
+   "ci_high": 0.131,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "In contrast, the Human-AI network started with lower collective diversity (similar levels to Human-only) but exhibited the largest increase over time ( M = 0.098, SD = 0.039, 95% CI: [0.064, 0.131]), ultimately achieving the highest overall diversity score in the final iterations.",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T1",
+     "T2"
+    ],
+    [
+     "T2",
+     "C"
+    ],
+    [
+     "T1",
+     "C2"
+    ],
+    [
+     "T2",
+     "C2"
+    ],
+    [
+     "C",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O3"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3",
+    "E7",
+    "E8",
+    "E14",
+    "E15",
+    "E16"
+   ],
+   "estimates": [
+    "E1_est1",
+    "E2_est1",
+    "E3_est1",
+    "E14_est1",
+    "E15_est1",
+    "E16_est1"
+   ],
+   "attributes": {
+    "level": "team",
+    "unit_size": "25",
+    "level_quote": "We conducted large-scale online experiments on collective creativity, where participants (either human or AI) were embedded in a 5 ×5 social network and engaged in a creative storytelling task.",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_ai",
+     "ai_vs_no_ai",
+     "other"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Human-only network",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "human participants",
+      "n_arm": 625
+     },
+     {
+      "arm_id": "C2",
+      "label": "Descriptive baseline",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "other",
+      "sample_expertise": "not_applicable",
+      "sample_population": "Stories",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "AI-only network",
+      "is_reference": false,
+      "ai_model": "GPT-4o",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "GPT-4o agents",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "Human-AI network",
+      "is_reference": false,
+      "ai_model": "GPT-4o",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "human participants and GPT-4o agents",
+      "n_arm": 254
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "output_diversity",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C"
+    ],
+    [
+     "T1",
+     "T2"
+    ],
+    [
+     "T2",
+     "T1"
+    ],
+    [
+     "T1",
+     "C2"
+    ],
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O2",
+    "O4"
+   ],
+   "estimands": [
+    "E4",
+    "E5",
+    "E6",
+    "E9",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E17",
+    "E18",
+    "E19",
+    "E20"
+   ],
+   "estimates": [
+    "E4_est1",
+    "E5_est1",
+    "E6_est1",
+    "E17_est1",
+    "E18_est1"
+   ],
+   "attributes": {
+    "level": "team",
+    "unit_size": "25",
+    "level_quote": "We conducted large-scale online experiments on collective creativity, where participants (either human or AI) were embedded in a 5 ×5 social network and engaged in a creative storytelling task.",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_ai",
+     "ai_vs_no_ai",
+     "other"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Human-only network",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "human participants",
+      "n_arm": 625
+     },
+     {
+      "arm_id": "C2",
+      "label": "Descriptive baseline",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "other",
+      "sample_expertise": "not_applicable",
+      "sample_population": "Stories",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "AI-only network",
+      "is_reference": false,
+      "ai_model": "GPT-4o",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "GPT-4o agents",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "Human-AI network",
+      "is_reference": false,
+      "ai_model": "GPT-4o",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "human participants and GPT-4o agents",
+      "n_arm": 254
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P7",
+    "page": 2,
+    "text": "Figure 1: Experimental framework for studying collective creativity. (A) Participants join social networks and engage in a creative writing task where short stories are selected, modified, and transmitted over many iterations (B) We study three network configurations: human-only, AI-only, and human-AI. (C) The creativity of stories is assessed by a separate group of human raters. performed better than humans working alone. Rather than viewing AI systems merely as assisting tools, a more promising conceptual shift—drawn from the science of collaborative cognition—is to understand them as ”partners in thought”: systems designed to be reasonable, insightful, knowledgeable, and trustworthy, capable of actively thinking and creating with humans (Collins et al., 2024).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 109
+   },
+   {
+    "chunk": "P17",
+    "page": 3,
+    "text": "Integrating insights from psychology with computational methods offers a promising path forward for understanding creativity as a collective process that emerges in networks of interacting humans and machines. Method Participants Participants were recruited online via Prolific 1. All participants were recruited from the UK and identified English as their native language. In total, we recruited 879 human participants and conducted 996 calls to GPT-4o (Hurst et al., 2024), using the version released on September 3, 2024. Particiapnts provided informed consent in accordance with an approved ethics protocol (Max Planck Ethics Council #202142), and were compensated at a rate of £9 per hour.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 102
+   },
+   {
+    "chunk": "P18",
+    "page": 3,
+    "text": "Network Experiments on Collective Creativity We conducted large-scale online experiments on collective creativity, where participants (either human or AI) were embedded in a 5 ×5 social network and engaged in a creative storytelling task. Participants selected and modified stories from their neighbours in the network, and their creations were presented to other participants over 25 iterations (Figure 1A). The same prompt was used for both human and AI agents: Please creatively elaborate on the story, adding your own details and ideas ”. Participants were randomly assigned to one location (node) in the network and only contributed once to the experiment.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 100
+   },
+   {
+    "chunk": "P19",
+    "page": 3,
+    "text": "All networks were initialized with the same story: “As John reached for his front door , he realized his key was missing. Panic set in as he searched his pockets, but the key was nowhere to be found. Feeling defeated, he slumped against the door , only to hear a jingle from inside—his cat had been playing with the key all along. ” We compared three experimental conditions (Figure 1B): (1) human-only, where all nodes were occupied by human participants (N=625), (2) AI-only, where all nodes were simulated using GPT-4o (625 calls to the OpenAI API, and (3) human-AI, consisting of an equal distribution of human participants (N=254, 50%) and GPT-4o agents (50%).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 113
+   },
+   {
+    "chunk": "P20",
+    "page": 3,
+    "text": "To minimize bias, participants were not informed that any of the stories may have been generated by AI agents. 1www.prolific.com",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 20
+   },
+   {
+    "chunk": "P21",
+    "page": 4,
+    "text": "Figure 2: The dynamics of collective creativity. (A) Mean creativity ratings of stories over time, as evaluated by human participants. (B) Diversity of stories (inverse similarity) over time. The horizontal axis represents the 25 iterations, grouped into five sets of five iterations each. Error bars represent one standard deviation, computed across participants. (C-D) Creativity and diversity gain: The improvement in measured creativity and diversity from the first iteration to the last. All experiments were conducted using PsyNet2, a Pythonbased framework for advanced online psychological experiments (Harrison et al., 2020). Measures of Creativity To assess the quality of creations across conditions and iterations, we conducted a validation study with a separate group of 100 human participants.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 115
+   },
+   {
+    "chunk": "P22",
+    "page": 4,
+    "text": "Each participant was presented with a randomized selection of stories from all experimental conditions and iterations and asked to rate their creativity on a 5-point scale, ranging from 1 (not creative at all) to 5 (extremely creative). Each participant evaluated 20 different stories. Crucially, participants were not informed whether stories were created by humans or AI. In addition to subjective creativity, we measured the diversity of stories by computing their semantic similarity. Specifically for the diversity analysis, we embedded each story using a TF-IDF vectorization approach (Leskovec, Rajaraman, & Ullman, 2020) and calculated the pairwise cosine similarity between all stories within predefined iteration groups.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 104
+   },
+   {
+    "chunk": "P38",
+    "page": 6,
+    "text": "Limitations and conclusion Our study aimed to simulate social-naturalistic dynamics within experimental societies. However, our approach diverges from how ecologically valid social interactions unfold in the real world. Unlike our experiments, where participants engaged only once, individuals in real-world settings continuously interact with each other over time. Additionally, realworld exchanges are far more complex than the constrained task of creating simple stories used in our experiment. Another key limitation is the static structure of our simulated social network, which used a grid-based topology. Real social networks, such as groups of friends or work relationships, tend to have a modular structure with irregular patterns and evolving connections, allowing individuals to actively shape their interactions by forming and adjusting their social ties rather than being confined to static connections.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 127
+   },
+   {
+    "chunk": "P39",
+    "page": 6,
+    "text": "Finally, our paradigm avoids any direct communication between participants and masks agent information, such as whether your partner is a human or an AI. Prior research suggests that awareness of interacting with an AI system may alter individual behavior, which in turn could influence collective dynamics (Tsvetkova et al., 2024). In addition, our study has several technical limitations. First, key parameters of the AI models—such as model architecture, temperature settings, and prompt design—may have influenced the results. We intend to systematically examine the impact of these variables in future work.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 90
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": false,
+  "pointers": []
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   9,
+   29
+  ],
+  "text": " Generative AI is shaping an increasingly hybrid society, where ideas and cultural artefacs are created both by humans and intelligent machines. Human creativity is influenced in complex, nonlinear ways by the actions of AI-driven agents within their social networks, but these influences are difficult to measure using traditional methods. This study examines how human-AI interactions shape the evolution of collective creation within large-scale social network experiments, where human and AI participants collectively create stories. Participants (either humans or AI) joined 5×5 grid-based networks in which stories were selected, modified, and shared over many iterations. Initially, AI-only networks showed greater creativity (rated by a separate group of human raters) and collective diversity of stories than human-only and human-AI networks. However, over time, hybrid human-AI networks became more diverse in their creations than AI-only networks. In part, this is because AI agents retained little from the original stories, while humanonly networks preserved continuity. These findings highlight the value of experimental social networks in understanding human-AI hybrid societies."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Generative AI is shaping an increasingly hybrid society, where ideas and cultural artefacs are created both by humans and intelligent machines.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "Human creativity is influenced in complex, nonlinear ways by the actions of AI-driven agents within their social networks, but these influences are difficult to measure using traditional methods.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "This study examines how human-AI interactions shape the evolution of collective creation within large-scale social network experiments, where human and AI participants collectively create stories.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Participants (either humans or AI) joined 5×5 grid-based networks in which stories were selected, modified, and shared over many iterations.",
+   "kind": "method",
+   "numbers": [
+    "5×5"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "Initially, AI-only networks showed greater creativity (rated by a separate group of human raters) and collective diversity of stories than human-only and human-AI networks.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks estimates for the initial creativity and diversity comparisons, as the paper prints no numbers for them.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "However, over time, hybrid human-AI networks became more diverse in their creations than AI-only networks.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E17_est1",
+    "E18_est1"
+   ],
+   "coverage": "partial",
+   "why": "The claim rests on a comparison between human-AI and AI-only networks on diversity gain that the record does not estimate as such, providing only their respective within-group gains.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "In part, this is because AI agents retained little from the original stories, while humanonly networks preserved continuity.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks any outcomes measuring story retention or continuity.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "These findings highlight the value of experimental social networks in understanding human-AI hybrid societies.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "C1",
+   "sentence_id": "A5",
+   "statement": "Initially, on the storytelling task, AI-only networks produced higher output quality in terms of creativity compared to both human-only and hybrid human-AI networks.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "Initially",
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D3",
+    "D15"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 5,
+     "text": "Our findings reveal that, from the outset, AI-only networks exhibited the highest levels of creativity and diversity compared to human-only and mixed networks."
+    },
+    {
+     "id": "D15",
+     "page": 5,
+     "text": "However, the task proved to be relatively easy for a large language model like GPT, which consistently outperformed humans alone both in creativity and diversity."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C2",
+   "sentence_id": "A5",
+   "statement": "Initially, on the storytelling task, AI-only networks generated higher output diversity of stories compared to both human-only and hybrid human-AI networks.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "Initially",
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D3",
+    "D15"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 5,
+     "text": "Our findings reveal that, from the outset, AI-only networks exhibited the highest levels of creativity and diversity compared to human-only and mixed networks."
+    },
+    {
+     "id": "D15",
+     "page": 5,
+     "text": "However, the task proved to be relatively easy for a large language model like GPT, which consistently outperformed humans alone both in creativity and diversity."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C3",
+   "sentence_id": "A6",
+   "statement": "Over time, on the storytelling task, hybrid human-AI networks achieved higher output diversity in their creations than AI-only networks.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "over time",
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D8",
+    "D11"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D8",
+     "page": 5,
+     "text": "In contrast, human-AI networks, which initially demonstrated lower diversity, ended up surpassing the diversity generated by AI-only networks."
+    },
+    {
+     "id": "D11",
+     "page": 5,
+     "text": "The interplay between humans and AI in mixed networks enabled a dynamic balance between stability and novelty, enabling them to produce increasingly diverse outputs over time."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C4",
+   "sentence_id": "A7",
+   "statement": "AI agents retained little from the original stories during the storytelling task, whereas human-only networks preserved narrative continuity.",
+   "unit_id": null,
+   "number": null,
+   "direction": "unclear",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D10"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D10",
+     "page": 5,
+     "text": "While AI frequently disregarded core narrative elements in favor of novel inventions, human participants tended to retain key story components, such as character identities (e.g., maintaining the protagonist, John) and objects (e.g., ‘keys’)."
+    }
+   ],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 5,
+   "text": "Discussion This study explored how the interplay between human and AI creativity in a storytelling task influences collective creative in experimental social networks."
+  },
+  {
+   "id": "D2",
+   "page": 5,
+   "text": "We examined three distinct network configurations – human-only, AI-only, and human–AI – to understand whether human-AI collaboration led people towards greater creativity."
+  },
+  {
+   "id": "D3",
+   "page": 5,
+   "text": "Our findings reveal that, from the outset, AI-only networks exhibited the highest levels of creativity and diversity compared to human-only and mixed networks."
+  },
+  {
+   "id": "D4",
+   "page": 5,
+   "text": "Over successive iterations, the creativity advantage of AI-only networks remained robust, suggesting that GPT’s ability to generate novel and divergent narratives was particularly well-suited to this task."
+  },
+  {
+   "id": "D5",
+   "page": 5,
+   "text": "However, while AI-generated stories initially displayed high diversity, this gradually declined over time."
+  },
+  {
+   "id": "D6",
+   "page": 5,
+   "text": "This suggests that although GPT can introduce novel ideas, it also exhibits a form of thematic convergence over time, leading to a reduction in overall diversity."
+  },
+  {
+   "id": "D7",
+   "page": 5,
+   "text": "This result complements previous evidence showing that while AI can enhance individual creativity, it may simultaneously reduce collective diversity (Doshi & Hauser, 2024)."
+  },
+  {
+   "id": "D8",
+   "page": 5,
+   "text": "In contrast, human-AI networks, which initially demonstrated lower diversity, ended up surpassing the diversity generated by AI-only networks."
+  },
+  {
+   "id": "D9",
+   "page": 5,
+   "text": "This shift was primarily driven by the distinct ways in which humans and AI approached the task."
+  },
+  {
+   "id": "D10",
+   "page": 5,
+   "text": "While AI frequently disregarded core narrative elements in favor of novel inventions, human participants tended to retain key story components, such as character identities (e.g., maintaining the protagonist, John) and objects (e.g., ‘keys’)."
+  },
+  {
+   "id": "D11",
+   "page": 5,
+   "text": "The interplay between humans and AI in mixed networks enabled a dynamic balance between stability and novelty, enabling them to produce increasingly diverse outputs over time."
+  },
+  {
+   "id": "D12",
+   "page": 5,
+   "text": "This suggests that collaboration between humans and AI can harness the strengths of both, leading to richer and more diverse creative outcomes."
+  },
+  {
+   "id": "D13",
+   "page": 5,
+   "text": "A crucial consideration in interpreting our results is the nature of the creative task itself."
+  },
+  {
+   "id": "D14",
+   "page": 5,
+   "text": "The storytelling task used in this study aligns with those traditionally employed in human creativity research (Kaufman & Sternberg, 2010; Beaty & Kenett, 2023)."
+  },
+  {
+   "id": "D15",
+   "page": 5,
+   "text": "However, the task proved to be relatively easy for a large language model like GPT, which consistently outperformed humans alone both in creativity and diversity."
+  },
+  {
+   "id": "D16",
+   "page": 5,
+   "text": "This does not necessarily imply that AI is intrinsically more"
+  },
+  {
+   "id": "D17",
+   "page": 6,
+   "text": "Figure 4: Term dynamics by condition: Words are plotted along the horizontal axis, and generations are plotted along the vertical axis."
+  },
+  {
+   "id": "D18",
+   "page": 6,
+   "text": "A circle at position (x, y) indicates that the word x was used in a story at iteration y."
+  },
+  {
+   "id": "D19",
+   "page": 6,
+   "text": "A line denotes that the corresponding word was used by successive iterations."
+  },
+  {
+   "id": "D20",
+   "page": 6,
+   "text": "The size of the circle represents the frequency of the word’s appearance in the same iteration. creative than humans; rather, it highlights the limitations of using tasks designed for human cognition as benchmarks for AI creativity."
+  },
+  {
+   "id": "D21",
+   "page": 6,
+   "text": "AI’s advantage may stem from its ability to rapidly generate highly novel yet semantically coherent text, a skill optimized by its training on vast datasets (Burton et al., 2024; Brinkmann et al., 2023)."
+  },
+  {
+   "id": "D22",
+   "page": 6,
+   "text": "Conversely, human creativity and creative writing is influenced by memory constraints, cognitive biases, and adherence to implicit narrative conventions (Hayes, 2012)."
+  },
+  {
+   "id": "D23",
+   "page": 6,
+   "text": "Moving forward, creativity research should move beyond simple tasks that may be well-suited for assessing individual human creativity but fall short in evaluating AI capabilities or capturing the dynamics of human–AI synergy."
+  },
+  {
+   "id": "D24",
+   "page": 6,
+   "text": "For example, using multimodal creative tasks that do not only rely on language, such as music creation (Anglada-Tort, Harrison, Lee, & Jacoby, 2023) and drawings (Kumar et al., 2024; Hart et al., 2017, 2018)."
+  },
+  {
+   "id": "D25",
+   "page": 6,
+   "text": "Moreover, future studies should focus on designing complex tasks that challenge both humans and AI in meaningful ways, allowing for a more nuanced understanding of collective creativity and underlying mechanisms."
+  },
+  {
+   "id": "D26",
+   "page": 6,
+   "text": "Limitations and conclusion Our study aimed to simulate social-naturalistic dynamics within experimental societies."
+  },
+  {
+   "id": "D27",
+   "page": 6,
+   "text": "However, our approach diverges from how ecologically valid social interactions unfold in the real world."
+  },
+  {
+   "id": "D28",
+   "page": 6,
+   "text": "Unlike our experiments, where participants engaged only once, individuals in real-world settings continuously interact with each other over time."
+  },
+  {
+   "id": "D29",
+   "page": 6,
+   "text": "Additionally, realworld exchanges are far more complex than the constrained task of creating simple stories used in our experiment."
+  },
+  {
+   "id": "D30",
+   "page": 6,
+   "text": "Another key limitation is the static structure of our simulated social network, which used a grid-based topology."
+  },
+  {
+   "id": "D31",
+   "page": 6,
+   "text": "Real social networks, such as groups of friends or work relationships, tend to have a modular structure with irregular patterns and evolving connections, allowing individuals to actively shape their interactions by forming and adjusting their social ties rather than being confined to static connections."
+  },
+  {
+   "id": "D32",
+   "page": 6,
+   "text": "Finally, our paradigm avoids any direct communication between participants and masks agent information, such as whether your partner is a human or an AI."
+  },
+  {
+   "id": "D33",
+   "page": 6,
+   "text": "Prior research suggests that awareness of interacting with an AI system may alter individual behavior, which in turn could influence collective dynamics (Tsvetkova et al., 2024)."
+  },
+  {
+   "id": "D34",
+   "page": 6,
+   "text": "In addition, our study has several technical limitations."
+  },
+  {
+   "id": "D35",
+   "page": 6,
+   "text": "First, key parameters of the AI models—such as model architecture, temperature settings, and prompt design—may have influenced the results."
+  },
+  {
+   "id": "D36",
+   "page": 6,
+   "text": "We intend to systematically examine the impact of these variables in future work."
+  },
+  {
+   "id": "D37",
+   "page": 6,
+   "text": "Second, while we employed large language models (LLMs) for story generation and selection, more advanced AI agents now enable richer forms of interaction with both the environment and other agents—an aspect not addressed in the current study (Google Developers Blog, 2025)."
+  },
+  {
+   "id": "D38",
+   "page": 6,
+   "text": "Lastly, our validation approach was relatively limited."
+  },
+  {
+   "id": "D39",
+   "page": 6,
+   "text": "We relied on a single measure of creativity, and participants were not provided with an explicit definition of the term."
+  },
+  {
+   "id": "D40",
+   "page": 6,
+   "text": "Future studies could incorporate a more comprehensive set of creativity metrics and a more robust validation framework."
+  },
+  {
+   "id": "D41",
+   "page": 6,
+   "text": "Despite these limitations, none of these constraints are inherent to our methodological approach."
+  },
+  {
+   "id": "D42",
+   "page": 6,
+   "text": "Our framework can be extended to incorporate more ecologically valid dynamics, including persistent interactions, evolving social structures, and greater participant agency."
+  },
+  {
+   "id": "D43",
+   "page": 6,
+   "text": "Our approach can also be extended to non-verbal, open-ended creative task, such as music and visual art."
+  },
+  {
+   "id": "D44",
+   "page": 6,
+   "text": "While our study represents only an initial exploration of hybrid experimental social networks, it highlights the vast potential of this approach for future research in cognitive and computer science."
+  }
+ ],
+ "uncovered_units": [],
+ "numeric_claims": [],
+ "chains": [],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "C1"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "E1_est1",
+    "E2_est1",
+    "E3_est1",
+    "E14_est1",
+    "E15_est1",
+    "E16_est1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "C2",
+    "C3"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [
+    "E4_est1",
+    "E5_est1",
+    "E6_est1",
+    "E17_est1",
+    "E18_est1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  }
+ ]
+}

@@ -1,0 +1,4179 @@
+{
+ "record_id": "nd2cccafc2d0",
+ "title": "Can large language models help predict results from a complex behavioural science study?",
+ "status": "done",
+ "mode": "split",
+ "model": "gemini-3.1-pro-preview",
+ "prompt_hash": "db533ee319",
+ "run": "r3",
+ "schema_hash": "2a02427da9",
+ "extracted_at": "2026-12-03 05:44",
+ "rescored": false,
+ "abstract_withheld": true,
+ "n_tasks": 2,
+ "n_arms": 7,
+ "n_results": 28,
+ "quotes_total": 149,
+ "quotes_failed": 2,
+ "issues_fail": 7,
+ "issues_warn": 31,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 14,
+  "referenced": 5,
+  "ratio": 0.35714285714285715
+ },
+ "unmatched_reasons": {},
+ "usage": {
+  "input_tokens": 34352,
+  "output_tokens": 7312,
+  "thinking_tokens": 8002
+ },
+ "record": {
+  "study": {
+   "scale": {
+    "value": "micro",
+    "quote": "investigate whether LLMs [ 23] can help generate accurate forecasts for the outcomes of a complex experiment from the behavioural sciences.",
+    "page": 2,
+    "_check": "page"
+   },
+   "research_design": {
+    "value": "lab_rct",
+    "quote": "participants attended in-person and were randomized into one of the following two experimental conditions.",
+    "page": 3,
+    "proposed": null,
+    "_check": "near_page"
+   },
+   "identification_strategy": {
+    "value": "random_assignment",
+    "quote": "participants attended in-person and were randomized into one of the following two experimental conditions.",
+    "page": 3,
+    "proposed": null,
+    "_check": "near_page"
+   },
+   "experimental_design": {
+    "value": "within_person",
+    "quote": "provided an initial unaided set of forecasts for the 24 effects. They were then provided access to a GPT-4 powered chatbot and allowed to revise their estimates.",
+    "page": 3,
+    "_check": "page"
+   },
+   "unit_of_analysis": {
+    "value": "individual",
+    "quote": "distribution of the individual accuracies of the initial forecasts.",
+    "page": 5,
+    "proposed": null,
+    "_check": "page"
+   },
+   "data_source": {
+    "value": [
+     "experimental_data"
+    ],
+    "quote": "The human/AI collaborative forecasting experiments were conducted at the University of Auckland",
+    "page": 5,
+    "proposed": null,
+    "_check": "page"
+   },
+   "period_start_year": {
+    "value": 2023,
+    "quote": "human/AI collaborative forecasting experiments were conducted at the University of Auckland from 26 Sep to 18 Oct 2023.",
+    "page": 5,
+    "_check": "page"
+   },
+   "period_start_month": 9,
+   "period_end_year": {
+    "value": 2023,
+    "quote": "human/AI collaborative forecasting experiments were conducted at the University of Auckland from 26 Sep to 18 Oct 2023.",
+    "page": 5,
+    "_check": "page"
+   },
+   "period_end_month": 10,
+   "sample_size": {
+    "value": 223,
+    "quote": "Of the remaining 223 participants, 116 were in the ChatGPT setting, and 107 in the Internet setting.",
+    "page": 5,
+    "_check": "page"
+   },
+   "preregistered": {
+    "value": "yes",
+    "quote": "Study 2 was preregistered with a detailed pre-analysis plan",
+    "page": 3,
+    "_check": "page"
+   },
+   "preregistration_id": {
+    "value": "osf.io/g5zcx",
+    "quote": "The analysis of the data from the human/AI collaborative forecasting study was pre-registered on OSF (osf.io/g5zcx)",
+    "page": 9,
+    "_check": "page"
+   },
+   "also_reported_in": {
+    "value": null,
+    "quote": "",
+    "page": 1
+   },
+   "incentivized": {
+    "value": "yes",
+    "quote": "Participants received a fixed payment of NZD 20 for participating in the experiment; one in four participants was randomly selected to receive a bonus",
+    "page": 9,
+    "_check": "page"
+   },
+   "focus_topic": {
+    "value": "other",
+    "quote": "investigated whether LLMs [ 23] can help generate accurate forecasts for the outcomes of a complex experiment",
+    "page": 2,
+    "proposed": "forecasting accuracy",
+    "_check": "near_page"
+   },
+   "focus_topic_secondary": {
+    "value": [],
+    "quote": "",
+    "page": 1,
+    "proposed": null
+   },
+   "focus_dimension": {
+    "value": [
+     "supply"
+    ],
+    "quote": "whether human–AI collaboration can improve human forecasts",
+    "page": 3,
+    "_check": "page"
+   },
+   "study_notes": "Study 1 is a descriptive evaluation of LLM performance against human benchmarks, while Study 2 is an RCT with human subjects evaluating collaborative forecasting. The main research design is coded from Study 2.",
+   "confidence": {
+    "design": {
+     "level": "high",
+     "notes": "The research design, time period, sample size, and pre-registration are explicitly detailed in the text."
+    }
+   }
+  },
+  "tasks": [
+   {
+    "task_id": "T1",
+    "task_name": "predicting effect sizes of an anger expression study",
+    "task_label": {
+     "value": "evaluating_classifying",
+     "quote": "generate accurate predictions for the effects from studies in the social and behavioural sciences.",
+     "page": 7,
+     "proposed": null,
+     "_check": "page"
+    },
+    "soc_major_group": {
+     "value": "19",
+     "quote": "generate accurate predictions for the effects from studies in the social and behavioural sciences.",
+     "page": 7,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "closed",
+     "quote": "The difference in these ratings between ‘anger condition’ and ‘no-anger condition’... defined the 24 effect sizes",
+     "page": 2,
+     "_check": "fragments"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "using the OpenAI chatbot user interface",
+     "page": 8,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "The task requires knowledge of behavioural science concepts and an ability to anticipate empirical effects in experimental research.",
+     "quote": "understandings of real-world phenomena, providing foundations for applying scientific knowledge to real-world problems.",
+     "page": 2,
+     "_check": "near_page"
+    },
+    "goal_path_specification": {
+     "value": "The objective is to provide numeric forecasts for 24 distinct experimental effect sizes based on provided study descriptions.",
+     "quote": "The difference in these ratings between ‘anger condition’ and ‘no-anger condition’ for the four combinations of target gender × participant gender defined the 24 effect sizes that are the focus of this forecasting study.",
+     "page": 2,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "The task consists of 24 independent forecasts made simultaneously without intermediate feedback.",
+     "quote": "The chatbot returned 24 values along with some commentary",
+     "page": 8,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "Participants rely on the provided study descriptions and their own prior knowledge or intuition.",
+     "quote": "the wealth of encyclopaedic information accessible through LLMs and humans’ personal experiences with social systems and human behaviour.",
+     "page": 2,
+     "_check": "page"
+    },
+    "task_notes": "Study 1 is an evaluation of GPT models as standalone predictors compared against an existing baseline of domain experts.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Task and labels are well described."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Clear descriptions for task structure and required knowledge."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "O1",
+      "outcome_name": "Average squared errors of individual forecasts",
+      "how_measured": "the average squared error over the 24 forecasts an individual made",
+      "outcome_unit": null,
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O2",
+      "outcome_name": "Correlations with observed effects of individual forecasts",
+      "how_measured": "Pearson correlation coefficient between the 24 forecasted and observed effect sizes",
+      "outcome_unit": "Pearson correlation coefficient",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O3",
+      "outcome_name": "Average squared error of aggregated forecasts",
+      "how_measured": "average squared error of the aggregated response",
+      "outcome_unit": null,
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O4",
+      "outcome_name": "Correlation of aggregated forecasts",
+      "how_measured": "correlation between the observed effects and aggregated response",
+      "outcome_unit": "Pearson correlation coefficient",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "arm_label": "Researcher cohort",
+      "is_baseline": true,
+      "control_type": {
+       "value": "expert_benchmark",
+       "quote": "Forecasts from a cohort of researchers (see (Tierney W, unpublished data)) are shown for comparison.",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "cohort of researchers",
+       "quote": "forecasts were elicited from a cohort of researchers",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "cohort of researchers ( n = 119) through an incentivized survey",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "researchers with domain expertise",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "cohort of researchers",
+       "page": 2,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "cohort of researchers",
+       "page": 2,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 119,
+       "quote": "researcher cohort (n = 119)",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Forecasts from a cohort of researchers",
+       "quote": "Forecasts from a cohort of researchers (see (Tierney W, unpublished data)) are shown for comparison.",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "cohort of researchers",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Arm clearly identified as an expert benchmark using humans."
+       }
+      }
+     },
+     {
+      "arm_id": "T1",
+      "arm_label": "GPT-3.5",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "For study 1, we generated ensembles of 50 effect size forecasts with GPT-3.5 (model gpt-3.5-turbo-0613)",
+       "page": 3,
+       "proposed": null,
+       "_check": "near_page"
+      },
+      "sample_population": {
+       "value": "GPT-3.5",
+       "quote": "generated ensembles of 50 effect size forecasts with GPT-3.5",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "ai_alone",
+       "quote": "generate ensembles of 50 effect size forecasts with GPT-3.5 (model gpt-3.5-turbo-0613) and GPT-4 (model gpt-4-0613)",
+       "page": 3,
+       "proposed": null,
+       "_check": "near_page"
+      },
+      "sample_expertise": {
+       "value": "not_stated",
+       "quote": "generated ensembles of 50 effect size forecasts with GPT-3.5",
+       "page": 3,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "generated ensembles of 50 effect size forecasts with GPT-3.5",
+       "page": 3,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "generated ensembles of 50 effect size forecasts with GPT-3.5",
+       "page": 3,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 43,
+       "quote": "GPT-3.5 (43 valid runs)",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "GPT-3.5 (model gpt-3.5-turbo-0613) as stand-alone tools",
+       "quote": "For study 1, we generated ensembles of 50 effect size forecasts with GPT-3.5 (model gpt-3.5-turbo-0613)",
+       "page": 3,
+       "_check": "near_page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "GPT-3.5 (model gpt-3.5-turbo-0613)",
+       "quote": "GPT-3.5 (model gpt-3.5-turbo-0613)",
+       "page": 3,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_only",
+       "quote": "as stand-alone forecasting tools",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "required",
+       "quote": "submitted the prompt 50 times to each of the two models",
+       "page": 8,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "as stand-alone forecasting tools",
+       "page": 3,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "submitted the prompt 50 times to each of the two models",
+       "page": 8,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "This arm uses AI independently, acting directly as the sample population."
+       }
+      }
+     },
+     {
+      "arm_id": "T2",
+      "arm_label": "GPT-4",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "and GPT-4 (model gpt-4-0613) under default parameter settings as stand-alone tools.",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "GPT-4",
+       "quote": "generated ensembles of 50 effect size forecasts with... GPT-4",
+       "page": 3,
+       "_check": "near_page"
+      },
+      "sample_population_type": {
+       "value": "ai_alone",
+       "quote": "generate ensembles of 50 effect size forecasts with GPT-3.5 (model gpt-3.5-turbo-0613) and GPT-4 (model gpt-4-0613)",
+       "page": 3,
+       "proposed": null,
+       "_check": "near_page"
+      },
+      "sample_expertise": {
+       "value": "not_stated",
+       "quote": "generated ensembles of 50 effect size forecasts with... GPT-4",
+       "page": 3,
+       "_check": "near_page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "generated ensembles of 50 effect size forecasts with... GPT-4",
+       "page": 3,
+       "_check": "near_page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "generated ensembles of 50 effect size forecasts with... GPT-4",
+       "page": 3,
+       "_check": "near_page"
+      },
+      "n_arm": {
+       "value": 50,
+       "quote": "GPT-4 (50 runs)",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "GPT-4 (model gpt-4-0613) under default parameter settings as stand-alone tools",
+       "quote": "and GPT-4 (model gpt-4-0613) under default parameter settings as stand-alone tools.",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "GPT-4 (model gpt-4-0613)",
+       "quote": "GPT-4 (model gpt-4-0613)",
+       "page": 3,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_only",
+       "quote": "as stand-alone forecasting tools",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "required",
+       "quote": "submitted the prompt 50 times to each of the two models",
+       "page": 8,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "as stand-alone forecasting tools",
+       "page": 3,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "submitted the prompt 50 times to each of the two models",
+       "page": 8,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "This arm uses AI independently, acting directly as the sample population."
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Average squared errors of individual forecasts",
+      "measure_unit": null,
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "average squared error"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, panel (a) individual forecasts average squared errors, col mean, row GPT-3.5 (43 valid runs)",
+      "outcome": "O1",
+      "estimate": "E1",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 119,
+      "n_obs": null,
+      "mean": 0.22,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from Table 1, row researcher cohort (n = 119), column mean",
+      "stats_quote": "researcher cohort (n = 119) | 0.02 | 3.33 | 0.09 | 0.22",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "researcher cohort (n = 119) | 0.02 | 3.33 | 0.09 | 0.22",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Average squared errors of individual forecasts",
+      "measure_unit": null,
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "average squared error"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, panel (a) individual forecasts average squared errors, col mean, row GPT-3.5 (43 valid runs)",
+      "outcome": "O1",
+      "estimate": "E1",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "vs_benchmark",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": 43,
+      "n_obs": null,
+      "mean": 0.22,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Comparison of per-arm means with Wilcoxon rank-sum test — Primary specification for this comparison, reported in the main table and text.",
+      "stats_quote": "GPT-3.5 (43 valid runs) | 0.08 | 0.71 | 0.19 | 0.22 | Thus, for both metrics, the accuracy was lower compared to the forecasts made by researchers with domain expertise (average squared errors: Wilcoxon rank-sum test, p < 0.001",
+      "stats_page": 4,
+      "effect_quote": "GPT-3.5 (43 valid runs) | 0.08 | 0.71 | 0.19 | 0.22 | Thus, for both metrics, the accuracy was lower compared to the forecasts made by researchers with domain expertise (average squared errors: Wilcoxon rank-sum test, p < 0.001",
+      "effect_page": 3,
+      "estimate_id": "E1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "GPT-3.5 (43 valid runs) | 0.08 | 0.71 | 0.19 | 0.22",
+        4
+       ],
+       [
+        "Thus, for both metrics, the accuracy was lower compared to the forecasts made by researchers with domain expertise (average squared errors: Wilcoxon rank-sum test, p < 0.001",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Correlations with observed effects of individual forecasts",
+      "measure_unit": "Pearson correlation coefficient",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "correlation"
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, panel (a) individual forecasts correlations with observed effects, col mean, row GPT-3.5 (43 valid runs)",
+      "outcome": "O2",
+      "estimate": "E2",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 119,
+      "n_obs": null,
+      "mean": 0.61,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from Table 1, row researcher cohort (n = 119), column mean",
+      "stats_quote": "researcher cohort (n = 119) | -0.24 | 0.95 | 0.67 | 0.61",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E2",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "researcher cohort (n = 119) | -0.24 | 0.95 | 0.67 | 0.61",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Correlations with observed effects of individual forecasts",
+      "measure_unit": "Pearson correlation coefficient",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "correlation"
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, panel (a) individual forecasts correlations with observed effects, col mean, row GPT-3.5 (43 valid runs)",
+      "outcome": "O2",
+      "estimate": "E2",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "vs_benchmark",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": 43,
+      "n_obs": null,
+      "mean": 0.03,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Comparison of per-arm means with two-sample t-test — Primary specification for this comparison, reported in the main table and text.",
+      "stats_quote": "GPT-3.5 (43 valid runs) | -0.36 | 0.45 | 0.02 | 0.03 | ...correlation coefficients: two-sample t-test, p < 0.001; see also table 1...",
+      "stats_page": 4,
+      "effect_quote": "GPT-3.5 (43 valid runs) | -0.36 | 0.45 | 0.02 | 0.03 | ...correlation coefficients: two-sample t-test, p < 0.001; see also table 1...",
+      "effect_page": 3,
+      "estimate_id": "E2",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "GPT-3.5 (43 valid runs) | -0.36 | 0.45 | 0.02 | 0.03",
+        4
+       ],
+       [
+        "...correlation coefficients: two-sample t-test, p < 0.001; see also table 1...",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Average squared errors of individual forecasts",
+      "measure_unit": null,
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "average squared error"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, panel (a) individual forecasts average squared errors, col mean, row GPT-4 (50 runs)",
+      "outcome": "O1",
+      "estimate": "E3",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "vs_benchmark",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": 50,
+      "n_obs": null,
+      "mean": 0.11,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.822,
+      "p_reported": "0.822",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Comparison of per-arm means with Wilcoxon rank-sum test — Primary specification for this comparison.",
+      "stats_quote": "GPT-4 (50 runs) | 0.03 | 0.39 | 0.09 | 0.11 | ...not statistically significantly different from the forecasts from the researcher cohort (Wilcoxon rank-sum test, p = 0.822; for details see §4 and the electronic supplementary material, table ST4).",
+      "stats_page": 4,
+      "effect_quote": "GPT-4 (50 runs) | 0.03 | 0.39 | 0.09 | 0.11 | ...not statistically significantly different from the forecasts from the researcher cohort (Wilcoxon rank-sum test, p = 0.822; for details see §4 and the electronic supplementary material, table ST4).",
+      "effect_page": 4,
+      "estimate_id": "E3",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "GPT-4 (50 runs) | 0.03 | 0.39 | 0.09 | 0.11",
+        4
+       ],
+       [
+        "...not statistically significantly different from the forecasts from the researcher cohort (Wilcoxon rank-sum test, p = 0.822; for details see §4 and the electronic supplementary material, table ST4).",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Correlations with observed effects of individual forecasts",
+      "measure_unit": "Pearson correlation coefficient",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "correlation"
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, panel (a) individual forecasts correlations with observed effects, col mean, row GPT-4 (50 runs)",
+      "outcome": "O2",
+      "estimate": "E4",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "vs_benchmark",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": 50,
+      "n_obs": null,
+      "mean": 0.75,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Comparison of per-arm means — Primary specification for this comparison.",
+      "stats_quote": "GPT-4 (50 runs) | 0.45 | 0.91 | 0.79 | 0.75",
+      "stats_page": 4,
+      "effect_quote": "GPT-4 (50 runs) | 0.45 | 0.91 | 0.79 | 0.75",
+      "effect_page": 4,
+      "estimate_id": "E4",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "GPT-4 (50 runs) | 0.45 | 0.91 | 0.79 | 0.75",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Average squared errors of individual forecasts",
+      "measure_unit": null,
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "average squared error"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, panel (a) individual forecasts average squared errors, col mean, row GPT-4 (50 runs)",
+      "outcome": "O1",
+      "estimate": "E5",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 43,
+      "n_obs": null,
+      "mean": 0.22,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from Table 1, row GPT-3.5 (43 valid runs), column mean",
+      "stats_quote": "GPT-3.5 (43 valid runs) | 0.08 | 0.71 | 0.19 | 0.22",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E5",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "GPT-3.5 (43 valid runs) | 0.08 | 0.71 | 0.19 | 0.22",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Average squared errors of individual forecasts",
+      "measure_unit": null,
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "average squared error"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, panel (a) individual forecasts average squared errors, col mean, row GPT-4 (50 runs)",
+      "outcome": "O1",
+      "estimate": "E5",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "T1",
+      "contrast_type": {
+       "value": "ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": 50,
+      "n_obs": null,
+      "mean": 0.11,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Comparison of per-arm means with Wilcoxon rank-sum test — Primary specification for this comparison.",
+      "stats_quote": "GPT-4 (50 runs) | 0.03 | 0.39 | 0.09 | 0.11 | The average squared errors of the individual forecasts... had a median of 0.09, which is smaller compared to the output from GPT-3.5 (Wilcoxon rank-sum test, p < 0.001...",
+      "stats_page": 4,
+      "effect_quote": "GPT-4 (50 runs) | 0.03 | 0.39 | 0.09 | 0.11 | The average squared errors of the individual forecasts... had a median of 0.09, which is smaller compared to the output from GPT-3.5 (Wilcoxon rank-sum test, p < 0.001...",
+      "effect_page": 4,
+      "estimate_id": "E5",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "GPT-4 (50 runs) | 0.03 | 0.39 | 0.09 | 0.11",
+        4
+       ],
+       [
+        "The average squared errors of the individual forecasts... had a median of 0.09, which is smaller compared to the output from GPT-3.5 (Wilcoxon rank-sum test, p < 0.001...",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Correlations with observed effects of individual forecasts",
+      "measure_unit": "Pearson correlation coefficient",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "correlation"
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, panel (a) individual forecasts correlations with observed effects, col mean, row GPT-4 (50 runs)",
+      "outcome": "O2",
+      "estimate": "E6",
+      "estimand_id": "E6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 43,
+      "n_obs": null,
+      "mean": 0.03,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from Table 1, row GPT-3.5 (43 valid runs), column mean",
+      "stats_quote": "GPT-3.5 (43 valid runs) | -0.36 | 0.45 | 0.02 | 0.03",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E6",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "GPT-3.5 (43 valid runs) | -0.36 | 0.45 | 0.02 | 0.03",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Correlations with observed effects of individual forecasts",
+      "measure_unit": "Pearson correlation coefficient",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "correlation"
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, panel (a) individual forecasts correlations with observed effects, col mean, row GPT-4 (50 runs)",
+      "outcome": "O2",
+      "estimate": "E6",
+      "estimand_id": "E6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "T1",
+      "contrast_type": {
+       "value": "ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": 50,
+      "n_obs": null,
+      "mean": 0.75,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Comparison of per-arm means with two-sample t-test — Primary specification for this comparison.",
+      "stats_quote": "GPT-4 (50 runs) | 0.45 | 0.91 | 0.79 | 0.75 | They were statistically significantly larger when compared to GPT-3.5 (two-sample t-test, p < 0.001...",
+      "stats_page": 4,
+      "effect_quote": "GPT-4 (50 runs) | 0.45 | 0.91 | 0.79 | 0.75 | They were statistically significantly larger when compared to GPT-3.5 (two-sample t-test, p < 0.001...",
+      "effect_page": 4,
+      "estimate_id": "E6",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "GPT-4 (50 runs) | 0.45 | 0.91 | 0.79 | 0.75",
+        4
+       ],
+       [
+        "They were statistically significantly larger when compared to GPT-3.5 (two-sample t-test, p < 0.001...",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Average squared error of aggregated forecasts",
+      "measure_unit": null,
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "average squared error"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, panel (b) aggregated forecasts average squared error, col estimate, row GPT-3.5",
+      "outcome": "O3",
+      "estimate": "E7",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 0.02,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from Table 1, panel (b), row researcher cohort, column estimate",
+      "stats_quote": "researcher cohort | 0.02 | 0.01 .. 0.04",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E7",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "researcher cohort | 0.02 | 0.01 .. 0.04",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Average squared error of aggregated forecasts",
+      "measure_unit": null,
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "average squared error"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, panel (b) aggregated forecasts average squared error, col estimate, row GPT-3.5",
+      "outcome": "O3",
+      "estimate": "E7",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "vs_benchmark",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 0.1,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Comparison of aggregated responses — Primary specification for this aggregated outcome.",
+      "stats_quote": "GPT-3.5 | 0.1 | 0.06 .. 0.15",
+      "stats_page": 4,
+      "effect_quote": "GPT-3.5 | 0.1 | 0.06 .. 0.15",
+      "effect_page": 4,
+      "estimate_id": "E7",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "GPT-3.5 | 0.1 | 0.06 .. 0.15",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Correlation of aggregated forecasts",
+      "measure_unit": "Pearson correlation coefficient",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "correlation"
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, panel (b) aggregated forecasts correlation with observed effects, col estimate, row GPT-3.5",
+      "outcome": "O4",
+      "estimate": "E8",
+      "estimand_id": "E8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 0.87,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from Table 1, panel (b), row researcher cohort, column estimate",
+      "stats_quote": "researcher cohort | 0.87 | 0.71 .. 0.94",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E8",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "researcher cohort | 0.87 | 0.71 .. 0.94",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Correlation of aggregated forecasts",
+      "measure_unit": "Pearson correlation coefficient",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "correlation"
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, panel (b) aggregated forecasts correlation with observed effects, col estimate, row GPT-3.5",
+      "outcome": "O4",
+      "estimate": "E8",
+      "estimand_id": "E8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "vs_benchmark",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 0.07,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Comparison of aggregated responses — Primary specification for this aggregated outcome.",
+      "stats_quote": "GPT-3.5 | 0.07 | -0.35 .. 0.46",
+      "stats_page": 4,
+      "effect_quote": "GPT-3.5 | 0.07 | -0.35 .. 0.46",
+      "effect_page": 4,
+      "estimate_id": "E8",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "GPT-3.5 | 0.07 | -0.35 .. 0.46",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Average squared error of aggregated forecasts",
+      "measure_unit": null,
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "average squared error"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, panel (b) aggregated forecasts average squared error, col estimate, row GPT-4",
+      "outcome": "O3",
+      "estimate": "E9",
+      "estimand_id": "E9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "vs_benchmark",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 0.03,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Comparison of aggregated responses — Primary specification for this aggregated outcome.",
+      "stats_quote": "GPT-4 | 0.03 | 0.01 .. 0.04",
+      "stats_page": 4,
+      "effect_quote": "GPT-4 | 0.03 | 0.01 .. 0.04",
+      "effect_page": 4,
+      "estimate_id": "E9",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "GPT-4 | 0.03 | 0.01 .. 0.04",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Correlation of aggregated forecasts",
+      "measure_unit": "Pearson correlation coefficient",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "correlation"
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, panel (b) aggregated forecasts correlation with observed effects, col estimate, row GPT-4",
+      "outcome": "O4",
+      "estimate": "E10",
+      "estimand_id": "E10",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "vs_benchmark",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 0.89,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Comparison of aggregated responses — Primary specification for this aggregated outcome.",
+      "stats_quote": "GPT-4 | 0.89 | 0.76 .. 0.95",
+      "stats_page": 4,
+      "effect_quote": "GPT-4 | 0.89 | 0.76 .. 0.95",
+      "effect_page": 4,
+      "estimate_id": "E10",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "GPT-4 | 0.89 | 0.76 .. 0.95",
+        4
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "task_id": "T2",
+    "task_name": "predicting effect sizes of an anger expression study",
+    "task_label": {
+     "value": "evaluating_classifying",
+     "quote": "generate accurate predictions for the effects from studies in the social and behavioural sciences.",
+     "page": 7,
+     "proposed": null,
+     "_check": "page"
+    },
+    "soc_major_group": {
+     "value": "19",
+     "quote": "generate accurate predictions for the effects from studies in the social and behavioural sciences.",
+     "page": 7,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "closed",
+     "quote": "The difference in these ratings between ‘anger condition’ and ‘no-anger condition’... defined the 24 effect sizes",
+     "page": 2,
+     "_check": "fragments"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "The survey to enter the initial and revised predictions was implemented in Qualtrics",
+     "page": 9,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "The task involves estimating empirical effects from a social science study, requiring reasoning about human behaviour and stereotypes.",
+     "quote": "understandings of real-world phenomena, providing foundations for applying scientific knowledge to real-world problems.",
+     "page": 2,
+     "_check": "near_page"
+    },
+    "goal_path_specification": {
+     "value": "Participants generate 24 numeric effect sizes based on the provided experimental descriptions.",
+     "quote": "The difference in these ratings between ‘anger condition’ and ‘no-anger condition’... defined the 24 effect sizes that are the focus of this forecasting study.",
+     "page": 2,
+     "_check": "fragments"
+    },
+    "interdependence": {
+     "value": "24 separate forecasts provided at once, with a chance to revise them entirely in a second stage without intermediary right/wrong feedback.",
+     "quote": "provided an initial unaided set of forecasts for the 24 effects. They were then provided access to a GPT-4 powered chatbot and allowed to revise their estimates.",
+     "page": 3,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "In the second stage, participants have access to a GPT-4 chatbot or an Internet search engine to look up information or seek assistance.",
+     "quote": "allowed to revise their estimates with the help of information through Internet searches",
+     "page": 3,
+     "_check": "page"
+    },
+    "task_notes": "Study 2 includes initial and revised stages to allow within-subject comparisons for human-AI interaction.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "The task definition mirrors T1 but with human-AI collaboration dimensions cleanly described."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Task structure is clearly stated as rating continuous numerical estimations."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "O1",
+      "outcome_name": "Average squared errors of individual forecasts",
+      "how_measured": "the average squared error over the 24 forecasts an individual made",
+      "outcome_unit": null,
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O2",
+      "outcome_name": "Correlations with observed effects of individual forecasts",
+      "how_measured": "Pearson correlation coefficient between the 24 forecasted and observed effect sizes",
+      "outcome_unit": "Pearson correlation coefficient",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O5",
+      "outcome_name": "Change of accuracies from initial to revised forecasts (average squared errors)",
+      "how_measured": "reduction of error",
+      "outcome_unit": null,
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O6",
+      "outcome_name": "Change of accuracies from initial to revised forecasts (correlations)",
+      "how_measured": "increases in correlation",
+      "outcome_unit": null,
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "arm_label": "ChatGPT setting (initial)",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_prior",
+       "quote": "In the ‘ChatGPT setting’, participants provided an initial unaided set of forecasts for the 24 effects.",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "participants from a university subject pool",
+       "quote": "participants from a university subject pool",
+       "page": 5,
+       "_check": "other_page"
+      },
+      "sample_population_type": {
+       "value": "students",
+       "quote": "participants from a university subject pool... consists largely of undergraduate and postgraduate students.",
+       "page": 9,
+       "proposed": null,
+       "_check": "fragments"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "laypeople can improve the quality of their individual forecasts of scientific results",
+       "page": 7,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "participants from a university subject pool",
+       "page": 5,
+       "_check": "other_page"
+      },
+      "countries": {
+       "value": [
+        "New Zealand"
+       ],
+       "quote": "conducted at the University of Auckland",
+       "page": 5,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 116,
+       "quote": "Of the remaining 223 participants, 116 were in the ChatGPT setting",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "initial unaided set of forecasts",
+       "quote": "In the ‘ChatGPT setting’, participants provided an initial unaided set of forecasts for the 24 effects.",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "provided an initial unaided set of forecasts",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Unaided, non-AI baseline identified properly."
+       }
+      }
+     },
+     {
+      "arm_id": "T3",
+      "arm_label": "ChatGPT setting (revised)",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "They were then provided access to a GPT-4 powered chatbot and allowed to revise their estimates.",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "participants from a university subject pool",
+       "quote": "participants from a university subject pool",
+       "page": 5,
+       "_check": "other_page"
+      },
+      "sample_population_type": {
+       "value": "students",
+       "quote": "participants from a university subject pool... consists largely of undergraduate and postgraduate students.",
+       "page": 9,
+       "proposed": null,
+       "_check": "fragments"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "laypeople can improve the quality of their individual forecasts of scientific results",
+       "page": 7,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "participants from a university subject pool",
+       "page": 5,
+       "_check": "other_page"
+      },
+      "countries": {
+       "value": [
+        "New Zealand"
+       ],
+       "quote": "conducted at the University of Auckland",
+       "page": 5,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 116,
+       "quote": "Of the remaining 223 participants, 116 were in the ChatGPT setting",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "access to a GPT-4 powered chatbot and allowed to revise their estimates",
+       "quote": "They were then provided access to a GPT-4 powered chatbot and allowed to revise their estimates.",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "GPT-4 powered chatbot",
+       "quote": "GPT-4 powered chatbot",
+       "page": 3,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "open_ended_assistance",
+       "quote": "faced no constraints in how they queried the language model.",
+       "page": 9,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "optional",
+       "quote": "could use a GPT-4 powered chatbot to revise their predictions.",
+       "page": 9,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "faced no constraints in how they queried the language model.",
+       "page": 9,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "could use a GPT-4 powered chatbot to revise their predictions.",
+       "page": 9,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Treatment arm for ChatGPT appropriately described."
+       }
+      }
+     },
+     {
+      "arm_id": "C3",
+      "arm_label": "Internet setting (initial)",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_prior",
+       "quote": "In the ‘Internet setting’, participants also provided an initial unaided set of forecasts for the 24 effects.",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "participants from a university subject pool",
+       "quote": "participants from a university subject pool",
+       "page": 5,
+       "_check": "other_page"
+      },
+      "sample_population_type": {
+       "value": "students",
+       "quote": "participants from a university subject pool... consists largely of undergraduate and postgraduate students.",
+       "page": 9,
+       "proposed": null,
+       "_check": "fragments"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "laypeople can improve the quality of their individual forecasts of scientific results",
+       "page": 7,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "participants from a university subject pool",
+       "page": 5,
+       "_check": "other_page"
+      },
+      "countries": {
+       "value": [
+        "New Zealand"
+       ],
+       "quote": "conducted at the University of Auckland",
+       "page": 5,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 107,
+       "quote": "and 107 in the Internet setting.",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "initial unaided set of forecasts",
+       "quote": "In the ‘Internet setting’, participants also provided an initial unaided set of forecasts for the 24 effects.",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "provided an initial unaided set of forecasts",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Initial setting for Internet controls correctly classified."
+       }
+      }
+     },
+     {
+      "arm_id": "C4",
+      "arm_label": "Internet setting (revised)",
+      "is_baseline": true,
+      "control_type": {
+       "value": "placebo_tool",
+       "quote": "They were then allowed to revise their estimates with the help of information through Internet searches but were not allowed to use AI chatbots.",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "participants from a university subject pool",
+       "quote": "participants from a university subject pool",
+       "page": 5,
+       "_check": "other_page"
+      },
+      "sample_population_type": {
+       "value": "students",
+       "quote": "participants from a university subject pool... consists largely of undergraduate and postgraduate students.",
+       "page": 9,
+       "proposed": null,
+       "_check": "fragments"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "laypeople can improve the quality of their individual forecasts of scientific results",
+       "page": 7,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "participants from a university subject pool",
+       "page": 5,
+       "_check": "other_page"
+      },
+      "countries": {
+       "value": [
+        "New Zealand"
+       ],
+       "quote": "conducted at the University of Auckland",
+       "page": 5,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 107,
+       "quote": "and 107 in the Internet setting.",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "revise their estimates with the help of information through Internet searches",
+       "quote": "They were then allowed to revise their estimates with the help of information through Internet searches but were not allowed to use AI chatbots.",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "were not allowed to use AI chatbots.",
+       "page": 9,
+       "proposed": null,
+       "_check": "elsewhere"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Non-AI tool usage clearly classified."
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Average squared errors of individual forecasts",
+      "measure_unit": null,
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "average squared error"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, panel (a) individual forecasts average squared errors, col mean, row hybrid setting— GPT, revised ( n = 107)",
+      "outcome": "O1",
+      "estimate": "E11",
+      "estimand_id": "E11",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 107,
+      "n_obs": null,
+      "mean": 0.42,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from Table 1, row hybrid setting— GPT, initial ( n = 107), column mean",
+      "stats_quote": "hybrid setting— GPT, initial ( n = 107) | 0.05 | 4.11 | 0.27 | 0.42",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E11",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "hybrid setting— GPT, initial ( n = 107) | 0.05 | 4.11 | 0.27 | 0.42",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Average squared errors of individual forecasts",
+      "measure_unit": null,
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "average squared error"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, panel (a) individual forecasts average squared errors, col mean, row hybrid setting— GPT, revised ( n = 107)",
+      "outcome": "O1",
+      "estimate": "E11",
+      "estimand_id": "E11",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "T3",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 107,
+      "n_obs": null,
+      "mean": 0.35,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.0046,
+      "p_reported": "0.0046",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Comparison of per-arm means with Wilcoxon signed rank test — Primary specification for within-participant changes.",
+      "stats_quote": "hybrid setting— GPT, revised ( n = 107) | 0.03 | 4.88 | 0.23 | 0.35 | The decrease is statistically significant (Wilcoxon signed rank test, V = 3670, p = 0.0046).",
+      "stats_page": 4,
+      "effect_quote": "hybrid setting— GPT, revised ( n = 107) | 0.03 | 4.88 | 0.23 | 0.35 | The decrease is statistically significant (Wilcoxon signed rank test, V = 3670, p = 0.0046).",
+      "effect_page": 4,
+      "estimate_id": "E11",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "hybrid setting— GPT, revised ( n = 107) | 0.03 | 4.88 | 0.23 | 0.35",
+        4
+       ],
+       [
+        "The decrease is statistically significant (Wilcoxon signed rank test, V = 3670, p = 0.0046).",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Correlations with observed effects of individual forecasts",
+      "measure_unit": "Pearson correlation coefficient",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "correlation"
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, panel (a) individual forecasts correlations with observed effects, col mean, row hybrid setting— GPT, revised ( n = 107)",
+      "outcome": "O2",
+      "estimate": "E12",
+      "estimand_id": "E12",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 107,
+      "n_obs": null,
+      "mean": 0.43,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from Table 1, row hybrid setting— GPT, initial ( n = 107), column mean",
+      "stats_quote": "hybrid setting— GPT, initial ( n = 107) | -0.29 | 0.92 | 0.49 | 0.43",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E12",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "hybrid setting— GPT, initial ( n = 107) | -0.29 | 0.92 | 0.49 | 0.43",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Correlations with observed effects of individual forecasts",
+      "measure_unit": "Pearson correlation coefficient",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "correlation"
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, panel (a) individual forecasts correlations with observed effects, col mean, row hybrid setting— GPT, revised ( n = 107)",
+      "outcome": "O2",
+      "estimate": "E12",
+      "estimand_id": "E12",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "T3",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 107,
+      "n_obs": null,
+      "mean": 0.48,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.017,
+      "p_reported": "0.017",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Comparison of per-arm means with paired t-test — Primary specification for within-participant changes.",
+      "stats_quote": "hybrid setting— GPT, revised ( n = 107) | -0.3 | 0.95 | 0.59 | 0.48 | Furthermore, in the ChatGPT setting, the participants’ correlations between forecasted and observed effects increased after revisions (mean 0.43 for initial vs 0.48 for revised forecasts), with suggestive evidence for the increase ( t115 = −2.43, p = 0.017).",
+      "stats_page": 4,
+      "effect_quote": "hybrid setting— GPT, revised ( n = 107) | -0.3 | 0.95 | 0.59 | 0.48 | Furthermore, in the ChatGPT setting, the participants’ correlations between forecasted and observed effects increased after revisions (mean 0.43 for initial vs 0.48 for revised forecasts), with suggestive evidence for the increase ( t115 = −2.43, p = 0.017).",
+      "effect_page": 5,
+      "estimate_id": "E12",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "hybrid setting— GPT, revised ( n = 107) | -0.3 | 0.95 | 0.59 | 0.48",
+        4
+       ],
+       [
+        "Furthermore, in the ChatGPT setting, the participants’ correlations between forecasted and observed effects increased after revisions (mean 0.43 for initial vs 0.48 for revised forecasts), with suggestive evidence for the increase ( t115 = −2.43, p = 0.017).",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Average squared errors of individual forecasts",
+      "measure_unit": null,
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "average squared error"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, panel (a) individual forecasts average squared errors, col mean, row hybrid setting— GPT, revised ( n = 107)",
+      "outcome": "O1",
+      "estimate": "E13",
+      "estimand_id": "E13",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "C4",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 116,
+      "n_obs": null,
+      "mean": 0.48,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from Table 1, row hybrid setting— Internet, revised ( n = 116), column mean",
+      "stats_quote": "hybrid setting— Internet, revised ( n = 116) | 0.08 | 4.92 | 0.28 | 0.48",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E13",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "hybrid setting— Internet, revised ( n = 116) | 0.08 | 4.92 | 0.28 | 0.48",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Average squared errors of individual forecasts",
+      "measure_unit": null,
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "average squared error"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, panel (a) individual forecasts average squared errors, col mean, row hybrid setting— GPT, revised ( n = 107)",
+      "outcome": "O1",
+      "estimate": "E13",
+      "estimand_id": "E13",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "T3",
+      "vs_arm": "C4",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 107,
+      "n_obs": null,
+      "mean": 0.35,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.006,
+      "p_reported": "0.006",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Comparison of per-arm means with rank sum test — Primary specification comparing across settings.",
+      "stats_quote": "hybrid setting— GPT, revised ( n = 107) | 0.03 | 4.88 | 0.23 | 0.35 | Comparing across the settings, we find suggestive evidence that revised forecasts from the ChatGPT setting had smaller average squared errors than the revised forecasts from the Internet setting ( W = 4874, p = 0.006).",
+      "stats_page": 4,
+      "effect_quote": "hybrid setting— GPT, revised ( n = 107) | 0.03 | 4.88 | 0.23 | 0.35 | Comparing across the settings, we find suggestive evidence that revised forecasts from the ChatGPT setting had smaller average squared errors than the revised forecasts from the Internet setting ( W = 4874, p = 0.006).",
+      "effect_page": 5,
+      "estimate_id": "E13",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "hybrid setting— GPT, revised ( n = 107) | 0.03 | 4.88 | 0.23 | 0.35",
+        4
+       ],
+       [
+        "Comparing across the settings, we find suggestive evidence that revised forecasts from the ChatGPT setting had smaller average squared errors than the revised forecasts from the Internet setting ( W = 4874, p = 0.006).",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Correlations with observed effects of individual forecasts",
+      "measure_unit": "Pearson correlation coefficient",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "correlation"
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, panel (a) individual forecasts correlations with observed effects, col mean, row hybrid setting— GPT, revised ( n = 107)",
+      "outcome": "O2",
+      "estimate": "E14",
+      "estimand_id": "E14",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "C4",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": 116,
+      "n_obs": null,
+      "mean": 0.37,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from Table 1, row hybrid setting— Internet, revised ( n = 116), column mean",
+      "stats_quote": "hybrid setting— Internet, revised ( n = 116) | -0.58 | 0.92 | 0.41 | 0.37",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E14",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "hybrid setting— Internet, revised ( n = 116) | -0.58 | 0.92 | 0.41 | 0.37",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Correlations with observed effects of individual forecasts",
+      "measure_unit": "Pearson correlation coefficient",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "correlation"
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, panel (a) individual forecasts correlations with observed effects, col mean, row hybrid setting— GPT, revised ( n = 107)",
+      "outcome": "O2",
+      "estimate": "E14",
+      "estimand_id": "E14",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "T3",
+      "vs_arm": "C4",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": 107,
+      "n_obs": null,
+      "mean": 0.48,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.026,
+      "p_reported": "0.026",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Comparison of per-arm means with t-test — Primary specification comparing across settings.",
+      "stats_quote": "hybrid setting— GPT, revised ( n = 107) | -0.3 | 0.95 | 0.59 | 0.48 | Similarly, we find suggestive evidence that the revised forecasts from the ChatGPT setting had higher correlations with observed effects, compared to the revised forecasts from the Internet setting (t219.27= 2.24, p = 0.026).",
+      "stats_page": 4,
+      "effect_quote": "hybrid setting— GPT, revised ( n = 107) | -0.3 | 0.95 | 0.59 | 0.48 | Similarly, we find suggestive evidence that the revised forecasts from the ChatGPT setting had higher correlations with observed effects, compared to the revised forecasts from the Internet setting (t219.27= 2.24, p = 0.026).",
+      "effect_page": 5,
+      "estimate_id": "E14",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "hybrid setting— GPT, revised ( n = 107) | -0.3 | 0.95 | 0.59 | 0.48",
+        4
+       ],
+       [
+        "Similarly, we find suggestive evidence that the revised forecasts from the ChatGPT setting had higher correlations with observed effects, compared to the revised forecasts from the Internet setting (t219.27= 2.24, p = 0.026).",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Change of accuracies from initial to revised forecasts (average squared errors)",
+      "measure_unit": null,
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "change in average squared error"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O5",
+      "estimate": "E15",
+      "estimand_id": "E15",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C4",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "They were then allowed to revise their estimates with the help of information through Internet searches but were not allowed to use AI chatbots.",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E15",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Change of accuracies from initial to revised forecasts (average squared errors)",
+      "measure_unit": null,
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "change in average squared error"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O5",
+      "estimate": "E15",
+      "estimand_id": "E15",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T3",
+      "vs_arm": "C4",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.11,
+      "p_reported": "0.11",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Rank sum test on reduction of error (difference in differences) — Primary difference-in-differences test reported in the text.",
+      "stats_quote": "differ significantly between the settings (rank sum tests on reduction of error: W = 5432, p = 0.11",
+      "stats_page": 6,
+      "effect_quote": "differ significantly between the settings (rank sum tests on reduction of error: W = 5432, p = 0.11",
+      "effect_page": 6,
+      "estimate_id": "E15",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "differ significantly between the settings (rank sum tests on reduction of error: W = 5432, p = 0.11",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Change of accuracies from initial to revised forecasts (correlations)",
+      "measure_unit": null,
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "change in correlation"
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O6",
+      "estimate": "E16",
+      "estimand_id": "E16",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C4",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "They were then allowed to revise their estimates with the help of information through Internet searches but were not allowed to use AI chatbots.",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E16",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Change of accuracies from initial to revised forecasts (correlations)",
+      "measure_unit": null,
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "change in correlation"
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O6",
+      "estimate": "E16",
+      "estimand_id": "E16",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T3",
+      "vs_arm": "C4",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.72,
+      "p_reported": "0.72",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: t-test for increases in correlation (difference in differences) — Primary difference-in-differences test reported in the text.",
+      "stats_quote": "t-tests for increases in correlation: t207.37= 0.35, p = 0.72",
+      "stats_page": 6,
+      "effect_quote": "t-tests for increases in correlation: t207.37= 0.35, p = 0.72",
+      "effect_page": 6,
+      "estimate_id": "E16",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "t-tests for increases in correlation: t207.37= 0.35, p = 0.72",
+        6
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "quotes": [
+  {
+   "path": "study.scale",
+   "quote": "investigate whether LLMs [ 23] can help generate accurate forecasts for the outcomes of a complex experiment from the behavioural sciences.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.research_design",
+   "quote": "participants attended in-person and were randomized into one of the following two experimental conditions.",
+   "page": 3,
+   "check": "near_page"
+  },
+  {
+   "path": "study.identification_strategy",
+   "quote": "participants attended in-person and were randomized into one of the following two experimental conditions.",
+   "page": 3,
+   "check": "near_page"
+  },
+  {
+   "path": "study.experimental_design",
+   "quote": "provided an initial unaided set of forecasts for the 24 effects. They were then provided access to a GPT-4 powered chatbot and allowed to revise their estimates.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.unit_of_analysis",
+   "quote": "distribution of the individual accuracies of the initial forecasts.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "study.data_source",
+   "quote": "The human/AI collaborative forecasting experiments were conducted at the University of Auckland",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "study.period_start_year",
+   "quote": "human/AI collaborative forecasting experiments were conducted at the University of Auckland from 26 Sep to 18 Oct 2023.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "study.period_end_year",
+   "quote": "human/AI collaborative forecasting experiments were conducted at the University of Auckland from 26 Sep to 18 Oct 2023.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "study.sample_size",
+   "quote": "Of the remaining 223 participants, 116 were in the ChatGPT setting, and 107 in the Internet setting.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "study.preregistered",
+   "quote": "Study 2 was preregistered with a detailed pre-analysis plan",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.preregistration_id",
+   "quote": "The analysis of the data from the human/AI collaborative forecasting study was pre-registered on OSF (osf.io/g5zcx)",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "study.incentivized",
+   "quote": "Participants received a fixed payment of NZD 20 for participating in the experiment; one in four participants was randomly selected to receive a bonus",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic",
+   "quote": "investigated whether LLMs [ 23] can help generate accurate forecasts for the outcomes of a complex experiment",
+   "page": 2,
+   "check": "near_page"
+  },
+  {
+   "path": "study.focus_dimension",
+   "quote": "whether human–AI collaboration can improve human forecasts",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_label",
+   "quote": "generate accurate predictions for the effects from studies in the social and behavioural sciences.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].soc_major_group",
+   "quote": "generate accurate predictions for the effects from studies in the social and behavioural sciences.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_structure",
+   "quote": "The difference in these ratings between ‘anger condition’ and ‘no-anger condition’... defined the 24 effect sizes",
+   "page": 2,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].task_embodiment",
+   "quote": "using the OpenAI chatbot user interface",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].knowledge_education",
+   "quote": "understandings of real-world phenomena, providing foundations for applying scientific knowledge to real-world problems.",
+   "page": 2,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[0].goal_path_specification",
+   "quote": "The difference in these ratings between ‘anger condition’ and ‘no-anger condition’ for the four combinations of target gender × participant gender defined the 24 effect sizes that are the focus of this forecasting study.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].interdependence",
+   "quote": "The chatbot returned 24 values along with some commentary",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].resources_context",
+   "quote": "the wealth of encyclopaedic information accessible through LLMs and humans’ personal experiences with social systems and human behaviour.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].control_type",
+   "quote": "Forecasts from a cohort of researchers (see (Tierney W, unpublished data)) are shown for comparison.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population",
+   "quote": "forecasts were elicited from a cohort of researchers",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population_type",
+   "quote": "cohort of researchers ( n = 119) through an incentivized survey",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_expertise",
+   "quote": "researchers with domain expertise",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_representativeness",
+   "quote": "cohort of researchers",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].countries",
+   "quote": "cohort of researchers",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].n_arm",
+   "quote": "researcher cohort (n = 119)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].arm_description",
+   "quote": "Forecasts from a cohort of researchers (see (Tierney W, unpublished data)) are shown for comparison.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_role",
+   "quote": "cohort of researchers",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].control_type",
+   "quote": "For study 1, we generated ensembles of 50 effect size forecasts with GPT-3.5 (model gpt-3.5-turbo-0613)",
+   "page": 3,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population",
+   "quote": "generated ensembles of 50 effect size forecasts with GPT-3.5",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population_type",
+   "quote": "generate ensembles of 50 effect size forecasts with GPT-3.5 (model gpt-3.5-turbo-0613) and GPT-4 (model gpt-4-0613)",
+   "page": 3,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_expertise",
+   "quote": "generated ensembles of 50 effect size forecasts with GPT-3.5",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_representativeness",
+   "quote": "generated ensembles of 50 effect size forecasts with GPT-3.5",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].countries",
+   "quote": "generated ensembles of 50 effect size forecasts with GPT-3.5",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].n_arm",
+   "quote": "GPT-3.5 (43 valid runs)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].arm_description",
+   "quote": "For study 1, we generated ensembles of 50 effect size forecasts with GPT-3.5 (model gpt-3.5-turbo-0613)",
+   "page": 3,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_model",
+   "quote": "GPT-3.5 (model gpt-3.5-turbo-0613)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_role",
+   "quote": "as stand-alone forecasting tools",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_use_required",
+   "quote": "submitted the prompt 50 times to each of the two models",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].is_agentic",
+   "quote": "as stand-alone forecasting tools",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_measure",
+   "quote": "submitted the prompt 50 times to each of the two models",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].control_type",
+   "quote": "and GPT-4 (model gpt-4-0613) under default parameter settings as stand-alone tools.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population",
+   "quote": "generated ensembles of 50 effect size forecasts with... GPT-4",
+   "page": 3,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population_type",
+   "quote": "generate ensembles of 50 effect size forecasts with GPT-3.5 (model gpt-3.5-turbo-0613) and GPT-4 (model gpt-4-0613)",
+   "page": 3,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_expertise",
+   "quote": "generated ensembles of 50 effect size forecasts with... GPT-4",
+   "page": 3,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_representativeness",
+   "quote": "generated ensembles of 50 effect size forecasts with... GPT-4",
+   "page": 3,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[0].arms[2].countries",
+   "quote": "generated ensembles of 50 effect size forecasts with... GPT-4",
+   "page": 3,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[0].arms[2].n_arm",
+   "quote": "GPT-4 (50 runs)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].arm_description",
+   "quote": "and GPT-4 (model gpt-4-0613) under default parameter settings as stand-alone tools.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_model",
+   "quote": "GPT-4 (model gpt-4-0613)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_role",
+   "quote": "as stand-alone forecasting tools",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_use_required",
+   "quote": "submitted the prompt 50 times to each of the two models",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].is_agentic",
+   "quote": "as stand-alone forecasting tools",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_measure",
+   "quote": "submitted the prompt 50 times to each of the two models",
+   "page": 8,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].task_label",
+   "quote": "generate accurate predictions for the effects from studies in the social and behavioural sciences.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].soc_major_group",
+   "quote": "generate accurate predictions for the effects from studies in the social and behavioural sciences.",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].task_structure",
+   "quote": "The difference in these ratings between ‘anger condition’ and ‘no-anger condition’... defined the 24 effect sizes",
+   "page": 2,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].task_embodiment",
+   "quote": "The survey to enter the initial and revised predictions was implemented in Qualtrics",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].knowledge_education",
+   "quote": "understandings of real-world phenomena, providing foundations for applying scientific knowledge to real-world problems.",
+   "page": 2,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[1].goal_path_specification",
+   "quote": "The difference in these ratings between ‘anger condition’ and ‘no-anger condition’... defined the 24 effect sizes that are the focus of this forecasting study.",
+   "page": 2,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].interdependence",
+   "quote": "provided an initial unaided set of forecasts for the 24 effects. They were then provided access to a GPT-4 powered chatbot and allowed to revise their estimates.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].resources_context",
+   "quote": "allowed to revise their estimates with the help of information through Internet searches",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].control_type",
+   "quote": "In the ‘ChatGPT setting’, participants provided an initial unaided set of forecasts for the 24 effects.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_population",
+   "quote": "participants from a university subject pool",
+   "page": 5,
+   "check": "other_page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_population_type",
+   "quote": "participants from a university subject pool... consists largely of undergraduate and postgraduate students.",
+   "page": 9,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_expertise",
+   "quote": "laypeople can improve the quality of their individual forecasts of scientific results",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_representativeness",
+   "quote": "participants from a university subject pool",
+   "page": 5,
+   "check": "other_page"
+  },
+  {
+   "path": "tasks[1].arms[0].countries",
+   "quote": "conducted at the University of Auckland",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].n_arm",
+   "quote": "Of the remaining 223 participants, 116 were in the ChatGPT setting",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].arm_description",
+   "quote": "In the ‘ChatGPT setting’, participants provided an initial unaided set of forecasts for the 24 effects.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].ai_role",
+   "quote": "provided an initial unaided set of forecasts",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].control_type",
+   "quote": "They were then provided access to a GPT-4 powered chatbot and allowed to revise their estimates.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_population",
+   "quote": "participants from a university subject pool",
+   "page": 5,
+   "check": "other_page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_population_type",
+   "quote": "participants from a university subject pool... consists largely of undergraduate and postgraduate students.",
+   "page": 9,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_expertise",
+   "quote": "laypeople can improve the quality of their individual forecasts of scientific results",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_representativeness",
+   "quote": "participants from a university subject pool",
+   "page": 5,
+   "check": "other_page"
+  },
+  {
+   "path": "tasks[1].arms[1].countries",
+   "quote": "conducted at the University of Auckland",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].n_arm",
+   "quote": "Of the remaining 223 participants, 116 were in the ChatGPT setting",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].arm_description",
+   "quote": "They were then provided access to a GPT-4 powered chatbot and allowed to revise their estimates.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_model",
+   "quote": "GPT-4 powered chatbot",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_role",
+   "quote": "faced no constraints in how they queried the language model.",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_use_required",
+   "quote": "could use a GPT-4 powered chatbot to revise their predictions.",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].is_agentic",
+   "quote": "faced no constraints in how they queried the language model.",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_measure",
+   "quote": "could use a GPT-4 powered chatbot to revise their predictions.",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[2].control_type",
+   "quote": "In the ‘Internet setting’, participants also provided an initial unaided set of forecasts for the 24 effects.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[2].sample_population",
+   "quote": "participants from a university subject pool",
+   "page": 5,
+   "check": "other_page"
+  },
+  {
+   "path": "tasks[1].arms[2].sample_population_type",
+   "quote": "participants from a university subject pool... consists largely of undergraduate and postgraduate students.",
+   "page": 9,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].arms[2].sample_expertise",
+   "quote": "laypeople can improve the quality of their individual forecasts of scientific results",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[2].sample_representativeness",
+   "quote": "participants from a university subject pool",
+   "page": 5,
+   "check": "other_page"
+  },
+  {
+   "path": "tasks[1].arms[2].countries",
+   "quote": "conducted at the University of Auckland",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[2].n_arm",
+   "quote": "and 107 in the Internet setting.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[2].arm_description",
+   "quote": "In the ‘Internet setting’, participants also provided an initial unaided set of forecasts for the 24 effects.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[2].ai_role",
+   "quote": "provided an initial unaided set of forecasts",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[3].control_type",
+   "quote": "They were then allowed to revise their estimates with the help of information through Internet searches but were not allowed to use AI chatbots.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[3].sample_population",
+   "quote": "participants from a university subject pool",
+   "page": 5,
+   "check": "other_page"
+  },
+  {
+   "path": "tasks[1].arms[3].sample_population_type",
+   "quote": "participants from a university subject pool... consists largely of undergraduate and postgraduate students.",
+   "page": 9,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].arms[3].sample_expertise",
+   "quote": "laypeople can improve the quality of their individual forecasts of scientific results",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[3].sample_representativeness",
+   "quote": "participants from a university subject pool",
+   "page": 5,
+   "check": "other_page"
+  },
+  {
+   "path": "tasks[1].arms[3].countries",
+   "quote": "conducted at the University of Auckland",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[3].n_arm",
+   "quote": "and 107 in the Internet setting.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[3].arm_description",
+   "quote": "They were then allowed to revise their estimates with the help of information through Internet searches but were not allowed to use AI chatbots.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[3].ai_role",
+   "quote": "were not allowed to use AI chatbots.",
+   "page": 9,
+   "check": "elsewhere"
+  },
+  {
+   "path": "tasks[0].results[0].stats",
+   "quote": "researcher cohort (n = 119) | 0.02 | 3.33 | 0.09 | 0.22",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[1].stats",
+   "quote": "GPT-3.5 (43 valid runs) | 0.08 | 0.71 | 0.19 | 0.22 | Thus, for both metrics, the accuracy was lower compared to the forecasts made by researchers with domain expertise (average squared errors: Wilcoxon rank-sum test, p < 0.001",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[1].effect",
+   "quote": "GPT-3.5 (43 valid runs) | 0.08 | 0.71 | 0.19 | 0.22 | Thus, for both metrics, the accuracy was lower compared to the forecasts made by researchers with domain expertise (average squared errors: Wilcoxon rank-sum test, p < 0.001",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[2].stats",
+   "quote": "researcher cohort (n = 119) | -0.24 | 0.95 | 0.67 | 0.61",
+   "page": 4,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[3].stats",
+   "quote": "GPT-3.5 (43 valid runs) | -0.36 | 0.45 | 0.02 | 0.03 | ...correlation coefficients: two-sample t-test, p < 0.001; see also table 1...",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[3].effect",
+   "quote": "GPT-3.5 (43 valid runs) | -0.36 | 0.45 | 0.02 | 0.03 | ...correlation coefficients: two-sample t-test, p < 0.001; see also table 1...",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[4].stats",
+   "quote": "GPT-4 (50 runs) | 0.03 | 0.39 | 0.09 | 0.11 | ...not statistically significantly different from the forecasts from the researcher cohort (Wilcoxon rank-sum test, p = 0.822; for details see §4 and the electronic supplementary material, table ST4).",
+   "page": 4,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[4].effect",
+   "quote": "GPT-4 (50 runs) | 0.03 | 0.39 | 0.09 | 0.11 | ...not statistically significantly different from the forecasts from the researcher cohort (Wilcoxon rank-sum test, p = 0.822; for details see §4 and the electronic supplementary material, table ST4).",
+   "page": 4,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].results[5].stats",
+   "quote": "GPT-4 (50 runs) | 0.45 | 0.91 | 0.79 | 0.75",
+   "page": 4,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[5].effect",
+   "quote": "GPT-4 (50 runs) | 0.45 | 0.91 | 0.79 | 0.75",
+   "page": 4,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[6].stats",
+   "quote": "GPT-3.5 (43 valid runs) | 0.08 | 0.71 | 0.19 | 0.22",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[7].stats",
+   "quote": "GPT-4 (50 runs) | 0.03 | 0.39 | 0.09 | 0.11 | The average squared errors of the individual forecasts... had a median of 0.09, which is smaller compared to the output from GPT-3.5 (Wilcoxon rank-sum test, p < 0.001...",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[7].effect",
+   "quote": "GPT-4 (50 runs) | 0.03 | 0.39 | 0.09 | 0.11 | The average squared errors of the individual forecasts... had a median of 0.09, which is smaller compared to the output from GPT-3.5 (Wilcoxon rank-sum test, p < 0.001...",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[8].stats",
+   "quote": "GPT-3.5 (43 valid runs) | -0.36 | 0.45 | 0.02 | 0.03",
+   "page": 4,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[9].stats",
+   "quote": "GPT-4 (50 runs) | 0.45 | 0.91 | 0.79 | 0.75 | They were statistically significantly larger when compared to GPT-3.5 (two-sample t-test, p < 0.001...",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[9].effect",
+   "quote": "GPT-4 (50 runs) | 0.45 | 0.91 | 0.79 | 0.75 | They were statistically significantly larger when compared to GPT-3.5 (two-sample t-test, p < 0.001...",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[10].stats",
+   "quote": "researcher cohort | 0.02 | 0.01 .. 0.04",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[11].stats",
+   "quote": "GPT-3.5 | 0.1 | 0.06 .. 0.15",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[11].effect",
+   "quote": "GPT-3.5 | 0.1 | 0.06 .. 0.15",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[12].stats",
+   "quote": "researcher cohort | 0.87 | 0.71 .. 0.94",
+   "page": 4,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[13].stats",
+   "quote": "GPT-3.5 | 0.07 | -0.35 .. 0.46",
+   "page": 4,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[13].effect",
+   "quote": "GPT-3.5 | 0.07 | -0.35 .. 0.46",
+   "page": 4,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[14].stats",
+   "quote": "GPT-4 | 0.03 | 0.01 .. 0.04",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[14].effect",
+   "quote": "GPT-4 | 0.03 | 0.01 .. 0.04",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[15].stats",
+   "quote": "GPT-4 | 0.89 | 0.76 .. 0.95",
+   "page": 4,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[0].results[15].effect",
+   "quote": "GPT-4 | 0.89 | 0.76 .. 0.95",
+   "page": 4,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[1].results[0].stats",
+   "quote": "hybrid setting— GPT, initial ( n = 107) | 0.05 | 4.11 | 0.27 | 0.42",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[1].stats",
+   "quote": "hybrid setting— GPT, revised ( n = 107) | 0.03 | 4.88 | 0.23 | 0.35 | The decrease is statistically significant (Wilcoxon signed rank test, V = 3670, p = 0.0046).",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[1].effect",
+   "quote": "hybrid setting— GPT, revised ( n = 107) | 0.03 | 4.88 | 0.23 | 0.35 | The decrease is statistically significant (Wilcoxon signed rank test, V = 3670, p = 0.0046).",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[2].stats",
+   "quote": "hybrid setting— GPT, initial ( n = 107) | -0.29 | 0.92 | 0.49 | 0.43",
+   "page": 4,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[1].results[3].stats",
+   "quote": "hybrid setting— GPT, revised ( n = 107) | -0.3 | 0.95 | 0.59 | 0.48 | Furthermore, in the ChatGPT setting, the participants’ correlations between forecasted and observed effects increased after revisions (mean 0.43 for initial vs 0.48 for revised forecasts), with suggestive evidence for the increase ( t115 = −2.43, p = 0.017).",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[3].effect",
+   "quote": "hybrid setting— GPT, revised ( n = 107) | -0.3 | 0.95 | 0.59 | 0.48 | Furthermore, in the ChatGPT setting, the participants’ correlations between forecasted and observed effects increased after revisions (mean 0.43 for initial vs 0.48 for revised forecasts), with suggestive evidence for the increase ( t115 = −2.43, p = 0.017).",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[4].stats",
+   "quote": "hybrid setting— Internet, revised ( n = 116) | 0.08 | 4.92 | 0.28 | 0.48",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[5].stats",
+   "quote": "hybrid setting— GPT, revised ( n = 107) | 0.03 | 4.88 | 0.23 | 0.35 | Comparing across the settings, we find suggestive evidence that revised forecasts from the ChatGPT setting had smaller average squared errors than the revised forecasts from the Internet setting ( W = 4874, p = 0.006).",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[5].effect",
+   "quote": "hybrid setting— GPT, revised ( n = 107) | 0.03 | 4.88 | 0.23 | 0.35 | Comparing across the settings, we find suggestive evidence that revised forecasts from the ChatGPT setting had smaller average squared errors than the revised forecasts from the Internet setting ( W = 4874, p = 0.006).",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[6].stats",
+   "quote": "hybrid setting— Internet, revised ( n = 116) | -0.58 | 0.92 | 0.41 | 0.37",
+   "page": 4,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[1].results[7].stats",
+   "quote": "hybrid setting— GPT, revised ( n = 107) | -0.3 | 0.95 | 0.59 | 0.48 | Similarly, we find suggestive evidence that the revised forecasts from the ChatGPT setting had higher correlations with observed effects, compared to the revised forecasts from the Internet setting (t219.27= 2.24, p = 0.026).",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[7].effect",
+   "quote": "hybrid setting— GPT, revised ( n = 107) | -0.3 | 0.95 | 0.59 | 0.48 | Similarly, we find suggestive evidence that the revised forecasts from the ChatGPT setting had higher correlations with observed effects, compared to the revised forecasts from the Internet setting (t219.27= 2.24, p = 0.026).",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[8].stats",
+   "quote": "They were then allowed to revise their estimates with the help of information through Internet searches but were not allowed to use AI chatbots.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[9].stats",
+   "quote": "differ significantly between the settings (rank sum tests on reduction of error: W = 5432, p = 0.11",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[9].effect",
+   "quote": "differ significantly between the settings (rank sum tests on reduction of error: W = 5432, p = 0.11",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[10].stats",
+   "quote": "They were then allowed to revise their estimates with the help of information through Internet searches but were not allowed to use AI chatbots.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[11].stats",
+   "quote": "t-tests for increases in correlation: t207.37= 0.35, p = 0.72",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[11].effect",
+   "quote": "t-tests for increases in correlation: t207.37= 0.35, p = 0.72",
+   "page": 6,
+   "check": "page"
+  }
+ ],
+ "issues": [
+  {
+   "path": "tasks[0].results[4].stats",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 4): \"GPT-4 (50 runs) | 0.03 | 0.39 | 0.09 | 0.11 | ...not statistically significantly different from the forecasts from the r\""
+  },
+  {
+   "path": "tasks[0].results[4].effect",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 4): \"GPT-4 (50 runs) | 0.03 | 0.39 | 0.09 | 0.11 | ...not statistically significantly different from the forecasts from the r\""
+  },
+  {
+   "path": "tasks[1].results[4]",
+   "code": "n_exceeds_arm",
+   "severity": "warn",
+   "message": "n 116 exceeds the arm's n_arm 107"
+  },
+  {
+   "path": "tasks[1].results[6]",
+   "code": "n_exceeds_arm",
+   "severity": "warn",
+   "message": "n 116 exceeds the arm's n_arm 107"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.61 is not in the cited row “GPT-3.5 (43 valid runs)” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E3]",
+   "code": "number_not_in_source_row",
+   "message": "p_value = 0.822 is not in the cited row “GPT-4 (50 runs)” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E3]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.22 is not in the cited row “GPT-4 (50 runs)” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E4]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.61 is not in the cited row “GPT-4 (50 runs)” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E5]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.22 is not in the cited row “GPT-4 (50 runs)” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E7]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.02 is not in the cited row “GPT-3.5” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E8]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.87 is not in the cited row “GPT-3.5” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E9]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.02 is not in the cited row “GPT-4” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E10]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.87 is not in the cited row “GPT-4” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E11]",
+   "code": "number_not_in_source_row",
+   "message": "p_value = 0.0046 is not in the cited row “hybrid setting— GPT, revised ( n = 107)” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E11]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.42 is not in the cited row “hybrid setting— GPT, revised ( n = 107)” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E12]",
+   "code": "number_not_in_source_row",
+   "message": "p_value = 0.017 is not in the cited row “hybrid setting— GPT, revised ( n = 107)” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E12]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.43 is not in the cited row “hybrid setting— GPT, revised ( n = 107)” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E13]",
+   "code": "number_not_in_source_row",
+   "message": "p_value = 0.006 is not in the cited row “hybrid setting— GPT, revised ( n = 107)” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E14]",
+   "code": "number_not_in_source_row",
+   "message": "p_value = 0.026 is not in the cited row “hybrid setting— GPT, revised ( n = 107)” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E14]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 0.37 is not in the cited row “hybrid setting— GPT, revised ( n = 107)” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].rows[0]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “researcher cohort (n = 119)” of Table 1 (a) individual forecasts average squared errors correlations with observed effects carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].rows[3]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “hybrid setting— GPT, initial ( n = 107)” of Table 1 (a) individual forecasts average squared errors correlations with observed effects carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 1].panels[0].rows[5]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “hybrid setting— Internet, initial ( n = 116)” of Table 1 (a) individual forecasts average squared errors correlations with observed effects carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 1].panels[0].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “hybrid setting— Internet, revised ( n = 116)” of Table 1 (a) individual forecasts average squared errors correlations with observed effects carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “min” of Table 1 (a) individual forecasts average squared errors correlations with observed effects is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].header[2]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “max” of Table 1 (a) individual forecasts average squared errors correlations with observed effects is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].header[3]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “median” of Table 1 (a) individual forecasts average squared errors correlations with observed effects is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].header[5]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “min” of Table 1 (a) individual forecasts average squared errors correlations with observed effects is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].header[6]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “max” of Table 1 (a) individual forecasts average squared errors correlations with observed effects is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].header[7]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “median” of Table 1 (a) individual forecasts average squared errors correlations with observed effects is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].header[8]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “mean” of Table 1 (a) individual forecasts average squared errors correlations with observed effects is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[1].rows[0]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “researcher cohort” of Table 1 (b) aggregated forecasts average squared error correlation with observed effects carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[1].rows[3]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “hybrid setting— GPT, initial” of Table 1 (b) aggregated forecasts average squared error correlation with observed effects carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[1].rows[4]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “hybrid setting— GPT, revised” of Table 1 (b) aggregated forecasts average squared error correlation with observed effects carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 1].panels[1].rows[5]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “hybrid setting— Internet, initial” of Table 1 (b) aggregated forecasts average squared error correlation with observed effects carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 1].panels[1].rows[6]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “hybrid setting— Internet, revised” of Table 1 (b) aggregated forecasts average squared error correlation with observed effects carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[1].header[3]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “estimate” of Table 1 (b) aggregated forecasts average squared error correlation with observed effects is never cited although the panel is in use"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C2 on O5"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C2 on O6"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C3 on O5"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C3 on O2"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C3 on O1"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T2]",
+   "code": "grid_gap",
+   "message": "task T2: no estimand for T3 vs C3 on O6"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E1]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 1, row 1, column 4): E1, E2"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E3]",
+   "code": "duplicate_source_cell",
+   "message": "4 estimates cite the same cell (Table 1, row 2, column 4): E3, E4, E5, E6"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E7]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 1, row 1, column 1): E7, E8"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E9]",
+   "code": "duplicate_source_cell",
+   "message": "2 estimates cite the same cell (Table 1, row 2, column 1): E9, E10"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E11]",
+   "code": "duplicate_source_cell",
+   "message": "4 estimates cite the same cell (Table 1, row 4, column 4): E11, E12, E13, E14"
+  }
+ ]
+}

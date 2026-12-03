@@ -1,0 +1,637 @@
+{
+ "record_id": "ndaf49980ed7",
+ "title": "RAG-Based Code Intelligence for Real-Time Fault Diagnosis in Enterprise Systems",
+ "status": "done",
+ "at": "2026-12-03 16:04",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 8013,
+  "output_tokens": 396,
+  "thinking_tokens": 2763
+ },
+ "cost": 0.053934,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   20,
+   36
+  ],
+  "text": "—In large-scale enterprise software systems, identifying performance issues and application faults remains a time-consuming task, often relying on manual analysis of logs, code, and telemetry. This paper presents a novel RAG-based Code Intelligence Framework that integrates large language models (LLMs) with Retrieval-Augmented Generation (RAG) to automate and contextualize fault diagnosis in real time. By combining static code analysis, dynamic logs, and performance test data with a vectorized document store, the framework retrieves relevant artifacts and generates natural language explanations for detected anomalies. The approach is validated using three comprehensive case studies across FinTech, HealthTech, and e-commerce domains, along with controlled experiments on synthetic enterprise data. Experimental results show a 62% reduction in mean time to resolution (MTTR), 89% diagnostic accuracy, and significantly increased developer trust through explainable root cause suggestions."
+ },
+ "intro": {
+  "lines": [
+   37,
+   291
+  ],
+  "pages": [
+   1,
+   4
+  ],
+  "how": "heading: VI. EVALUATION ANDRESULTS",
+  "chars": 13553
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "—In large-scale enterprise software systems, identifying performance issues and application faults remains a time-consuming task, often relying on manual analysis of logs, code, and telemetry.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "This paper presents a novel RAG-based Code Intelligence Framework that integrates large language models (LLMs) with Retrieval-Augmented Generation (RAG) to automate and contextualize fault diagnosis in real time.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "By combining static code analysis, dynamic logs, and performance test data with a vectorized document store, the framework retrieves relevant artifacts and generates natural language explanations for detected anomalies.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "The approach is validated using three comprehensive case studies across FinTech, HealthTech, and e-commerce domains, along with controlled experiments on synthetic enterprise data.",
+   "kind": "method",
+   "numbers": [
+    "three"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "Experimental results show a 62% reduction in mean time to resolution (MTTR), 89% diagnostic accuracy, and significantly increased developer trust through explainable root cause suggestions.",
+   "kind": "result",
+   "numbers": [
+    "62%",
+    "89%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I12",
+     "page": 1,
+     "text": "The key contributions of this work include: (1) a novel RAG-based architecture for contextual fault diagnosis in enterprise systems, (2) a prototype implementation using LangChain and FAISS with comprehensive evaluation metrics, and (3) a benchmarked case study demonstrating significant improvements in mean time to resolution and developer satisfaction."
+    }
+   ],
+   "intro_has_number": true,
+   "note": "The introduction restates these findings qualitatively without mentioning the exact 62% and 89% figures.",
+   "estimate_ids": [
+    "E1_1",
+    "E2_1",
+    "E3_1"
+   ],
+   "coverage": "exact",
+   "why": "62% MTTR reduction is matched in E1_1 and 89% diagnostic accuracy in E2_1; E3_1 supports the significant increase in developer trust.",
+   "number_checks": [
+    {
+     "number": "62%",
+     "value": 62.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E1_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "89%",
+     "value": 89.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E2_1",
+     "field": "mean_treat"
+    },
+    {
+     "number": "1",
+     "value": 1.0,
+     "from": "I12",
+     "found": "rounded",
+     "in": "E1_1",
+     "field": "sd_treat"
+    },
+    {
+     "number": "2",
+     "value": 2.0,
+     "from": "I12",
+     "found": "rounded",
+     "in": "E1_1",
+     "field": "sd_ref"
+    },
+    {
+     "number": "3",
+     "value": 3.0,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "4/5",
+   "flag": null
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "Index Terms—fault diagnosis, code intelligence, retrievalaugmented generation, enterprise systems, performance debugging I. INTRODUCTION Modern enterprise software systems, particularly those in FinTech and HealthTech domains, present increasingly complex debugging challenges."
+  },
+  {
+   "id": "I2",
+   "page": 1,
+   "text": "These systems often comprise hundreds of microservices, generating massive volumes of logs, traces, and performance metrics that overwhelm traditional debugging approaches."
+  },
+  {
+   "id": "I3",
+   "page": 1,
+   "text": "When critical failures occur, development teams face the daunting task of correlating disparate data sources application logs, stack traces, code repositories, and performance test results to identify root causes."
+  },
+  {
+   "id": "I4",
+   "page": 1,
+   "text": "The traditional approach to fault diagnosis relies heavily on manual analysis, where experienced engineers sift through log files, examine code patterns, and correlate performance metrics with recent changes."
+  },
+  {
+   "id": "I5",
+   "page": 1,
+   "text": "This process is not only timeintensive but also prone to human error, especially when dealing with intermittent issues or complex system interactions."
+  },
+  {
+   "id": "I6",
+   "page": 1,
+   "text": "Furthermore, the lack of much needed information required for effective debugging among senior team members, create bottlenecks during critical incident response."
+  },
+  {
+   "id": "I7",
+   "page": 1,
+   "text": "Recent advances in large language models (LLMs) and retrieval-augmented generation (RAG) present promising opportunities to revolutionize fault diagnosis in enterprise environments."
+  },
+  {
+   "id": "I8",
+   "page": 1,
+   "text": "Unlike traditional rule-based systems, LLMs can understand natural language descriptions of problems, reason about code semantics, and generate human-readable explanations."
+  },
+  {
+   "id": "I9",
+   "page": 1,
+   "text": "However, their effectiveness is limited by context windows and the need for domain-specific knowledge that may not be present in their training data."
+  },
+  {
+   "id": "I10",
+   "page": 1,
+   "text": "This paper addresses these limitations by proposing a RAGbased Code Intelligence Framework that combines the reasoning capabilities of LLMs with contextual retrieval from enterprise-specific knowledge bases."
+  },
+  {
+   "id": "I11",
+   "page": 1,
+   "text": "The approach integrates static code analysis, dynamic runtime logs, and performance test data into a unified vector store, enabling real-time fault diagnosis with explainable recommendations."
+  },
+  {
+   "id": "I12",
+   "page": 1,
+   "text": "The key contributions of this work include: (1) a novel RAG-based architecture for contextual fault diagnosis in enterprise systems, (2) a prototype implementation using LangChain and FAISS with comprehensive evaluation metrics, and (3) a benchmarked case study demonstrating significant improvements in mean time to resolution and developer satisfaction."
+  },
+  {
+   "id": "I13",
+   "page": 1,
+   "text": "RELATEDWORK Automated fault diagnosis in enterprise systems has evolved across three primary research directions that intersect with our approach."
+  },
+  {
+   "id": "I14",
+   "page": 1,
+   "text": "A. AI-Driven Code Analysis and Debugging Traditional debugging approaches rely on static analysis techniques."
+  },
+  {
+   "id": "I15",
+   "page": 1,
+   "text": "Early work by Raychev et al. [1] demonstrated probabilistic models for predicting program properties from code repositories, while CodeT5 [3] introduced transformerbased models for code understanding."
+  },
+  {
+   "id": "I16",
+   "page": 1,
+   "text": "GitHub Copilot [2] extended these ideas to development assistance, though primarily for code generation rather than fault diagnosis."
+  },
+  {
+   "id": "I17",
+   "page": 1,
+   "text": "2025 Cyber Awareness and Research Symposium (CARS) | 979-8-3315-9628-6/25/$31.00 ©2025 IEEE | DOI: 10.1109/CARS67163.2025.11337620"
+  },
+  {
+   "id": "I18",
+   "page": 2,
+   "text": "Recent advances have emphasized semantic understanding."
+  },
+  {
+   "id": "I19",
+   "page": 2,
+   "text": "Tree-sitter [14] provides syntax-aware parsing that maintains code structure during analysis, while specialized models like CodeBERT show improved performance on code understanding tasks."
+  },
+  {
+   "id": "I20",
+   "page": 2,
+   "text": "However, these approaches focus on developmenttime assistance and struggle with runtime fault diagnosis in complex distributed systems."
+  },
+  {
+   "id": "I21",
+   "page": 2,
+   "text": "Related work analysis B. AIOps and Enterprise Monitoring Application Performance Monitoring (APM) tools like New Relic, Datadog, and AppDynamics [4] excel at telemetry collection but require manual correlation for root cause analysis."
+  },
+  {
+   "id": "I22",
+   "page": 2,
+   "text": "Recent AIOps platforms attempt automation through pattern recognition."
+  },
+  {
+   "id": "I23",
+   "page": 2,
+   "text": "Kumar et al. [16] surveyed machine learning techniques for log analysis, while Chen et al. [20] explored graph neural networks for microservice anomaly detection."
+  },
+  {
+   "id": "I24",
+   "page": 2,
+   "text": "Industrial deployments have shown mixed results."
+  },
+  {
+   "id": "I25",
+   "page": 2,
+   "text": "Microsoft’s approaches combine log analysis with repository mining, achieving 76% accuracy in automated diagnosis."
+  },
+  {
+   "id": "I26",
+   "page": 2,
+   "text": "However, these systems struggle with the semantic gap between symptoms and code-level root causes, particularly in novel failure scenarios."
+  },
+  {
+   "id": "I27",
+   "page": 2,
+   "text": "C. RAG Applications in Software Engineering Retrieval-Augmented Generation [6] enables combining language models with external knowledge sources."
+  },
+  {
+   "id": "I28",
+   "page": 2,
+   "text": "LangChain [7] and similar frameworks have enabled practical RAG applications, while vector databases like FAISS [9] provide efficient similarity search capabilities."
+  },
+  {
+   "id": "I29",
+   "page": 2,
+   "text": "Software engineering applications have emerged recently."
+  },
+  {
+   "id": "I30",
+   "page": 2,
+   "text": "Zhang et al. [17] investigated context-aware code understanding with LLMs, while Rodriguez et al. [18] evaluated vector databases for code search."
+  },
+  {
+   "id": "I31",
+   "page": 2,
+   "text": "Industrial applications include Meta’s CodeCompose for debugging assistance and Microsoft’s IntelliCode for AI-powered recommendations."
+  },
+  {
+   "id": "I32",
+   "page": 2,
+   "text": "Industrial RAG applications for fault diagnosis remain limited."
+  },
+  {
+   "id": "I33",
+   "page": 2,
+   "text": "Recent work in manufacturing achieved 85% fault classification accuracy, while telecommunications applications reported 78% reduction in resolution time."
+  },
+  {
+   "id": "I34",
+   "page": 2,
+   "text": "However, these approaches target specific domains and lack comprehensive integration of code analysis, runtime logs, and performance metrics required for general enterprise software systems."
+  },
+  {
+   "id": "I35",
+   "page": 2,
+   "text": "D. Research Gaps Existing approaches face critical limitations: (1) Most AI debugging tools focus on static analysis without runtime context, (2) APM tools provide rich telemetry but lack semantic understanding for automated insights, (3) RAG applications in software engineering primarily target development rather than production fault diagnosis, and (4) Industrial RAG systems remain domain-specific with limited enterprise scalability."
+  },
+  {
+   "id": "I36",
+   "page": 2,
+   "text": "Our framework addresses these gaps through unified integration of code analysis, runtime behavior, and performance metrics with explainable RAG-based diagnosis at enterprise scale."
+  },
+  {
+   "id": "I37",
+   "page": 2,
+   "text": "PROPOSEDFRAMEWORK The RAG-based Code Intelligence Framework consists of five core components designed to work synergistically for realtime fault diagnosis: Large Language Model Engine:We employ state-ofthe-art LLMs such as Mistral-7B or GPT-4 as the primary reasoning engine."
+  },
+  {
+   "id": "I38",
+   "page": 2,
+   "text": "The LLM is responsible for understanding fault descriptions, analyzing retrieved context, and generating human-readable explanations with actionable recommendations."
+  },
+  {
+   "id": "I39",
+   "page": 2,
+   "text": "Document Retriever:Built on FAISS or Weaviate, this component maintains a vectorized representation of the enterprise knowledge base."
+  },
+  {
+   "id": "I40",
+   "page": 2,
+   "text": "It indexes code snippets, historical logs, test results, bug reports, and documentation using dense embeddings generated by specialized code-understanding models."
+  },
+  {
+   "id": "I41",
+   "page": 2,
+   "text": "Input Pipeline:This component processes real-time data streams including API failure logs, distributed tracing information, performance test results, and exception traces."
+  },
+  {
+   "id": "I42",
+   "page": 2,
+   "text": "It normalizes diverse data formats and prepares them for similarity search and LLM consumption."
+  },
+  {
+   "id": "I43",
+   "page": 2,
+   "text": "RAG Chain:The core orchestration component that combines retrieval results with carefully crafted prompt templates."
+  },
+  {
+   "id": "I44",
+   "page": 2,
+   "text": "It implements a sophisticated ranking mechanism to select the most relevant context while staying within token limits, ensuring optimal LLM performance."
+  },
+  {
+   "id": "I45",
+   "page": 2,
+   "text": "Explainability Layer:This component enhances the raw LLM output with confidence scores, relevance indicators, and structured fix recommendations."
+  },
+  {
+   "id": "I46",
+   "page": 2,
+   "text": "It also maintains a feedback loop to continuously improve retrieval quality based on developer interactions."
+  },
+  {
+   "id": "I47",
+   "page": 2,
+   "text": "A. Workflow The fault diagnosis workflow follows a systematic six-step process: Step 1: Incident Detection- API failures, test failures, or performance anomalies trigger the diagnosis process through automated monitoring systems or manual developer queries."
+  },
+  {
+   "id": "I48",
+   "page": 3,
+   "text": "Work flow Architecture Step 2: Data Collection- The input pipeline aggregates relevant logs, traces, and contextual information from the incident timeframe, including recent code changes and deployment history."
+  },
+  {
+   "id": "I49",
+   "page": 3,
+   "text": "Step 3: Vector Search- The system performs similarity search across the indexed knowledge base to identify the most relevant code snippets, similar historical issues, and related documentation."
+  },
+  {
+   "id": "I50",
+   "page": 3,
+   "text": "Step 4: Context Ranking- Retrieved items are ranked based on relevance scores, recency, and similarity to the current fault pattern."
+  },
+  {
+   "id": "I51",
+   "page": 3,
+   "text": "The system selects the top-k most relevant pieces of context."
+  },
+  {
+   "id": "I52",
+   "page": 3,
+   "text": "Step 5: LLM Processing- The RAG chain constructs a comprehensive prompt including the fault description, ranked context, and specific questioning templates to guide the LLM’s reasoning process."
+  },
+  {
+   "id": "I53",
+   "page": 3,
+   "text": "Step 6: Output Generation- The system generates structured outputs including root cause analysis, confidence assessments, and prioritized fix recommendations, which are then presented through the developer console interface."
+  },
+  {
+   "id": "I54",
+   "page": 3,
+   "text": "IMPLEMENTATIONDETAILS The prototype implementation leverages several cuttingedge technologies to achieve robust real-time fault diagnosis capabilities."
+  },
+  {
+   "id": "I55",
+   "page": 3,
+   "text": "The core framework utilizes LangChain for RAG orchestration, providing flexible interfaces for different LLM providers and retrieval systems."
+  },
+  {
+   "id": "I56",
+   "page": 3,
+   "text": "The system supports both OpenAI’s GPT-4 and open-source alternatives like Mistral-7B, allowing organizations to choose based on their security and cost requirements."
+  },
+  {
+   "id": "I57",
+   "page": 3,
+   "text": "For vector storage and retrieval, the implementation supports both FAISS and ChromaDB [13], with FAISS providing superior performance for read-heavy workloads typical in fault diagnosis scenarios."
+  },
+  {
+   "id": "I58",
+   "page": 3,
+   "text": "The system maintains separate indices Fig. 3."
+  },
+  {
+   "id": "I59",
+   "page": 3,
+   "text": "RAG Framework Implementation for different data types source code, logs, test results, and documentation enabling fine-grained retrieval strategies."
+  },
+  {
+   "id": "I60",
+   "page": 3,
+   "text": "Code tokenization presents unique challenges due to the structural nature of programming languages."
+  },
+  {
+   "id": "I61",
+   "page": 3,
+   "text": "The system employs TreeSitter [14] for syntax-aware parsing, ensuring that code snippets maintain their semantic structure during embedding generation."
+  },
+  {
+   "id": "I62",
+   "page": 3,
+   "text": "For optimal retrieval granularity, code is chunked at the function and class level, balancing context richness with embedding quality."
+  },
+  {
+   "id": "I63",
+   "page": 3,
+   "text": "The user interface is built using FastAPI, providing RESTful endpoints for integration with existing development tools and CI/CD pipelines."
+  },
+  {
+   "id": "I64",
+   "page": 3,
+   "text": "The system supports real-time streaming of diagnostic results, allowing developers to observe the reasoning process as it unfolds."
+  },
+  {
+   "id": "I65",
+   "page": 3,
+   "text": "A crucial aspect of the implementation is the feedback mechanism that continuously improves retrieval quality."
+  },
+  {
+   "id": "I66",
+   "page": 3,
+   "text": "The system tracks developer interactions, including which recommendations were helpful, which fixes were applied, and the ultimate resolution of each incident."
+  },
+  {
+   "id": "I67",
+   "page": 3,
+   "text": "This data feeds back into the ranking algorithms, creating a self-improving diagnostic system."
+  },
+  {
+   "id": "I68",
+   "page": 3,
+   "text": "V. CASESTUDIES Three real-world enterprise deployments demonstrate the practical effectiveness of our RAG-based Code Intelligence Framework across different domains."
+  },
+  {
+   "id": "I69",
+   "page": 3,
+   "text": "A. Case Study 1: FinTech Payment Processing Problem:A payment processing service experienced intermittent timeouts during peak hours, affecting 15% of transactions."
+  },
+  {
+   "id": "I70",
+   "page": 3,
+   "text": "Traditional debugging required manual correlation across multiple service logs."
+  },
+  {
+   "id": "I71",
+   "page": 3,
+   "text": "Traditional Method:Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance before discovering the actual cause: a connection pool configuration issue under specific load patterns."
+  },
+  {
+   "id": "I72",
+   "page": 3,
+   "text": "RAG Solution:The framework identified similar historical incidents and retrieved relevant code snippets within 8 minutes."
+  },
+  {
+   "id": "I73",
+   "page": 3,
+   "text": "It generated a pool exhaustion hypothesis supported by past incidents and documentation."
+  },
+  {
+   "id": "I74",
+   "page": 4,
+   "text": "Results:Resolution time dropped from 4.8 to 1.5 hours (68% improvement), providing actionable recommendations with high confidence."
+  },
+  {
+   "id": "I75",
+   "page": 4,
+   "text": "B. Case Study 2: HealthTech Memory Leak Problem:A healthcare data pipeline showed gradual memory increases over 48 hours, causing out-of-memory errors that affected patient data synchronization."
+  },
+  {
+   "id": "I76",
+   "page": 4,
+   "text": "Traditional Method:Memory profiling and heap analysis took 5.5 hours to identify improper cleanup of XML parsing objects in a third-party library."
+  },
+  {
+   "id": "I77",
+   "page": 4,
+   "text": "RAG Solution:The system analyzed memory patterns and retrieved similar cases, identifying problematic XML parsing sections and recommending proper cleanup strategies."
+  },
+  {
+   "id": "I78",
+   "page": 4,
+   "text": "Results:Issue resolved in 1.6 hours (71% improvement), with both immediate fixes and architectural recommendations provided."
+  },
+  {
+   "id": "I79",
+   "page": 4,
+   "text": "C. Case Study 3: E-commerce Microservice Failures Problem:Cascading failures occurred during a promotional campaign when authentication services became unresponsive, affecting order processing."
+  },
+  {
+   "id": "I80",
+   "page": 4,
+   "text": "Traditional Method:Four teams coordinated for 4.4 hours, performing manual log correlation to identify a circuit breaker configuration problem."
+  },
+  {
+   "id": "I81",
+   "page": 4,
+   "text": "RAG Solution:The framework analyzed distributed traces, identified the classic circuit breaker anti-pattern, and provided configuration recommendations from similar incidents."
+  },
+  {
+   "id": "I82",
+   "page": 4,
+   "text": "Results:Resolution reduced to 1.8 hours (59% improvement), including comprehensive resilience recommendations for the entire architecture."
+  }
+ ],
+ "estimates_claimed": {
+  "E1_1": [
+   "A5"
+  ],
+  "E2_1": [
+   "A5"
+  ],
+  "E3_1": [
+   "A5"
+  ]
+ },
+ "main_unclaimed": [
+  "E4_1",
+  "E5_1",
+  "E6_1",
+  "E7_1",
+  "E8_1",
+  "E9_1",
+  "E10_1",
+  "E11_1",
+  "E12_1",
+  "E13_1",
+  "E14_1",
+  "E15_1",
+  "E16_1",
+  "E17_1",
+  "E18_1",
+  "E19_1",
+  "E20_1",
+  "E21_1",
+  "E22_1",
+  "E23_1",
+  "E24_1",
+  "E25_1",
+  "E27_1",
+  "E28_1",
+  "E29_1"
+ ],
+ "counts": {
+  "sentences": 5,
+  "results": 1,
+  "with_number": 1,
+  "without_number": 0,
+  "intro_gives_number": 0,
+  "restated": 1,
+  "exact": 1,
+  "consistent": 0,
+  "partial": 0,
+  "none": 0,
+  "numbers_stated": 5,
+  "numbers_found": 4
+ }
+}

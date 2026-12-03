@@ -1,0 +1,324 @@
+{
+ "tasks": [
+  {
+   "quote": "For the single-step Inventory Search task, the agent achieved a 98% success rate, with 100% of successful attempts completed in the optimal single step.",
+   "page": 5,
+   "task_id": "T1",
+   "name": "Automated Evaluation - Inventory Search",
+   "description": "Automated evaluation of FaMA searching the inventory for an item on the marketplace with a simulated user.",
+   "sample": "LLM-based user simulator",
+   "check": "page"
+  },
+  {
+   "quote": "For the more complex, multi-step tasks of Renew Listing and Bulk Reply, FaMA also performed robustly, achieving a success rate of over 96%.",
+   "page": 5,
+   "task_id": "T2",
+   "name": "Automated Evaluation - Renew Listing",
+   "description": "Automated evaluation of FaMA renewing an existing item to improve its visibility with a simulated user.",
+   "sample": "LLM-based user simulator",
+   "check": "page"
+  },
+  {
+   "quote": "A task is marked as a failure if it is not completed within 5 interactive steps.",
+   "page": 5,
+   "task_id": "T3",
+   "name": "Automated Evaluation - Bulk Messages Reply",
+   "description": "Automated evaluation of FaMA performing a bulk reply to multiple inquiries about a listing with a simulated user.",
+   "sample": "LLM-based user simulator",
+   "check": "page"
+  },
+  {
+   "quote": "Many routine tasks on e-commerce platforms can be time-consuming and cumbersome.",
+   "page": 5,
+   "task_id": "T4",
+   "name": "Human Evaluation - Bulk Messaging",
+   "description": "Sending a reply to five unread inquiries for a single listing, timed by experienced users manually versus with FaMA.",
+   "sample": "experienced users of the Facebook Marketplace",
+   "check": "page"
+  },
+  {
+   "quote": "For buyers, navigating complex interfaces with multiple filters to find a specific item can be a non-trivial task.",
+   "page": 5,
+   "task_id": "T5",
+   "name": "Human Evaluation - Filtered Inventory Search",
+   "description": "Searching for an item with three specific filters applied, timed by experienced users manually versus with FaMA.",
+   "sample": "experienced users of the Facebook Marketplace",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "To quantitatively assess the agent’s core performance, we developed an automated evaluation pipeline.",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "No comparison baseline",
+   "is_reference": true,
+   "control_type": "none",
+   "treatment": "No comparison",
+   "sample": "not applicable",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "This pipeline leverages an LLM-based user simulator to interact with FaMA, allowing for scalable and repeatable testing.",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "FaMA (Automated)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "FaMA interacting with an LLM-based user simulator",
+   "sample": "synthetic dataset of 100 diverse marketplace listings",
+   "n": 100,
+   "n_quote": "The evaluation was conducted on a synthetic dataset of 100 diverse marketplace listings",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "As experienced users of the Facebook Marketplace, we timed the process of completing two common tasks: once manually using the standard mobile application, and once conversationally using FaMA.",
+   "page": 5,
+   "arm_id": "C2",
+   "task_ids": [
+    "T4",
+    "T5"
+   ],
+   "label": "Manual",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "manual operation on the Marketplace app on a mobile device",
+   "sample": "experienced users of the Facebook Marketplace",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "By interacting with an agent through natural language, users can delegate complex tasks and bypass the need to navigate the traditional app interface for most core operations.",
+   "page": 1,
+   "arm_id": "T2",
+   "task_ids": [
+    "T4",
+    "T5"
+   ],
+   "label": "FaMA (Human)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "conversationally using FaMA",
+   "sample": "experienced users of the Facebook Marketplace",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Task Success Rate, defined as the percentage of tasks completed within a 5-step limit.",
+   "page": 5,
+   "outcome_id": "O1",
+   "measure": "Task Success Rate",
+   "unit": "percentage",
+   "direction": "up",
+   "how_measured": "percentage of tasks completed within a 5-step limit",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Task Optimality Rate, which is the percentage of tasks completed in the minimum possible number of steps.",
+   "page": 5,
+   "outcome_id": "O2",
+   "measure": "Task Optimality Rate",
+   "unit": "percentage",
+   "direction": "up",
+   "how_measured": "percentage of tasks completed in the minimum possible number of steps",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table 1: Comparison of the interaction time to complete a task using FaMA versus manual operation on the Marketplace app on a mobile device.",
+   "page": 5,
+   "outcome_id": "O3",
+   "measure": "Interaction Time",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "timed the process of completing two common tasks",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "This indicates a high proficiency in basic tool selection and execution.",
+   "page": 5,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "none",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Automated Evaluation - Inventory Search, FaMA (Automated) versus No comparison baseline on Task Success Rate.",
+   "check": "page"
+  },
+  {
+   "quote": "The overall success rate is 98% or higher and the optimality rate is above 84%.",
+   "page": 5,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "none",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Automated Evaluation - Inventory Search, FaMA (Automated) versus No comparison baseline on Task Optimality Rate.",
+   "check": "page"
+  },
+  {
+   "quote": "The 100% success rate on the Renew Listing task also indicates that the agent can effectively distinguish the correct item from the 100 listings stored in the Listings Information Memory based on a user’s natural language description.",
+   "page": 5,
+   "estimand_id": "E3",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "none",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Automated Evaluation - Renew Listing, FaMA (Automated) versus No comparison baseline on Task Success Rate.",
+   "check": "page"
+  },
+  {
+   "quote": "Among these successful multi-step tasks, more than 84% were completed in the optimal number of steps.",
+   "page": 5,
+   "estimand_id": "E4",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "none",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Automated Evaluation - Renew Listing, FaMA (Automated) versus No comparison baseline on Task Optimality Rate.",
+   "check": "page"
+  },
+  {
+   "quote": "The overall failure rate across these complex tasks remained below 2%.",
+   "page": 5,
+   "estimand_id": "E5",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "none",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Automated Evaluation - Bulk Messages Reply, FaMA (Automated) versus No comparison baseline on Task Success Rate.",
+   "check": "page"
+  },
+  {
+   "quote": "Task success and optimality rates for the automated evaluation of FaMA on representative tasks.",
+   "page": 5,
+   "estimand_id": "E6",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "none",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Automated Evaluation - Bulk Messages Reply, FaMA (Automated) versus No comparison baseline on Task Optimality Rate.",
+   "check": "page"
+  },
+  {
+   "quote": "This experiment aims to quantify the efficiency gains offered by FaMA for these types of workflows.",
+   "page": 5,
+   "estimand_id": "E7",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Human Evaluation - Bulk Messaging, FaMA (Human) versus Manual on Interaction Time.",
+   "check": "page"
+  },
+  {
+   "quote": "The results of this analysis are presented in Table 1.",
+   "page": 5,
+   "estimand_id": "E8",
+   "task_id": "T5",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Human Evaluation - Filtered Inventory Search, FaMA (Human) versus Manual on Interaction Time.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [],
+ "horizons": []
+}

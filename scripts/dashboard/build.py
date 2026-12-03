@@ -33,7 +33,7 @@ if __package__ in (None, ""):
 
 from ..extraction import metalens as M  # noqa: E402
 from ..extraction import taxonomy as T  # noqa: E402
-from ..screening.common import load_pool  # noqa: E402
+from ..screening.common import load_papers as load_pool  # noqa: E402   (the pool and the widened search's papers of a release)
 
 ROOT = Path(__file__).resolve().parents[2]
 DASH = ROOT / "dashboard"

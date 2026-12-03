@@ -1,0 +1,445 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "Behavioral changes are analyzed at the developer level, allowing each developer to serve as their own baseline",
+   "page": 3,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "observational",
+   "quote": "We investigate the effects of AI agent adoption on developer behavior using a longitudinal within-subject quasi-experimental design",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "difference_in_differences",
+   "quote": "complemented with a DiD analysis [6] to better distinguish agent-related changes from broader ecosystem trends.",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "longitudinal within-subject quasi-experimental design... allowing each developer to serve as their own baseline",
+   "page": 3,
+   "_check": "fragments"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "Behavioral changes are analyzed at the developer level, allowing each developer to serve as their own baseline",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_platform_data"
+   ],
+   "quote": "Our analysis is based on the AIDev dataset [11].",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": null,
+   "quote": "",
+   "page": 3
+  },
+  "period_start_month": null,
+  "period_end_year": {
+   "value": null,
+   "quote": "",
+   "page": 3
+  },
+  "period_end_month": null,
+  "sample_size": {
+   "value": 897,
+   "quote": "Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories and 228 pairs from 148 control repositories.",
+   "page": 4,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 3
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 3
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 3
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 3
+  },
+  "focus_topic": {
+   "value": "other",
+   "quote": "How does the observable adoption of AI coding agents reshape developers’ coding effort, testing practices, and code review behavior?",
+   "page": 2,
+   "proposed": "developer behavior",
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 2,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "How does the observable adoption of AI coding agents reshape developers’ coding effort, testing practices, and code review behavior?",
+   "page": 2,
+   "_check": "page"
+  },
+  "study_notes": "The research design is observational because the AI adoption occurs naturally in the wild (using the AIDev dataset), even though the paper refers to it as a quasi-experimental design.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Information about the observational nature of the dataset and the DiD method are explicitly detailed."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Software development and code review",
+   "task_label": {
+    "value": "programming",
+    "quote": "how developers review, test, document, and maintain oversight during development.",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "everyday software development workflows.",
+    "page": 1,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "software quality depends not only on generated artifacts, but also on how developers review, test, document, and maintain oversight",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "everyday software development workflows. Beyond generating code suggestions, these agents now act as semi-autonomous collaborators that submit pull requests",
+    "page": 1,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Software development requires advanced programming knowledge, familiarity with code review processes, testing frameworks, and version control systems.",
+    "quote": "how developers review, test, document, and maintain oversight during development.",
+    "page": 2,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "The path involves writing code, tests, and documentation, as well as reviewing others' code, which are open-ended activities with many valid approaches.",
+    "quote": "software quality depends not only on generated artifacts, but also on how developers review, test, document, and maintain oversight",
+    "page": 2,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Development is highly interdependent, as code changes must integrate with existing production code and tests. Feedback comes through code review.",
+    "quote": "The proportion of PRs that include both production and test changes rises, indicating that developers are more likely to couple code changes with corresponding test updates",
+    "page": 7,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Requires access to the repository, codebase, testing infrastructure, and issue trackers.",
+    "quote": "103 treatment repositories... retain developers who contributed at least five merged PRs in both periods within the same repository",
+    "page": 3,
+    "_check": "fragments"
+   },
+   "task_notes": "Developers contributing to open-source or proprietary repositories measured through PR metrics.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Treatment group before adoption",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "partition repository history into balanced pre- and post-periods.",
+      "page": 3,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "669 developer–repository pairs from 103 treatment repositories",
+      "quote": "Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "developers who contributed at least five merged PRs in both periods within the same repository",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "retain developers who contributed at least five merged PRs in both periods",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Our analysis is based on the AIDev dataset [11].",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 669,
+      "quote": "Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "partition repository history into balanced pre- and post-periods.",
+      "quote": "partition repository history into balanced pre- and post-periods.",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 3,
+      "proposed": null
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Pre-adoption details are clearly laid out in the research method section."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Treatment group after adoption",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 3,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "669 developer–repository pairs from 103 treatment repositories",
+      "quote": "Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "developers who contributed at least five merged PRs in both periods within the same repository",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "retain developers who contributed at least five merged PRs in both periods",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Our analysis is based on the AIDev dataset [11].",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 669,
+      "quote": "Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "observable adoption of AI coding agents",
+      "quote": "How does the observable adoption of AI coding agents reshape developers’ coding effort",
+      "page": 2
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "ai_as_counterpart",
+      "quote": "these agents now act as semi-autonomous collaborators that submit pull requests (PRs), generate tests, and respond to developer feedback",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "observable adoption of AI coding agents",
+      "page": 2,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": true,
+      "quote": "these agents now act as semi-autonomous collaborators that submit pull requests (PRs), generate tests, and respond to developer feedback",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "How does the observable adoption of AI coding agents reshape developers’ coding effort",
+      "page": 2,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Agent activities and behavioral roles are explicitly stated."
+      }
+     }
+    },
+    {
+     "arm_id": "C2",
+     "arm_label": "Control group",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "compare 103 treatment repositories with 148 control repositories that contain no agent activity.",
+      "page": 3,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "228 pairs from 148 control repositories",
+      "quote": "and 228 pairs from 148 control repositories.",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "and 228 pairs from 148 control repositories.",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "apply the same developer criteria, yielding 228 qualified developers.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "apply the same developer criteria, yielding 228 qualified developers.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Our analysis is based on the AIDev dataset [11].",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 228,
+      "quote": "and 228 pairs from 148 control repositories.",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "148 control repositories that contain no agent activity.",
+      "quote": "compare 103 treatment repositories with 148 control repositories that contain no agent activity.",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 3,
+      "proposed": null
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Control group statistics are very clearly reported in the methodology and results tables."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "The nature of the work done by the developers involves programming, reviewing PRs, and software development tasks."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Code development and review logic is detailed and highly structured."
+    }
+   }
+  }
+ ]
+}

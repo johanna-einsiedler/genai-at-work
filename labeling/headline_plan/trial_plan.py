@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path("/Users/einsie0004/Documents/research/49_AI_review")
 sys.path.insert(0, str(ROOT))
-from scripts.screening.common import load_pool                                   # noqa: E402
+from scripts.screening.common import load_papers as load_pool                                   # noqa: E402
 from scripts.screening.fulltext_judge import check_quote, load_text, raw_pages   # noqa: E402
 from scripts.extraction import taxonomy as T                                     # noqa: E402
 from scripts.extraction.checks import FOUND_ALL as FOUND                         # noqa: E402
@@ -50,7 +50,14 @@ body, _ = without_abstract(raw, pool_e.get("abstract") or "")
 lines, heads = scan(raw)
 ests = {x["estimate_id"]: x for x in em["estimates"]}
 by_est = {e["estimand_id"]: e for e in es["estimands"]}
-outs = {o["outcome_id"]: o for o in es["outcomes"]}
+class _Outs(dict):
+    """The outcomes by id; a unit that names an outcome the record does not hold (nd9cbc8af407, 3 Dec 2026) gets a stand-in, as an
+    arm id outside the arm list does, so one stray id does not stop the paper."""
+    def __missing__(self, k):
+        return {"measure": f"(outcome {k}: not in the record)"}
+
+
+outs = _Outs({o["outcome_id"]: o for o in es["outcomes"]})
 tasks = {t["task_id"]: t for t in es["tasks"]}
 arms = {a["arm_id"]: a for a in es["arms"]}
 client = make_client()

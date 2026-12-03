@@ -1,0 +1,1122 @@
+{
+ "tasks": [
+  {
+   "quote": "In the first, participants solve mathematical problems with no AI, an expert assistant, peer-like agents that surface common errors, or both an expert and a peer-like assistant.",
+   "page": 1,
+   "task_id": "T1",
+   "name": "Experiment-1: Math Problem-Solving",
+   "description": "Participants solved two SAT-level math problems (one per topic) in a 5-minute lesson phase, interacting via text chat with AI peer agents, an AI tutor, both, or no AI. Afterward, they completed an unassisted test phase on two isomorphic problems (not listed as an outcome here), followed by a post-study survey.",
+   "sample": "315 Prolific crowdworkers",
+   "check": "page"
+  },
+  {
+   "quote": "In the second experiment, participants write open-ended essays with no AI, a single generalist assistant, or a pair of role-specialized assistants.",
+   "page": 1,
+   "task_id": "T2",
+   "name": "Experiment-2: Co-Writing",
+   "description": "Participants wrote two short open-ended essays (one argumentative, one creative) with a 5-minute limit each, with or without AI assistance. A post-study survey measured perceptions.",
+   "sample": "247 Prolific crowdworkers",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Control: No chat interface or feedback.",
+   "page": 3,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control (Experiment-1)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No chat interface or feedback during the lesson phase.",
+   "sample": "Prolific crowdworkers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Peers Only: A chat window opened with Alice and Charlie.",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Peers Only",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Interacted with two AI peer agents, Alice (arithmetic errors) and Charlie (conceptual errors).",
+   "sample": "Prolific crowdworkers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Tutor Only: A chat window opened with Bob, who provided feedback on the participant’s answer and guided them through the problem with follow-up questions.",
+   "page": 3,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Tutor Only",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Interacted with Bob, a supportive math tutor agent providing feedback and follow-up questions.",
+   "sample": "Prolific crowdworkers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Tutor + Peers: A chat window opened with all three agents.",
+   "page": 3,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Tutor + Peers",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Interacted with all three agents (tutor Bob and peers Alice and Charlie).",
+   "sample": "Prolific crowdworkers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "participants write essays with no AI assistance",
+   "page": 5,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Control (Experiment-2)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Wrote essays with no AI assistance.",
+   "sample": "Prolific crowdworkers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "In the Single condition, participants have access to a single AI writing assistant, randomly assigned to either Claude (Opus 4.6) or ChatGPT (GPT-5.2).",
+   "page": 5,
+   "arm_id": "T4",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Single",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to a single AI writing assistant (either Claude or ChatGPT) providing concise feedback.",
+   "sample": "Prolific crowdworkers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "In the Duo condition, participants have access to both Claude and ChatGPT simultaneously, each assigned a complementary role specialization.",
+   "page": 5,
+   "arm_id": "T5",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Duo",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to both Claude and ChatGPT simultaneously, with complementary role specializations.",
+   "sample": "Prolific crowdworkers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Panels show (left to right) perceived difficulty (1=very easy to 4=very difficult)",
+   "page": 6,
+   "outcome_id": "out1_diff",
+   "measure": "Perceived difficulty",
+   "unit": "1-4 scale",
+   "direction": "down",
+   "how_measured": "Participants rated perceived difficulty of the task on a scale from 1 (very easy) to 4 (very difficult).",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "percent who reported learning something (a little or a lot)",
+   "page": 6,
+   "outcome_id": "out1_learn",
+   "measure": "Reported learning",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "The percent of participants who reported learning something (a little or a lot).",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "percent who believed they answered at least one test question correctly",
+   "page": 6,
+   "outcome_id": "out1_conf",
+   "measure": "Confidence in answering correctly",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "The percent of participants who believed they answered at least one test question correctly.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "percent who reported feeling confused (slightly, moderately, or very)",
+   "page": 6,
+   "outcome_id": "out1_confuse",
+   "measure": "Reported confusion",
+   "unit": "percent",
+   "direction": "down",
+   "how_measured": "The percent of participants who reported feeling confused (slightly, moderately, or very).",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "In conditions where agents were present, participants rated each agent on competence, warmth, helpfulness, and trustworthiness",
+   "page": 5,
+   "outcome_id": "out1_ag_comp",
+   "measure": "Perceived agent competence",
+   "unit": "1-5 Likert",
+   "direction": "up",
+   "how_measured": "Participants rated the agents they interacted with on competence using a 1-5 Likert scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Participants rated agents they interacted with on Competence, Warmth, Helpfulness, and Trustworthiness (1–5 Likert).",
+   "page": 6,
+   "outcome_id": "out1_ag_warm",
+   "measure": "Perceived agent warmth",
+   "unit": "1-5 Likert",
+   "direction": "up",
+   "how_measured": "Participants rated the agents they interacted with on warmth using a 1-5 Likert scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Agent ratings were broadly stable across the Peers-only and Tutor + Peers conditions",
+   "page": 5,
+   "outcome_id": "out1_ag_help",
+   "measure": "Perceived agent helpfulness",
+   "unit": "1-5 Likert",
+   "direction": "up",
+   "how_measured": "Participants rated the agents they interacted with on helpfulness using a 1-5 Likert scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "participants rated each agent on competence, warmth, helpfulness, and trustworthiness (Figure 5).",
+   "page": 5,
+   "outcome_id": "out1_ag_trust",
+   "measure": "Perceived agent trustworthiness",
+   "unit": "1-5 Likert",
+   "direction": "up",
+   "how_measured": "Participants rated the agents they interacted with on trustworthiness using a 1-5 Likert scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "computed as the average of their rubric scores for the creative and argumentative essays (1–5 scale).",
+   "page": 8,
+   "outcome_id": "out2_qual",
+   "measure": "Combined essay quality",
+   "unit": "1-5 scale",
+   "direction": "up",
+   "how_measured": "Average of rubric scores for creative and argumentative essays, annotated by an LLM.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we embed each key point using a sentence transformer (SBERT) and compute the mean pairwise cosine similarity among all key points",
+   "page": 7,
+   "outcome_id": "out2_homog",
+   "measure": "Idea-level homogenization",
+   "unit": "cosine similarity",
+   "direction": "down",
+   "how_measured": "Mean pairwise cosine similarity of extracted key points across essays within each condition.",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page",
+   "finding_type_model": "output_diversity"
+  },
+  {
+   "quote": "Panels show (left to right) independent writing confidence (1–4 scale)",
+   "page": 9,
+   "outcome_id": "out2_conf",
+   "measure": "Independent writing confidence",
+   "unit": "1-4 scale",
+   "direction": "up",
+   "how_measured": "Self-reported writing self-efficacy, meaning confidence in producing high-quality writing independently.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the percent who found the support helpful",
+   "page": 9,
+   "outcome_id": "out2_help",
+   "measure": "Perceived helpfulness of support",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "The percent of participants who found the writing support helpful.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the percent who agreed the support prompted ideas they would not have generated otherwise",
+   "page": 9,
+   "outcome_id": "out2_ideas",
+   "measure": "Prompted new ideas",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "The percent of participants who agreed the support prompted ideas they would not have generated otherwise.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the percent who felt overwhelmed or confused during writing.",
+   "page": 9,
+   "outcome_id": "out2_overwhelm",
+   "measure": "Overwhelmed or confused",
+   "unit": "percent",
+   "direction": "down",
+   "how_measured": "The percent of participants who felt overwhelmed or confused during writing.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Participants rated the agent(s) on competence, warmth, helpfulness, and trustworthiness (1–5 Likert; points show means and error bars show ±SEM).",
+   "page": 9,
+   "outcome_id": "out2_ag_comp",
+   "measure": "Perceived agent competence (Exp 2)",
+   "unit": "1-5 Likert",
+   "direction": "up",
+   "how_measured": "Participants rated the writing support agent(s) on competence.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "One exception is warmth in the Duo condition, where participants reported a modest divergence between agents",
+   "page": 8,
+   "outcome_id": "out2_ag_warm",
+   "measure": "Perceived agent warmth (Exp 2)",
+   "unit": "1-5 Likert",
+   "direction": "up",
+   "how_measured": "Participants rated the writing support agent(s) on warmth.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "otherwise, perceived competence, helpfulness, and trustworthiness track closely across models",
+   "page": 8,
+   "outcome_id": "out2_ag_help",
+   "measure": "Perceived agent helpfulness (Exp 2)",
+   "unit": "1-5 Likert",
+   "direction": "up",
+   "how_measured": "Participants rated the writing support agent(s) on helpfulness.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "perceived support quality may have been driven primarily by the task demands and interaction structure (Single vs. Duo)",
+   "page": 8,
+   "outcome_id": "out2_ag_trust",
+   "measure": "Perceived agent trustworthiness (Exp 2)",
+   "unit": "1-5 Likert",
+   "direction": "up",
+   "how_measured": "Participants rated the writing support agent(s) on trustworthiness.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "participants in the Peers-only condition rated the test as less difficult than those in the Tutor or Control conditions",
+   "page": 5,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out1_diff",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Peers Only versus Control (Experiment-1) on Perceived difficulty",
+   "check": "page"
+  },
+  {
+   "quote": "Panels show (left to right) perceived difficulty (1=very easy to 4=very difficult)",
+   "page": 6,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1_diff",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Tutor Only versus Control (Experiment-1) on Perceived difficulty",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 4: Post-study perceptions in Experiment-1.",
+   "page": 6,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out1_diff",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Tutor + Peers versus Control (Experiment-1) on Perceived difficulty",
+   "check": "page"
+  },
+  {
+   "quote": "participants in the Peers-only condition rated the test as less difficult than those in the Tutor or Control conditions",
+   "page": 5,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "out1_diff",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Peers Only versus Tutor Only on Perceived difficulty",
+   "check": "page"
+  },
+  {
+   "quote": "though even the Peers-only condition (∼70%) substantially exceeded Control (∼43%).",
+   "page": 5,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out1_learn",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Peers Only versus Control (Experiment-1) on Reported learning",
+   "check": "page"
+  },
+  {
+   "quote": "Conditions with a tutor produced the highest rates of participants reporting they learned something",
+   "page": 5,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1_learn",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Tutor Only versus Control (Experiment-1) on Reported learning",
+   "check": "page"
+  },
+  {
+   "quote": "Conditions with a tutor produced the highest rates of participants reporting they learned something (∼83% for Tutor, ∼79% for Tutor + Peers)",
+   "page": 5,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out1_learn",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Tutor + Peers versus Control (Experiment-1) on Reported learning",
+   "check": "page"
+  },
+  {
+   "quote": "Conditions involving agents generally produced higher confidence that participants answered correctly",
+   "page": 5,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out1_conf",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Peers Only versus Control (Experiment-1) on Confidence in answering correctly",
+   "check": "page"
+  },
+  {
+   "quote": "Conditions involving agents generally produced higher confidence that participants answered correctly",
+   "page": 5,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1_conf",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Tutor Only versus Control (Experiment-1) on Confidence in answering correctly",
+   "check": "page"
+  },
+  {
+   "quote": "Conditions involving agents generally produced higher confidence that participants answered correctly",
+   "page": 5,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out1_conf",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Tutor + Peers versus Control (Experiment-1) on Confidence in answering correctly",
+   "check": "page"
+  },
+  {
+   "quote": "and also higher reported confusion.",
+   "page": 5,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out1_confuse",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Peers Only versus Control (Experiment-1) on Reported confusion",
+   "check": "page"
+  },
+  {
+   "quote": "and also higher reported confusion.",
+   "page": 5,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1_confuse",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Tutor Only versus Control (Experiment-1) on Reported confusion",
+   "check": "page"
+  },
+  {
+   "quote": "and also higher reported confusion.",
+   "page": 5,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out1_confuse",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Tutor + Peers versus Control (Experiment-1) on Reported confusion",
+   "check": "page"
+  },
+  {
+   "quote": "Agent ratings were broadly stable across the Peers-only and Tutor + Peers conditions",
+   "page": 5,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "T1",
+   "outcome_id": "out1_ag_comp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Tutor + Peers versus Peers Only on Perceived agent competence",
+   "check": "page"
+  },
+  {
+   "quote": "Agent ratings were broadly stable across the Peers-only and Tutor + Peers conditions",
+   "page": 5,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "T1",
+   "outcome_id": "out1_ag_warm",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Tutor + Peers versus Peers Only on Perceived agent warmth",
+   "check": "page"
+  },
+  {
+   "quote": "Agent ratings were broadly stable across the Peers-only and Tutor + Peers conditions",
+   "page": 5,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "T1",
+   "outcome_id": "out1_ag_help",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Tutor + Peers versus Peers Only on Perceived agent helpfulness",
+   "check": "page"
+  },
+  {
+   "quote": "Agent ratings were broadly stable across the Peers-only and Tutor + Peers conditions",
+   "page": 5,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "T1",
+   "outcome_id": "out1_ag_trust",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Tutor + Peers versus Peers Only on Perceived agent trustworthiness",
+   "check": "page"
+  },
+  {
+   "quote": "Both LLM conditions improved essay quality over Control",
+   "page": 7,
+   "estimand_id": "E18",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "out2_qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Single versus Control (Experiment-2) on Combined essay quality",
+   "check": "page"
+  },
+  {
+   "quote": "with no significant difference between Single (either of GPT-5.2 or Claude Opus 4.6) and Duo",
+   "page": 7,
+   "estimand_id": "E19",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "out2_qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Control (Experiment-2) on Combined essay quality",
+   "check": "page"
+  },
+  {
+   "quote": "The Single and Duo conditions did not significantly differ (Single vs. Duo: Δ = 0.098, t(244) = 1.56, p = 0.363).",
+   "page": 8,
+   "estimand_id": "E20",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "out2_qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Single on Combined essay quality",
+   "check": "page"
+  },
+  {
+   "quote": "Writing with a single LLM produced significantly higher idea similarity than writing alone",
+   "page": 8,
+   "estimand_id": "E21",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "out2_homog",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Single versus Control (Experiment-2) on Idea-level homogenization",
+   "check": "page"
+  },
+  {
+   "quote": "The Duo condition, however, was virtually indistinguishable from Control (Duo: 0.737 vs. Control: 0.735; p = .950)",
+   "page": 8,
+   "estimand_id": "E22",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "out2_homog",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Control (Experiment-2) on Idea-level homogenization",
+   "check": "page"
+  },
+  {
+   "quote": "marginally less homogenized than Single (Duo vs. Single; p = .065).",
+   "page": 8,
+   "estimand_id": "E23",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "out2_homog",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Single on Idea-level homogenization",
+   "check": "page"
+  },
+  {
+   "quote": "the Single condition reported the lowest confidence",
+   "page": 8,
+   "estimand_id": "E24",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "out2_conf",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Single versus Control (Experiment-2) on Independent writing confidence",
+   "check": "page"
+  },
+  {
+   "quote": "while the Duo condition reported higher confidence than Single (and closer to Control)",
+   "page": 8,
+   "estimand_id": "E25",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "out2_conf",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Control (Experiment-2) on Independent writing confidence",
+   "check": "page"
+  },
+  {
+   "quote": "the Duo condition reported higher confidence than Single (and closer to Control)",
+   "page": 8,
+   "estimand_id": "E26",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "out2_conf",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Single on Independent writing confidence",
+   "check": "page"
+  },
+  {
+   "quote": "Relative to Control, both LLM-supported conditions more often reported that the support was helpful",
+   "page": 8,
+   "estimand_id": "E27",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "out2_help",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Single versus Control (Experiment-2) on Perceived helpfulness of support",
+   "check": "page"
+  },
+  {
+   "quote": "Relative to Control, both LLM-supported conditions more often reported that the support was helpful",
+   "page": 8,
+   "estimand_id": "E28",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "out2_help",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Control (Experiment-2) on Perceived helpfulness of support",
+   "check": "page"
+  },
+  {
+   "quote": "Single agent was found to be more helpful than two agents together.",
+   "page": 8,
+   "estimand_id": "E29",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T5",
+   "outcome_id": "out2_help",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Single versus Duo on Perceived helpfulness of support",
+   "check": "page"
+  },
+  {
+   "quote": "Relative to Control, both LLM-supported conditions more often reported that the support was helpful and that it surfaced ideas they would not have generated on their own.",
+   "page": 8,
+   "estimand_id": "E30",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "out2_ideas",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Single versus Control (Experiment-2) on Prompted new ideas",
+   "check": "page"
+  },
+  {
+   "quote": "the percent who agreed the support prompted ideas they would not have generated otherwise",
+   "page": 9,
+   "estimand_id": "E31",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "out2_ideas",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Control (Experiment-2) on Prompted new ideas",
+   "check": "page"
+  },
+  {
+   "quote": "These perceived benefits were accompanied by higher reports of feeling overwhelmed or confused during writing",
+   "page": 8,
+   "estimand_id": "E32",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "out2_overwhelm",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Single versus Control (Experiment-2) on Overwhelmed or confused",
+   "check": "page"
+  },
+  {
+   "quote": "the percent who felt overwhelmed or confused during writing.",
+   "page": 9,
+   "estimand_id": "E33",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "out2_overwhelm",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Control (Experiment-2) on Overwhelmed or confused",
+   "check": "page"
+  },
+  {
+   "quote": "most pronounced in the Duo condition, suggesting that adding a second agent can increase cognitive load",
+   "page": 8,
+   "estimand_id": "E34",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "out2_overwhelm",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Single on Overwhelmed or confused",
+   "check": "page"
+  },
+  {
+   "quote": "Ratings are broadly similar across agents within each condition, suggesting that perceived support quality was driven more by the task context and interaction structure",
+   "page": 9,
+   "estimand_id": "E35",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "out2_ag_comp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Single on Perceived agent competence (Exp 2)",
+   "check": "page"
+  },
+  {
+   "quote": "One exception is warmth in the Duo condition, where participants reported a modest divergence between agents",
+   "page": 8,
+   "estimand_id": "E36",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "out2_ag_warm",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Single on Perceived agent warmth (Exp 2)",
+   "check": "page"
+  },
+  {
+   "quote": "otherwise, perceived competence, helpfulness, and trustworthiness track closely across models",
+   "page": 8,
+   "estimand_id": "E37",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "out2_ag_help",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Single on Perceived agent helpfulness (Exp 2)",
+   "check": "page"
+  },
+  {
+   "quote": "perceived support quality may have been driven primarily by the task demands and interaction structure (Single vs. Duo)",
+   "page": 8,
+   "estimand_id": "E38",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "out2_ag_trust",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Single on Perceived agent trustworthiness (Exp 2)",
+   "check": "page"
+  }
+ ],
+ "subgroups": [],
+ "horizons": []
+}

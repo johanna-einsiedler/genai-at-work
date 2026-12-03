@@ -1,0 +1,806 @@
+{
+ "tables": [
+  {
+   "id": "Table 1",
+   "page": 3,
+   "caption": "Design elements supporting within-clinician comparison: function and contribution to robust comparisons.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Element of the design",
+      "Description in this s tudy",
+      "Contribution to staggered-adoption structure",
+      "Contribution to robust comparison"
+     ],
+     "rows": [
+      [
+       "Staggered rollout phases (pilot → early expansion → enterprise rollout)",
+       "Clinicians gained access at different times from May 2024 to March 2025",
+       "Creates sequential “steps ” where clusters transition from unexposed to exposed",
+       "Allows comparison of clinicians before and after their own adoption while controlling time trends"
+      ],
+      [
+       "Preenterprise adopter cohort (31 clinicians)",
+       "Used the system before the formal rollout",
+       "Represents the earliest adoption step",
+       "Provides pre/post data and enables difference-in-differences to quantify early-adopter effects"
+      ],
+      [
+       "Enterprise rollo ut as principal step",
+       "The majority of clinicians gained access in March 2025",
+       "Major transition point in the rollout",
+       "Creates contemporaneous controls among later adopters"
+      ],
+      [
+       "Note-level exposure classification",
+       "Each note labeled AI vs. non-AI",
+       "Exposure varies within each rollout step",
+       "Enables within-clinician comparisons under similar conditions"
+      ],
+      [
+       "Selective, note-by-note use",
+       "Clinicians produce both AI and non-AI notes",
+       "N a t u r a lc r o s s o v e rw i t h i ne a c hs t e p .",
+       "E a c hc l i n i c i a ns e r v e sa st h e i ro w n control, reducing confounding"
+      ],
+      [
+       "Clinician-clustered models",
+       "Accounts for repeated measures",
+       "Aligns with the clustered, staggered-adoption design",
+       "Produces valid inference despite correlated outcomes"
+      ],
+      [
+       "Sensitivity analyses (DiD, IPTW)",
+       "Explicitly leverage staggered adoption",
+       "Models ’ sequential treatment timing",
+       "Tests robustness to early-adopter bias and secular trends"
+      ]
+     ],
+     "markdown": "| Element of the design | Description in this s tudy | Contribution to staggered-adoption structure | Contribution to robust comparison |\n|---|---|---|---|\n| Staggered rollout phases (pilot → early expansion → enterprise rollout) | Clinicians gained access at different times from May 2024 to March 2025 | Creates sequential “steps ” where clusters transition from unexposed to exposed | Allows comparison of clinicians before and after their own adoption while controlling time trends |\n| Preenterprise adopter cohort (31 clinicians) | Used the system before the formal rollout | Represents the earliest adoption step | Provides pre/post data and enables difference-in-differences to quantify early-adopter effects |\n| Enterprise rollo ut as principal step | The majority of clinicians gained access in March 2025 | Major transition point in the rollout | Creates contemporaneous controls among later adopters |\n| Note-level exposure classification | Each note labeled AI vs. non-AI | Exposure varies within each rollout step | Enables within-clinician comparisons under similar conditions |\n| Selective, note-by-note use | Clinicians produce both AI and non-AI notes | N a t u r a lc r o s s o v e rw i t h i ne a c hs t e p . | E a c hc l i n i c i a ns e r v e sa st h e i ro w n control, reducing confounding |\n| Clinician-clustered models | Accounts for repeated measures | Aligns with the clustered, staggered-adoption design | Produces valid inference despite correlated outcomes |\n| Sensitivity analyses (DiD, IPTW) | Explicitly leverage staggered adoption | Models ’ sequential treatment timing | Tests robustness to early-adopter bias and secular trends |"
+    }
+   ],
+   "notes": "Abbreviations: AI, artificial intelligence; DiD, difference-in-differences; IPTW, inverse probability of treatment weighting.\nNote: The staggered rollout of the ambient AI documentation system across 14 emergency departments allowed clinicians to transition from unexposed to exposed status at different points in time, enabling both within-clinician and between-clinician comparisons.",
+   "cells_checked": 3,
+   "cells_found": 3,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 2",
+   "page": 4,
+   "caption": "Sensitivity analysis: difference-in-di fferences decomposition of mean emergency department note completion time (h).",
+   "panels": [
+    {
+     "panel": "Panel A. primary DiD analysis (full cohort)",
+     "header": [
+      "",
+      "Preintervention",
+      "Postintervention",
+      "Difference (post –pre)",
+      "p-Value"
+     ],
+     "rows": [
+      [
+       "Control group (no AI note)",
+       "27.67",
+       "24.86",
+       "−2.81",
+       ""
+      ],
+      [
+       "N (clinicians/notes)",
+       "248/248,634",
+       "179/880,063",
+       "",
+       ""
+      ],
+      [
+       "Treatment group (AI note)",
+       "19.06",
+       "21.31",
+       "+2.25",
+       ""
+      ],
+      [
+       "N (clinicians/notes)",
+       "2 –3/205",
+       "166/26,583",
+       "",
+       ""
+      ],
+      [
+       "Difference (treatment − control)",
+       "−8.61",
+       "−3.55",
+       "DiD = +5.06",
+       "0.337 a"
+      ]
+     ],
+     "markdown": "**Panel A. primary DiD analysis (full cohort)**\n|  | Preintervention | Postintervention | Difference (post –pre) | p-Value |\n|---|---|---|---|---|\n| Control group (no AI note) | 27.67 | 24.86 | −2.81 |  |\n| N (clinicians/notes) | 248/248,634 | 179/880,063 |  |  |\n| Treatment group (AI note) | 19.06 | 21.31 | +2.25 |  |\n| N (clinicians/notes) | 2 –3/205 | 166/26,583 |  |  |\n| Difference (treatment − control) | −8.61 | −3.55 | DiD = +5.06 | 0.337 a |"
+    }
+   ],
+   "notes": "Abbreviations: AI, artificial intelligence; DiD, difference-in-differences; ED, emergency department.\nNotes: Values are predicted mean hours from ED disposition to note completion, derived from generalized linear models with clinician-clustered rob ust standard errors, adjusted for confounders present in Table 3 .\nPreintervention = April –June 2024 (pilot phase, 2 –3 clinicians); postintervention = March –December 2025 (enterprise rollout, 113 –178 clinicians/month).\nThe DiD estimator represents the difference between pre-to-post changes in the treatment and control groups: (+2.25) − (−2.81) = +5.06 h. A positive value indicates the treatment group ’s early advantage attenuated relative to controls.\naThe DiD estimator of +5.06 h was not statistically significant ( p = 0.337). The nonsignificant result reflects the small preimplementation treatment cell (2–3 pilot clinicians vs. 248 controls), yielding insufficient statistical power to detect a differential trend. The preintervention treatment mean ( 19.06 h) is based on approximately 205 notes from the pilot cohort, whereas the control mean (27.67 h) derives from 248,634 notes, creating a >1000-fold sample-size imbalance.",
+   "cells_checked": 14,
+   "cells_found": 14,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 3",
+   "page": 5,
+   "caption": "Baseline characteristics of clinicians and emergency department encounters by study group.",
+   "panels": [
+    {
+     "panel": "Part A: clinician characteristics",
+     "header": [
+      "Characteristics",
+      "Category",
+      "Control, N =1 6 3",
+      "Ambient AI, N =1 6 6",
+      "SMD"
+     ],
+     "rows": [
+      [
+       "Clinician years since medical school graduation",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "Mean (SD)",
+       "15.9 (9.1)",
+       "17.1 (8.8)",
+       "0.13"
+      ],
+      [
+       "",
+       "3–5 y",
+       "6 (3.7%)",
+       "0 (0.0%)",
+       "0.28"
+      ],
+      [
+       "",
+       "5–10 y",
+       "30 (18.4%)",
+       "24 (14.5%)",
+       "0.11"
+      ],
+      [
+       "",
+       "10–20 y",
+       "43 (26.4%)",
+       "57 (34.3%)",
+       "0.17"
+      ],
+      [
+       "",
+       ">20 y",
+       "32 (19.6%)",
+       "36 (21.7%)",
+       "0.05"
+      ],
+      [
+       "",
+       "Unknown",
+       "52 (31.9%)",
+       "49 (29.5%)",
+       "0.05"
+      ],
+      [
+       "Clinician note volume during study period (quartile)",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "Bottom quartile",
+       "0 (0.0%)",
+       "2 (1.2%)",
+       "0.16"
+      ],
+      [
+       "",
+       "Second quartile",
+       "7 (4.3%)",
+       "10 (6.0%)",
+       "0.08"
+      ],
+      [
+       "",
+       "Third quartile",
+       "64 (39.3%)",
+       "61 (36.7%)",
+       "0.05"
+      ],
+      [
+       "",
+       "Top quartile",
+       "92 (56.4%)",
+       "93 (56.0%)",
+       "0.01"
+      ],
+      [
+       "Clinician gender",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "Female",
+       "84 (51.5%)",
+       "97 (58.4%)",
+       "0.14"
+      ],
+      [
+       "",
+       "Male",
+       "63 (38.7%)",
+       "66 (39.8%)",
+       "0.02"
+      ],
+      [
+       "",
+       "Unknown",
+       "16 (9.8%)",
+       "3 (1.8%)",
+       "0.35"
+      ],
+      [
+       "Clinician professional degree",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "",
+       "MD",
+       "102 (62.6%)",
+       "104 (62.7%)",
+       "0.00"
+      ],
+      [
+       "",
+       "DO",
+       "8 (4.9%)",
+       "12 (7.2%)",
+       "0.10"
+      ],
+      [
+       "",
+       "PA",
+       "28 (17.2%)",
+       "28 (16.9%)",
+       "0.01"
+      ],
+      [
+       "",
+       "NP",
+       "3 (1.8%)",
+       "9 (5.4%)",
+       "0.19"
+      ],
+      [
+       "",
+       "FNP",
+       "5 (3.1%)",
+       "7 (4.2%)",
+       "0.06"
+      ],
+      [
+       "",
+       "DNP, FNP",
+       "0 (0.0%)",
+       "1 (0.6%)",
+       "0.11"
+      ],
+      [
+       "",
+       "MD, PhD",
+       "1 (0.6%)",
+       "2 (1.2%)",
+       "0.06"
+      ],
+      [
+       "",
+       "Unknown",
+       "16 (9.8%)",
+       "3 (1.8%)",
+       "0.35"
+      ]
+     ],
+     "markdown": "**Part A: clinician characteristics**\n| Characteristics | Category | Control, N =1 6 3 | Ambient AI, N =1 6 6 | SMD |\n|---|---|---|---|---|\n| Clinician years since medical school graduation |  |  |  |  |\n|  | Mean (SD) | 15.9 (9.1) | 17.1 (8.8) | 0.13 |\n|  | 3–5 y | 6 (3.7%) | 0 (0.0%) | 0.28 |\n|  | 5–10 y | 30 (18.4%) | 24 (14.5%) | 0.11 |\n|  | 10–20 y | 43 (26.4%) | 57 (34.3%) | 0.17 |\n|  | >20 y | 32 (19.6%) | 36 (21.7%) | 0.05 |\n|  | Unknown | 52 (31.9%) | 49 (29.5%) | 0.05 |\n| Clinician note volume during study period (quartile) |  |  |  |  |\n|  | Bottom quartile | 0 (0.0%) | 2 (1.2%) | 0.16 |\n|  | Second quartile | 7 (4.3%) | 10 (6.0%) | 0.08 |\n|  | Third quartile | 64 (39.3%) | 61 (36.7%) | 0.05 |\n|  | Top quartile | 92 (56.4%) | 93 (56.0%) | 0.01 |\n| Clinician gender |  |  |  |  |\n|  | Female | 84 (51.5%) | 97 (58.4%) | 0.14 |\n|  | Male | 63 (38.7%) | 66 (39.8%) | 0.02 |\n|  | Unknown | 16 (9.8%) | 3 (1.8%) | 0.35 |\n| Clinician professional degree |  |  |  |  |\n|  | MD | 102 (62.6%) | 104 (62.7%) | 0.00 |\n|  | DO | 8 (4.9%) | 12 (7.2%) | 0.10 |\n|  | PA | 28 (17.2%) | 28 (16.9%) | 0.01 |\n|  | NP | 3 (1.8%) | 9 (5.4%) | 0.19 |\n|  | FNP | 5 (3.1%) | 7 (4.2%) | 0.06 |\n|  | DNP, FNP | 0 (0.0%) | 1 (0.6%) | 0.11 |\n|  | MD, PhD | 1 (0.6%) | 2 (1.2%) | 0.06 |\n|  | Unknown | 16 (9.8%) | 3 (1.8%) | 0.35 |"
+    },
+    {
+     "panel": "Part B: Emergency department encounter characteristics",
+     "header": [
+      "Characteristics",
+      "Usual documentation, n = 216,370",
+      "Ambient AI, n = 42,610",
+      "p-Value"
+     ],
+     "rows": [
+      [
+       "Patient demographics",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Age, mean ± SD, y",
+       "40.7 ± 26.3",
+       "42.5 ± 25.5",
+       "<0.001"
+      ],
+      [
+       "Age, median [IQR], y",
+       "39.0 [19 –62]",
+       "41.0 [22 –63]",
+       "<0.001"
+      ],
+      [
+       "Pediatric (<18 y), n (%)",
+       "51,779 (23.9)",
+       "8246 (19.4)",
+       "<0.001"
+      ],
+      [
+       "Adult (18 –64 y), n (%)",
+       "115,783 (53.5)",
+       "24,310 (57.1)",
+       "<0.001"
+      ],
+      [
+       "Older adult ( ≥65 y), n (%)",
+       "48,808 (22.6)",
+       "10,054 (23.6)",
+       "0.001"
+      ],
+      [
+       "Acuity level (emergency severity index)",
+       "",
+       "",
+       ""
+      ],
+      [
+       "ESI 1: immediate, n (%)",
+       "4096 (1.9)",
+       "405 (1.0)",
+       "<0.001"
+      ],
+      [
+       "ESI 2: emergent, n (%)",
+       "40,568 (18.7)",
+       "7705 (18.1)",
+       "0.02"
+      ],
+      [
+       "ESI 3: urgent, n (%)",
+       "111,274 (51.4)",
+       "23,384 (54.9)",
+       "<0.001"
+      ],
+      [
+       "ESI 4: less urgent, n (%)",
+       "58,096 (26.9)",
+       "10,762 (25.3)",
+       "<0.001"
+      ],
+      [
+       "ESI 5: nonurgent, n (%)",
+       "1957 (0.9)",
+       "319 (0.7)",
+       "0.02"
+      ],
+      [
+       "Not triaged/unspecified, n (%)",
+       "379 (0.2)",
+       "35 (0.1)",
+       "0.02"
+      ],
+      [
+       "Arrival method",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Walk-in/private vehicle, n (%)",
+       "174,795 (80.8)",
+       "35,393 (83.1)",
+       "<0.001"
+      ],
+      [
+       "EMS/ambulance, n (%)",
+       "38,590 (17.8)",
+       "6659 (15.6)",
+       "<0.001"
+      ],
+      [
+       "Other/unknown, n (%)",
+       "2985 (1.4)",
+       "558 (1.3)",
+       "0.29"
+      ],
+      [
+       "ED disposition",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Discharge, n (%)",
+       "166,502 (77.0)",
+       "33,149 (77.8)",
+       "0.003"
+      ],
+      [
+       "Admit, n (%)",
+       "26,780 (12.4)",
+       "4709 (11.1)",
+       "<0.001"
+      ],
+      [
+       "Observation, n (%)",
+       "16,241 (7.5)",
+       "3469 (8.1)",
+       "0.001"
+      ],
+      [
+       "Transfer, n (%)",
+       "4685 (2.2)",
+       "927 (2.2)",
+       "0.97"
+      ],
+      [
+       "Against medical advice, n (%)",
+       "1243 (0.6)",
+       "280 (0.7)",
+       "0.12"
+      ],
+      [
+       "Left without being seen, n (%)",
+       "587 (0.3)",
+       "46 (0.1)",
+       "<0.001"
+      ],
+      [
+       "Expired, n (%)",
+       "229 (0.1)",
+       "20 (0.0)",
+       "0.10"
+      ],
+      [
+       "Admit level of care (% of admitted/observation encounters)",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Level 1: ICU/critical care, n (%)",
+       "858 (2.1)",
+       "92 (1.2)",
+       "0.001"
+      ],
+      [
+       "Level 2: intermediate care, n (%)",
+       "1167 (2.9)",
+       "157 (2.1)",
+       "0.003"
+      ],
+      [
+       "Level 3: progressive care, n (%)",
+       "6558 (16.1)",
+       "1140 (15.0)",
+       "0.04"
+      ],
+      [
+       "Level 4: acute, n (%)",
+       "26,587 (65.1)",
+       "4909 (64.5)",
+       "0.37"
+      ],
+      [
+       "Level 5: general, n (%)",
+       "5628 (13.8)",
+       "1306 (17.2)",
+       "<0.001"
+      ],
+      [
+       "Hospice, n (%)",
+       "25 (0.1)",
+       "7 (0.1)",
+       "0.73"
+      ],
+      [
+       "Facility level of service",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Level 1: critical, n (%)",
+       "519 (0.2)",
+       "84 (0.2)",
+       "0.82"
+      ],
+      [
+       "Level 2: high, n (%)",
+       "6795 (3.1)",
+       "1128 (2.6)",
+       "0.001"
+      ],
+      [
+       "Level 3: moderate, n (%)",
+       "61,189 (28.3)",
+       "11,248 (26.4)",
+       "<0.001"
+      ],
+      [
+       "Level 4: low, n (%)",
+       "79,520 (36.8)",
+       "17,013 (39.9)",
+       "<0.001"
+      ],
+      [
+       "Level 5: minor, n (%)",
+       "45,051 (20.8)",
+       "9058 (21.3)",
+       "0.10"
+      ],
+      [
+       "Unspecified, n (%)",
+       "23,296 (10.8)",
+       "4079 (9.6)",
+       "<0.001"
+      ]
+     ],
+     "markdown": "**Part B: Emergency department encounter characteristics**\n| Characteristics | Usual documentation, n = 216,370 | Ambient AI, n = 42,610 | p-Value |\n|---|---|---|---|\n| Patient demographics |  |  |  |\n| Age, mean ± SD, y | 40.7 ± 26.3 | 42.5 ± 25.5 | <0.001 |\n| Age, median [IQR], y | 39.0 [19 –62] | 41.0 [22 –63] | <0.001 |\n| Pediatric (<18 y), n (%) | 51,779 (23.9) | 8246 (19.4) | <0.001 |\n| Adult (18 –64 y), n (%) | 115,783 (53.5) | 24,310 (57.1) | <0.001 |\n| Older adult ( ≥65 y), n (%) | 48,808 (22.6) | 10,054 (23.6) | 0.001 |\n| Acuity level (emergency severity index) |  |  |  |\n| ESI 1: immediate, n (%) | 4096 (1.9) | 405 (1.0) | <0.001 |\n| ESI 2: emergent, n (%) | 40,568 (18.7) | 7705 (18.1) | 0.02 |\n| ESI 3: urgent, n (%) | 111,274 (51.4) | 23,384 (54.9) | <0.001 |\n| ESI 4: less urgent, n (%) | 58,096 (26.9) | 10,762 (25.3) | <0.001 |\n| ESI 5: nonurgent, n (%) | 1957 (0.9) | 319 (0.7) | 0.02 |\n| Not triaged/unspecified, n (%) | 379 (0.2) | 35 (0.1) | 0.02 |\n| Arrival method |  |  |  |\n| Walk-in/private vehicle, n (%) | 174,795 (80.8) | 35,393 (83.1) | <0.001 |\n| EMS/ambulance, n (%) | 38,590 (17.8) | 6659 (15.6) | <0.001 |\n| Other/unknown, n (%) | 2985 (1.4) | 558 (1.3) | 0.29 |\n| ED disposition |  |  |  |\n| Discharge, n (%) | 166,502 (77.0) | 33,149 (77.8) | 0.003 |\n| Admit, n (%) | 26,780 (12.4) | 4709 (11.1) | <0.001 |\n| Observation, n (%) | 16,241 (7.5) | 3469 (8.1) | 0.001 |\n| Transfer, n (%) | 4685 (2.2) | 927 (2.2) | 0.97 |\n| Against medical advice, n (%) | 1243 (0.6) | 280 (0.7) | 0.12 |\n| Left without being seen, n (%) | 587 (0.3) | 46 (0.1) | <0.001 |\n| Expired, n (%) | 229 (0.1) | 20 (0.0) | 0.10 |\n| Admit level of care (% of admitted/observation encounters) |  |  |  |\n| Level 1: ICU/critical care, n (%) | 858 (2.1) | 92 (1.2) | 0.001 |\n| Level 2: intermediate care, n (%) | 1167 (2.9) | 157 (2.1) | 0.003 |\n| Level 3: progressive care, n (%) | 6558 (16.1) | 1140 (15.0) | 0.04 |\n| Level 4: acute, n (%) | 26,587 (65.1) | 4909 (64.5) | 0.37 |\n| Level 5: general, n (%) | 5628 (13.8) | 1306 (17.2) | <0.001 |\n| Hospice, n (%) | 25 (0.1) | 7 (0.1) | 0.73 |\n| Facility level of service |  |  |  |\n| Level 1: critical, n (%) | 519 (0.2) | 84 (0.2) | 0.82 |\n| Level 2: high, n (%) | 6795 (3.1) | 1128 (2.6) | 0.001 |\n| Level 3: moderate, n (%) | 61,189 (28.3) | 11,248 (26.4) | <0.001 |\n| Level 4: low, n (%) | 79,520 (36.8) | 17,013 (39.9) | <0.001 |\n| Level 5: minor, n (%) | 45,051 (20.8) | 9058 (21.3) | 0.10 |\n| Unspecified, n (%) | 23,296 (10.8) | 4079 (9.6) | <0.001 |"
+    }
+   ],
+   "notes": "Abbreviations: AI, artificial intelligence; SD, standard deviation; SMD, standardized mean difference.\nNote: Control arm = clinicians who authored notes exclusively without ambient AI ( N = 163); Intervention arm = clinicians who used the ambient AI scribe for ≥1 note during the study period ( N = 166); together comprising all 329 active clinicians. Years since graduation reported as mean (SD); band percentages exclude Unknown from the denominator. Note-volume quartile thresholds based on the distribution across all 329 clinicians. Unknown gender and degree values are shown explicitly. SMD = absolute standardized mean difference, computed from the reported group proportions (categorical) or means and SDs (continuous); SMD < 0.20 indicates adequate balance.\n“Unknown” cells arise from incomplete HR-derived credential and graduation-year fields in the clinician master, missing at the clinician level independent of AI use; the asymmetry (9.8% control vs. 1.8% AI) reflects more complete records among the more recently credentialed adopter group.\nAbbreviations: AI, artificial intelligence; ED, emergency department; EM S, emergency medical services; ESI, Emergency Severity Index; ICU, inte nsive care unit; IQR, interquartile range: SD, standard deviation.\nNote: Unless otherwise indicated, data are presented as n (%). p-Values are approximate; categorical variables compared by chi-square test, continuous variables by Mann –Whitney U test. The unit of analysis is the ED encounter (unique visit). A total of 258,980 encounters are included, of which 42,610 (16.4%) had ≥1 ambient AI note and 216,370 (83.6%) had no ambient AI note during the visit. The manuscript reports 315,242 total notes (26,583 AI notes, 8.6%), which is the note-level count; encounter counts differ because a single encounter may generate multiple notes, and AI-adopting clinicians tend to do cument more frequently. Admit level of care percentages are among admitted and observation encounters only.",
+   "cells_checked": 60,
+   "cells_found": 60,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 4",
+   "page": 9,
+   "caption": "Clinician-perceived cognitive burden before an d after implementation of ambient artificial intelligence documentation, measured by the NASA Task Load Index.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Cognitive burden measure",
+      "Before ( n = 25), mean ± SD",
+      "After ( n = 15), mean ± SD",
+      "Mean difference",
+      "95% CI",
+      "t",
+      "p -Value"
+     ],
+     "rows": [
+      [
+       "NASA-TLX total",
+       "72.13 ± 13.52",
+       "31.89 ± 16.88",
+       "40.24",
+       "30.43 –50.06",
+       "8.30",
+       "<0.001"
+      ],
+      [
+       "Effort",
+       "71.60 ± 17.60",
+       "32.33 ± 16.99",
+       "39.27",
+       "27.78 –50.76",
+       "6.92",
+       "<0.001"
+      ],
+      [
+       "Temporal demand",
+       "77.40 ± 13.32",
+       "33.00 ± 24.91",
+       "44.40",
+       "32.20 –56.60",
+       "7.37",
+       "<0.001"
+      ],
+      [
+       "Mental demand",
+       "67.40 ± 20.11",
+       "30.33 ± 15.17",
+       "37.07",
+       "24.87 –49.26",
+       "6.15",
+       "<0.001"
+      ]
+     ],
+     "markdown": "| Cognitive burden measure | Before ( n = 25), mean ± SD | After ( n = 15), mean ± SD | Mean difference | 95% CI | t | p -Value |\n|---|---|---|---|---|---|---|\n| NASA-TLX total | 72.13 ± 13.52 | 31.89 ± 16.88 | 40.24 | 30.43 –50.06 | 8.30 | <0.001 |\n| Effort | 71.60 ± 17.60 | 32.33 ± 16.99 | 39.27 | 27.78 –50.76 | 6.92 | <0.001 |\n| Temporal demand | 77.40 ± 13.32 | 33.00 ± 24.91 | 44.40 | 32.20 –56.60 | 7.37 | <0.001 |\n| Mental demand | 67.40 ± 20.11 | 30.33 ± 15.17 | 37.07 | 24.87 –49.26 | 6.15 | <0.001 |"
+    }
+   ],
+   "notes": "Abbreviations: CI, confidence interval; NASA-TLX, National Aeronautics and Space Administration Task Load Index; SD, standard deviation.\nNote: Scores range from 0 to 100; higher scores indicate greater perceived cognitive burden. Mean difference = before − after. Comparisons by independent- samples t test.",
+   "cells_checked": 24,
+   "cells_found": 24,
+   "check": "table_cells"
+  }
+ ],
+ "figures": [
+  {
+   "id": "Fig. 1",
+   "page": 2,
+   "caption": "Study design overview: staggered implementation of ambient AI documentation across 14 Inova Health System emergency departments (May 2024 –June 2025). AI, artificial intelligence.",
+   "numbers": [],
+   "note": "Study design overview showing the implementation timeline across 14 emergency departments.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Fig. 2",
+   "page": 8,
+   "caption": "The relationship between top-box scores on “Likelihood to Recommend ” and “Doctors took the time to listen ” and the duration of the ambient audio recording.",
+   "numbers": [],
+   "note": "Graphs depicting the relationship between top-box scores and audio duration.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Fig. 3",
+   "page": 9,
+   "caption": "The relationship between use of an AI-generated note and the percent of notes completed within 24 h (admitted/observation) and 72 h (discharge), and the time required for clinicians to complete documentation for patients who were admitted/observed or discharged. AI, artificial intelligence .",
+   "numbers": [],
+   "note": "Charts showing documentation completion time and percentage by AI note usage.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  }
+ ],
+ "text_numbers": [
+  {
+   "page": 2,
+   "quote": "We performed a retrospective, within-clinician observational cohort study of a staggered implementation of an ambient documentation system across 14 EDs in a single integrated health system from May 2024 to June 2025.",
+   "about": "Study design and setting",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "A subset of 31 clinicians had early access to the AI scribe system prior to the enterprise rollout (pilot and early-expansion phases).",
+   "about": "Preenterprise adopter cohort size",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "ED clinicians ( N = 329); 25 (7.6%) responded preimplementation and 15 (4.6%) postimplementation",
+   "about": "Clinician survey response rates",
+   "model_quote": "Surveys were distributed to all active ED clinicians ( N = 329); 25 (7.6%) responded preimplementation and 15 (4.6%) postimplementation.",
+   "check": "snapped"
+  },
+  {
+   "page": 7,
+   "quote": "During the study period, 166 of 329 active clinicians (50.5%) used the ambient AI scribe, generating 26,583 AI-generated notes, representing 8.6% of all 315,242 notes authored ( Fig. 1 ).",
+   "about": "Adoption rate and note volume of ambient AI",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "The remaining 216,370 encounters (83.6%) were documented exclusively with usual (non-AI scribe) notes.",
+   "about": "Encounters without AI documentation",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "Among mixed-use clinicians, the median AI adoption rate was 16.2% (interquartile range [IQR]: 4.2 –31.3%), with a median of 286 AI-assisted notes per clinician (IQR: 55 –663) out of a median total of 2671 notes (IQR: 1659 –3387).",
+   "about": "AI adoption rate among mixed-use clinicians",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "Among 17,780 encounters with an ambient recording session, the mean audio duration was 5.9 min (SD: 3.9; median 5.1; IQR: 3.3–7.5; Supplementary Table S1 (available in online version only).",
+   "about": "Duration characteristics of ambient recording sessions",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "Of these, 13,400 resulted in an AI-generated note and 4379 were recordings without a generated n ote.",
+   "about": "Output proportion of ambient recording sessions",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "For “Doctors took the time to listen ” (n = 8872 surveys; 123 clinician clusters), AI-assisted encounters had a significantly higher adjusted (for confounders in Table 3 ) probability of a top-box rating (82.0%; 95% CI: 78.7 –85.2) than conventional encounters (76.6%; 95% CI, 75.0 –78.2), an absolute difference of +5.4 percentage points (95% CI: +2.1 to +8.6; OR: 1.39; 95% CI: 1.12 –1.72; p = 0.003).",
+   "about": "Effect of AI on patient-reported listening scores",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "For “Likelihood to Recommend the ED Clinician ” (n =8 9 2 3s u r - veys; 123 clinician clusters), the adjusted top-box probability was 77.6% (95% CI: 74.0 –81.1) for AI-assisted encounters versus 75.0% (95% CI: 73.5 –76.5) for conventional encounters (absolute differ- ence +2.6 percentage points; 95% CI: −1.1 to +6.3; OR: 1.15; 95% CI: 0.93–1.42; p = 0.185).",
+   "about": "Effect of AI on likelihood to recommend",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "Each additional minute of recorded ambient audio was associ- ated with higher odds of a top-box rating for both “Likelihood to Recommend” (OR: 1.03; 95% CI: 1.00 –1.08) and “Doctors lis- tened” (OR: 1.05; 95% CI: 1.01 –1.10; Fig. 2 ).",
+   "about": "Audio duration effect on patient experience scores",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "Among ED clinical notes, AI use increased the odds of note com- pletion within 24 h by 20% (OR: 1.20; 95% CI: 1.08 –1.34), and notes were completed 3.4 h earlier ( Fig. 3 ).",
+   "about": "AI effect on 24-hour note completion",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "Among ED dis- charges, AI use increased the odds of note completion within 72 h by 56% (OR: 1.56; 95% CI: 1.34 –1.67), and notes were com- pleted 6.0 h earlier ( Fig. 3 ).",
+   "about": "AI effect on 72-hour note completion",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "Compared with usual documentation, clinicians manually typed 722 fewer characters per AI-assisted note and spent 22 fewer seconds in active editing per note in unadjusted note- level comparisons.",
+   "about": "Unadjusted efficiency outcomes of AI notes",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "The predicted probability of copied-forward content was 9.4% for AI-assisted notes compared with 18.3% for conventional notes (absolute difference: −8.9 percentage points; 95% CI: −11.6 to −6.2; OR: 0.46; 95% CI: 0.36 –0.60; p < 0.001; Supplementary Table S3 , available in online version only).",
+   "about": "Effect of AI on copied-forward content",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "The total perceived cognitive burden score, as measured by the NASA-TLX, decreased by 40.2 points postimplementation (pre: 72.1 ± 13.5; post: 31.9 ± 16.9; 95% CI for difference, 30.4–50.1; t = 8.30, p < 0.001).",
+   "about": "Cognitive burden reduction",
+   "check": "page"
+  },
+  {
+   "page": 9,
+   "quote": "In the preintervention pilot phase (April –June 2024), two to three clinicians using the AI system completed notes substantially faster than the 248 control clinicians (19.06 vs. 27.67 h, delta = −8.61 h).",
+   "about": "Preintervention note completion time difference",
+   "check": "page"
+  },
+  {
+   "page": 9,
+   "quote": "Following the enterprise rollout beginning March 2025, 166 AI-using clinicians continued to complete notes more quickly than 179 nonusers (21.31 vs. 24.86 h, delta = −3.55 h).",
+   "about": "Postintervention note completion time difference",
+   "check": "page"
+  },
+  {
+   "page": 9,
+   "quote": "Among 116 Mixed-Use clinicians with both AI and non- AI notes, AI-assisted notes had higher odds of completion within 72 h (OR: 1.60; 95% CI: 1.21 –2.11; p = 0.001; predicted probabil- ity 94.0% vs. 90.7%; absolute difference +3.3 percentage points; Supplementary Table S4 , available in online version only).",
+   "about": "Within-clinician note completion rate for mixed-use clinicians",
+   "check": "page"
+  },
+  {
+   "page": 10,
+   "quote": "encounters among the same clinicians (82.0% vs. 76.6%; +5.3 percentage points; 95% CI: +2.1 to +8.6; p = 0.001; Supplementary Table S5 (available in online version only",
+   "about": "Within-clinician listening scores",
+   "model_quote": "PG top-box Listening scores were also higher for AI-assisted encounters among the same clinicians (82.0% vs. 76.6%; +5.3 per- centage points; 95% CI: +2.1 to +8.6; p = 0.001; Supplementary Table S5 (available in online version only).",
+   "check": "snapped"
+  },
+  {
+   "page": 10,
+   "quote": "Among postimplementation encounters, AI-assisted notes were still completed 3.55 h earlier than conventional notes documented within the identical template (21.31 vs. 24.86 h; Table 2, postintervention column).",
+   "about": "Postimplementation note completion time difference controlling for template",
+   "check": "page"
+  },
+  {
+   "page": 10,
+   "quote": "Among 414 clinicians measured approximately 1-year postdeployment, 202 (48.8%) remained Active Ambient Users and only 20 (4.8%) were classified as dropouts, yielding a 90-day retention rate of approximately 91% among ever-users ( Supplementary Fig. S1 , available in online version only).",
+   "about": "Long-term retention rate of AI users",
+   "check": "page"
+  },
+  {
+   "page": 11,
+   "quote": "Adopters used the tool in a minority of their notes even after sus- tained access (median adoption rate: 16.2%), and case complex- ity did not account for this selectivity.",
+   "about": "Adoption frequency despite sustained access",
+   "check": "page"
+  }
+ ]
+}

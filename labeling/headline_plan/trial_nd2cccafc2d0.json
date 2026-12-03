@@ -1,0 +1,3094 @@
+{
+ "record_id": "nd2cccafc2d0",
+ "title": "Can large language models help predict results from a complex behavioural science study?",
+ "at": "2026-12-03 16:38",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 33904,
+  "output_tokens": 3198,
+  "thinking_tokens": 11491
+ },
+ "cost": 0.244076,
+ "tasks": [
+  {
+   "quote": "For study 1, we generated ensembles of 50 effect size forecasts with GPT-3.5 (model gpt-3.5-turbo-0613) and GPT-4 (model gpt-4-0613) under default parameter settings as stand-alone tools.",
+   "page": 3,
+   "task_id": "T1",
+   "name": "LLMs as stand-alone forecasting tools",
+   "description": "Ensembles of 50 effect size forecasts for 24 effects from an anger expression study were generated using GPT-3.5 and GPT-4 as stand-alone tools.",
+   "sample": "GPT-3.5 and GPT-4",
+   "check": "near_page"
+  },
+  {
+   "quote": "In the ‘ChatGPT setting’, participants provided an initial unaided set of forecasts for the 24 effects. They were then provided access to a GPT-4 powered chatbot and allowed to revise their estimates.",
+   "page": 3,
+   "task_id": "T2",
+   "name": "Human/AI collaborative forecasting",
+   "description": "Participants provided initial unaided forecasts for 24 effects, then revised their forecasts with access to either a GPT-4 powered chatbot or Internet searches.",
+   "sample": "participants from a university subject pool",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Forecasts from a cohort of researchers (see (Tierney W, unpublished data)) are shown for comparison.",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Researcher cohort",
+   "is_reference": true,
+   "control_type": "expert_benchmark",
+   "treatment": "Forecasts from a cohort of researchers",
+   "sample": "researchers",
+   "n": 119,
+   "n_quote": "researcher cohort (n = 119)",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "For study 1, we generated ensembles of 50 effect size forecasts with GPT-3.5 (model gpt-3.5-turbo-0613)",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "GPT-3.5",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "GPT-3.5 (model gpt-3.5-turbo-0613) as stand-alone tools",
+   "sample": "GPT-3.5",
+   "n": 43,
+   "n_quote": "GPT-3.5 (43 valid runs)",
+   "n_page": 4,
+   "check": "near_page",
+   "n_check": "page"
+  },
+  {
+   "quote": "and GPT-4 (model gpt-4-0613) under default parameter settings as stand-alone tools.",
+   "page": 3,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "GPT-4",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "GPT-4 (model gpt-4-0613) under default parameter settings as stand-alone tools",
+   "sample": "GPT-4",
+   "n": 50,
+   "n_quote": "GPT-4 (50 runs)",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In the ‘ChatGPT setting’, participants provided an initial unaided set of forecasts for the 24 effects.",
+   "page": 3,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "ChatGPT setting (initial)",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "initial unaided set of forecasts",
+   "sample": "participants from a university subject pool",
+   "n": 116,
+   "n_quote": "Of the remaining 223 participants, 116 were in the ChatGPT setting",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "They were then provided access to a GPT-4 powered chatbot and allowed to revise their estimates.",
+   "page": 3,
+   "arm_id": "T3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "ChatGPT setting (revised)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "access to a GPT-4 powered chatbot and allowed to revise their estimates",
+   "sample": "participants from a university subject pool",
+   "n": 116,
+   "n_quote": "Of the remaining 223 participants, 116 were in the ChatGPT setting",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In the ‘Internet setting’, participants also provided an initial unaided set of forecasts for the 24 effects.",
+   "page": 3,
+   "arm_id": "C3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Internet setting (initial)",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "initial unaided set of forecasts",
+   "sample": "participants from a university subject pool",
+   "n": 107,
+   "n_quote": "and 107 in the Internet setting.",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "They were then allowed to revise their estimates with the help of information through Internet searches but were not allowed to use AI chatbots.",
+   "page": 3,
+   "arm_id": "C4",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Internet setting (revised)",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "revise their estimates with the help of information through Internet searches",
+   "sample": "participants from a university subject pool",
+   "n": 107,
+   "n_quote": "and 107 in the Internet setting.",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "The average squared error between forecasted and observed effects is well-suited to quantify accuracy for these continuous variables",
+   "page": 9,
+   "outcome_id": "O1",
+   "measure": "Average squared errors of individual forecasts",
+   "unit": null,
+   "direction": "down",
+   "how_measured": "the average squared error over the 24 forecasts an individual made",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "average squared error",
+   "check": "page"
+  },
+  {
+   "quote": "The Pearson correlation between forecasted and observed effects is used as a second accuracy metric because it is robust with respect to participants’ potential difficulties in judging the overall magnitude of experimental effects.",
+   "page": 9,
+   "outcome_id": "O2",
+   "measure": "Correlations with observed effects of individual forecasts",
+   "unit": "Pearson correlation coefficient",
+   "direction": "up",
+   "how_measured": "Pearson correlation coefficient between the 24 forecasted and observed effect sizes",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "correlation",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1. Average squared errors and correlations with observed outcomes for (a) individual forecasts, and (b) aggregated forecasts.",
+   "page": 4,
+   "outcome_id": "O3",
+   "measure": "Average squared error of aggregated forecasts",
+   "unit": null,
+   "direction": "down",
+   "how_measured": "average squared error of the aggregated response",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "average squared error",
+   "check": "page"
+  },
+  {
+   "quote": "(b) aggregated forecasts average squared error correlation with observed effects: columns:  | estimate | 95% CI | estimate | 95% CI",
+   "page": 4,
+   "outcome_id": "O4",
+   "measure": "Correlation of aggregated forecasts",
+   "unit": "Pearson correlation coefficient",
+   "direction": "up",
+   "how_measured": "correlation between the observed effects and aggregated response",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "correlation",
+   "check": "near_page"
+  },
+  {
+   "quote": "In the ChatGPT setting, revised forecasts are more accurate than initial forecasts, both in terms of smaller average squared errors",
+   "page": 6,
+   "outcome_id": "O5",
+   "measure": "Change of accuracies from initial to revised forecasts (average squared errors)",
+   "unit": null,
+   "direction": "down",
+   "how_measured": "reduction of error",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "change in average squared error",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 3. Change of accuracies from initial to revised forecasts. In the ChatGPT setting, revised forecasts are more accurate than initial forecasts",
+   "page": 6,
+   "outcome_id": "O6",
+   "measure": "Change of accuracies from initial to revised forecasts (correlations)",
+   "unit": null,
+   "direction": "up",
+   "how_measured": "increases in correlation",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "change in correlation",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "For both metrics, the accuracy was lower compared to the forecasts made by researchers with domain expertise (average squared errors: Wilcoxon rank-sum test, p < 0.001",
+   "page": 3,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In LLMs as stand-alone forecasting tools, GPT-3.5 versus Researcher cohort on Average squared errors of individual forecasts.",
+   "check": "page"
+  },
+  {
+   "quote": "correlation coefficients: two-sample t-test, p < 0.001; see also table 1 and the electronic supplementary material, tables ST4 and ST5).",
+   "page": 3,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In LLMs as stand-alone forecasting tools, GPT-3.5 versus Researcher cohort on Correlations with observed effects of individual forecasts.",
+   "check": "page"
+  },
+  {
+   "quote": "not statistically significantly different from the forecasts from the researcher cohort (Wilcoxon 1.0 0.8 0.6 0.4 0.2 0.0 Density 5 4",
+   "page": 4,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In LLMs as stand-alone forecasting tools, GPT-4 versus Researcher cohort on Average squared errors of individual forecasts.",
+   "model_quote": "not statistically significantly different from the forecasts from the researcher cohort (Wilcoxon rank-sum test, p = 0.822; for details see §4",
+   "check": "snapped"
+  },
+  {
+   "quote": "GPT-4 as a stand-alone tool again displays performance in the forecasting task that is comparable to our cohort of researchers with domain expertise",
+   "page": 5,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In LLMs as stand-alone forecasting tools, GPT-4 versus Researcher cohort on Correlations with observed effects of individual forecasts.",
+   "check": "page"
+  },
+  {
+   "quote": "which is smaller compared to the output from GPT-3.5 (Wilcoxon rank-sum test, p < 0.001; for details see §4 and the electronic supplementary material",
+   "page": 5,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In LLMs as stand-alone forecasting tools, GPT-4 versus GPT-3.5 on Average squared errors of individual forecasts.",
+   "check": "other_page"
+  },
+  {
+   "quote": "They were statistically significantly larger when compared to GPT-3.5 (two-sample t-test, p < 0.001; for details see §4 and the electronic supplementary material, table ST5).",
+   "page": 5,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In LLMs as stand-alone forecasting tools, GPT-4 versus GPT-3.5 on Correlations with observed effects of individual forecasts.",
+   "check": "page"
+  },
+  {
+   "quote": "an aggregated response that used the average predictions from GPT-3.5 across the 43 valid responses had an average squared error of 0.1, compared to 0.02",
+   "page": 3,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In LLMs as stand-alone forecasting tools, GPT-3.5 versus Researcher cohort on Average squared error of aggregated forecasts.",
+   "check": "page"
+  },
+  {
+   "quote": "and the correlation between the observed effects and aggregated response was 0.07, compared to 0.87 observed for the aggregated responses from the researcher cohort",
+   "page": 3,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In LLMs as stand-alone forecasting tools, GPT-3.5 versus Researcher cohort on Correlation of aggregated forecasts.",
+   "check": "page"
+  },
+  {
+   "quote": "aggregated response that used the average predictions from GPT-4 across the 50 repetitions had an average squared error of 0.03",
+   "page": 5,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In LLMs as stand-alone forecasting tools, GPT-4 versus Researcher cohort on Average squared error of aggregated forecasts.",
+   "check": "page"
+  },
+  {
+   "quote": "the correlation between the observed effects and an aggregated response that used the average predictions from GPT-4 prediction was 0.89",
+   "page": 5,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In LLMs as stand-alone forecasting tools, GPT-4 versus Researcher cohort on Correlation of aggregated forecasts.",
+   "check": "page"
+  },
+  {
+   "quote": "In the ChatGPT setting, the participants’ average squared forecasting error decreased after revisions (median 0.27 for the initial vs 0.23 for the revised forecasts).",
+   "page": 5,
+   "estimand_id": "E11",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 3"
+   ],
+   "statement": "In Human/AI collaborative forecasting, ChatGPT setting (revised) versus ChatGPT setting (initial) on Average squared errors of individual forecasts.",
+   "check": "page"
+  },
+  {
+   "quote": "Furthermore, in the ChatGPT setting, the participants’ correlations between forecasted and observed effects increased after revisions (mean 0.43 for initial vs 0.48 for revised forecasts)",
+   "page": 5,
+   "estimand_id": "E12",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 3"
+   ],
+   "statement": "In Human/AI collaborative forecasting, ChatGPT setting (revised) versus ChatGPT setting (initial) on Correlations with observed effects of individual forecasts.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing across the settings, we find suggestive evidence that revised forecasts from the ChatGPT setting had smaller average squared errors than the revised forecasts from the Internet setting",
+   "page": 5,
+   "estimand_id": "E13",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 3"
+   ],
+   "statement": "In Human/AI collaborative forecasting, ChatGPT setting (revised) versus Internet setting (revised) on Average squared errors of individual forecasts.",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, we find suggestive evidence that the revised forecasts from the ChatGPT setting had higher correlations with observed effects, compared to the revised forecasts from the Internet setting",
+   "page": 5,
+   "estimand_id": "E14",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 3"
+   ],
+   "statement": "In Human/AI collaborative forecasting, ChatGPT setting (revised) versus Internet setting (revised) on Correlations with observed effects of individual forecasts.",
+   "check": "page"
+  },
+  {
+   "quote": "differ significantly between the settings (rank sum tests on reduction of error: W = 5432, p = 0.11",
+   "page": 6,
+   "estimand_id": "E15",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Human/AI collaborative forecasting, ChatGPT setting (revised) versus Internet setting (revised) on Change of accuracies from initial to revised forecasts (average squared errors).",
+   "model_quote": "the improvements in accuracy do not differ significantly between the settings (rank sum tests on reduction of error: W = 5432, p = 0.11",
+   "check": "snapped"
+  },
+  {
+   "quote": "t-tests for increases in correlation: t207.37= 0.35, p = 0.72; note that these tests were not pre-registered",
+   "page": 6,
+   "estimand_id": "E16",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Human/AI collaborative forecasting, ChatGPT setting (revised) versus Internet setting (revised) on Change of accuracies from initial to revised forecasts (correlations).",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "E1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Primary specification for this comparison, reported in the main table and text.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": "(a) individual forecasts average squared errors",
+    "column": "mean",
+    "row": "GPT-3.5 (43 valid runs)",
+    "page": 4
+   },
+   "specification": "Comparison of per-arm means with Wilcoxon rank-sum test",
+   "n_ref": 119,
+   "mean_ref": 0.22,
+   "sd_ref": null,
+   "n_treat": 43,
+   "mean_treat": 0.22,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row researcher cohort (n = 119), column mean",
+   "mean_ref_quote": "researcher cohort (n = 119) | 0.02 | 3.33 | 0.09 | 0.22",
+   "mean_ref_page": 4,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "GPT-3.5 (43 valid runs) | 0.08 | 0.71 | 0.19 | 0.22",
+   "page": 4,
+   "text_quote": "Thus, for both metrics, the accuracy was lower compared to the forecasts made by researchers with domain expertise (average squared errors: Wilcoxon rank-sum test, p < 0.001",
+   "text_page": 5,
+   "check": "page",
+   "text_check": "elsewhere",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E2",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Primary specification for this comparison, reported in the main table and text.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": "(a) individual forecasts correlations with observed effects",
+    "column": "mean",
+    "row": "GPT-3.5 (43 valid runs)",
+    "page": 4
+   },
+   "specification": "Comparison of per-arm means with two-sample t-test",
+   "n_ref": 119,
+   "mean_ref": 0.61,
+   "sd_ref": null,
+   "n_treat": 43,
+   "mean_treat": 0.03,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row researcher cohort (n = 119), column mean",
+   "mean_ref_quote": "researcher cohort (n = 119) | -0.24 | 0.95 | 0.67 | 0.61",
+   "mean_ref_page": 4,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "GPT-3.5 (43 valid runs) | -0.36 | 0.45 | 0.02 | 0.03",
+   "page": 4,
+   "text_quote": "...correlation coefficients: two-sample t-test, p < 0.001; see also table 1...",
+   "text_page": 5,
+   "check": "table_cells",
+   "text_check": "elsewhere",
+   "mean_ref_check": "table_cells"
+  },
+  {
+   "estimate_id": "E3",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Primary specification for this comparison.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": "(a) individual forecasts average squared errors",
+    "column": "mean",
+    "row": "GPT-4 (50 runs)",
+    "page": 4
+   },
+   "specification": "Comparison of per-arm means with Wilcoxon rank-sum test",
+   "n_ref": 119,
+   "mean_ref": 0.22,
+   "sd_ref": null,
+   "n_treat": 50,
+   "mean_treat": 0.11,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.822,
+   "p_reported": "0.822",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row researcher cohort (n = 119), column mean",
+   "mean_ref_quote": "researcher cohort (n = 119) | 0.02 | 3.33 | 0.09 | 0.22",
+   "mean_ref_page": 4,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "GPT-4 (50 runs) | 0.03 | 0.39 | 0.09 | 0.11",
+   "page": 4,
+   "text_quote": "...not statistically significantly different from the forecasts from the researcher cohort (Wilcoxon rank-sum test, p = 0.822; for details see §4 and the electronic supplementary material, table ST4).",
+   "text_page": 5,
+   "check": "page",
+   "text_check": "not_found",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E4",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Primary specification for this comparison.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": "(a) individual forecasts correlations with observed effects",
+    "column": "mean",
+    "row": "GPT-4 (50 runs)",
+    "page": 4
+   },
+   "specification": "Comparison of per-arm means",
+   "n_ref": 119,
+   "mean_ref": 0.61,
+   "sd_ref": null,
+   "n_treat": 50,
+   "mean_treat": 0.75,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row researcher cohort (n = 119), column mean",
+   "mean_ref_quote": "researcher cohort (n = 119) | -0.24 | 0.95 | 0.67 | 0.61",
+   "mean_ref_page": 4,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "GPT-4 (50 runs) | 0.45 | 0.91 | 0.79 | 0.75",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "mean_ref_check": "table_cells"
+  },
+  {
+   "estimate_id": "E5",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Primary specification for this comparison.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": "(a) individual forecasts average squared errors",
+    "column": "mean",
+    "row": "GPT-4 (50 runs)",
+    "page": 4
+   },
+   "specification": "Comparison of per-arm means with Wilcoxon rank-sum test",
+   "n_ref": 43,
+   "mean_ref": 0.22,
+   "sd_ref": null,
+   "n_treat": 50,
+   "mean_treat": 0.11,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row GPT-3.5 (43 valid runs), column mean",
+   "mean_ref_quote": "GPT-3.5 (43 valid runs) | 0.08 | 0.71 | 0.19 | 0.22",
+   "mean_ref_page": 4,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "GPT-4 (50 runs) | 0.03 | 0.39 | 0.09 | 0.11",
+   "page": 4,
+   "text_quote": "The average squared errors of the individual forecasts... had a median of 0.09, which is smaller compared to the output from GPT-3.5 (Wilcoxon rank-sum test, p < 0.001...",
+   "text_page": 4,
+   "check": "page",
+   "text_check": "fragments",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E6",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Primary specification for this comparison.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": "(a) individual forecasts correlations with observed effects",
+    "column": "mean",
+    "row": "GPT-4 (50 runs)",
+    "page": 4
+   },
+   "specification": "Comparison of per-arm means with two-sample t-test",
+   "n_ref": 43,
+   "mean_ref": 0.03,
+   "sd_ref": null,
+   "n_treat": 50,
+   "mean_treat": 0.75,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row GPT-3.5 (43 valid runs), column mean",
+   "mean_ref_quote": "GPT-3.5 (43 valid runs) | -0.36 | 0.45 | 0.02 | 0.03",
+   "mean_ref_page": 4,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "GPT-4 (50 runs) | 0.45 | 0.91 | 0.79 | 0.75",
+   "page": 4,
+   "text_quote": "They were statistically significantly larger when compared to GPT-3.5 (two-sample t-test, p < 0.001...",
+   "text_page": 5,
+   "check": "table_cells",
+   "text_check": "page",
+   "mean_ref_check": "table_cells"
+  },
+  {
+   "estimate_id": "E7",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Primary specification for this aggregated outcome.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": "(b) aggregated forecasts average squared error",
+    "column": "estimate",
+    "row": "GPT-3.5",
+    "page": 4
+   },
+   "specification": "Comparison of aggregated responses",
+   "n_ref": null,
+   "mean_ref": 0.02,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.1,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, panel (b), row researcher cohort, column estimate",
+   "mean_ref_quote": "researcher cohort | 0.02 | 0.01 .. 0.04",
+   "mean_ref_page": 4,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "GPT-3.5 | 0.1 | 0.06 .. 0.15",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E8",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Primary specification for this aggregated outcome.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": "(b) aggregated forecasts correlation with observed effects",
+    "column": "estimate",
+    "row": "GPT-3.5",
+    "page": 4
+   },
+   "specification": "Comparison of aggregated responses",
+   "n_ref": null,
+   "mean_ref": 0.87,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.07,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, panel (b), row researcher cohort, column estimate",
+   "mean_ref_quote": "researcher cohort | 0.87 | 0.71 .. 0.94",
+   "mean_ref_page": 4,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "GPT-3.5 | 0.07 | -0.35 .. 0.46",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "mean_ref_check": "table_cells"
+  },
+  {
+   "estimate_id": "E9",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Primary specification for this aggregated outcome.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": "(b) aggregated forecasts average squared error",
+    "column": "estimate",
+    "row": "GPT-4",
+    "page": 4
+   },
+   "specification": "Comparison of aggregated responses",
+   "n_ref": null,
+   "mean_ref": 0.02,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.03,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, panel (b), row researcher cohort, column estimate",
+   "mean_ref_quote": "researcher cohort | 0.02 | 0.01 .. 0.04",
+   "mean_ref_page": 4,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "GPT-4 | 0.03 | 0.01 .. 0.04",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E10",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "Primary specification for this aggregated outcome.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": "(b) aggregated forecasts correlation with observed effects",
+    "column": "estimate",
+    "row": "GPT-4",
+    "page": 4
+   },
+   "specification": "Comparison of aggregated responses",
+   "n_ref": null,
+   "mean_ref": 0.87,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.89,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, panel (b), row researcher cohort, column estimate",
+   "mean_ref_quote": "researcher cohort | 0.87 | 0.71 .. 0.94",
+   "mean_ref_page": 4,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "GPT-4 | 0.89 | 0.76 .. 0.95",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "mean_ref_check": "table_cells"
+  },
+  {
+   "estimate_id": "E11",
+   "estimand_id": "E11",
+   "role": "main",
+   "why_role": "Primary specification for within-participant changes.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": "(a) individual forecasts average squared errors",
+    "column": "mean",
+    "row": "hybrid setting— GPT, revised ( n = 107)",
+    "page": 4
+   },
+   "specification": "Comparison of per-arm means with Wilcoxon signed rank test",
+   "n_ref": 107,
+   "mean_ref": 0.42,
+   "sd_ref": null,
+   "n_treat": 107,
+   "mean_treat": 0.35,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0046,
+   "p_reported": "0.0046",
+   "statistic": "V = 3670",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row hybrid setting— GPT, initial ( n = 107), column mean",
+   "mean_ref_quote": "hybrid setting— GPT, initial ( n = 107) | 0.05 | 4.11 | 0.27 | 0.42",
+   "mean_ref_page": 4,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "hybrid setting— GPT, revised ( n = 107) | 0.03 | 4.88 | 0.23 | 0.35",
+   "page": 4,
+   "text_quote": "The decrease is statistically significant (Wilcoxon signed rank test, V = 3670, p = 0.0046).",
+   "text_page": 5,
+   "check": "page",
+   "text_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E12",
+   "estimand_id": "E12",
+   "role": "main",
+   "why_role": "Primary specification for within-participant changes.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": "(a) individual forecasts correlations with observed effects",
+    "column": "mean",
+    "row": "hybrid setting— GPT, revised ( n = 107)",
+    "page": 4
+   },
+   "specification": "Comparison of per-arm means with paired t-test",
+   "n_ref": 107,
+   "mean_ref": 0.43,
+   "sd_ref": null,
+   "n_treat": 107,
+   "mean_treat": 0.48,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.017,
+   "p_reported": "0.017",
+   "statistic": "t115 = −2.43",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row hybrid setting— GPT, initial ( n = 107), column mean",
+   "mean_ref_quote": "hybrid setting— GPT, initial ( n = 107) | -0.29 | 0.92 | 0.49 | 0.43",
+   "mean_ref_page": 4,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "hybrid setting— GPT, revised ( n = 107) | -0.3 | 0.95 | 0.59 | 0.48",
+   "page": 4,
+   "text_quote": "Furthermore, in the ChatGPT setting, the participants’ correlations between forecasted and observed effects increased after revisions (mean 0.43 for initial vs 0.48 for revised forecasts), with suggestive evidence for the increase ( t115 = −2.43, p = 0.017).",
+   "text_page": 5,
+   "check": "table_cells",
+   "text_check": "page",
+   "mean_ref_check": "table_cells"
+  },
+  {
+   "estimate_id": "E13",
+   "estimand_id": "E13",
+   "role": "main",
+   "why_role": "Primary specification comparing across settings.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": "(a) individual forecasts average squared errors",
+    "column": "mean",
+    "row": "hybrid setting— GPT, revised ( n = 107)",
+    "page": 4
+   },
+   "specification": "Comparison of per-arm means with rank sum test",
+   "n_ref": 116,
+   "mean_ref": 0.48,
+   "sd_ref": null,
+   "n_treat": 107,
+   "mean_treat": 0.35,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.006,
+   "p_reported": "0.006",
+   "statistic": "W = 4874",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row hybrid setting— Internet, revised ( n = 116), column mean",
+   "mean_ref_quote": "hybrid setting— Internet, revised ( n = 116) | 0.08 | 4.92 | 0.28 | 0.48",
+   "mean_ref_page": 4,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "hybrid setting— GPT, revised ( n = 107) | 0.03 | 4.88 | 0.23 | 0.35",
+   "page": 4,
+   "text_quote": "Comparing across the settings, we find suggestive evidence that revised forecasts from the ChatGPT setting had smaller average squared errors than the revised forecasts from the Internet setting ( W = 4874, p = 0.006).",
+   "text_page": 5,
+   "check": "page",
+   "text_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E14",
+   "estimand_id": "E14",
+   "role": "main",
+   "why_role": "Primary specification comparing across settings.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": "(a) individual forecasts correlations with observed effects",
+    "column": "mean",
+    "row": "hybrid setting— GPT, revised ( n = 107)",
+    "page": 4
+   },
+   "specification": "Comparison of per-arm means with t-test",
+   "n_ref": 116,
+   "mean_ref": 0.37,
+   "sd_ref": null,
+   "n_treat": 107,
+   "mean_treat": 0.48,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.026,
+   "p_reported": "0.026",
+   "statistic": "t219.27= 2.24",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row hybrid setting— Internet, revised ( n = 116), column mean",
+   "mean_ref_quote": "hybrid setting— Internet, revised ( n = 116) | -0.58 | 0.92 | 0.41 | 0.37",
+   "mean_ref_page": 4,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "hybrid setting— GPT, revised ( n = 107) | -0.3 | 0.95 | 0.59 | 0.48",
+   "page": 4,
+   "text_quote": "Similarly, we find suggestive evidence that the revised forecasts from the ChatGPT setting had higher correlations with observed effects, compared to the revised forecasts from the Internet setting (t219.27= 2.24, p = 0.026).",
+   "text_page": 5,
+   "check": "table_cells",
+   "text_check": "page",
+   "mean_ref_check": "table_cells"
+  },
+  {
+   "estimate_id": "E15",
+   "estimand_id": "E15",
+   "role": "main",
+   "why_role": "Primary difference-in-differences test reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Rank sum test on reduction of error (difference in differences)",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.11,
+   "p_reported": "0.11",
+   "statistic": "W = 5432",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "differ significantly between the settings (rank sum tests on reduction of error: W = 5432, p = 0.11",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "model_quote": "the improvements in accuracy do not differ significantly between the settings (rank sum tests on reduction of error: W = 5432, p = 0.11",
+   "check": "snapped"
+  },
+  {
+   "estimate_id": "E16",
+   "estimand_id": "E16",
+   "role": "main",
+   "why_role": "Primary difference-in-differences test reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "t-test for increases in correlation (difference in differences)",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.72,
+   "p_reported": "0.72",
+   "statistic": "t207.37= 0.35",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "t-tests for increases in correlation: t207.37= 0.35, p = 0.72",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C"
+    ],
+    [
+     "T2",
+     "T1"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10"
+   ],
+   "estimates": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "In brief, for study 1, we generated ensembles of 50 effect size forecasts with GPT-3.5 (model gpt-3.5-turbo-0613) and GPT-4 (model gpt-4-0613) under default parameter settings as stand-alone tools.",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_ai",
+     "vs_benchmark"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Researcher cohort",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "cohort of researchers",
+      "n_arm": 119
+     },
+     {
+      "arm_id": "T1",
+      "label": "GPT-3.5",
+      "is_reference": false,
+      "ai_model": "gpt-3.5-turbo-0613",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "GPT-3.5",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "GPT-4",
+      "is_reference": false,
+      "ai_model": "gpt-4-0613",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "GPT-4",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T2",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T3",
+     "C2"
+    ],
+    [
+     "T3",
+     "C4"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O2",
+    "O5",
+    "O6"
+   ],
+   "estimands": [
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16"
+   ],
+   "estimates": [
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Participants in study 2 attended in-person and were randomized into one of the following two experimental conditions.",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "ChatGPT setting (initial)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "participants from a university subject pool",
+      "n_arm": 116
+     },
+     {
+      "arm_id": "C4",
+      "label": "Internet setting (revised)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "participants from a university subject pool",
+      "n_arm": 107
+     },
+     {
+      "arm_id": "T3",
+      "label": "ChatGPT setting (revised)",
+      "is_reference": false,
+      "ai_model": "GPT-4",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "participants from a university subject pool",
+      "n_arm": 116
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P7",
+    "page": 2,
+    "text": "For the remainder of §1, we will first give a description of the forecasting task, and then provide a brief description of study 1 and study 2. A more comprehensive description of the design of both studies is given in §4. For the forecasting task, we used 24 effect sizes from a recent crowdsourced study (Tierney W, unpublished data) investigating reactions to female and male professionals who express anger in a professional environment. This ‘many-labs’ [ 30] and ‘many-designs’ [ 11,31,32] initiative, in the following referred to as the ‘anger expression study’, was conducted in March–June 2021.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "goal_path_specification"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P8",
+    "page": 2,
+    "text": "When we conducted the forecasting study presented here, the 24 effect sizes were known to us, but they were not yet published in any format. Each participant in the anger expression study evaluated a target individual who responded to a situation in her or his work environment (Tierney W, unpublished data). Using a many-design approach, independent teams of researchers created 27 experimental designs manipulating both emotional expression (anger or no-anger) and the gender of the target (female or male). These included both a direct replication (same materials and methods) of the earlier research finding that anger expressions signal status and competence for men but elicit backlash against women [ 33], and 26 conceptual replications (same idea, different method).",
+    "found": true,
+    "informs": [
+     "resources_context",
+     "goal_path_specification"
+    ],
+    "words": 118
+   },
+   {
+    "chunk": "P9",
+    "page": 2,
+    "text": "In all of the designs, two key experimental conditions were used: in the ‘anger condition’, the target person is depicted to respond to the incident with anger; in the ‘no-anger condition’ the target responds to the same incident neutrally or with sadness. The 27 designs used a variety of workplace situations as well as different formats (e.g. videos, audio recordings, graphic novel, written vignettes and ostensive newspaper stories) to depict the incident, manipulate the target’s gender, and portray her or his response. A large number of participants ( n = 7 665, both female and male) from 23 countries were recruited into the experiment.",
+    "found": true,
+    "informs": [
+     "resources_context"
+    ],
+    "words": 104
+   },
+   {
+    "chunk": "P10",
+    "page": 2,
+    "text": "Each participant was randomized into a single between-subjects condition and then evaluated the target person on numeric scales along six characteristics (competence, warmth, being ‘out-of-control’, dominance, assertiveness and accorded status). The difference in these ratings between ‘anger condition’ and ‘no-anger condition’ for the four combinations of target gender × participant gender defined the 24 effect sizes that are the focus of this forecasting study. The anger expression study contains a forecasting component, where effect size forecasts were elicited from a cohort of researchers ( n = 119) through an incentivized survey (see Supplement 17",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "knowledge_education"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P12",
+    "page": 3,
+    "text": "However, such gender biases did not reliably emerge across the many designs and subject populations in the crowdsourced replication initiative. We present two forecasting investigations examining whether LLMs (GPT-3.5 and GPT-4) can generate accurate effect size predictions for the anger expression study (study 1), and whether human– AI collaboration can improve human forecasts (study 2). In brief, for study 1, we generated ensembles of 50 effect size forecasts with GPT-3.5 (model gpt-3.5-turbo-0613) and GPT-4 (model gpt-4-0613) under default parameter settings as stand-alone tools. Moreover, in a robustness analysis, we also explored the impact of the temperature parameter on GPT-4 model responses (see the electronic supplementary material).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 106
+   },
+   {
+    "chunk": "P38",
+    "page": 7,
+    "text": "Interestingly, the ensemble of GPT-4 responses displays ‘wisdom-of-the-crowds’ in that the aggregated response is about as accurate as its most accurate individual forecast, which has also been observed for forecasting in other domains [ 19]. It remains to be investigated if the accuracy of aggregated ‘wisdom-of-crowds’ LLM responses depends on the temperature parameter. Our results from study 2 indicate that laypeople can improve the quality of their individual forecasts of scientific results by collaborating with AI. There was a substantial difference between the accuracies of forecasts from researchers with domain expertise, and forecasts from the cohort of participants at Auckland University, which consists of undergraduate and graduate students.",
+    "found": true,
+    "informs": [
+     "knowledge_education"
+    ],
+    "words": 108
+   },
+   {
+    "chunk": "P44",
+    "page": 8,
+    "text": "By contrast, crowds of human experts cannot realistically be recruited repeatedly, and they will only be able and willing to submit a comparatively limited number of forecasts at any given point in time. With LLMs and other AI tools becoming more accurate, and their capabilities and limitations better understood, they are likely to play an increasing role in empirical research. Methods 4.1. Study 1: forecasts generated by GPT-3.5 and GPT-4 To query GPT-3.5 and GPT-4 for forecasts about the effects in the anger expression study, we used a prompt derived from the survey used for the researcher cohort in the forecasting part of the anger expression study (see Supplement 17 in (Tierney W, unpublished data) and the electronic supplementary material).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "goal_path_specification"
+    ],
+    "words": 120
+   },
+   {
+    "chunk": "P45",
+    "page": 8,
+    "text": "For the prompt, we focused on 24 questions from the survey, removed repetitions in the instructions and avoided technical language. We omitted 12 questions from the original survey because they did not elicit predictions for between-condition effects. We started by submitting all 24 questions on 4 July 2023, to ChatGPT (model GPT-3.5) in a single prompt, without any further adjustments, using the OpenAI chatbot user interface from a personal account of the corresponding author. The chatbot returned 24 values along with some commentary (see the electronic supplementary material, S2 for prompt and response).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P46",
+    "page": 8,
+    "text": "The same query was sent on 12 September 2023, to GPT-4 using the OpenAI application programming interface (API), and chatbotui.com as the user interface (see the electronic supplementary material, S3 for the response). To further investigate the responses of GPT-3.5 and GPT-4, we then submitted the prompt 50 times to each of the two models gpt-3.5turbo-0613 and gpt-4-0613, using the R library ‘httr’ [ 45] and default model parameters. Additionally, we ran gpt-4-0613 50 times with temperature parameters of 0, 0.2, 0.6 and 1.0 (default), respectively, for a robustness analysis shown in the electronic supplementary material.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 96
+   },
+   {
+    "chunk": "P47",
+    "page": 8,
+    "text": "The original prompt was modified with the objective to receive the 24 numerical effect size estimates in a standardized format without additional text commentary (see the electronic supplementary material, S5–S7 for the prompt and all responses). We used GPT-4 model gpt-4-0613 even though updated models (including GPT-4turbo) became available in November 2023. The models gpt-3.5-turbo-0613 and gpt-4-0613 have the same training data cut-off date (September 2021). The context window is 4 096 tokens for gpt-3.5turbo-0613, and 8 192 tokens for gpt-4-0613. We excluded responses from further analysis, that either did not consist of 24 values or were not between the bounds of effect sizes of Cohen’s d = ± 3 as used for the human cohorts.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 116
+   }
+  ],
+  "T2": [
+   {
+    "chunk": "P7",
+    "page": 2,
+    "text": "For the remainder of §1, we will first give a description of the forecasting task, and then provide a brief description of study 1 and study 2. A more comprehensive description of the design of both studies is given in §4. For the forecasting task, we used 24 effect sizes from a recent crowdsourced study (Tierney W, unpublished data) investigating reactions to female and male professionals who express anger in a professional environment. This ‘many-labs’ [ 30] and ‘many-designs’ [ 11,31,32] initiative, in the following referred to as the ‘anger expression study’, was conducted in March–June 2021.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "goal_path_specification"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P8",
+    "page": 2,
+    "text": "When we conducted the forecasting study presented here, the 24 effect sizes were known to us, but they were not yet published in any format. Each participant in the anger expression study evaluated a target individual who responded to a situation in her or his work environment (Tierney W, unpublished data). Using a many-design approach, independent teams of researchers created 27 experimental designs manipulating both emotional expression (anger or no-anger) and the gender of the target (female or male). These included both a direct replication (same materials and methods) of the earlier research finding that anger expressions signal status and competence for men but elicit backlash against women [ 33], and 26 conceptual replications (same idea, different method).",
+    "found": true,
+    "informs": [
+     "resources_context",
+     "goal_path_specification"
+    ],
+    "words": 118
+   },
+   {
+    "chunk": "P9",
+    "page": 2,
+    "text": "In all of the designs, two key experimental conditions were used: in the ‘anger condition’, the target person is depicted to respond to the incident with anger; in the ‘no-anger condition’ the target responds to the same incident neutrally or with sadness. The 27 designs used a variety of workplace situations as well as different formats (e.g. videos, audio recordings, graphic novel, written vignettes and ostensive newspaper stories) to depict the incident, manipulate the target’s gender, and portray her or his response. A large number of participants ( n = 7 665, both female and male) from 23 countries were recruited into the experiment.",
+    "found": true,
+    "informs": [
+     "resources_context"
+    ],
+    "words": 104
+   },
+   {
+    "chunk": "P10",
+    "page": 2,
+    "text": "Each participant was randomized into a single between-subjects condition and then evaluated the target person on numeric scales along six characteristics (competence, warmth, being ‘out-of-control’, dominance, assertiveness and accorded status). The difference in these ratings between ‘anger condition’ and ‘no-anger condition’ for the four combinations of target gender × participant gender defined the 24 effect sizes that are the focus of this forecasting study. The anger expression study contains a forecasting component, where effect size forecasts were elicited from a cohort of researchers ( n = 119) through an incentivized survey (see Supplement 17",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P13",
+    "page": 3,
+    "text": "For study 2, we implemented a human/AI collaborative setting with a cohort of participants from a university subject pool. Participants in study 2 attended in-person and were randomized into one of the following two experimental conditions. In the ‘ChatGPT setting’, participants provided an initial unaided set of forecasts for the 24 effects. They were then provided access to a GPT-4 powered chatbot and allowed to revise their estimates. In the ‘Internet setting’, participants also provided an initial unaided set of forecasts for the 24 effects. They were then allowed to revise their estimates with the help of information through Internet searches but were not allowed to use AI chatbots.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 109
+   },
+   {
+    "chunk": "P38",
+    "page": 7,
+    "text": "Interestingly, the ensemble of GPT-4 responses displays ‘wisdom-of-the-crowds’ in that the aggregated response is about as accurate as its most accurate individual forecast, which has also been observed for forecasting in other domains [ 19]. It remains to be investigated if the accuracy of aggregated ‘wisdom-of-crowds’ LLM responses depends on the temperature parameter. Our results from study 2 indicate that laypeople can improve the quality of their individual forecasts of scientific results by collaborating with AI. There was a substantial difference between the accuracies of forecasts from researchers with domain expertise, and forecasts from the cohort of participants at Auckland University, which consists of undergraduate and graduate students.",
+    "found": true,
+    "informs": [
+     "knowledge_education"
+    ],
+    "words": 108
+   },
+   {
+    "chunk": "P50",
+    "page": 9,
+    "text": "Study 2: human/AI collaborative forecasting In our human/AI collaborative forecasting experiment, we investigated whether a GPT-4 powered chatbot can help forecasters from a university subject pool to predict the outcomes of the 24 effects from the anger backlash study. We investigated two different experimental conditions, labelled ‘ChatGPT setting’ and ‘Internet setting’. Both settings consisted of two stages. In the ChatGPT setting, participants received initial instructions and then were asked to provide an initial set of 24 predictions that are made without any aid beyond the information provided in the instructions.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P51",
+    "page": 9,
+    "text": "Participants had 25 min to read the instructions and complete their initial predictions. In the second stage, participants could use a GPT-4 powered chatbot to revise their predictions. They had an additional 25 min to complete this task, and faced no constraints in how they queried the language model. We used chatbotui.com as a user interface together with an OpenAI API key to provide access to GPT-4 (see the electronic supplementary material). The Internet setting was structured in the same way, but in stage 2, participants could use internet resources such as web searches.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P52",
+    "page": 9,
+    "text": "Participants in the Internet setting were not allowed to use ChatGPT or other AI chatbots. Their Internet browser was set to www.google.com. The survey to enter the initial and revised predictions was implemented in Qualtrics and concluded with a brief demographic section with questions covering gender, political orientation (conservativeliberal), and gender system justification [ 47]. Instructions and Qualtrics surveys are available on the Open Science Framework (OSF; osf.io/g5zcx). Participants were recruited through ORSEE [ 48] from a subject pool that is open to the public and consists largely of undergraduate and postgraduate students.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "knowledge_education"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P53",
+    "page": 9,
+    "text": "Participation was in person at the DECIDE laboratory at the University of Auckland. Participants received a fixed payment of NZD 20 for participating in the experiment; one in four participants was randomly selected to receive a bonus of up to NZD 25 that was calculated as NZD max(0.25-( SqErr * 25)), with SqErr being the average over the squared error of one randomly selected effect from the initial survey and one randomly selected effect from the revised survey. We set the target sample size to a minimum of 110 participants in each setting, and we stopped recruiting once this number had been reached.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 103
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 1,
+    "text": "11: 240682. https://doi.org/10.1098/rsos.240682 Received: 28 April 2024 Accepted: 12 August 2024 Subject Category: Computer science and artificial intelligence Subject Areas: algorithmic information theory Keywords: forecasting, large language models, metaresearch Author for correspondence: Thomas Pfeiffer e-mail: T.Pfeiffer@massey.ac.nz Electronic supplementary material is available online at https://doi.org/10.6084/ m9.figshare.c.7431945.",
+    "unit_ids": [],
+    "may_hold": "electronic supplementary material"
+   },
+   {
+    "id": "X2",
+    "page": 2,
+    "text": "The anger expression study contains a forecasting component, where effect size forecasts were elicited from a cohort of researchers ( n = 119) through an incentivized survey (see Supplement 17",
+    "unit_ids": [],
+    "may_hold": "incentivized survey"
+   },
+   {
+    "id": "X3",
+    "page": 3,
+    "text": "in (Tierney W, unpublished data); electronic supplementary material; and §4 for further detail).",
+    "unit_ids": [],
+    "may_hold": "further detail"
+   },
+   {
+    "id": "X4",
+    "page": 3,
+    "text": "Moreover, in a robustness analysis, we also explored the impact of the temperature parameter on GPT-4 model responses (see the electronic supplementary material).",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "robustness analysis on the temperature parameter"
+   },
+   {
+    "id": "X5",
+    "page": 3,
+    "text": "Aggregated effect size forecasts are shown in the electronic supplementary material, table ST1.",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "aggregated effect size forecasts"
+   },
+   {
+    "id": "X6",
+    "page": 3,
+    "text": "For GPT-3.5, we observed that responses to the prompts were not always in line with the instructions (see the electronic supplementary material, §6).",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "responses not in line with instructions"
+   },
+   {
+    "id": "X7",
+    "page": 3,
+    "text": "All responses, including those excluded from our analyses, are shown in the electronic supplementary material, §6 and §7.",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "all responses, including excluded ones"
+   },
+   {
+    "id": "X8",
+    "page": 3,
+    "text": "For the 43 included responses from GPT-3.5, there was variation in the returned values, with the standard deviations for predictions for an effect falling in the range between 0.26 and 0.45 (see the electronic supplementary material, table ST2).",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "standard deviations for predictions"
+   },
+   {
+    "id": "X9",
+    "page": 3,
+    "text": "Thus, for both metrics, the accuracy was lower compared to the forecasts made by researchers with domain expertise (average squared errors: Wilcoxon rank-sum test, p < 0.001; correlation coefficients: two-sample t-test, p < 0.001; see also table 1 and the electronic supplementary material, tables ST4 and ST5).",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "statistical tests comparing accuracy"
+   },
+   {
+    "id": "X10",
+    "page": 3,
+    "text": "A robustness analysis (shown in the electronic supplementary material, table ST6), shows that, when using a temperature parameter of 0 rather than the default value of 1, the responses are still stochastic but display less variation.",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "robustness analysis for temperature 0"
+   },
+   {
+    "id": "X11",
+    "page": 4,
+    "text": "average squared errors of the individual forecasts (see table 1 and figure 1a) obtained under default temperature had a median of 0.09, which is smaller compared to the output from GPT-3.5 (Wilcoxon rank-sum test, p < 0.001; for details see §4 and the electronic supplementary material, table ST4), and not statistically significantly different from the forecasts from the researcher cohort (Wilcoxon 1.0 0.8 0.6 0.4 0.2 0.0 Density 5 4 3 2 1 0 –4 –3 –2 –1 0 1 2 –0.5 0.0 0.5 1.0 Average error (log–transformed) Correlation coefficient Individual average errors Correlation between forecast and outcome GPT–3.5 sample GPT–4 sample Researcher sample (a) ( b) Figure 1.",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "details on average squared errors"
+   },
+   {
+    "id": "X12",
+    "page": 5,
+    "text": "rank-sum test, p = 0.822; for details see §4 and the electronic supplementary material, table ST4).",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "details on statistical tests"
+   },
+   {
+    "id": "X13",
+    "page": 5,
+    "text": "They were statistically significantly larger when compared to GPT-3.5 (two-sample t-test, p < 0.001; for details see §4 and the electronic supplementary material, table ST5).",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "details on statistical tests for correlation"
+   },
+   {
+    "id": "X14",
+    "page": 5,
+    "text": "Thus, in contrast to GPT-3.5, GPT-4 as a stand-alone tool again displays performance in the forecasting task that is comparable to our cohort of researchers with domain expertise, a finding that is robust with respect to changes in the temperature parameter (see the electronic supplementary material, table ST7).",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "robustness to temperature parameter"
+   },
+   {
+    "id": "X15",
+    "page": 5,
+    "text": "Average squared errors were larger (median 0.28 vs 0.09; Wilcoxon rank-sum test, p < 0.001; for details see §4 and the electronic supplementary material, table ST4) and correlations between forecasted and observed effects lower (mean 0.38 vs 0.61; two-sample t-test, p < 0.001; for details see §4 and the electronic supplementary material, table ST5).",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "details on statistical tests"
+   },
+   {
+    "id": "X16",
+    "page": 6,
+    "text": "We find no statistically significant differences in the average squared forecasting errors for the initial forecasts between male and female forecasters, and no effects for political orientation, or gender system justification (see the electronic supplementary material, table ST3).",
+    "unit_ids": [
+     "U2"
+    ],
+    "may_hold": "differences by demographics"
+   },
+   {
+    "id": "X17",
+    "page": 7,
+    "text": "The responses of the LLMs to our prompts show considerable variation which is influenced by the temperature parameter (see the electronic supplementary material, tables ST6 and ST7).",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "variation influenced by temperature parameter"
+   },
+   {
+    "id": "X18",
+    "page": 8,
+    "text": "Study 1: forecasts generated by GPT-3.5 and GPT-4 To query GPT-3.5 and GPT-4 for forecasts about the effects in the anger expression study, we used a prompt derived from the survey used for the researcher cohort in the forecasting part of the anger expression study (see Supplement 17 in (Tierney W, unpublished data) and the electronic supplementary material).",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "survey and prompt details"
+   },
+   {
+    "id": "X19",
+    "page": 8,
+    "text": "The chatbot returned 24 values along with some commentary (see the electronic supplementary material, S2 for prompt and response).",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "prompt and response for GPT-3.5"
+   },
+   {
+    "id": "X20",
+    "page": 8,
+    "text": "The same query was sent on 12 September 2023, to GPT-4 using the OpenAI application programming interface (API), and chatbotui.com as the user interface (see the electronic supplementary material, S3 for the response).",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "response for GPT-4"
+   },
+   {
+    "id": "X21",
+    "page": 8,
+    "text": "Additionally, we ran gpt-4-0613 50 times with temperature parameters of 0, 0.2, 0.6 and 1.0 (default), respectively, for a robustness analysis shown in the electronic supplementary material.",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "robustness analysis for temperature parameters"
+   },
+   {
+    "id": "X22",
+    "page": 8,
+    "text": "The original prompt was modified with the objective to receive the 24 numerical effect size estimates in a standardized format without additional text commentary (see the electronic supplementary material, S5–S7 for the prompt and all responses).",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "modified prompt and responses"
+   },
+   {
+    "id": "X23",
+    "page": 8,
+    "text": "All responses, including those excluded from our analyses, are shown in the electronic supplementary material, §6 and §7.",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "all responses including excluded ones"
+   },
+   {
+    "id": "X24",
+    "page": 9,
+    "text": "We used chatbotui.com as a user interface together with an OpenAI API key to provide access to GPT-4 (see the electronic supplementary material).",
+    "unit_ids": [
+     "U2"
+    ],
+    "may_hold": "details on the user interface and API access"
+   },
+   {
+    "id": "X25",
+    "page": 10,
+    "text": "The results of these tests that were not pre-registered are shown in the electronic supplementary material, tables ST4 and ST5.",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "results of non-pre-registered tests"
+   },
+   {
+    "id": "X26",
+    "page": 10,
+    "text": "Supplementary material is available online [52].",
+    "unit_ids": [],
+    "may_hold": "supplementary material"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   18,
+   34
+  ],
+  "text": "We tested whether large language models (LLMs) can help predict results from a complex behavioural science experiment. In study 1, we investigated the performance of the widely used LLMs GPT-3.5 and GPT-4 in forecasting the empirical findings of a large-scale experimental study of emotions, gender, and social perceptions. We found that GPT-4, but not GPT-3.5, matched the performance of a cohort of 119 human experts, with correlations of 0.89 (GPT-4), 0.07 (GPT-3.5) and 0.87 (human experts) between aggregated forecasts and realized effect sizes. In study 2, providing participants from a university subject pool the opportunity to query a GPT-4 powered chatbot significantly increased the accuracy of their forecasts. Results indicate promise for artificial intelligence (AI) to help anticipate—at scale and minimal cost—which claims about human behaviour will find empirical support and which ones will not. Our discussion focuses on avenues for human–AI collaboration in science."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "We tested whether large language models (LLMs) can help predict results from a complex behavioural science experiment.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "In study 1, we investigated the performance of the widely used LLMs GPT-3.5 and GPT-4 in forecasting the empirical findings of a large-scale experimental study of emotions, gender, and social perceptions.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "We found that GPT-4, but not GPT-3.5, matched the performance of a cohort of 119 human experts, with correlations of 0.89 (GPT-4), 0.07 (GPT-3.5) and 0.87 (human experts) between aggregated forecasts and realized effect sizes.",
+   "kind": "result",
+   "numbers": [
+    "0.89",
+    "0.07",
+    "0.87"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I32",
+     "page": 2,
+     "text": "The anger expression study contains a forecasting component, where effect size forecasts were elicited from a cohort of researchers ( n = 119) through an incentivized survey (see Supplement 17"
+    },
+    {
+     "id": "I34",
+     "page": 3,
+     "text": "This cohort was able to anticipate the replication results, in that forecasted and observed effect sizes were statistically significantly positively correlated (r = 0.87)."
+    }
+   ],
+   "intro_has_number": true,
+   "note": "The introduction states the baseline result for human experts, but does not report the findings regarding the LLMs.",
+   "estimate_ids": [
+    "E8",
+    "E10"
+   ],
+   "coverage": "exact",
+   "why": "The claim's stated correlations of 0.89 (GPT-4), 0.07 (GPT-3.5), and 0.87 (human experts) match the treated and reference means in estimates E8 and E10.",
+   "number_checks": [
+    {
+     "number": "0.89",
+     "value": 0.89,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E10",
+     "field": "mean_treat"
+    },
+    {
+     "number": "0.07",
+     "value": 0.07,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E8",
+     "field": "mean_treat"
+    },
+    {
+     "number": "0.87",
+     "value": 0.87,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E8",
+     "field": "mean_ref"
+    },
+    {
+     "number": "119",
+     "value": 119.0,
+     "from": "I32",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "17",
+     "value": 17.0,
+     "from": "I32",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "0.87",
+     "value": 0.87,
+     "from": "I34",
+     "found": "exact",
+     "in": "E8",
+     "field": "mean_ref"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "4/6",
+   "flag": null
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "In study 2, providing participants from a university subject pool the opportunity to query a GPT-4 powered chatbot significantly increased the accuracy of their forecasts.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E11",
+    "E12"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "Results indicate promise for artificial intelligence (AI) to help anticipate—at scale and minimal cost—which claims about human behaviour will find empirical support and which ones will not.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "Our discussion focuses on avenues for human–AI collaboration in science.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "c1",
+   "sentence_id": "A3",
+   "statement": "Output quality, measured by the correlation of aggregated forecasts, for stand-alone GPT-4 matched the performance of human experts.",
+   "unit_id": "U1",
+   "number": "0.89",
+   "direction": "null_effect",
+   "subgroup_or_horizon": "GPT-4",
+   "intro_ids": [
+    "I34"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D8",
+    "D28"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I34",
+     "page": 3,
+     "text": "This cohort was able to anticipate the replication results, in that forecasted and observed effect sizes were statistically significantly positively correlated (r = 0.87)."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 7,
+     "text": "Remarkably, GPT-4 performed approximately as well as a cohort of human experts in predicting the overall results of a highly complex crowdsourced many-designs and many-labs research project."
+    },
+    {
+     "id": "D8",
+     "page": 7,
+     "text": "The contrasting results for GPT-3.5 and GPT-4 show that the performance in forecasting empirical effects in the social and behavioural sciences can differ substantially between models, and that it may continue to improve into the future."
+    },
+    {
+     "id": "D28",
+     "page": 7,
+     "text": "However, the rapid advances in AI—note the dramatic improvement in forecasting precision between GPT-3.5 and GPT-4 in the present study 1—raises the possibility that 7royalsocietypublishing.org/journal/rsos R. Soc."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0.87",
+    "1",
+    "3.5",
+    "4",
+    "7"
+   ]
+  },
+  {
+   "id": "c2",
+   "sentence_id": "A3",
+   "statement": "Output quality, measured by the correlation of aggregated forecasts, for stand-alone GPT-3.5 was lower than that of human experts and GPT-4.",
+   "unit_id": "U1",
+   "number": "0.07",
+   "direction": "worse",
+   "subgroup_or_horizon": "GPT-3.5",
+   "intro_ids": [
+    "I34"
+   ],
+   "conclusion_ids": [
+    "D8",
+    "D28"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I34",
+     "page": 3,
+     "text": "This cohort was able to anticipate the replication results, in that forecasted and observed effect sizes were statistically significantly positively correlated (r = 0.87)."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D8",
+     "page": 7,
+     "text": "The contrasting results for GPT-3.5 and GPT-4 show that the performance in forecasting empirical effects in the social and behavioural sciences can differ substantially between models, and that it may continue to improve into the future."
+    },
+    {
+     "id": "D28",
+     "page": 7,
+     "text": "However, the rapid advances in AI—note the dramatic improvement in forecasting precision between GPT-3.5 and GPT-4 in the present study 1—raises the possibility that 7royalsocietypublishing.org/journal/rsos R. Soc."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0.87",
+    "1",
+    "3.5",
+    "4",
+    "7"
+   ]
+  },
+  {
+   "id": "c3",
+   "sentence_id": "A4",
+   "statement": "Output quality on the human/AI collaborative forecasting task increased when participants were provided the opportunity to query a GPT-4 powered chatbot.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D14"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D14",
+     "page": 7,
+     "text": "Our results from study 2 indicate that laypeople can improve the quality of their individual forecasts of scientific results by collaborating with AI."
+    }
+   ],
+   "numbers_in_restatements": [
+    "2"
+   ]
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 7,
+   "text": "Discussion Our results demonstrate that there is potential for LLMs as stand-alone tools to generate accurate predictions for the effects from studies in the social and behavioural sciences."
+  },
+  {
+   "id": "D2",
+   "page": 7,
+   "text": "Remarkably, GPT-4 performed approximately as well as a cohort of human experts in predicting the overall results of a highly complex crowdsourced many-designs and many-labs research project."
+  },
+  {
+   "id": "D3",
+   "page": 7,
+   "text": "The next step towards establishing the general use of AI in forecasting contexts is to examine how well our findings generalize to other sorts of research questions and research designs."
+  },
+  {
+   "id": "D4",
+   "page": 7,
+   "text": "Ideally, such a test should rely on predictions that are made before an experiment is conducted."
+  },
+  {
+   "id": "D5",
+   "page": 7,
+   "text": "Such an approach ensures that not only the model is ‘blind’ to the results (i.e. the results are not part of the data used to train the models), but also the researchers who design the prompts."
+  },
+  {
+   "id": "D6",
+   "page": 7,
+   "text": "The latter is important because forecasts can be influenced (inadvertently or not) through prompt design."
+  },
+  {
+   "id": "D7",
+   "page": 7,
+   "text": "Although in our study the researchers who designed the prompts knew the results, we aimed to minimize such an influence by committing to a single prompt."
+  },
+  {
+   "id": "D8",
+   "page": 7,
+   "text": "The contrasting results for GPT-3.5 and GPT-4 show that the performance in forecasting empirical effects in the social and behavioural sciences can differ substantially between models, and that it may continue to improve into the future."
+  },
+  {
+   "id": "D9",
+   "page": 7,
+   "text": "Our findings are in line with earlier performance evaluations [34–37], but we can only speculate about the technological changes behind the observed improvement: the increased context window size, together with the larger model size, are plausible factors."
+  },
+  {
+   "id": "D10",
+   "page": 7,
+   "text": "It remains to be investigated if finetuning of LLMs with data from scientific publications and more complex strategies in prompt design, such as chaining-of-thought prompting and self-consistency leveraging strategies [38,39], can further improve forecasting accuracy."
+  },
+  {
+   "id": "D11",
+   "page": 7,
+   "text": "The responses of the LLMs to our prompts show considerable variation which is influenced by the temperature parameter (see the electronic supplementary material, tables ST6 and ST7)."
+  },
+  {
+   "id": "D12",
+   "page": 7,
+   "text": "Interestingly, the ensemble of GPT-4 responses displays ‘wisdom-of-the-crowds’ in that the aggregated response is about as accurate as its most accurate individual forecast, which has also been observed for forecasting in other domains [ 19]."
+  },
+  {
+   "id": "D13",
+   "page": 7,
+   "text": "It remains to be investigated if the accuracy of aggregated ‘wisdom-of-crowds’ LLM responses depends on the temperature parameter."
+  },
+  {
+   "id": "D14",
+   "page": 7,
+   "text": "Our results from study 2 indicate that laypeople can improve the quality of their individual forecasts of scientific results by collaborating with AI."
+  },
+  {
+   "id": "D15",
+   "page": 7,
+   "text": "There was a substantial difference between the accuracies of forecasts from researchers with domain expertise, and forecasts from the cohort of participants at Auckland University, which consists of undergraduate and graduate students."
+  },
+  {
+   "id": "D16",
+   "page": 7,
+   "text": "There is also considerable variation in the accuracy of the forecasts within the student cohort probably stemming from varied skills in predicting human behaviour, and different abilities in effectively using AI tools [25], and this probably translates into a variety of mechanisms that could be at play to improve forecasts in the ChatGPT setting."
+  },
+  {
+   "id": "D17",
+   "page": 7,
+   "text": "It remains to be analysed what these mechanisms are, and it also remains to be studied if individual researchers with domain expertise can improve their scientific predictions with AI tools."
+  },
+  {
+   "id": "D18",
+   "page": 7,
+   "text": "The human/AI interaction we offered in the ChatGPT setting allowed for unstructured dialogue, and thus participants could adjust their interaction with the AI to their preferences and requirements."
+  },
+  {
+   "id": "D19",
+   "page": 7,
+   "text": "To identify mechanisms that contributed to an increased accuracy, a more standardized interaction between human participants and AI, and a larger sample of participants will be of advantage."
+  },
+  {
+   "id": "D20",
+   "page": 7,
+   "text": "We believe that both stand-alone AI tools and hybrid human–AI collaborations will prove impactful in this space in the coming years."
+  },
+  {
+   "id": "D21",
+   "page": 7,
+   "text": "Indeed, we see potential for AI to enhance multiple stages of the scientific process."
+  },
+  {
+   "id": "D22",
+   "page": 7,
+   "text": "Several commercial services have already emerged to use AI tools for literature searches and information retrieval from individual publications."
+  },
+  {
+   "id": "D23",
+   "page": 7,
+   "text": "At the analysis stage, it has been argued that machine intelligence can potentially help address the ongoing crisis of confidence in science [ 40] by identifying replicable, robust, and generalizable empirical patterns absent of bias based on intellectual or ideological pre-commitments [ 41]."
+  },
+  {
+   "id": "D24",
+   "page": 7,
+   "text": "On the other hand, there are reasons to be cautious when using AI tools for decision-making in science."
+  },
+  {
+   "id": "D25",
+   "page": 7,
+   "text": "Given LLMs are trained based on human communication, there is reason for concerns that AIs reinforce and amplify human biases [42]."
+  },
+  {
+   "id": "D26",
+   "page": 7,
+   "text": "Moreover, since LLMs are not always accurate, and the domains for which they can provide accurate forecasts are not well established, over-reliance [ 43,44] on LLMs to predict effects could well be detrimental to science."
+  },
+  {
+   "id": "D27",
+   "page": 7,
+   "text": "For now, AIs remain more proficient at detecting patterns than at explaining them in theoretical terms."
+  },
+  {
+   "id": "D28",
+   "page": 7,
+   "text": "However, the rapid advances in AI—note the dramatic improvement in forecasting precision between GPT-3.5 and GPT-4 in the present study 1—raises the possibility that 7royalsocietypublishing.org/journal/rsos R. Soc."
+  },
+  {
+   "id": "D29",
+   "page": 7,
+   "text": "11: 240682 Downloaded from http://royalsocietypublishing.org/rsos/article-pdf/doi/10.1098/rsos.240682/952941/rsos.240682.pdf by Aarhus University 1 user on 28 January 2026"
+  },
+  {
+   "id": "D30",
+   "page": 8,
+   "text": "a cautious use of AI tools may soon contribute meaningfully at the idea generation and theoretical explanation stages as well."
+  },
+  {
+   "id": "D31",
+   "page": 8,
+   "text": "The present findings highlight ways in which AI tools may add value to early stage scientific workflows currently carried out by humans."
+  },
+  {
+   "id": "D32",
+   "page": 8,
+   "text": "For example, using AI to anticipate whether a scientific hypothesis will find empirical support could help allocate limited research resources more efficiently."
+  },
+  {
+   "id": "D33",
+   "page": 8,
+   "text": "In our study, the LLM was no more accurate than the crowd of human scholars."
+  },
+  {
+   "id": "D34",
+   "page": 8,
+   "text": "However, a chatbot can be queried endlessly with minimal effort, making it far easier to scale up to complement nearly any replication or original study design."
+  },
+  {
+   "id": "D35",
+   "page": 8,
+   "text": "By contrast, crowds of human experts cannot realistically be recruited repeatedly, and they will only be able and willing to submit a comparatively limited number of forecasts at any given point in time."
+  },
+  {
+   "id": "D36",
+   "page": 8,
+   "text": "With LLMs and other AI tools becoming more accurate, and their capabilities and limitations better understood, they are likely to play an increasing role in empirical research."
+  },
+  {
+   "id": "D37",
+   "page": 8,
+   "text": "Study 1: forecasts generated by GPT-3.5 and GPT-4 To query GPT-3.5 and GPT-4 for forecasts about the effects in the anger expression study, we used a prompt derived from the survey used for the researcher cohort in the forecasting part of the anger expression study (see Supplement 17 in (Tierney W, unpublished data) and the electronic supplementary material)."
+  },
+  {
+   "id": "D38",
+   "page": 8,
+   "text": "For the prompt, we focused on 24 questions from the survey, removed repetitions in the instructions and avoided technical language."
+  },
+  {
+   "id": "D39",
+   "page": 8,
+   "text": "We omitted 12 questions from the original survey because they did not elicit predictions for between-condition effects."
+  },
+  {
+   "id": "D40",
+   "page": 8,
+   "text": "We started by submitting all 24 questions on 4 July 2023, to ChatGPT (model GPT-3.5) in a single prompt, without any further adjustments, using the OpenAI chatbot user interface from a personal account of the corresponding author."
+  },
+  {
+   "id": "D41",
+   "page": 8,
+   "text": "The chatbot returned 24 values along with some commentary (see the electronic supplementary material, S2 for prompt and response)."
+  },
+  {
+   "id": "D42",
+   "page": 8,
+   "text": "The same query was sent on 12 September 2023, to GPT-4 using the OpenAI application programming interface (API), and chatbotui.com as the user interface (see the electronic supplementary material, S3 for the response)."
+  },
+  {
+   "id": "D43",
+   "page": 8,
+   "text": "To further investigate the responses of GPT-3.5 and GPT-4, we then submitted the prompt 50 times to each of the two models gpt-3.5turbo-0613 and gpt-4-0613, using the R library ‘httr’ [ 45] and default model parameters."
+  },
+  {
+   "id": "D44",
+   "page": 8,
+   "text": "Additionally, we ran gpt-4-0613 50 times with temperature parameters of 0, 0.2, 0.6 and 1.0 (default), respectively, for a robustness analysis shown in the electronic supplementary material."
+  },
+  {
+   "id": "D45",
+   "page": 8,
+   "text": "The original prompt was modified with the objective to receive the 24 numerical effect size estimates in a standardized format without additional text commentary (see the electronic supplementary material, S5–S7 for the prompt and all responses)."
+  },
+  {
+   "id": "D46",
+   "page": 8,
+   "text": "We used GPT-4 model gpt-4-0613 even though updated models (including GPT-4turbo) became available in November 2023."
+  },
+  {
+   "id": "D47",
+   "page": 8,
+   "text": "The models gpt-3.5-turbo-0613 and gpt-4-0613 have the same training data cut-off date (September 2021)."
+  },
+  {
+   "id": "D48",
+   "page": 8,
+   "text": "The context window is 4 096 tokens for gpt-3.5turbo-0613, and 8 192 tokens for gpt-4-0613."
+  },
+  {
+   "id": "D49",
+   "page": 8,
+   "text": "We excluded responses from further analysis, that either did not consist of 24 values or were not between the bounds of effect sizes of Cohen’s d = ± 3 as used for the human cohorts."
+  },
+  {
+   "id": "D50",
+   "page": 8,
+   "text": "We retained responses where the format of the output deviated from the instructions."
+  },
+  {
+   "id": "D51",
+   "page": 8,
+   "text": "While the timing of the study makes it unlikely that results from the anger expression study could have contaminated [ 46] the training data of the models, we used the following three approaches to find indications for such a contamination: first, we used five of the attributes from the anger expression study (competence, warmth, being ‘out-of-control’, dominance, assertiveness and status), and asked the LLM to complete the sixth (using, for instance the prompt: ‘add one more attributes to the following list: assertiveness, out-of-control, dominance, competence, warmth’); we observed that the model never responds with the missing attribute."
+  },
+  {
+   "id": "D52",
+   "page": 8,
+   "text": "Second, when asked for three recent publications investigating gender effects in the perception of individuals who express anger, the model never listed the study used for the forecasting task."
+  },
+  {
+   "id": "D53",
+   "page": 8,
+   "text": "Finally, in study 2, the LLM identified earlier publications on the topic, but it never pointed to the actual target study."
+  },
+  {
+   "id": "D54",
+   "page": 8,
+   "text": "Note that the use of the API in studies 1 and 2 prevents indirect leakage via earlier prompts."
+  },
+  {
+   "id": "D55",
+   "page": 8,
+   "text": "All responses, including those excluded from our analyses, are shown in the electronic supplementary material, §6 and §7."
+  },
+  {
+   "id": "D56",
+   "page": 8,
+   "text": "8royalsocietypublishing.org/journal/rsos R. Soc."
+  },
+  {
+   "id": "D57",
+   "page": 8,
+   "text": "11: 240682 Downloaded from http://royalsocietypublishing.org/rsos/article-pdf/doi/10.1098/rsos.240682/952941/rsos.240682.pdf by Aarhus University 1 user on 28 January 2026"
+  },
+  {
+   "id": "D58",
+   "page": 9,
+   "text": "Study 2: human/AI collaborative forecasting In our human/AI collaborative forecasting experiment, we investigated whether a GPT-4 powered chatbot can help forecasters from a university subject pool to predict the outcomes of the 24 effects from the anger backlash study."
+  },
+  {
+   "id": "D59",
+   "page": 9,
+   "text": "We investigated two different experimental conditions, labelled ‘ChatGPT setting’ and ‘Internet setting’."
+  },
+  {
+   "id": "D60",
+   "page": 9,
+   "text": "Both settings consisted of two stages."
+  },
+  {
+   "id": "D61",
+   "page": 9,
+   "text": "In the ChatGPT setting, participants received initial instructions and then were asked to provide an initial set of 24 predictions that are made without any aid beyond the information provided in the instructions."
+  },
+  {
+   "id": "D62",
+   "page": 9,
+   "text": "Participants had 25 min to read the instructions and complete their initial predictions."
+  },
+  {
+   "id": "D63",
+   "page": 9,
+   "text": "In the second stage, participants could use a GPT-4 powered chatbot to revise their predictions."
+  },
+  {
+   "id": "D64",
+   "page": 9,
+   "text": "They had an additional 25 min to complete this task, and faced no constraints in how they queried the language model."
+  },
+  {
+   "id": "D65",
+   "page": 9,
+   "text": "We used chatbotui.com as a user interface together with an OpenAI API key to provide access to GPT-4 (see the electronic supplementary material)."
+  },
+  {
+   "id": "D66",
+   "page": 9,
+   "text": "The Internet setting was structured in the same way, but in stage 2, participants could use internet resources such as web searches."
+  },
+  {
+   "id": "D67",
+   "page": 9,
+   "text": "Participants in the Internet setting were not allowed to use ChatGPT or other AI chatbots."
+  },
+  {
+   "id": "D68",
+   "page": 9,
+   "text": "Their Internet browser was set to www.google.com."
+  },
+  {
+   "id": "D69",
+   "page": 9,
+   "text": "The survey to enter the initial and revised predictions was implemented in Qualtrics and concluded with a brief demographic section with questions covering gender, political orientation (conservativeliberal), and gender system justification [ 47]."
+  },
+  {
+   "id": "D70",
+   "page": 9,
+   "text": "Instructions and Qualtrics surveys are available on the Open Science Framework (OSF; osf.io/g5zcx)."
+  },
+  {
+   "id": "D71",
+   "page": 9,
+   "text": "Participants were recruited through ORSEE [ 48] from a subject pool that is open to the public and consists largely of undergraduate and postgraduate students."
+  },
+  {
+   "id": "D72",
+   "page": 9,
+   "text": "Participation was in person at the DECIDE laboratory at the University of Auckland."
+  },
+  {
+   "id": "D73",
+   "page": 9,
+   "text": "Participants received a fixed payment of NZD 20 for participating in the experiment; one in four participants was randomly selected to receive a bonus of up to NZD 25 that was calculated as NZD max(0.25-( SqErr * 25)), with SqErr being the average over the squared error of one randomly selected effect from the initial survey and one randomly selected effect from the revised survey."
+  },
+  {
+   "id": "D74",
+   "page": 9,
+   "text": "We set the target sample size to a minimum of 110 participants in each setting, and we stopped recruiting once this number had been reached."
+  },
+  {
+   "id": "D75",
+   "page": 9,
+   "text": "Our target was informed by constraints in recruitment from a finite subject pool within a limited time span towards the end of the New Zealand academic year."
+  },
+  {
+   "id": "D76",
+   "page": 9,
+   "text": "Pre-registered analyses, access to data and scripts and related manuscripts and datasets The analysis of the data from the human/AI collaborative forecasting study was pre-registered on OSF (osf.io/g5zcx) and was conducted as described in the pre-registration."
+  },
+  {
+   "id": "D77",
+   "page": 9,
+   "text": "We pre-registered to use two metrics to evaluate the accuracy of the forecasts of an individual: the average squared error over the 24 forecasts an individual made; and the Pearson correlation coefficient between the 24 forecasted and observed effect sizes."
+  },
+  {
+   "id": "D78",
+   "page": 9,
+   "text": "The average squared error between forecasted and observed effects is well-suited to quantify accuracy for these continuous variables and has also been used to evaluate the predictions from the researcher cohort (Tierney W, unpublished data)."
+  },
+  {
+   "id": "D79",
+   "page": 9,
+   "text": "The Pearson correlation between forecasted and observed effects is used as a second accuracy metric because it is robust with respect to participants’ potential difficulties in judging the overall magnitude of experimental effects."
+  },
+  {
+   "id": "D80",
+   "page": 9,
+   "text": "For all our analyses, we use two-sided p-values."
+  },
+  {
+   "id": "D81",
+   "page": 9,
+   "text": "We pre-registered to use both the more conservative significance threshold of p < 0.005 proposed by Benjamin et al. [49], and the traditional threshold for statistical significance of p < 0.05."
+  },
+  {
+   "id": "D82",
+   "page": 9,
+   "text": "We refer to evidence that meets the traditional threshold of p < 0.05 but not the threshold of p < 0.005 as suggestive evidence."
+  },
+  {
+   "id": "D83",
+   "page": 9,
+   "text": "Given the diversity of opinions regarding the use of thresholds for statistical inference, we invite readers to follow their own preferences when interpreting our results."
+  },
+  {
+   "id": "D84",
+   "page": 9,
+   "text": "Our design allows us to conduct within-subject comparisons of the accuracies of the participants’ initial and revised responses and between-subject comparisons of the responses in the two different treatment groups."
+  },
+  {
+   "id": "D85",
+   "page": 9,
+   "text": "To analyse whether revised forecasts differ in their accuracy from the initial forecasts, we pre-registered to use a Wilcoxon signed-rank test between the participants’ average squared error of the initial forecast and the participants’ average squared error of the revised forecast."
+  },
+  {
+   "id": "D86",
+   "page": 9,
+   "text": "The test was separately conducted for the ChatGPT condition and the Internet condition; a Wilcoxon signed-rank test was pre-registered because we expected a considerable deviation of the average error from a normal distribution."
+  },
+  {
+   "id": "D87",
+   "page": 9,
+   "text": "Moreover, we pre-registered paired t-tests comparing the participants’ correlation coefficients between initial forecast and observed effect sizes and the correlation coefficients between revised forecast and observed effect sizes."
+  },
+  {
+   "id": "D88",
+   "page": 9,
+   "text": "As for the tests on forecasting errors, this test was conducted separately for the ChatGPT setting and the Internet setting."
+  },
+  {
+   "id": "D89",
+   "page": 9,
+   "text": "9royalsocietypublishing.org/journal/rsos R. Soc."
+  },
+  {
+   "id": "D90",
+   "page": 9,
+   "text": "11: 240682 Downloaded from http://royalsocietypublishing.org/rsos/article-pdf/doi/10.1098/rsos.240682/952941/rsos.240682.pdf by Aarhus University 1 user on 28 January 2026"
+  },
+  {
+   "id": "D91",
+   "page": 10,
+   "text": "In addition, we pre-registered two tests to analyse whether the revised forecasts from the two settings differed: a Wilcoxon rank-sum test to compare average squared errors for the participants from the ChatGPT setting with the average squared errors for participants from the Internet setting, and a two-sample independent t-test between the correlation coefficients for the participants from the ChatGPT setting and the participants from the Internet setting."
+  },
+  {
+   "id": "D92",
+   "page": 10,
+   "text": "Finally, we pre-registered two analyses to test whether the accuracies of the initial predictions vary by forecaster gender, political orientation, and views on gender justice."
+  },
+  {
+   "id": "D93",
+   "page": 10,
+   "text": "We use an additional analysis to compare improvements in accuracy between the ChatGPT setting and the Internet setting in study 2."
+  },
+  {
+   "id": "D94",
+   "page": 10,
+   "text": "This analysis was not pre-registered."
+  },
+  {
+   "id": "D95",
+   "page": 10,
+   "text": "We did not pre-register any analyses of GPT-3.5 and GPT-4 as stand-alone tools (study 1) because the research ideas behind this part of the project developed during the data analysis of the human/AI collaborative forecasting experiments."
+  },
+  {
+   "id": "D96",
+   "page": 10,
+   "text": "(Because the ease at which these data can be generated, a pre-analysis plan ahead of data collection does not increase the credibility of our results in this case, as it is not verifiable that predictions were not sampled prior to the pre-registration.)"
+  },
+  {
+   "id": "D97",
+   "page": 10,
+   "text": "To test for the differences in accuracy between the responses of GPT-3.5, GPT-4, the researcher cohort and the student cohort, we follow analytic approaches equivalent to those used for the human/AI collaborative forecasting study."
+  },
+  {
+   "id": "D98",
+   "page": 10,
+   "text": "Specifically, we used pairwise Wilcoxon rank-sum tests to compare average squared errors and pairwise two-sample independent t-tests for the correlation coefficients."
+  },
+  {
+   "id": "D99",
+   "page": 10,
+   "text": "The results of these tests that were not pre-registered are shown in the electronic supplementary material, tables ST4 and ST5."
+  },
+  {
+   "id": "D100",
+   "page": 10,
+   "text": "Throughout the study, we committed to using the same single prompt, with minimal modifications as outlined in the Methods throughout study 1."
+  },
+  {
+   "id": "D101",
+   "page": 10,
+   "text": "All data from studies 1 and 2, and scripts used for analysis and visualization are available on OSF [ 50]."
+  },
+  {
+   "id": "D102",
+   "page": 10,
+   "text": "Results of the anger expression study, including the 24 effects that are focus of this study and the forecasts from 119 researchers with domain-expertise are available in (Tierney W, unpublished data), with the data available at [51]."
+  },
+  {
+   "id": "D103",
+   "page": 10,
+   "text": "Study 2 was conducted with human participants."
+  },
+  {
+   "id": "D104",
+   "page": 10,
+   "text": "We have complied with all relevant ethical regulations."
+  },
+  {
+   "id": "D105",
+   "page": 10,
+   "text": "The study protocol was approved by the University of Auckland Human Participants Ethics Committee (UAHPEC application no."
+  },
+  {
+   "id": "D106",
+   "page": 10,
+   "text": "26622), and we have obtained informed consent from all participants."
+  },
+  {
+   "id": "D107",
+   "page": 10,
+   "text": "All data from studies 1 and 2, and scripts used for analysis and visualization are available on OSF [50]."
+  },
+  {
+   "id": "D108",
+   "page": 10,
+   "text": "Results of the anger expression study, including the 24 effects that are focus of this study and the forecasts from 119 researchers with domain-expertise are included in this submission as additional information, with the data available at [51]."
+  },
+  {
+   "id": "D109",
+   "page": 10,
+   "text": "Supplementary material is available online [52]."
+  },
+  {
+   "id": "D110",
+   "page": 10,
+   "text": "This study is about the use of AI to generate predictions about research outcomes."
+  },
+  {
+   "id": "D111",
+   "page": 10,
+   "text": "All study procedures that involve using AI are described in the Method Section."
+  },
+  {
+   "id": "D112",
+   "page": 10,
+   "text": "AI did not contribute to this study in any other capacity."
+  },
+  {
+   "id": "D113",
+   "page": 10,
+   "text": "S.L.: conceptualization, investigation, methodology, project administration, resources, software, writing—original draft, writing—review and editing; A.D.: conceptualization, writing—review and editing; M.J.: conceptualization, writing—review and editing; W.T.: conceptualization, methodology, resources, writing—review and editing; W.C.-L.: conceptualization, methodology, resources, writing—review and editing; E.L.U.: conceptualization, methodology, resources, writing—review and editing; T.P .: conceptualization, formal analysis, investigation, methodology, project administration, resources, visualization, writing—original draft, writing—review and editing."
+  },
+  {
+   "id": "D114",
+   "page": 10,
+   "text": "All individually named authors gave final approval for publication and agreed to be held accountable for the work performed therein."
+  },
+  {
+   "id": "D115",
+   "page": 10,
+   "text": "Participants in the Emotion Expression Collaboration were provided the opportunity to comment on drafts of the manuscript but were not ask for final approval."
+  },
+  {
+   "id": "D116",
+   "page": 10,
+   "text": "Conflict of interest declaration."
+  },
+  {
+   "id": "D117",
+   "page": 10,
+   "text": "We declare we have no competing interests."
+  },
+  {
+   "id": "D118",
+   "page": 10,
+   "text": "Grants to A.D.: the Jan Wallander and Tom Hedelius Foundation (grant P23-0098), the Knut and Alice Wallenberg Foundation (grants KAW 2018.0134 and KAW 2023.0363) and the Marianne and Marcus Wallenberg Foundation (grant KAW 2019.0434)."
+  },
+  {
+   "id": "D119",
+   "page": 10,
+   "text": "We gratefully acknowledge Dr Simona Fabrizi for advice for the ethics approval application."
+  }
+ ],
+ "uncovered_units": [],
+ "numeric_claims": [
+  {
+   "claim_id": "c1",
+   "number": "0.89",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "Output quality, measured by the correlation of aggregated forecasts, for stand-alone GPT-4 matched the performance of human experts."
+  },
+  {
+   "claim_id": "c2",
+   "number": "0.07",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "Output quality, measured by the correlation of aggregated forecasts, for stand-alone GPT-3.5 was lower than that of human experts and GPT-4."
+  },
+  {
+   "claim_id": "c3/D14",
+   "number": "2",
+   "unit_id": "U2",
+   "from": "D14",
+   "statement": "Our results from study 2 indicate that laypeople can improve the quality of their individual forecasts of scientific results by collaborating with AI."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "c1",
+   "number": "0.89",
+   "estimate_ids": [
+    "E10"
+   ],
+   "printed_in": "E10.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 0.89 is the correlation of aggregated forecasts for GPT-4, printed directly as the treatment mean.",
+   "unit_id": "U1",
+   "claimed_value": 0.89,
+   "verified": true,
+   "computed": 0.89,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "E10",
+     "field": "mean_treat",
+     "value": 0.89,
+     "source": "Table 1, panel (b) aggregated forecasts correlation with observed effects, col estimate, row GPT-4",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "claim_id": "c2",
+   "number": "0.07",
+   "estimate_ids": [
+    "E8"
+   ],
+   "printed_in": "E8.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 0.07 is the correlation of aggregated forecasts for GPT-3.5, printed directly as the treatment mean.",
+   "unit_id": "U1",
+   "claimed_value": 0.07,
+   "verified": true,
+   "computed": 0.07,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "E8",
+     "field": "mean_treat",
+     "value": 0.07,
+     "source": "Table 1, panel (b) aggregated forecasts correlation with observed effects, col estimate, row GPT-3.5",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "claim_id": "c3/D14",
+   "number": "2",
+   "estimate_ids": [
+    "E11",
+    "E12"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 2 refers to the index of the study rather than a quantity computed from the empirical results.",
+   "unit_id": "U2",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "c1",
+    "c2"
+   ],
+   "numeric_claims": [
+    "c1",
+    "c2"
+   ],
+   "branch": "several numeric claims → most mentioned",
+   "main": [
+    "E10"
+   ],
+   "chain": null,
+   "note": "mentions: E10 ×5, E8 ×4",
+   "aggregate": [
+    "O1: Average squared errors of individual forecasts — the average squared error over the 24 forecasts an individual made",
+    "O3: Average squared error of aggregated forecasts — average squared error of the aggregated response",
+    "O4: Correlation of aggregated forecasts — correlation between the observed effects and aggregated response"
+   ]
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "c3"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit",
+   "aggregate": [
+    "O1: Average squared errors of individual forecasts — the average squared error over the 24 forecasts an individual made",
+    "O5: Change of accuracies from initial to revised forecasts (average squared errors) — reduction of error"
+   ]
+  }
+ ]
+}
