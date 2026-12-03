@@ -37,8 +37,8 @@
     firm_survey: "Firm survey",
     online_freelancing_data: "Freelancing platforms",
     ai_usage_data: "AI usage logs",
-    online_platform_data: "Online platforms",
-    private_admin_data: "Private admin / HR",
+    online_platform_data: "Developer & web platforms",
+    private_admin_data: "Firm records (HR, payroll, spend)",
     experimental_data: "Experimental data",
     // ID strategy
     difference_in_differences: "Diff-in-differences",
@@ -121,7 +121,7 @@
     firm_survey: "Employer and enterprise surveys on AI adoption, staffing plans, and firm performance.",
     online_freelancing_data: "Digital freelance marketplace data tracking project postings, bids, contracts, and freelancer earnings.",
     ai_usage_data: "Observed AI interaction logs and occupational task-usage datasets.",
-    online_platform_data: "Behavioral activity from technical or professional platforms (e.g. GitHub commits, Stack Overflow).",
+    online_platform_data: "Activity on developer and web platforms other than job boards and freelancing sites (e.g. GitHub commits, Stack Overflow, Crunchbase, BuiltWith).",
     private_admin_data: "Internal corporate HR, payroll, or vendor-spend records.",
     // Identification
     difference_in_differences: "Compares pre- vs. post-shock changes between more- and less-exposed (or adopting vs. non-adopting) units.",
@@ -201,6 +201,8 @@
   let PAPER_MAP = new Map();
   let FINDINGS_BY_PID = new Map();
   let ENTRY_PIDS = new Set();
+  // One data source per study (the source of its main outcomes), so data-type charts count each study once.
+  const primarySource = (p) => p.primary_data_source || p.data_source[0] || "other";
   let PINNED_SEG = null;
 
   function unpinTooltip() {
@@ -220,6 +222,25 @@
     fetch("data/labor_market/t3_genai.json")
       .then((r) => { if (!r.ok) throw new Error("Failed to load t3_genai.json"); return r.json(); })
       .then((d) => {
+        // the reader's choice of papers (js/paper-filter.js) is applied before anything is drawn, so every section uses it
+        const PF = window.PaperFilter, chosen = PF ? PF.selected() : null;
+        const allPapers = d.papers.map((p) => {
+          const au = String(p.authors || "").split(";")[0].trim();
+          const who = au ? `${au.split(",")[0].trim()}${String(p.authors).includes(";") ? " et al." : ""}` : "";
+          return { id: p.id, title: p.title, meta: [who, String(p.pub_date || "").slice(0, 4)].filter(Boolean).join(", ") };
+        });
+        if (chosen) {
+          d.papers = d.papers.filter((p) => chosen.has(p.id));
+          d.findings = d.findings.filter((f) => chosen.has(f.pid));
+          const ctry = new Set(d.papers.flatMap((p) => p.countries).filter((c) => c !== "Multi-country" && c !== "Not stated"));
+          const ok = d.findings.filter((f) => !["not_found", "empty", ""].includes(f.quote_check)).length;
+          d.meta = { ...d.meta, n_papers: d.papers.length, n_findings: d.findings.length, n_countries: ctry.size,
+            quote_verified_pct: Math.round((1000 * ok) / Math.max(1, d.findings.length)) / 10 };
+        }
+        if (PF) {
+          PF.banner(document.getElementById("pf-banner"), d.papers.length, allPapers.length, "choose-papers");
+          PF.mount(document.getElementById("pf-chooser"), allPapers);
+        }
         DATA = d;
         PAPER_MAP = new Map(d.papers.map((p) => [p.id, p]));
         FINDINGS_BY_PID = new Map();
@@ -338,7 +359,7 @@
     const findings = DATA.findings;
     let subPapers = [];
     if (field === "finding_type") subPapers = papers.filter((p) => (FINDINGS_BY_PID.get(p.id) || []).some((f) => f.type === key));
-    else if (field === "data_source") subPapers = papers.filter((p) => p.data_source.includes(key));
+    else if (field === "data_source") subPapers = papers.filter((p) => primarySource(p) === key);
     else if (field === "country") subPapers = papers.filter((p) => p.countries.includes(key));
     else if (field === "seniority_def") subPapers = papers.filter((p) => (FINDINGS_BY_PID.get(p.id) || []).some((f) => f.career_stage !== "all_workers" && f.seniority_def === key));
     else subPapers = papers.filter((p) => p[field] === key);
@@ -506,9 +527,9 @@
       },
       {
         title: "Data types",
-        caption: "Multi-label · hover for specific providers",
+        caption: "Main outcome source, one per study · hover for providers",
         field: "data_source",
-        entries: countBy(papers, (p) => p.data_source).slice(0, 7),
+        entries: countBy(papers, (p) => primarySource(p)).slice(0, 7),
       },
       {
         title: "Identification strategy",
@@ -967,7 +988,7 @@
         if (!af.value.has(p.id)) return false;
       } else if (af.field === "finding_type" && !pFindings.some((f) => f.type === af.value)) return false;
       else if (af.field === "seniority_def" && !pFindings.some((f) => f.career_stage !== "all_workers" && f.seniority_def === af.value)) return false;
-      else if (af.field === "data_source" && !p.data_source.includes(af.value)) return false;
+      else if (af.field === "data_source" && primarySource(p) !== af.value) return false;
       else if (af.field === "country" && !p.countries.includes(af.value)) return false;
       else if (af.field === "shock_int") {
         const [s, i] = af.value.split("|");
@@ -1087,7 +1108,7 @@
       const p = PAPER_MAP.get(f.pid);
       if (!p) return;
       let keys = [];
-      if (state.elDim === "data_source") keys = p.data_source;
+      if (state.elDim === "data_source") keys = [primarySource(p)];
       else if (state.elDim === "country") {
         const named = p.countries.filter((c) => c !== "Not stated" && c !== "Multi-country");
         if (p.countries.includes("Multi-country") || named.length > 1) keys = ["Multi-country (2+ countries)"];

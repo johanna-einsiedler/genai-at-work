@@ -3,7 +3,7 @@ import { loadRelease } from "../lib/metalens-dash.js";
 import { buildModel, labelFor, code } from "./derive.js";
 import { acronyms } from "./charts/shared.js";
 
-export async function loadAll() {
+export async function loadAll(opts = {}) {
   const DATA = new URL("../data/", import.meta.url);              // the same folder from index.html, papers.html and papers/<rid>.html
   const cfg = await (await fetch(new URL("config.json", DATA), { cache: "no-cache" })).json();
   // ?release=<folder under data/> shows another release (the headless dump of scripts/analysis/section_summary.py reads the
@@ -41,8 +41,21 @@ export async function loadAll() {
   const droppedTitles = new Set(Object.values(dropped).map((x) => x.title).filter(Boolean));
   if (droppedTitles.size) for (const t of Object.values(tables)) if (t && t.rows) t.rows = t.rows.filter((r) => !droppedTitles.has(r.get("_title")));
   if (studies) studies.same_trial = (exclusions && exclusions.same_trial) || {};
+  // the reader's choice of papers (opts.papers: a Set of study ids, js/paper-filter.js): the papers on offer are listed first,
+  // then every table keeps only the chosen ones, as with the exclusions, so that every figure is drawn from the same subset
+  const titleOf = (rid) => (studies && studies.studies && studies.studies[rid] ? studies.studies[rid].title || "" : "");
+  const onOffer = new Set(((tables.entries && tables.entries.rows) || []).map((r) => r.get("_title")).filter(Boolean));
+  const ridByTitle = new Map(Object.keys((studies && studies.studies) || {}).map((k) => [titleOf(k), k]));
+  const allPapers = [...onOffer].filter((t) => ridByTitle.has(t)).map((t) => {
+    const s = studies.studies[ridByTitle.get(t)], au = s.authors || [];
+    const who = au.length ? `${String(au[0]).split(",")[0].trim()}${au.length > 1 ? " et al." : ""}` : "";
+    return { id: ridByTitle.get(t), title: t, meta: [who, s.date ? String(s.date).slice(0, 4) : ""].filter(Boolean).join(", ") };
+  });
+  const chosen = opts.papers ? new Set([...opts.papers].map(titleOf).filter(Boolean)) : null;
+  if (chosen && chosen.size) for (const t of Object.values(tables)) if (t && t.rows) t.rows = t.rows.filter((r) => chosen.has(r.get("_title")));
   const model = buildModel(release, tables, studies, { estimates });
   model.dropped = dropped;
+  model.chosen = chosen && chosen.size ? new Set(opts.papers) : null;    // study ids of the reader's choice, or null
   applyTaskTypes(model, tables, taskTypes);
   // the entries that are no work task (surveys and tests, the AI's own output, programme or market results, steps of another
   // entry, pooled analyses) leave every figure and count (the user, 27 Nov 2026); they stay in the records and on the study pages
@@ -92,7 +105,7 @@ export async function loadAll() {
     const lab = sc && sc.labels && sc.labels[column] && sc.labels[column].options && sc.labels[column].options[code(value)];
     return pretty(lab || String(code(value)));
   };
-  return { cfg, release, meta, tables, studies, subgroups, model, labelOf, pretty, taskTypes, complexity, exclusions };
+  return { cfg, release, meta, tables, studies, subgroups, model, labelOf, pretty, taskTypes, complexity, exclusions, allPapers };
 }
 
 export function statusLine(ctx) {

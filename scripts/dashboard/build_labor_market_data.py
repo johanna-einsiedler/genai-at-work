@@ -9,6 +9,27 @@ import collections
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PAPERS_CSV = os.path.join(ROOT, "labeling", "t3", "genai_enriched_papers.csv")
 FINDINGS_CSV = os.path.join(ROOT, "labeling", "t3", "genai_enriched_findings.csv")
+# Hand review of the enriched records: exclusions (with ai_role / reason) and field recodes.
+REVIEW_CSV = os.path.join(ROOT, "labeling", "t3", "genai_review.csv")
+# Agent pass over the v2 quotes: ai_role and the one data source the main outcomes come from.
+ROLE_CSV = os.path.join(ROOT, "labeling", "t3", "genai_ai_role.csv")
+SMALL_SAMPLE_MAX = 200
+
+
+def load_review():
+    """Return ({record_id: (category, route, reason)} to exclude, {record_id: data_source list} to recode)."""
+    excl, recode = {}, {}
+    if not os.path.exists(REVIEW_CSV):
+        return excl, recode
+    with open(REVIEW_CSV, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["action"] == "exclude":
+                excl[r["record_id"]] = (r["value"], r.get("route", ""), r["reason"])
+            elif r["action"] == "set_data_source":
+                recode[r["record_id"]] = [s.strip() for s in r["value"].split("|") if s.strip()]
+            else:
+                raise ValueError(f"unknown review action {r['action']!r} for {r['record_id']}")
+    return excl, recode
 OUT_JSON = os.path.join(ROOT, "dashboard", "data", "labor_market", "t3_genai.json")
 
 
@@ -18,8 +39,32 @@ def main():
     with open(FINDINGS_CSV, newline="", encoding="utf-8") as f:
         all_findings = list(csv.DictReader(f))
 
-    primary_papers = [p for p in all_papers if str(p.get("is_primary_empirical", "")).lower() == "true"]
+    excl, recode = load_review()
+    role = {}
+    if os.path.exists(ROLE_CSV):
+        with open(ROLE_CSV, newline="", encoding="utf-8") as f:
+            role = {r["record_id"]: r for r in csv.DictReader(f)}
+    known = {p["record_id"] for p in all_papers}
+    missing = (set(excl) | set(recode)) - known
+    if missing:
+        raise ValueError(f"review rows for unknown record_ids: {sorted(missing)}")
+
+    primary_all = [p for p in all_papers if str(p.get("is_primary_empirical", "")).lower() == "true"]
     excluded_reviews = [p["title"] for p in all_papers if str(p.get("is_primary_empirical", "")).lower() != "true"]
+    # Sample-size rule, as T1's E17_small_sample: studies of individuals with 200 people or fewer are left out.
+    for p in primary_all:
+        try:
+            n = int(float(p.get("sample_size") or -1))
+        except ValueError:
+            n = -1
+        if p["record_id"] not in excl and p["unit_of_analysis"] == "individual" and 0 < n <= SMALL_SAMPLE_MAX:
+            excl[p["record_id"]] = ("small_sample", "none", f"Study of {n} individuals (rule: {SMALL_SAMPLE_MAX} or fewer, as T1's E17_small_sample).")
+    excluded_on_review = [
+        {"id": p["record_id"], "title": p["title"], "category": excl[p["record_id"]][0],
+         "route": excl[p["record_id"]][1], "reason": excl[p["record_id"]][2]}
+        for p in primary_all if p["record_id"] in excl
+    ]
+    primary_papers = [p for p in primary_all if p["record_id"] not in excl]
     prim_ids = {p["record_id"] for p in primary_papers}
 
     primary_findings = [x for x in all_findings if x["record_id"] in prim_ids]
@@ -38,7 +83,9 @@ def main():
             "design": p["research_design"],
             "id_strategy": p["identification_strategy"],
             "unit": p["unit_of_analysis"],
-            "data_source": [s.strip() for s in p["data_source"].split("|") if s.strip()],
+            "data_source": recode.get(p["record_id"]) or [s.strip() for s in p["data_source"].split("|") if s.strip()],
+            "primary_data_source": role.get(p["record_id"], {}).get("primary_data_source", ""),
+            "ai_role": role.get(p["record_id"], {}).get("ai_role", ""),
             "providers": [s.strip() for s in p["data_providers_harmonised"].split("|") if s.strip()],
             "countries": [s.strip() for s in p["countries_harmonised"].split("|") if s.strip()],
             "ai_measure": p["ai_measure"],
@@ -103,6 +150,7 @@ def main():
             "n_countries": len(unique_countries),
             "quote_verified_pct": round(100.0 * quote_verified / max(1, len(findings_out)), 1),
             "excluded_non_primary": excluded_reviews,
+            "excluded_on_review": excluded_on_review,
         },
         "papers": papers_out,
         "findings": findings_out,

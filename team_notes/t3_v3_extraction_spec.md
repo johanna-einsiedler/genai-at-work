@@ -1,7 +1,8 @@
 # T3 Labour-Market Impacts — `v3` Extraction Specification
 
-**Status:** Proposal for the next full-text T3 extraction pass (`t3_record_v3`), 3 December 2026. Supersedes the earlier draft of this file. Section 11 keeps the results of the first-pass enrichment, which ran on the `v2` quotes only.
+**Status:** Specification for the next full-text T3 extraction pass (`t3_record_v3`), version of 3 December 2026. Section 11 keeps the results of the first-pass enrichment, which ran on the `v2` quotes only.
 **Context:** `labeling/t3/` (`t3_record_v2`: 748 records, 468 `fits = yes`, 143 of them on generative AI). The PDFs are on Johanna's external drive.
+**Companion files** (branch `t3-enrichment`, PR #13): `team_notes/t3_scope_review.md` (which papers the dashboard leaves out and why), `labeling/t3/genai_review.csv` (those decisions, one row per paper), `labeling/t3/genai_ai_role.csv` (first-pass `ai_role` and `primary_data_source` for the 138 GenAI papers).
 
 ---
 
@@ -19,8 +20,8 @@ The `v2` extraction (`papers.csv` + `findings.csv`) gives sound study-level meta
 
 ## 2. Scope and order of work
 
-1. **Gate.** Only papers with `fits == "yes"`. Add `is_primary_empirical` (boolean) to drop the few reviews that passed. Run the document check (language, thesis, abstract only) as for T1.
-2. **First batch:** the 142 primary empirical GenAI papers. **Second batch:** the remaining `fits = yes` papers. The 70 `fits = partly` papers wait until a person has checked a sample of them.
+1. **Gate.** Only papers with `fits == "yes"`. Add `is_primary_empirical` (boolean) to drop the few reviews that passed, and `ai_role` (Section 6) to route studies that are not about AI changing work with a labour-market outcome. **Sample size:** as T1's `E17_small_sample`, studies whose unit is the individual and whose sample is 200 people or fewer are left out (applied in code). Exclusions made by hand are recorded with their reason in `labeling/t3/genai_review.csv`. Run the document check (language, thesis, abstract only) as for T1.
+2. **First batch:** the 112 GenAI papers the scope review keeps (the 142 primary empirical GenAI papers less the 30 left out in `team_notes/t3_scope_review.md`). `v3` still codes `ai_role` for every paper, so the first pass's calls are checked on the full text and later batches are filtered the same way. **Second batch:** the remaining `fits = yes` papers. The 70 `fits = partly` papers wait until a person has checked a sample of them.
 3. **Missing PDFs:** fetch the 664 still missing, post-2023 GenAI working papers first.
 
 ---
@@ -28,7 +29,7 @@ The `v2` extraction (`papers.csv` + `findings.csv`) gives sound study-level meta
 ## 3. Design principles
 
 1. **`v3` adds to `v2`, it does not replace it.** Every `v2` field is kept with its definition unchanged, so the two versions stay comparable.
-2. **Not stated is an answer.** With the whole paper available, the `needs_full_text` and `unclear` values of the first pass are dropped. A field the paper does not report takes `not_reported`; a field that does not apply to the design takes `not_applicable`.
+2. **Not stated is an answer.** With the whole paper available, the `needs_full_text` and `unclear` values of the first pass are dropped. A field the paper does not report takes `not_reported` (or the field's own value where it has one: `none_stated`, `none_reported`, `not_stated_in_paper`); a field that does not apply to the design takes `not_applicable`.
 3. **Orthogonal fields.** A study can have both a shock and an intensity measure, both an automation and an augmentation channel, and both controls and robustness checks; each is its own field.
 4. **Every coded block is grounded.** Each block of fields carries one verbatim quote with its page (Section 7), checked by the existing quote check.
 5. **Main specification.** Controls, fixed effects and uncertainty refer to the preferred specification behind the main findings, unless a field says otherwise.
@@ -119,6 +120,18 @@ The `v2` extraction (`papers.csv` + `findings.csv`) gives sound study-level meta
 - **`countries_harmonised`** *(pipe-separated, fixed list)* — e.g. `United States`, `United Kingdom`, `European Union`, `Multi-country`, `Not stated`; variants collapsed (`US`/`USA` → `United States`, `EU27`/`EU-27` → `European Union`, `Global`/`many` → `Multi-country`).
 - **`data_providers_harmonised`** *(pipe-separated, fixed list)* — Canonical provider names (`Lightcast`, `Revelio Labs`, `Indeed`, `Glassdoor`, `LinkedIn`, `Upwork`, `Freelancer.com`, `CPS`, `ACS`, `BLS OEWS`, `QCEW`, `JOLTS`, `ADP`, `Compustat`, `Anthropic Economic Index`, `O*NET`, `VDAB`, `BOSS Zhipin`, …). `data_source` keeps the general type.
 - **`is_primary_empirical`** *(boolean)*.
+- **`ai_role`** *(enum)* — The role AI plays in the study. Only `production_technology` enters the labour-market dashboard; the others are routed (decisions of 3 December 2026, see `team_notes/t3_scope_review.md`):
+  - `production_technology` (AI changes the work itself — exposure, adoption or use in jobs, a tool released to do work, demand for AI skills — and at least one finding is a labour-market quantity: employment, hiring, postings, wages, hours, separations, transitions)
+  - `employer_hiring_tool` (an employer uses AI inside hiring or HR — screening, interviewing, onboarding, managing; e.g. an AI job interviewer). Excluded.
+  - `applicant_side_ai` (job seekers use AI to search or apply, e.g. an AI bid writer or AI-written cover letters). A separate strand; routed to T1, since the outcome is the effect of AI on the applicant's work output.
+  - `no_labour_market_outcome` (AI is used in the work, but outcomes are only productivity, quality, skills or well-being). Routed to T1.
+  - `adoption_or_use_only` (outcomes are only rates of AI adoption or use, or observed usage shares). Kept in the T3 records but not shown on the labour-market dashboard; belongs with T2.
+  - `not_ai_in_work` (the treatment is not AI used in work, e.g. a platform's data-policy change). Excluded.
+- **`primary_data_source`** *(enum, one value)* — The source the main labour-market outcomes are measured from, from the `data_source` list. Charts by data type count each study once, under this source. Exposure indices are not an outcome source. Coding rules, so that the same source gets the same code in every paper:
+  - job boards (e.g. Indeed, BOSS Zhipin, Glassdoor) are `job_postings`; freelancing marketplaces (Upwork, Freelancer.com) are `online_freelancing_data`, also for their job posts;
+  - `online_platform_data` is reserved for developer and web platforms (GitHub, Stack Overflow, Crunchbase, BuiltWith);
+  - government statistical series (BLS OEWS, QCEW, JOLTS, public employment-service vacancies) are `public_admin_data`; household surveys (CPS, ACS) are `worker_household_survey`;
+  - `private_admin_data` is a firm's own HR, payroll or spending records; commercial financial databases (Compustat, CRSP, Capital IQ) are `other`.
 - **`methods_summary`** *(one paragraph, 3–5 sentences)* — What the study did, written for an informed lay reader with some economics (a policy analyst or journalist, not a specialist), who has not seen the paper. It covers: the AI variable and how it is measured; the data (provider and type), country and period; who or what is compared, and how; the main outcomes. Technical terms are either avoided or explained in a few words (e.g. "difference-in-differences, which compares the change over time in more and less exposed occupations"). Descriptive only: no results and no judgement of quality. It is shown on the dashboard's study card. An illustrative example, not a real paper: *"The authors use monthly payroll records from a large US payroll provider, 2021–2025, covering millions of workers. Each occupation is scored by how much of its work a large language model could do, using a published exposure index. They compare how employment changed after ChatGPT's release in November 2022 for workers aged 22–25 and for older workers, in more and less exposed occupations, comparing workers within the same firm to rule out firm-wide trends. Outcomes are the number of people employed and their earnings."*
 - **Bibliography join (deterministic, not extracted):** `authors`, `publication_year`, `url` from the master search and bibliography table (the first pass matched only 55 of 143 from `index.csv` and the missing-PDF list).
 
@@ -129,7 +142,7 @@ The `v2` extraction (`papers.csv` + `findings.csv`) gives sound study-level meta
 ### A. Career stage and the definition of entry-level
 
 - **`career_stage`** *(enum)* — `all_workers`, `entry_level_junior` (entry-level, junior, early-career, young workers, recent graduates), `mid_career`, `senior_experienced` (senior, experienced, older workers, managers, incumbents), `junior_vs_senior_gap` (one finding measuring the gap, ratio or junior share relative to senior), `other`.
-- **`seniority_definition_type`** *(enum)* — `age_band`, `years_experience_posting` (requirement in the job ad), `years_experience_cv_or_admin`, `job_title_or_seniority_tier` (including Job Zones), `recent_graduates`, `firm_tenure`, `not_stated_in_paper`, `not_applicable` (for `all_workers`).
+- **`seniority_definition_type`** *(enum)* — `age_band`, `years_experience_posting` (requirement in the job ad), `years_experience_cv_or_admin`, `job_title_or_seniority_tier` (including Job Zones), `recent_graduates`, `firm_tenure`, `platform_experience_tier` (the platform's own label on jobs or freelancers, e.g. Upwork Entry / Intermediate / Expert), `platform_tenure_or_history` (time on the platform, past jobs, cumulative earnings, reviews), `not_stated_in_paper`, `not_applicable` (for `all_workers`).
 - **`seniority_cutoff`** *(short text)* — The threshold as printed (`"ages 22–25"`, `"0–2 years"`, `"<1 year"`, `"Job Zones 3–5"`), or `not_stated_in_paper`.
 - **`paired_finding_id`** *(finding id)* — Links an entry-level finding to the senior or comparison-group finding from the same specification.
 - **Pairing rule.** When a paper reports an effect for entry-level or junior workers, also extract the estimate for the senior or comparison group from the same specification if it is printed anywhere (tables, figures, appendix), and link the two. The first pass found 33 entry-level findings but only 6 senior ones; the senior side often sits only in tables.
@@ -174,7 +187,7 @@ All quotes go through the existing quote check (`page`, `near_page`, …, `not_f
 2. Use the fixed lists for countries and data providers (Section 6); anything else goes to `other` with the paper's term.
 3. Recognise the automation/augmentation synonyms in Section 6.
 4. Record both shock and intensity when a paper uses both.
-5. Apply the pairing rule for seniority findings (Section 7A).
+5. Apply the pairing rule for seniority findings (Section 7A). On freelancing platforms, look for results by the platform's experience tier and by freelancer tenure or history.
 6. Use `not_reported` and `not_applicable` as defined in Section 3; never guess a value the paper does not state.
 7. Write `methods_summary` last, from the fields already coded, so it agrees with them (same data, country, period and design).
 
@@ -227,9 +240,13 @@ We ran a first-pass agent enrichment over the existing `v2` records and quotes f
    - **Top harmonised countries:** United States (70), Multi-country (23), China (9), United Kingdom (8), Canada (5), Denmark (4), European Union (4), Italy (4), India (4), Germany (3), Australia (3).
    - **Top harmonised data providers:** O*NET (24), Revelio Labs (16), BLS OEWS (14), ACS (11), Anthropic Economic Index (10), Indeed (8), CPS (8), Lightcast (8), LinkedIn (8), Compustat (6), Upwork (6), BLS QCEW (5), CRSP (5), Stack Overflow (4).
 
+*The counts above are for the 142 primary empirical GenAI papers before the scope review of 3 December 2026, which leaves 112 on the dashboard (`team_notes/t3_scope_review.md`).*
+
 ### Exact `needs_full_text` / Unclear Gaps for Johanna's Full-Text `v3` Run
 - **`treatment_timing == needs_full_text`:** **8 / 143** papers (5.6%).
 - **`instrument == needs_full_text`:** **2 / 2** GenAI IV papers (`ecad56c19b01`, `ed6b46314581`).
 - **`seniority_definition_type == not_specified`:** **35 / 103** seniority-specific findings (exact age/experience cutoff sits in methods/tables rather than the results quote).
 - **`stat_sig == unclear`:** **139 / 558** main findings (24.9% — SEs/p-values not present in the extracted `v2` quote/uncertainty field).
+- **Freelancing seniority:** four papers mention experience tiers or skill levels with no result by tier in the `v2` quotes: `a533279894d0` (*AI and Freelancers: Has the Inflection Point Arrived?*), `d4c871c0b545` (*Worker Repositioning*), `91d34aa18ba3` (*Strategic Responses*), `8161a65c81e0` (*Human Capital, AI, and Labor Commoditization*).
+- **Possible duplicate:** `204655ba5d96` and `d3667fda83a6` (same data, design and almost the same findings); check before extracting both.
 - **Bibliography join:** `index.csv` + `missing_pdf_20261203.csv` matched **55 / 143** GenAI papers for `authors` and `pub_date`; the remaining 88 need a join against the master search/bibliography table.

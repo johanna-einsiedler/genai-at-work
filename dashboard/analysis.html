@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="css/style.css">
 <script src="js/gate.js"></script>
 <script src="lib/d3.v7.min.js"></script>
+<script src="js/paper-filter.js"></script>
 </head>
 <body>
 <header class="hero">
@@ -23,6 +24,7 @@
       <p class="lede">What happens when people do their work with a generative AI tool? Every estimate the included experiments report, each traceable to the passage it was read from.</p>
       <div class="status" id="status"><span class="badge">loading the release…</span></div>
       <p class="meta" id="counts"></p>
+      <div class="pf-banner" id="pf-banner" hidden></div>
     </div>
     <figure class="hero-art" aria-hidden="true">
       <!-- studies as lines with an estimate each, a reading lens, the AI as a box, the pooled diamond: the review in one drawing -->
@@ -113,6 +115,13 @@
     <h2><span class="num">06</span>Expertise</h2>
     <div class="card" id="fx-expertise"></div>
     <div id="expertise-panel" class="side"></div>
+  </div></section>
+
+  <!-- choose papers (the user, 3 Dec 2026): tick papers and every section above uses only them (js/paper-filter.js) -->
+  <section id="choose-papers"><div class="wrap">
+    <h2><span class="num">07</span>Choose papers</h2>
+    <p class="lead">Tick the papers you want to look at and every section of this page is redrawn from them alone. The choice is kept in the page address, so a link to the filtered page can be shared.</p>
+    <div class="card" id="pf-chooser"></div>
   </div></section>
 
 </main>

@@ -283,6 +283,7 @@
     <div class="status">
       <span class="badge ai_only">Preliminary · model-extracted · not yet human-audited</span>
       <span id="lm-hero-meta">Loading corpus metadata…</span>
+      <div class="pf-banner" id="pf-banner" hidden></div>
     </div>
   </div>
 </header>
@@ -300,6 +301,7 @@
       <a class="jump-pill p2" href="#directions"><span class="jump-num">2</span>Headline findings</a>
       <a class="jump-pill p3" href="#entry-level"><span class="jump-num">3</span>Entry-level vs. senior</a>
       <a class="jump-pill p1" href="#explorer"><span class="jump-num">4</span>Browse studies</a>
+      <a class="jump-pill p2" href="#choose-papers"><span class="jump-num">5</span>Choose papers</a>
     </div>
   </div>
 
@@ -435,6 +437,13 @@
     </div>
   </section>
 
+  <!-- SECTION 05: CHOOSE PAPERS (js/paper-filter.js) -->
+  <section id="choose-papers">
+    <h2><span class="num">05</span>Choose papers</h2>
+    <p class="lead">Tick the studies you want to look at and every section of this page is redrawn from them alone. The choice is kept in the page address, so a link to the filtered page can be shared.</p>
+    <div class="card" id="pf-chooser"></div>
+  </section>
+
 </main>
 
 <div id="lm-tooltip" class="lm-tooltip" role="tooltip" aria-hidden="true"></div>
@@ -443,6 +452,7 @@
   AI and Work Research Observatory · Track 3 Labor Market Impacts prototype · Data built from <code>labeling/t3/genai_enriched_*.csv</code>.
 </footer>
 
+<script src="js/paper-filter.js"></script>
 <script src="js/labor_market.js"></script>
 </body>
 </html>

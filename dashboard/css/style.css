@@ -939,3 +939,15 @@ details.notshown p b { color: var(--ink); font-weight: 600; }
 .pp #study-overview { margin-top: 26px; }
 .pp h2 + .sum { margin-top: 10px; padding-top: 0; padding-bottom: 0; }
 .db-facts.db-more dd::first-letter { text-transform: uppercase; }
+
+/* "Choose papers" (js/paper-filter.js): a searchable list of the page's papers; the ticked ones filter every section */
+.pf-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 0 0 10px; }
+.pf-search { font: 14px var(--sans); padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); min-width: 0; flex: 1 1 260px; max-width: 420px; }
+.pf-search:focus { outline: none; border-color: var(--stroke); }
+.pf-list { list-style: none; margin: 0; padding: 0; max-height: 420px; overflow-y: auto; border-top: 1px solid var(--line); }
+.pf-list li { border-bottom: 1px solid var(--line); }
+.pf-list label { display: flex; gap: 10px; align-items: flex-start; padding: 7px 2px; cursor: pointer; font-size: 14px; line-height: 1.4; }
+.pf-list input { margin-top: 3px; flex: none; }
+.pf-title { color: var(--ink); }
+.pf-banner { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 0; }
+.pf-banner[hidden] { display: none; }

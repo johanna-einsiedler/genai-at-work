@@ -21,7 +21,8 @@ import { traceHint, tapNearest } from "./trace.js";               // the line th
 const $ = (s) => document.querySelector(s);
 
 async function main() {
-  const ctx = await loadAll();
+  const PF = window.PaperFilter, chosenIds = PF ? PF.selected() : null;   // the reader's choice of papers (js/paper-filter.js)
+  const ctx = await loadAll({ papers: chosenIds });
   const { release, meta, tables, model, labelOf, subgroups } = ctx;
   const { cred, rel, ds, dsUrl } = statusLine(ctx);
   const state = { mode: "main", outcome: "productivity_time", filters: {}, taskLabel: (k) => labelOf(tables.entries, "task_label", k) };
@@ -193,12 +194,19 @@ async function main() {
       + ` The sections below show how this evidence has built up over time, the effects by outcome and type of task, who gains more, and how the effects relate to the complexity of the task and to expertise. Every number is computed from the records of the current release, and every mark can be traced to the passage it was read from; how the studies were found and read is on the <a href="methods.html">Methods page</a>.`;
   };
   overview();
-  drawPooled($("#fx-meta"), ctx).then(overview, () => {});
+  // the pooled estimates and the section overviews are computed on the whole release by scripts, not in the page: under a
+  // choice of papers they are not shown, rather than shown for papers the reader left out
+  if (model.chosen) { const m = $("#fx-meta"); if (m) m.innerHTML = `<p class="muted small">The pooled estimates are computed on all papers of the release and cannot be redrawn for a choice of papers; they are not shown while one is on.</p>`; }
+  else drawPooled($("#fx-meta"), ctx).then(overview, () => {});
+  if (PF) {
+    PF.banner($("#pf-banner"), model.papers.length, ctx.allPapers.length, "choose-papers");
+    PF.mount($("#pf-chooser"), ctx.allPapers, { note: "The pooled estimates and the short overviews at the top of each section are computed on the whole release and are left out while a choice is on." });
+  }
   // task complexity: its own figures, every task of the complexity run, no page setting applies (the user, 27 Nov 2026)
   drawComplexity({ defs: $("#cx-defs"), dist: $("#cx-dist"), quad: $("#cx-quad"), rank: $("#cx-rank") },
     { cx: ctx.complexity, model, effModel: { ...model, rows: model.rows.filter((d) => d.role === "reference" || (d.aiVsNoAi && !d.neutral)) }, tables, taskTypes: ctx.taskTypes, tips: tipsCx, colour, labelName: (k) => (k === "__several__" ? "several task types" : labelOf(tables.entries, "task_label", k)) });
   tidyAbout();
-  drawSynthesis(ctx, { tips: { covered: tipsOv, effects: tipsFx, overtime: tipsTime, subgroups: tipsSub, complexity: tipsCx, expertise: tipsEx } }).catch((e) => console.warn("no section overviews:", e));
+  if (!model.chosen) drawSynthesis(ctx, { tips: { covered: tipsOv, effects: tipsFx, overtime: tipsTime, subgroups: tipsSub, complexity: tipsCx, expertise: tipsEx } }).catch((e) => console.warn("no section overviews:", e));
   $("#foot").innerHTML = `Built on release v${rel.number} of “${esc(ds.title || ctx.cfg.release)}” (sha256 ${esc((rel.content_sha || "").slice(0, 12))}) with D3 and the Metalens dev kit.`;
   window.__model = model;
   traceHint($("main")); tapNearest($("main")); sectionRail($("main"));
