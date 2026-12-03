@@ -11,14 +11,19 @@ const ci = (o) => `${pct(o.pct)} <span class="muted">[${pct(o.pct_low)}, ${pct(o
 const ORDER = ["che", "re", "fe", "unweighted"];
 const SHORT = { che: "Three-level", re: "Random effects", fe: "Fixed effect", unweighted: "Unweighted mean" };
 const WHAT = {
-  che: (rho) => `Estimates nested in studies, the sampling errors within a study correlated at ρ = ${rho}, fitted by REML (the working model).`,
+  che: () => "The working model. It separates three sources of spread: each estimate's sampling error, differences among one study's estimates, and differences between studies. A study with many estimates counts more than a study with one, but not as much as if each estimate were a study of its own.",
   re: () => "Every estimate an independent draw around the mean, with one heterogeneity variance (REML); a study with many estimates weighs more.",
   fe: () => "Inverse-variance weights and no heterogeneity: the estimate if every study measured the same effect; the most precise studies dominate.",
   unweighted: () => "Every estimate counts the same, whatever its precision.",
 };
 // the method fold at the bottom of the card: the selected estimator first, then what every estimator shares (scripts/analysis/meta.py)
 const METHOD = {
-  che: (rho) => `<p><b>Three-level model</b> (correlated and hierarchical effects; Pustejovsky &amp; Tipton 2022). Estimates are nested in studies: one variance between studies (τ²) and one between the estimates of a study (ω²), both fitted by restricted maximum likelihood (REML). The sampling errors of estimates from the same study are taken as correlated at ρ = ${rho}; this correlation is assumed, not known, so the table also shows ρ = 0.3 and 0.9. The pooled change is the weighted mean these variances imply: a study with many estimates counts more than one with a single estimate, but less than its estimates would count if they were independent.</p>`,
+  che: (rho) => `<p><b>Three-level model</b> (correlated and hierarchical effects; Pustejovsky &amp; Tipton 2022). Many papers report several estimates of the same kind of measure, for different tasks or samples, and these estimates are not independent of each other. The model therefore lets every estimate differ from the pooled change for three reasons, one per level:</p>`
+    + `<ol><li><b>Sampling error</b>: the estimate's own noise, given by its variance (reported, or recovered from the paper's test statistics).</li>`
+    + `<li><b>Within a study</b> (ω²): how much one study's estimates differ from each other beyond that noise, for example from task to task.</li>`
+    + `<li><b>Between studies</b> (τ²): how much the studies' average effects differ, for example across tools, workers and settings.</li></ol>`
+    + `<p>ω² and τ² are fitted from the data by restricted maximum likelihood (REML). Estimates from the same study usually share participants, so their sampling errors are also taken as correlated, at ρ = ${rho}. The papers do not report this correlation: it is assumed, and the checks show what changes at ρ = 0.3 and 0.9.</p>`
+    + `<p><b>What this does to the weights.</b> The pooled change is a weighted mean of the estimates. A study with many estimates counts more than a study with one, but less than if each of its estimates were a study of its own. The larger the differences between studies (τ²), the closer the studies come to counting equally.</p>`,
   re: () => `<p><b>Random effects.</b> Every estimate is treated as an independent draw around the mean, with one heterogeneity variance fitted by REML and weights 1 / (SE² + τ²). A study that reports many estimates therefore weighs more than in the three-level model; the cluster-robust interval corrects the uncertainty for that dependence, not the weights.</p>`,
   fe: () => `<p><b>Fixed effect.</b> Weights 1 / SE² and no heterogeneity: the estimate if every study measured one common effect. The most precise estimates dominate, which with these studies means a few large field samples. The cluster-robust interval on the study still allows for the studies differing.</p>`,
   unweighted: () => `<p><b>Unweighted mean.</b> Every estimate counts the same, whatever its precision: the plain mean of the log response ratios, with a cluster-robust interval on the study.</p>`,
