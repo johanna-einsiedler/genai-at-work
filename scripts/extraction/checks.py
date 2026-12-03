@@ -167,6 +167,18 @@ def number_in_quote(v, quote):
     """Whether the number is printed in the quote (_printed)."""
     if v is None or quote is None:
         return True
+    try:
+        float(v)
+    except (TypeError, ValueError):
+        # a cell handed over as printed that is no plain number ("<0.001 **", "0.45***"): its first number is looked for, and
+        # where it holds none, the text itself (a paper stopped here on 3 Dec 2026: could not convert string to float)
+        m = re.search(r"\d[\d,]*\.?\d*|\.\d+", str(v))
+        if not m:
+            return str(v).strip() in str(quote)
+        try:
+            v = float(m.group(0).replace(",", ""))
+        except ValueError:
+            return str(v).strip() in str(quote)
     return _printed(v, quote)
 
 

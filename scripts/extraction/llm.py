@@ -132,11 +132,14 @@ def note_failed(cache, key, err, usage, model):
         pass
 
 
-def spent(folder, model=MODEL):
+def spent(folder, model=MODEL, only=None):
     """Dollars a cache folder stands for: the answers it holds that were asked for under it (a record carried over from
-    another prompt version cost nothing here) and the calls that gave none (the .failed files)."""
+    another prompt version cost nothing here) and the calls that gave none (the .failed files). `only`: the papers to
+    count (a file is named after its paper), for a run that shares the folder with another."""
     total = 0.0
     for f in list(Path(folder).glob("*.jsonl")) + list(Path(folder).glob("*.jsonl.failed")):
+        if only is not None and f.name.split(".")[0] not in only:
+            continue
         for line in f.read_text(encoding="utf-8").splitlines():
             try:
                 o = json.loads(line)

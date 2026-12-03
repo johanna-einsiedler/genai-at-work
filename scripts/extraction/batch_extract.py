@@ -89,9 +89,14 @@ def run(a):
     store = S.STORE / f"split_{S.split_hash()}_{S.MODEL}"
     store.mkdir(parents=True, exist_ok=True)
     state_f = state_dir(out, a.prefix) / f"batch_state_{a.prefix}.json"   # a run's own start: the budget is the run's, not the folder's (the first run's file is batch_state.json)
-    state = json.loads(state_f.read_text()) if state_f.exists() else {"spent_at_start": spent(store, S.MODEL), "started_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    # the budget counts this run's own papers only: two runs share the answer folder, and on 3 Dec 2026 the pool's six papers
+    # stopped at once because the widened run had spent $60 beside them. A state file written before that is counted again.
+    mine = set(ids)
+    state = json.loads(state_f.read_text()) if state_f.exists() else {}
+    if not state.get("of_own_papers"):
+        state = {"spent_at_start": spent(store, S.MODEL, mine), "of_own_papers": True, "started_at": state.get("started_at") or time.strftime("%Y-%m-%dT%H:%M:%S")}
     state_f.write_text(json.dumps(state, indent=1))
-    used = lambda: spent(store, S.MODEL) - state["spent_at_start"]
+    used = lambda: spent(store, S.MODEL, mine) - state["spent_at_start"]
     failed = {}
     todo = [r for r in ids if not (done(out, r) and all(done(out, r, t) for t in RUNS))]
     say(f"{len(ids)} papers, {len(ids) - len(todo)} with a record and both further design readings, {len(todo)} to run (prompt {S.split_hash()}, design {S.design_hash()}); "
