@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path("/Users/einsie0004/Documents/research/49_AI_review")
 sys.path.insert(0, str(ROOT))
-from scripts.screening.common import load_pool                                   # noqa: E402
+from scripts.screening.common import load_papers as load_pool                                   # noqa: E402
 from scripts.screening.fulltext_judge import check_quote, load_text, raw_pages   # noqa: E402
 from scripts.extraction import taxonomy as T                                     # noqa: E402
 from scripts.extraction.checks import FOUND_ALL as FOUND                         # noqa: E402

@@ -20,7 +20,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from scripts.extraction import taxonomy as T                       # noqa: E402
 from scripts.extraction.split import OUT as SPLIT                   # noqa: E402
-from scripts.screening.common import load_pool                      # noqa: E402
+from scripts.screening.common import load_papers as load_pool                      # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 PLAN = ROOT / "labeling" / "headline_plan"
