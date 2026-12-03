@@ -72,6 +72,13 @@ Table `tab:t1_reasons` (`paper_tables --tex`): 682 kept, 622 full texts, 555 aft
 gate, 118 included reports, 112 studies. The pool also gained Otis et al. (`1144881a8194`, read from the 2023
 working paper in `data/pdfs/initial_set/`: 640 people, included, not extracted).
 
+**Its audit.** `scripts/screening/doc_audit.py` (`--draw`, `--page`, `--score EXPORT.json`; files under
+`fulltext/T1/document/audit/`) draws one blind reading over the pool and the widened search together: every paper the
+check took out that the later stages had kept (48, a census), 30 of the 138 it took out that were excluded anyway (in
+proportion to the reasons), the 11 it let go on with a note, and 15 it passed, mixed unmarked: 104 papers. The page
+shows the title, the page count, the start and end of the text and the PDF, nothing of the model; the reader answers
+the check's own questions. Not read yet.
+
 ### Batch runs (2 Dec 2026)
 
 Either full-text pass can go through the Gemini Batch API at half the standard price (`--batch` on

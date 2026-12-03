@@ -68,8 +68,9 @@ def files(pdf_dir):
     k, d, out = kept(), Path(pdf_dir), {}
     for f in sorted(LISTS.glob("by_hand_*.csv")):
         for r in csv.DictReader(f.open(encoding="utf-8")):
-            if r["set"] == "T3" and r["record_id"] in k and (d / r["file"]).exists():
-                out[r["record_id"]] = (r["file"], "by hand", r["how"], r["title_words"])
+            where = Path(r["folder"]) if r.get("folder") else d      # a later list names the folder its files lie in (Downloads, before they go to the drive)
+            if r["set"] == "T3" and r["record_id"] in k and (where / r["file"]).exists():
+                out[r["record_id"]] = (str(where / r["file"]) if r.get("folder") else r["file"], "by hand", r["how"], r["title_words"])
     for r in csv.DictReader((LISTS / "index.csv").open(encoding="utf-8")):   # the fetched copy, named by the record, where there is one
         if r["record_id"] in k and (d / f"{r['record_id']}.pdf").exists():
             out[r["record_id"]] = (f"{r['record_id']}.pdf", "fetched", "", "")
@@ -95,7 +96,7 @@ def text(a):
             continue
         base = {"record_id": rid, "file": name, "source": source, "matched_by": how, "title_words": tw}
         try:
-            rd = PdfReader(str(d / name)); out = []
+            rd = PdfReader(str(d / name)); out = []                  # an absolute name (a file outside the drive's folder) stands as it is
             for i, page in enumerate(rd.pages, start=1):
                 out.append(f"\n=== PAGE {i} ===\n"); out.append(page.extract_text() or "")
             body = "".join(out).encode("utf-8", "replace").decode("utf-8")   # a lone surrogate must not make a readable PDF unreadable

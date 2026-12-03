@@ -12,6 +12,8 @@ Criteria on the record (sizes ignore null and -1):
   C5_size_unknown           no size anywhere — recorded as info, not routed
   C5_size_not_settled       a paper whose sample size the screening gate left open, and whose record does not settle it
   C5_size_settled_by_record the same kind of paper, settled by its record — recorded as info, not routed
+  C5_excluded_200_or_under_in_every_reading
+                            the same kind of paper, excluded by its record — recorded as info, not routed (below)
 
 The sample size the gate left open (the user, 2 Dec 2026). A paper the sample-size gate routes (no count in a run,
 runs that disagree, mixed units: screening/README.md) and the judge keeps is no longer read by a person before the
@@ -21,6 +23,11 @@ or under, no run of the gate read a count at 200 or under, and the record has an
 only recipients of it). In every other case (no size in the record, a size at 200 or under, a count the gate read
 that contradicts it, recipients only) the paper goes to a coder with the reason. Papers a reader settled before this
 rule (the first pool's 38) keep the reader's verdict and are not looked at again.
+
+Excluded by the record (the user, 3 Dec 2026): when all three readings of the paper put the study sample at 200 or
+under and no gate run counted more than 200, the paper is excluded on sample size without a coder. Of the 38 widened
+papers whose record said 200 or under, 34 are of this kind; the other 4 (a gate run over 200, or a reading that states
+no size) go to a coder.
 Other sources: triage_headline (a headline estimate with triage score >= --threshold), coder_flag (full_review = yes or a
 flagged record in a .check.json correction).
 
@@ -55,7 +62,8 @@ GATE_FILES = (ROOT / "screening" / "fulltext" / "T1" / "sample_size" / "n_first_
               ROOT / "screening" / "scopes" / "no_design" / "fulltext" / "sample_size" / "n_first_routing_v2.csv")     # the widened search's
 READER = ROOT / "screening" / "fulltext" / "T1" / "sample_size" / "labels_reference.csv"                              # the reader's verdicts on routed papers (role decision)
 COLS = ["record_id", "source", "code", "detail", "written_at"]
-INFO = {"C5_size_unknown", "C5_size_settled_by_record"}                           # recorded, not routed
+INFO = {"C5_size_unknown", "C5_size_settled_by_record", "C5_excluded_200_or_under_in_every_reading"}   # recorded, not routed to a coder
+SIZE_CODE = {"settled": "C5_size_settled_by_record", "excluded": "C5_excluded_200_or_under_in_every_reading", "open": "C5_size_not_settled"}
 
 
 def _num(x):
@@ -105,26 +113,34 @@ def _count(x):
 
 
 def size_open(rec, gate):
-    """For a paper whose size the gate left open: (settled, words). Settled when the record states a study sample size over
-    CUTOFF that neither another reading of the record nor a count the gate read contradicts, and has an arm of people
-    doing the work."""
+    """For a paper whose size the gate left open: (state, words), the state "settled", "excluded" or "open". Settled when the
+    record states a study sample size over CUTOFF that neither another reading of the record nor a count the gate read
+    contradicts, and has an arm of people doing the work. Excluded when all three readings put the sample at CUTOFF or
+    under and no gate run counted more. Open otherwise: for a coder."""
     study = rec.get("study") or {}
     arms = [a for t in (rec.get("tasks") or []) for a in (t.get("arms") or [])]
     n = _num(study.get("sample_size"))
     why = f"the gate left the sample size open ({gate.get('route_reason') or 'routed'})"
+    runs = study.get("_runs") or {}
+    alt = [_count(v) for v, _ in (runs.get("alt") or {}).get("sample_size") or []]          # what the other readings gave where they differ (None: no size)
+    counts = [x for x in (_count(gate.get("n_max_r1")), _count(gate.get("n_max_r2"))) if x is not None]
     if n is None:
-        return False, f"{why} and the record states no study sample size"
+        return "open", f"{why} and the record states no study sample size"
     if n <= CUTOFF:
-        return False, f"{why} and the record's study sample size is {n:g}, not over {CUTOFF}"
-    other = [x for x in (_count(v) for v, _ in ((study.get("_runs") or {}).get("alt") or {}).get("sample_size") or []) if x is not None and x <= CUTOFF]
+        if runs.get("of") == 3 and all(x is not None and x <= CUTOFF for x in alt) and not any(x > CUTOFF for x in counts):
+            vals = ", ".join(f"{x:g}" for x in [n] + alt) if alt else f"{n:g} in each"
+            return "excluded", f"{why}; all three readings of the paper put the study sample at {CUTOFF} or under ({vals}), and no gate run counted more"
+        return "open", f"{why} and the record's study sample size is {n:g}, not over {CUTOFF}" + (
+            f"; a gate run counted {', '.join(f'{x:g}' for x in counts if x > CUTOFF)}" if any(x > CUTOFF for x in counts) else "; not every reading states a size")
+    other = [x for x in alt if x is not None and x <= CUTOFF]
     if other:
-        return False, f"{why}; the record's study sample size is {n:g}, another reading of the paper gave {', '.join(f'{x:g}' for x in other)}"
-    low = [x for x in (_count(gate.get("n_max_r1")), _count(gate.get("n_max_r2"))) if x is not None and x <= CUTOFF]
+        return "open", f"{why}; the record's study sample size is {n:g}, another reading of the paper gave {', '.join(f'{x:g}' for x in other)}"
+    low = [x for x in counts if x <= CUTOFF]
     if low:
-        return False, f"{why}; the record's study sample size is {n:g}, a gate run counted {', '.join(f'{x:g}' for x in low)} at the work unit"
+        return "open", f"{why}; the record's study sample size is {n:g}, a gate run counted {', '.join(f'{x:g}' for x in low)} at the work unit"
     if arms and not any(value_of(a.get("sample_population_type")) != "recipients" and not T.ai_alone_arm(a) for a in arms):
-        return False, f"{why}; the record's study sample size is {n:g}, but none of its arms is of people doing the work"
-    return True, f"{why}; the record's study sample size is {n:g}"
+        return "open", f"{why}; the record's study sample size is {n:g}, but none of its arms is of people doing the work"
+    return "settled", f"{why}; the record's study sample size is {n:g}"
 
 
 def criteria(rec, es=None, gate=None):
@@ -147,8 +163,8 @@ def criteria(rec, es=None, gate=None):
     sizes = [_num(study.get("sample_size"))] + [_num(a.get("n_arm")) for a in arms] + [_num(r.get("n")) for t in tasks for r in (t.get("results") or [])]
     sizes = [s for s in sizes if s is not None]
     if gate is not None:
-        settled, words = size_open(rec, gate)
-        out.append(("C5_size_settled_by_record" if settled else "C5_size_not_settled", words))
+        state, words = size_open(rec, gate)
+        out.append((SIZE_CODE[state], words))
     elif sizes and max(sizes) <= CUTOFF:                           # the criterion is more than 200 (until 2 Dec 2026 a record at exactly 200 was let through; none was)
         out.append(("C5_all_sizes_below_200", f"largest extracted size {max(sizes):g} (study sample_size {value_of(study.get('sample_size'))})"))
     elif not sizes:
@@ -227,12 +243,16 @@ def selftest():
     g = {"route_reason": "no count", "n_max_r1": "-1", "n_max_r2": "-1"}
     arms = [{"arm_id": "C", "is_baseline": True, "control_type": {"value": "no_ai_concurrent"}, "ai_role": {"value": "none"}, "sample_population_type": {"value": "students"}}]
     rec = {"study": {"sample_size": {"value": 320}}, "tasks": [{"arms": arms, "results": []}]}
-    assert size_open(rec, g)[0] and dict(criteria(rec, None, g)).keys() >= {"C5_size_settled_by_record"}
-    assert not size_open(rec, {**g, "n_max_r2": "150"})[0]                                   # a gate run counted 150
-    assert not size_open({**rec, "study": {"sample_size": {"value": 200}}}, g)[0]            # 200 is not over 200
-    assert not size_open({**rec, "study": {"sample_size": {"value": -1}}}, g)[0]             # no size
-    assert not size_open({**rec, "study": {"sample_size": {"value": 320}, "_runs": {"alt": {"sample_size": [["99", 1]]}}}}, g)[0]   # another reading says 99
-    assert not size_open({"study": {"sample_size": {"value": 320}}, "tasks": [{"arms": [{**arms[0], "sample_population_type": {"value": "recipients"}}]}]}, g)[0]
+    assert size_open(rec, g)[0] == "settled" and dict(criteria(rec, None, g)).keys() >= {"C5_size_settled_by_record"}
+    assert size_open(rec, {**g, "n_max_r2": "150"})[0] == "open"                             # a gate run counted 150
+    assert size_open({**rec, "study": {"sample_size": {"value": 200}}}, g)[0] == "open"      # 200 is not over 200; one reading only
+    assert size_open({**rec, "study": {"sample_size": {"value": -1}}}, g)[0] == "open"       # no size
+    assert size_open({**rec, "study": {"sample_size": {"value": 320}, "_runs": {"alt": {"sample_size": [["99", 1]]}}}}, g)[0] == "open"   # another reading says 99
+    assert size_open({"study": {"sample_size": {"value": 320}}, "tasks": [{"arms": [{**arms[0], "sample_population_type": {"value": "recipients"}}]}]}, g)[0] == "open"
+    three = {"study": {"sample_size": {"value": 90}, "_runs": {"found": 2, "of": 3, "alt": {"sample_size": [["85", 1]]}}}, "tasks": [{"arms": arms, "results": []}]}
+    assert size_open(three, g)[0] == "excluded"                                              # 90, 85 and 90: every reading at 200 or under
+    assert size_open(three, {**g, "n_max_r1": "976"})[0] == "open"                           # a gate run counted 976
+    assert size_open({**three, "study": {"sample_size": {"value": 90}, "_runs": {"of": 3, "alt": {"sample_size": [["-1", 1]]}}}}, g)[0] == "open"   # a reading states no size
     assert "C5_size_not_settled" in dict(criteria({**rec, "study": {"sample_size": {"value": 90}}}, None, g))
     rec200 = {"study": {"sample_size": {"value": 200}}, "tasks": [{"arms": arms, "results": []}]}
     assert "C5_all_sizes_below_200" in dict(criteria(rec200))                                # exactly 200 fails the criterion

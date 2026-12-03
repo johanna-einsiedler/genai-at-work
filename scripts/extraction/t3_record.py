@@ -37,20 +37,27 @@ if __package__ in (None, ""):
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "labeling" / "t3"
-TRIAL = OUT / "trial_v1"          # v0's results are in labeling/t3/trial/ (its papers.csv is the draw both versions read)
 DRAW = OUT / "trial" / "papers.csv"
 TXT = ROOT / "data" / "pdfs" / "txt" / "T3"
 DECISIONS = ROOT / "screening" / "fulltext" / "T3" / "fulltext_decisions.csv"
 SEED = 3
 RUNS = ("r1", "r2")
 
-VERSION = "v1"     # v0 (3 Dec 2026, prompt ec36131808): categories of its own for design, data, unit and outcome; its text is labeling/t3/prompts/t3_record_v0.md
+VERSION = "v2"     # v2 (the user, 3 Dec 2026): the AI measure gains `ai_skill_demand` for this tier (EXTRA); v1 is prompt 269f81adfd, labeling/t3/trial_v1/. v0 (3 Dec 2026, prompt ec36131808): categories of its own for design, data, unit and outcome; its text is labeling/t3/prompts/t3_record_v0.md
 # v1 (the user, 3 Dec 2026): the study variables and finding types are the review's own taxonomy (scripts/extraction/taxonomy.py and the
 # taxonomy sheet), which already holds what a labour-market study needs (scale, data source, AI measure, unit up to occupation and
 # region, focus topic and dimension, the labour-market finding types), so that T1 and T3 records speak one vocabulary. Kept from v0,
 # because the taxonomy has no place for them: the findings as comparisons, the named AI measure, the kind of document, the fit. New: how
 # an exposure measure is built, after the grouping of del Rio-Chanona et al. (2025, section 3: expert judgement, patents, generative AI).
 SHARED = ("scale", "research_design", "identification_strategy", "unit_of_analysis", "data_source", "sample_representativeness", "ai_measure", "focus_topic", "focus_dimension")
+# Categories this tier adds to a taxonomy variable. The taxonomy's AI measure (exposure, adoption, observed usage, experimental access)
+# has no place for studies whose AI variable is the demand for AI skills in job postings, which the T3 criteria count ("AI is the
+# implicit exposure"); in v1 the model filed them under adoption. The category is added here and not in taxonomy.py or the sheet,
+# because the Work experiments extraction quotes the taxonomy in its design prompt, and a new category there is a new prompt version
+# for every T1 record.
+EXTRA = {"ai_measure": [{"code": "ai_skill_demand", "label": "AI skill demand",
+                         "definition": "the AI variable is the demand for AI skills or AI talent, read from job postings, CVs or similar text: how often employers ask for AI-related skills, not whether they or their workers use AI"}]}
+TRIAL = OUT / f"trial_{VERSION}"  # v0's results are in labeling/t3/trial/ (its papers.csv is the draw every version reads), v1's in trial_v1/
 AI_SCOPE = ["generative_ai", "ai_and_machine_learning", "automation_or_robots_with_an_ai_measure", "other"]
 BASIS = ["expert_judgement", "model_or_llm_annotation", "patents", "usage_data", "job_postings_or_text", "survey_or_firm_records", "event_or_release_date", "other", "not_applicable"]
 DOC = ["journal_article", "working_paper_or_preprint", "conference_paper", "thesis", "report", "book_or_chapter", "abstract_or_poster", "other"]
@@ -65,7 +72,7 @@ def _tax():
 
 def codes(field):
     T, _ = _tax()
-    return list(T.options(field))
+    return list(T.options(field)) + [x["code"] for x in EXTRA.get(field, [])]
 
 
 def taxonomy_text():
@@ -74,7 +81,7 @@ def taxonomy_text():
     out = []
     for f in SHARED + ("finding_type",):
         d = V[f]
-        rows = T.option_rows(f)
+        rows = list(T.option_rows(f)) + EXTRA.get(f, [])
         opts = "; ".join(f"`{r['code']}`" + (f" ({r['definition']})" if r.get("definition") else "") for r in rows)
         many = " A list: all that apply." if d["type"] == "multi" else ""
         out.append((f, f"- **{f}** ({d['label']}): {' '.join((d.get('help') or '').split())}.{many} One of: {opts}."))

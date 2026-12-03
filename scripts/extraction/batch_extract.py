@@ -168,11 +168,12 @@ def status(a):
     for rid in ids:
         rr = by.get(rid, [])
         codes = [r["code"] for r in rr if r["source"] != "info"]
-        size = next((r for r in rr if r["code"].startswith("C5_size_") and r["code"] != "C5_size_unknown"), None)
+        size = next((r for r in rr if r["code"] in R.SIZE_CODE.values()), None)
         per.append({"record_id": rid, "extracted": int(rid in have), "design_readings": 1 + sum(done(out, rid, t) for t in RUNS) if rid in have else 0,
-                    "size_left_open_by_the_gate": int(rid in gate), "size": "" if not size else ("settled by the record" if size["code"] == "C5_size_settled_by_record" else "not settled: to a coder"),
+                    "size_left_open_by_the_gate": int(rid in gate), "size": "" if not size else {"C5_size_settled_by_record": "settled by the record",
+                                                                                                    "C5_excluded_200_or_under_in_every_reading": "excluded: 200 or under in every reading"}.get(size["code"], "not settled: to a coder"),
                     "size_detail": size["detail"] if size else "", "other_flags": "; ".join(c for c in codes if c != "C5_size_not_settled"),
-                    "outcome": "" if rid not in have else ("stays in" if not codes else "to a coder")})
+                    "outcome": "" if rid not in have else ("excluded on sample size by the record" if size and size["code"].startswith("C5_excluded") else "stays in" if not codes else "to a coder")})
     with (out / "size_settlement.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(per[0].keys())); w.writeheader(); w.writerows(per)
     summary = {"papers": len(ids), "extracted": len(have), "with_three_design_readings": sum(1 for p in per if p["design_readings"] == 3),
