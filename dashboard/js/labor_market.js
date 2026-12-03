@@ -189,6 +189,20 @@
   let PAPER_MAP = new Map();
   let FINDINGS_BY_PID = new Map();
   let ENTRY_PIDS = new Set();
+  let PINNED_SEG = null;
+
+  function unpinTooltip() {
+    const tt = document.getElementById("lm-tooltip");
+    if (PINNED_SEG) {
+      PINNED_SEG.classList.remove("pinned");
+      PINNED_SEG = null;
+    }
+    if (tt) {
+      tt.classList.remove("pinned");
+      tt.style.display = "none";
+      tt.setAttribute("aria-hidden", "true");
+    }
+  }
 
   function init() {
     fetch("data/labor_market/t3_genai.json")
@@ -261,6 +275,16 @@
     document.getElementById("lm-show-more").addEventListener("click", () => {
       state.limit += 20;
       renderExplorer();
+    });
+
+    document.addEventListener("click", (ev) => {
+      const tt = document.getElementById("lm-tooltip");
+      if (PINNED_SEG && !ev.target.closest(".lm-bar-seg") && !tt.contains(ev.target)) {
+        unpinTooltip();
+      }
+    });
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && PINNED_SEG) unpinTooltip();
     });
   }
 
@@ -711,11 +735,102 @@
     return rows.filter((f) => !["contraction_or_loss", "no_clear_change", "expansion_or_gain"].includes(f.econ_dir));
   }
 
+  function parseNum(est) {
+    if (!est) return null;
+    const s = String(est).replace(/,/g, "").replace(/−/g, "-").trim();
+    const m = s.match(/^-?\d+(?:\.\d+)?/);
+    if (!m) return null;
+    const v = parseFloat(m[0]);
+    return Number.isFinite(v) ? v : null;
+  }
+
+  function buildRangeHtml(matchedF, segCls) {
+    if (segCls !== "loss" && segCls !== "gain") return "";
+    const buckets = [
+      { key: "percent", label: "Percent (%)", fmt: (v) => `${v > 0 ? "+" : ""}${v.toFixed(Math.abs(v) < 10 ? 1 : 0)}%` },
+      { key: "percentage_points", label: "Percentage pts", fmt: (v) => `${v > 0 ? "+" : ""}${v.toFixed(1)} pp` },
+      { key: "log_points", label: "Log points", fmt: (v) => `${v > 0 ? "+" : ""}${v.toFixed(2)} log pts` },
+    ];
+    const lines = [];
+    buckets.forEach((b) => {
+      const vals = matchedF
+        .filter((f) => f.unit === b.key)
+        .map((f) => parseNum(f.estimate))
+        .filter((v) => v !== null && Math.abs(v) < 500)
+        .sort((a, b2) => a - b2);
+      if (vals.length >= 2) {
+        const lo = vals[0], hi = vals[vals.length - 1];
+        const med = vals[Math.floor(vals.length / 2)];
+        lines.push(`<div><strong>${b.label}:</strong> ${b.fmt(lo)} to ${b.fmt(hi)} <span class="meta">(median ${b.fmt(med)}, ${vals.length} est.)</span></div>`);
+      } else if (vals.length === 1) {
+        lines.push(`<div><strong>${b.label}:</strong> ${b.fmt(vals[0])} <span class="meta">(1 est.)</span></div>`);
+      }
+    });
+    if (!lines.length) return "";
+    return `<div class="lm-tt-range">${lines.join("")}</div>`;
+  }
+
+  function buildSegPopoverHtml(sp, segCls, segName, nVal, pct, unitWord, isPinned) {
+    const matchedF = filterRowsBySeg(sp.rows, segCls);
+    const matchedPids = [...new Set(matchedF.map((f) => f.pid))];
+    const matchedPapers = matchedPids.map((id) => PAPER_MAP.get(id)).filter(Boolean);
+
+    const topCtry = countBy(matchedPapers, (p) => p.countries.filter((c) => c !== "Not stated"));
+    const topData = countBy(matchedPapers, (p) => p.data_source);
+    const topCtryStr = topCtry.slice(0, 2).map(([k]) => k).join(" and ") || "multiple regions";
+    const topDataStr = topData.slice(0, 2).map(([k]) => lbl(k).toLowerCase()).join(" and ") || "various datasets";
+
+    let summary = "";
+    if (segCls === "loss") {
+      summary = `${matchedF.length} contraction findings across ${matchedPapers.length} ${matchedPapers.length === 1 ? "study" : "studies"}, drawn primarily from ${topDataStr} covering ${topCtryStr}.`;
+    } else if (segCls === "gain") {
+      summary = `${matchedF.length} expansion/gain findings across ${matchedPapers.length} ${matchedPapers.length === 1 ? "study" : "studies"}, drawn primarily from ${topDataStr} covering ${topCtryStr}.`;
+    } else if (segCls === "null") {
+      summary = `${matchedF.length} findings with no statistically clear change across ${matchedPapers.length} ${matchedPapers.length === 1 ? "study" : "studies"}, mainly using ${topDataStr} (${topCtryStr}).`;
+    } else {
+      summary = `${matchedF.length} descriptive shares/levels or mixed-direction findings across ${matchedPapers.length} ${matchedPapers.length === 1 ? "study" : "studies"} (${topDataStr}).`;
+    }
+
+    const rangeHtml = buildRangeHtml(matchedF, segCls);
+    const ordered = [...matchedF].sort((a, b) => (b.estimate ? 1 : 0) - (a.estimate ? 1 : 0));
+    const exHtml = ordered.slice(0, 3).map((f) => {
+      const p = PAPER_MAP.get(f.pid);
+      const est = (segCls === "loss" || segCls === "gain") ? formatEst(f) : "";
+      const estBadge = est ? `<strong>${esc(est)}</strong> · ` : "";
+      const t = p ? (p.title.length > 50 ? p.title.slice(0, 48) + "…" : p.title) : "";
+      return `<div class="lm-tt-ex">${estBadge}${esc(f.outcome)} <span class="meta">— ${esc(t)}</span></div>`;
+    }).join("");
+
+    const closeBtn = isPinned ? `<button class="lm-tt-close" id="lm-tt-close-btn" aria-label="Close">×</button>` : "";
+    const footer = isPinned
+      ? `<div class="lm-tt-action"><span class="meta">Pinned · Esc to close</span><button class="lm-tt-btn" id="lm-tt-filter-btn">View ${matchedPapers.length} ${matchedPapers.length === 1 ? "study" : "studies"} in Section 04 →</button></div>`
+      : `<div class="lm-tt-hint">Click this block to pin summary &amp; filter studies</div>`;
+
+    return {
+      matchedPids,
+      html: `
+        <div class="lm-tt-head">
+          <span class="lm-tt-title">${esc(sp.label)} — ${esc(segName)}</span>
+          <span style="display:inline-flex;align-items:center;gap:6px">
+            <span class="lm-tt-n">${nVal} ${unitWord} (${pct}%)</span>
+            ${closeBtn}
+          </span>
+        </div>
+        <div class="lm-tt-def">${esc(summary)}</div>
+        ${rangeHtml}
+        <div class="lm-tt-sec"><div class="lm-tt-sec-label">Countries covered</div>${pillsHtml(topCtry, 4)}</div>
+        <div class="lm-tt-sec"><div class="lm-tt-sec-label">Data types used</div>${pillsHtml(topData, 4)}</div>
+        <div class="lm-tt-sec"><div class="lm-tt-sec-label">Illustrative findings</div>${exHtml || '<span class="meta">—</span>'}</div>
+        ${footer}`,
+    };
+  }
+
   function renderDirBars(containerId, specs, unitMode) {
     const el = document.getElementById(containerId);
     const tt = document.getElementById("lm-tooltip");
     const mode = unitMode || state.unit;
     const unitWord = mode === "findings" ? "findings" : "papers";
+    unpinTooltip();
 
     el.innerHTML = specs.map((sp, rIdx) => {
       const saved = state.unit;
@@ -744,44 +859,64 @@
         </div>`;
     }).join("");
 
-    // Segment-specific color hovers showing ONLY matching findings + printed estimates
     el.querySelectorAll(".lm-bar-seg").forEach((segEl) => {
+      const getArgs = () => [
+        specs[Number(segEl.dataset.ridx)],
+        segEl.dataset.seg,
+        segEl.dataset.segname,
+        Number(segEl.dataset.n),
+        segEl.dataset.pct,
+        unitWord,
+      ];
+
       segEl.addEventListener("mouseenter", (ev) => {
-        const sp = specs[Number(segEl.dataset.ridx)];
-        const segCls = segEl.dataset.seg;
-        const segName = segEl.dataset.segname;
-        const nVal = Number(segEl.dataset.n);
-        const pct = segEl.dataset.pct;
-        const matchedF = filterRowsBySeg(sp.rows, segCls);
-        const uniqueP = new Set(matchedF.map((f) => f.pid)).size;
-        const ordered = [...matchedF].sort((a, b) => (b.estimate ? 1 : 0) - (a.estimate ? 1 : 0));
-        const exHtml = ordered.slice(0, 5).map((f) => {
-          const p = PAPER_MAP.get(f.pid);
-          const est = formatEst(f);
-          const estBadge = est ? `<strong>${esc(est)}</strong> · ` : "";
-          const ctry = p && p.countries.length ? p.countries[0] : "";
-          const t = p ? (p.title.length > 52 ? p.title.slice(0, 50) + "…" : p.title) : "";
-          return `<div class="lm-tt-ex">${estBadge}${esc(f.outcome)}${f.population ? " (" + esc(f.population.slice(0, 32)) + ")" : ""}<br><span class="meta">${esc(t)}${ctry ? " · " + esc(ctry) : ""}</span></div>`;
-        }).join("");
-        const more = ordered.length > 5 ? `<div class="lm-tt-hint">+ ${ordered.length - 5} more ${segName.toLowerCase()} findings in this bar</div>` : "";
-        tt.innerHTML = `
-          <div class="lm-tt-head">
-            <span class="lm-tt-title">${esc(sp.label)} — ${esc(segName)}</span>
-            <span class="lm-tt-n">${nVal} ${unitWord} (${pct}%)</span>
-          </div>
-          <div class="lm-tt-def">${matchedF.length} matching findings across ${uniqueP} ${uniqueP === 1 ? "study" : "studies"}.</div>
-          <div class="lm-tt-sec"><div class="lm-tt-sec-label">Examples with printed estimates</div>${exHtml || '<span class="meta">No individual findings listed</span>'}</div>
-          ${more}`;
+        if (PINNED_SEG) return;
+        const built = buildSegPopoverHtml(...getArgs(), false);
+        tt.innerHTML = built.html;
+        tt.classList.remove("pinned");
         tt.style.display = "block";
         tt.setAttribute("aria-hidden", "false");
         positionTooltip(tt, ev);
       });
       segEl.addEventListener("mousemove", (ev) => {
-        if (tt.style.display === "block") positionTooltip(tt, ev);
+        if (!PINNED_SEG && tt.style.display === "block") positionTooltip(tt, ev);
       });
       segEl.addEventListener("mouseleave", () => {
-        tt.style.display = "none";
-        tt.setAttribute("aria-hidden", "true");
+        if (!PINNED_SEG) {
+          tt.style.display = "none";
+          tt.setAttribute("aria-hidden", "true");
+        }
+      });
+      segEl.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        if (PINNED_SEG === segEl) {
+          unpinTooltip();
+          return;
+        }
+        unpinTooltip();
+        PINNED_SEG = segEl;
+        segEl.classList.add("pinned");
+        const args = getArgs();
+        const built = buildSegPopoverHtml(...args, true);
+        tt.innerHTML = built.html;
+        tt.classList.add("pinned");
+        tt.style.display = "block";
+        tt.setAttribute("aria-hidden", "false");
+        positionTooltip(tt, ev);
+        const closeBtn = document.getElementById("lm-tt-close-btn");
+        if (closeBtn) closeBtn.addEventListener("click", (e2) => { e2.stopPropagation(); unpinTooltip(); });
+        const filterBtn = document.getElementById("lm-tt-filter-btn");
+        if (filterBtn) {
+          filterBtn.addEventListener("click", (e2) => {
+            e2.stopPropagation();
+            state.activeFilter = { field: "pid_set", value: new Set(built.matchedPids), label: `${args[0].label} — ${args[2]}` };
+            state.limit = 15;
+            unpinTooltip();
+            renderGrid3();
+            renderExplorer();
+            document.getElementById("explorer").scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        }
       });
     });
   }
@@ -805,7 +940,9 @@
   function paperMatchesFilter(p, pFindings) {
     const af = state.activeFilter;
     if (af) {
-      if (af.field === "finding_type" && !pFindings.some((f) => f.type === af.value)) return false;
+      if (af.field === "pid_set") {
+        if (!af.value.has(p.id)) return false;
+      } else if (af.field === "finding_type" && !pFindings.some((f) => f.type === af.value)) return false;
       else if (af.field === "seniority_def" && !pFindings.some((f) => f.career_stage !== "all_workers" && f.seniority_def === af.value)) return false;
       else if (af.field === "data_source" && !p.data_source.includes(af.value)) return false;
       else if (af.field === "country" && !p.countries.includes(af.value)) return false;
