@@ -15,6 +15,9 @@ import { drawExpertise } from "./charts/expertise.js";           // expertise wi
 // parked, not drawn: charts/other-comparisons.js
 import { drawComplexity } from "./charts/complexity.js";
 import { drawSynthesis } from "./synthesis.js";
+import { drawStudyMap, drawSampleByRegion } from "./charts/world-map.js";             // where the studies ran (a trial, 3 Dec 2026)
+import { drawDevelopers, drawModelLagRows, drawModelsCovered } from "./charts/model-lag.js";   // which models the studies used, and how long from model to paper (a trial, 3 Dec 2026)
+import { drawOccupations } from "./charts/occupations.js";        // occupations of the studies against US employment (a trial, 3 Dec 2026)
 import { drawTimelineBars } from "./charts/timeline-bars.js";     // the Home page's chart, in studies, at the top of The corpus
 import { traceHint, tapNearest } from "./trace.js";               // the line that says a mark is traceable; taps that go to the nearest dot
 
@@ -38,6 +41,20 @@ async function main() {
   // the top of The corpus: the Home page's chart, every study counted once, drawn once on the full set
   try { const el = $("#corpus-overview"); if (el) drawTimelineBars(el, model, { tables, labelOf, studies: ctx.studies, tips: tipsOv, unit: "studies", panel: "ov-panel" }); }
   catch (e) { console.error("#corpus-overview:", e); }
+  // which models the evidence covers, then the time from each study's model to its paper (the user, 3 Dec 2026)
+  for (const [sel, draw] of [["#corpus-developers", drawDevelopers], ["#corpus-models-b", drawModelsCovered], ["#corpus-models-a", drawModelLagRows]]) {
+    try { const el = $(sel); if (el) draw(el, model, { tips: tipsOv }); } catch (e) { console.error(`${sel}:`, e); }
+  }
+  try { const el = $("#corpus-samples"); if (el) drawSampleByRegion(el, model, { tips: tipsOv }); } catch (e) { console.error("#corpus-samples:", e); }   // sample size by region (3 Dec 2026)
+  // the studies by occupation group against US employment: BLS OEWS May 2025 by SOC major group (data/reference/oews_may2025_major.json)
+  fetch(new URL("../data/reference/oews_may2025_major.json", import.meta.url)).then((r) => r.json()).then((employment) => {
+    const el = $("#corpus-jobs"); if (el) drawOccupations(el, model, { employment, tips: tipsOv });
+  }).catch((e) => console.error("#corpus-jobs:", e));
+  // the map of where the studies ran: the Home page's world outlines (data/adoption/world-110m.json), drawn when they arrive
+  fetch(new URL("../data/adoption/world-110m.json", import.meta.url)).then((r) => r.json()).then((world) => {
+    for (const f of world.features || []) if (f.id === "CN-TW") f.id = "TW";
+    const el = $("#corpus-map"); if (el) drawStudyMap(el, model, { world, tips: tipsOv });
+  }).catch((e) => console.error("#corpus-map:", e));
   // the figures read the headline estimates (state.mode stays "main"): the choice "headline or all main-specification estimates" is gone
   // (the user, 3 Dec 2026); the direction figure keeps one setting, each study once or each headline estimate (charts/direction.js)
   // split the effects by two groups of arms (the user, 25 Nov 2026): the direction and over-time figures draw the first group in a dark

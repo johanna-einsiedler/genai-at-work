@@ -3,6 +3,7 @@
 // study takes the tasks and arms of all its reports, the design of its primary report and the year of its first report.
 import { svgIn, widthOf, esc, SLOTS, OTHER } from "./shared.js";
 import { code } from "../derive.js";
+import { SOC_SHORT } from "./occupations.js";
 
 const d3 = window.d3;
 const MIN = 5;   // over time: a category needs this many papers for its own panel; smaller ones are named in a note
@@ -25,6 +26,8 @@ const TASK_HINTS = {
   physical_manual_tasks: "Bodily work, or handling objects and equipment. E.g., food delivery.",
 };
 
+// the hover box of the "No clear occupation" bar (soc_major_group = not_applicable; labeling/rules.md)
+const NO_OCCUPATION = "Tasks that belong to no particular occupation. The occupation is set by the work, not by who did it, so these are tasks the researchers made up or set for anyone: listing uses for an object, writing a persuasive message, rating texts, students' coursework. A study can have such tasks next to tasks from a real occupation.";
 const hoverOnly = (sel) => sel.on("click", null).on("keydown", null).style("cursor", "default");
 const yearOf = (p) => String(p.year || p.date || "").slice(0, 4);
 
@@ -34,8 +37,13 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips, 
     const primary = ps.find((p) => !p.report) || ps[0], first = ps.map(yearOf).filter(Boolean).sort()[0];
     return { study: primary.study, year: first || primary.year, fields: primary.fields || {}, tasks: ps.flatMap((p) => p.tasks), arms: ps.flatMap((p) => p.arms) };
   });
+  // the occupation the work belongs to (SOC major group of the task), on the Experimental Evidence page only, next to Task (the user, 3 Dec 2026)
+  const soc = { label: "Occupation (SOC)", of: (p) => [...new Set(p.tasks.map((t) => code(t.get("soc_major_group")) || "not recorded"))],
+    name: (k) => (k === "not_applicable" ? "No clear occupation" : k === "not recorded" ? "Not recorded" : SOC_SHORT[k] || labelOf(tables.entries, "soc_major_group", k)), multiple: true,
+    note: "Occupations are SOC 2018 major groups, the top level of the US Standard Occupational Classification (two-digit codes, such as 15 for Computer & math). A task is placed by the kind of work, not by who did it." };
   const dims = {
     task: { label: "Task", of: (p) => [...new Set(p.tasks.map((t) => code(t.get("task_label")) || "other"))], name: (k) => labelOf(tables.entries, "task_label", k), multiple: true },
+    ...(unit === "studies" ? { soc } : {}),
     design: { label: "Research design", of: (p) => [code((p.fields.research_design || {}).value) || "not recorded"], name: (k) => labelOf(null, "research_design", k, studies), multiple: false },
     role: { label: "AI role", of: (p) => [...new Set(p.arms.filter((a) => a.get("is_baseline") !== true).map((a) => code(a.get("ai_role")) || "none"))], name: (k) => labelOf(tables.arms, "ai_role", k), multiple: true },
     sample: { label: "Participants", of: (p) => [...new Set(p.arms.map((a) => code(a.get("sample_population_type"))).filter(Boolean))], name: (k) => labelOf(tables.arms, "sample_population_type", k), multiple: true },
@@ -76,7 +84,7 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips, 
     // the categories folded into the Other bar, largest first, for its hover box
     const folded = [...byCategory].filter(([k]) => k === "other" || !categories.includes(k))
       .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).map(([k, ps]) => ({ label: nameOf(k), value: ps.length }));
-    const hintOf = (k) => (state.dim === "task" ? TASK_HINTS[k] : undefined);
+    const hintOf = (k) => (state.dim === "task" ? TASK_HINTS[k] : state.dim === "soc" && k === "not_applicable" ? NO_OCCUPATION : undefined);
     if (state.view === "total") drawTotals(body, categories, groups, nameOf, colourOf, folded, hintOf);
     else {
       // categories with at least MIN papers get a panel; the rest are named in a line under the grid
@@ -96,11 +104,11 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips, 
     }
     const interpretation = root.querySelector(".home-interpretation");
     if (state.view === "total") {
-      interpretation.textContent = dim.multiple ? `A ${N.one} can appear in several categories, so the bars do not add up to the ${N.one} total.` : `Each ${N.one} appears in one design category.`;
+      interpretation.textContent = (dim.multiple ? `A ${N.one} can appear in several categories, so the bars do not add up to the ${N.one} total.` : `Each ${N.one} appears in one design category.`) + (dim.note ? ` ${dim.note}` : "");
     } else {
       const byYear = d3.rollups(papers.filter((p) => yearOf(p)), (v) => v.length, yearOf).sort((a, b) => a[0].localeCompare(b[0]));
       const first = byYear[0], last = byYear[byYear.length - 1];
-      interpretation.textContent = `The sample contains ${first[1]} ${N.many} published in ${first[0]} and ${last[1]} in ${last[0]}. Each panel counts the ${N.many} in one category per year, all on the same scale.${dim.multiple ? ` ${N.Many} can appear in more than one category.` : ""}`;
+      interpretation.textContent = `The sample contains ${first[1]} ${N.many} published in ${first[0]} and ${last[1]} in ${last[0]}. Each panel counts the ${N.many} in one category per year, all on the same scale.${dim.multiple ? ` ${N.Many} can appear in more than one category.` : ""}` + (dim.note ? ` ${dim.note}` : "");
     }
   }
 
