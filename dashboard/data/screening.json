@@ -1,5 +1,5 @@
 {
- "built": "2026-12-01",
+ "built": "2026-12-03",
  "unit": "records",
  "stages": [
   {
@@ -54,48 +54,100 @@
    "id": "retrieval",
    "name": "Full text retrieved",
    "in": 682,
-   "kept": 601,
+   "kept": 622,
    "out": [
     {
-     "reason": "no PDF found",
-     "n": 81
+     "reason": "inaccessible: the site asks for a human check, or a paywall or login",
+     "n": 32
+    },
+    {
+     "reason": "no paper exists: a data or code deposit",
+     "n": 10
+    },
+    {
+     "reason": "no paper exists: a trial registration or preregistration",
+     "n": 9
+    },
+    {
+     "reason": "the site or the link fails, or no PDF at the source",
+     "n": 6
+    },
+    {
+     "reason": "no paper exists: another kind of record",
+     "n": 2
+    },
+    {
+     "reason": "no paper exists: an abstract, a poster or a talk",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "document",
+   "name": "Document check",
+   "in": 622,
+   "kept": 555,
+   "out": [
+    {
+     "reason": "a thesis",
+     "n": 23
+    },
+    {
+     "reason": "an abstract, a poster or slides, not the paper",
+     "n": 22
+    },
+    {
+     "reason": "not in English",
+     "n": 10
+    },
+    {
+     "reason": "the file is not the paper (a whole volume or another document)",
+     "n": 7
+    },
+    {
+     "reason": "no results: a registration, a protocol or a proposal",
+     "n": 4
+    },
+    {
+     "reason": "not a paper: news, an editorial, front matter or the like",
+     "n": 1
     }
    ]
   },
   {
    "id": "gate",
    "name": "Sample size",
-   "in": 601,
-   "kept": 213,
+   "in": 555,
+   "kept": 198,
    "out": [
     {
      "reason": "200 people or fewer",
-     "n": 343
+     "n": 316
     },
     {
      "reason": "statistics per recipient or document, not per worker",
-     "n": 45
+     "n": 41
     }
    ],
-   "note": "149 passed, 64 sent on to a reader"
+   "note": "149 passed, 49 sent on with the sample size open"
   },
   {
    "id": "criteria",
    "name": "Design, AI and work outcome",
-   "in": 213,
-   "kept": 116,
+   "in": 198,
+   "kept": 118,
    "out": [
     {
      "reason": "no generative AI as the treatment",
-     "n": 41
+     "n": 33
     },
     {
      "reason": "200 people or fewer, or no count at the work unit",
-     "n": 34
+     "n": 26
     },
     {
      "reason": "no work outcome",
-     "n": 21
+     "n": 20
     },
     {
      "reason": "no experimental or quasi-experimental comparison",
@@ -106,14 +158,15 @@
   {
    "id": "studies",
    "name": "Included",
-   "in": 116,
-   "kept": 109,
+   "in": 118,
+   "kept": 112,
    "out": [
     {
      "reason": "another report of an included study",
-     "n": 7
+     "n": 6
     }
-   ]
+   ],
+   "note": "the figures on this site rest on 109 studies: 6 included since are not extracted yet and 3 still shown have since left the screening"
   }
  ],
  "search": {

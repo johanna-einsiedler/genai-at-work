@@ -33,6 +33,17 @@ FULL_READ_REASON = {"sample size": "200 people or fewer, or no count at the work
                     "AI treatment": "no generative AI as the treatment", "design": "no experimental or quasi-experimental comparison"}   # the reviews of 27 Nov 2026 name the AI treatment: the script had stopped on them since
 
 
+RETRIEVAL_REASON = {"inaccessible": "inaccessible: the site asks for a human check, or a paywall or login", "not retrievable": "the site or the link fails, or no PDF at the source",
+                    "no paper to retrieve: a registration or preregistration": "no paper exists: a trial registration or preregistration",
+                    "no paper to retrieve: data, code or supplementary files": "no paper exists: a data or code deposit",
+                    "no paper to retrieve: an abstract, a poster or a talk": "no paper exists: an abstract, a poster or a talk",
+                    "no paper to retrieve: another kind of record": "no paper exists: another kind of record", "not looked up yet": "not looked up yet",
+                    "a file was downloaded and is not the paper": "the downloaded file is not the paper"}
+DOCUMENT_REASON = {"excluded: not in English": "not in English", "excluded: no results (a registration, a protocol or a proposal)": "no results: a registration, a protocol or a proposal",
+                   "excluded: an abstract, a poster or slides": "an abstract, a poster or slides, not the paper", "excluded: a thesis": "a thesis",
+                   "wrong file: a whole volume or another document": "the file is not the paper (a whole volume or another document)",
+                   "excluded: not a paper (news, an editorial, front matter or the like)": "not a paper: news, an editorial, front matter or the like"}
+
 ROLE = {key: role for role, _, key in ROWS}
 ROLE["T1_A_assist"] = "Technology, AI assistance (added 17 October 2026)"
 
@@ -62,18 +73,42 @@ def search_detail(c, variant="T1.primary"):
             "dropped_duplicates": c["dropped_duplicates"], "no_abstract": c["na"], "screened": c["screened"]}
 
 
+def release_note(c):
+    """How the included reports differ from the studies in the data the site shows (the release was cut before the latest
+    full texts and the document check): {"note": …} or {}."""
+    cfg = ROOT / "dashboard" / "data" / "config.json"
+    try:
+        rel = json.loads(cfg.read_text())["release"]
+        shown = set(json.loads((ROOT / "dashboard" / "data" / rel / "studies.json").read_text())["studies"])
+    except (OSError, KeyError, ValueError):
+        return {}
+    new = len(c["included_ids"] - shown - _duplicates())
+    gone = len(shown - c["included_ids"])
+    if not new and not gone:
+        return {}
+    parts = ([f"{new} included since are not extracted yet"] if new else []) + ([f"{gone} still shown have since left the screening"] if gone else [])
+    return {"note": f"the figures on this site rest on {len(shown)} studies: " + " and ".join(parts)}
+
+
+def _duplicates():
+    from ..extraction.same_study import DUPLICATES
+    return set(DUPLICATES)
+
+
 def reasons(counter):
     return [{"reason": k, "n": n} for k, n in counter.most_common()]
 
 
-def main():
+def _stages():
+    """(the funnel's steps, the flow counts): records in, kept and excluded with the reason at each step."""
     c = flow_counts()
     pool = {json.loads(l)["record_id"] for l in (POOL / "T1_pool.jsonl").open()}
     dec = [json.loads(l) for l in (ROOT / "screening" / "abstract" / "decisions.jsonl").open()]
     abs_out = Counter(ABSTRACT_REASON.get(d.get("exclusion_code"), "other") for d in dec if d["record_id"] in pool and d.get("status") == "excluded")
     assert sum(abs_out.values()) == c["abs_excluded"]
 
-    v2 = list(csv.DictReader((FT / "sample_size" / "n_first_routing_v2.csv").open()))
+    gone = set(c["doc_out"])                           # taken out by the document check, the stage before the gate (3 Dec 2026)
+    v2 = [r for r in csv.DictReader((FT / "sample_size" / "n_first_routing_v2.csv").open()) if r["record_id"] not in gone]
     gate_out = Counter("statistics per recipient or document, not per worker" if r["group"] == "B" else "200 people or fewer"
                        for r in v2 if r["verdict_v2"] == "exclude")
     assert sum(gate_out.values()) == c["gate_excluded"]
@@ -82,7 +117,7 @@ def main():
     # papers the reader settled at 200 or fewer, and the papers read in full that fail a criterion
     surv = {r["record_id"] for r in v2 if r["verdict_v2"] != "exclude"}
     sc = {r["record_id"]: r for r in csv.DictReader((FT / "other_criteria" / "fulltext_scores.csv").open()) if r["status"] == "done" and r["record_id"] in surv}
-    aud = {r["record_id"]: r for r in csv.DictReader((FT / "other_criteria" / "audit" / "labels_reference.csv").open())}
+    aud = {r["record_id"]: r for r in csv.DictReader((FT / "other_criteria" / "audit" / "labels_reference.csv").open()) if r["record_id"] not in gone}
     crit_out = Counter()
     for rid, r in sc.items():
         k = min(JUDGE_REASON, key=lambda k: float(r[k + "_judge"]))
@@ -103,15 +138,26 @@ def main():
     stages = [
         {"id": "search", "name": "Search", "in": found, "kept": screened, "out": reasons(search_out)},
         {"id": "abstract", "name": "Abstract screening", "in": screened, "kept": c["kept"], "out": reasons(abs_out)},
-        {"id": "retrieval", "name": "Full text retrieved", "in": c["kept"], "kept": c["read"], "out": [{"reason": "no PDF found", "n": c["kept"] - c["read"]}]},
-        {"id": "gate", "name": "Sample size", "in": c["read"], "kept": c["read"] - c["gate_excluded"], "out": reasons(gate_out),
-         "note": f"{c['gate_passed']} passed, {c['routed']} sent on to a reader"},
+        {"id": "retrieval", "name": "Full text retrieved", "in": c["kept"], "kept": c["read"],
+         "out": reasons(Counter({RETRIEVAL_REASON.get(k, k): n for k, n in c["not_retrieved"].items()})) if sum(c["not_retrieved"].values()) == c["kept"] - c["read"]
+         else [{"reason": "no PDF found", "n": c["kept"] - c["read"]}]},
+        {"id": "document", "name": "Document check", "in": c["read"], "kept": c["gate_in"], "out": reasons(Counter(DOCUMENT_REASON.get(d, d) for d in c["doc_out"].values()))},
+        {"id": "gate", "name": "Sample size", "in": c["gate_in"], "kept": c["gate_in"] - c["gate_excluded"], "out": reasons(gate_out),
+         "note": f"{c['gate_passed']} passed, {c['routed']} sent on with the sample size open"},
         {"id": "criteria", "name": "Design, AI and work outcome", "in": len(sc), "kept": reports, "out": reasons(crit_out)},
         {"id": "studies", "name": "Included", "in": reports, "kept": reports - c["duplicates"],
-         "out": [{"reason": "another report of an included study", "n": c["duplicates"]}]},
+         "out": [{"reason": "another report of an included study", "n": c["duplicates"]}], **release_note(c)},
     ]
     for a, b in zip(stages, stages[1:]):
         assert a["kept"] == b["in"], (a["id"], b["id"])
+    for st in stages:
+        assert sum(o["n"] for o in st["out"]) == st["in"] - st["kept"], (st["id"], st["in"], st["kept"], st["out"])
+    return stages, c
+
+
+def main():
+    stages, c = _stages()
+    found = c["raw"]
     OUT.write_text(json.dumps({"built": date.today().isoformat(), "unit": "records", "stages": stages,
                                "search": search_detail(c)}, indent=1) + "\n")
     print(f"{len(stages)} steps: {found:,} found -> {stages[-1]['kept']} studies -> {OUT.relative_to(ROOT)}")

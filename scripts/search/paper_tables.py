@@ -665,8 +665,9 @@ def _gate_note(c, short=False, line=False):
     return (r"\\ " if line else "; ") + k + " on the sample size stated in the abstract (200 people or fewer in every run)"
 
 
-def flow_counts():
-    """The counts of the Work experiments flow, stage by stage, from the files each stage writes."""
+def flow_counts(document=True):
+    """The counts of the Work experiments flow, stage by stage, from the files each stage writes. `document=False`: the
+    flow as it stood without the document check (what the later stages said of the papers that check takes out)."""
     import csv
     st = _tier_stats("T1")
     pool_ids = {json.loads(l)["record_id"] for l in (POOL / "T1_pool.jsonl").open()}
@@ -685,7 +686,23 @@ def flow_counts():
     v2f = GATE / "n_first_routing_v2.csv"
     if v2f.exists():                                       # the gate's second rule (17 Nov 2026)
         v2 = {r["record_id"]: r for r in csv.DictReader(v2f.open())}
-        c["read"] = len(v2); c["gate_excluded"] = sum(1 for r in v2.values() if r["verdict_v2"] == "exclude")
+        # the document check (the user, 3 Dec 2026; scripts/screening/doc_check.py): a stage before the gate, added after both
+        # passes had run and applied to every paper with a text. A paper it takes out (not in English, no results, an abstract,
+        # a poster, a thesis, or a file that is not the paper) leaves the flow here, whatever a later stage said of it.
+        docf = ROOT / "screening" / "fulltext" / "T1" / "document" / "document_check.csv"
+        doc = {r["record_id"]: r["decision"] for r in csv.DictReader(docf.open(encoding="utf-8"))} if docf.exists() and document else {}
+        c["doc_out"] = {rid: d for rid, d in doc.items() if rid in v2 and d.startswith(("excluded", "wrong file"))}
+        c["read"] = len(v2)                                       # full texts in hand
+        v2 = {rid: r for rid, r in v2.items() if rid not in c["doc_out"]}
+        c["gate_in"] = len(v2)
+        # why a kept record has no full text (fulltext/T1/pdf_access_*.csv, from the download round of 1 and 2 Dec 2026)
+        acc = {}
+        for f in sorted((ROOT / "screening" / "fulltext" / "T1").glob("pdf_access_*.csv")):
+            acc.update({r["record_id"]: r["status"] for r in csv.DictReader(f.open(encoding="utf-8-sig")) if r["search"] == "original"})
+        kept_ids = {d["record_id"] for d in kept}
+        c["not_retrieved"] = Counter(acc.get(rid, "not looked up yet").split(":")[0] if not acc.get(rid, "").startswith("no paper") else acc[rid]
+                                     for rid in kept_ids if rid not in c["doc_out"] and rid not in v2)
+        c["gate_excluded"] = sum(1 for r in v2.values() if r["verdict_v2"] == "exclude")
         c["gate_passed"] = sum(1 for r in v2.values() if r["verdict_v2"] == "pass"); c["routed"] = sum(1 for r in v2.values() if r["verdict_v2"] == "route")
         c["gate_excluded_rule"] = sum(1 for r in v2.values() if r["group"] in ("A", "B", "C"))
         surv = {rid for rid, r in v2.items() if r["verdict_v2"] != "exclude"}; rt = {rid: {"route": "1" if v2[rid]["verdict_v2"] == "route" else "0"} for rid in v2}
@@ -695,8 +712,11 @@ def flow_counts():
         c["gate_excluded_rule"] = 0
         surv = {rid for rid, r in rt.items() if r["route"] == "1" or r["verdict"] == "true"}
     sf = ROOT / "screening" / "fulltext" / "T1" / "other_criteria" / "fulltext_scores.csv"
-    sc = {r["record_id"]: min(float(r[k + "_judge"]) for k in ("t1_ai_treatment", "t1_work_outcome", "t1_design"))
-          for r in csv.DictReader(sf.open()) if r["status"] == "done" and r["record_id"] in surv} if sf.exists() else {}
+    CR = ("t1_ai_treatment", "t1_work_outcome", "t1_design")
+    scr = {r["record_id"]: r for r in csv.DictReader(sf.open()) if r["status"] == "done" and r["record_id"] in surv} if sf.exists() else {}
+    sc = {rid: min(float(r[k + "_judge"]) for k in CR) for rid, r in scr.items()}
+    c.setdefault("doc_out", {}); c.setdefault("gate_in", c["read"]); c.setdefault("not_retrieved", Counter())
+    gone = set(c["doc_out"])
     gold = ROOT / "screening" / "fulltext" / "T1" / "other_criteria" / "calibration" / "labels_reference.csv"
     gv = {r["record_id"]: r["verdict_v2"] for r in csv.DictReader(gold.open())} if gold.exists() else {}
     low = [rid for rid, v in sc.items() if v < 0.05]
@@ -705,14 +725,14 @@ def flow_counts():
     c["kept2"] = sum(1 for rid, v in sc.items() if v >= 0.05)
     c["kept2_routed"] = sum(1 for rid, v in sc.items() if v >= 0.05 and rt[rid]["route"] == "1")
     au = ROOT / "screening" / "fulltext" / "T1" / "other_criteria" / "audit" / "labels_reference.csv"      # the exclusion audit: one row per paper read, the reader's decision and the full-text reads
-    aud = list(csv.DictReader(au.open())) if au.exists() else None
+    aud = [r for r in csv.DictReader(au.open()) if r["record_id"] not in gone] if au.exists() else None
     # the audit read every judge exclusion of the first pool; a later one is automatic and read by no one (the user, 2 Dec 2026)
     in_audit = {r["record_id"] for r in aud} if aud is not None else None
     c["below_unread"] = sum(1 for rid in low if rid not in gv and rid not in in_audit) if in_audit is not None else 0
     c["below_audit"] -= c["below_unread"]
     c["passed_on"] = sum(1 for r in aud if r["passed_on"] == "yes") if aud is not None else None
     rd = GATE / "labels_reference.csv"                     # every human read of the gate; role decision = the routed papers the reader settled
-    settled_out = {r["record_id"] for r in csv.DictReader(rd.open()) if r["role"] == "decision" and r["outcome"].startswith("exclude")} if rd.exists() else None
+    settled_out = {r["record_id"] for r in csv.DictReader(rd.open()) if r["role"] == "decision" and r["outcome"].startswith("exclude") and r["record_id"] not in gone} if rd.exists() else None
     c["routed_settled"] = len(settled_out) if settled_out is not None else None
     # since 2 Dec 2026 (the user) a routed paper the judge keeps is not read before the extraction: its record settles the size
     # (scripts/extraction/route.py); the papers a reader settled before keep that verdict
@@ -732,7 +752,19 @@ def flow_counts():
     from scripts.extraction.same_study import DUPLICATES, EXCLUDED_ON_REVIEW
     assert set(EXCLUDED_ON_REVIEW) & kept <= set(out), "a paper excluded on review is missing from the full-text reads of audit/labels_reference.csv"
     c["included_ids"] = inc; c["duplicates"] = len(DUPLICATES & inc)
+    # the judge's exclusions that stand (the audit did not pass them on), by the criterion it scored lowest
+    c["judge_reasons"] = Counter(min(CR, key=lambda k: float(scr[rid][k + "_judge"])) for rid in low if rid not in passed)
     return c
+
+
+DOC_WORDS = {"excluded: not in English": "not in English", "excluded: no results (a registration, a protocol or a proposal)": "no results (a registration, protocol or proposal)",
+             "excluded: an abstract, a poster or slides": "an abstract, a poster or slides", "excluded: a thesis": "a thesis",
+             "wrong file: a whole volume or another document": "the file is not the paper",
+             "excluded: not a paper (news, an editorial, front matter or the like)": "not a paper (news, an editorial or the like)"}
+RET_WORDS = {"inaccessible": "inaccessible (a human check, a paywall or a login)", "not retrievable": "not retrievable (the site or the link fails, or no PDF at the source)",
+             "no paper to retrieve: a registration or preregistration": "a registration, with no paper", "no paper to retrieve: data, code or supplementary files": "a data or code deposit, with no paper",
+             "no paper to retrieve: an abstract, a poster or a talk": "an abstract, a poster or a talk, with no paper", "no paper to retrieve: another kind of record": "another record with no paper",
+             "not looked up yet": "not looked up yet", "a file was downloaded and is not the paper": "a wrong file"}
 
 
 def flow_figure(label="fig:t1_flow"):
@@ -779,8 +811,14 @@ def prisma_figure(label="fig:t1_prisma"):
     reports = len(c["included_ids"]); studies = reports - c["duplicates"]
     judge = c["below"] - (c["passed_on"] or 0)                       # the judge's exclusions the audit did not pass on
     audit = c["audit_excluded"]["passed on"] + c["audit_excluded"]["kept"]
-    excluded_ft = c["gate_excluded"] + judge + c["routed_settled"] + len(audit)
+    ndoc = len(c["doc_out"])
+    excluded_ft = ndoc + c["gate_excluded"] + judge + c["routed_settled"] + len(audit)
     assert excluded_ft + reports == c["read"], (excluded_ft, reports, c["read"])
+    doc_line = (f"{ndoc:,} at the document check (" + ", ".join(f"{v} {DOC_WORDS.get(k, k)}" for k, v in Counter(c["doc_out"].values()).most_common()) + r")\\ ") if ndoc else ""
+    JW = {"t1_ai_treatment": "generative AI not the treatment", "t1_work_outcome": "no work outcome", "t1_design": "the design"}
+    judge_words = ", ".join(f"{v} {JW[k]}" for k, v in c["judge_reasons"].most_common())
+    not_ret = c["kept"] - c["read"]
+    ret_words = (r"\\ " + r"\\ ".join(f"{v} {RET_WORDS.get(k, k)}" for k, v in sorted(c["not_retrieved"].items(), key=lambda kv: (-kv[1], kv[0])))) if c["not_retrieved"] else ""
     audit_line = (r"\\ " + f"{len(audit)} at the exclusion audit's full reading (" + ", ".join(f"{v} {k}" for k, v in Counter(audit).most_common()) + ")") if audit else ""
     pending = "" if c["passed_on"] is not None else f"\\\\ (the exclusion audit of {n('below_audit')} papers is pending)"
     dup = (f" ({c['duplicates']} other version{'s' if c['duplicates'] != 1 else ''} of an included study)" if c["duplicates"] else "")
@@ -790,9 +828,9 @@ def prisma_figure(label="fig:t1_prisma"):
     rows = [("id", ident,
              r"Records removed before screening:\\ " + f"{terms:,}" + r" not matching the search terms once the abstract was filled in\\ " + n("dropped_duplicates") + r" duplicates of another record\\ " + n("na") + r" without a retrievable abstract"),
             ("scr", r"Records screened on the abstract: " + n("screened") + r"\\ (five model runs each)", r"Records excluded: " + n("abs_excluded") + r"\\ (a criterion false in every run)" + _gate_note(c, line=True)),
-            ("ret", r"Reports sought for retrieval: " + n("kept"), r"Reports not retrieved: " + n("missing")),
-            ("elig", r"Reports assessed for eligibility: " + n("read") + r"\\ (sample size: two model runs and a rule, the routed papers settled by a coder; design, generative AI and work outcome: a model judge against the calibration cut, its exclusions read blind by an author)",
-             r"Reports excluded: " + f"{excluded_ft:,}" + r"\\ " + n("gate_excluded") + r" sample size, by the rule\\ " + f"{judge:,}" + r" design, generative AI or work outcome, by the judge\\ " + n("routed_settled") + r" sample size, by the coder (routed papers)" + audit_line),
+            ("ret", r"Reports sought for retrieval: " + n("kept"), r"Reports not retrieved: " + f"{not_ret:,}" + ret_words.replace(r"\\\\", r"\\")),
+            ("elig", r"Reports assessed for eligibility: " + n("read") + r"\\ (the kind of document: two model runs; sample size: two model runs and a rule, the routed papers settled by a coder; design, generative AI and work outcome: a model judge against the calibration cut, its exclusions read blind by an author)",
+             r"Reports excluded: " + f"{excluded_ft:,}" + r"\\ " + doc_line.replace(r"\\\\", r"\\") + n("gate_excluded") + r" sample size, by the rule\\ " + f"{judge:,}" + r" by the judge (" + judge_words + r")\\ " + n("routed_settled") + r" sample size, by the coder (routed papers)" + audit_line),
             ("inc", r"Studies included: " + f"{studies:,}" + r"\\ Reports of included studies: " + f"{reports:,}" + dup + pending, None)]
     out = [r"\begin{figure}[htbp]", r"\centering",
            r"\begin{tikzpicture}[every node/.style={font=\footnotesize},",
@@ -869,6 +907,25 @@ def _swap_fig(t, label, make):
     return t[:s] + make() + t[e:]
 
 
+def reasons_table(label="tab:t1_reasons"):
+    """Why records left at each step: the steps and reasons of the Methods page's funnel (scripts/dashboard/screening_flow.py),
+    so that the manuscript and the website print one count."""
+    from ..dashboard.screening_flow import _stages
+    stages, _ = _stages()
+    esc = lambda x: x.replace("&", "\\&").replace("%", "\\%")
+    rows = []
+    for st in stages:
+        rows.append(f"\\textbf{{{esc(st['name'])}}} & {st['in']:,} & {st['in'] - st['kept']:,} & {st['kept']:,} \\\\")
+        for o in st["out"]:
+            rows.append(f"\\quad {esc(o['reason'])} & & {o['n']:,} & \\\\")
+    return ("\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{9.6cm}rrr@{}}\n"
+            "\\caption{Records at each step of the screening and the reasons for which they left it. A record leaves at the first step it fails. "
+            "The counts are read from the files the steps write and are the ones shown on the project's website.}"
+            f"\\label{{{label}}}\\\\\n\\toprule\nStep and reason & In & Out & Kept \\\\\n\\midrule\n\\endfirsthead\n"
+            "\\toprule\nStep and reason & In & Out & Kept \\\\\n\\midrule\n\\endhead\n"
+            + "\n".join(rows) + "\n\\bottomrule\n\\end{longtable}")
+
+
 def _swap(t, label, make):
     """The longtable that carries \\label{label} replaced by make(); t unchanged when absent."""
     tag = f"\\label{{{label}}}"
@@ -909,6 +966,8 @@ def main() -> int:
         t = _swap(t, label, lambda: sources_table(blocks, variant, label))
 
     t = _swap(t, "tab:pool_all", pool_table)
+    if "T1" in tiers:
+        t = _swap(t, "tab:t1_reasons", reasons_table)
     if TAXONOMY.exists():
         t = _swap(t, "tab:taxonomy", taxonomy_table)
     if (ABSTRACT / "labels_long.csv").exists():

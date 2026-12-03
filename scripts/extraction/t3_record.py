@@ -37,53 +37,77 @@ if __package__ in (None, ""):
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "labeling" / "t3"
-TRIAL = OUT / "trial"
+TRIAL = OUT / "trial_v1"          # v0's results are in labeling/t3/trial/ (its papers.csv is the draw both versions read)
+DRAW = OUT / "trial" / "papers.csv"
 TXT = ROOT / "data" / "pdfs" / "txt" / "T3"
 DECISIONS = ROOT / "screening" / "fulltext" / "T3" / "fulltext_decisions.csv"
 SEED = 3
 RUNS = ("r1", "r2")
 
+VERSION = "v1"     # v0 (3 Dec 2026, prompt ec36131808): categories of its own for design, data, unit and outcome; its text is labeling/t3/prompts/t3_record_v0.md
+# v1 (the user, 3 Dec 2026): the study variables and finding types are the review's own taxonomy (scripts/extraction/taxonomy.py and the
+# taxonomy sheet), which already holds what a labour-market study needs (scale, data source, AI measure, unit up to occupation and
+# region, focus topic and dimension, the labour-market finding types), so that T1 and T3 records speak one vocabulary. Kept from v0,
+# because the taxonomy has no place for them: the findings as comparisons, the named AI measure, the kind of document, the fit. New: how
+# an exposure measure is built, after the grouping of del Rio-Chanona et al. (2025, section 3: expert judgement, patents, generative AI).
+SHARED = ("scale", "research_design", "identification_strategy", "unit_of_analysis", "data_source", "sample_representativeness", "ai_measure", "focus_topic", "focus_dimension")
 AI_SCOPE = ["generative_ai", "ai_and_machine_learning", "automation_or_robots_with_an_ai_measure", "other"]
-EXPOSURE = ["exposure_index", "adoption_or_use", "release_or_policy_shock", "ai_skill_demand", "ai_investment_or_patents", "other"]
-DESIGN = ["descriptive", "cross_sectional_association", "panel_with_fixed_effects", "difference_in_differences_or_event_study", "instrumental_variable",
-          "experiment", "synthetic_control", "structural_or_calibrated_model", "other"]
-DATA = ["administrative_or_payroll", "online_vacancies", "freelance_platform", "survey", "usage_or_telemetry", "census_or_labour_force_survey", "firm_records_or_filings", "other"]
-UNIT = ["worker", "occupation", "firm", "industry", "region", "posting_or_job", "country", "other"]
+BASIS = ["expert_judgement", "model_or_llm_annotation", "patents", "usage_data", "job_postings_or_text", "survey_or_firm_records", "event_or_release_date", "other", "not_applicable"]
 DOC = ["journal_article", "working_paper_or_preprint", "conference_paper", "thesis", "report", "book_or_chapter", "abstract_or_poster", "other"]
-OUTCOME = ["employment", "hiring_or_vacancies", "wages_or_earnings", "hours", "separations_or_layoffs", "entry_level_hiring", "freelance_demand", "skill_demand",
-           "occupational_mobility", "ai_adoption_rate", "other"]
 DIRECTION = ["increase", "decrease", "no_clear_change", "mixed", "not_a_comparison"]
 EST_UNIT = ["percent", "percentage_points", "log_points", "standard_deviations", "level", "share", "other", "none"]
 
-PROMPT = """# A record of one paper on AI and the labour market
+
+def _tax():
+    from . import taxonomy as T
+    return T, {d["field"]: d for d in T.VARIABLES}
+
+
+def codes(field):
+    T, _ = _tax()
+    return list(T.options(field))
+
+
+def taxonomy_text():
+    """The shared variables as the taxonomy words them: label, help, and every code with its definition."""
+    T, V = _tax()
+    out = []
+    for f in SHARED + ("finding_type",):
+        d = V[f]
+        rows = T.option_rows(f)
+        opts = "; ".join(f"`{r['code']}`" + (f" ({r['definition']})" if r.get("definition") else "") for r in rows)
+        many = " A list: all that apply." if d["type"] == "multi" else ""
+        out.append((f, f"- **{f}** ({d['label']}): {' '.join((d.get('help') or '').split())}.{many} One of: {opts}."))
+    return dict(out)
+
+
+def prompt():
+    tx = taxonomy_text()
+    return f"""# A record of one paper on AI and the labour market
 
 You read the full text of one paper (each page starts with a line `=== PAGE n ===`; n is the page you cite). The paper
 was kept by a review of studies that relate artificial intelligence to a labour-market quantity in data. Fill the
-record below from the paper alone. Do not judge whether the paper is good; record what it is and what it finds.
+record below from the paper alone. Do not judge whether the paper is good; record what it is and what it finds. The
+variables marked (taxonomy) are those of the review's taxonomy, which also codes experiments: take the code whose
+definition fits this paper's main analysis, also where the wording of a definition has an experiment in mind.
 
 ## paper
 
+{chr(10).join(tx[f] + " (taxonomy)" for f in SHARED)}
 - **ai_scope**: what the AI in the paper is: generative_ai (large language models, ChatGPT, image generators, AI
   coding assistants), ai_and_machine_learning (AI in the broad sense), automation_or_robots_with_an_ai_measure, other.
-- **exposure_kind**: what the AI variable is: exposure_index (occupations, tasks, firms or regions scored for how
-  exposed they are), adoption_or_use (firms or workers that use AI, from a survey, usage logs or records),
-  release_or_policy_shock (before and after the release of a tool or a rule), ai_skill_demand (AI skills in job
-  postings), ai_investment_or_patents, other.
-- **exposure_measure**: the measure by its name and source, in a few words ("Felten et al. AIOE index", "share of
-  firms reporting AI use in the Business Trends and Outlook Survey", "release of ChatGPT, November 2022").
-- **design**: descriptive (shares, trends, cross-tabulations and nothing else), cross_sectional_association,
-  panel_with_fixed_effects, difference_in_differences_or_event_study, instrumental_variable, experiment,
-  synthetic_control, structural_or_calibrated_model, other. The strongest design the main findings rest on.
-- **identification**: one sentence on what the comparison is and what the paper says makes it credible; empty for a
-  descriptive paper.
-- **data_kinds**: every kind of data the findings rest on (a list). **data_names**: the datasets by name ("Lightcast
-  job postings", "Upwork", "Current Population Survey").
-- **unit**: the unit the outcomes are measured on: worker, occupation, firm, industry, region, posting_or_job,
-  country, other.
+- **exposure_measure**: the paper's AI variable by its name and source, in a few words ("Felten et al. AIOE index",
+  "share of firms reporting AI use in the Business Trends and Outlook Survey", "release of ChatGPT, November 2022").
+- **exposure_basis**: what the AI variable is built from: expert_judgement (experts or crowd workers rate tasks or
+  occupations), model_or_llm_annotation (a language model or classifier rates them), patents, usage_data (logs of what
+  people do with an AI tool), job_postings_or_text (AI terms in postings, reports or filings), survey_or_firm_records
+  (stated or recorded use), event_or_release_date (before and after a release or a rule), other; not_applicable when
+  the paper has no AI variable of its own.
+- **data_names**: the datasets by name ("Lightcast job postings", "Upwork", "Current Population Survey").
 - **countries**: the countries the data cover (a list; "many" as one entry when the paper covers more than ten).
 - **period_start_year**, **period_end_year**: the years the data cover (0 when not stated).
-- **n_units**: the number of units of the kind you gave (0 when not stated). **n_observations**: the number of
-  observations in the main analysis (0 when not stated).
+- **sample_size**: the number of units of the kind given under unit_of_analysis in the main analysis (0 when not
+  stated). **n_observations**: the number of observations in the main analysis (0 when not stated).
 - **document_type**: what the file is: journal_article, working_paper_or_preprint, conference_paper, thesis, report,
   book_or_chapter, abstract_or_poster (the file holds an abstract, a poster or slides and not the study), other.
 - **evidence**: three passages, each a verbatim quote of 10 to 60 words from a single page with that page's number:
@@ -94,8 +118,7 @@ record below from the paper alone. Do not judge whether the paper is good; recor
 The paper's findings on labour-market outcomes, the main ones first, at most twelve. A finding is one statement the
 paper supports with its data: an outcome, a group, a comparison and what was found. For each:
 
-- **outcome_kind**: employment, hiring_or_vacancies, wages_or_earnings, hours, separations_or_layoffs,
-  entry_level_hiring, freelance_demand, skill_demand, occupational_mobility, ai_adoption_rate, other.
+{tx["finding_type"]} (taxonomy)
 - **outcome_measure**: the measure in the paper's words ("log monthly employment", "number of job posts per month").
 - **population**: for whom ("software developers aged 22 to 25", "US firms with more than 250 employees").
 - **comparison**: what is compared with what ("occupations in the top exposure quintile against the bottom
@@ -114,8 +137,9 @@ paper supports with its data: an outcome, a group, a comparison and what was fou
 ## fit
 
 - **fits**: yes when the paper relates an AI variable to a labour-market quantity in data, as described above; partly
-  when only some of its analysis does; no when it does not (an essay, a forecast from a model, a paper on something
-  else). **fit_note**: one sentence, and what the record could not hold when something important did not fit it.
+  when only some of its analysis does; no when it does not (an essay, a forecast from a model, a paper whose only
+  outcomes are perceptions or intentions, a paper on something else). **fit_note**: one sentence, and what the record
+  could not hold when something important did not fit it.
 
 Every quote is copied exactly as it appears. Do not paraphrase, correct, translate or join passages with ellipses.
 """
@@ -125,28 +149,33 @@ def _q():
     return {"type": "object", "properties": {"quote": {"type": "string"}, "page": {"type": "integer"}}, "required": ["quote", "page"]}
 
 
-SCHEMA = {"type": "object", "properties": {
-    "paper": {"type": "object", "properties": {
-        "ai_scope": {"type": "string", "enum": AI_SCOPE}, "exposure_kind": {"type": "string", "enum": EXPOSURE}, "exposure_measure": {"type": "string"},
-        "design": {"type": "string", "enum": DESIGN}, "identification": {"type": "string"},
-        "data_kinds": {"type": "array", "items": {"type": "string", "enum": DATA}}, "data_names": {"type": "array", "items": {"type": "string"}},
-        "unit": {"type": "string", "enum": UNIT}, "countries": {"type": "array", "items": {"type": "string"}},
-        "period_start_year": {"type": "integer"}, "period_end_year": {"type": "integer"}, "n_units": {"type": "integer"}, "n_observations": {"type": "integer"},
-        "document_type": {"type": "string", "enum": DOC},
-        "evidence": {"type": "object", "properties": {"ai_measure": _q(), "data": _q(), "design": _q()}, "required": ["ai_measure", "data", "design"]}},
-        "required": ["ai_scope", "exposure_kind", "exposure_measure", "design", "identification", "data_kinds", "data_names", "unit", "countries",
-                     "period_start_year", "period_end_year", "n_units", "n_observations", "document_type", "evidence"]},
-    "findings": {"type": "array", "items": {"type": "object", "properties": {
-        "outcome_kind": {"type": "string", "enum": OUTCOME}, "outcome_measure": {"type": "string"}, "population": {"type": "string"}, "comparison": {"type": "string"},
-        "direction": {"type": "string", "enum": DIRECTION}, "estimate": {"type": "string"}, "estimate_unit": {"type": "string", "enum": EST_UNIT},
-        "uncertainty": {"type": "string"}, "horizon": {"type": "string"}, "is_main": {"type": "boolean"}, "quote": {"type": "string"}, "page": {"type": "integer"}},
-        "required": ["outcome_kind", "outcome_measure", "population", "comparison", "direction", "estimate", "estimate_unit", "uncertainty", "horizon", "is_main", "quote", "page"]}},
-    "fit": {"type": "object", "properties": {"fits": {"type": "string", "enum": ["yes", "partly", "no"]}, "fit_note": {"type": "string"}}, "required": ["fits", "fit_note"]}},
-    "required": ["paper", "findings", "fit"]}
+def schema():
+    T, V = _tax()
+
+    def var(f):
+        e = {"type": "string", "enum": codes(f)}
+        return {"type": "array", "items": e} if V[f]["type"] == "multi" else e
+    return {"type": "object", "properties": {
+        "paper": {"type": "object", "properties": {
+            **{f: var(f) for f in SHARED},
+            "ai_scope": {"type": "string", "enum": AI_SCOPE}, "exposure_measure": {"type": "string"}, "exposure_basis": {"type": "string", "enum": BASIS},
+            "data_names": {"type": "array", "items": {"type": "string"}}, "countries": {"type": "array", "items": {"type": "string"}},
+            "period_start_year": {"type": "integer"}, "period_end_year": {"type": "integer"}, "sample_size": {"type": "integer"}, "n_observations": {"type": "integer"},
+            "document_type": {"type": "string", "enum": DOC},
+            "evidence": {"type": "object", "properties": {"ai_measure": _q(), "data": _q(), "design": _q()}, "required": ["ai_measure", "data", "design"]}},
+            "required": list(SHARED) + ["ai_scope", "exposure_measure", "exposure_basis", "data_names", "countries", "period_start_year", "period_end_year", "sample_size",
+                                        "n_observations", "document_type", "evidence"]},
+        "findings": {"type": "array", "items": {"type": "object", "properties": {
+            "finding_type": {"type": "string", "enum": codes("finding_type")}, "outcome_measure": {"type": "string"}, "population": {"type": "string"}, "comparison": {"type": "string"},
+            "direction": {"type": "string", "enum": DIRECTION}, "estimate": {"type": "string"}, "estimate_unit": {"type": "string", "enum": EST_UNIT},
+            "uncertainty": {"type": "string"}, "horizon": {"type": "string"}, "is_main": {"type": "boolean"}, "quote": {"type": "string"}, "page": {"type": "integer"}},
+            "required": ["finding_type", "outcome_measure", "population", "comparison", "direction", "estimate", "estimate_unit", "uncertainty", "horizon", "is_main", "quote", "page"]}},
+        "fit": {"type": "object", "properties": {"fits": {"type": "string", "enum": ["yes", "partly", "no"]}, "fit_note": {"type": "string"}}, "required": ["fits", "fit_note"]}},
+        "required": ["paper", "findings", "fit"]}
 
 
 def phash():
-    return hashlib.sha256((PROMPT + json.dumps(SCHEMA, sort_keys=True)).encode()).hexdigest()[:10]
+    return hashlib.sha256((prompt() + json.dumps(schema(), sort_keys=True)).encode()).hexdigest()[:10]
 
 
 def draw(n):
@@ -158,16 +187,16 @@ def draw(n):
     rnd = random.Random(SEED)
     k = max(1, n // 5)
     pick = rnd.sample(hi, n - k) + rnd.sample(mid, k)
-    TRIAL.mkdir(parents=True, exist_ok=True)
-    with (TRIAL / "papers.csv").open("w", newline="", encoding="utf-8") as f:
+    DRAW.parent.mkdir(parents=True, exist_ok=True)
+    with DRAW.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["record_id", "band", "lowest_mean", "abstract_verdict", "doi", "title"]); w.writeheader()
         w.writerows({k2: r[k2] for k2 in ("record_id", "band", "lowest_mean", "abstract_verdict", "doi", "title")} for r in pick)
-    print(f"{len(pick)} papers ({n - k} at 0.5 and over, {k} between 0.05 and 0.5; seed {SEED}) -> {(TRIAL / 'papers.csv').relative_to(ROOT)}")
+    print(f"{len(pick)} papers ({n - k} at 0.5 and over, {k} between 0.05 and 0.5; seed {SEED}) -> {DRAW.relative_to(ROOT)}")
     return 0
 
 
 def papers():
-    return list(csv.DictReader((TRIAL / "papers.csv").open(encoding="utf-8")))
+    return list(csv.DictReader(DRAW.open(encoding="utf-8")))
 
 
 def store():
@@ -180,7 +209,7 @@ def store():
 def run(a):
     from .llm import MODEL, Cache, cached_call, client as make_client, spent
     (OUT / "prompts").mkdir(parents=True, exist_ok=True)
-    (OUT / "prompts" / "t3_record_v0.md").write_text(f"<!-- the T3 record, draft v0; hash {phash()} (prompt and schema) -->\n\n" + PROMPT, encoding="utf-8")
+    (OUT / "prompts" / f"t3_record_{VERSION}.md").write_text(f"<!-- the T3 record, {VERSION}; hash {phash()} (prompt and schema) -->\n\n" + prompt(), encoding="utf-8")
     ps = papers()
     print(f"{len(ps)} papers x {len(RUNS)} readings (prompt {phash()}, {MODEL})")
     if not a.yes:
@@ -192,7 +221,7 @@ def run(a):
         text = (TXT / f"{r['record_id']}.txt").read_text(encoding="utf-8", errors="ignore")[:600_000]
         cache = Cache(sdir / f"{r['record_id']}.jsonl")
         try:
-            cached_call(cache, client, f"t3_record:{run_tag}", PROMPT, f"Title: {r['title']}\n\n{text}", SCHEMA, model=MODEL, max_tokens=32000)
+            cached_call(cache, client, f"t3_record:{run_tag}", prompt(), f"Title: {r['title']}\n\n{text}", schema(), model=MODEL, max_tokens=32000)
             return None
         except Exception as e:  # noqa: BLE001
             return f"{r['record_id']} {run_tag}: {str(e)[:120]}"
@@ -215,11 +244,11 @@ def review(a):
     from .llm import Cache
     J.TXT = TXT
     sdir, ps = store(), papers()
-    md = [f"# The T3 record on {len(ps)} papers: a trial (prompt {phash()})", "",
+    md = [f"# The T3 record ({VERSION}) on {len(ps)} papers: a trial (prompt {phash()})", "",
           "Two readings a paper. A quote marked ✓ stands on its page (or a neighbouring one); ✗ was not found in the text. "
           "\"Agree\" lists the fields on which the two readings give the same answer.", ""]
-    agree, quotes, fits, doc, n_find, recs = Counter(), Counter(), Counter(), Counter(), [], []
-    FIELDS = ("ai_scope", "exposure_kind", "design", "unit", "document_type", "data_kinds", "countries", "period_start_year", "period_end_year", "n_units")
+    agree, quotes, fits, doc, ft, n_find, recs = Counter(), Counter(), Counter(), Counter(), Counter(), [], []
+    FIELDS = SHARED + ("ai_scope", "exposure_basis", "document_type", "countries", "period_start_year", "period_end_year", "sample_size")
     for r in ps:
         cache = Cache(sdir / f"{r['record_id']}.jsonl")
         ans = {t: (cache.get(f"t3_record:{t}") or {}).get("answer") for t in RUNS}
@@ -237,19 +266,19 @@ def review(a):
         for f in FIELDS:
             if B:
                 agree[f] += f in both
-        fits[A["fit"]["fits"]] += 1; doc[p["document_type"]] += 1; n_find.append(len(A["findings"]))
+        fits[A["fit"]["fits"]] += 1; doc[p["document_type"]] += 1; n_find.append(len(A["findings"])); ft.update(x["finding_type"] for x in A["findings"])
         md += [f"## {r['title'][:140]}", "",
                f"`{r['record_id']}` · judge {r['lowest_mean']} · {p['document_type'].replace('_', ' ')} · fits: **{A['fit']['fits']}** — {A['fit']['fit_note']}", "",
-               f"- **AI variable:** {p['exposure_kind'].replace('_', ' ')} ({p['ai_scope'].replace('_', ' ')}): {p['exposure_measure']} {mark(p['evidence']['ai_measure'])}",
-               f"- **Design:** {p['design'].replace('_', ' ')}. {p['identification']} {mark(p['evidence']['design'])}",
-               f"- **Data:** {', '.join(x.replace('_', ' ') for x in p['data_kinds'])}: {'; '.join(p['data_names'])} {mark(p['evidence']['data'])}",
-               f"- **Unit, place, time:** {p['unit']}; {', '.join(p['countries']) or 'not stated'}; {p['period_start_year'] or '?'} to {p['period_end_year'] or '?'}; "
-               f"{p['n_units']:,} units, {p['n_observations']:,} observations",
+               f"- **AI variable:** {p['ai_measure'].replace('_', ' ')} ({p['ai_scope'].replace('_', ' ')}; built from {p['exposure_basis'].replace('_', ' ')}): {p['exposure_measure']} {mark(p['evidence']['ai_measure'])}",
+               f"- **Design:** {p['research_design'].replace('_', ' ')}, {p['identification_strategy'].replace('_', ' ')}; scale {p['scale']}; focus {p['focus_topic'].replace('_', ' ')} ({', '.join(p['focus_dimension']) or 'no side given'}) {mark(p['evidence']['design'])}",
+               f"- **Data:** {', '.join(x.replace('_', ' ') for x in p['data_source'])} ({p['sample_representativeness'].replace('_', ' ')}): {'; '.join(p['data_names'])} {mark(p['evidence']['data'])}",
+               f"- **Unit, place, time:** {p['unit_of_analysis'].replace('_', ' ')}; {', '.join(p['countries']) or 'not stated'}; {p['period_start_year'] or '?'} to {p['period_end_year'] or '?'}; "
+               f"{p['sample_size']:,} units, {p['n_observations']:,} observations",
                f"- **Agree across the two readings:** {', '.join(both) or 'none'}" + (f" (not: {', '.join(f for f in FIELDS if f not in both)})" if B and len(both) < len(FIELDS) else ""),
                f"- **Findings:** {len(A['findings'])} in the first reading, {len(B['findings']) if B else 0} in the second", "",
                "| | Outcome | For whom | Compared with | Found | Estimate | |", "|---|---|---|---|---|---|---|"]
         for x in A["findings"]:
-            md.append(f"| {'main' if x['is_main'] else ''} | {x['outcome_kind'].replace('_', ' ')}: {x['outcome_measure'][:60]} | {x['population'][:60]} | {x['comparison'][:90]} | "
+            md.append(f"| {'main' if x['is_main'] else ''} | {x['finding_type'].replace('_', ' ')}: {x['outcome_measure'][:60]} | {x['population'][:60]} | {x['comparison'][:90]} | "
                       f"{x['direction'].replace('_', ' ')} | {x['estimate'][:30]}{(' (' + x['uncertainty'][:30] + ')') if x['uncertainty'] else ''} | {mark(x)} p. {x['page']} |".replace("\n", " "))
         md.append("")
         recs.append({"record_id": r["record_id"], "title": r["title"], **{t: ans[t] for t in RUNS}})
@@ -259,7 +288,7 @@ def review(a):
         for x in recs:
             f.write(json.dumps(x, ensure_ascii=False) + "\n")
     n = len(recs)
-    summary = {"papers": n, "prompt": phash(), "fits": dict(fits), "document_type": dict(doc), "findings_per_paper": sorted(n_find),
+    summary = {"papers": n, "version": VERSION, "prompt": phash(), "finding_types": dict(ft), "fits": dict(fits), "document_type": dict(doc), "findings_per_paper": sorted(n_find),
                "quotes": dict(quotes), "fields_on_which_two_readings_agree": {f: f"{agree[f]} of {n}" for f in FIELDS}}
     (TRIAL / "summary.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=1))

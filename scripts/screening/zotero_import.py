@@ -271,15 +271,22 @@ def main() -> int:
                            "chars_per_page": round(chars / pages) if pages else 0,
                            "text_ok": int(pages > 0 and chars / pages >= 200),
                            "zotero_key": "", "match": "hand", "note": note, "at": now}
+    # the PDFs of papers excluded at full text were moved to the external drive to free the disk (3 Dec 2026): they were
+    # retrieved and read, their text is here, and they are not missing
+    MOVED = "PDF moved to the external drive (excluded at full text: fulltext/T1/pdfs_moved_out_*.csv)"
+    moved = {r["record_id"] for f in sorted((ROOT / "screening" / "fulltext" / "T1").glob("pdfs_moved_out_*.csv")) for r in read_csv(f)}
     for rid, st in status.items():                 # a PDF removed since (e.g. rejected) is missing again
-        if st.get("pdf_found") and str(st.get("pdf_found")) == "1" and not (PDF / f"{rid}.pdf").exists():
+        if rid in moved and not (PDF / f"{rid}.pdf").exists():
+            if st.get("note") != MOVED:
+                st.update(pdf_found=1, note=MOVED, at=now)
+        elif st.get("pdf_found") and str(st.get("pdf_found")) == "1" and not (PDF / f"{rid}.pdf").exists():
             st.update(pdf_found=0, note="PDF removed (see rejected_pdfs.csv)", at=now)
     write_csv(PDFS / "status.csv", sorted(status.values(), key=lambda r: r["rid"]), STATUS_COLS)
 
     wanted = [r["record_id"] for r in read_csv(a.set)] if Path(a.set).exists() else list(pool)
     missing = [{"rid": rid, "title": pool[rid].get("title"), "doi": pool[rid].get("doi"),
                 "url": pool[rid].get("url"), "tiers": "|".join(pool[rid].get("retrieved_by", []))}
-               for rid in wanted if rid in pool and not status.get(rid, {}).get("pdf_found")]
+               for rid in wanted if rid in pool and str(status.get(rid, {}).get("pdf_found") or "0") != "1"]   # "0" read back from the file is a string, and true
     write_csv(PDFS / "missing_pdf.csv", missing, ["rid", "title", "doi", "url", "tiers"])
     found = sum(1 for rid in wanted if status.get(rid, {}).get("pdf_found"))
     bad = sum(1 for rid in wanted if status.get(rid, {}).get("pdf_found")

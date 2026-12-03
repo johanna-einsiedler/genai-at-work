@@ -48,6 +48,30 @@ them together with the 423 of the widened search.
 These counts come from the files below. `python3 -m scripts.search.paper_tables --tex overleaf/02_methodology.tex`
 rebuilds Figure 1 and the screening tables from them.
 
+### The document check (3 Dec 2026)
+
+A stage before the sample-size gate, added at the user's request after both passes had run, and applied to every paper
+with a text (`scripts/screening/doc_check.py`; files under `fulltext/T1/document/`, the widened search's under
+`scopes/no_design/fulltext/document/`). Gemini 3.8 Flash sees the record's title, the page count and the start and end
+of the text, twice, and says the document's language, whether it reports results, and what kind of document it is. A
+paper leaves the flow when both runs agree that it is not in English, reports no results (a registration, a protocol
+or a proposal), is an abstract, a poster or slides, is a thesis, or is no paper at all; a whole volume or another
+document is a wrong file. A paper whose runs differ, or whose title differs from the record's, goes on and is listed.
+Pool, 622 papers ($5.00 as batch jobs): 67 leave (23 theses, 22 abstracts or posters, 10 not in English, 7 wrong
+files, 4 without results, 1 news section), of which 44 had been excluded on sample size, 18 on the other criteria and
+5 had been included (`19c9c16cc882` in Chinese, the theses `7642112c2ede` and `edd6c12fc0b7`, the abstract
+`1b07a0106f99`, the news section `c73ea9ccc547`; four of them are extracted and in the release of 1 Dec). Not
+validated against a human reading yet.
+
+Why a kept record has no full text is in `fulltext/T1/pdf_access_20261203.csv` (from the download round of 1 and 2
+Dec): inaccessible, not retrievable, or no paper exists behind the record (a registration, a data deposit, an
+abstract). `scripts/search/paper_tables.flow_counts()` places the check before the gate and counts these reasons;
+the flow table above is the one of 1 Dec. The current counts, with the reasons at every step, are the Methods page's
+funnel (`python3 -m scripts.dashboard.screening_flow` → `dashboard/data/screening.json`) and the manuscript's
+Table `tab:t1_reasons` (`paper_tables --tex`): 682 kept, 622 full texts, 555 after the document check, 198 after the
+gate, 118 included reports, 112 studies. The pool also gained Otis et al. (`1144881a8194`, read from the 2023
+working paper in `data/pdfs/initial_set/`: 640 people, included, not extracted).
+
 ### Batch runs (2 Dec 2026)
 
 Either full-text pass can go through the Gemini Batch API at half the standard price (`--batch` on
