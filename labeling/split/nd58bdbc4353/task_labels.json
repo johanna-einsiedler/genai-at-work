@@ -1,0 +1,138 @@
+{
+ "prompt": "943335941d",
+ "model": "gemini-4-neon",
+ "tasks": {
+  "T1": {
+   "runs": {
+    "r1": {
+     "entry_type": "single_task",
+     "task_label": "writing_editing",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [
+      "analytical_problem_solving"
+     ],
+     "confidence": 0.75,
+     "reason": "Financial analysts drafting company reports is a single ongoing work activity evaluated on the reports' text characteristics and industry information content (separate from issuing earnings forecasts in T2), so writing_editing best labels what the AI helped with."
+    },
+    "r2": {
+     "entry_type": "single_task",
+     "task_label": "writing_editing",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [
+      "analytical_problem_solving"
+     ],
+     "confidence": 0.7,
+     "reason": "Drafting company reports is a single recurring work activity whose textual output is examined for both AI-writing footprints and industry information content, making writing_editing the core task AI assisted with (distinct from earnings forecasting in T2), though it also involves financial analysis."
+    }
+   },
+   "entry_type": "single_task",
+   "adopted": "writing_editing",
+   "settled_by": "two runs",
+   "components": [],
+   "proposed": "",
+   "confidence": 0.72,
+   "also": [
+    "analytical_problem_solving"
+   ],
+   "task_label_d": "writing_editing"
+  },
+  "T2": {
+   "runs": {
+    "r1": {
+     "entry_type": "single_task",
+     "task_label": "data_analysis",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [
+      "evaluating_classifying"
+     ],
+     "confidence": 0.75,
+     "reason": "Observing financial analysts issuing earnings-per-share forecasts is a single core work activity whose primary product is a quantitative prediction derived by modelling financial statements and historical and macroeconomic data, though it also involves expert judgement in estimating future outcomes."
+    },
+    "r2": {
+     "entry_type": "single_task",
+     "task_label": "data_analysis",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [
+      "evaluating_classifying"
+     ],
+     "confidence": 0.7,
+     "reason": "Issuing earnings forecasts is a single core activity in analysts' regular work that primarily involves modelling financial statements, historical data, and macro indicators to predict future earnings, while also involving judgemental estimation."
+    }
+   },
+   "entry_type": "single_task",
+   "adopted": "data_analysis",
+   "settled_by": "two runs",
+   "components": [],
+   "proposed": "",
+   "confidence": 0.72,
+   "also": [
+    "evaluating_classifying"
+   ],
+   "task_label_d": "analytical_problem_solving"
+  },
+  "T3": {
+   "runs": {
+    "r1": {
+     "entry_type": "programme_or_market_result",
+     "task_label": "",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 1,
+     "reason": "This entry measures firm-level stock market outcomes such as abnormal returns and bid-ask spreads following the ChatGPT ban rather than any task performed by participants."
+    },
+    "r2": {
+     "entry_type": "programme_or_market_result",
+     "task_label": "",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 1,
+     "reason": "The entry measures firm-level stock market outcomes such as abnormal returns and bid-ask spreads rather than a task performed by participants, making it a market result."
+    }
+   },
+   "entry_type": "programme_or_market_result",
+   "adopted": null,
+   "settled_by": "two runs",
+   "components": [],
+   "proposed": "",
+   "confidence": 1.0,
+   "also": [],
+   "task_label_d": null
+  },
+  "T4": {
+   "runs": {
+    "r1": {
+     "entry_type": "step_or_check_of_another_entry",
+     "task_label": "",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 0.8,
+     "reason": "This supplementary lab experiment only validates that the perplexity and burstiness text-analysis metrics can distinguish human-written from AI-polished and AI-generated reports, serving as a methodological check for T1 rather than a standalone evaluation of AI-assisted work."
+    },
+    "r2": {
+     "entry_type": "step_or_check_of_another_entry",
+     "task_label": "",
+     "task_label_proposed": "",
+     "task_label_components": [],
+     "task_label_also": [],
+     "confidence": 0.75,
+     "reason": "This supplementary lab experiment only validates that the perplexity and burstiness metrics distinguish human-written from AI-polished and AI-generated texts to support T1's AI-footprint analysis of analyst reports, rather than evaluating an AI-assisted work task of its own."
+    }
+   },
+   "entry_type": "step_or_check_of_another_entry",
+   "adopted": null,
+   "settled_by": "two runs",
+   "components": [],
+   "proposed": "",
+   "confidence": 0.78,
+   "also": [],
+   "task_label_d": "writing_editing"
+  }
+ }
+}

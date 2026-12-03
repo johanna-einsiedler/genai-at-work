@@ -1,0 +1,2003 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "This analysis exploits within-engineer, week-to-week variation in GHCP usage intensity",
+   "page": 1,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "observational",
+   "quote": "An Observational Dose-Response Analysis",
+   "page": 1,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "regression_adjustment",
+   "quote": "we estimate GHCP’s association with PR output using Poisson Pseudo-Maximum Likelihood (PPML) with absorbed engineer and week fixed effects.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "We compare the same person across weeks, not different people.",
+   "page": 2,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "We compare the same person across weeks, not different people.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "private_admin_data",
+    "ai_usage_data"
+   ],
+   "quote": "Our GHCP usage measure aggregates telemetry across GitHub Copilot’s IDE integrations... Microsoft’s internal interactivity telemetry",
+   "page": 3,
+   "proposed": null,
+   "_check": "fragments"
+  },
+  "period_start_year": {
+   "value": 2025,
+   "quote": "observed over 43 weeks (Feb 23 – Dec 21, 2025)",
+   "page": 3,
+   "_check": "page"
+  },
+  "period_start_month": 2,
+  "period_end_year": {
+   "value": 2025,
+   "quote": "observed over 43 weeks (Feb 23 – Dec 21, 2025)",
+   "page": 3,
+   "_check": "page"
+  },
+  "period_end_month": 12,
+  "sample_size": {
+   "value": 16223,
+   "quote": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+   "page": 3,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "Measuring the productivity impact of LLM coding assistants is deceptively difficult.",
+   "page": 1,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 1,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "Measuring the productivity impact of LLM coding assistants is deceptively difficult.",
+   "page": 1,
+   "_check": "page"
+  },
+  "study_notes": "The study analyzes an observational panel dataset using Poisson Pseudo-Maximum Likelihood (PPML) with engineer fixed effects to estimate a within-person dose-response of AI usage on PRs completed.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Research design, sample, period, and statistical methodology are clearly stated."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Software engineering work",
+   "task_label": {
+    "value": "programming",
+    "quote": "authoring one’s own PRs and reviewing teammates’ PRs",
+    "page": 6,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "Software Engineers within Microsoft’s Cloud+AI organization",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "authoring one’s own PRs and reviewing teammates’ PRs",
+    "page": 6,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "time in any IDE), browser time (time in any web browser)",
+    "page": 3,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Software engineering domain knowledge, familiarity with the organization's existing codebase, and ability to author and review technical pull requests.",
+    "quote": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+    "page": 3,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "The objective is to complete software engineering tasks represented by pull requests, which involves multiple steps of coding, debugging, and submitting changes for review within a production codebase.",
+    "quote": "authoring one’s own PRs and reviewing teammates’ PRs",
+    "page": 6,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "The task is highly interdependent, as changes must successfully integrate with a large shared codebase and undergo peer review before they can be merged.",
+    "quote": "authoring one’s own PRs and reviewing teammates’ PRs",
+    "page": 6,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Engineers need access to their IDEs, web browsers, company repositories, internal telemetry tools, and the organization's proprietary codebase.",
+    "quote": "time in any IDE), browser time (time in any web browser), and total computer activity (time across all applications)",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_notes": "Participants completed pull requests while choosing how much to interact with GitHub Copilot (and optionally M365 Copilot as a placebo). Productivity is analyzed using PR output relative to active coding hours.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Zero Usage",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "Zero Usage: 0 interactions",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "quote": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 16223,
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "Zero Usage: 0 interactions",
+      "quote": "Zero Usage: 0 interactions",
+      "page": 4
+     },
+     "arm_notes": "All 16,223 engineers are part of the within-person sample and entered periods of zero and non-zero usage.",
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 4
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "Zero Usage: 0 interactions",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "",
+      "page": 4
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 4
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 4
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arm fields match text."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Low GHCP usage",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "quote": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 16223,
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "Low: 1–41 interactions",
+      "quote": "Low: 1–41 interactions",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "engineers who use GHCP more may differ systematically from those who use it less",
+      "page": 1,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "interaction count measures actual GHCP engagement volume conditional on working",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment intensity is defined by the number of interactions with GitHub Copilot."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "Moderate GHCP usage",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "quote": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 16223,
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "Moderate: 42–164 interactions",
+      "quote": "Moderate: 42–164 interactions",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "engineers who use GHCP more may differ systematically from those who use it less",
+      "page": 1,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "interaction count measures actual GHCP engagement volume conditional on working",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions for the arm."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "High GHCP usage",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "quote": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 16223,
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "High: 165+ interactions",
+      "quote": "High: 165+ interactions",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "engineers who use GHCP more may differ systematically from those who use it less",
+      "page": 1,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "interaction count measures actual GHCP engagement volume conditional on working",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "C2",
+     "arm_label": "Zero M365 Copilot usage",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "days per week with any non-coding Copilot usage",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "quote": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 16223,
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "zero days per week with any non-coding Copilot usage",
+      "quote": "days per week with any non-coding Copilot usage",
+      "page": 5
+     },
+     "arm_notes": "Placebo comparison condition.",
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 5
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "days per week with any non-coding Copilot usage",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "",
+      "page": 5
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 5
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 5
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Matches text."
+      }
+     }
+    },
+    {
+     "arm_id": "T4",
+     "arm_label": "Low M365 Copilot usage",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "quote": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 16223,
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "Low days per week with any non-coding Copilot usage",
+      "quote": "days per week with any non-coding Copilot usage",
+      "page": 5
+     },
+     "arm_notes": "Placebo treatment arm checking M365 interaction breadth.",
+     "ai_model": {
+      "value": "M365 Copilot",
+      "quote": "non-coding M365 Copilot usage in Word, Excel, PowerPoint, Teams, and Outlook",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "non-coding M365 Copilot usage in Word, Excel, PowerPoint, Teams, and Outlook",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "engineers who use GHCP more may differ systematically from those who use it less",
+      "page": 1,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "non-coding M365 Copilot usage in Word, Excel, PowerPoint, Teams, and Outlook",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "breadth (days per week with any non-coding Copilot usage)",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Matches text."
+      }
+     }
+    },
+    {
+     "arm_id": "T5",
+     "arm_label": "Mod M365 Copilot usage",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "quote": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 16223,
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "Moderate days per week with any non-coding Copilot usage",
+      "quote": "days per week with any non-coding Copilot usage",
+      "page": 5
+     },
+     "arm_notes": "Placebo treatment arm checking M365 interaction breadth.",
+     "ai_model": {
+      "value": "M365 Copilot",
+      "quote": "non-coding M365 Copilot usage in Word, Excel, PowerPoint, Teams, and Outlook",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "non-coding M365 Copilot usage in Word, Excel, PowerPoint, Teams, and Outlook",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "engineers who use GHCP more may differ systematically from those who use it less",
+      "page": 1,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "non-coding M365 Copilot usage in Word, Excel, PowerPoint, Teams, and Outlook",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "breadth (days per week with any non-coding Copilot usage)",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Matches text."
+      }
+     }
+    },
+    {
+     "arm_id": "T6",
+     "arm_label": "High M365 Copilot usage",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "quote": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 16223,
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "High days per week with any non-coding Copilot usage",
+      "quote": "days per week with any non-coding Copilot usage",
+      "page": 5
+     },
+     "arm_notes": "Placebo treatment arm checking M365 interaction breadth.",
+     "ai_model": {
+      "value": "M365 Copilot",
+      "quote": "non-coding M365 Copilot usage in Word, Excel, PowerPoint, Teams, and Outlook",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "non-coding M365 Copilot usage in Word, Excel, PowerPoint, Teams, and Outlook",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "engineers who use GHCP more may differ systematically from those who use it less",
+      "page": 1,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "non-coding M365 Copilot usage in Word, Excel, PowerPoint, Teams, and Outlook",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "breadth (days per week with any non-coding Copilot usage)",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Matches text."
+      }
+     }
+    },
+    {
+     "arm_id": "C3",
+     "arm_label": "None (0d)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "None (0d)",
+      "page": 8,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "quote": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 16223,
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "None (0d): 0 days per week with at least one GHCP interaction",
+      "quote": "None (0d)",
+      "page": 8
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "None (0d)",
+      "page": 8,
+      "proposed": null,
+      "_check": "table_cells"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "",
+      "page": 8
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Matches text for alternative breadth operationalization."
+      }
+     }
+    },
+    {
+     "arm_id": "T7",
+     "arm_label": "Low (1d)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 8,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "quote": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 16223,
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "Low (1d)",
+      "quote": "Low (1d)",
+      "page": 8
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "engineers who use GHCP more may differ systematically from those who use it less",
+      "page": 1,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "breadth, where breadth is days per week with at least one GHCP interaction",
+      "page": 8,
+      "_check": "near_page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Matches text."
+      }
+     }
+    },
+    {
+     "arm_id": "T8",
+     "arm_label": "Moderate (2–3d)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 8,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "quote": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 16223,
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "Moderate (2–3d)",
+      "quote": "Moderate (2–3d)",
+      "page": 8
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "engineers who use GHCP more may differ systematically from those who use it less",
+      "page": 1,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "breadth, where breadth is days per week with at least one GHCP interaction",
+      "page": 8,
+      "_check": "near_page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Matches text."
+      }
+     }
+    },
+    {
+     "arm_id": "T9",
+     "arm_label": "High (4d+)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 8,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "quote": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 16223,
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "High (4d+)",
+      "quote": "High (4d+)",
+      "page": 8
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "engineers who use GHCP more may differ systematically from those who use it less",
+      "page": 1,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "breadth, where breadth is days per week with at least one GHCP interaction",
+      "page": 8,
+      "_check": "near_page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Matches text."
+      }
+     }
+    },
+    {
+     "arm_id": "C4",
+     "arm_label": "Zero lagged GHCP usage",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "prior week’s usage (t− 1)",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "quote": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 16223,
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "prior week’s usage (t− 1)",
+      "quote": "prior week’s usage (t− 1)",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 6
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "prior week’s usage (t− 1)",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "",
+      "page": 6
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 6
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 6
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Matches text."
+      }
+     }
+    },
+    {
+     "arm_id": "T10",
+     "arm_label": "Low GHCP usage (t-1)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "quote": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 16223,
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "Low usage in the prior week",
+      "quote": "prior week’s usage (t− 1)",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "engineers who use GHCP more may differ systematically from those who use it less",
+      "page": 1,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "interaction count measures actual GHCP engagement volume conditional on working",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Matches text."
+      }
+     }
+    },
+    {
+     "arm_id": "T11",
+     "arm_label": "Moderate GHCP usage (t-1)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "quote": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 16223,
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "Moderate usage in the prior week",
+      "quote": "prior week’s usage (t− 1)",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "engineers who use GHCP more may differ systematically from those who use it less",
+      "page": 1,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "interaction count measures actual GHCP engagement volume conditional on working",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Matches text."
+      }
+     }
+    },
+    {
+     "arm_id": "T12",
+     "arm_label": "High GHCP usage (t-1)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "quote": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 16223,
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "High usage in the prior week",
+      "quote": "prior week’s usage (t− 1)",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "engineers who use GHCP more may differ systematically from those who use it less",
+      "page": 1,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "interaction count measures actual GHCP engagement volume conditional on working",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Matches text."
+      }
+     }
+    },
+    {
+     "arm_id": "C5",
+     "arm_label": "Zero lead GHCP usage",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "following week’s usage (t+ 1)",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "quote": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 16223,
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "following week’s usage (t+ 1)",
+      "quote": "following week’s usage (t+ 1)",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 6
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "following week’s usage (t+ 1)",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "",
+      "page": 6
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 6
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 6
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Matches text."
+      }
+     }
+    },
+    {
+     "arm_id": "T13",
+     "arm_label": "Low GHCP usage (t+1)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "quote": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 16223,
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "Low usage in the following week",
+      "quote": "following week’s usage (t+ 1)",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "engineers who use GHCP more may differ systematically from those who use it less",
+      "page": 1,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "interaction count measures actual GHCP engagement volume conditional on working",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Matches text."
+      }
+     }
+    },
+    {
+     "arm_id": "T14",
+     "arm_label": "Moderate GHCP usage (t+1)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "quote": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 16223,
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "Moderate usage in the following week",
+      "quote": "following week’s usage (t+ 1)",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "engineers who use GHCP more may differ systematically from those who use it less",
+      "page": 1,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "interaction count measures actual GHCP engagement volume conditional on working",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Matches text."
+      }
+     }
+    },
+    {
+     "arm_id": "T15",
+     "arm_label": "High GHCP usage (t+1)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "quote": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "within Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Microsoft’s Cloud+AI organization",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 16223,
+      "quote": "16,223 individual contributor Software Engineers",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "High usage in the following week",
+      "quote": "following week’s usage (t+ 1)",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "engineers who use GHCP more may differ systematically from those who use it less",
+      "page": 1,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "GitHub Copilot’s IDE integrations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "interaction count measures actual GHCP engagement volume conditional on working",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Matches text."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task dimensions clearly match descriptions for software engineering at a large firm."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "The activity is software engineering, requiring high expertise and specific organizational codebase context."
+    }
+   }
+  }
+ ]
+}

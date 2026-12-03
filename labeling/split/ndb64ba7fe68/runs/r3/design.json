@@ -1,0 +1,371 @@
+{
+ "study": {
+  "scale": {
+   "value": "meso",
+   "quote": "we examine how agentic coding tools affect software development velocity and quality at the repository level",
+   "page": 2,
+   "_check": "near_page"
+  },
+  "research_design": {
+   "value": "observational",
+   "quote": "We estimate the causal effects of adopting LLM-based coding agents on project-level development velocity and software quality using a quasi-experimental difference-in-differences (DiD) design with staggered adoption.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "difference_in_differences",
+   "quote": "We estimate the causal effects of adopting LLM-based coding agents on project-level development velocity and software quality using a quasi-experimental difference-in-differences (DiD) design with staggered adoption.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "not_applicable",
+   "quote": "aggregated at the repository–month level",
+   "page": 3,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "other",
+   "quote": "aggregated at the repository–month level",
+   "page": 3,
+   "proposed": "repository",
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_platform_data"
+   ],
+   "quote": "We build on the AIDev dataset (v3) [28], which links GitHub repositories to AI-generated pull requests",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2024,
+   "quote": "January 2024 through November 2025",
+   "page": 2,
+   "_check": "page"
+  },
+  "period_start_month": 1,
+  "period_end_year": {
+   "value": 2025,
+   "quote": "January 2024 through November 2025",
+   "page": 2,
+   "_check": "page"
+  },
+  "period_end_month": 11,
+  "sample_size": {
+   "value": -1,
+   "quote": "401 AF repositories matched to 606 controls and 117 IF repositories matched to 73 controls.",
+   "page": 3,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "Our research addresses",
+   "page": 2,
+   "_check": "page"
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "Our research addresses",
+   "page": 2,
+   "_check": "page"
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "Our research addresses",
+   "page": 2,
+   "_check": "page"
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "Our research addresses",
+   "page": 2,
+   "_check": "page"
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "we examine how agentic coding tools affect software development velocity and quality at the repository level",
+   "page": 2,
+   "proposed": null,
+   "_check": "near_page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "we examine how agentic coding tools affect software development velocity and quality at the repository level",
+   "page": 2,
+   "proposed": null,
+   "_check": "near_page"
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "we examine how agentic coding tools affect software development velocity and quality at the repository level",
+   "page": 2,
+   "_check": "near_page"
+  },
+  "study_notes": "The study analyzes repositories as the unit of analysis, not individual people. Thus, sample size of human subjects is marked as -1.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Clear descriptions of the methodology, timeframes, and focus dimension."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "open-source software development",
+   "task_label": {
+    "value": "programming",
+    "quote": "generate entire pull requests, implement features, and make substantial code contributions",
+    "page": 1,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "The landscape of software development is rapidly changing",
+    "page": 1,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "measured via monthly commit counts and lines added; software quality via static-analysis warnings, duplicated-line density, and cognitive complexity",
+    "page": 3,
+    "_check": "near_page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "open-source development, with an increasing number of repositories accepting AI-generated pull requests",
+    "page": 1,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Software development and open-source contribution skills, requiring domain expertise in the specific language and framework of the repository.",
+    "quote": "The landscape of software development is rapidly changing with the growing use of AI-powered coding tools.",
+    "page": 1,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Contributors identify bugs or features, write code, and submit pull requests. The path involves understanding existing codebase, implementing logic, and passing reviews/static analysis.",
+    "quote": "generate entire pull requests, implement features, and make substantial code contributions",
+    "page": 1,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "High interdependence with existing codebase. Code must integrate without breaking tests or increasing complexity debt excessively.",
+    "quote": "persistent complexity growth underscores the need to surface maintainability metrics",
+    "page": 4,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Requires access to the GitHub repository, its codebase, issue tracker, and build/test environment.",
+    "quote": "operation across multiple files and entire codebases",
+    "page": 1,
+    "_check": "page"
+   },
+   "task_notes": "The task observes open-source development activity naturally occurring at the repository level.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Control repositories",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "Our control set consists of all GitHub repositories with ≥10 stars at collection time.",
+      "page": 3,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "GitHub repositories with ≥10 stars",
+      "quote": "Our control set consists of all GitHub repositories with ≥10 stars at collection time.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "Our control set consists of all GitHub repositories with ≥10 stars at collection time.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_stated",
+      "quote": "Our control set consists of all GitHub repositories with ≥10 stars at collection time.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "We restrict analysis to repositories with ≥10 stars to exclude toy and spam projects",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Our control set consists of all GitHub repositories with ≥10 stars at collection time.",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "401 AF repositories matched to 606 controls and 117 IF repositories matched to 73 controls.",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "Matched control GitHub repositories that did not adopt agentic coding tools or are observed prior to their adoption.",
+      "quote": "Treated repositories are matched to maximum three controls with similar propensity scores",
+      "page": 3
+     },
+     "arm_notes": "Repositories rather than individuals are matched here.",
+     "ai_model": {
+      "value": null,
+      "quote": "Our control set consists of all GitHub repositories with ≥10 stars at collection time.",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "Our control set consists of all GitHub repositories with ≥10 stars at collection time.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "Our control set consists of all GitHub repositories with ≥10 stars at collection time.",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "Our control set consists of all GitHub repositories with ≥10 stars at collection time.",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "Our control set consists of all GitHub repositories with ≥10 stars at collection time.",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Information precisely lines up with standard DiD control setups."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Treated repositories",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "require ≥10 agentic PRs per treated repository to ensure non-trivial exposure.",
+      "page": 3,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "treated repositories",
+      "quote": "require ≥10 agentic PRs per treated repository to ensure non-trivial exposure.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "require ≥10 agentic PRs per treated repository to ensure non-trivial exposure.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_stated",
+      "quote": "require ≥10 agentic PRs per treated repository to ensure non-trivial exposure.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "require ≥10 agentic PRs per treated repository to ensure non-trivial exposure.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "require ≥10 agentic PRs per treated repository to ensure non-trivial exposure.",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "401 AF repositories matched to 606 controls and 117 IF repositories matched to 73 controls.",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "Repositories adopting LLM-based autonomous coding agents, generating at least 10 agentic pull requests.",
+      "quote": "require ≥10 agentic PRs per treated repository to ensure non-trivial exposure.",
+      "page": 3
+     },
+     "arm_notes": "Treated repositories are partitioned internally by whether they had prior AI IDE usage, though treated fundamentally as adopters.",
+     "ai_model": {
+      "value": "Codex, Claude Code Agent, Devin, Cursor Agent, Jules, Copilot, OpenHands, CodeGen, Cosine, Tembo",
+      "quote": "codex [4], devin [6], jules [8], cursor [5], claude [2], copilot [7], openhands [9], codegen [3], cosine [10], and tembo [12]",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_acts_human_oversees",
+      "quote": "autonomous AI systems that operate at the repository level to generate entire pull requests, implement features, and make substantial code contributions with minimal human intervention",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "Repositories adopting LLM-based coding agents",
+      "page": 2,
+      "_check": "not_found"
+     },
+     "is_agentic": {
+      "value": true,
+      "quote": "autonomous AI systems that operate at the repository level to generate entire pull requests",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "We estimate the causal effects of adopting LLM-based coding agents on project-level development velocity and software quality",
+      "page": 2,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment group features are well documented."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task correctly captures the repository-level coding activity."
+    },
+    "complexity": {
+     "level": "medium",
+     "notes": "Complexity is derived from typical open-source practices described rather than individualized human task instructions."
+    }
+   }
+  }
+ ]
+}

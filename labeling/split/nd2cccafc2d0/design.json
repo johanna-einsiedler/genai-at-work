@@ -1,0 +1,883 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "investigate whether LLMs [ 23] can help generate accurate forecasts for the outcomes of a complex experiment",
+   "page": 2,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "lab_rct",
+   "quote": "Participants in study 2 attended in-person and were randomized into one of the following two experimental conditions.",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "random_assignment",
+   "quote": "randomized into one of the following two experimental conditions.",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "conduct within-subject comparisons of the accuracies of the participants’ initial and revised responses",
+   "page": 9,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "evaluate the accuracy of the forecasts of an individual",
+   "page": 9,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "experimental_data"
+   ],
+   "quote": "In total, we recruited 226 participants.",
+   "page": 5,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2023,
+   "quote": "from 26 Sep to 18 Oct 2023",
+   "page": 5,
+   "_check": "page"
+  },
+  "period_start_month": 9,
+  "period_end_year": {
+   "value": 2023,
+   "quote": "from 26 Sep to 18 Oct 2023",
+   "page": 5,
+   "_check": "page"
+  },
+  "period_end_month": 10,
+  "sample_size": {
+   "value": 223,
+   "quote": "Of the remaining 223 participants, 116 were in the ChatGPT setting, and 107 in the Internet setting.",
+   "page": 5,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "yes",
+   "quote": "Study 2 was preregistered with a detailed pre-analysis plan",
+   "page": 3,
+   "_check": "page"
+  },
+  "preregistration_id": {
+   "value": "osf.io/g5zcx",
+   "quote": "pre-registered on OSF (osf.io/g5zcx)",
+   "page": 9,
+   "_check": "page"
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "yes",
+   "quote": "Participants received a fixed payment of NZD 20 for participating in the experiment; one in four participants was randomly selected to receive a bonus",
+   "page": 9,
+   "_check": "page"
+  },
+  "focus_topic": {
+   "value": "other",
+   "quote": "investigate whether LLMs [ 23] can help generate accurate forecasts for the outcomes of a complex experiment",
+   "page": 2,
+   "proposed": "predicting research outcomes",
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [
+    "substitute_complement"
+   ],
+   "quote": "whether human–AI collaboration can improve human forecasts",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "forecasting of experimental effects may be a well-suited task for a human/AI collaborative setting",
+   "page": 2,
+   "_check": "page"
+  },
+  "study_notes": "Study 1 compares LLMs to an expert baseline. Study 2 is a lab RCT predicting the same outcomes.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Experimental setting and metrics are clearly described."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "LLMs as stand-alone forecasting tools",
+   "task_label": {
+    "value": "evaluating_classifying",
+    "quote": "generate accurate predictions for the effects from studies in the social and behavioural sciences.",
+    "page": 7,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "19",
+    "quote": "predictions for the effects from studies in the social and behavioural sciences.",
+    "page": 7,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "difference in these ratings between ‘anger condition’ and ‘no-anger condition’ for the four combinations of target gender × participant gender defined the 24 effect sizes",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "using the OpenAI application programming interface (API), and chatbotui.com as the user interface",
+    "page": 8,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Knowledge of statistical effect sizes and behavioural science paradigms to make predictions.",
+    "quote": "predicting the overall results of a highly complex crowdsourced many-designs and many-labs research project.",
+    "page": 7,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Generate 24 numeric effect sizes based on a detailed prompt.",
+    "quote": "receive the 24 numerical effect size estimates in a standardized format",
+    "page": 8,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Independent prediction of 24 effect sizes.",
+    "quote": "returned 24 values along with some commentary",
+    "page": 8,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "A prompt based on a prior survey about the study designs.",
+    "quote": "prompt derived from the survey used for the researcher cohort",
+    "page": 8,
+    "_check": "page"
+   },
+   "task_notes": "AI models compared against human researchers.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Researcher cohort",
+     "is_baseline": true,
+     "control_type": {
+      "value": "expert_benchmark",
+      "quote": "forecasts were elicited from a cohort of researchers",
+      "page": 2,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "cohort of researchers",
+      "quote": "forecasts were elicited from a cohort of researchers",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "cohort of researchers",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "researchers with domain expertise",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "cohort of researchers ( n = 119)",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "cohort of researchers",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 119,
+      "quote": "cohort of researchers ( n = 119)",
+      "page": 2
+     },
+     "arm_description": {
+      "value": "forecasts were elicited from a cohort of researchers",
+      "quote": "forecasts were elicited from a cohort of researchers",
+      "page": 2
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "forecasts were elicited from a cohort of researchers",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear description of baseline."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "GPT-3.5",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 3,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "GPT-3.5",
+      "quote": "generated ensembles of 50 effect size forecasts with GPT-3.5",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "generated ensembles of 50 effect size forecasts with GPT-3.5",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "as stand-alone tools",
+      "page": 3,
+      "model_quote": "GPT-3.5 ... as stand-alone tools",
+      "_check": "snapped"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "generated ensembles of 50 effect size forecasts with GPT-3.5",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "generated ensembles of 50 effect size forecasts with GPT-3.5",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "GPT-3.5 (model gpt-3.5-turbo-0613) as stand-alone tools",
+      "quote": "GPT-3.5 (model gpt-3.5-turbo-0613) ... as stand-alone tools",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "gpt-3.5-turbo-0613",
+      "quote": "GPT-3.5 (model gpt-3.5-turbo-0613)",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "GPT-3.5 and GPT-4 as stand-alone forecasting tools",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "generated ensembles of 50 effect size forecasts with GPT-3.5",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "GPT-3.5 and GPT-4 as stand-alone forecasting tools",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "generated ensembles of 50 effect size forecasts with GPT-3.5",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions for model and use."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "GPT-4",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 3,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "GPT-4",
+      "quote": "GPT-4 (model gpt-4-0613)",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "GPT-4 ... as stand-alone tools",
+      "page": 3,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "GPT-4 ... as stand-alone tools",
+      "page": 3,
+      "_check": "near_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "GPT-4 ... as stand-alone tools",
+      "page": 3,
+      "_check": "near_page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "GPT-4 ... as stand-alone tools",
+      "page": 3,
+      "_check": "near_page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "GPT-4 (model gpt-4-0613) under default parameter settings as stand-alone tools",
+      "quote": "GPT-4 (model gpt-4-0613) under default parameter settings as stand-alone tools",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "gpt-4-0613",
+      "quote": "GPT-4 (model gpt-4-0613)",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "GPT-4 as stand-alone forecasting tools",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "GPT-4 as stand-alone forecasting tools",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "GPT-4 as stand-alone forecasting tools",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "GPT-4 as stand-alone forecasting tools",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions for model and use."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task structure and nature clearly outlined."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Task requirements align with standard definitions."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "Human/AI collaborative forecasting",
+   "task_label": {
+    "value": "evaluating_classifying",
+    "quote": "predicting the outcomes of the 24 effects from the anger backlash study.",
+    "page": 9,
+    "proposed": null,
+    "_check": "near_page"
+   },
+   "soc_major_group": {
+    "value": "19",
+    "quote": "predicting the outcomes of the 24 effects from the anger backlash study.",
+    "page": 9,
+    "_check": "near_page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "predictions of the effect sizes in the anger expression study",
+    "page": 4,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "The survey to enter the initial and revised predictions was implemented in Qualtrics",
+    "page": 9,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Basic understanding of the study instructions; layperson forecasting.",
+    "quote": "laypeople can improve the quality of their individual forecasts",
+    "page": 7,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Generate numeric predictions for 24 distinct experimental effects.",
+    "quote": "provide an initial set of 24 predictions",
+    "page": 9,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Providing 24 independent numeric estimates.",
+    "quote": "initial set of 24 predictions",
+    "page": 9,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Instructions of the study, plus optional internet or GPT access.",
+    "quote": "information provided in the instructions... use a GPT-4 powered chatbot... internet resources such as web searches",
+    "page": 9,
+    "_check": "fragments"
+   },
+   "task_notes": "Initial unaided predictions compared to revised predictions.",
+   "arms": [
+    {
+     "arm_id": "C2",
+     "arm_label": "ChatGPT setting (initial)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "initial unaided set of 24 predictions",
+      "page": 9,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "participants from a university subject pool",
+      "quote": "participants from a university subject pool",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "subject pool that is open to the public and consists largely of undergraduate and postgraduate students.",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "laypeople can improve the quality of their individual forecasts",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "participants from a university subject pool",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "New Zealand"
+      ],
+      "quote": "University of Auckland",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 116,
+      "quote": "116 were in the ChatGPT setting",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "initial unaided set of forecasts",
+      "quote": "provided an initial unaided set of forecasts for the 24 effects.",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "initial unaided set of forecasts",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "ChatGPT setting (revised)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 9,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "participants from a university subject pool",
+      "quote": "participants from a university subject pool",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "subject pool that is open to the public and consists largely of undergraduate and postgraduate students.",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "laypeople can improve the quality of their individual forecasts",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "participants from a university subject pool",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "New Zealand"
+      ],
+      "quote": "University of Auckland",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 116,
+      "quote": "116 were in the ChatGPT setting",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "provided access to a GPT-4 powered chatbot and allowed to revise their estimates",
+      "quote": "provided access to a GPT-4 powered chatbot and allowed to revise their estimates.",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-4",
+      "quote": "GPT-4 powered chatbot",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "could use a GPT-4 powered chatbot... faced no constraints in how they queried the language model.",
+      "page": 9,
+      "proposed": null,
+      "_check": "fragments"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "could use a GPT-4 powered chatbot to revise their predictions.",
+      "page": 9,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "GPT-4 powered chatbot",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "provided access to a GPT-4 powered chatbot",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "C3",
+     "arm_label": "Internet setting (initial)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "initial unaided set of 24 predictions",
+      "page": 9,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "participants from a university subject pool",
+      "quote": "participants from a university subject pool",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "subject pool that is open to the public and consists largely of undergraduate and postgraduate students.",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "laypeople can improve the quality of their individual forecasts",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "participants from a university subject pool",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "New Zealand"
+      ],
+      "quote": "University of Auckland",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 107,
+      "quote": "107 in the Internet setting",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "initial unaided set of forecasts",
+      "quote": "provided an initial unaided set of forecasts for the 24 effects.",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "initial unaided set of forecasts",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "C4",
+     "arm_label": "Internet setting (revised)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "placebo_tool",
+      "quote": "revise their estimates with the help of information through Internet searches",
+      "page": 3,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "participants from a university subject pool",
+      "quote": "participants from a university subject pool",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "subject pool that is open to the public and consists largely of undergraduate and postgraduate students.",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "laypeople can improve the quality of their individual forecasts",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "participants from a university subject pool",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "New Zealand"
+      ],
+      "quote": "University of Auckland",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 107,
+      "quote": "107 in the Internet setting",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "revise their estimates with the help of information through Internet searches",
+      "quote": "allowed to revise their estimates with the help of information through Internet searches",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "were not allowed to use AI chatbots",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task correctly identified."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Requirements correspond well to provided categories."
+    }
+   }
+  }
+ ]
+}

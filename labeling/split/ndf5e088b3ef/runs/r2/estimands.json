@@ -1,0 +1,838 @@
+{
+ "tasks": [
+  {
+   "quote": "Study 1 engaged 623 subjects ... from the general public without medical backgrounds, in which participants reviewed clinical images of skin and performed a binary classification task to distinguish melanoma vs. nevus",
+   "page": 3,
+   "task_id": "T1",
+   "name": "Binary classification of skin images",
+   "description": "General public participants diagnosing clinical images as melanoma or nevus.",
+   "sample": "General public",
+   "check": "fragments"
+  },
+  {
+   "quote": "Study 2 involved 153 PCPs ... They performed a more complex open-ended differential diagnosis with free-text entry.",
+   "page": 3,
+   "task_id": "T2",
+   "name": "Differential diagnosis of skin images (PCPs)",
+   "description": "Primary care physicians entering top-3 differential diagnoses for skin conditions.",
+   "sample": "Primary care physicians (PCPs)",
+   "check": "table_cells"
+  },
+  {
+   "quote": "we additionally recruited 320 medical students ... to compare to the cohort reported in Study 2",
+   "page": 4,
+   "task_id": "T3",
+   "name": "Differential diagnosis of skin images (Medical students)",
+   "description": "Medical students performing the same top-3 differential diagnosis task as PCPs.",
+   "sample": "Medical students",
+   "check": "fragments"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "the first round without AI",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Initial round without AI",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "No AI assistance (baseline)",
+   "sample": "All participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "with AI assistance",
+   "page": 6,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Any AI assistance",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Assistance from any of the evaluated AI methods",
+   "sample": "All participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Basic outcomes with model prediction and confidence",
+   "page": 4,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Basic AI explanation",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Basic AI model predictions and confidence scores",
+   "sample": "Assigned participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "GradCAM: highlighting which areas contribute to the model prediction",
+   "page": 4,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "GradCAM explanation",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI predictions with GradCAM heatmaps",
+   "sample": "Assigned participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "CBIR: presenting similar images with the same label as the prediction",
+   "page": 4,
+   "arm_id": "T4",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "CBIR explanation",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI predictions with Content-Based Image Retrieval examples",
+   "sample": "Assigned participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "multimodal LLM: semantic explanations of the reason for the model prediction",
+   "page": 4,
+   "arm_id": "T5",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "LLM explanation",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI predictions with multimodal LLM semantic explanations",
+   "sample": "Assigned participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "non -LLM assisted systems",
+   "page": 34,
+   "arm_id": "T6",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Non-LLM explanations",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Assistance from Basic, GradCAM, or CBIR AI methods",
+   "sample": "Assigned participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Human-First, where users make a decision first before reviewing AI suggestions",
+   "page": 4,
+   "arm_id": "T7",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Human-First paradigm",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Participants make an initial diagnosis before seeing AI suggestions",
+   "sample": "Assigned participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "AI-First, where users review both images and AI suggestions before making the final decision",
+   "page": 4,
+   "arm_id": "T8",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "AI-First paradigm",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Participants view the AI suggestions simultaneously with the first viewing of the image",
+   "sample": "Assigned participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Accuracy of the general public in detecting nevus, melanoma, and the overall diagnosis",
+   "page": 7,
+   "outcome_id": "O_Acc_T1",
+   "measure": "Overall diagnostic accuracy",
+   "unit": "percentage",
+   "direction": "up",
+   "how_measured": "Correct binary classification matched against ground truth",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "top -1 (based on the first ent ry",
+   "page": 5,
+   "outcome_id": "O_Top1",
+   "measure": "Top-1 accuracy",
+   "unit": "percentage",
+   "direction": "up",
+   "how_measured": "First entered free-text diagnosis correctly matching the ground truth",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "model_quote": "top -1 accuracy (based on the first entry)",
+   "check": "snapped"
+  },
+  {
+   "quote": "top-3 accuracy (based on all three entries)",
+   "page": 5,
+   "outcome_id": "O_Top3",
+   "measure": "Top-3 accuracy",
+   "unit": "percentage",
+   "direction": "up",
+   "how_measured": "Any of the three entered free-text diagnoses matching the ground truth",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "rated their confidence in their decisions",
+   "page": 4,
+   "outcome_id": "O_Conf",
+   "measure": "Diagnostic confidence",
+   "unit": "scale",
+   "direction": "up",
+   "how_measured": "Self-reported confidence rating by the participant on their decision",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "overall diagnostic accuracy -confidence consistency",
+   "page": 34,
+   "outcome_id": "O_AC_Consist",
+   "measure": "Accuracy-confidence consistency",
+   "unit": "correlation",
+   "direction": "up",
+   "how_measured": "Pearson correlation coefficient between accuracy and confidence",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Proportion of participants that defer",
+   "page": 11,
+   "outcome_id": "O_Defer",
+   "measure": "Deference to AI",
+   "unit": "percentage",
+   "direction": "neutral",
+   "how_measured": "Proportion of participants fully compliant with AI suggestions (correct when AI is correct, incorrect when AI is wrong)",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "AI improved average accuracy of the nevus vs. melanoma detection task from 69.7±0.8% to 75.8%±0.7%",
+   "page": 6,
+   "estimand_id": "E_T1_Acc_Overall",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc_T1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In T1, AnyAI versus C_prior on O_Acc_T1",
+   "check": "page"
+  },
+  {
+   "quote": "Diagnostic accuracy changes across different AI explanations (Basic, GradCAM, CBIR, and LLM).",
+   "page": 7,
+   "estimand_id": "E_T1_Acc_Basic",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc_T1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In T1, Basic versus C_prior on O_Acc_T1",
+   "check": "page"
+  },
+  {
+   "quote": "Diagnostic accuracy changes across different AI explanations (Basic, GradCAM, CBIR, and LLM).",
+   "page": 7,
+   "estimand_id": "E_T1_Acc_LLM",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc_T1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In T1, LLM versus C_prior on O_Acc_T1",
+   "check": "page"
+  },
+  {
+   "quote": "Diagnostic accuracy when patients are light-skinned or dark-skinned across two rounds.",
+   "page": 7,
+   "estimand_id": "E_T1_Acc_Skin_Light",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc_T1",
+   "subgroup": "light-skinned",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In T1, AnyAI versus C_prior on O_Acc_T1, for light-skinned",
+   "check": "page"
+  },
+  {
+   "quote": "Diagnostic accuracy when patients are light-skinned or dark-skinned across two rounds.",
+   "page": 7,
+   "estimand_id": "E_T1_Acc_Skin_Dark",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc_T1",
+   "subgroup": "dark-skinned",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In T1, AnyAI versus C_prior on O_Acc_T1, for dark-skinned",
+   "check": "page"
+  },
+  {
+   "quote": "balanced diagnosis performance across patient skin tones",
+   "page": 7,
+   "estimand_id": "E_T1_Acc_Skin_Gap",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc_T1",
+   "subgroup": "light-skinned vs dark-skinned",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In T1, AnyAI versus C_prior on O_Acc_T1, for light-skinned vs dark-skinned",
+   "check": "page"
+  },
+  {
+   "quote": "Overall accuracy changes under AI -right and AI -wrong conditions.",
+   "page": 7,
+   "estimand_id": "E_T1_Acc_AIRight",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc_T1",
+   "subgroup": "AI-right",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In T1, AnyAI versus C_prior on O_Acc_T1, for AI-right",
+   "check": "page"
+  },
+  {
+   "quote": "Overall accuracy changes under AI -right and AI -wrong conditions.",
+   "page": 7,
+   "estimand_id": "E_T1_Acc_AIWrong",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc_T1",
+   "subgroup": "AI-wrong",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In T1, AnyAI versus C_prior on O_Acc_T1, for AI-wrong",
+   "check": "page"
+  },
+  {
+   "quote": "Changes in diagnostic accuracy for the general public under high XAI quality",
+   "page": 33,
+   "estimand_id": "E_T1_Acc_XAIHigh_Right",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc_T1",
+   "subgroup": "high XAI quality ... when AI is right",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "EFig. 2"
+   ],
+   "statement": "In T1, LLM versus C_prior on O_Acc_T1, for high XAI quality ... when AI is right",
+   "check": "page"
+  },
+  {
+   "quote": "overall diagnostic accuracy -confidence consistency",
+   "page": 34,
+   "estimand_id": "E_T1_AC_LLM",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "O_AC_Consist",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "EFig. 3"
+   ],
+   "statement": "In T1, LLM versus C_prior on O_AC_Consist",
+   "check": "page"
+  },
+  {
+   "quote": "overall diagnostic accuracy -confidence consistency",
+   "page": 34,
+   "estimand_id": "E_T1_AC_NonLLM",
+   "task_id": "T1",
+   "arm_id": "T6",
+   "vs_arm_id": "C",
+   "outcome_id": "O_AC_Consist",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "EFig. 3"
+   ],
+   "statement": "In T1, NonLLM versus C_prior on O_AC_Consist",
+   "check": "page"
+  },
+  {
+   "quote": "accuracy trajectories across two decision rounds for deferential and non -deferential people",
+   "page": 11,
+   "estimand_id": "E_T1_Acc_Deferential",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc_T1",
+   "subgroup": "deferential",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In T1, AnyAI versus C_prior on O_Acc_T1, for deferential",
+   "check": "other_page"
+  },
+  {
+   "quote": "Proportion of participants that defer for each XAI output.",
+   "page": 11,
+   "estimand_id": "E_T1_Defer_LLM",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_Defer",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In T1, LLM versus Basic on O_Defer",
+   "check": "page"
+  },
+  {
+   "quote": "Comparison between “AI-First” and “Human-First” HAI systems on diagnostic accuracy across two rounds.",
+   "page": 12,
+   "estimand_id": "E_T1_Paradigm_Acc_Rd1",
+   "task_id": "T1",
+   "arm_id": "T8",
+   "vs_arm_id": "T7",
+   "outcome_id": "O_Acc_T1",
+   "subgroup": "full sample",
+   "horizon": "the first round",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In T1, AIFirst versus HumanFirst on O_Acc_T1, at the first round",
+   "check": "page"
+  },
+  {
+   "quote": "Comparison between “AI-First” and “Human-First” HAI systems on diagnostic accuracy across two rounds.",
+   "page": 12,
+   "estimand_id": "E_T1_Paradigm_Acc_Rd2",
+   "task_id": "T1",
+   "arm_id": "T8",
+   "vs_arm_id": "T7",
+   "outcome_id": "O_Acc_T1",
+   "subgroup": "full sample",
+   "horizon": "the second round",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In T1, AIFirst versus HumanFirst on O_Acc_T1, at the second round",
+   "check": "page"
+  },
+  {
+   "quote": "Accuracy of PCPs in identifying atopic dermatitis, pityriasis rosea, Lyme disease, CTCL, and the overall performance",
+   "page": 10,
+   "estimand_id": "E_T2_Top1_Overall",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Top1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In T2, AnyAI versus C_prior on O_Top1",
+   "check": "page"
+  },
+  {
+   "quote": "Diagnostic accuracy changes across different AI explanations.",
+   "page": 10,
+   "estimand_id": "E_T2_Top1_Basic",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Top1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In T2, Basic versus C_prior on O_Top1",
+   "check": "page"
+  },
+  {
+   "quote": "Diagnostic accuracy when patients are light -skinned or dark -skinned across two rounds.",
+   "page": 10,
+   "estimand_id": "E_T2_Top1_Skin_Light",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Top1",
+   "subgroup": "light-skinned",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In T2, AnyAI versus C_prior on O_Top1, for light-skinned",
+   "check": "page"
+  },
+  {
+   "quote": "Overall accuracy changes under AI -right and AI -wrong conditions.",
+   "page": 10,
+   "estimand_id": "E_T2_Top1_AIRight",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Top1",
+   "subgroup": "AI-right",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In T2, AnyAI versus C_prior on O_Top1, for AI-right",
+   "check": "page"
+  },
+  {
+   "quote": "PCP Performance - Top3 Accuracy.",
+   "page": 37,
+   "estimand_id": "E_T2_Top3_Overall",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Top3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "EFig. 6"
+   ],
+   "statement": "In T2, AnyAI versus C_prior on O_Top3",
+   "check": "page"
+  },
+  {
+   "quote": "Medical Student in Human -AI Collaboration . a, Accuracy in identifying atopic dermatitis",
+   "page": 35,
+   "estimand_id": "E_T3_Top1_Overall",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Top1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "EFig. 4"
+   ],
+   "statement": "In T3, AnyAI versus C_prior on O_Top1",
+   "check": "page"
+  },
+  {
+   "quote": "Diagnostic accuracy changes under AI-right (f) and AI-wrong (h) predictions for different XAI approaches.",
+   "page": 35,
+   "estimand_id": "E_T3_Top1_LLM_AIWrong",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Top1",
+   "subgroup": "AI-wrong",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "EFig. 4"
+   ],
+   "statement": "In T3, LLM versus C_prior on O_Top1, for AI-wrong",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "Diagnostic accuracy when patients are light-skinned or dark-skinned across two rounds.",
+   "page": 7,
+   "label": "light-skinned",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "patients are light-skinned",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Diagnostic accuracy when patients are light-skinned or dark-skinned across two rounds.",
+   "page": 7,
+   "label": "dark-skinned",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "patients are dark-skinned",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "balanced diagnosis performance across patient skin tones",
+   "page": 7,
+   "label": "light-skinned vs dark-skinned",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "The contrast between light-skinned and dark-skinned patients",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Overall accuracy changes under AI -right and AI -wrong conditions.",
+   "page": 7,
+   "label": "AI-right",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "definition": "AI predictions are correct",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Overall accuracy changes under AI -right and AI -wrong conditions.",
+   "page": 7,
+   "label": "AI-wrong",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "definition": "AI predictions are incorrect",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Changes in diagnostic accuracy for the general public under high XAI quality ... when AI is right",
+   "page": 33,
+   "label": "high XAI quality ... when AI is right",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "definition": "High quality XAI and correct AI prediction",
+   "ordered_by": "XAI quality",
+   "position": "high",
+   "check": "fragments"
+  },
+  {
+   "quote": "Performance comparison between deferential (fully compliant with AI suggestions) and non-deferential",
+   "page": 11,
+   "label": "deferential",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "definition": "fully compliant with AI suggestions",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Performance comparison between deferential (fully compliant with AI suggestions) and non-deferential",
+   "page": 11,
+   "label": "non-deferential",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "definition": "non-deferential participants",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "both the general public and PCPs had significantly better performance in the first round with AI -First",
+   "page": 12,
+   "label": "the first round",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "definition": "The initial diagnostic decision round",
+   "check": "page"
+  },
+  {
+   "quote": "In the second round, after humans received the same amount of information",
+   "page": 12,
+   "label": "the second round",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "definition": "The final diagnostic decision round after reviewing decisions",
+   "check": "page"
+  }
+ ]
+}

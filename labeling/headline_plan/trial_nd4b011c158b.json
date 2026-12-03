@@ -1,0 +1,3804 @@
+{
+ "record_id": "nd4b011c158b",
+ "title": "Human–AI Collaboration in Accounting: A Quantitative Analysis of Generative AI's Effects on Professional Judgement, Decision-Making, and Financial Reporting Quality",
+ "at": "2026-12-03 16:08",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 29159,
+  "output_tokens": 2560,
+  "thinking_tokens": 12539
+ },
+ "cost": 0.239506,
+ "tasks": [
+  {
+   "quote": "The participants were presented with three accounting scenarios involving judgment under uncertainty: the revenue recognition, the impairment assessment, and the lease classification problem and they were asked to recommend a treatment and to report their level of confidence in the recommendation.",
+   "page": 8,
+   "task_id": "T1",
+   "name": "Survey of Accounting Professionals",
+   "description": "Cross-sectional survey of external and internal accountants assessing GenAI usage, automation bias, collaboration mode, professional scepticism, and decision-making and professional judgement quality via a scenario-based instrument.",
+   "sample": "277 professional accountants",
+   "check": "page"
+  },
+  {
+   "quote": "We partnered with a technology firm with AI-powered accounting software and sourced transaction-level data from 79 small and mid-sized businesses with 1,896 firm-month observations for the field-level analysis.",
+   "page": 7,
+   "task_id": "T2",
+   "name": "Firm-Level Archival Analysis",
+   "description": "Analysis of transaction-level data from small and mid-sized businesses using AI-powered accounting software to assess financial reporting quality.",
+   "sample": "79 small and mid-sized businesses",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Reponses were taken on a scale of 1 to 5 (1 = never to 5 = daily).",
+   "page": 8,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Lower GenAI usage",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Lower or no use of GenAI for accounting tasks",
+   "sample": "Surveyed accountants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The items that were captured were related to frequency of use, number of ways they were used in accounting",
+   "page": 7,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Higher GenAI usage",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Higher frequency and integration of GenAI use in workflows",
+   "sample": "Surveyed accountants",
+   "n": 277,
+   "n_quote": "A final sample for the survey consisted of 277 respondents",
+   "n_page": 7,
+   "model_quote": "The items that were captured were related to frequency of use, number of ways they were used in accounting tasks, and the level of integration into workflow.",
+   "check": "snapped",
+   "n_check": "page"
+  },
+  {
+   "quote": "Alternative response: 'I use GenAI to create alternative ideas, then assess them in light of my professional judgment.'",
+   "page": 8,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Augmentation-oriented GenAI collaboration",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Use of GenAI to create alternative ideas and assess them with professional judgment",
+   "sample": "Surveyed accountants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Substitution sample item: 'I trust GenAI to make decisions for me which I would make otherwise.'",
+   "page": 8,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Substitution-oriented GenAI collaboration",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Trusting GenAI to make decisions that would otherwise be made by the accountant",
+   "sample": "Surveyed accountants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "In 60% of firm-months, accountants used the GenAI platform.",
+   "page": 7,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Firm-months without GenAI",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Standard accounting software without GenAI features enabled",
+   "sample": "Small and mid-sized businesses",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "PostAIinFR_{f,t} is a dummy that equals one if the firm f employs GenAI at time t",
+   "page": 9,
+   "arm_id": "T4",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Firm-months with GenAI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Use of GenAI platform for accounting processes",
+   "sample": "Small and mid-sized businesses",
+   "n": 1896,
+   "n_quote": "sourced transaction-level data from 79 small and mid-sized businesses with 1,896 firm-month observations",
+   "n_page": 7,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "The quality of judgments was rated on a scale of 0–100, reflecting adherence to professional standards and the appropriateness of the level of confidence and calibration.",
+   "page": 8,
+   "outcome_id": "professional_judgement_quality",
+   "measure": "Professional Judgement Quality",
+   "unit": "0-100 scale",
+   "direction": "up",
+   "how_measured": "scenario-based instrument assessing treatment recommendation, confidence, and calibration",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Professional scepticism was assessed using a six item scale based on previous auditing studies (Hurtt, 2010).",
+   "page": 8,
+   "outcome_id": "professional_scepticism",
+   "measure": "Professional Scepticism",
+   "unit": "5-point Likert scale",
+   "direction": "up",
+   "how_measured": "six-item self-report scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The measures of decision-making quality included a four item self-report measure assessing how accurately, timely, and defensibly decisions are made with the help of GenAI.",
+   "page": 8,
+   "outcome_id": "decision_making_quality",
+   "measure": "Decision-Making Quality",
+   "unit": "Scale",
+   "direction": "up",
+   "how_measured": "four-item self-report measure",
+   "finding_type": "productivity_quality",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "level of detail and disaggregation of financial reporting that a client has in the general ledger.",
+   "page": 8,
+   "outcome_id": "general_ledger_granularity",
+   "measure": "General Ledger Granularity",
+   "unit": "number of unique accounts",
+   "direction": "up",
+   "how_measured": "archival count of unique accounts in the general ledger",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "granularity",
+   "check": "page"
+  },
+  {
+   "quote": "The delay (in days) between a transaction date and the time when it is recorded in the ledger.",
+   "page": 8,
+   "outcome_id": "reporting_timeliness",
+   "measure": "Reporting Timeliness",
+   "unit": "days",
+   "direction": "down",
+   "how_measured": "archival delay between transaction date and recording date",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Collaboration mode was operationalised by a four-item scale for each mode developed for this study",
+   "page": 8,
+   "outcome_id": "augmentation_mode",
+   "measure": "Augmentation Mode Collaboration",
+   "unit": "Scale",
+   "direction": "up",
+   "how_measured": "four-item self-report scale",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Substitution sample item: 'I trust GenAI to make decisions for me which I would make otherwise.'",
+   "page": 8,
+   "outcome_id": "substitution_mode",
+   "measure": "Substitution Mode Collaboration",
+   "unit": "Scale",
+   "direction": "neutral",
+   "how_measured": "four-item self-report scale",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "To assess automation bias, a five-item scale modified from Mosier et al. (2013) was used. Items reflected the tendency to accept AI-generated outputs without checking them",
+   "page": 8,
+   "outcome_id": "automation_bias",
+   "measure": "Automation Bias",
+   "unit": "5-point Likert scale",
+   "direction": "down",
+   "how_measured": "five-item self-report scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "8. Financial Reporting Quality",
+   "page": 11,
+   "outcome_id": "financial_reporting_quality_survey",
+   "measure": "Financial Reporting Quality (Survey Measure)",
+   "unit": "Scale",
+   "direction": "up",
+   "how_measured": "self-report scale",
+   "finding_type": "productivity_quality",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 6: Moderated Regression Analysis... GenAI Usage",
+   "page": 12,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "professional_judgement_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Table 11"
+   ],
+   "statement": "In Task_1, T1 versus C1 on professional_judgement_quality.",
+   "check": "fragments"
+  },
+  {
+   "quote": "at low automation bias, the slope is positive and significant.",
+   "page": 12,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "professional_judgement_quality",
+   "subgroup": "low automation bias",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Task_1, T1 versus C1 on professional_judgement_quality, for low automation bias.",
+   "check": "page"
+  },
+  {
+   "quote": "At high automation bias, the slope is non-significant",
+   "page": 12,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "professional_judgement_quality",
+   "subgroup": "high automation bias",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Task_1, T1 versus C1 on professional_judgement_quality, for high automation bias.",
+   "check": "page"
+  },
+  {
+   "quote": "The interaction between GenAI use and automation bias was significant and negative",
+   "page": 12,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "professional_judgement_quality",
+   "subgroup": "low automation bias vs high automation bias",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Task_1, T1 versus C1 on professional_judgement_quality, for low automation bias vs high automation bias.",
+   "check": "page"
+  },
+  {
+   "quote": "Augmentation → Decision-Making Quality",
+   "page": 13,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "decision_making_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Task_1, T2 versus C1 on decision_making_quality.",
+   "check": "page"
+  },
+  {
+   "quote": "Substitution → Decision-Making Quality",
+   "page": 13,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "decision_making_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Task_1, T3 versus C1 on decision_making_quality.",
+   "check": "page"
+  },
+  {
+   "quote": "GenAI → Scepticism",
+   "page": 14,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "professional_scepticism",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 11"
+   ],
+   "statement": "In Task_1, T1 versus C1 on professional_scepticism.",
+   "check": "page"
+  },
+  {
+   "quote": "GenAI Usage → Augmentation",
+   "page": 13,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "augmentation_mode",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Task_1, T1 versus C1 on augmentation_mode.",
+   "check": "page"
+  },
+  {
+   "quote": "GenAI Usage → Substitution",
+   "page": 13,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "substitution_mode",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Task_1, T1 versus C1 on substitution_mode.",
+   "check": "page"
+  },
+  {
+   "quote": "GenAI Adoption 0.912**",
+   "page": 11,
+   "estimand_id": "E10",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "general_ledger_granularity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Table 9",
+    "Table 10"
+   ],
+   "statement": "In Task_2, T4 versus C2 on general_ledger_granularity.",
+   "check": "page"
+  },
+  {
+   "quote": "GenAI Adoption ... −7.52***",
+   "page": 11,
+   "estimand_id": "E11",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "reporting_timeliness",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Table 9",
+    "Table 10"
+   ],
+   "statement": "In Task_2, T4 versus C2 on reporting_timeliness.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "The GenAI × Augmentation interaction was significant for general ledger granularity",
+   "page": 13,
+   "estimand_id": "E12",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "general_ledger_granularity",
+   "subgroup": "higher augmentation mode vs lower augmentation mode",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8",
+    "Figure 3"
+   ],
+   "statement": "In Task_2, T4 versus C2 on general_ledger_granularity, for higher augmentation mode vs lower augmentation mode.",
+   "check": "page"
+  },
+  {
+   "quote": "marginally significant for reporting timeliness (β = −2.14, SE = 1.21, p = .078).",
+   "page": 13,
+   "estimand_id": "E13",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "reporting_timeliness",
+   "subgroup": "higher augmentation mode vs lower augmentation mode",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Task_2, T4 versus C2 on reporting_timeliness, for higher augmentation mode vs lower augmentation mode.",
+   "check": "page"
+  },
+  {
+   "quote": "GenAI × Substitution",
+   "page": 13,
+   "estimand_id": "E14",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "general_ledger_granularity",
+   "subgroup": "higher substitution mode vs lower substitution mode",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Task_2, T4 versus C2 on general_ledger_granularity, for higher substitution mode vs lower substitution mode.",
+   "check": "page"
+  },
+  {
+   "quote": "The GenAI × Substitution interaction was non-significant for both outcomes.",
+   "page": 13,
+   "estimand_id": "E15",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "reporting_timeliness",
+   "subgroup": "higher substitution mode vs lower substitution mode",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Task_2, T4 versus C2 on reporting_timeliness, for higher substitution mode vs lower substitution mode.",
+   "check": "page"
+  },
+  {
+   "quote": "Big Four (n = 89) 1.14**",
+   "page": 15,
+   "estimand_id": "E16",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "general_ledger_granularity",
+   "subgroup": "Big Four",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Task_2, T4 versus C2 on general_ledger_granularity, for Big Four.",
+   "check": "page"
+  },
+  {
+   "quote": "Non-Big Four (n = 188) 0.62*",
+   "page": 15,
+   "estimand_id": "E17",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "general_ledger_granularity",
+   "subgroup": "Non-Big Four",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Task_2, T4 versus C2 on general_ledger_granularity, for Non-Big Four.",
+   "check": "page"
+  },
+  {
+   "quote": "Chow test F = 4.87, p = .028",
+   "page": 15,
+   "estimand_id": "E18",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "general_ledger_granularity",
+   "subgroup": "Big Four vs Non-Big Four",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Task_2, T4 versus C2 on general_ledger_granularity, for Big Four vs Non-Big Four.",
+   "check": "page"
+  },
+  {
+   "quote": "Automation Bias Moderation",
+   "page": 15,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "professional_judgement_quality",
+   "subgroup": "low automation bias vs high automation bias (Big Four)",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Task_1, T1 versus C1 on professional_judgement_quality, for low automation bias vs high automation bias (Big Four).",
+   "model_quote": "Automation Bias Moderation (β) ... -0.28*",
+   "check": "snapped"
+  },
+  {
+   "quote": "Automation Bias Moderation",
+   "page": 15,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "professional_judgement_quality",
+   "subgroup": "low automation bias vs high automation bias (Non-Big Four)",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Task_1, T1 versus C1 on professional_judgement_quality, for low automation bias vs high automation bias (Non-Big Four).",
+   "model_quote": "Automation Bias Moderation (β) ... -0.37**",
+   "check": "snapped"
+  },
+  {
+   "quote": "Experienced (≥ 10 years; n = 148) ... -0.19",
+   "page": 15,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "professional_judgement_quality",
+   "subgroup": "low automation bias vs high automation bias (Experienced)",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Task_1, T1 versus C1 on professional_judgement_quality, for low automation bias vs high automation bias (Experienced).",
+   "check": "page"
+  },
+  {
+   "quote": "Less experienced (< 10 years; n = 129) ... -0.41**",
+   "page": 15,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "professional_judgement_quality",
+   "subgroup": "low automation bias vs high automation bias (Less experienced)",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Task_1, T1 versus C1 on professional_judgement_quality, for low automation bias vs high automation bias (Less experienced).",
+   "check": "page"
+  },
+  {
+   "quote": "Chow test ... F = 5.12, p = .024",
+   "page": 15,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "professional_judgement_quality",
+   "subgroup": "low automation bias vs high automation bias (Less experienced vs Experienced)",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Task_1, T1 versus C1 on professional_judgement_quality, for low automation bias vs high automation bias (Less experienced vs Experienced).",
+   "check": "fragments"
+  },
+  {
+   "quote": "1. GenAI Usage ... .22**",
+   "page": 11,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "automation_bias",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Task_1, T1 versus C1 on automation_bias.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "8. Financial Reporting Quality ... .34**",
+   "page": 11,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "financial_reporting_quality_survey",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Task_1, T1 versus C1 on financial_reporting_quality_survey.",
+   "check": "elsewhere"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_1_1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Primary estimate of the total effect presented in the mediation analysis table.",
+   "source": {
+    "exhibit": "Table 11",
+    "panel": null,
+    "column": "β",
+    "row": "Total effect (GenAI → PJQ)",
+    "page": 14
+   },
+   "specification": "Total effect in mediation analysis",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 277,
+   "effect_reported": "0.21*",
+   "effect_value": 0.21,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": 0.09,
+   "ci_low": 0.03,
+   "ci_high": 0.39,
+   "p_value": 0.02,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.21*",
+   "se_cell_as_printed": "0.09",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "use_intensity",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Total effect (GenAI → PJQ) | 0.21* | 0.09 | [0.03, 0.39] | .020",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_1_2",
+   "estimand_id": "E1",
+   "role": "supporting",
+   "why_role": "Direct effect controlling for the mediator, presented alongside the total effect.",
+   "source": {
+    "exhibit": "Table 11",
+    "panel": null,
+    "column": "β",
+    "row": "Direct effect (GenAI → PJQ)",
+    "page": 14
+   },
+   "specification": "Direct effect controlling for mediator",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 277,
+   "effect_reported": "0.13*",
+   "effect_value": 0.13,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": 0.06,
+   "ci_low": 0.01,
+   "ci_high": 0.25,
+   "p_value": 0.038,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.13*",
+   "se_cell_as_printed": "0.06",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "use_intensity",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Direct effect (GenAI → PJQ) | 0.13* | 0.06 | [0.01, 0.25] | .038",
+   "page": 14,
+   "text_quote": "The direct effect remained significant (β = 0.13, p = .038), indicating partial mediation.",
+   "text_page": 14,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_1_3",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Regression coefficient from the moderated regression model.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "β",
+    "row": "GenAI Usage",
+    "page": 12
+   },
+   "specification": "Moderated regression main effect (with covariates)",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 277,
+   "effect_reported": "0.21*",
+   "effect_value": 0.21,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": 0.09,
+   "ci_low": 0.03,
+   "ci_high": 0.39,
+   "p_value": 0.02,
+   "p_reported": null,
+   "statistic": "2.33",
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.21*",
+   "se_cell_as_printed": "0.09",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "use_intensity",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "GenAI Usage | 0.21* | 0.09 | 2.33 | .020 | [0.03, 0.39]",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_2_1",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "The only estimate reported for this subgroup.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 12
+   },
+   "specification": "Simple slopes analysis at -1 SD of automation bias",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.28",
+   "effect_value": 0.28,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.017,
+   "p_reported": null,
+   "statistic": "2.41",
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "use_intensity",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Simple slopes analysis (Figure 2) indicated that at low automation bias (−1 SD), GenAI use was positively associated with judgement quality (β = 0.28, t = 2.41, p = .017).",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_3_1",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "The only estimate reported for this subgroup.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 12
+   },
+   "specification": "Simple slopes analysis at +1 SD of automation bias",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "−0.06",
+   "effect_value": -0.06,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.419,
+   "p_reported": null,
+   "statistic": "−0.81",
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "use_intensity",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "At high automation bias (+1 SD), the association was non-significant (β = −0.06, t = −0.81, p = .419).",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_4_1",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Primary estimate of the interaction effect in the regression table.",
+   "source": {
+    "exhibit": "Table 6",
+    "panel": null,
+    "column": "β",
+    "row": "GenAI × Automation Bias",
+    "page": 12
+   },
+   "specification": "OLS moderated regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 277,
+   "effect_reported": "−0.34**",
+   "effect_value": -0.34,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": 0.11,
+   "ci_low": -0.56,
+   "ci_high": -0.12,
+   "p_value": 0.002,
+   "p_reported": null,
+   "statistic": "−3.09",
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "−0.34**",
+   "se_cell_as_printed": "0.11",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "GenAI × Automation Bias | −0.34** | 0.11 | −3.09 | .002 | [−0.56, −0.12]",
+   "page": 12,
+   "text_quote": "The interaction between GenAI use and automation bias was significant and negative (β = −0.34, SE = 0.11, p < .01, ΔR² = .07, f² = 0.12).",
+   "text_page": 12,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_5_1",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Primary estimate of the structural path in the SEM model.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "β",
+    "row": "Augmentation → Decision-Making Quality",
+    "page": 13
+   },
+   "specification": "Structural Equation Modelling (SEM) path",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 277,
+   "effect_reported": "0.41***",
+   "effect_value": 0.41,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": 0.09,
+   "ci_low": 0.23,
+   "ci_high": 0.59,
+   "p_value": null,
+   "p_reported": "< .001",
+   "statistic": "4.56",
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.41***",
+   "se_cell_as_printed": "0.09",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "use_intensity",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Augmentation → Decision-Making Quality | 0.41*** | 0.09 | 4.56 | < .001 | [0.23, 0.59]",
+   "page": 13,
+   "text_quote": "Augmentation-oriented collaboration was positively associated with decision-making quality (β = 0.41, SE = 0.09, p < .001, 95% CI [0.23, 0.59]).",
+   "text_page": 13,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_6_1",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Primary estimate of the structural path in the SEM model.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "β",
+    "row": "Substitution → Decision-Making Quality",
+    "page": 13
+   },
+   "specification": "Structural Equation Modelling (SEM) path",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 277,
+   "effect_reported": "0.07",
+   "effect_value": 0.07,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": 0.1,
+   "ci_low": -0.13,
+   "ci_high": 0.27,
+   "p_value": 0.484,
+   "p_reported": null,
+   "statistic": "0.70",
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.07",
+   "se_cell_as_printed": "0.10",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "use_intensity",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Substitution → Decision-Making Quality | 0.07 | 0.10 | 0.70 | .484 | [−0.13, 0.27]",
+   "page": 13,
+   "text_quote": "Substitution-oriented collaboration showed no significant association (β = 0.07, SE = 0.10, p = .484, 95% CI [−0.13, 0.27]).",
+   "text_page": 13,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_7_1",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Primary estimate of the path to the mediator.",
+   "source": {
+    "exhibit": "Table 11",
+    "panel": null,
+    "column": "β",
+    "row": "GenAI → Scepticism",
+    "page": 14
+   },
+   "specification": "Direct path in mediation analysis",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 277,
+   "effect_reported": "0.24**",
+   "effect_value": 0.24,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": 0.08,
+   "ci_low": 0.08,
+   "ci_high": 0.4,
+   "p_value": 0.003,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.24**",
+   "se_cell_as_printed": "0.08",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "use_intensity",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "GenAI → Scepticism | 0.24** | 0.08 | [0.08, 0.40] | .003",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_8_1",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Primary estimate of the structural path in the SEM model.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "β",
+    "row": "GenAI Usage → Augmentation",
+    "page": 13
+   },
+   "specification": "Structural Equation Modelling (SEM) path",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 277,
+   "effect_reported": "0.45***",
+   "effect_value": 0.45,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": 0.08,
+   "ci_low": 0.29,
+   "ci_high": 0.61,
+   "p_value": null,
+   "p_reported": "< .001",
+   "statistic": "5.63",
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.45***",
+   "se_cell_as_printed": "0.08",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "use_intensity",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "GenAI Usage → Augmentation | 0.45*** | 0.08 | 5.63 | < .001 | [0.29, 0.61]",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_9_1",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Primary estimate of the structural path in the SEM model.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "β",
+    "row": "GenAI Usage → Substitution",
+    "page": 13
+   },
+   "specification": "Structural Equation Modelling (SEM) path",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 277,
+   "effect_reported": "0.31**",
+   "effect_value": 0.31,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": 0.1,
+   "ci_low": 0.11,
+   "ci_high": 0.51,
+   "p_value": 0.002,
+   "p_reported": null,
+   "statistic": "3.10",
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.31**",
+   "se_cell_as_printed": "0.10",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "use_intensity",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "GenAI Usage → Substitution | 0.31** | 0.10 | 3.10 | .002 | [0.11, 0.51]",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_10_1",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "Baseline OLS fixed-effects model in the main results table.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "β",
+    "row": "GenAI Adoption",
+    "page": 11
+   },
+   "specification": "OLS with firm and time fixed effects",
+   "n_ref": null,
+   "mean_ref": 7.4,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1896,
+   "effect_reported": "0.912**",
+   "effect_value": 0.912,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": 0.287,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": "firm level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.912**",
+   "se_cell_as_printed": "0.287",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "relative to the sample mean of 7.4 accounts",
+   "mean_ref_page": 11,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "GenAI Adoption | 0.912** | 0.287",
+   "page": 11,
+   "text_quote": "GenAI adoption was associated with an increase of approximately 0.9 additional unique accounts per firm-month (β = 0.912, SE = 0.287, p < .01), representing a 12% increase relative to the sample mean of 7.4 accounts (Cohen's f² = 0.18, medium effect).",
+   "text_page": 11,
+   "check": "page",
+   "text_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_10_2",
+   "estimand_id": "E10",
+   "role": "robustness",
+   "why_role": "Propensity score matching alternative estimator.",
+   "source": {
+    "exhibit": "Table 9",
+    "panel": null,
+    "column": "ATT",
+    "row": "General Ledger Granularity",
+    "page": 14
+   },
+   "specification": "Propensity score matching (nearest-neighbour with caliper)",
+   "n_ref": null,
+   "mean_ref": 7.4,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.84**",
+   "effect_value": 0.84,
+   "effect_type": "mean_difference",
+   "effect_units": "outcome_units",
+   "se": 0.31,
+   "ci_low": 0.23,
+   "ci_high": 1.45,
+   "p_value": 0.007,
+   "p_reported": null,
+   "statistic": "2.71",
+   "cluster_level": null,
+   "estimand_type": "tot",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.84**",
+   "se_cell_as_printed": "0.31",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "relative to the sample mean of 7.4 accounts",
+   "mean_ref_page": 11,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "General Ledger Granularity | 0.84** | 0.31 | 2.71 | .007 | [0.23, 1.45]",
+   "page": 14,
+   "text_quote": "After matching, GenAI adopters showed significantly higher general ledger granularity (ATT = 0.84, SE = 0.31, t = 2.71, p = .007)...",
+   "text_page": 14,
+   "check": "page",
+   "text_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_10_3",
+   "estimand_id": "E10",
+   "role": "robustness",
+   "why_role": "Instrumental variable (2SLS) alternative estimator.",
+   "source": {
+    "exhibit": "Table 10",
+    "panel": null,
+    "column": "Β",
+    "row": "GenAI Adoption (instrumented)",
+    "page": 14
+   },
+   "specification": "2SLS instrumental variable regression",
+   "n_ref": null,
+   "mean_ref": 7.4,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1896,
+   "effect_reported": "1.24**",
+   "effect_value": 1.24,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": 0.41,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "tot",
+   "effect_type_proposed": null,
+   "cell_as_printed": "1.24**",
+   "se_cell_as_printed": "0.41",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "relative to the sample mean of 7.4 accounts",
+   "mean_ref_page": 11,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "GenAI Adoption (instrumented) | 1.24** | 0.41",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_11_1",
+   "estimand_id": "E11",
+   "role": "main",
+   "why_role": "Baseline OLS fixed-effects model in the main results table.",
+   "source": {
+    "exhibit": "Table 5",
+    "panel": null,
+    "column": "Β",
+    "row": "GenAI Adoption",
+    "page": 11
+   },
+   "specification": "OLS with firm and time fixed effects",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1896,
+   "effect_reported": "−7.52***",
+   "effect_value": -7.52,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": 2.14,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "***",
+   "statistic": null,
+   "cluster_level": "firm level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "−7.52***",
+   "se_cell_as_printed": "2.14",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "GenAI Adoption | −7.52*** | 2.14",
+   "page": 11,
+   "text_quote": "Reporting timeliness improved by 7.5 days (β = −7.52, SE = 2.14, p < .001, f² = 0.22).",
+   "text_page": 11,
+   "check": "table_cells",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_11_2",
+   "estimand_id": "E11",
+   "role": "robustness",
+   "why_role": "Propensity score matching alternative estimator.",
+   "source": {
+    "exhibit": "Table 9",
+    "panel": null,
+    "column": "ATT",
+    "row": "Reporting Timeliness",
+    "page": 14
+   },
+   "specification": "Propensity score matching (nearest-neighbour with caliper)",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "−6.87**",
+   "effect_value": -6.87,
+   "effect_type": "mean_difference",
+   "effect_units": "outcome_units",
+   "se": 2.31,
+   "ci_low": -11.4,
+   "ci_high": -2.34,
+   "p_value": 0.003,
+   "p_reported": null,
+   "statistic": "−2.97",
+   "cluster_level": null,
+   "estimand_type": "tot",
+   "effect_type_proposed": null,
+   "cell_as_printed": "−6.87**",
+   "se_cell_as_printed": "2.31",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Reporting Timeliness | −6.87** | 2.31 | −2.97 | .003 | [−11.40, −2.34]",
+   "page": 14,
+   "text_quote": "...and shorter reporting timeliness (ATT = −6.87, SE = 2.31, t = −2.97, p = .003).",
+   "text_page": 14,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_11_3",
+   "estimand_id": "E11",
+   "role": "robustness",
+   "why_role": "Instrumental variable (2SLS) alternative estimator.",
+   "source": {
+    "exhibit": "Table 10",
+    "panel": null,
+    "column": "β",
+    "row": "GenAI Adoption (instrumented)",
+    "page": 14
+   },
+   "specification": "2SLS instrumental variable regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1896,
+   "effect_reported": "−8.91**",
+   "effect_value": -8.91,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": 3.02,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "tot",
+   "effect_type_proposed": null,
+   "cell_as_printed": "−8.91**",
+   "se_cell_as_printed": "3.02",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "GenAI Adoption (instrumented) | −8.91** | 3.02",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page"
+  },
+  {
+   "estimate_id": "est_12_1",
+   "estimand_id": "E12",
+   "role": "main",
+   "why_role": "Main estimate of the interaction between GenAI use and augmentation mode.",
+   "source": {
+    "exhibit": "Table 8",
+    "panel": null,
+    "column": "Β",
+    "row": "GenAI × Augmentation",
+    "page": 13
+   },
+   "specification": "OLS with fixed effects and interaction terms",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1896,
+   "effect_reported": "0.29**",
+   "effect_value": 0.29,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": 0.11,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": "firm level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.29**",
+   "se_cell_as_printed": "0.11",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "GenAI × Augmentation | 0.29** | 0.11",
+   "page": 13,
+   "text_quote": "The GenAI × Augmentation interaction was significant for general ledger granularity (β = 0.29, SE = 0.11, p < .01)...",
+   "text_page": 13,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_13_1",
+   "estimand_id": "E13",
+   "role": "main",
+   "why_role": "Main estimate of the interaction between GenAI use and augmentation mode.",
+   "source": {
+    "exhibit": "Table 8",
+    "panel": null,
+    "column": "β",
+    "row": "GenAI × Augmentation",
+    "page": 13
+   },
+   "specification": "OLS with fixed effects and interaction terms",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1896,
+   "effect_reported": "−2.14†",
+   "effect_value": -2.14,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": 1.21,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "†",
+   "statistic": null,
+   "cluster_level": "firm level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "−2.14†",
+   "se_cell_as_printed": "1.21",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "GenAI × Augmentation",
+   "page": 13,
+   "text_quote": "...and marginally significant for reporting timeliness (β = −2.14, SE = 1.21, p = .078).",
+   "text_page": 13,
+   "model_quote": "GenAI × Augmentation | −2.14† | 1.21",
+   "check": "snapped",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_14_1",
+   "estimand_id": "E14",
+   "role": "main",
+   "why_role": "Main estimate of the interaction between GenAI use and substitution mode.",
+   "source": {
+    "exhibit": "Table 8",
+    "panel": null,
+    "column": "Β",
+    "row": "GenAI × Substitution",
+    "page": 13
+   },
+   "specification": "OLS with fixed effects and interaction terms",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1896,
+   "effect_reported": "0.04",
+   "effect_value": 0.04,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": 0.09,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "firm level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.04",
+   "se_cell_as_printed": "0.09",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "GenAI × Substitution | 0.04 | 0.09",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_15_1",
+   "estimand_id": "E15",
+   "role": "main",
+   "why_role": "Main estimate of the interaction between GenAI use and substitution mode.",
+   "source": {
+    "exhibit": "Table 8",
+    "panel": null,
+    "column": "β",
+    "row": "GenAI × Substitution",
+    "page": 13
+   },
+   "specification": "OLS with fixed effects and interaction terms",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 1896,
+   "effect_reported": "0.87",
+   "effect_value": 0.87,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": 0.92,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "firm level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.87",
+   "se_cell_as_printed": "0.92",
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "GenAI × Substitution 0.04 0.09 0.87 0.92",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "model_quote": "GenAI × Substitution | 0.87 | 0.92",
+   "check": "snapped"
+  },
+  {
+   "estimate_id": "est_16_1",
+   "estimand_id": "E16",
+   "role": "main",
+   "why_role": "Main estimate for the Big Four subgroup.",
+   "source": {
+    "exhibit": "Table 12",
+    "panel": null,
+    "column": "General Ledger Granularity (β)",
+    "row": "Big Four (n = 89)",
+    "page": 15
+   },
+   "specification": "Subgroup analysis",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 89,
+   "effect_reported": "1.14**",
+   "effect_value": 1.14,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "1.14**",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Big Four (n = 89) | 1.14** | −0.28*",
+   "page": 15,
+   "text_quote": "The positive association between GenAI adoption and reporting quality was stronger for Big Four firms (β = 1.14)...",
+   "text_page": 15,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_17_1",
+   "estimand_id": "E17",
+   "role": "main",
+   "why_role": "Main estimate for the Non-Big Four subgroup.",
+   "source": {
+    "exhibit": "Table 12",
+    "panel": null,
+    "column": "General Ledger Granularity (β)",
+    "row": "Non-Big Four (n = 188)",
+    "page": 15
+   },
+   "specification": "Subgroup analysis",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 188,
+   "effect_reported": "0.62*",
+   "effect_value": 0.62,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.62*",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Non-Big Four (n = 188) | 0.62* | −0.37**",
+   "page": 15,
+   "text_quote": "...than for non-Big Four firms (β = 0.62; Chow test F = 4.87, p = .028).",
+   "text_page": 15,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_18_1",
+   "estimand_id": "E18",
+   "role": "main",
+   "why_role": "Formal test of difference between subgroups.",
+   "source": {
+    "exhibit": "Table 12",
+    "panel": null,
+    "column": "General Ledger Granularity (β)",
+    "row": "Chow test F = 4.87, p = .028",
+    "page": 15
+   },
+   "specification": "Chow test for difference in coefficients",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.028,
+   "p_reported": null,
+   "statistic": "4.87",
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Chow test F = 4.87, p = .028",
+   "page": 15,
+   "text_quote": "The positive association between GenAI adoption and reporting quality was stronger for Big Four firms (β = 1.14) than for non-Big Four firms (β = 0.62; Chow test F = 4.87, p = .028).",
+   "text_page": 15,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_19_1",
+   "estimand_id": "E19",
+   "role": "main",
+   "why_role": "Main estimate of the interaction effect for the Big Four subgroup.",
+   "source": {
+    "exhibit": "Table 12",
+    "panel": null,
+    "column": "Automation Bias Moderation (β)",
+    "row": "Big Four (n = 89)",
+    "page": 15
+   },
+   "specification": "Subgroup analysis of the interaction term",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 89,
+   "effect_reported": "−0.28*",
+   "effect_value": -0.28,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "−0.28*",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Big Four (n = 89) | 1.14** | −0.28*",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_20_1",
+   "estimand_id": "E20",
+   "role": "main",
+   "why_role": "Main estimate of the interaction effect for the Non-Big Four subgroup.",
+   "source": {
+    "exhibit": "Table 12",
+    "panel": null,
+    "column": "Automation Bias Moderation (β)",
+    "row": "Non-Big Four (n = 188)",
+    "page": 15
+   },
+   "specification": "Subgroup analysis of the interaction term",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 188,
+   "effect_reported": "−0.37**",
+   "effect_value": -0.37,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "−0.37**",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Non-Big Four (n = 188) | 0.62* | −0.37**",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_21_1",
+   "estimand_id": "E21",
+   "role": "main",
+   "why_role": "Main estimate of the interaction effect for the Experienced subgroup.",
+   "source": {
+    "exhibit": "Table 12",
+    "panel": null,
+    "column": "Automation Bias Moderation (β)",
+    "row": "Experienced (≥ 10 years; n = 148)",
+    "page": 15
+   },
+   "specification": "Subgroup analysis of the interaction term",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 148,
+   "effect_reported": "−0.19",
+   "effect_value": -0.19,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "−0.19",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Experienced (≥ 10 years; n = 148) | — | −0.19",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_22_1",
+   "estimand_id": "E22",
+   "role": "main",
+   "why_role": "Main estimate of the interaction effect for the Less experienced subgroup.",
+   "source": {
+    "exhibit": "Table 12",
+    "panel": null,
+    "column": "Automation Bias Moderation (β)",
+    "row": "Less experienced (< 10 years; n = 129)",
+    "page": 15
+   },
+   "specification": "Subgroup analysis of the interaction term",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 129,
+   "effect_reported": "−0.41**",
+   "effect_value": -0.41,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "−0.41**",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Less experienced (< 10 years; n = 129) | — | −0.41**",
+   "page": 15,
+   "text_quote": "The negative moderation by automation bias was stronger for less experienced professionals (< 10 years; β = −0.41)...",
+   "text_page": 15,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_23_1",
+   "estimand_id": "E23",
+   "role": "main",
+   "why_role": "Formal test of difference between subgroups.",
+   "source": {
+    "exhibit": "Table 12",
+    "panel": null,
+    "column": "Automation Bias Moderation (β)",
+    "row": "Chow test",
+    "page": 15
+   },
+   "specification": "Chow test for difference in interaction coefficients",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.024,
+   "p_reported": null,
+   "statistic": "5.12",
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Chow test | — | F = 5.12, p = .024",
+   "page": 15,
+   "text_quote": "The negative moderation by automation bias was stronger for less experienced professionals (< 10 years; β = −0.41) than for experienced professionals (β = −0.19; Chow test F = 5.12, p = .024).",
+   "text_page": 15,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_24_1",
+   "estimand_id": "E24",
+   "role": "main",
+   "why_role": "Only estimate of the simple bivariate correlation.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "1",
+    "row": "2. Automation Bias",
+    "page": 11
+   },
+   "specification": "Pearson correlation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 277,
+   "effect_reported": ".22**",
+   "effect_value": 0.22,
+   "effect_type": "other",
+   "effect_units": "correlation",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": "correlation",
+   "cell_as_printed": ".22**",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "use_intensity",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "2. Automation Bias | 2.87 | 0.94 | .22** | .76",
+   "page": 11,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_25_1",
+   "estimand_id": "E25",
+   "role": "main",
+   "why_role": "Only estimate of the simple bivariate correlation.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "1",
+    "row": "8. Financial Reporting Quality",
+    "page": 11
+   },
+   "specification": "Pearson correlation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 277,
+   "effect_reported": ".34**",
+   "effect_value": 0.34,
+   "effect_type": "other",
+   "effect_units": "correlation",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "**",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": "correlation",
+   "cell_as_printed": ".34**",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "use_intensity",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "8. Financial Reporting Quality | 4.12 | 0.71 | .34**",
+   "page": 11,
+   "text_quote": "GenAI usage was positively correlated with financial reporting quality (r = .34, p < .01)...",
+   "text_page": 11,
+   "check": "page",
+   "text_check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C"
+    ],
+    [
+     "T3",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "professional_judgement_quality",
+    "decision_making_quality",
+    "financial_reporting_quality_survey"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E25"
+   ],
+   "estimates": [
+    "est_1_1",
+    "est_1_2",
+    "est_1_3",
+    "est_2_1",
+    "est_3_1",
+    "est_4_1",
+    "est_5_1",
+    "est_6_1",
+    "est_19_1",
+    "est_20_1",
+    "est_21_1",
+    "est_22_1",
+    "est_23_1",
+    "est_25_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "A final sample for the survey consisted of 277 respondents, which comprised 268 external accountants and nine internal accountants, after excluding incomplete responses and failing attenti on checks; n = 21; nine respondents failed attention checks.",
+    "level_page": 7,
+    "level_check": "page",
+    "study_unit_of_analysis": "other",
+    "measured_on": [
+     "output",
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "association",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Lower GenAI usage",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "professional accountants with recognised qualifications (CPA, ACA, ACCA, CIMA)",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Higher GenAI usage",
+      "is_reference": false,
+      "ai_model": "ChatGPT, Gemini, Claude",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "observed_usage",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "professional accountants with recognised qualifications (CPA, ACA, ACCA, CIMA)",
+      "n_arm": 277
+     },
+     {
+      "arm_id": "T2",
+      "label": "Augmentation-oriented GenAI collaboration",
+      "is_reference": false,
+      "ai_model": "ChatGPT, Gemini, Claude",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "observed_usage",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "professional accountants with recognised qualifications (CPA, ACA, ACCA, CIMA)",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T3",
+      "label": "Substitution-oriented GenAI collaboration",
+      "is_reference": false,
+      "ai_model": "ChatGPT, Gemini, Claude",
+      "ai_role": "ai_advice",
+      "is_agentic": false,
+      "ai_measure": "observed_usage",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "professional accountants with recognised qualifications (CPA, ACA, ACCA, CIMA)",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "professional_scepticism",
+    "automation_bias"
+   ],
+   "estimands": [
+    "E7",
+    "E24"
+   ],
+   "estimates": [
+    "est_7_1",
+    "est_24_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "A final sample for the survey consisted of 277 respondents, which comprised 268 external accountants and nine internal accountants, after excluding incomplete responses and failing attenti on checks; n = 21; nine respondents failed attention checks.",
+    "level_page": 7,
+    "level_check": "page",
+    "study_unit_of_analysis": "other",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "association"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Lower GenAI usage",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "professional accountants with recognised qualifications (CPA, ACA, ACCA, CIMA)",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Higher GenAI usage",
+      "is_reference": false,
+      "ai_model": "ChatGPT, Gemini, Claude",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "observed_usage",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "professional accountants with recognised qualifications (CPA, ACA, ACCA, CIMA)",
+      "n_arm": 277
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T1",
+   "category": "adoption_usage",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "augmentation_mode",
+    "substitution_mode"
+   ],
+   "estimands": [
+    "E8",
+    "E9"
+   ],
+   "estimates": [
+    "est_8_1",
+    "est_9_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "A final sample for the survey consisted of 277 respondents, which comprised 268 external accountants and nine internal accountants, after excluding incomplete responses and failing attenti on checks; n = 21; nine respondents failed attention checks.",
+    "level_page": 7,
+    "level_check": "page",
+    "study_unit_of_analysis": "other",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "association"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Lower GenAI usage",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "professional accountants with recognised qualifications (CPA, ACA, ACCA, CIMA)",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Higher GenAI usage",
+      "is_reference": false,
+      "ai_model": "ChatGPT, Gemini, Claude",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "observed_usage",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "professional accountants with recognised qualifications (CPA, ACA, ACCA, CIMA)",
+      "n_arm": 277
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T2",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T4",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "general_ledger_granularity"
+   ],
+   "estimands": [
+    "E10",
+    "E12",
+    "E14",
+    "E16",
+    "E17",
+    "E18"
+   ],
+   "estimates": [
+    "est_10_1",
+    "est_10_2",
+    "est_10_3",
+    "est_12_1",
+    "est_14_1",
+    "est_16_1",
+    "est_17_1",
+    "est_18_1"
+   ],
+   "attributes": {
+    "level": "firm",
+    "unit_size": null,
+    "level_quote": "We partnered with a technology firm wit h AI-powered accounting software and sourced transaction-level data from 79 small and mid -sized businesses with 1,896 firm -month observations for the field-level analysis.",
+    "level_page": 7,
+    "level_check": "page",
+    "study_unit_of_analysis": "other",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [
+     "firm level"
+    ],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Firm-months without GenAI",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "small and mid-sized businesses",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T4",
+      "label": "Firm-months with GenAI",
+      "is_reference": false,
+      "ai_model": "GenAI platform",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "observed_usage",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "small and mid-sized businesses",
+      "n_arm": 1896
+     }
+    ]
+   }
+  },
+  {
+   "id": "U5",
+   "task": "T2",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T4",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "reporting_timeliness"
+   ],
+   "estimands": [
+    "E11",
+    "E13",
+    "E15"
+   ],
+   "estimates": [
+    "est_11_1",
+    "est_11_2",
+    "est_11_3",
+    "est_13_1",
+    "est_15_1"
+   ],
+   "attributes": {
+    "level": "firm",
+    "unit_size": null,
+    "level_quote": "We partnered with a technology firm wit h AI-powered accounting software and sourced transaction-level data from 79 small and mid -sized businesses with 1,896 firm -month observations for the field-level analysis.",
+    "level_page": 7,
+    "level_check": "page",
+    "study_unit_of_analysis": "other",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [
+     "firm level"
+    ],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Firm-months without GenAI",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "small and mid-sized businesses",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T4",
+      "label": "Firm-months with GenAI",
+      "is_reference": false,
+      "ai_model": "GenAI platform",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "observed_usage",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "small and mid-sized businesses",
+      "n_arm": 1896
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P29",
+    "page": 6,
+    "text": "The independent variables are GenAI usage, augmentation mode and substitution mode. Autom ation bias moderates the GenAI –judgement relationship. Professional scepticism mediates the relationship between GenAI usage and professional judgement quality. The dependent variables are: Professional judgement quality, decision -making quality, and finan cial reporting quality. Research Methodology Research Design The study utilizes a quantitative cross -sectional survey design, with the data supplemented by archival information from the firms on GenAI usage and reported outcomes. Triangulation of self -reported survey data and objective behavioural data helps to increase the validity of conclusions as a multi -source design (Podsakoff et al., 2003).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P30",
+    "page": 7,
+    "text": "42 Figure 1: Conceptual Model of Human–AI Collaboration in Accounting Note. Solid lines represent hypothesised direct effects. The dashed line represents the moderating effect. H2 predicts a negative interaction; H4 predicts a positive interaction for augmentation mode. Sample and Data Collection Survey Sample. Target population: Professional accountants with recog nised qualifications (CPA, ACA, ACCA, CIMA) who are working in Public Practice, industry or government. The sampling frame for the UK was from directories of membership of the professional bodies. A total of 1,240 invitations were distributed via professio nal networks and online research panels (Prolific and Connect) between March and June 2025.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 102
+   },
+   {
+    "chunk": "P33",
+    "page": 7,
+    "text": "The number of subjects in our achieved sample (N = 277) is more than sufficient to achieve a 95% power to detect medium effects a nd an 80% power to de tect small-to-medium effects (f² = 0.08). Measures GenAI Usage. The accounts of GenAi usage were measured on the weekly level at the accountant scale, based on six items adapted from previous research on technology adoption (Venkatesh et al., 2003). The items that were captured were related to frequency of use, number of ways they were used in accounting",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 89
+   },
+   {
+    "chunk": "P34",
+    "page": 8,
+    "text": "43 tasks, and the level of integration into workflow. Reponses were taken on a scale of 1 to 5 (1 = never to 5 = daily). The scale had a high internal consistency (Cronbach's α = .89). Sample item: \"How often do you use generative AI tools (such as ChatGPT, Gemini, Claude) for accounting-related tasks? Automation Bias. To assess automation bias, a five -item scale modified from Mosier et al. (2013) was used. Items reflected the tendency to accept AI -generated outputs without checking them, to decrease self monitoring while working with AI, and to have a higher level of confidence in AI recommendations.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 104
+   },
+   {
+    "chunk": "P35",
+    "page": 8,
+    "text": "Answers were taken on a 5 -point Likert s cale (1 strongly disagree and 5 strongly agree). Acceptable reliability (α = .82). Sample item: \"If I am given a recommendation by an AI tool, I usually follow it before checking the calculations on my own. Collaboration Mode (Augmentation vs. Substitution). Collaboration mode was operationalised by a fouritem scale for each mode developed for this study and validated by confirmatory factor analysis with a CFI of .96 and RMSEA of .05. Alternative response: \"I use GenAI to create alternative ideas, then ass ess them in light of my professional judgment.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 99
+   },
+   {
+    "chunk": "P36",
+    "page": 8,
+    "text": "Substitution sample item: \"I trust GenAI to make decisions for me which I would make otherwise. Professional Judgement Quality. A scenario-based instrument adapted from Nokhal (2025) was used to assess the qua lity of professional judgement. The participants were presented with three accounting scenarios involving judgment under uncertainty: the revenue recognition, the impairment assessment, and the lease classification problem and they were asked to recommend a treatment and to report their level of confidence in the recommendation. The quality of judgments was rated on a scale of 0 –100, reflecting adherence to professional standards and the appropriateness of the level of confidence and calibration.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 104
+   },
+   {
+    "chunk": "P37",
+    "page": 8,
+    "text": "Interrater reliability was excellent (ICC = .87). Professional Scepticism (Mediator). Professional scepticism was assessed using a six item scale based on previous auditing studies (Hurtt, 2010). Items were provided on a 5 -point Likert scale. The reliability was fair (α = .84). Decision-Making Quality. The measures of decision -making quality included a four item self -report measure assessing how accurately, timely, and defensibly decisions are made with the help of GenAI. Acceptable reliability (α = .81). Financial R eporting Quality. The firm -month frequency was used to compute two objective financial reporting quality proxies based on archival data.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 98
+   }
+  ],
+  "T2": [
+   {
+    "chunk": "P29",
+    "page": 6,
+    "text": "The independent variables are GenAI usage, augmentation mode and substitution mode. Autom ation bias moderates the GenAI –judgement relationship. Professional scepticism mediates the relationship between GenAI usage and professional judgement quality. The dependent variables are: Professional judgement quality, decision -making quality, and finan cial reporting quality. Research Methodology Research Design The study utilizes a quantitative cross -sectional survey design, with the data supplemented by archival information from the firms on GenAI usage and reported outcomes. Triangulation of self -reported survey data and objective behavioural data helps to increase the validity of conclusions as a multi -source design (Podsakoff et al., 2003).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P31",
+    "page": 7,
+    "text": "Of these, 312 responses were received, resulting in a 25.2% response rate. A final sample for the survey consisted of 277 respondents, which comprised 268 external accountants and nine internal accountants, after excluding incomplete responses and failing attenti on checks; n = 21; nine respondents failed attention checks. Participants received £15 compensation. Archival Sample. We partnered with a technology firm wit h AI-powered accounting software and sourced transaction-level data from 79 small and mid -sized businesses with 1,896 firm -month observations for the field-level analysis. Information technology, financials and industrials were the largest sectors, with th e median firm having 10 employees.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 102
+   },
+   {
+    "chunk": "P32",
+    "page": 7,
+    "text": "In 60% of firm-months, accountants used the GenAI platform. Non-Response Bias. Independent-samples t-tests (Armstrong & Overton, 1977) were used to compare early respondents (first quartile) with late respondents (fourth quartile) with regard to all study variables. There was no significant difference between any of the groups (p > .10 for all comparisons) indicating that there is no reason to believe non-response bias is an issue. Power Analysis. With a priori power analy sis performed using GPower 3.1 (Faul et al., 2009), a minimum sample size of 146 respondent s was found to achieve 80% power at α = .05 for a regression model with seven predictors for a medium effect size (f² = 0.15).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 114
+   },
+   {
+    "chunk": "P37",
+    "page": 8,
+    "text": "Interrater reliability was excellent (ICC = .87). Professional Scepticism (Mediator). Professional scepticism was assessed using a six item scale based on previous auditing studies (Hurtt, 2010). Items were provided on a 5 -point Likert scale. The reliability was fair (α = .84). Decision-Making Quality. The measures of decision -making quality included a four item self -report measure assessing how accurately, timely, and defensibly decisions are made with the help of GenAI. Acceptable reliability (α = .81). Financial R eporting Quality. The firm -month frequency was used to compute two objective financial reporting quality proxies based on archival data.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P38",
+    "page": 8,
+    "text": "Granularity of general ledger: level of detail and disaggregation of financial reporting that a client has in the general ledger. Reported timeliness: The delay (in days) between a transaction date and the time when it is recorded in the ledger. Control Variables. Respondent age in years, gender (0 = Male, 1 = Female), professional experience (Years), Firm size (1 = Sole p ractitioner, 2 = Small, 3 = Mid tier, 4 = Big Four), Industry sector (Categorical) and Prior AI exposure (1 = none to 4 = advanced) were all controlled for.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 92
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": false,
+  "pointers": []
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   42,
+   67
+  ],
+  "text": "Even though generative artificial intelligence (GenAI) is increasingly impacting accounting practice, evidence on its impact on accounting  professional judgme nt, decision making and financial reporting quality is  sparse and unevenly distributed. The study uses a quantitative cross sectional  survey design with archival information at the firm level to understand the  effects of human -AI collaboration using GenAI on these fundamental  professional outcomes. In the context of Human –AI Teaming Theory,  Cognitive Load Theory, and Task –Technology Fit, we test four hypotheses on  a sample of 277 professional accountants and 1,896 firm -month observations  from 79 small and m id-sized firms using ordinary least squares regression,  moderated regression and structural equation modelling. Findings show that  using GenAI can significantly impact financial reporting quality, with a 12%  increase in granularity of the general ledger (β = 0.912, ―p‖ <.01) and a 7.5-day  decrease in close time for monthly financial reports (β = −7.52, ―p‖ <.001).  However, the relationship between the quality of professional judgement and  GenAI use is negatively moderated by automation bias (β = −0.34, ―p‖ < .01),  meaning that the higher the automation bias, the lower the professional  scepticism. In addition, the positive correlation between augmentation -oriented  collaboration and decision -making quality (β = 0.41, < .001) and the lack of  correlation between  the substitution -oriented collaboration and decision making quality (β = 0.07, ―p‖ = .484). The main findings are substantiated with  robustness checks based on propensity score matching and instrumental  variable estimation. The results indicate that the u se of GenAI in accounting  depends on the way humans and AI work together and on the human practice  of professional scepticism. Accounting implications are considered, along with  education and regulatory implications. "
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Even though generative artificial intelligence (GenAI) is increasingly impacting accounting practice, evidence on its impact on accounting professional judgme nt, decision making and financial reporting quality is sparse and unevenly distributed.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "The study uses a quantitative cross sectional survey design with archival information at the firm level to understand the effects of human -AI collaboration using GenAI on these fundamental professional outcomes.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "In the context of Human –AI Teaming Theory, Cognitive Load Theory, and Task –Technology Fit, we test four hypotheses on a sample of 277 professional accountants and 1,896 firm -month observations from 79 small and m id-sized firms using ordinary least squares regression, moderated regression and structural equation modelling.",
+   "kind": "method",
+   "numbers": [
+    "four",
+    "277",
+    "1,896",
+    "79"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Findings show that using GenAI can significantly impact financial reporting quality, with a 12% increase in granularity of the general ledger (β = 0.912, ―p‖ <.01) and a 7.5-day decrease in close time for monthly financial reports (β = −7.52, ―p‖ <.001).",
+   "kind": "result",
+   "numbers": [
+    "12%",
+    "0.912",
+    ".01",
+    "7.5-day",
+    "−7.52",
+    ".001"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_10_1",
+    "est_11_1"
+   ],
+   "coverage": "partial",
+   "why": "The values 0.912 and -7.52 are printed in est_10_1 and est_11_1, but the 12% increase is a computed quantity not printed in the record.",
+   "number_checks": [
+    {
+     "number": "12%",
+     "value": 12.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_10_1",
+     "field": "text_quote"
+    },
+    {
+     "number": "0.912",
+     "value": 0.912,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_10_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "7.5",
+     "value": 7.5,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_11_1",
+     "field": "text_quote"
+    },
+    {
+     "number": "−7.52",
+     "value": 7.52,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_11_1",
+     "field": "effect_reported"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "4/4",
+   "flag": "every stated number printed, but not called exact"
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "However, the relationship between the quality of professional judgement and GenAI use is negatively moderated by automation bias (β = −0.34, ―p‖ < .01), meaning that the higher the automation bias, the lower the professional scepticism.",
+   "kind": "result",
+   "numbers": [
+    "−0.34",
+    ".01"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_4_1"
+   ],
+   "coverage": "exact",
+   "why": "-0.34 is printed in est_4_1.",
+   "number_checks": [
+    {
+     "number": "−0.34",
+     "value": 0.34,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_4_1",
+     "field": "effect_reported"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "1/1",
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "In addition, the positive correlation between augmentation -oriented collaboration and decision -making quality (β = 0.41, < .001) and the lack of correlation between the substitution -oriented collaboration and decision making quality (β = 0.07, ―p‖ = .484).",
+   "kind": "result",
+   "numbers": [
+    "0.41",
+    ".001",
+    "0.07",
+    ".484"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "Sentence is grammatically incomplete.",
+   "estimate_ids": [
+    "est_5_1",
+    "est_6_1"
+   ],
+   "coverage": "exact",
+   "why": "0.41 and 0.07 are printed in est_5_1 and est_6_1.",
+   "number_checks": [
+    {
+     "number": "0.41",
+     "value": 0.41,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_5_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "0.07",
+     "value": 0.07,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_6_1",
+     "field": "effect_reported"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "2/2",
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "The main findings are substantiated with robustness checks based on propensity score matching and instrumental variable estimation.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "The results indicate that the u se of GenAI in accounting depends on the way humans and AI work together and on the human practice of professional scepticism.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "Accounting implications are considered, along with education and regulatory implications.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "c1",
+   "sentence_id": "A4",
+   "statement": "GenAI use increased the granularity of the general ledger.",
+   "unit_id": "U4",
+   "number": "12%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I15",
+    "I18"
+   ],
+   "conclusion_ids": [
+    "D41"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I15",
+     "page": 2,
+     "text": "Research Questions This research study focuses on three research questions: RQ1: How is the adoption of GenAI related to financial reporting quality as indicated by the granularity of the general ledger and timeliness in reporting?"
+    },
+    {
+     "id": "I18",
+     "page": 2,
+     "text": "Purpose and Contributions This study quantifies the relationship between GenAI and financial reporting quality and proposes that automation bias is a pathway by which GenAI can undermine the exercise of professional judgement, as well as a framework for measuring the ability to differentiate the role of augmentation from that of substitution when using GenAI in human–AI collaboration."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D41",
+     "page": 17,
+     "text": "Conclusion The purpose of this st udy is to offer quantitative evidence that the use of generative AI in an augmenting role can improve the quality of financial reporting, but that this effect is dependent on the maintenance of professional scepticism."
+    }
+   ],
+   "numbers_in_restatements": [
+    "three"
+   ]
+  },
+  {
+   "id": "c2",
+   "sentence_id": "A4",
+   "statement": "GenAI use decreased the close time for monthly financial reports.",
+   "unit_id": "U5",
+   "number": "7.5-day",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I15"
+   ],
+   "conclusion_ids": [
+    "D41"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I15",
+     "page": 2,
+     "text": "Research Questions This research study focuses on three research questions: RQ1: How is the adoption of GenAI related to financial reporting quality as indicated by the granularity of the general ledger and timeliness in reporting?"
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D41",
+     "page": 17,
+     "text": "Conclusion The purpose of this st udy is to offer quantitative evidence that the use of generative AI in an augmenting role can improve the quality of financial reporting, but that this effect is dependent on the maintenance of professional scepticism."
+    }
+   ],
+   "numbers_in_restatements": [
+    "three"
+   ]
+  },
+  {
+   "id": "c3",
+   "sentence_id": "A5",
+   "statement": "The relationship between GenAI use and professional judgement quality is negatively moderated by automation bias.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I16",
+    "I18"
+   ],
+   "conclusion_ids": [
+    "D4",
+    "D5",
+    "D42"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I16",
+     "page": 2,
+     "text": "RQ2: Does the relationship between GenAI use and professional judgement quality get moderated by automation bias?"
+    },
+    {
+     "id": "I18",
+     "page": 2,
+     "text": "Purpose and Contributions This study quantifies the relationship between GenAI and financial reporting quality and proposes that automation bias is a pathway by which GenAI can undermine the exercise of professional judgement, as well as a framework for measuring the ability to differentiate the role of augmentation from that of substitution when using GenAI in human–AI collaboration."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D4",
+     "page": 16,
+     "text": "First, it introduces automation bias as a boundary condition to harness the benefits of GenAI, while combining the concepts of the human -AI collaboration literature with the Cognitive Load Theory (Paas & van Merriënboer, 2020)."
+    },
+    {
+     "id": "D5",
+     "page": 16,
+     "text": "The negative moderation effect indicates that germane cognitive processing is diminished when GenAI is used uncritically, leaving professionals with less opportunity for in -depth processing to form sceptical judgment."
+    },
+    {
+     "id": "D42",
+     "page": 17,
+     "text": "This is a reminder to carefully desig n human –AI interaction so as to maintain human autonomy, responsibility, and critical thinking, given the potentially strong moderating effect of automation bias."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "c4",
+   "sentence_id": "A5",
+   "statement": "Higher automation bias is associated with lower professional scepticism.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I7"
+   ],
+   "conclusion_ids": [
+    "D5",
+    "D8"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I7",
+     "page": 2,
+     "text": "Critics argue that the technology has the potential to generate confident well-formed outputs without regard for accuracy, which presents an unprecedented threat to the professional scepticism that is a key tenet of financial reporting reliability (Sokolovskyy et al., 2025)."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D5",
+     "page": 16,
+     "text": "The negative moderation effect indicates that germane cognitive processing is diminished when GenAI is used uncritically, leaving professionals with less opportunity for in -depth processing to form sceptical judgment."
+    },
+    {
+     "id": "D8",
+     "page": 16,
+     "text": "Fourthly, the mediation analysis indicates that there is an indirect effect of GenAI on judgement quality via professional scepticism.The mediation analysis shows that there is an indirect effect of GenAI on judgement quality through professional scepticism."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "c5",
+   "sentence_id": "A6",
+   "statement": "Augmentation-oriented collaboration is positively correlated with decision-making quality, whereas substitution-oriented collaboration lacks correlation with decision-making quality.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "mixed",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I17"
+   ],
+   "conclusion_ids": [
+    "D3",
+    "D6",
+    "D41"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I17",
+     "page": 2,
+     "text": "RQ3: Can augmentation -oriented and substitution -oriented human –AI collaboration have distinct impacts on decision-making quality and financial reporting quality?"
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 16,
+     "text": "The discovery that augmentation works better than substitution lends credence to the central tenet of the theory, namely that there is complementarity."
+    },
+    {
+     "id": "D6",
+     "page": 16,
+     "text": "Third, it offers a framework based on a validated metric for operationalizing augmentation and substitution in accounting settings for mor e precise theorizing on when and how GenAI can augment professional expertise."
+    },
+    {
+     "id": "D41",
+     "page": 17,
+     "text": "Conclusion The purpose of this st udy is to offer quantitative evidence that the use of generative AI in an augmenting role can improve the quality of financial reporting, but that this effect is dependent on the maintenance of professional scepticism."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d1",
+   "sentence_id": "D3",
+   "statement": "The discovery that augmentation works better than substitution lends credence to the central tenet of the theory, namely that there is complementarity.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d2",
+   "sentence_id": "D7",
+   "statement": "The discriminant validity of the two modes (.16) validates that they are two different constructs with different antecedents and consequences.",
+   "unit_id": "U3",
+   "number": ".16",
+   "direction": "unclear",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d3",
+   "sentence_id": "D41",
+   "statement": "The purpose of this study is to offer quantitative evidence that the use of generative AI in an augmenting role can improve the quality of financial reporting, but that this effect is dependent on the maintenance of professional scepticism.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 16,
+   "text": "Theoretical Implications This research has four theoretic contributions."
+  },
+  {
+   "id": "D2",
+   "page": 16,
+   "text": "Firs t, the proposed theory is Human -AI Teaming Theory (HAT) (Bansal et al., 2021; Seeber et al., 2020), which is extended to the accounting domain to show that it is not the capability of AI itself, but its combination with human tasks that determines the natu re of the performance outcomes."
+  },
+  {
+   "id": "D3",
+   "page": 16,
+   "text": "The discovery that augmentation works better than substitution lends credence to the central tenet of the theory, namely that there is complementarity."
+  },
+  {
+   "id": "D4",
+   "page": 16,
+   "text": "First, it introduces automation bias as a boundary condition to harness the benefits of GenAI, while combining the concepts of the human -AI collaboration literature with the Cognitive Load Theory (Paas & van Merriënboer, 2020)."
+  },
+  {
+   "id": "D5",
+   "page": 16,
+   "text": "The negative moderation effect indicates that germane cognitive processing is diminished when GenAI is used uncritically, leaving professionals with less opportunity for in -depth processing to form sceptical judgment."
+  },
+  {
+   "id": "D6",
+   "page": 16,
+   "text": "Third, it offers a framework based on a validated metric for operationalizing augmentation and substitution in accounting settings for mor e precise theorizing on when and how GenAI can augment professional expertise."
+  },
+  {
+   "id": "D7",
+   "page": 16,
+   "text": "The discriminant validity of the two modes (.16) validates that they are two different constructs with different antecedents and consequences."
+  },
+  {
+   "id": "D8",
+   "page": 16,
+   "text": "Fourthly, the mediation analysis indicates that there is an indirect effect of GenAI on judgement quality via professional scepticism.The mediation analysis shows that there is an indirect effect of GenAI on judgement quality through professional scepticism."
+  },
+  {
+   "id": "D9",
+   "page": 16,
+   "text": "The results respond the skeptic ism literature in auditing that indicates that technology, as it is used, can either facilitate or hinder sceptical processing (Hurtt, 2010)."
+  },
+  {
+   "id": "D10",
+   "page": 16,
+   "text": "Practical Implications For Accounting Firms."
+  },
+  {
+   "id": "D11",
+   "page": 16,
+   "text": "Organizations must adopt GenAI as a decision -making tool to support, not supplant, human expertise and reasoning."
+  },
+  {
+   "id": "D12",
+   "page": 16,
+   "text": "Specific recommendations include: 1."
+  },
+  {
+   "id": "D13",
+   "page": 16,
+   "text": "To adopt \"human in the loop\" model with compulsory verification points for AI-generated products."
+  },
+  {
+   "id": "D14",
+   "page": 16,
+   "text": "Incorporate uncertainty measures (e.g. confidence, source attribution) in GenAI processes."
+  },
+  {
+   "id": "D15",
+   "page": 16,
+   "text": "Develop guidelines for exercising and documenting professional skepticism when evaluating evidence created by AI."
+  },
+  {
+   "id": "D16",
+   "page": 16,
+   "text": "Put money into training – technical literacy and judgement capability."
+  },
+  {
+   "id": "D17",
+   "page": 16,
+   "text": "Audit committees should demand disclo sure of the use of GenAI in audit engagements, such as the scope of procedures that are aided by GenAI and what human oversight is required."
+  },
+  {
+   "id": "D18",
+   "page": 16,
+   "text": "They also need to track if there is a correlation between the use of GenAI and changes in audit quality indicators."
+  },
+  {
+   "id": "D19",
+   "page": 16,
+   "text": "Regulators (PCAOB, FRC, IRBA) should establish standards to address the traceability of audit evidence generated by AI tools and mandate documentation of the exercise of professional scepticism when using AI tools."
+  },
+  {
+   "id": "D20",
+   "page": 16,
+   "text": "Decision -making without a clearly defined line of accountability, that is when AI acts autonomously, needs to be tackled by establishing explicit documentation requirements."
+  },
+  {
+   "id": "D21",
+   "page": 16,
+   "text": "The sequence of introducing AI should follow judgement development, allowing students to bu ild their experiential basis to critically assess the results of AI."
+  },
+  {
+   "id": "D22",
+   "page": 16,
+   "text": "Technical AI literacy and critical thinking about the limitations of AI should be part of curricula."
+  },
+  {
+   "id": "D23",
+   "page": 16,
+   "text": "Vendors should create GenAI applications that reveal the uncertainty, origin of the data, and low confidence suggestions, and limit the potential for automation bias."
+  },
+  {
+   "id": "D24",
+   "page": 17,
+   "text": "Responsible Education, Learning and Teaching in Emerging Economies Vol. 8, No 2, December 2026 52 Limitations There are a number of constraints that must be recognised."
+  },
+  {
+   "id": "D25",
+   "page": 17,
+   "text": "First, the cross -sectional survey research design restricts causal inferences."
+  },
+  {
+   "id": "D26",
+   "page": 17,
+   "text": "Experimental or quasi experimental designs would enhance causal inferences, but the field -level analysis using firm fixed effects and IV estimation gives better evidence of association."
+  },
+  {
+   "id": "D27",
+   "page": 17,
+   "text": "Secondly, although the sample is diverse, it is not a fully representative sample of the global accounting profession as there is an over -representation of practitioners based in the UK."
+  },
+  {
+   "id": "D28",
+   "page": 17,
+   "text": "Cross -jurisdictional differences should be explored in future research."
+  },
+  {
+   "id": "D29",
+   "page": 17,
+   "text": "Third, the study has a very limited scope – the short -term outcomes."
+  },
+  {
+   "id": "D30",
+   "page": 17,
+   "text": "Sustained studies are required to determine if the use of GenAI over time results in an increase of skills or a decrease in skills."
+  },
+  {
+   "id": "D31",
+   "page": 17,
+   "text": "Fourth, self-reported assessment of professional judgements a nd decision making could be biased by social desirability."
+  },
+  {
+   "id": "D32",
+   "page": 17,
+   "text": "While triangulation with archival data reduces this potential concern, future research should strive to use objective performance measures whenever possible."
+  },
+  {
+   "id": "D33",
+   "page": 17,
+   "text": "Fifth, it does not focus on individual GenAI tools or models, but rather GenAI in general."
+  },
+  {
+   "id": "D34",
+   "page": 17,
+   "text": "The error profile and capabilities of various models (GPT-4, Gemini, Claude) can differ."
+  },
+  {
+   "id": "D35",
+   "page": 17,
+   "text": "Future Research Directions Five research directions should be explored in the future: 1."
+  },
+  {
+   "id": "D36",
+   "page": 17,
+   "text": "Experimental studies that play with the reliability of GenAI and that assess the quality of scepticism and judgement in controlled settings."
+  },
+  {
+   "id": "D37",
+   "page": 17,
+   "text": "Longitudinal studies following deskilling and upskilling over 3-5 years."
+  },
+  {
+   "id": "D38",
+   "page": 17,
+   "text": "Comparison of Anglo-American, Continental European and Asian contexts in a cross-cultural study."
+  },
+  {
+   "id": "D39",
+   "page": 17,
+   "text": "Qualitative process studies of human–AI interaction in real time in firms."
+  },
+  {
+   "id": "D40",
+   "page": 17,
+   "text": "Neurocognitive assessments of cognitive demands in the judgment process with Gen AI support via physiological indicators."
+  },
+  {
+   "id": "D41",
+   "page": 17,
+   "text": "Conclusion The purpose of this st udy is to offer quantitative evidence that the use of generative AI in an augmenting role can improve the quality of financial reporting, but that this effect is dependent on the maintenance of professional scepticism."
+  },
+  {
+   "id": "D42",
+   "page": 17,
+   "text": "This is a reminder to carefully desig n human –AI interaction so as to maintain human autonomy, responsibility, and critical thinking, given the potentially strong moderating effect of automation bias."
+  },
+  {
+   "id": "D43",
+   "page": 17,
+   "text": "The accounting profession can neither afford to stand in the way of GenAI nor must it use it as a means to undermine the profession's core."
+  },
+  {
+   "id": "D44",
+   "page": 17,
+   "text": "The implications extend to the governance of firms, the education of professionals and the regulation of them, and suggest that the future of accounting is not about humans vs machines, but about humans and machines—with care, with scepticism, and with accountability."
+  }
+ ],
+ "uncovered_units": [
+  "U3"
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "c1",
+   "number": "12%",
+   "unit_id": "U4",
+   "from": "abstract",
+   "statement": "GenAI use increased the granularity of the general ledger."
+  },
+  {
+   "claim_id": "c2",
+   "number": "7.5-day",
+   "unit_id": "U5",
+   "from": "abstract",
+   "statement": "GenAI use decreased the close time for monthly financial reports."
+  },
+  {
+   "claim_id": "d2",
+   "number": ".16",
+   "unit_id": "U3",
+   "from": "discussion",
+   "statement": "The discriminant validity of the two modes (.16) validates that they are two different constructs with different antecedents and consequences."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "c1",
+   "number": "12%",
+   "estimate_ids": [
+    "est_10_1"
+   ],
+   "printed_in": null,
+   "formula": "effect_value / mean_ref",
+   "inputs": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_10_1",
+     "field": "effect_value"
+    },
+    {
+     "name": "mean_ref",
+     "estimate_id": "est_10_1",
+     "field": "mean_ref"
+    }
+   ],
+   "why": "The 12% increase is the main effect of GenAI adoption on general ledger granularity divided by the baseline mean.",
+   "unit_id": "U4",
+   "claimed_value": 12.0,
+   "verified": true,
+   "computed": 0.12324324324324325,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_10_1",
+     "field": "effect_value",
+     "value": 0.912,
+     "source": "Table 5, col β, row GenAI Adoption",
+     "page": 11
+    },
+    {
+     "name": "mean_ref",
+     "estimate_id": "est_10_1",
+     "field": "mean_ref",
+     "value": 7.4,
+     "source": "Table 5, col β, row GenAI Adoption",
+     "page": 11
+    }
+   ]
+  },
+  {
+   "claim_id": "c2",
+   "number": "7.5-day",
+   "estimate_ids": [
+    "est_11_1"
+   ],
+   "printed_in": null,
+   "formula": "abs(effect_value)",
+   "inputs": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_11_1",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The 7.5-day decrease corresponds to the absolute value of the estimated main effect on reporting timeliness (-7.52, rounded to 7.5).",
+   "unit_id": "U5",
+   "claimed_value": 7.5,
+   "verified": true,
+   "computed": 7.52,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_11_1",
+     "field": "effect_value",
+     "value": -7.52,
+     "source": "Table 5, col Β, row GenAI Adoption",
+     "page": 11
+    }
+   ]
+  },
+  {
+   "claim_id": "d2",
+   "number": ".16",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The discriminant validity score of .16 is a metric of construct validity that is not derived from any of the provided regression estimates.",
+   "unit_id": "U3",
+   "claimed_value": null,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "c3",
+    "c5"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [
+    "est_1_1",
+    "est_2_1",
+    "est_3_1",
+    "est_4_1",
+    "est_5_1",
+    "est_6_1",
+    "est_19_1",
+    "est_20_1",
+    "est_21_1",
+    "est_22_1",
+    "est_23_1",
+    "est_25_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "c4"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_7_1",
+    "est_24_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "numeric_claims": [
+    "d2"
+   ],
+   "branch": "no abstract claim → the discussion's: several claims, one numeric → prefer it → no chain → results lead",
+   "main": [
+    "est_8_1",
+    "est_9_1"
+   ],
+   "chain": null,
+   "note": "the claimed number was not traced to an estimate of this unit"
+  },
+  {
+   "unit": "U4",
+   "claims": [
+    "c1"
+   ],
+   "numeric_claims": [
+    "c1"
+   ],
+   "branch": "one claim, numeric → derived by formula",
+   "main": [
+    "est_10_1"
+   ],
+   "chain": "c1",
+   "note": ""
+  },
+  {
+   "unit": "U5",
+   "claims": [
+    "c2"
+   ],
+   "numeric_claims": [
+    "c2"
+   ],
+   "branch": "one claim, numeric → derived by formula",
+   "main": [
+    "est_11_1"
+   ],
+   "chain": "c2",
+   "note": ""
+  }
+ ]
+}

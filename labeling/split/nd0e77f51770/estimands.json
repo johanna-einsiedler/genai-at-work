@@ -1,0 +1,351 @@
+{
+ "tasks": [
+  {
+   "quote": "The scenario tasks participants to act as the representative of a corporation, and to negotiate an agreement regarding the sale of chips.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Deep Space negotiation",
+   "description": "Participants acted as the representative of Deep Space, negotiating over three issues (Price, Shipment Date, Length of Contract) in a text-based interface. The AI stood in for the 5X representative.",
+   "sample": "301 participants from Prolific",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "However, that pattern flips when participants are not told their counterpart uses AI",
+   "page": 6,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control (not told AI)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Not told that their opponent used AI assistance.",
+   "sample": "participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "We also manipulated whether we told participants that their opponent used AI to prepare and assist them through the negotiation process.",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Opponent AI-Assistance",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Told that their opponent used AI to prepare and assist them through the negotiation process.",
+   "sample": "participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "We create a single variable measuring discomfort by averaging these responses, with the positive emotions reverse-scored.",
+   "page": 5,
+   "outcome_id": "O1",
+   "measure": "Self-reported discomfort",
+   "unit": "7-point scale",
+   "direction": "down",
+   "how_measured": "Averaged responses to the public discomfort scale, with positive emotions reverse-scored.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We leverage the aforementioned LIWC categories, z-scoring each one, reverse-scoring certainty, and combining them into a single variable.",
+   "page": 5,
+   "outcome_id": "O2",
+   "measure": "Caution language",
+   "unit": "z-score difference",
+   "direction": "neutral",
+   "how_measured": "Calculated from the participant's side of the transcript using LIWC by subtracting the z-scored certainty category from the z-scored tentative category.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "linguistic style",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We score the participant’s performance by summing the points for each issue, given the agreed-upon outcome.",
+   "page": 3,
+   "outcome_id": "O3",
+   "measure": "Negotiation performance",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Summed the assigned utility points across three negotiated issues (Price, Shipment Date, Length of Contract).",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "women (𝑀 = 3.21, 𝑆𝐷 = 1.07) report higher discomfort when negotiating in the AI-assistance condition relative to women in the control condition",
+   "page": 6,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "women",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In T1, T1_AI versus C1 on O1, for women",
+   "check": "page"
+  },
+  {
+   "quote": "We do not see a similar effect for men. So, to answer RQ1, this indicates women perceive higher discomfort",
+   "page": 6,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "men",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In T1, T1_AI versus C1 on O1, for men",
+   "check": "page"
+  },
+  {
+   "quote": "We find a significant three-way interaction ( 𝐹 (1.275) = 7.08, 𝑝 < .01) between Gender, Gender Matching, and AI-assistance.",
+   "page": 6,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "gender by gender matching interaction",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T1, T1_AI versus C1 on O2, for gender by gender matching interaction",
+   "check": "page"
+  },
+  {
+   "quote": "We see, in the non-gender matching condition, a significant (𝐹 (1, 133) = 6.29, 𝑝 = .01) two-way interaction",
+   "page": 6,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "women vs men in non-gender matching",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T1, T1_AI versus C1 on O2, for women vs men in non-gender matching",
+   "check": "page"
+  },
+  {
+   "quote": "furthest left red-bar in Figure 6 – showing higher (𝑀 = 0.28, 𝑆𝐷 = 1.34) caution language compared to women competing against men without AI-Assistance",
+   "page": 6,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "women in non-gender matching",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T1, T1_AI versus C1 on O2, for women in non-gender matching",
+   "check": "page"
+  },
+  {
+   "quote": "Further, in the Gender Matching cases, men also show elevated caution language against other men using AI",
+   "page": 6,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "men in gender matching",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T1, T1_AI versus C1 on O2, for men in gender matching",
+   "check": "page"
+  },
+  {
+   "quote": "we do find a significant ( 𝐹 (1, 276) = 4.60, 𝑝 = .03) interaction between the AI-assistance intervention and gender.",
+   "page": 6,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "men vs women",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T1, T1_AI versus C1 on O3, for men vs women",
+   "check": "page"
+  },
+  {
+   "quote": "it seems that knowledge of AI-assistance does negatively impact objective performance in women, while improving outcomes for male negotiators.",
+   "page": 7,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "men",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T1, T1_AI versus C1 on O3, for men",
+   "check": "page"
+  },
+  {
+   "quote": "women experience a performance drop in a threatening condition compared to a control.",
+   "page": 7,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "women",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T1, T1_AI versus C1 on O3, for women",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "where women report significantly higher (𝑀 = 3.03, 𝑆𝐷 = 1.08) discomfort compared to men",
+   "page": 6,
+   "label": "women",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Participants identifying as women.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Our participant pool shows a nearly even split of men (49.2%), and women (50.5%)",
+   "page": 4,
+   "label": "men",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Participants identifying as men.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "We see a significant three-way interaction between the factors ( 𝐹 (1.275) = 7.08, 𝑝 < .01).",
+   "page": 6,
+   "label": "gender by gender matching interaction",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Interaction comparing the difference between male and female participants across gender-matching and non-gender-matching opponents.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Gender and the AI-assistance factor, where we observed a trend (𝑡 = −1.87, 𝑝 = .07) for women",
+   "page": 6,
+   "label": "women vs men in non-gender matching",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The difference in AI effect between female and male participants when facing an opponent of the opposite gender.",
+   "ordered_by": null,
+   "position": null,
+   "model_quote": "between Gender and the AI-assistance factor, where we observed a trend (𝑡 = −1.87, 𝑝 = .07) for women",
+   "check": "snapped"
+  },
+  {
+   "quote": "overall, it seems gender, gender matching, and AI-assistance influence women to show elevated caution language when negotiating against a man using AI-assistance",
+   "page": 6,
+   "label": "women in non-gender matching",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Female participants negotiating against a male opponent.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "men, when negotiating against a male opponent, also display elevated caution language.",
+   "page": 7,
+   "label": "men in gender matching",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Male participants negotiating against a male opponent.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Specifically, we see men (𝑀 = 93.71, 𝑆𝐷 = 21.60) outperform women (𝑀 = 85.28, 𝑆𝐷 = 21.37) when negotiating",
+   "page": 6,
+   "label": "men vs women",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The difference in effect between male and female participants.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

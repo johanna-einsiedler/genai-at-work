@@ -1,0 +1,6523 @@
+{
+ "record_id": "nd259a7cc951",
+ "title": "The Maintainability Footprint of AI-Assisted Development: An Analysis of Student Software Projects",
+ "status": "done",
+ "mode": "split",
+ "model": "gemini-3.1-pro-preview",
+ "prompt_hash": "db533ee319",
+ "run": null,
+ "schema_hash": "2a02427da9",
+ "extracted_at": "2026-12-03 05:29",
+ "rescored": false,
+ "abstract_withheld": true,
+ "n_tasks": 2,
+ "n_arms": 6,
+ "n_results": 51,
+ "quotes_total": 165,
+ "quotes_failed": 0,
+ "issues_fail": 28,
+ "issues_warn": 41,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 9,
+  "referenced": 9,
+  "ratio": 1.0
+ },
+ "unmatched_reasons": {},
+ "usage": {
+  "input_tokens": 66537,
+  "output_tokens": 34488,
+  "thinking_tokens": 46078
+ },
+ "record": {
+  "study": {
+   "scale": {
+    "value": "micro",
+    "quote": "We compare three consecutive cohorts of undergraduate teams",
+    "page": 1,
+    "_check": "page"
+   },
+   "research_design": {
+    "value": "natural_experiment",
+    "quote": "Cohort year therefore acts as a natural-experiment proxy for AI adoption.",
+    "page": 1,
+    "proposed": null,
+    "_check": "page"
+   },
+   "identification_strategy": {
+    "value": "pre_post",
+    "quote": "The 2024 cohort started before AI coding assistants reached widespread adoption; the 2025 cohort overlapped",
+    "page": 1,
+    "proposed": null,
+    "_check": "page"
+   },
+   "experimental_design": {
+    "value": "across_person",
+    "quote": "three consecutive yearly cohorts of undergraduate teams",
+    "page": 1,
+    "_check": "page"
+   },
+   "unit_of_analysis": {
+    "value": "team",
+    "quote": "The unit of analysis is the (repository URL, year) pair.",
+    "page": 3,
+    "proposed": null,
+    "_check": "page"
+   },
+   "data_source": {
+    "value": [
+     "online_platform_data"
+    ],
+    "quote": "normalised to canonical github.com/<owner>/<repo> URLs",
+    "page": 3,
+    "proposed": null,
+    "_check": "page"
+   },
+   "period_start_year": {
+    "value": 2024,
+    "quote": "three consecutive academic years (2024, 2025, 2026)",
+    "page": 2,
+    "_check": "page"
+   },
+   "period_start_month": null,
+   "period_end_year": {
+    "value": 2026,
+    "quote": "three consecutive academic years (2024, 2025, 2026)",
+    "page": 2,
+    "_check": "page"
+   },
+   "period_end_month": null,
+   "sample_size": {
+    "value": -1,
+    "quote": "37 / 31 / 30 (98 in total) contained Python content",
+    "page": 3,
+    "_check": "page"
+   },
+   "preregistered": {
+    "value": "not_stated",
+    "quote": "",
+    "page": 1
+   },
+   "preregistration_id": {
+    "value": null,
+    "quote": "",
+    "page": 1
+   },
+   "also_reported_in": {
+    "value": null,
+    "quote": "",
+    "page": 1
+   },
+   "incentivized": {
+    "value": "yes",
+    "quote": "The assignment also mandates a fixed set of automated quality gates that students are graded on.",
+    "page": 2,
+    "_check": "page"
+   },
+   "focus_topic": {
+    "value": "other",
+    "quote": "What does a real software project, accumulated over weeks of AI-assisted work, look like a year or two on?",
+    "page": 1,
+    "proposed": "software maintainability",
+    "_check": "page"
+   },
+   "focus_topic_secondary": {
+    "value": [],
+    "quote": "",
+    "page": 1,
+    "proposed": null
+   },
+   "focus_dimension": {
+    "value": [
+     "supply"
+    ],
+    "quote": "student repositories evolved across a period in which AI tools became mainstream",
+    "page": 2,
+    "_check": "page"
+   },
+   "study_notes": null,
+   "confidence": {
+    "design": {
+     "level": "high",
+     "notes": "Clear descriptions of cohort design, data sources, and assignments."
+    }
+   },
+   "_runs": {
+    "found": 2,
+    "of": 3,
+    "alt": {
+     "identification_strategy": [
+      [
+       "none",
+       1
+      ]
+     ],
+     "unit_of_analysis": [
+      [
+       "other",
+       1
+      ]
+     ],
+     "data_source": [
+      [
+       "('other', 'worker_household_survey')",
+       1
+      ]
+     ],
+     "focus_topic_secondary": [
+      [
+       "('productivity',)",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "tasks": [
+   {
+    "task_id": "T1",
+    "task_name": "building a small Python web application",
+    "task_label": {
+     "value": "programming",
+     "quote": "Teams of four to five students built a small Python web application",
+     "page": 2,
+     "proposed": null,
+     "_check": "page",
+     "source": "task card"
+    },
+    "soc_major_group": {
+     "value": "15",
+     "quote": "Teams of four to five students built a small Python web application",
+     "page": 2,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "open_ended",
+     "quote": "Each team negotiates its own project topic",
+     "page": 2,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "normalised to canonical github.com/<owner>/<repo> URLs",
+     "page": 3,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "Undergraduate computer science knowledge, Python, and web frameworks.",
+     "quote": "Teams of four to five students built a small Python web application",
+     "page": 2,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "Build a web application with three features, an external API integration, and simple UI, using a fixed tech stack.",
+     "quote": "The assignment specifies three or more interconnected features, an external API integration, and a simple UI",
+     "page": 2,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "Multi-week project with backend, frontend, database, and CI integration.",
+     "quote": "FastAPI for the backend, Streamlit for the frontend, SQLite for storage, and GitHub Actions",
+     "page": 2,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "Required tools: FastAPI, Streamlit, SQLite, GitHub Actions, and an external API.",
+     "quote": "using a fixed technology stack: FastAPI for the backend, Streamlit for the frontend",
+     "page": 2,
+     "_check": "page"
+    },
+    "task_notes": "Student teams completing a university software project assignment.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Task and complexity well described."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Project requirements explicitly stated."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "O1",
+      "outcome_name": "LOC",
+      "how_measured": "summed across files via Radon",
+      "outcome_unit": "lines",
+      "outcome_direction": "neutral",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "output_count",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O2",
+      "outcome_name": "LLOC",
+      "how_measured": "summed across files via Radon",
+      "outcome_unit": "lines",
+      "outcome_direction": "neutral",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "output_count",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O3",
+      "outcome_name": "SLOC",
+      "how_measured": "summed across files via Radon",
+      "outcome_unit": "lines",
+      "outcome_direction": "neutral",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "output_count",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O4",
+      "outcome_name": "Halstead Effort",
+      "how_measured": "summed across files via Radon",
+      "outcome_unit": "score",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O5",
+      "outcome_name": "Cyclomatic Complexity",
+      "how_measured": "summed across files via Radon",
+      "outcome_unit": "count",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O6",
+      "outcome_name": "Maintainability Index",
+      "how_measured": "SLOC-weighted mean of per-file MI via Radon",
+      "outcome_unit": "score (0-100)",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "rating",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O7",
+      "outcome_name": "Cyclomatic-complexity density",
+      "how_measured": "per-SLOC density",
+      "outcome_unit": "CC per SLOC",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O8",
+      "outcome_name": "Halstead-effort density",
+      "how_measured": "per-SLOC density",
+      "outcome_unit": "HE per SLOC",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O9",
+      "outcome_name": "Share with mean per-file CC > 10",
+      "how_measured": "share of repositories crossing threshold",
+      "outcome_unit": "share",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "pass_rate",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O10",
+      "outcome_name": "Share with MI < 65",
+      "how_measured": "share of repositories crossing threshold",
+      "outcome_unit": "share",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "pass_rate",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O11",
+      "outcome_name": "Share with MI < 10",
+      "how_measured": "share of repositories crossing threshold",
+      "outcome_unit": "share",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "pass_rate",
+      "outcome_measured_on": "output"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "arm_label": "2024 cohort",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_prior",
+       "quote": "The 2024 cohort started before AI coding assistants reached widespread adoption",
+       "page": 1,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "undergraduate teams (2024, 2025, 2026)",
+       "quote": "three consecutive yearly cohorts of undergraduate teams",
+       "page": 1,
+       "model_quote": "three consecutive yearly cohorts of undergraduate teams (2024, 2025, 2026)",
+       "_check": "snapped"
+      },
+      "sample_population_type": {
+       "value": "students",
+       "quote": "three consecutive yearly cohorts of undergraduate teams",
+       "page": 1,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "intermediate",
+       "quote": "undergraduate teams (2024, 2025, 2026)",
+       "page": 1,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "offered in three consecutive academic years (2024, 2025, 2026) at a single university",
+       "page": 2,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "unspecified"
+       ],
+       "quote": "",
+       "page": 1
+      },
+      "n_arm": {
+       "value": 37,
+       "quote": "n = 37/31/30 for 2024 / 2025 / 2026.",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Pre-AI cohort (proxy for baseline)",
+       "quote": "The 2024 cohort started before AI coding assistants reached widespread adoption",
+       "page": 1,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "The 2024 cohort started before AI coding assistants reached widespread adoption",
+       "page": 1,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Clear descriptions for this pre-AI cohort."
+       }
+      },
+      "_runs": {
+       "found": 3,
+       "of": 3,
+       "alt": {}
+      }
+     },
+     {
+      "arm_id": "T1",
+      "arm_label": "2025 cohort",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "the 2025 cohort overlapped with their mainstreaming",
+       "page": 1,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "undergraduate teams (2024, 2025, 2026)",
+       "quote": "three consecutive yearly cohorts of undergraduate teams",
+       "page": 1,
+       "model_quote": "three consecutive yearly cohorts of undergraduate teams (2024, 2025, 2026)",
+       "_check": "snapped"
+      },
+      "sample_population_type": {
+       "value": "students",
+       "quote": "three consecutive yearly cohorts of undergraduate teams",
+       "page": 1,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "intermediate",
+       "quote": "undergraduate teams (2024, 2025, 2026)",
+       "page": 1,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "offered in three consecutive academic years (2024, 2025, 2026) at a single university",
+       "page": 2,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "unspecified"
+       ],
+       "quote": "",
+       "page": 1
+      },
+      "n_arm": {
+       "value": 31,
+       "quote": "n = 37/31/30 for 2024 / 2025 / 2026.",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Overlapped with AI mainstreaming",
+       "quote": "the 2025 cohort overlapped with their mainstreaming",
+       "page": 1,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "ai_role": {
+       "value": "open_ended_assistance",
+       "quote": "AI assistants make code cheap to produce, so cohorts produce more of it",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "optional",
+       "quote": "AI tool use is not measured per repository — cohort year is only a proxy",
+       "page": 5,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "the programmer’s job is no longer to type a control-flow graph out of their head, but to orchestrate",
+       "page": 1,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "adoption",
+       "quote": "Cohort year therefore acts as a natural-experiment proxy for AI adoption.",
+       "page": 1,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Clear description of the transitional adoption cohort."
+       }
+      },
+      "_runs": {
+       "found": 3,
+       "of": 3,
+       "alt": {
+        "ai_model": [
+         [
+          "AI coding assistants",
+          1
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "arm_id": "T2",
+      "arm_label": "2026 cohort",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "the 2026 cohort began with these tools already an assumed part of the toolchain.",
+       "page": 1,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "undergraduate teams (2024, 2025, 2026)",
+       "quote": "three consecutive yearly cohorts of undergraduate teams",
+       "page": 1,
+       "model_quote": "three consecutive yearly cohorts of undergraduate teams (2024, 2025, 2026)",
+       "_check": "snapped"
+      },
+      "sample_population_type": {
+       "value": "students",
+       "quote": "three consecutive yearly cohorts of undergraduate teams",
+       "page": 1,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "intermediate",
+       "quote": "undergraduate teams (2024, 2025, 2026)",
+       "page": 1,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "offered in three consecutive academic years (2024, 2025, 2026) at a single university",
+       "page": 2,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "unspecified"
+       ],
+       "quote": "",
+       "page": 1
+      },
+      "n_arm": {
+       "value": 30,
+       "quote": "n = 37/31/30 for 2024 / 2025 / 2026.",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Started with AI tools as an assumed part of the toolchain",
+       "quote": "the 2026 cohort began with these tools already an assumed part of the toolchain.",
+       "page": 1,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "ai_role": {
+       "value": "open_ended_assistance",
+       "quote": "AI assistants make code cheap to produce, so cohorts produce more of it",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "optional",
+       "quote": "AI tool use is not measured per repository — cohort year is only a proxy",
+       "page": 5,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "the programmer’s job is no longer to type a control-flow graph out of their head, but to orchestrate",
+       "page": 1,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "adoption",
+       "quote": "Cohort year therefore acts as a natural-experiment proxy for AI adoption.",
+       "page": 1,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Clear description of the post-adoption cohort."
+       }
+      },
+      "_runs": {
+       "found": 3,
+       "of": 3,
+       "alt": {
+        "ai_model": [
+         [
+          "AI tools",
+          1
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "arm_id": "C2",
+      "arm_label": "2025 cohort (reference)",
+      "is_baseline": true,
+      "control_type": {
+       "value": "other_ai",
+       "quote": "Cohorts that started their projects in 2025 and 2026 had access to a qualitatively different tool landscape than the 2024 cohort.",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "undergraduate teams (2024, 2025, 2026)",
+       "quote": "three consecutive yearly cohorts of undergraduate teams",
+       "page": 1,
+       "model_quote": "three consecutive yearly cohorts of undergraduate teams (2024, 2025, 2026)",
+       "_check": "snapped"
+      },
+      "sample_population_type": {
+       "value": "students",
+       "quote": "three consecutive yearly cohorts of undergraduate teams",
+       "page": 1,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "intermediate",
+       "quote": "undergraduate teams (2024, 2025, 2026)",
+       "page": 1,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "offered in three consecutive academic years (2024, 2025, 2026) at a single university",
+       "page": 2,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "unspecified"
+       ],
+       "quote": "",
+       "page": 1
+      },
+      "n_arm": {
+       "value": 31,
+       "quote": "n = 37/31/30 for 2024 / 2025 / 2026.",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Overlapped with AI mainstreaming",
+       "quote": "Cohorts that started their projects in 2025 and 2026 had access to a qualitatively different tool landscape than the 2024 cohort.",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 1
+      },
+      "ai_role": {
+       "value": "open_ended_assistance",
+       "quote": "AI assistants make code cheap to produce, so cohorts produce more of it",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "optional",
+       "quote": "AI tool use is not measured per repository — cohort year is only a proxy",
+       "page": 5,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "the programmer’s job is no longer to type a control-flow graph out of their head, but to orchestrate",
+       "page": 1,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "adoption",
+       "quote": "Cohort year therefore acts as a natural-experiment proxy for AI adoption.",
+       "page": 1,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Treated as a secondary reference arm."
+       }
+      },
+      "_runs": {
+       "found": 3,
+       "of": 3,
+       "alt": {
+        "ai_model": [
+         [
+          "AI coding assistants",
+          1
+         ]
+        ]
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "LOC",
+      "measure_unit": "lines",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 24 vs. 25, row LOC",
+      "outcome": "O1",
+      "estimate": "est_1",
+      "estimand_id": "E_O1_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 1205,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from TABLE I, row LOC, column 2024",
+      "stats_quote": "LOC 0.27 − 0.58∗ −0.69∗ −0.05",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "LOC 0.27 − 0.58∗ −0.69∗ −0.05",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "LOC",
+      "measure_unit": "lines",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 24 vs. 25, row LOC",
+      "outcome": "O1",
+      "estimate": "est_1",
+      "estimand_id": "E_O1_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 3003,
+      "sd": null,
+      "effect_reported": "− 0.58∗",
+      "effect_value": -0.58,
+      "effect_type": {
+       "value": "other",
+       "proposed": "Cliff's delta"
+      },
+      "effect_units": "Cliff's delta",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "_cell_as_printed": "− 0.58∗",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Pairwise Cliff's delta — Main table reporting pairwise effect sizes.",
+      "stats_quote": "LOC 0.27 − 0.58∗ −0.69∗ −0.05",
+      "stats_page": 4,
+      "effect_quote": "LOC 0.27 − 0.58∗ −0.69∗ −0.05",
+      "effect_page": 4,
+      "estimate_id": "est_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "LOC 0.27 − 0.58∗ −0.69∗ −0.05",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "LOC",
+      "measure_unit": "lines",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 24 vs. 26, row LOC",
+      "outcome": "O1",
+      "estimate": "est_2",
+      "estimand_id": "E_O1_2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 2872,
+      "sd": null,
+      "effect_reported": "−0.69∗",
+      "effect_value": -0.69,
+      "effect_type": {
+       "value": "other",
+       "proposed": "Cliff's delta"
+      },
+      "effect_units": "Cliff's delta",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "_cell_as_printed": "−0.69∗",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Pairwise Cliff's delta — Main table reporting pairwise effect sizes.",
+      "stats_quote": "LOC 0.27 − 0.58∗ −0.69∗ −0.05 | The median 2026 repository writes about 2.4× as much code as the median 2024 repository (LOC 1205 → 2872)",
+      "stats_page": 3,
+      "effect_quote": "LOC 0.27 − 0.58∗ −0.69∗ −0.05 | The median 2026 repository writes about 2.4× as much code as the median 2024 repository (LOC 1205 → 2872)",
+      "effect_page": 4,
+      "estimate_id": "est_2",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "LOC 0.27 − 0.58∗ −0.69∗ −0.05",
+        4
+       ],
+       [
+        "The median 2026 repository writes about 2.4× as much code as the median 2024 repository (LOC 1205 → 2872)",
+        3
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "LOC",
+      "measure_unit": "lines",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 25 vs. 26, row LOC",
+      "outcome": "O1",
+      "estimate": "est_3",
+      "estimand_id": "E_O1_3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 3003,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from TABLE I, row LOC, column 2025",
+      "stats_quote": "LOC 0.27 − 0.58∗ −0.69∗ −0.05",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_3",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "LOC 0.27 − 0.58∗ −0.69∗ −0.05",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "LOC",
+      "measure_unit": "lines",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 25 vs. 26, row LOC",
+      "outcome": "O1",
+      "estimate": "est_3",
+      "estimand_id": "E_O1_3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 2872,
+      "sd": null,
+      "effect_reported": "−0.05",
+      "effect_value": -0.05,
+      "effect_type": {
+       "value": "other",
+       "proposed": "Cliff's delta"
+      },
+      "effect_units": "Cliff's delta",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "−0.05",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Pairwise Cliff's delta — Main table reporting pairwise effect sizes.",
+      "stats_quote": "LOC 0.27 − 0.58∗ −0.69∗ −0.05",
+      "stats_page": 4,
+      "effect_quote": "LOC 0.27 − 0.58∗ −0.69∗ −0.05",
+      "effect_page": 4,
+      "estimate_id": "est_3",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "LOC 0.27 − 0.58∗ −0.69∗ −0.05",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "LLOC",
+      "measure_unit": "lines",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 24 vs. 25, row LLOC",
+      "outcome": "O2",
+      "estimate": "est_4",
+      "estimand_id": "E_O2_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 687,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from TABLE I, row LLOC, column 2024",
+      "stats_quote": "LLOC 0.26 − 0.57∗ −0.68∗ −0.06",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_4",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "LLOC 0.26 − 0.57∗ −0.68∗ −0.06",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "LLOC",
+      "measure_unit": "lines",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 24 vs. 25, row LLOC",
+      "outcome": "O2",
+      "estimate": "est_4",
+      "estimand_id": "E_O2_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 1546,
+      "sd": null,
+      "effect_reported": "− 0.57∗",
+      "effect_value": -0.57,
+      "effect_type": {
+       "value": "other",
+       "proposed": "Cliff's delta"
+      },
+      "effect_units": "Cliff's delta",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "_cell_as_printed": "− 0.57∗",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Pairwise Cliff's delta — Main table reporting pairwise effect sizes.",
+      "stats_quote": "LLOC 0.26 − 0.57∗ −0.68∗ −0.06",
+      "stats_page": 4,
+      "effect_quote": "LLOC 0.26 − 0.57∗ −0.68∗ −0.06",
+      "effect_page": 4,
+      "estimate_id": "est_4",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "LLOC 0.26 − 0.57∗ −0.68∗ −0.06",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "LLOC",
+      "measure_unit": "lines",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 24 vs. 26, row LLOC",
+      "outcome": "O2",
+      "estimate": "est_5",
+      "estimand_id": "E_O2_2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 1460,
+      "sd": null,
+      "effect_reported": "−0.68∗",
+      "effect_value": -0.68,
+      "effect_type": {
+       "value": "other",
+       "proposed": "Cliff's delta"
+      },
+      "effect_units": "Cliff's delta",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "_cell_as_printed": "−0.68∗",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Pairwise Cliff's delta — Main table reporting pairwise effect sizes.",
+      "stats_quote": "LLOC 0.26 − 0.57∗ −0.68∗ −0.06",
+      "stats_page": 4,
+      "effect_quote": "LLOC 0.26 − 0.57∗ −0.68∗ −0.06",
+      "effect_page": 4,
+      "estimate_id": "est_5",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "LLOC 0.26 − 0.57∗ −0.68∗ −0.06",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "LLOC",
+      "measure_unit": "lines",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 25 vs. 26, row LLOC",
+      "outcome": "O2",
+      "estimate": "est_6",
+      "estimand_id": "E_O2_3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 1546,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from TABLE I, row LLOC, column 2025",
+      "stats_quote": "LLOC 0.26 − 0.57∗ −0.68∗ −0.06",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_6",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "LLOC 0.26 − 0.57∗ −0.68∗ −0.06",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "LLOC",
+      "measure_unit": "lines",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 25 vs. 26, row LLOC",
+      "outcome": "O2",
+      "estimate": "est_6",
+      "estimand_id": "E_O2_3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 1460,
+      "sd": null,
+      "effect_reported": "−0.06",
+      "effect_value": -0.06,
+      "effect_type": {
+       "value": "other",
+       "proposed": "Cliff's delta"
+      },
+      "effect_units": "Cliff's delta",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "−0.06",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Pairwise Cliff's delta — Main table reporting pairwise effect sizes.",
+      "stats_quote": "LLOC 0.26 − 0.57∗ −0.68∗ −0.06",
+      "stats_page": 4,
+      "effect_quote": "LLOC 0.26 − 0.57∗ −0.68∗ −0.06",
+      "effect_page": 4,
+      "estimate_id": "est_6",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "LLOC 0.26 − 0.57∗ −0.68∗ −0.06",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "SLOC",
+      "measure_unit": "lines",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 24 vs. 25, row SLOC",
+      "outcome": "O3",
+      "estimate": "est_7",
+      "estimand_id": "E_O3_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 906,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from TABLE I, row SLOC, column 2024",
+      "stats_quote": "SLOC 0.26 − 0.56∗ −0.69∗ −0.08",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_7",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "SLOC 0.26 − 0.56∗ −0.69∗ −0.08",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "SLOC",
+      "measure_unit": "lines",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 24 vs. 25, row SLOC",
+      "outcome": "O3",
+      "estimate": "est_7",
+      "estimand_id": "E_O3_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 1877,
+      "sd": null,
+      "effect_reported": "− 0.56∗",
+      "effect_value": -0.56,
+      "effect_type": {
+       "value": "other",
+       "proposed": "Cliff's delta"
+      },
+      "effect_units": "Cliff's delta",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "_cell_as_printed": "− 0.56∗",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Pairwise Cliff's delta — Main table reporting pairwise effect sizes.",
+      "stats_quote": "SLOC 0.26 − 0.56∗ −0.69∗ −0.08",
+      "stats_page": 4,
+      "effect_quote": "SLOC 0.26 − 0.56∗ −0.69∗ −0.08",
+      "effect_page": 4,
+      "estimate_id": "est_7",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "SLOC 0.26 − 0.56∗ −0.69∗ −0.08",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "SLOC",
+      "measure_unit": "lines",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 24 vs. 26, row SLOC",
+      "outcome": "O3",
+      "estimate": "est_8",
+      "estimand_id": "E_O3_2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 2054,
+      "sd": null,
+      "effect_reported": "−0.69∗",
+      "effect_value": -0.69,
+      "effect_type": {
+       "value": "other",
+       "proposed": "Cliff's delta"
+      },
+      "effect_units": "Cliff's delta",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "_cell_as_printed": "−0.69∗",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Pairwise Cliff's delta — Main table reporting pairwise effect sizes.",
+      "stats_quote": "SLOC 0.26 − 0.56∗ −0.69∗ −0.08",
+      "stats_page": 4,
+      "effect_quote": "SLOC 0.26 − 0.56∗ −0.69∗ −0.08",
+      "effect_page": 4,
+      "estimate_id": "est_8",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "SLOC 0.26 − 0.56∗ −0.69∗ −0.08",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "SLOC",
+      "measure_unit": "lines",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 25 vs. 26, row SLOC",
+      "outcome": "O3",
+      "estimate": "est_9",
+      "estimand_id": "E_O3_3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 1877,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from TABLE I, row SLOC, column 2025",
+      "stats_quote": "SLOC 0.26 − 0.56∗ −0.69∗ −0.08",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_9",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "SLOC 0.26 − 0.56∗ −0.69∗ −0.08",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "SLOC",
+      "measure_unit": "lines",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "output_count",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 25 vs. 26, row SLOC",
+      "outcome": "O3",
+      "estimate": "est_9",
+      "estimand_id": "E_O3_3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 2054,
+      "sd": null,
+      "effect_reported": "−0.08",
+      "effect_value": -0.08,
+      "effect_type": {
+       "value": "other",
+       "proposed": "Cliff's delta"
+      },
+      "effect_units": "Cliff's delta",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "−0.08",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Pairwise Cliff's delta — Main table reporting pairwise effect sizes.",
+      "stats_quote": "SLOC 0.26 − 0.56∗ −0.69∗ −0.08",
+      "stats_page": 4,
+      "effect_quote": "SLOC 0.26 − 0.56∗ −0.69∗ −0.08",
+      "effect_page": 4,
+      "estimate_id": "est_9",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "SLOC 0.26 − 0.56∗ −0.69∗ −0.08",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Halstead Effort",
+      "measure_unit": "score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "computational_effort"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 24 vs. 25, row HE",
+      "outcome": "O4",
+      "estimate": "est_10",
+      "estimand_id": "E_O4_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 1184,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from TABLE I, row HE, column 2024",
+      "stats_quote": "HE 0.37 − 0.67∗ −0.79∗ −0.15",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_10",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "HE 0.37 − 0.67∗ −0.79∗ −0.15",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Halstead Effort",
+      "measure_unit": "score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "computational_effort"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 24 vs. 25, row HE",
+      "outcome": "O4",
+      "estimate": "est_10",
+      "estimand_id": "E_O4_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 7056,
+      "sd": null,
+      "effect_reported": "− 0.67∗",
+      "effect_value": -0.67,
+      "effect_type": {
+       "value": "other",
+       "proposed": "Cliff's delta"
+      },
+      "effect_units": "Cliff's delta",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "_cell_as_printed": "− 0.67∗",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Pairwise Cliff's delta — Main table reporting pairwise effect sizes.",
+      "stats_quote": "HE 0.37 − 0.67∗ −0.79∗ −0.15",
+      "stats_page": 4,
+      "effect_quote": "HE 0.37 − 0.67∗ −0.79∗ −0.15",
+      "effect_page": 4,
+      "estimate_id": "est_10",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "HE 0.37 − 0.67∗ −0.79∗ −0.15",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Halstead Effort",
+      "measure_unit": "score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "computational_effort"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 24 vs. 26, row HE",
+      "outcome": "O4",
+      "estimate": "est_11",
+      "estimand_id": "E_O4_2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 7994,
+      "sd": null,
+      "effect_reported": "−0.79∗",
+      "effect_value": -0.79,
+      "effect_type": {
+       "value": "other",
+       "proposed": "Cliff's delta"
+      },
+      "effect_units": "Cliff's delta",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "_cell_as_printed": "−0.79∗",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Pairwise Cliff's delta — Main table reporting pairwise effect sizes.",
+      "stats_quote": "HE 0.37 − 0.67∗ −0.79∗ −0.15 | and embeds nearly 7× the estimated implementation effort (HE 1184→ 7994)",
+      "stats_page": 3,
+      "effect_quote": "HE 0.37 − 0.67∗ −0.79∗ −0.15 | and embeds nearly 7× the estimated implementation effort (HE 1184→ 7994)",
+      "effect_page": 4,
+      "estimate_id": "est_11",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "HE 0.37 − 0.67∗ −0.79∗ −0.15",
+        4
+       ],
+       [
+        "and embeds nearly 7× the estimated implementation effort (HE 1184→ 7994)",
+        3
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Halstead Effort",
+      "measure_unit": "score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "computational_effort"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 25 vs. 26, row HE",
+      "outcome": "O4",
+      "estimate": "est_12",
+      "estimand_id": "E_O4_3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 7056,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from TABLE I, row HE, column 2025",
+      "stats_quote": "HE 0.37 − 0.67∗ −0.79∗ −0.15",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_12",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "HE 0.37 − 0.67∗ −0.79∗ −0.15",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Halstead Effort",
+      "measure_unit": "score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "computational_effort"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 25 vs. 26, row HE",
+      "outcome": "O4",
+      "estimate": "est_12",
+      "estimand_id": "E_O4_3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 7994,
+      "sd": null,
+      "effect_reported": "−0.15",
+      "effect_value": -0.15,
+      "effect_type": {
+       "value": "other",
+       "proposed": "Cliff's delta"
+      },
+      "effect_units": "Cliff's delta",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "−0.15",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Pairwise Cliff's delta — Main table reporting pairwise effect sizes.",
+      "stats_quote": "HE 0.37 − 0.67∗ −0.79∗ −0.15",
+      "stats_page": 4,
+      "effect_quote": "HE 0.37 − 0.67∗ −0.79∗ −0.15",
+      "effect_page": 4,
+      "estimate_id": "est_12",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "HE 0.37 − 0.67∗ −0.79∗ −0.15",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Cyclomatic Complexity",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "structural_complexity"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 24 vs. 25, row CC",
+      "outcome": "O5",
+      "estimate": "est_13",
+      "estimand_id": "E_O5_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 151,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from TABLE I, row CC, column 2024",
+      "stats_quote": "CC 0.31 − 0.59∗ −0.75∗ −0.16",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_13",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "CC 0.31 − 0.59∗ −0.75∗ −0.16",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Cyclomatic Complexity",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "structural_complexity"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 24 vs. 25, row CC",
+      "outcome": "O5",
+      "estimate": "est_13",
+      "estimand_id": "E_O5_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 351,
+      "sd": null,
+      "effect_reported": "− 0.59∗",
+      "effect_value": -0.59,
+      "effect_type": {
+       "value": "other",
+       "proposed": "Cliff's delta"
+      },
+      "effect_units": "Cliff's delta",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "_cell_as_printed": "− 0.59∗",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Pairwise Cliff's delta — Main table reporting pairwise effect sizes.",
+      "stats_quote": "CC 0.31 − 0.59∗ −0.75∗ −0.16",
+      "stats_page": 4,
+      "effect_quote": "CC 0.31 − 0.59∗ −0.75∗ −0.16",
+      "effect_page": 4,
+      "estimate_id": "est_13",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "CC 0.31 − 0.59∗ −0.75∗ −0.16",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Cyclomatic Complexity",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "structural_complexity"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 24 vs. 26, row CC",
+      "outcome": "O5",
+      "estimate": "est_14",
+      "estimand_id": "E_O5_2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 394,
+      "sd": null,
+      "effect_reported": "−0.75∗",
+      "effect_value": -0.75,
+      "effect_type": {
+       "value": "other",
+       "proposed": "Cliff's delta"
+      },
+      "effect_units": "Cliff's delta",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "_cell_as_printed": "−0.75∗",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Pairwise Cliff's delta — Main table reporting pairwise effect sizes.",
+      "stats_quote": "CC 0.31 − 0.59∗ −0.75∗ −0.16",
+      "stats_page": 4,
+      "effect_quote": "CC 0.31 − 0.59∗ −0.75∗ −0.16",
+      "effect_page": 4,
+      "estimate_id": "est_14",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "CC 0.31 − 0.59∗ −0.75∗ −0.16",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Cyclomatic Complexity",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "structural_complexity"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 25 vs. 26, row CC",
+      "outcome": "O5",
+      "estimate": "est_15",
+      "estimand_id": "E_O5_3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 351,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from TABLE I, row CC, column 2025",
+      "stats_quote": "CC 0.31 − 0.59∗ −0.75∗ −0.16",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_15",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "CC 0.31 − 0.59∗ −0.75∗ −0.16",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Cyclomatic Complexity",
+      "measure_unit": "count",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "structural_complexity"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 25 vs. 26, row CC",
+      "outcome": "O5",
+      "estimate": "est_15",
+      "estimand_id": "E_O5_3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 394,
+      "sd": null,
+      "effect_reported": "−0.16",
+      "effect_value": -0.16,
+      "effect_type": {
+       "value": "other",
+       "proposed": "Cliff's delta"
+      },
+      "effect_units": "Cliff's delta",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "−0.16",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Pairwise Cliff's delta — Main table reporting pairwise effect sizes.",
+      "stats_quote": "CC 0.31 − 0.59∗ −0.75∗ −0.16",
+      "stats_page": 4,
+      "effect_quote": "CC 0.31 − 0.59∗ −0.75∗ −0.16",
+      "effect_page": 4,
+      "estimate_id": "est_15",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "CC 0.31 − 0.59∗ −0.75∗ −0.16",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Maintainability Index",
+      "measure_unit": "score (0-100)",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 24 vs. 25, row MI",
+      "outcome": "O6",
+      "estimate": "est_16",
+      "estimand_id": "E_O6_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 63.1,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from TABLE I, row MI, column 2024",
+      "stats_quote": "MI 0.12 +0 .31 +0 .52∗ +0.15",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_16",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "MI 0.12 +0 .31 +0 .52∗ +0.15",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Maintainability Index",
+      "measure_unit": "score (0-100)",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 24 vs. 25, row MI",
+      "outcome": "O6",
+      "estimate": "est_16",
+      "estimand_id": "E_O6_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 54.0,
+      "sd": null,
+      "effect_reported": "+0 .31",
+      "effect_value": 0.31,
+      "effect_type": {
+       "value": "other",
+       "proposed": "Cliff's delta"
+      },
+      "effect_units": "Cliff's delta",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "+0 .31",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Pairwise Cliff's delta — Main table reporting pairwise effect sizes.",
+      "stats_quote": "MI 0.12 +0 .31 +0 .52∗ +0.15",
+      "stats_page": 4,
+      "effect_quote": "MI 0.12 +0 .31 +0 .52∗ +0.15",
+      "effect_page": 4,
+      "estimate_id": "est_16",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "MI 0.12 +0 .31 +0 .52∗ +0.15",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Maintainability Index",
+      "measure_unit": "score (0-100)",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 24 vs. 26, row MI",
+      "outcome": "O6",
+      "estimate": "est_17",
+      "estimand_id": "E_O6_2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 52.2,
+      "sd": null,
+      "effect_reported": "+0 .52∗",
+      "effect_value": 0.52,
+      "effect_type": {
+       "value": "other",
+       "proposed": "Cliff's delta"
+      },
+      "effect_units": "Cliff's delta",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "*",
+      "is_main": true,
+      "_cell_as_printed": "+0 .52∗",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Pairwise Cliff's delta — Main table reporting pairwise effect sizes.",
+      "stats_quote": "MI 0.12 +0 .31 +0 .52∗ +0.15 | median MI drops from 63.1 to 52.2, crossing the SIG “at-risk” boundary (MI< 65) at the cohort level.",
+      "stats_page": 3,
+      "effect_quote": "MI 0.12 +0 .31 +0 .52∗ +0.15 | median MI drops from 63.1 to 52.2, crossing the SIG “at-risk” boundary (MI< 65) at the cohort level.",
+      "effect_page": 4,
+      "estimate_id": "est_17",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "MI 0.12 +0 .31 +0 .52∗ +0.15",
+        4
+       ],
+       [
+        "median MI drops from 63.1 to 52.2, crossing the SIG “at-risk” boundary (MI< 65) at the cohort level.",
+        3
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Maintainability Index",
+      "measure_unit": "score (0-100)",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 25 vs. 26, row MI",
+      "outcome": "O6",
+      "estimate": "est_18",
+      "estimand_id": "E_O6_3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 54.0,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from TABLE I, row MI, column 2025",
+      "stats_quote": "MI 0.12 +0 .31 +0 .52∗ +0.15",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_18",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "MI 0.12 +0 .31 +0 .52∗ +0.15",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Maintainability Index",
+      "measure_unit": "score (0-100)",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col 25 vs. 26, row MI",
+      "outcome": "O6",
+      "estimate": "est_18",
+      "estimand_id": "E_O6_3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 52.2,
+      "sd": null,
+      "effect_reported": "+0.15",
+      "effect_value": 0.15,
+      "effect_type": {
+       "value": "other",
+       "proposed": "Cliff's delta"
+      },
+      "effect_units": "Cliff's delta",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "+0.15",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Pairwise Cliff's delta — Main table reporting pairwise effect sizes.",
+      "stats_quote": "MI 0.12 +0 .31 +0 .52∗ +0.15",
+      "stats_page": 4,
+      "effect_quote": "MI 0.12 +0 .31 +0 .52∗ +0.15",
+      "effect_page": 4,
+      "estimate_id": "est_18",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "MI 0.12 +0 .31 +0 .52∗ +0.15",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Share with mean per-file CC > 10",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE III, row Mean per-file CC> 10",
+      "outcome": "O9",
+      "estimate": "est_19",
+      "estimand_id": "E_O9_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE III"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 17,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Mean per-file CC> 10 17% 53% 67% | the share of repositories whosefile-level cumulative CC sits above the per-function risk threshold quadruples across the three years (17%→53%→67%)",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_19",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Mean per-file CC> 10 17% 53% 67%",
+        4
+       ],
+       [
+        "the share of repositories whosefile-level cumulative CC sits above the per-function risk threshold quadruples across the three years (17%→53%→67%)",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Share with mean per-file CC > 10",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE III, row Mean per-file CC> 10",
+      "outcome": "O9",
+      "estimate": "est_19",
+      "estimand_id": "E_O9_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE III"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 53,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Descriptive shares — Main table reporting threshold crossings.",
+      "stats_quote": "Mean per-file CC> 10 17% 53% 67% | the share of repositories whosefile-level cumulative CC sits above the per-function risk threshold quadruples across the three years (17%→53%→67%)",
+      "stats_page": 4,
+      "effect_quote": "Mean per-file CC> 10 17% 53% 67% | the share of repositories whosefile-level cumulative CC sits above the per-function risk threshold quadruples across the three years (17%→53%→67%)",
+      "effect_page": 4,
+      "estimate_id": "est_19",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Mean per-file CC> 10 17% 53% 67%",
+        4
+       ],
+       [
+        "the share of repositories whosefile-level cumulative CC sits above the per-function risk threshold quadruples across the three years (17%→53%→67%)",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Share with mean per-file CC > 10",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE III, row Mean per-file CC> 10",
+      "outcome": "O9",
+      "estimate": "est_20",
+      "estimand_id": "E_O9_2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE III"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 67,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Descriptive shares — Main table reporting threshold crossings.",
+      "stats_quote": "Mean per-file CC> 10 17% 53% 67% | The share of repositories whose code crosses the cyclomatic-complexity threshold the course explicitly enforces in CI climbs from 17% in 2024 to 67% in 2026",
+      "stats_page": 4,
+      "effect_quote": "Mean per-file CC> 10 17% 53% 67% | The share of repositories whose code crosses the cyclomatic-complexity threshold the course explicitly enforces in CI climbs from 17% in 2024 to 67% in 2026",
+      "effect_page": 4,
+      "estimate_id": "est_20",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Mean per-file CC> 10 17% 53% 67%",
+        4
+       ],
+       [
+        "The share of repositories whose code crosses the cyclomatic-complexity threshold the course explicitly enforces in CI climbs from 17% in 2024 to 67% in 2026",
+        1
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Share with mean per-file CC > 10",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE III, row Mean per-file CC> 10",
+      "outcome": "O9",
+      "estimate": "est_21",
+      "estimand_id": "E_O9_3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE III"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 53,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Mean per-file CC> 10 17% 53% 67% | the share of repositories whosefile-level cumulative CC sits above the per-function risk threshold quadruples across the three years (17%→53%→67%)",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_21",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Mean per-file CC> 10 17% 53% 67%",
+        4
+       ],
+       [
+        "the share of repositories whosefile-level cumulative CC sits above the per-function risk threshold quadruples across the three years (17%→53%→67%)",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Share with mean per-file CC > 10",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE III, row Mean per-file CC> 10",
+      "outcome": "O9",
+      "estimate": "est_21",
+      "estimand_id": "E_O9_3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE III"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 67,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Descriptive shares — Main table reporting threshold crossings.",
+      "stats_quote": "Mean per-file CC> 10 17% 53% 67% | the share of repositories whosefile-level cumulative CC sits above the per-function risk threshold quadruples across the three years (17%→53%→67%)",
+      "stats_page": 4,
+      "effect_quote": "Mean per-file CC> 10 17% 53% 67% | the share of repositories whosefile-level cumulative CC sits above the per-function risk threshold quadruples across the three years (17%→53%→67%)",
+      "effect_page": 4,
+      "estimate_id": "est_21",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Mean per-file CC> 10 17% 53% 67%",
+        4
+       ],
+       [
+        "the share of repositories whosefile-level cumulative CC sits above the per-function risk threshold quadruples across the three years (17%→53%→67%)",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Share with MI < 65",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE III, row MI< 65 (SIG “at-risk”)",
+      "outcome": "O10",
+      "estimate": "est_22",
+      "estimand_id": "E_O10_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE III"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 57,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "MI< 65 (SIG “at-risk”) 57% 73% 87% | the share with a weighted-mean MI below the SIG “at-risk” band climbs from a majority to a near-totality (57%→73%→87%)",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_22",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "MI< 65 (SIG “at-risk”) 57% 73% 87%",
+        4
+       ],
+       [
+        "the share with a weighted-mean MI below the SIG “at-risk” band climbs from a majority to a near-totality (57%→73%→87%)",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Share with MI < 65",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE III, row MI< 65 (SIG “at-risk”)",
+      "outcome": "O10",
+      "estimate": "est_22",
+      "estimand_id": "E_O10_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE III"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 73,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Descriptive shares — Main table reporting threshold crossings.",
+      "stats_quote": "MI< 65 (SIG “at-risk”) 57% 73% 87% | the share with a weighted-mean MI below the SIG “at-risk” band climbs from a majority to a near-totality (57%→73%→87%)",
+      "stats_page": 4,
+      "effect_quote": "MI< 65 (SIG “at-risk”) 57% 73% 87% | the share with a weighted-mean MI below the SIG “at-risk” band climbs from a majority to a near-totality (57%→73%→87%)",
+      "effect_page": 4,
+      "estimate_id": "est_22",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "MI< 65 (SIG “at-risk”) 57% 73% 87%",
+        4
+       ],
+       [
+        "the share with a weighted-mean MI below the SIG “at-risk” band climbs from a majority to a near-totality (57%→73%→87%)",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Share with MI < 65",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE III, row MI< 65 (SIG “at-risk”)",
+      "outcome": "O10",
+      "estimate": "est_23",
+      "estimand_id": "E_O10_2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE III"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 87,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Descriptive shares — Main table reporting threshold crossings.",
+      "stats_quote": "MI< 65 (SIG “at-risk”) 57% 73% 87% | the share with maintainability index in the recognised “at-risk” band grows from 57% to 87%",
+      "stats_page": 1,
+      "effect_quote": "MI< 65 (SIG “at-risk”) 57% 73% 87% | the share with maintainability index in the recognised “at-risk” band grows from 57% to 87%",
+      "effect_page": 1,
+      "estimate_id": "est_23",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "MI< 65 (SIG “at-risk”) 57% 73% 87%",
+        4
+       ],
+       [
+        "the share with maintainability index in the recognised “at-risk” band grows from 57% to 87%",
+        1
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Share with MI < 65",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE III, row MI< 65 (SIG “at-risk”)",
+      "outcome": "O10",
+      "estimate": "est_24",
+      "estimand_id": "E_O10_3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE III"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 73,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "MI< 65 (SIG “at-risk”) 57% 73% 87% | the share with a weighted-mean MI below the SIG “at-risk” band climbs from a majority to a near-totality (57%→73%→87%)",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_24",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "MI< 65 (SIG “at-risk”) 57% 73% 87%",
+        4
+       ],
+       [
+        "the share with a weighted-mean MI below the SIG “at-risk” band climbs from a majority to a near-totality (57%→73%→87%)",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Share with MI < 65",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE III, row MI< 65 (SIG “at-risk”)",
+      "outcome": "O10",
+      "estimate": "est_24",
+      "estimand_id": "E_O10_3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE III"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 87,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Descriptive shares — Main table reporting threshold crossings.",
+      "stats_quote": "MI< 65 (SIG “at-risk”) 57% 73% 87% | the share with a weighted-mean MI below the SIG “at-risk” band climbs from a majority to a near-totality (57%→73%→87%)",
+      "stats_page": 4,
+      "effect_quote": "MI< 65 (SIG “at-risk”) 57% 73% 87% | the share with a weighted-mean MI below the SIG “at-risk” band climbs from a majority to a near-totality (57%→73%→87%)",
+      "effect_page": 4,
+      "estimate_id": "est_24",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "MI< 65 (SIG “at-risk”) 57% 73% 87%",
+        4
+       ],
+       [
+        "the share with a weighted-mean MI below the SIG “at-risk” band climbs from a majority to a near-totality (57%→73%→87%)",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Share with MI < 10",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE III, row MI< 10 (Radon rank C)",
+      "outcome": "O11",
+      "estimate": "est_25",
+      "estimand_id": "E_O11_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE III"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 0,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "MI< 10 (Radon rank C) 0% 0% 0%",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_25",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "MI< 10 (Radon rank C) 0% 0% 0%",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Share with MI < 10",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE III, row MI< 10 (Radon rank C)",
+      "outcome": "O11",
+      "estimate": "est_25",
+      "estimand_id": "E_O11_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE III"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 0,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Descriptive shares — Main table reporting threshold crossings.",
+      "stats_quote": "MI< 10 (Radon rank C) 0% 0% 0%",
+      "stats_page": 4,
+      "effect_quote": "MI< 10 (Radon rank C) 0% 0% 0%",
+      "effect_page": 4,
+      "estimate_id": "est_25",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "MI< 10 (Radon rank C) 0% 0% 0%",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Share with MI < 10",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE III, row MI< 10 (Radon rank C)",
+      "outcome": "O11",
+      "estimate": "est_26",
+      "estimand_id": "E_O11_2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE III"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 0,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Descriptive shares — Main table reporting threshold crossings.",
+      "stats_quote": "MI< 10 (Radon rank C) 0% 0% 0%",
+      "stats_page": 4,
+      "effect_quote": "MI< 10 (Radon rank C) 0% 0% 0%",
+      "effect_page": 4,
+      "estimate_id": "est_26",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "MI< 10 (Radon rank C) 0% 0% 0%",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Share with MI < 10",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE III, row MI< 10 (Radon rank C)",
+      "outcome": "O11",
+      "estimate": "est_27",
+      "estimand_id": "E_O11_3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE III"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 0,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "MI< 10 (Radon rank C) 0% 0% 0%",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_27",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "MI< 10 (Radon rank C) 0% 0% 0%",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Share with MI < 10",
+      "measure_unit": "share",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE III, row MI< 10 (Radon rank C)",
+      "outcome": "O11",
+      "estimate": "est_27",
+      "estimand_id": "E_O11_3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE III"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 0,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Descriptive shares — Main table reporting threshold crossings.",
+      "stats_quote": "MI< 10 (Radon rank C) 0% 0% 0%",
+      "stats_page": 4,
+      "effect_quote": "MI< 10 (Radon rank C) 0% 0% 0%",
+      "effect_page": 4,
+      "estimate_id": "est_27",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "MI< 10 (Radon rank C) 0% 0% 0%",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Cyclomatic-complexity density",
+      "measure_unit": "CC per SLOC",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "complexity_density"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O7",
+      "estimate": "est_28",
+      "estimand_id": "E_O7_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 0.18,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Cyclomatic-complexity density rises only modestly (median 0.18 to 0.21;η2 H = 0.05, Cliff’sδ = −0.37 for 2024 vs. 2026)",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_28",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Cyclomatic-complexity density rises only modestly (median 0.18 to 0.21;η2 H = 0.05, Cliff’sδ = −0.37 for 2024 vs. 2026)",
+        3
+       ]
+      ]
+     },
+     {
+      "measure": "Cyclomatic-complexity density",
+      "measure_unit": "CC per SLOC",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "complexity_density"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O7",
+      "estimate": "est_28",
+      "estimand_id": "E_O7_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 0.21,
+      "sd": null,
+      "effect_reported": "−0.37",
+      "effect_value": -0.37,
+      "effect_type": {
+       "value": "other",
+       "proposed": "Cliff's delta"
+      },
+      "effect_units": "Cliff's delta",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Pairwise Cliff's delta on per-SLOC density — Reported in text as a key size-normalized metric.",
+      "stats_quote": "Cyclomatic-complexity density rises only modestly (median 0.18 to 0.21;η2 H = 0.05, Cliff’sδ = −0.37 for 2024 vs. 2026)",
+      "stats_page": 3,
+      "effect_quote": "Cyclomatic-complexity density rises only modestly (median 0.18 to 0.21;η2 H = 0.05, Cliff’sδ = −0.37 for 2024 vs. 2026)",
+      "effect_page": 3,
+      "estimate_id": "est_28",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Cyclomatic-complexity density rises only modestly (median 0.18 to 0.21;η2 H = 0.05, Cliff’sδ = −0.37 for 2024 vs. 2026)",
+        3
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Halstead-effort density",
+      "measure_unit": "HE per SLOC",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "effort_density"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O8",
+      "estimate": "est_29",
+      "estimand_id": "E_O8_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 1.9,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Halstead-effort density, by contrast, rises about 2.5× (median 1.9 to 4.9;δ = −0.70)",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_29",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Halstead-effort density, by contrast, rises about 2.5× (median 1.9 to 4.9;δ = −0.70)",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Halstead-effort density",
+      "measure_unit": "HE per SLOC",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "effort_density"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O8",
+      "estimate": "est_29",
+      "estimand_id": "E_O8_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "not_applicable",
+      "n": null,
+      "n_obs": null,
+      "mean": 4.9,
+      "sd": null,
+      "effect_reported": "−0.70",
+      "effect_value": -0.7,
+      "effect_type": {
+       "value": "other",
+       "proposed": "Cliff's delta"
+      },
+      "effect_units": "Cliff's delta",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Pairwise Cliff's delta on per-SLOC density — Reported in text to show effort scaling beyond volume.",
+      "stats_quote": "Halstead-effort density, by contrast, rises about 2.5× (median 1.9 to 4.9;δ = −0.70)",
+      "stats_page": 4,
+      "effect_quote": "Halstead-effort density, by contrast, rises about 2.5× (median 1.9 to 4.9;δ = −0.70)",
+      "effect_page": 4,
+      "estimate_id": "est_29",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Halstead-effort density, by contrast, rises about 2.5× (median 1.9 to 4.9;δ = −0.70)",
+        4
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     }
+    ],
+    "_runs": {
+     "found": 3,
+     "of": 3,
+     "alt": {}
+    },
+    "task_label_d": "programming",
+    "entry_type": {
+     "value": "single_task",
+     "source": "task card",
+     "settled_by": "two runs"
+    },
+    "task_label_components": [],
+    "task_label_runs": {
+     "found": 2,
+     "of": 2,
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 1.0
+    }
+   },
+   {
+    "task_id": "T2",
+    "task_name": "A voluntary post-project survey of the 2026 cohort",
+    "task_label": {
+     "value": null,
+     "quote": "",
+     "page": 5,
+     "proposed": null,
+     "source": "task card"
+    },
+    "soc_major_group": {
+     "value": "not_applicable",
+     "quote": "",
+     "page": 5,
+     "settled_by": "r2"
+    },
+    "task_structure": {
+     "value": null,
+     "quote": "",
+     "page": 5
+    },
+    "task_embodiment": {
+     "value": null,
+     "quote": "",
+     "page": 5
+    },
+    "knowledge_education": {
+     "value": "No specific knowledge needed to fill out a survey.",
+     "quote": "A voluntary post-project survey of the 2026 cohort received 23 responses",
+     "page": 5,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "Answer survey questions about AI use.",
+     "quote": "A voluntary post-project survey of the 2026 cohort received 23 responses",
+     "page": 5,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "Independent questions.",
+     "quote": "A voluntary post-project survey of the 2026 cohort received 23 responses",
+     "page": 5,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "Survey form.",
+     "quote": "A voluntary post-project survey of the 2026 cohort received 23 responses",
+     "page": 5,
+     "_check": "page"
+    },
+    "task_notes": "Survey on AI-tool use among the 2026 cohort.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Descriptive survey."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Not a work task."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "O12",
+      "outcome_name": "Personal AI-tool use",
+      "how_measured": "self-report survey",
+      "outcome_unit": "share",
+      "outcome_direction": "neutral",
+      "outcome_type": "behaviour",
+      "outcome_finding": "adoption_usage",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C3",
+      "arm_label": "No comparison",
+      "is_baseline": true,
+      "control_type": {
+       "value": "none",
+       "quote": "The survey is anonymous and was not linked to specific repositories, so it functions as team- and cohort-level context",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "members of 17 distinct project teams",
+       "quote": "23 responses from members of 17 distinct project teams",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "students",
+       "quote": "undergraduate teams",
+       "page": 1,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "intermediate",
+       "quote": "undergraduate teams",
+       "page": 1,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "A voluntary post-project survey of the 2026 cohort received 23 responses",
+       "page": 5,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "unspecified"
+       ],
+       "quote": "",
+       "page": 5
+      },
+      "n_arm": {
+       "value": 23,
+       "quote": "A voluntary post-project survey of the 2026 cohort received 23 responses",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Descriptive survey baseline",
+       "quote": "The survey is anonymous and was not linked to specific repositories, so it functions as team- and cohort-level context",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 5
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "A voluntary post-project survey of the 2026 cohort received 23 responses",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 5
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 5
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 5
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Survey arm clearly described."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "sample_expertise": [
+         [
+          "not_applicable",
+          1
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "arm_id": "T3",
+      "arm_label": "2026 cohort survey respondents",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "two of the four “No” respondents explicitly noted that their teammates did use AI assistants, leaving only one of the 17 represented teams with no AI use indicated at any level.",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "members of 17 distinct project teams",
+       "quote": "23 responses from members of 17 distinct project teams",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "students",
+       "quote": "undergraduate teams",
+       "page": 1,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "intermediate",
+       "quote": "undergraduate teams",
+       "page": 1,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "A voluntary post-project survey of the 2026 cohort received 23 responses",
+       "page": 5,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "unspecified"
+       ],
+       "quote": "",
+       "page": 5
+      },
+      "n_arm": {
+       "value": 23,
+       "quote": "A voluntary post-project survey of the 2026 cohort received 23 responses",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Survey of AI tool use",
+       "quote": "two of the four “No” respondents explicitly noted that their teammates did use AI assistants, leaving only one of the 17 represented teams with no AI use indicated at any level.",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 5
+      },
+      "ai_role": {
+       "value": "open_ended_assistance",
+       "quote": "19/23 responses (82.6%) reported personal AI-tool use",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "optional",
+       "quote": "reported personal AI-tool use",
+       "page": 5,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "reported personal AI-tool use",
+       "page": 5,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "observed_usage",
+       "quote": "19/23 responses (82.6%) reported personal AI-tool use",
+       "page": 5,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Survey arm clearly described."
+       }
+      },
+      "_runs": {
+       "found": 2,
+       "of": 3,
+       "alt": {
+        "sample_expertise": [
+         [
+          "not_applicable",
+          1
+         ]
+        ],
+        "ai_model": [
+         [
+          "Codex, GitHub Copilot, ChatGPT, Deepseek, Cursor, Claude, Perplexity, and Qwen",
+          1
+         ]
+        ],
+        "ai_role": [
+         [
+          "other",
+          1
+         ]
+        ],
+        "is_agentic": [
+         [
+          "None",
+          1
+         ]
+        ]
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Personal AI-tool use",
+      "measure_unit": "share",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O12",
+      "estimate": "est_30",
+      "estimand_id": "E_O12_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C3",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "The survey is anonymous and was not linked to specific repositories, so it functions as team- and cohort-level context",
+      "stats_page": 5,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_30",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Personal AI-tool use",
+      "measure_unit": "share",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O12",
+      "estimate": "est_30",
+      "estimand_id": "E_O12_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T3",
+      "vs_arm": "C3",
+      "contrast_type": {
+       "value": "other",
+       "proposed": "descriptive_share"
+      },
+      "estimand_type": "not_applicable",
+      "n": 23,
+      "n_obs": null,
+      "mean": 82.6,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Survey self-report share — Main descriptive statistic of the survey.",
+      "stats_quote": "19/23 responses (82.6%) reported personal AI-tool use",
+      "stats_page": 5,
+      "effect_quote": "19/23 responses (82.6%) reported personal AI-tool use",
+      "effect_page": 5,
+      "estimate_id": "est_30",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "19/23 responses (82.6%) reported personal AI-tool use",
+        5
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     }
+    ],
+    "_runs": {
+     "found": 2,
+     "of": 3,
+     "alt": {
+      "soc_major_group": [
+       [
+        "None",
+        1
+       ]
+      ]
+     }
+    },
+    "task_label_d": null,
+    "entry_type": {
+     "value": "survey_or_test",
+     "source": "task card",
+     "settled_by": "two runs"
+    },
+    "task_label_components": [],
+    "task_label_runs": {
+     "found": 2,
+     "of": 2,
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 0.82
+    }
+   }
+  ],
+  "_runs": {
+   "found": 2,
+   "of": 2,
+   "alt": {
+    "identification_strategy": [
+     [
+      "none",
+      1
+     ]
+    ],
+    "unit_of_analysis": [
+     [
+      "other",
+      1
+     ]
+    ],
+    "data_source": [
+     [
+      [
+       "other",
+       "worker_household_survey"
+      ],
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "quotes": [
+  {
+   "path": "study.scale",
+   "quote": "We compare three consecutive cohorts of undergraduate teams",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "study.research_design",
+   "quote": "Cohort year therefore acts as a natural-experiment proxy for AI adoption.",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "study.identification_strategy",
+   "quote": "The 2024 cohort started before AI coding assistants reached widespread adoption; the 2025 cohort overlapped",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "study.experimental_design",
+   "quote": "three consecutive yearly cohorts of undergraduate teams",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "study.unit_of_analysis",
+   "quote": "The unit of analysis is the (repository URL, year) pair.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.data_source",
+   "quote": "normalised to canonical github.com/<owner>/<repo> URLs",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.period_start_year",
+   "quote": "three consecutive academic years (2024, 2025, 2026)",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.period_end_year",
+   "quote": "three consecutive academic years (2024, 2025, 2026)",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.sample_size",
+   "quote": "37 / 31 / 30 (98 in total) contained Python content",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "study.incentivized",
+   "quote": "The assignment also mandates a fixed set of automated quality gates that students are graded on.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic",
+   "quote": "What does a real software project, accumulated over weeks of AI-assisted work, look like a year or two on?",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_dimension",
+   "quote": "student repositories evolved across a period in which AI tools became mainstream",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_label",
+   "quote": "Teams of four to five students built a small Python web application",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].soc_major_group",
+   "quote": "Teams of four to five students built a small Python web application",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_structure",
+   "quote": "Each team negotiates its own project topic",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_embodiment",
+   "quote": "normalised to canonical github.com/<owner>/<repo> URLs",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].knowledge_education",
+   "quote": "Teams of four to five students built a small Python web application",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].goal_path_specification",
+   "quote": "The assignment specifies three or more interconnected features, an external API integration, and a simple UI",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].interdependence",
+   "quote": "FastAPI for the backend, Streamlit for the frontend, SQLite for storage, and GitHub Actions",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].resources_context",
+   "quote": "using a fixed technology stack: FastAPI for the backend, Streamlit for the frontend",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].control_type",
+   "quote": "The 2024 cohort started before AI coding assistants reached widespread adoption",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population",
+   "quote": "three consecutive yearly cohorts of undergraduate teams",
+   "page": 1,
+   "check": "snapped",
+   "model_quote": "three consecutive yearly cohorts of undergraduate teams (2024, 2025, 2026)"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population_type",
+   "quote": "three consecutive yearly cohorts of undergraduate teams",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_expertise",
+   "quote": "undergraduate teams (2024, 2025, 2026)",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_representativeness",
+   "quote": "offered in three consecutive academic years (2024, 2025, 2026) at a single university",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].n_arm",
+   "quote": "n = 37/31/30 for 2024 / 2025 / 2026.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].arm_description",
+   "quote": "The 2024 cohort started before AI coding assistants reached widespread adoption",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_role",
+   "quote": "The 2024 cohort started before AI coding assistants reached widespread adoption",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].control_type",
+   "quote": "the 2025 cohort overlapped with their mainstreaming",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population",
+   "quote": "three consecutive yearly cohorts of undergraduate teams",
+   "page": 1,
+   "check": "snapped",
+   "model_quote": "three consecutive yearly cohorts of undergraduate teams (2024, 2025, 2026)"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population_type",
+   "quote": "three consecutive yearly cohorts of undergraduate teams",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_expertise",
+   "quote": "undergraduate teams (2024, 2025, 2026)",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_representativeness",
+   "quote": "offered in three consecutive academic years (2024, 2025, 2026) at a single university",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].n_arm",
+   "quote": "n = 37/31/30 for 2024 / 2025 / 2026.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].arm_description",
+   "quote": "the 2025 cohort overlapped with their mainstreaming",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_role",
+   "quote": "AI assistants make code cheap to produce, so cohorts produce more of it",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_use_required",
+   "quote": "AI tool use is not measured per repository — cohort year is only a proxy",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].is_agentic",
+   "quote": "the programmer’s job is no longer to type a control-flow graph out of their head, but to orchestrate",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_measure",
+   "quote": "Cohort year therefore acts as a natural-experiment proxy for AI adoption.",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].control_type",
+   "quote": "the 2026 cohort began with these tools already an assumed part of the toolchain.",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population",
+   "quote": "three consecutive yearly cohorts of undergraduate teams",
+   "page": 1,
+   "check": "snapped",
+   "model_quote": "three consecutive yearly cohorts of undergraduate teams (2024, 2025, 2026)"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population_type",
+   "quote": "three consecutive yearly cohorts of undergraduate teams",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_expertise",
+   "quote": "undergraduate teams (2024, 2025, 2026)",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_representativeness",
+   "quote": "offered in three consecutive academic years (2024, 2025, 2026) at a single university",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].n_arm",
+   "quote": "n = 37/31/30 for 2024 / 2025 / 2026.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].arm_description",
+   "quote": "the 2026 cohort began with these tools already an assumed part of the toolchain.",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_role",
+   "quote": "AI assistants make code cheap to produce, so cohorts produce more of it",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_use_required",
+   "quote": "AI tool use is not measured per repository — cohort year is only a proxy",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].is_agentic",
+   "quote": "the programmer’s job is no longer to type a control-flow graph out of their head, but to orchestrate",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_measure",
+   "quote": "Cohort year therefore acts as a natural-experiment proxy for AI adoption.",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].control_type",
+   "quote": "Cohorts that started their projects in 2025 and 2026 had access to a qualitatively different tool landscape than the 2024 cohort.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_population",
+   "quote": "three consecutive yearly cohorts of undergraduate teams",
+   "page": 1,
+   "check": "snapped",
+   "model_quote": "three consecutive yearly cohorts of undergraduate teams (2024, 2025, 2026)"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_population_type",
+   "quote": "three consecutive yearly cohorts of undergraduate teams",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_expertise",
+   "quote": "undergraduate teams (2024, 2025, 2026)",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_representativeness",
+   "quote": "offered in three consecutive academic years (2024, 2025, 2026) at a single university",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].n_arm",
+   "quote": "n = 37/31/30 for 2024 / 2025 / 2026.",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].arm_description",
+   "quote": "Cohorts that started their projects in 2025 and 2026 had access to a qualitatively different tool landscape than the 2024 cohort.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].ai_role",
+   "quote": "AI assistants make code cheap to produce, so cohorts produce more of it",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].ai_use_required",
+   "quote": "AI tool use is not measured per repository — cohort year is only a proxy",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].is_agentic",
+   "quote": "the programmer’s job is no longer to type a control-flow graph out of their head, but to orchestrate",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].ai_measure",
+   "quote": "Cohort year therefore acts as a natural-experiment proxy for AI adoption.",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].knowledge_education",
+   "quote": "A voluntary post-project survey of the 2026 cohort received 23 responses",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].goal_path_specification",
+   "quote": "A voluntary post-project survey of the 2026 cohort received 23 responses",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].interdependence",
+   "quote": "A voluntary post-project survey of the 2026 cohort received 23 responses",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].resources_context",
+   "quote": "A voluntary post-project survey of the 2026 cohort received 23 responses",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].control_type",
+   "quote": "The survey is anonymous and was not linked to specific repositories, so it functions as team- and cohort-level context",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_population",
+   "quote": "23 responses from members of 17 distinct project teams",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_population_type",
+   "quote": "undergraduate teams",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_expertise",
+   "quote": "undergraduate teams",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_representativeness",
+   "quote": "A voluntary post-project survey of the 2026 cohort received 23 responses",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].n_arm",
+   "quote": "A voluntary post-project survey of the 2026 cohort received 23 responses",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].arm_description",
+   "quote": "The survey is anonymous and was not linked to specific repositories, so it functions as team- and cohort-level context",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].ai_role",
+   "quote": "A voluntary post-project survey of the 2026 cohort received 23 responses",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].control_type",
+   "quote": "two of the four “No” respondents explicitly noted that their teammates did use AI assistants, leaving only one of the 17 represented teams with no AI use indicated at any level.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_population",
+   "quote": "23 responses from members of 17 distinct project teams",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_population_type",
+   "quote": "undergraduate teams",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_expertise",
+   "quote": "undergraduate teams",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_representativeness",
+   "quote": "A voluntary post-project survey of the 2026 cohort received 23 responses",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].n_arm",
+   "quote": "A voluntary post-project survey of the 2026 cohort received 23 responses",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].arm_description",
+   "quote": "two of the four “No” respondents explicitly noted that their teammates did use AI assistants, leaving only one of the 17 represented teams with no AI use indicated at any level.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_role",
+   "quote": "19/23 responses (82.6%) reported personal AI-tool use",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_use_required",
+   "quote": "reported personal AI-tool use",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].is_agentic",
+   "quote": "reported personal AI-tool use",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_measure",
+   "quote": "19/23 responses (82.6%) reported personal AI-tool use",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[0].stats",
+   "quote": "LOC 0.27 − 0.58∗ −0.69∗ −0.05",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[1].stats",
+   "quote": "LOC 0.27 − 0.58∗ −0.69∗ −0.05",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[1].effect",
+   "quote": "LOC 0.27 − 0.58∗ −0.69∗ −0.05",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[2].stats",
+   "quote": "LOC 0.27 − 0.58∗ −0.69∗ −0.05 | The median 2026 repository writes about 2.4× as much code as the median 2024 repository (LOC 1205 → 2872)",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[2].effect",
+   "quote": "LOC 0.27 − 0.58∗ −0.69∗ −0.05 | The median 2026 repository writes about 2.4× as much code as the median 2024 repository (LOC 1205 → 2872)",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[3].stats",
+   "quote": "LOC 0.27 − 0.58∗ −0.69∗ −0.05",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[4].stats",
+   "quote": "LOC 0.27 − 0.58∗ −0.69∗ −0.05",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[4].effect",
+   "quote": "LOC 0.27 − 0.58∗ −0.69∗ −0.05",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[5].stats",
+   "quote": "LLOC 0.26 − 0.57∗ −0.68∗ −0.06",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[6].stats",
+   "quote": "LLOC 0.26 − 0.57∗ −0.68∗ −0.06",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[6].effect",
+   "quote": "LLOC 0.26 − 0.57∗ −0.68∗ −0.06",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[7].stats",
+   "quote": "LLOC 0.26 − 0.57∗ −0.68∗ −0.06",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[7].effect",
+   "quote": "LLOC 0.26 − 0.57∗ −0.68∗ −0.06",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[8].stats",
+   "quote": "LLOC 0.26 − 0.57∗ −0.68∗ −0.06",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[9].stats",
+   "quote": "LLOC 0.26 − 0.57∗ −0.68∗ −0.06",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[9].effect",
+   "quote": "LLOC 0.26 − 0.57∗ −0.68∗ −0.06",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[10].stats",
+   "quote": "SLOC 0.26 − 0.56∗ −0.69∗ −0.08",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[11].stats",
+   "quote": "SLOC 0.26 − 0.56∗ −0.69∗ −0.08",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[11].effect",
+   "quote": "SLOC 0.26 − 0.56∗ −0.69∗ −0.08",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[12].stats",
+   "quote": "SLOC 0.26 − 0.56∗ −0.69∗ −0.08",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[12].effect",
+   "quote": "SLOC 0.26 − 0.56∗ −0.69∗ −0.08",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[13].stats",
+   "quote": "SLOC 0.26 − 0.56∗ −0.69∗ −0.08",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[14].stats",
+   "quote": "SLOC 0.26 − 0.56∗ −0.69∗ −0.08",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[14].effect",
+   "quote": "SLOC 0.26 − 0.56∗ −0.69∗ −0.08",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[15].stats",
+   "quote": "HE 0.37 − 0.67∗ −0.79∗ −0.15",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[16].stats",
+   "quote": "HE 0.37 − 0.67∗ −0.79∗ −0.15",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[16].effect",
+   "quote": "HE 0.37 − 0.67∗ −0.79∗ −0.15",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[17].stats",
+   "quote": "HE 0.37 − 0.67∗ −0.79∗ −0.15 | and embeds nearly 7× the estimated implementation effort (HE 1184→ 7994)",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[17].effect",
+   "quote": "HE 0.37 − 0.67∗ −0.79∗ −0.15 | and embeds nearly 7× the estimated implementation effort (HE 1184→ 7994)",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[18].stats",
+   "quote": "HE 0.37 − 0.67∗ −0.79∗ −0.15",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[19].stats",
+   "quote": "HE 0.37 − 0.67∗ −0.79∗ −0.15",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[19].effect",
+   "quote": "HE 0.37 − 0.67∗ −0.79∗ −0.15",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[20].stats",
+   "quote": "CC 0.31 − 0.59∗ −0.75∗ −0.16",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[21].stats",
+   "quote": "CC 0.31 − 0.59∗ −0.75∗ −0.16",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[21].effect",
+   "quote": "CC 0.31 − 0.59∗ −0.75∗ −0.16",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[22].stats",
+   "quote": "CC 0.31 − 0.59∗ −0.75∗ −0.16",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[22].effect",
+   "quote": "CC 0.31 − 0.59∗ −0.75∗ −0.16",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[23].stats",
+   "quote": "CC 0.31 − 0.59∗ −0.75∗ −0.16",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[24].stats",
+   "quote": "CC 0.31 − 0.59∗ −0.75∗ −0.16",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[24].effect",
+   "quote": "CC 0.31 − 0.59∗ −0.75∗ −0.16",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[25].stats",
+   "quote": "MI 0.12 +0 .31 +0 .52∗ +0.15",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[26].stats",
+   "quote": "MI 0.12 +0 .31 +0 .52∗ +0.15",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[26].effect",
+   "quote": "MI 0.12 +0 .31 +0 .52∗ +0.15",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[27].stats",
+   "quote": "MI 0.12 +0 .31 +0 .52∗ +0.15 | median MI drops from 63.1 to 52.2, crossing the SIG “at-risk” boundary (MI< 65) at the cohort level.",
+   "page": 3,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[27].effect",
+   "quote": "MI 0.12 +0 .31 +0 .52∗ +0.15 | median MI drops from 63.1 to 52.2, crossing the SIG “at-risk” boundary (MI< 65) at the cohort level.",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[28].stats",
+   "quote": "MI 0.12 +0 .31 +0 .52∗ +0.15",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[29].stats",
+   "quote": "MI 0.12 +0 .31 +0 .52∗ +0.15",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[29].effect",
+   "quote": "MI 0.12 +0 .31 +0 .52∗ +0.15",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[30].stats",
+   "quote": "Mean per-file CC> 10 17% 53% 67% | the share of repositories whosefile-level cumulative CC sits above the per-function risk threshold quadruples across the three years (17%→53%→67%)",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[31].stats",
+   "quote": "Mean per-file CC> 10 17% 53% 67% | the share of repositories whosefile-level cumulative CC sits above the per-function risk threshold quadruples across the three years (17%→53%→67%)",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[31].effect",
+   "quote": "Mean per-file CC> 10 17% 53% 67% | the share of repositories whosefile-level cumulative CC sits above the per-function risk threshold quadruples across the three years (17%→53%→67%)",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[32].stats",
+   "quote": "Mean per-file CC> 10 17% 53% 67% | The share of repositories whose code crosses the cyclomatic-complexity threshold the course explicitly enforces in CI climbs from 17% in 2024 to 67% in 2026",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[32].effect",
+   "quote": "Mean per-file CC> 10 17% 53% 67% | The share of repositories whose code crosses the cyclomatic-complexity threshold the course explicitly enforces in CI climbs from 17% in 2024 to 67% in 2026",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[33].stats",
+   "quote": "Mean per-file CC> 10 17% 53% 67% | the share of repositories whosefile-level cumulative CC sits above the per-function risk threshold quadruples across the three years (17%→53%→67%)",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[34].stats",
+   "quote": "Mean per-file CC> 10 17% 53% 67% | the share of repositories whosefile-level cumulative CC sits above the per-function risk threshold quadruples across the three years (17%→53%→67%)",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[34].effect",
+   "quote": "Mean per-file CC> 10 17% 53% 67% | the share of repositories whosefile-level cumulative CC sits above the per-function risk threshold quadruples across the three years (17%→53%→67%)",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[35].stats",
+   "quote": "MI< 65 (SIG “at-risk”) 57% 73% 87% | the share with a weighted-mean MI below the SIG “at-risk” band climbs from a majority to a near-totality (57%→73%→87%)",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[36].stats",
+   "quote": "MI< 65 (SIG “at-risk”) 57% 73% 87% | the share with a weighted-mean MI below the SIG “at-risk” band climbs from a majority to a near-totality (57%→73%→87%)",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[36].effect",
+   "quote": "MI< 65 (SIG “at-risk”) 57% 73% 87% | the share with a weighted-mean MI below the SIG “at-risk” band climbs from a majority to a near-totality (57%→73%→87%)",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[37].stats",
+   "quote": "MI< 65 (SIG “at-risk”) 57% 73% 87% | the share with maintainability index in the recognised “at-risk” band grows from 57% to 87%",
+   "page": 1,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[37].effect",
+   "quote": "MI< 65 (SIG “at-risk”) 57% 73% 87% | the share with maintainability index in the recognised “at-risk” band grows from 57% to 87%",
+   "page": 1,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[38].stats",
+   "quote": "MI< 65 (SIG “at-risk”) 57% 73% 87% | the share with a weighted-mean MI below the SIG “at-risk” band climbs from a majority to a near-totality (57%→73%→87%)",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[39].stats",
+   "quote": "MI< 65 (SIG “at-risk”) 57% 73% 87% | the share with a weighted-mean MI below the SIG “at-risk” band climbs from a majority to a near-totality (57%→73%→87%)",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[39].effect",
+   "quote": "MI< 65 (SIG “at-risk”) 57% 73% 87% | the share with a weighted-mean MI below the SIG “at-risk” band climbs from a majority to a near-totality (57%→73%→87%)",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[40].stats",
+   "quote": "MI< 10 (Radon rank C) 0% 0% 0%",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[41].stats",
+   "quote": "MI< 10 (Radon rank C) 0% 0% 0%",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[41].effect",
+   "quote": "MI< 10 (Radon rank C) 0% 0% 0%",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[42].stats",
+   "quote": "MI< 10 (Radon rank C) 0% 0% 0%",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[42].effect",
+   "quote": "MI< 10 (Radon rank C) 0% 0% 0%",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[43].stats",
+   "quote": "MI< 10 (Radon rank C) 0% 0% 0%",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[44].stats",
+   "quote": "MI< 10 (Radon rank C) 0% 0% 0%",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[44].effect",
+   "quote": "MI< 10 (Radon rank C) 0% 0% 0%",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[45].stats",
+   "quote": "Cyclomatic-complexity density rises only modestly (median 0.18 to 0.21;η2 H = 0.05, Cliff’sδ = −0.37 for 2024 vs. 2026)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[46].stats",
+   "quote": "Cyclomatic-complexity density rises only modestly (median 0.18 to 0.21;η2 H = 0.05, Cliff’sδ = −0.37 for 2024 vs. 2026)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[46].effect",
+   "quote": "Cyclomatic-complexity density rises only modestly (median 0.18 to 0.21;η2 H = 0.05, Cliff’sδ = −0.37 for 2024 vs. 2026)",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[47].stats",
+   "quote": "Halstead-effort density, by contrast, rises about 2.5× (median 1.9 to 4.9;δ = −0.70)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[48].stats",
+   "quote": "Halstead-effort density, by contrast, rises about 2.5× (median 1.9 to 4.9;δ = −0.70)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[48].effect",
+   "quote": "Halstead-effort density, by contrast, rises about 2.5× (median 1.9 to 4.9;δ = −0.70)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[0].stats",
+   "quote": "The survey is anonymous and was not linked to specific repositories, so it functions as team- and cohort-level context",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[1].stats",
+   "quote": "19/23 responses (82.6%) reported personal AI-tool use",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[1].effect",
+   "quote": "19/23 responses (82.6%) reported personal AI-tool use",
+   "page": 5,
+   "check": "page"
+  }
+ ],
+ "issues": [
+  {
+   "path": "study.sample_size",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "sample_size = -1 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[0].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 1205 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[1].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 3003 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[3].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 3003 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[4].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 2872 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[5].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 687 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[6].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 1546 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[7].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 1460 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[8].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 1546 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[9].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 1460 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[10].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 906 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[11].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 1877 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[12].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 2054 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[13].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 1877 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[14].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 2054 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[15].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 1184 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[16].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 7056 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[18].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 7056 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[19].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 7994 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[20].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 151 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[21].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 351 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[22].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 394 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[23].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 351 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[24].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 394 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[25].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 63.1 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[26].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 54.0 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[28].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 54.0 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[29].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 52.2 does not appear in its quote"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 1205 is not in the cited row “LOC” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 3003 is not in the cited row “LOC” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 1205 is not in the cited row “LOC” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 2872 is not in the cited row “LOC” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_3]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 3003 is not in the cited row “LOC” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_3]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 2872 is not in the cited row “LOC” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_4]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 687 is not in the cited row “LLOC” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_4]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 1546 is not in the cited row “LLOC” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_5]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 687 is not in the cited row “LLOC” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_5]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 1460 is not in the cited row “LLOC” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_6]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 1546 is not in the cited row “LLOC” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_6]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 1460 is not in the cited row “LLOC” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_7]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 906 is not in the cited row “SLOC” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_7]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 1877 is not in the cited row “SLOC” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_8]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 906 is not in the cited row “SLOC” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_8]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 2054 is not in the cited row “SLOC” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_9]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 1877 is not in the cited row “SLOC” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_9]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 2054 is not in the cited row “SLOC” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_10]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 1184 is not in the cited row “HE” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_10]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 7056 is not in the cited row “HE” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_11]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 1184 is not in the cited row “HE” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_11]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 7994 is not in the cited row “HE” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_12]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 7056 is not in the cited row “HE” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_12]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 7994 is not in the cited row “HE” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_13]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 151 is not in the cited row “CC” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_13]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 351 is not in the cited row “CC” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_14]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 151 is not in the cited row “CC” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_14]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 394 is not in the cited row “CC” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_15]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 351 is not in the cited row “CC” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_15]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 394 is not in the cited row “CC” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_16]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 63.1 is not in the cited row “MI” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_16]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 54.0 is not in the cited row “MI” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_17]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 63.1 is not in the cited row “MI” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_17]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 52.2 is not in the cited row “MI” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_18]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 54.0 is not in the cited row “MI” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_18]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 52.2 is not in the cited row “MI” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[TABLE II].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “η 2 H” of TABLE II is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[TABLE III].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “2024” of TABLE III is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[TABLE III].panels[0].header[2]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “2025” of TABLE III is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[TABLE III].panels[0].header[3]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “2026” of TABLE III is never cited although the panel is in use"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on O7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O1"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O3"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O4"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O5"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O2"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O6"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O9"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O10"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O11"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O7"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C2 on O8"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C2 on O7"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_25]",
+   "code": "duplicate_numbers_across_estimands",
+   "message": "the same numbers (mean_treat = 0, mean_ref = 0) under estimands E_O11_1, E_O11_2, E_O11_3: est_25, est_26, est_27"
+  },
+  {
+   "severity": "info",
+   "path": "study.identification_strategy",
+   "code": "runs_settled",
+   "message": "'pre_post' by 2 of 3 readings; also none (1)"
+  },
+  {
+   "severity": "info",
+   "path": "study.unit_of_analysis",
+   "code": "runs_settled",
+   "message": "'team' by 2 of 3 readings; also other (1)"
+  },
+  {
+   "severity": "info",
+   "path": "study.data_source",
+   "code": "runs_settled",
+   "message": "('online_platform_data',) by 2 of 3 readings; also ('other', 'worker_household_survey') (1)"
+  },
+  {
+   "severity": "info",
+   "path": "study.focus_topic_secondary",
+   "code": "runs_settled",
+   "message": "() by 2 of 3 readings; also ('productivity',) (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[1].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: None | AI coding assistants"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[2].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: None | AI tools"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[0].arms[3].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: None | AI coding assistants"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].soc_major_group",
+   "code": "runs_settled",
+   "message": "'not_applicable' by 2 of 3 readings; also None (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].arms[0].sample_expertise",
+   "code": "runs_settled",
+   "message": "'intermediate' by 2 of 3 readings; also not_applicable (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].arms[1].sample_expertise",
+   "code": "runs_settled",
+   "message": "'intermediate' by 2 of 3 readings; also not_applicable (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].arms[1].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: None | Codex, GitHub Copilot, ChatGPT, Deepseek, Cursor, Claude, Perplexity, and Qwen"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].arms[1].ai_role",
+   "code": "runs_settled",
+   "message": "'open_ended_assistance' by 2 of 3 readings; also other (1)"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[1].arms[1].is_agentic",
+   "code": "runs_settled",
+   "message": "False by 2 of 3 readings; also None (1)"
+  }
+ ],
+ "stability": {
+  "run": "r2",
+  "tasks_primary": 2,
+  "tasks_run": 2,
+  "tasks_matched": 2,
+  "arms_primary": 6,
+  "arms_matched": 6,
+  "outcomes_primary": 12,
+  "outcomes_matched": 12,
+  "estimands_both": 30,
+  "estimands_only_primary": 0,
+  "estimands_only_run": 0,
+  "estimates_primary": 30,
+  "estimates_stable": 30,
+  "estimates_differ": 0,
+  "estimates_missing": 0,
+  "estimates_extra_in_run": 0,
+  "estimates_other_estimand": 0,
+  "share_unstable_estimates": 0.0,
+  "estimands_model_paired": 0,
+  "estimands_run_only_missed": 0,
+  "design_agreement": {
+   "study": [
+    11,
+    14
+   ],
+   "tasks": [
+    7,
+    8
+   ],
+   "arms": [
+    44,
+    48
+   ]
+  },
+  "design_majority": {
+   "runs": [
+    "r2",
+    "r3"
+   ],
+   "agree": 57,
+   "settled": 9,
+   "wording": 4
+  }
+ }
+}

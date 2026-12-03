@@ -82,12 +82,29 @@ def release_note(c):
         shown = set(json.loads((ROOT / "dashboard" / "data" / rel / "studies.json").read_text())["studies"])
     except (OSError, KeyError, ValueError):
         return {}
-    new = len(c["included_ids"] - shown - _duplicates())
-    gone = len(shown - c["included_ids"])
-    if not new and not gone:
-        return {}
+    # the papers of the second, widened search (ids nd…; screening/scopes/no_design) are in the release since 3 Dec 2026 and are not
+    # counted by the stages above, which describe the first search
+    wide = {r for r in shown if r.startswith("nd")}
+    first = shown - wide
+    new = len(c["included_ids"] - first - _duplicates())
+    gone = len(first - c["included_ids"])
     parts = ([f"{new} included since are not extracted yet"] if new else []) + ([f"{gone} still shown have since left the screening"] if gone else [])
-    return {"note": f"the figures on this site rest on {len(shown)} studies: " + " and ".join(parts)}
+    note = ""
+    if wide:
+        nd = ROOT / "screening" / "scopes" / "no_design"
+        try:
+            w = json.loads((nd / "wider_summary.json").read_text()); ft = json.loads((nd / "fulltext" / "fulltext_summary.json").read_text())
+            how = f" ({w['screened']:,} further records screened by the same steps, {w['kept']:,} kept at the abstract, {ft['papers_with_a_pdf_read']:,} full texts read)"
+        except (OSError, KeyError, ValueError):
+            how = ""
+        flagged = sum(1 for r in csv.DictReader((ROOT / "labeling" / "review_flagged" / "flagged.csv").open(encoding="utf-8")) if r["set"] == "widened" and r["record_id"] in wide) if (ROOT / "labeling" / "review_flagged" / "flagged.csv").exists() else 0
+        note = (f"the figures on this site rest on {len(shown)} papers: {len(first)} of the search described here and {len(wide)} of a second, widened search, "
+                f"the same terms without the words for a study design{how}" + (f"; {flagged} of these {len(wide)} are flagged and wait for a reader" if flagged else ""))
+    elif parts:
+        note = f"the figures on this site rest on {len(shown)} studies"
+    if not note:
+        return {}
+    return {"note": note + (": " if not wide else "; of the first search, ") * bool(parts) + " and ".join(parts)}
 
 
 def _duplicates():

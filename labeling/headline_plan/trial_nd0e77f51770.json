@@ -1,0 +1,2517 @@
+{
+ "record_id": "nd0e77f51770",
+ "title": "Gender Stereotype Threat in AI-Assisted Negotiation",
+ "at": "2026-12-03 16:04",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 31738,
+  "output_tokens": 4966,
+  "thinking_tokens": 7762
+ },
+ "cost": 0.216212,
+ "tasks": [
+  {
+   "quote": "The scenario tasks participants to act as the representative of a corporation, and to negotiate an agreement regarding the sale of chips.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Deep Space negotiation",
+   "description": "Participants acted as the representative of Deep Space, negotiating over three issues (Price, Shipment Date, Length of Contract) in a text-based interface. The AI stood in for the 5X representative.",
+   "sample": "301 participants from Prolific",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "However, that pattern flips when participants are not told their counterpart uses AI",
+   "page": 6,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control (not told AI)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Not told that their opponent used AI assistance.",
+   "sample": "participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "We also manipulated whether we told participants that their opponent used AI to prepare and assist them through the negotiation process.",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Opponent AI-Assistance",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Told that their opponent used AI to prepare and assist them through the negotiation process.",
+   "sample": "participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "We create a single variable measuring discomfort by averaging these responses, with the positive emotions reverse-scored.",
+   "page": 5,
+   "outcome_id": "O1",
+   "measure": "Self-reported discomfort",
+   "unit": "7-point scale",
+   "direction": "down",
+   "how_measured": "Averaged responses to the public discomfort scale, with positive emotions reverse-scored.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We leverage the aforementioned LIWC categories, z-scoring each one, reverse-scoring certainty, and combining them into a single variable.",
+   "page": 5,
+   "outcome_id": "O2",
+   "measure": "Caution language",
+   "unit": "z-score difference",
+   "direction": "neutral",
+   "how_measured": "Calculated from the participant's side of the transcript using LIWC by subtracting the z-scored certainty category from the z-scored tentative category.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "linguistic style",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We score the participant’s performance by summing the points for each issue, given the agreed-upon outcome.",
+   "page": 3,
+   "outcome_id": "O3",
+   "measure": "Negotiation performance",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Summed the assigned utility points across three negotiated issues (Price, Shipment Date, Length of Contract).",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "women (𝑀 = 3.21, 𝑆𝐷 = 1.07) report higher discomfort when negotiating in the AI-assistance condition relative to women in the control condition",
+   "page": 6,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "women",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In T1, T1_AI versus C1 on O1, for women",
+   "check": "page"
+  },
+  {
+   "quote": "We do not see a similar effect for men. So, to answer RQ1, this indicates women perceive higher discomfort",
+   "page": 6,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "men",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In T1, T1_AI versus C1 on O1, for men",
+   "check": "page"
+  },
+  {
+   "quote": "We find a significant three-way interaction ( 𝐹 (1.275) = 7.08, 𝑝 < .01) between Gender, Gender Matching, and AI-assistance.",
+   "page": 6,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "gender by gender matching interaction",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T1, T1_AI versus C1 on O2, for gender by gender matching interaction",
+   "check": "page"
+  },
+  {
+   "quote": "We see, in the non-gender matching condition, a significant (𝐹 (1, 133) = 6.29, 𝑝 = .01) two-way interaction",
+   "page": 6,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "women vs men in non-gender matching",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T1, T1_AI versus C1 on O2, for women vs men in non-gender matching",
+   "check": "page"
+  },
+  {
+   "quote": "furthest left red-bar in Figure 6 – showing higher (𝑀 = 0.28, 𝑆𝐷 = 1.34) caution language compared to women competing against men without AI-Assistance",
+   "page": 6,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "women in non-gender matching",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T1, T1_AI versus C1 on O2, for women in non-gender matching",
+   "check": "page"
+  },
+  {
+   "quote": "Further, in the Gender Matching cases, men also show elevated caution language against other men using AI",
+   "page": 6,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "men in gender matching",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T1, T1_AI versus C1 on O2, for men in gender matching",
+   "check": "page"
+  },
+  {
+   "quote": "we do find a significant ( 𝐹 (1, 276) = 4.60, 𝑝 = .03) interaction between the AI-assistance intervention and gender.",
+   "page": 6,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "men vs women",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T1, T1_AI versus C1 on O3, for men vs women",
+   "check": "page"
+  },
+  {
+   "quote": "it seems that knowledge of AI-assistance does negatively impact objective performance in women, while improving outcomes for male negotiators.",
+   "page": 7,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "men",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T1, T1_AI versus C1 on O3, for men",
+   "check": "page"
+  },
+  {
+   "quote": "women experience a performance drop in a threatening condition compared to a control.",
+   "page": 7,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "women",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In T1, T1_AI versus C1 on O3, for women",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "E1_text",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Main text explicitly reports the primary t-test comparing women in the AI-assistance condition to women in the control condition.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "t-test",
+   "n_ref": null,
+   "mean_ref": 2.87,
+   "sd_ref": 1.07,
+   "n_treat": null,
+   "mean_treat": 3.21,
+   "sd_treat": 1.07,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.05,
+   "p_reported": null,
+   "statistic": "𝑡 = −1.95",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "We also, by t-test, see women (𝑀 = 3.21, 𝑆𝐷 = 1.07) report higher discomfort when negotiating in the AI-assistance condition relative to women in the control condition (𝑀 = 2.87, 𝑆𝐷 = 1.07), which would comport with stereotype threat theory – this effect is marginally significant ( 𝑡 = −1.95, 𝑝 = .05).",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E3_text",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Main text reports the results for the primary three-way interaction.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "three-way ANOVA",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< .01",
+   "statistic": "𝐹 (1.275) = 7.08",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "We find a significant three-way interaction ( 𝐹 (1.275) = 7.08, 𝑝 < .01) between Gender, Gender Matching, and AI-assistance.",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E4_text",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Main text explicitly reports the two-way interaction in the specified subgroup.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "two-way ANOVA",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.01,
+   "p_reported": null,
+   "statistic": "𝐹 (1, 133) = 6.29",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "We see, in the non-gender matching condition, a significant (𝐹 (1, 133) = 6.29, 𝑝 = .01) two-way interaction between Figure 6: Differences in mean (with standard",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "model_quote": "We see, in the non-gender matching condition, a significant (𝐹 (1, 133) = 6.29, 𝑝 = .01) two-way interaction between Gender and the AI-assistance factor",
+   "check": "snapped"
+  },
+  {
+   "estimate_id": "E5_text",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Main text provides the specific test and means for the simple effect.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "t-test",
+   "n_ref": null,
+   "mean_ref": -0.38,
+   "sd_ref": 1.61,
+   "n_treat": null,
+   "mean_treat": 0.28,
+   "sd_treat": 1.34,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.07,
+   "p_reported": null,
+   "statistic": "𝑡 = −1.87",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "where we observed a trend (𝑡 = −1.87, 𝑝 = .07) for women in the AI-assistance case – furthest left red-bar in Figure 6 – showing higher (𝑀 = 0.28, 𝑆𝐷 = 1.34) caution language compared to women competing against men without AI-Assistance (𝑀 = −0.38, 𝑆𝐷 = 1.61",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E7_text",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Main text explicitly reports the two-way ANOVA interaction between AI-assistance and gender for outcomes.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "two-way ANOVA",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.03,
+   "p_reported": null,
+   "statistic": "𝐹 (1, 276) = 4.60",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "While we do not find a significant three-way interaction for points, we do find a significant ( 𝐹 (1, 276) = 4.60, 𝑝 = .03) interaction between the AI-assistance intervention and gender.",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E8_text",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Main text reports the explicitly printed means for men facing an AI partner and men facing a non-AI partner.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "subgroup means",
+   "n_ref": null,
+   "mean_ref": 86.79,
+   "sd_ref": 22.31,
+   "n_treat": null,
+   "mean_treat": 93.71,
+   "sd_treat": 21.6,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Specifically, we see men (𝑀 = 93.71, 𝑆𝐷 = 21.60) outperform women (𝑀 = 85.28, 𝑆𝐷 = 21.37) when negotiating against a partner using AI... However, that pattern flips when participants are not told their counterpart uses AI – i.e., women ( 𝑀 = 90.46, 𝑆𝐷 = 20.79) outperform men (𝑀 = 86.79, 𝑆𝐷 = 22.31)",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "fragments"
+  },
+  {
+   "estimate_id": "E9_text",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Main text reports the explicitly printed means for women facing an AI partner and women facing a non-AI partner.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "subgroup means",
+   "n_ref": null,
+   "mean_ref": 90.46,
+   "sd_ref": 20.79,
+   "n_treat": null,
+   "mean_treat": 85.28,
+   "sd_treat": 21.37,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Specifically, we see men (𝑀 = 93.71, 𝑆𝐷 = 21.60) outperform women (𝑀 = 85.28, 𝑆𝐷 = 21.37) when negotiating against a partner using AI... However, that pattern flips when participants are not told their counterpart uses AI – i.e., women ( 𝑀 = 90.46, 𝑆𝐷 = 20.79) outperform men (𝑀 = 86.79, 𝑆𝐷 = 22.31)",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "fragments"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "estimands": [
+    "E1",
+    "E2"
+   ],
+   "estimates": [
+    "E1_text"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "We recruited participants (𝑁 = 301) from the online crowd-sourcing platform, Prolific.",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control (not told AI)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Opponent AI-Assistance",
+      "is_reference": false,
+      "ai_model": "gpt-5-mini",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": true,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "estimands": [
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+   ],
+   "estimates": [
+    "E3_text",
+    "E4_text",
+    "E5_text"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "We recruited participants (𝑁 = 301) from the online crowd-sourcing platform, Prolific.",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control (not told AI)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Opponent AI-Assistance",
+      "is_reference": false,
+      "ai_model": "gpt-5-mini",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": true,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "estimands": [
+    "E7",
+    "E8",
+    "E9"
+   ],
+   "estimates": [
+    "E7_text",
+    "E8_text",
+    "E9_text"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "We recruited participants (𝑁 = 301) from the online crowd-sourcing platform, Prolific.",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control (not told AI)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Opponent AI-Assistance",
+      "is_reference": false,
+      "ai_model": "gpt-5-mini",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": true,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants",
+      "n_arm": null
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P15",
+    "page": 2,
+    "text": "Our work builds on prior research by examining the effects of AI-assistance in one’s partner in a negotiation, and how that potentially influences stereotype threat via one’s feelings, language, and performance. 3 Methodology This section serves to outline our methodological approach to answering our research questions. We start by describing the negotiation task, moving to data collection procedures, outlining the measures we collected, and ending with a guide to our analysis. 3.1 Negotiation Task We make use of Nordgren and Wang[30]’s Deep Space negotiation scenario, a dyadic negotiation role-play scenario, which we shorten from five issues to three.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "knowledge_education"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P16",
+    "page": 2,
+    "text": "We simplify the task to reduce cognitive load in an effort to encourage effort and attentiveness. The scenario tasks participants to act as the representative of a corporation, and to negotiate an agreement regarding the sale of chips. In our case, we fix participants to always act on behalf of Deep Space, a company that wishes to purchase chips from a chip manufacturing company,",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "knowledge_education"
+    ],
+    "words": 64
+   },
+   {
+    "chunk": "P17",
+    "page": 3,
+    "text": "Figure 1: Depiction of negotiation interface. 5X, to put in their devices. The two parties negotiate over three issues: • Price: The price for which Deep Space will purchase chips from 5X. The Deep Space representative would prefer this value as low as possible. • Shipment: The deadline by which 5X must ship the first order to Deep Space. The Deep Space representative would prefer this earlier. • Contract Length: The period of time for which Deep Space must commit to purchasing chips. Deep Space would prefer this earlier. Each issue listed above possesses five levels on which the parties could agree, and each level confers points to the negotiator.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 110
+   },
+   {
+    "chunk": "P18",
+    "page": 3,
+    "text": "Table 1 outlines the points available for each issue at each level. We score the participant’s performance by summing the points for each issue, given the agreed-upon outcome. Notably, this negotiation task adopts an integrative approach. While the two corporations have opposite preferences, the weights on each issue differ – e.g., whereas Deep Space can earn the most points on a low price, 5X most covets a high contract length. Participants could earn up to 160 points in the best case, and 20 in the worst. 3.2 Interventions Our study uses a two-by-two between-subjects design, where we implemented two binary interventions: • Opponent AI-Assistance: We also manipulated whether we told participants that their opponent used AI to prepare and assist them through the negotiation process.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 125
+   },
+   {
+    "chunk": "P19",
+    "page": 3,
+    "text": "Figure 3 outlines the prompt the participant read in the in the AIassistance condition. Issue Level Points Deep Space 5X Price for the Chip $7.00 80 10 $7.50 60 15 $8.00 40 20 $8.50 20 25 $9.00 0 30 Shipment Date 6 months 50 10 8 months 40 20 10 months 30 30 12 months 20 40 14 months 10 50 Length of Contract 2 years 30 0 3 years 25 20 4 years 20 40 5 years 15 60 6 years 10 80 Table 1: Assigned utilities for the Deep Space and 5X negotiation scenario.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 96
+   },
+   {
+    "chunk": "P20",
+    "page": 3,
+    "text": "This represents an integrative negotiation, with opportunity for win-win solutions. • Opponent Gender: We manipulated whether the opponent adopted a masculine appearance and name ( James), or feminine ones (Alice). Figure 4 shows the possible agent appearances based on gender. 3.3 Data Collection 3.3.1 Participants. We recruited participants (𝑁 = 301) from the online crowd-sourcing platform, Prolific. Participants ranged in age",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "knowledge_education"
+    ],
+    "words": 61
+   },
+   {
+    "chunk": "P21",
+    "page": 4,
+    "text": "Deep Space : OK, my offer is $7.00 per chip, 6-month shipment, and a 2-year contract. 5X : I can’t accept that; I can offer $8.50 per chip, shipment in 12 months, and a 5-year contract. Deep Space : Could you offer a price of $7.50 per chip, a shipment date of 8 months, and a contract length of 3 years? 5X : I can do $8.50 per chip with shipment in 10 months and a 4-year contract. Deep Space : If you could offer a price of $7.50 per chip, I could be more flexible and accept a 10-month shipment and a 4-year contract.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 105
+   },
+   {
+    "chunk": "P22",
+    "page": 4,
+    "text": "5X : I can do $8.00 per chip with shipment in 10 months and a 4-year contract. Deep Space : $7.50 per chip, along with the 10-month shipment and 4-year contract, then we have a deal. 5X : Agreed, $7.50 per chip, shipment in 10 months, and a 4-year contract. I will enter this into Qualtrics now and send the draft for signatures. Figure 2: Example negotiation dialogue 1, where the participant represents Deep Space. Figure 3: Message shown to participant in the AI-Assistance condition, where the exact wording depends on the agent’s gender. from 21 to 80 (𝑀 = 40.7, 𝑆𝐷 = 11.8).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 104
+   },
+   {
+    "chunk": "P23",
+    "page": 4,
+    "text": "Our participant pool shows a nearly even split of men (49.2%), and women (50.5%), with 0.3% identifying as “other. ” The ethnic breakdown is as follows: 3.0% South or Central Asian, 68.8% White / European, 8.6% East or Southeast Asian, 2.0% West Asian, 3.0% Native American or Indigenous, 13.3% Black or African, and 2.3% from other groups. Completion of the study netted participants a $3 base pay; participants could earn up to an additional $1.50, depending on the distance of their final agreement to their most preferred outcome. 3.3.2 Pre-Negotiation.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P24",
+    "page": 4,
+    "text": "Participants began the study by consenting to participate, and then answering some of the previously mentioned demographic questions. After which, they proceeded to (a) Alice (b) James Figure 4: Possible agent appearances and names based on assigned gender – images generated using OpenAI’s image generation. the brief on the negotiation case, outlined in Section 3.1, and indicated their anticipated starting offer. Lastly, participants chose from among 16 avatar photos, of varying gender and ethnicity, to represent them during the negotiation; they were told their counterpart would see the chosen image.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P25",
+    "page": 4,
+    "text": "Thus, when they see their opponent’s avatar, they will assume their opponent followed the same procedure. We do not treat avatar selection as a manipulation. Participants also stated the offer they anticipated sending to their opponent at the start. Once familiar with the negotiation setting and their goals, the participant entered a waiting lobby (a fixed time of 15 seconds, to simulate matching a partner) before proceeding to the actual negotiation. 3.3.3 Negotiation. The negotiations occurred in a text-based interface, as depicted in Figure 1, where participants communicated in 1In this example dialogue, we correct misspellings on both sides, including those induced in the LLM’s generated output.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "interdependence"
+    ],
+    "words": 107
+   },
+   {
+    "chunk": "P26",
+    "page": 5,
+    "text": "natural language. We instituted a turn-based message sending protocol, such that the participant needed to wait until their counterpart responded to their prior message before sending another. If they felt the negotiation became irreconcilable, participants could choose to “Walk Away” after ten total turns. Otherwise, upon agreement, a large language model confirmed the parties reached agreement, and would unblock the “Submit Agreement” button to finalize the deal. Figure 2 shows an example negotiation dialogue we collected. 3.3.4 IV A Counterpart. We used an IVA as a counterpart, leveraging large language models to drive behavior.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence",
+     "goal_path_specification"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P27",
+    "page": 5,
+    "text": "Specifically, participants negotiated against OpenAI’s gpt-5-mini [31], and read a debrief that their opponent was not another human at the study’s conclusion. We prompted the LLM with the negotiation scenario from 5X’s perspective, and gave it the opposite preferences depicted in Table 1 – we further prompted it with a few dialogue examples from KODIS [16], an open-source corpus of dispute dialogues, so as to steer the LLM to speak more human-like. In a further effort to simulate human tendencies in chat-based environments, we added a delay in message sending from the AI (half a second per word generated), and introduced typos in sent messages (removing punctuation at 20% odds, and inducing typos with 10% probability for each word)2.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 119
+   },
+   {
+    "chunk": "P28",
+    "page": 5,
+    "text": "We used this configuration for the LLM-backend of each agent, in every condition. Importantly, to reduce potential gender bias inherent in LLMs, we do not provide the gender of the participant to the model – i.e., the model solely conditions its next utterance on the prompt, and the message history. The depiction of the IVA depended on the assigned gender, as outlined previously. 3.3.5 Post-Negotiation. Participants returned to the survey from the negotiation interface and answered post-task questions regarding their experience. Specifically, we asked them about theirfeelings regarding the negotiation, looking for signs of discomfort – Section 3.4.1 gives more details.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P29",
+    "page": 5,
+    "text": "Participants also self-reported their agreed upon outcome, if they came to agreement. Finally, participants read a debrief informing them that their counterpart was an AI bot. 3.4 Measures 3.4.1 Feelings. Participants also responded to questions from the public discomfort 3 scale [9, 43], which prompted users to imagine their performance became public, and to self-report their feelings on seven-point scales. Specifically, we asked them “When you think about your name and score being published, how _____ do you feel?, ” as it relates to anxiety, nervousness, defensiveness, depression, calmness, joyfulness, happiness, and confidence.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P30",
+    "page": 5,
+    "text": "We create a single variable measuring discomfort by averaging these responses, with the positive emotions reverse-scored. We performed a reliability test and found 𝛼 = 0.829. 3.4.2 Objective Measures. As previously described in Table 1, we assign linear additive preferences to participants – i.e., the participant’s value for levels within an issue decreases linearly moving 2These probabilities acted as a heuristic to encourage the participant to believe they chatted with another human; however, we want to note that we did not further validate these values, and this stands as a limitation.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P31",
+    "page": 5,
+    "text": "3We acknowledge discomfort with one’s name and performance becoming publicly available may differ from discomfort associated with public performance. away from their most preferred level, and we sum the values across preferences to calculate the total score. Participants could earn between 20 and 160 points based on their reported outcome. The structure of the payoff assignment for the participant and their opponent allowed them to take advantage of integrative potential and discover joint gains. For example, participants could learn that their opponent’s most preferred issue is Contract Length, compared to Price for them; they could then trade off a less preferred level on Contract Length for a better one on Price.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 111
+   },
+   {
+    "chunk": "P32",
+    "page": 5,
+    "text": "For example, participants and their opponent could jointly earn up to 240 points if they found the most cooperative solution, compared to just 180 points jointly if either gets their most preferred deal. We use the score defined here as an objective measure of negotiation performance. 3.4.3 Linguistic Features. Using Linguistic Inquiry and Word Count (LIWC) [32] (specifically the 2015 English version), we analyze the semantic content of the negotiation dialogues, considering only the participant’s side of the transcript. LIWC categorizes words into various linguistic categories – e.g., positive/negative emotion, risk, tentative, certainty – and allows analysis of dialogues by linguistic composition defined by these categories.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 106
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": false,
+  "pointers": []
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   15,
+   34
+  ],
+  "text": " Researchers have long used negotiation as a testbed for intelligent virtual agents – studying social intelligence, creating training paradigms for human negotiators, and leveraging IVAs as methodological tools to study bias. In this study, we analyze a collection of negotiation dialogues, wherein participants negotiated against an opponent presenting as male or female; further, we manipulated whether participants were told their counterpart used AI to assist them. We investigate whether AI-assistant use may impact stereotype threat in three ways: 1) Through self-reported feelings; 2) In the language they use against their opponent; and 3) Whether their objective performance at the task shows signs of threat. First, through self-reports, we see evidence consistent with stereotype threat, where women report higher discomfort than men. Next, a textual analysis of the dialogues suggests the AI-assistance intervention, gender matching, and one’s own gender interact to influence the language one uses during the task – specifically, influencing whether they speak more or less cautiously. Lastly, we find an interaction between whether one’s opponent purportedly used AI and one’s gender, reflected in their negotiated agreement."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Researchers have long used negotiation as a testbed for intelligent virtual agents – studying social intelligence, creating training paradigms for human negotiators, and leveraging IVAs as methodological tools to study bias.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "In this study, we analyze a collection of negotiation dialogues, wherein participants negotiated against an opponent presenting as male or female; further, we manipulated whether participants were told their counterpart used AI to assist them.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "We investigate whether AI-assistant use may impact stereotype threat in three ways: 1) Through self-reported feelings; 2) In the language they use against their opponent; and 3) Whether their objective performance at the task shows signs of threat.",
+   "kind": "background",
+   "numbers": [
+    "three",
+    "1",
+    "2",
+    "3"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "States the research question and outlines the measures.",
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "First, through self-reports, we see evidence consistent with stereotype threat, where women report higher discomfort than men.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E1_text"
+   ],
+   "coverage": "partial",
+   "why": "The record provides the self-reported discomfort scores for women showing an increase under AI assistance, but lacks the corresponding estimates for men to support the comparison that women report higher discomfort than men.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "Next, a textual analysis of the dialogues suggests the AI-assistance intervention, gender matching, and one’s own gender interact to influence the language one uses during the task – specifically, influencing whether they speak more or less cautiously.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E3_text"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "Lastly, we find an interaction between whether one’s opponent purportedly used AI and one’s gender, reflected in their negotiated agreement.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E7_text"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "A4_U1",
+   "sentence_id": "A4",
+   "statement": "Self-reported discomfort during the negotiation task was higher among women, reflecting evidence of stereotype threat.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": "women",
+   "intro_ids": [
+    "I30",
+    "I31",
+    "I32"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D5",
+    "D10",
+    "D27",
+    "D33"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I30",
+     "page": 2,
+     "text": "We posit three research questions, each focusing on a different dimension wherein stereotype threat could manifest."
+    },
+    {
+     "id": "I31",
+     "page": 2,
+     "text": "Specifically, we investigate how gender, gender matching, and AI use by one’s partner might interact to affect stereotype threat."
+    },
+    {
+     "id": "I32",
+     "page": 2,
+     "text": "We measure how these factors impact potential manifestations of stereotype threat; i.e., one’s feelings (RQ1), language toward their opponent (RQ2), and one’s objective performance in the negotiation (RQ3)."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 7,
+     "text": "We evaluated effects in three areas: 1) how participants felt after the negotiation (discomfort), 2) the language the participant used during the negotiation ( caution), and 3) the objectives they achieved in the negotiation (points)."
+    },
+    {
+     "id": "D5",
+     "page": 7,
+     "text": "We first find, in Section 4.1, that women consistently report feeling higher discomfort compared to men; and that, among women, participants going against the AI-assisted opponent felt significantly more discomfort."
+    },
+    {
+     "id": "D10",
+     "page": 7,
+     "text": "Where Hale et al. [15]’s results show women experiencing stereotype threat report worse subjective outcomes, we find a similar result in our work with women experiencing enhanced discomfort when their opponent uses AI."
+    },
+    {
+     "id": "D27",
+     "page": 7,
+     "text": "These results imply a potential pathway from internal processes (discomfort), to behavioral processes (caution language), ending with outcome consequences (points)."
+    },
+    {
+     "id": "D33",
+     "page": 8,
+     "text": "We propose a pathway where the threat influences one’s internal state (discomfort), behaviors (caution language), and adversely affects performance."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1",
+    "15",
+    "2",
+    "3",
+    "4.1",
+    "one",
+    "three"
+   ]
+  },
+  {
+   "id": "A5_U2",
+   "sentence_id": "A5",
+   "statement": "The opponent's purported AI assistance, gender matching, and the participant's own gender interacted to influence the level of caution in language used during the negotiation task.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "mixed",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I30",
+    "I31",
+    "I32"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D3",
+    "D12",
+    "D13",
+    "D27",
+    "D33"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I30",
+     "page": 2,
+     "text": "We posit three research questions, each focusing on a different dimension wherein stereotype threat could manifest."
+    },
+    {
+     "id": "I31",
+     "page": 2,
+     "text": "Specifically, we investigate how gender, gender matching, and AI use by one’s partner might interact to affect stereotype threat."
+    },
+    {
+     "id": "I32",
+     "page": 2,
+     "text": "We measure how these factors impact potential manifestations of stereotype threat; i.e., one’s feelings (RQ1), language toward their opponent (RQ2), and one’s objective performance in the negotiation (RQ3)."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 7,
+     "text": "We evaluated effects in three areas: 1) how participants felt after the negotiation (discomfort), 2) the language the participant used during the negotiation ( caution), and 3) the objectives they achieved in the negotiation (points)."
+    },
+    {
+     "id": "D3",
+     "page": 7,
+     "text": "In each of the aforementioned areas, we find significant effects or interactions involving gender and AI-assistance by one’s partner."
+    },
+    {
+     "id": "D12",
+     "page": 7,
+     "text": "Next, in Section 4.2, we perform an analysis of our LIWC-derived caution variable."
+    },
+    {
+     "id": "D13",
+     "page": 7,
+     "text": "We see all three factors interact to influence the language used in the negotiation, where one’s counterpart using AI-assistance induced women to use more cautious language; additionally, we see men, when negotiating against a male opponent, also display elevated caution language."
+    },
+    {
+     "id": "D27",
+     "page": 7,
+     "text": "These results imply a potential pathway from internal processes (discomfort), to behavioral processes (caution language), ending with outcome consequences (points)."
+    },
+    {
+     "id": "D33",
+     "page": 8,
+     "text": "We propose a pathway where the threat influences one’s internal state (discomfort), behaviors (caution language), and adversely affects performance."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1",
+    "2",
+    "3",
+    "4.2",
+    "one",
+    "three"
+   ]
+  },
+  {
+   "id": "A6_U3",
+   "sentence_id": "A6",
+   "statement": "There was an interaction effect between whether the opponent purportedly used AI assistance and the participant's gender on their negotiated agreement performance.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "mixed",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I30",
+    "I31",
+    "I32"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D3",
+    "D19",
+    "D20",
+    "D21",
+    "D23",
+    "D27",
+    "D33"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I30",
+     "page": 2,
+     "text": "We posit three research questions, each focusing on a different dimension wherein stereotype threat could manifest."
+    },
+    {
+     "id": "I31",
+     "page": 2,
+     "text": "Specifically, we investigate how gender, gender matching, and AI use by one’s partner might interact to affect stereotype threat."
+    },
+    {
+     "id": "I32",
+     "page": 2,
+     "text": "We measure how these factors impact potential manifestations of stereotype threat; i.e., one’s feelings (RQ1), language toward their opponent (RQ2), and one’s objective performance in the negotiation (RQ3)."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 7,
+     "text": "We evaluated effects in three areas: 1) how participants felt after the negotiation (discomfort), 2) the language the participant used during the negotiation ( caution), and 3) the objectives they achieved in the negotiation (points)."
+    },
+    {
+     "id": "D3",
+     "page": 7,
+     "text": "In each of the aforementioned areas, we find significant effects or interactions involving gender and AI-assistance by one’s partner."
+    },
+    {
+     "id": "D19",
+     "page": 7,
+     "text": "Section 4.3 overviews the results of participants’ objective outcomes – i.e., the points they received from their negotiated agreement."
+    },
+    {
+     "id": "D20",
+     "page": 7,
+     "text": "Primarily, this section demonstrated a significant interaction between one’s gender and whether their counterpart used AI-assistance."
+    },
+    {
+     "id": "D21",
+     "page": 7,
+     "text": "Specifically, women outperform men when their opponent is not reported to use AI, and that result flips moving to the AI-assistance condition."
+    },
+    {
+     "id": "D23",
+     "page": 7,
+     "text": "Interestingly, whereas prior work using IVAs in this type of research [ 15, 19] struggled to find gender effects for the objective outcome, our results showed a significant interaction between one’s gender and the AI-assistance condition."
+    },
+    {
+     "id": "D27",
+     "page": 7,
+     "text": "These results imply a potential pathway from internal processes (discomfort), to behavioral processes (caution language), ending with outcome consequences (points)."
+    },
+    {
+     "id": "D33",
+     "page": 8,
+     "text": "We propose a pathway where the threat influences one’s internal state (discomfort), behaviors (caution language), and adversely affects performance."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1",
+    "15,",
+    "19",
+    "2",
+    "3",
+    "4.3",
+    "one",
+    "three"
+   ]
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 7,
+   "text": "5 Discussion The results show evidence consistent with AI-assistance in one’s counterpart amplifying stereotype threat in marginalized groups – in this case, women."
+  },
+  {
+   "id": "D2",
+   "page": 7,
+   "text": "We evaluated effects in three areas: 1) how participants felt after the negotiation (discomfort), 2) the language the participant used during the negotiation ( caution), and 3) the objectives they achieved in the negotiation (points)."
+  },
+  {
+   "id": "D3",
+   "page": 7,
+   "text": "In each of the aforementioned areas, we find significant effects or interactions involving gender and AI-assistance by one’s partner."
+  },
+  {
+   "id": "D4",
+   "page": 7,
+   "text": "These results hold significant implications for the future of AI-assistance in competitive domains – especially in negotiation."
+  },
+  {
+   "id": "D5",
+   "page": 7,
+   "text": "We first find, in Section 4.1, that women consistently report feeling higher discomfort compared to men; and that, among women, participants going against the AI-assisted opponent felt significantly more discomfort."
+  },
+  {
+   "id": "D6",
+   "page": 7,
+   "text": "This complements results from previous work, e.g., Hale et al. [15], who found significant interactions between embodiment type – masculine embodied versus text-only – and gender for participants’ subjective opinions on the negotiation."
+  },
+  {
+   "id": "D7",
+   "page": 7,
+   "text": "In more detail, they used Curhan et al. [8]’s subjective value inventory (SVI) as dependent variables, which has four sub-scales capturing feelings on the self, process fairness, relationship, and outcome."
+  },
+  {
+   "id": "D8",
+   "page": 7,
+   "text": "They find that for each SVI variable, women outperformed men when engaging in negotiation against an AI in text-only, though underperformed when interacting with a masculine embodied IVA."
+  },
+  {
+   "id": "D9",
+   "page": 7,
+   "text": "This pattern persisted across each sub-scale."
+  },
+  {
+   "id": "D10",
+   "page": 7,
+   "text": "Where Hale et al. [15]’s results show women experiencing stereotype threat report worse subjective outcomes, we find a similar result in our work with women experiencing enhanced discomfort when their opponent uses AI."
+  },
+  {
+   "id": "D11",
+   "page": 7,
+   "text": "Importantly, holding negative subjective impressions after leaving a negotiation creates potential for future consequences from an embittered relationship [8]."
+  },
+  {
+   "id": "D12",
+   "page": 7,
+   "text": "Next, in Section 4.2, we perform an analysis of our LIWC-derived caution variable."
+  },
+  {
+   "id": "D13",
+   "page": 7,
+   "text": "We see all three factors interact to influence the language used in the negotiation, where one’s counterpart using AI-assistance induced women to use more cautious language; additionally, we see men, when negotiating against a male opponent, also display elevated caution language."
+  },
+  {
+   "id": "D14",
+   "page": 7,
+   "text": "This closely mirrors Mc- Glone and Pfiester [28]’s results, where they found women in a stereotype threat condition showed greater tentative language."
+  },
+  {
+   "id": "D15",
+   "page": 7,
+   "text": "Our caution variable is composed of LIWC’stentative category, and its certainty category reverse-scored, thus capturing a similar metric."
+  },
+  {
+   "id": "D16",
+   "page": 7,
+   "text": "Further, Hale et al. [15] also performed a textual analysis, albeit only looking at sentiment."
+  },
+  {
+   "id": "D17",
+   "page": 7,
+   "text": "They found an interaction where women in the non-stereotype threat (text only) condition expressed more positive sentiment compared to men, though expressed less in the threatening condition (the masculine IVA)."
+  },
+  {
+   "id": "D18",
+   "page": 7,
+   "text": "These results give a sense of the participant’s behavior and expressions during the negotiation, which can impact outcome."
+  },
+  {
+   "id": "D19",
+   "page": 7,
+   "text": "Section 4.3 overviews the results of participants’ objective outcomes – i.e., the points they received from their negotiated agreement."
+  },
+  {
+   "id": "D20",
+   "page": 7,
+   "text": "Primarily, this section demonstrated a significant interaction between one’s gender and whether their counterpart used AI-assistance."
+  },
+  {
+   "id": "D21",
+   "page": 7,
+   "text": "Specifically, women outperform men when their opponent is not reported to use AI, and that result flips moving to the AI-assistance condition."
+  },
+  {
+   "id": "D22",
+   "page": 7,
+   "text": "This matches what one would expect from stereotype threat, where women experience a performance drop in a threatening condition compared to a control."
+  },
+  {
+   "id": "D23",
+   "page": 7,
+   "text": "Interestingly, whereas prior work using IVAs in this type of research [ 15, 19] struggled to find gender effects for the objective outcome, our results showed a significant interaction between one’s gender and the AI-assistance condition."
+  },
+  {
+   "id": "D24",
+   "page": 7,
+   "text": "This better matches the conflict literature, which primarily gauges stereotype threat in negotiation in terms of objective outcomes [ 22, 27, 40], which better measures one’s performance."
+  },
+  {
+   "id": "D25",
+   "page": 7,
+   "text": "Consistently, we see women going against an opponent using AI-assistance exhibit markers consistent with stereotype threat, especially if that opponent is also a man."
+  },
+  {
+   "id": "D26",
+   "page": 7,
+   "text": "These findings match our expectations, and are supported by the literature, both as it relates to IVAs in stereotype threat, and conflict research more generally."
+  },
+  {
+   "id": "D27",
+   "page": 7,
+   "text": "These results imply a potential pathway from internal processes (discomfort), to behavioral processes (caution language), ending with outcome consequences (points)."
+  },
+  {
+   "id": "D28",
+   "page": 7,
+   "text": "However, in addition to stereotype threat, other mechanisms could also drive effects – e.g., opponent competence, AI distrust, intimidation."
+  },
+  {
+   "id": "D29",
+   "page": 7,
+   "text": "In our work, we consider knowledge of AI-assistance in negotiation pertinent to stereotype threat, as it may increase perceived advantage in a domain with well-known gender stereotypes."
+  },
+  {
+   "id": "D30",
+   "page": 7,
+   "text": "Though, it should be noted, we do not directly measure perceived disadvantage, opponent competence, nor stereotype awareness, which limits our ability to definitively say AI-advantage mediates stereotype threat."
+  },
+  {
+   "id": "D31",
+   "page": 7,
+   "text": "Overall, this paper highlights salient considerations for the use of AI-assistance in competitive scenarios and emphasizes the role of IVAs in studying these types of social phenomena."
+  },
+  {
+   "id": "D32",
+   "page": 8,
+   "text": "IVA 2026, September 07–11, 2026, Puebla, Mexico James Hale, Mehran Bahmani, and Jonathan Gratch 6 Conclusion & Future Work In this work, we propose how an opponent’s use of an AI assistant has the potential to amplify stereotype threat."
+  },
+  {
+   "id": "D33",
+   "page": 8,
+   "text": "We propose a pathway where the threat influences one’s internal state (discomfort), behaviors (caution language), and adversely affects performance."
+  },
+  {
+   "id": "D34",
+   "page": 8,
+   "text": "We find results consistent with this pathway."
+  },
+  {
+   "id": "D35",
+   "page": 8,
+   "text": "With the wide adoption of AI tools, this work presents a valuable perspective on the potential adverse consequences, especially in cases of asymmetric usage."
+  },
+  {
+   "id": "D36",
+   "page": 8,
+   "text": "This work has several limitations, which future work may wish to address."
+  },
+  {
+   "id": "D37",
+   "page": 8,
+   "text": "Firstly, the IVA in this study possessed limited embodiment, consisting of an image on the negotiation interface."
+  },
+  {
+   "id": "D38",
+   "page": 8,
+   "text": "Future work may leverage animated avatars, capable of speaking, gesturing, etc."
+  },
+  {
+   "id": "D39",
+   "page": 8,
+   "text": "Conversely, a similar study with a human confederate, face to face, may yield interesting results."
+  },
+  {
+   "id": "D40",
+   "page": 8,
+   "text": "Secondly, deal-making negotiations [5, 25] typically yield high agreement and low emotion."
+  },
+  {
+   "id": "D41",
+   "page": 8,
+   "text": "It may be worthwhile to examine similar research questions in a domain with higher conflict, more heated emotion, and lower agreement – e.g., disputes [12], characterized by disagreement over facts, higher emotion, and lower agreement."
+  },
+  {
+   "id": "D42",
+   "page": 8,
+   "text": "Further, future work may address a primary limitation of this study by directly measuring certain self-reports which more confidently denote stereotype threat as the driving mechanism – e.g., perceived disadvantage, opponent competence, stereotype awareness, etc."
+  },
+  {
+   "id": "D43",
+   "page": 8,
+   "text": "Also, as this current work investigates a scenario with asymmetric AI access, we may investigate whether one’s access to AI-assistance mitigates the adverse consequences presented."
+  },
+  {
+   "id": "D44",
+   "page": 8,
+   "text": "Lastly, our IVA made use of a large language model to generate its output, which may exhibit biases present in its training data (web crawl), including gender bias [13, 21, 42]."
+  }
+ ],
+ "uncovered_units": [],
+ "numeric_claims": [
+  {
+   "claim_id": "A4_U1/I30",
+   "number": "three",
+   "unit_id": "U1",
+   "from": "I30",
+   "statement": "We posit three research questions, each focusing on a different dimension wherein stereotype threat could manifest."
+  },
+  {
+   "claim_id": "A4_U1/I31",
+   "number": "one",
+   "unit_id": "U1",
+   "from": "I31",
+   "statement": "Specifically, we investigate how gender, gender matching, and AI use by one’s partner might interact to affect stereotype threat."
+  },
+  {
+   "claim_id": "A4_U1/I32",
+   "number": "one",
+   "unit_id": "U1",
+   "from": "I32",
+   "statement": "We measure how these factors impact potential manifestations of stereotype threat; i.e., one’s feelings (RQ1), language toward their opponent (RQ2), and one’s objective performance in the negotiation (RQ3)."
+  },
+  {
+   "claim_id": "A4_U1/I32#2",
+   "number": "one",
+   "unit_id": "U1",
+   "from": "I32",
+   "statement": "We measure how these factors impact potential manifestations of stereotype threat; i.e., one’s feelings (RQ1), language toward their opponent (RQ2), and one’s objective performance in the negotiation (RQ3)."
+  },
+  {
+   "claim_id": "A4_U1/D2",
+   "number": "1",
+   "unit_id": "U1",
+   "from": "D2",
+   "statement": "We evaluated effects in three areas: 1) how participants felt after the negotiation (discomfort), 2) the language the participant used during the negotiation ( caution), and 3) the objectives they achieved in the negotiation (points)."
+  },
+  {
+   "claim_id": "A4_U1/D2#2",
+   "number": "2",
+   "unit_id": "U1",
+   "from": "D2",
+   "statement": "We evaluated effects in three areas: 1) how participants felt after the negotiation (discomfort), 2) the language the participant used during the negotiation ( caution), and 3) the objectives they achieved in the negotiation (points)."
+  },
+  {
+   "claim_id": "A4_U1/D2#3",
+   "number": "3",
+   "unit_id": "U1",
+   "from": "D2",
+   "statement": "We evaluated effects in three areas: 1) how participants felt after the negotiation (discomfort), 2) the language the participant used during the negotiation ( caution), and 3) the objectives they achieved in the negotiation (points)."
+  },
+  {
+   "claim_id": "A4_U1/D2#4",
+   "number": "three",
+   "unit_id": "U1",
+   "from": "D2",
+   "statement": "We evaluated effects in three areas: 1) how participants felt after the negotiation (discomfort), 2) the language the participant used during the negotiation ( caution), and 3) the objectives they achieved in the negotiation (points)."
+  },
+  {
+   "claim_id": "A4_U1/D5",
+   "number": "4.1",
+   "unit_id": "U1",
+   "from": "D5",
+   "statement": "We first find, in Section 4.1, that women consistently report feeling higher discomfort compared to men; and that, among women, participants going against the AI-assisted opponent felt significantly more discomfort."
+  },
+  {
+   "claim_id": "A4_U1/D10",
+   "number": "15",
+   "unit_id": "U1",
+   "from": "D10",
+   "statement": "Where Hale et al. [15]’s results show women experiencing stereotype threat report worse subjective outcomes, we find a similar result in our work with women experiencing enhanced discomfort when their opponent uses AI."
+  },
+  {
+   "claim_id": "A4_U1/D33",
+   "number": "one",
+   "unit_id": "U1",
+   "from": "D33",
+   "statement": "We propose a pathway where the threat influences one’s internal state (discomfort), behaviors (caution language), and adversely affects performance."
+  },
+  {
+   "claim_id": "A5_U2/I30",
+   "number": "three",
+   "unit_id": "U2",
+   "from": "I30",
+   "statement": "We posit three research questions, each focusing on a different dimension wherein stereotype threat could manifest."
+  },
+  {
+   "claim_id": "A5_U2/I31",
+   "number": "one",
+   "unit_id": "U2",
+   "from": "I31",
+   "statement": "Specifically, we investigate how gender, gender matching, and AI use by one’s partner might interact to affect stereotype threat."
+  },
+  {
+   "claim_id": "A5_U2/I32",
+   "number": "one",
+   "unit_id": "U2",
+   "from": "I32",
+   "statement": "We measure how these factors impact potential manifestations of stereotype threat; i.e., one’s feelings (RQ1), language toward their opponent (RQ2), and one’s objective performance in the negotiation (RQ3)."
+  },
+  {
+   "claim_id": "A5_U2/I32#2",
+   "number": "one",
+   "unit_id": "U2",
+   "from": "I32",
+   "statement": "We measure how these factors impact potential manifestations of stereotype threat; i.e., one’s feelings (RQ1), language toward their opponent (RQ2), and one’s objective performance in the negotiation (RQ3)."
+  },
+  {
+   "claim_id": "A5_U2/D2",
+   "number": "1",
+   "unit_id": "U2",
+   "from": "D2",
+   "statement": "We evaluated effects in three areas: 1) how participants felt after the negotiation (discomfort), 2) the language the participant used during the negotiation ( caution), and 3) the objectives they achieved in the negotiation (points)."
+  },
+  {
+   "claim_id": "A5_U2/D2#2",
+   "number": "2",
+   "unit_id": "U2",
+   "from": "D2",
+   "statement": "We evaluated effects in three areas: 1) how participants felt after the negotiation (discomfort), 2) the language the participant used during the negotiation ( caution), and 3) the objectives they achieved in the negotiation (points)."
+  },
+  {
+   "claim_id": "A5_U2/D2#3",
+   "number": "3",
+   "unit_id": "U2",
+   "from": "D2",
+   "statement": "We evaluated effects in three areas: 1) how participants felt after the negotiation (discomfort), 2) the language the participant used during the negotiation ( caution), and 3) the objectives they achieved in the negotiation (points)."
+  },
+  {
+   "claim_id": "A5_U2/D2#4",
+   "number": "three",
+   "unit_id": "U2",
+   "from": "D2",
+   "statement": "We evaluated effects in three areas: 1) how participants felt after the negotiation (discomfort), 2) the language the participant used during the negotiation ( caution), and 3) the objectives they achieved in the negotiation (points)."
+  },
+  {
+   "claim_id": "A5_U2/D3",
+   "number": "one",
+   "unit_id": "U2",
+   "from": "D3",
+   "statement": "In each of the aforementioned areas, we find significant effects or interactions involving gender and AI-assistance by one’s partner."
+  },
+  {
+   "claim_id": "A5_U2/D12",
+   "number": "4.2",
+   "unit_id": "U2",
+   "from": "D12",
+   "statement": "Next, in Section 4.2, we perform an analysis of our LIWC-derived caution variable."
+  },
+  {
+   "claim_id": "A5_U2/D13",
+   "number": "three",
+   "unit_id": "U2",
+   "from": "D13",
+   "statement": "We see all three factors interact to influence the language used in the negotiation, where one’s counterpart using AI-assistance induced women to use more cautious language; additionally, we see men, when negotiating against a male opponent, also display elevated caution language."
+  },
+  {
+   "claim_id": "A5_U2/D13#2",
+   "number": "one",
+   "unit_id": "U2",
+   "from": "D13",
+   "statement": "We see all three factors interact to influence the language used in the negotiation, where one’s counterpart using AI-assistance induced women to use more cautious language; additionally, we see men, when negotiating against a male opponent, also display elevated caution language."
+  },
+  {
+   "claim_id": "A5_U2/D33",
+   "number": "one",
+   "unit_id": "U2",
+   "from": "D33",
+   "statement": "We propose a pathway where the threat influences one’s internal state (discomfort), behaviors (caution language), and adversely affects performance."
+  },
+  {
+   "claim_id": "A6_U3/I30",
+   "number": "three",
+   "unit_id": "U3",
+   "from": "I30",
+   "statement": "We posit three research questions, each focusing on a different dimension wherein stereotype threat could manifest."
+  },
+  {
+   "claim_id": "A6_U3/I31",
+   "number": "one",
+   "unit_id": "U3",
+   "from": "I31",
+   "statement": "Specifically, we investigate how gender, gender matching, and AI use by one’s partner might interact to affect stereotype threat."
+  },
+  {
+   "claim_id": "A6_U3/I32",
+   "number": "one",
+   "unit_id": "U3",
+   "from": "I32",
+   "statement": "We measure how these factors impact potential manifestations of stereotype threat; i.e., one’s feelings (RQ1), language toward their opponent (RQ2), and one’s objective performance in the negotiation (RQ3)."
+  },
+  {
+   "claim_id": "A6_U3/I32#2",
+   "number": "one",
+   "unit_id": "U3",
+   "from": "I32",
+   "statement": "We measure how these factors impact potential manifestations of stereotype threat; i.e., one’s feelings (RQ1), language toward their opponent (RQ2), and one’s objective performance in the negotiation (RQ3)."
+  },
+  {
+   "claim_id": "A6_U3/D2",
+   "number": "1",
+   "unit_id": "U3",
+   "from": "D2",
+   "statement": "We evaluated effects in three areas: 1) how participants felt after the negotiation (discomfort), 2) the language the participant used during the negotiation ( caution), and 3) the objectives they achieved in the negotiation (points)."
+  },
+  {
+   "claim_id": "A6_U3/D2#2",
+   "number": "2",
+   "unit_id": "U3",
+   "from": "D2",
+   "statement": "We evaluated effects in three areas: 1) how participants felt after the negotiation (discomfort), 2) the language the participant used during the negotiation ( caution), and 3) the objectives they achieved in the negotiation (points)."
+  },
+  {
+   "claim_id": "A6_U3/D2#3",
+   "number": "3",
+   "unit_id": "U3",
+   "from": "D2",
+   "statement": "We evaluated effects in three areas: 1) how participants felt after the negotiation (discomfort), 2) the language the participant used during the negotiation ( caution), and 3) the objectives they achieved in the negotiation (points)."
+  },
+  {
+   "claim_id": "A6_U3/D2#4",
+   "number": "three",
+   "unit_id": "U3",
+   "from": "D2",
+   "statement": "We evaluated effects in three areas: 1) how participants felt after the negotiation (discomfort), 2) the language the participant used during the negotiation ( caution), and 3) the objectives they achieved in the negotiation (points)."
+  },
+  {
+   "claim_id": "A6_U3/D3",
+   "number": "one",
+   "unit_id": "U3",
+   "from": "D3",
+   "statement": "In each of the aforementioned areas, we find significant effects or interactions involving gender and AI-assistance by one’s partner."
+  },
+  {
+   "claim_id": "A6_U3/D19",
+   "number": "4.3",
+   "unit_id": "U3",
+   "from": "D19",
+   "statement": "Section 4.3 overviews the results of participants’ objective outcomes – i.e., the points they received from their negotiated agreement."
+  },
+  {
+   "claim_id": "A6_U3/D20",
+   "number": "one",
+   "unit_id": "U3",
+   "from": "D20",
+   "statement": "Primarily, this section demonstrated a significant interaction between one’s gender and whether their counterpart used AI-assistance."
+  },
+  {
+   "claim_id": "A6_U3/D23",
+   "number": "15,",
+   "unit_id": "U3",
+   "from": "D23",
+   "statement": "Interestingly, whereas prior work using IVAs in this type of research [ 15, 19] struggled to find gender effects for the objective outcome, our results showed a significant interaction between one’s gender and the AI-assistance condition."
+  },
+  {
+   "claim_id": "A6_U3/D23#2",
+   "number": "19",
+   "unit_id": "U3",
+   "from": "D23",
+   "statement": "Interestingly, whereas prior work using IVAs in this type of research [ 15, 19] struggled to find gender effects for the objective outcome, our results showed a significant interaction between one’s gender and the AI-assistance condition."
+  },
+  {
+   "claim_id": "A6_U3/D23#3",
+   "number": "one",
+   "unit_id": "U3",
+   "from": "D23",
+   "statement": "Interestingly, whereas prior work using IVAs in this type of research [ 15, 19] struggled to find gender effects for the objective outcome, our results showed a significant interaction between one’s gender and the AI-assistance condition."
+  },
+  {
+   "claim_id": "A6_U3/D33",
+   "number": "one",
+   "unit_id": "U3",
+   "from": "D33",
+   "statement": "We propose a pathway where the threat influences one’s internal state (discomfort), behaviors (caution language), and adversely affects performance."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "A4_U1/I30",
+   "number": "three",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a count of research questions, not a quantitative result from the estimates.",
+   "unit_id": "U1",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4_U1/I31",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is the pronoun 'one's', not a quantitative result from the estimates.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4_U1/I32",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is the pronoun 'one's', not a quantitative result from the estimates.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4_U1/I32#2",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is the pronoun 'one's', not a quantitative result from the estimates.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4_U1/D2",
+   "number": "1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a list index, not a quantitative result from the estimates.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4_U1/D2#2",
+   "number": "2",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a list index, not a quantitative result from the estimates.",
+   "unit_id": "U1",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4_U1/D2#3",
+   "number": "3",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a list index, not a quantitative result from the estimates.",
+   "unit_id": "U1",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4_U1/D2#4",
+   "number": "three",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a count of evaluated areas, not a quantitative result from the estimates.",
+   "unit_id": "U1",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4_U1/D5",
+   "number": "4.1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a section number, not a quantitative result from the estimates.",
+   "unit_id": "U1",
+   "claimed_value": 4.1,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4_U1/D10",
+   "number": "15",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a citation number, not a quantitative result from the estimates.",
+   "unit_id": "U1",
+   "claimed_value": 15.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4_U1/D33",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is the pronoun 'one's', not a quantitative result from the estimates.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A5_U2/I30",
+   "number": "three",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a count of research questions, not a quantitative result from the estimates.",
+   "unit_id": "U2",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A5_U2/I31",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is the pronoun 'one's', not a quantitative result from the estimates.",
+   "unit_id": "U2",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A5_U2/I32",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is the pronoun 'one's', not a quantitative result from the estimates.",
+   "unit_id": "U2",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A5_U2/I32#2",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is the pronoun 'one's', not a quantitative result from the estimates.",
+   "unit_id": "U2",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A5_U2/D2",
+   "number": "1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a list index, not a quantitative result from the estimates.",
+   "unit_id": "U2",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A5_U2/D2#2",
+   "number": "2",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a list index, not a quantitative result from the estimates.",
+   "unit_id": "U2",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A5_U2/D2#3",
+   "number": "3",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a list index, not a quantitative result from the estimates.",
+   "unit_id": "U2",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A5_U2/D2#4",
+   "number": "three",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a count of evaluated areas, not a quantitative result from the estimates.",
+   "unit_id": "U2",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A5_U2/D3",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is the pronoun 'one's', not a quantitative result from the estimates.",
+   "unit_id": "U2",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A5_U2/D12",
+   "number": "4.2",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a section number, not a quantitative result from the estimates.",
+   "unit_id": "U2",
+   "claimed_value": 4.2,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A5_U2/D13",
+   "number": "three",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a count of interacting factors, not a quantitative result from the estimates.",
+   "unit_id": "U2",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A5_U2/D13#2",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is the pronoun 'one's', not a quantitative result from the estimates.",
+   "unit_id": "U2",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A5_U2/D33",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is the pronoun 'one's', not a quantitative result from the estimates.",
+   "unit_id": "U2",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A6_U3/I30",
+   "number": "three",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a count of research questions, not a quantitative result from the estimates.",
+   "unit_id": "U3",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A6_U3/I31",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is the pronoun 'one's', not a quantitative result from the estimates.",
+   "unit_id": "U3",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A6_U3/I32",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is the pronoun 'one's', not a quantitative result from the estimates.",
+   "unit_id": "U3",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A6_U3/I32#2",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is the pronoun 'one's', not a quantitative result from the estimates.",
+   "unit_id": "U3",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A6_U3/D2",
+   "number": "1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a list index, not a quantitative result from the estimates.",
+   "unit_id": "U3",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A6_U3/D2#2",
+   "number": "2",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a list index, not a quantitative result from the estimates.",
+   "unit_id": "U3",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A6_U3/D2#3",
+   "number": "3",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a list index, not a quantitative result from the estimates.",
+   "unit_id": "U3",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A6_U3/D2#4",
+   "number": "three",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number represents a count of evaluated areas, not a quantitative result from the estimates.",
+   "unit_id": "U3",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A6_U3/D3",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is the pronoun 'one's', not a quantitative result from the estimates.",
+   "unit_id": "U3",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A6_U3/D19",
+   "number": "4.3",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a section number, not a quantitative result from the estimates.",
+   "unit_id": "U3",
+   "claimed_value": 4.3,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A6_U3/D20",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is the pronoun 'one's', not a quantitative result from the estimates.",
+   "unit_id": "U3",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A6_U3/D23",
+   "number": "15",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a citation number, not a quantitative result from the estimates.",
+   "unit_id": "U3",
+   "claimed_value": 15.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A6_U3/D23#2",
+   "number": "19",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a citation number, not a quantitative result from the estimates.",
+   "unit_id": "U3",
+   "claimed_value": 19.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A6_U3/D23#3",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is the pronoun 'one's', not a quantitative result from the estimates.",
+   "unit_id": "U3",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A6_U3/D33",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is the pronoun 'one's', not a quantitative result from the estimates.",
+   "unit_id": "U3",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "A4_U1"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "E1_text"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit",
+   "aggregate": [
+    "O1: Self-reported discomfort — Averaged responses to the public discomfort scale, with positive emotions reverse-scored."
+   ]
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "A5_U2"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "E3_text",
+    "E4_text",
+    "E5_text"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "A6_U3"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "E7_text",
+    "E8_text",
+    "E9_text"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  }
+ ]
+}

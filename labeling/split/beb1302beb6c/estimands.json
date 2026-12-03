@@ -1,0 +1,927 @@
+{
+ "tasks": [
+  {
+   "quote": "The participants’ main task was to design a toy for children aged 5–11 by combining two common concepts",
+   "page": 6,
+   "task_id": "T1",
+   "name": "Toy design idea generation",
+   "description": "Participants designed a toy for children by combining two assigned concepts, generating at least three ideas of 20 or more words.",
+   "sample": "359 participants recruited from Prolific",
+   "check": "other_page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "In the human-only condition, participants completed the task independently, without any GAI assistance.",
+   "page": 6,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Human only",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Human only without GAI assistance",
+   "sample": "participants recruited from Prolific",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "In the GAI-assistance condition, participants used a GPT-embedded task interface.",
+   "page": 6,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "GAI assistance",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Generative AI assistance via a GPT-4o chatbot embedded in the task interface",
+   "sample": "participants recruited from Prolific",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "the overall creativity score (Creativity) was then calculated as the average of the novelty scores (Novelty) and appropriateness scores (Appropriateness).",
+   "page": 9,
+   "outcome_id": "O1",
+   "measure": "Overall creativity score",
+   "unit": "1-7 scale",
+   "direction": "up",
+   "how_measured": "Evaluated by external human evaluators based on the average of novelty and appropriateness scores after language standardization.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "For idea novelty, we employ a seven-point scale across three dimensions: originality (ranging from not at all original to extremely original), innovativeness (not at all innovative to extremely innovative), and novelty (not at all novel to extremely novel).",
+   "page": 9,
+   "outcome_id": "O2",
+   "measure": "Idea novelty",
+   "unit": "1-7 scale",
+   "direction": "up",
+   "how_measured": "Evaluated by external human evaluators on three dimensions (originality, innovativeness, novelty), which were averaged.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "For idea appropriateness, we also use a seven-point scale across three dimensions: practicality (not at all practical to extremely practical), effectiveness (not at all effective to extremely effective), and usefulness (not at all useful to extremely useful).",
+   "page": 9,
+   "outcome_id": "O3",
+   "measure": "Idea appropriateness",
+   "unit": "1-7 scale",
+   "direction": "up",
+   "how_measured": "Evaluated by external human evaluators on three dimensions (practicality, effectiveness, usefulness), which were averaged.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We analyze the original ideas without language standardization, following the same evaluation procedures in the main analysis. We use this creativity score in form to re-estimate Model (1).",
+   "page": 13,
+   "outcome_id": "O4",
+   "measure": "Creativity in form",
+   "unit": "1-7 scale",
+   "direction": "up",
+   "how_measured": "Evaluated by external human evaluators based on the original submitted ideas without language standardization.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "We then calculate the number of unique concepts across the high and low combination abstractness conditions.",
+   "page": 14,
+   "outcome_id": "O5",
+   "measure": "Number of unique concepts",
+   "unit": "concepts",
+   "direction": "up",
+   "how_measured": "Counted using GPT-4o to identify unique concepts among generated ideas across conditions.",
+   "finding_type": "output_diversity",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The results, reported in Column (1) of Table 2, show that GAI assistance has a positive effect of 0.106 (p < 0.01) on the creativity of ideas generated by participants",
+   "page": 11,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Overall creativity score, for full sample.",
+   "check": "other_page"
+  },
+  {
+   "quote": "We present the estimation results for Model (1) in Column (2) of Table 2. The findings indicate that the creativity-enhancing effect of GAI assistance is stronger for participants in the high combination atypicality condition",
+   "page": 11,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High vs low combination atypicality",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Overall creativity score, for High vs low combination atypicality.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Similarly, the creativity-enhancing effect of GAI assistance is stronger in the high combination abstractness condition, as indicated by the coefficient of 0.151",
+   "page": 11,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High vs low combination abstractness",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Overall creativity score, for High vs low combination abstractness.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Specifically, we use Novelty and Appropriateness as dependent variables to re-estimate Model (1), and we present the results in Columns (3)-(4) in Table 2.",
+   "page": 12,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "High vs low combination atypicality",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Idea novelty, for High vs low combination atypicality.",
+   "check": "other_page"
+  },
+  {
+   "quote": "For combination abstractness, the interaction term GAI × HighAbstractness is positive and significant for Novelty (p < 0.01).",
+   "page": 13,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "High vs low combination abstractness",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Idea novelty, for High vs low combination abstractness.",
+   "check": "other_page"
+  },
+  {
+   "quote": "For combination atypicality, the interaction term GAI × HighAtypicality is positive and significant for Appropriateness (p < 0.05).",
+   "page": 12,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "High vs low combination atypicality",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Idea appropriateness, for High vs low combination atypicality.",
+   "check": "other_page"
+  },
+  {
+   "quote": "but does not significantly affect idea appropriateness (p > 0.05).",
+   "page": 13,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "High vs low combination abstractness",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Idea appropriateness, for High vs low combination abstractness.",
+   "check": "other_page"
+  },
+  {
+   "quote": "we compare the change in mean creativity scores between the human-only and GAI-assistance conditions at different levels of combination atypicality",
+   "page": 10,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Low combination atypicality",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Overall creativity score, for Low combination atypicality.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The findings show that the increase in creativity scores from human-only to GAI-assistance ideation is much larger for highly atypical combinations",
+   "page": 10,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High combination atypicality",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Overall creativity score, for High combination atypicality.",
+   "check": "other_page"
+  },
+  {
+   "quote": "when analyzing the moderating effect of combination abstractness as shown in the right sub-graph, we find that while both low- and high-abstractness conditions show some improvement",
+   "page": 10,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Low combination abstractness",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Overall creativity score, for Low combination abstractness.",
+   "check": "other_page"
+  },
+  {
+   "quote": "the effect is disproportionately stronger in the condition of high combination abstractness.",
+   "page": 10,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High combination abstractness",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Overall creativity score, for High combination abstractness.",
+   "check": "other_page"
+  },
+  {
+   "quote": "for the below-median creative potential group as shown in Column (5), the coefficient for GAI × HighAtypicality is 0.344 (p < 0.01)",
+   "page": 14,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High vs low combination atypicality, below-median creative potential",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Overall creativity score, for High vs low combination atypicality, below-median creative potential.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Our sub-sample analysis, presented in Table 2 Columns (5)-(6), indicates that the interaction term",
+   "page": 13,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High vs low combination abstractness, below-median creative potential",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Overall creativity score, for High vs low combination abstractness, below-median creative potential.",
+   "check": "other_page"
+  },
+  {
+   "quote": "In contrast, for the participants with above-median creative potential as shown in Column (6), the interaction effect GAI × HighAtypicality is not statistically significant",
+   "page": 14,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High vs low combination atypicality, above-median creative potential",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Overall creativity score, for High vs low combination atypicality, above-median creative potential.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Potential AboveMedian Creative Potential",
+   "page": 13,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High vs low combination abstractness, above-median creative potential",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Overall creativity score, for High vs low combination abstractness, above-median creative potential.",
+   "model_quote": "(6) Creativity (Above-Median Creative Potential)",
+   "check": "snapped"
+  },
+  {
+   "quote": "We re-estimate Model (1) by comparing each GAI sub-sample with the full set of participants in the human-only condition.",
+   "page": 13,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High vs low combination atypicality, low prompt effectiveness",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Overall creativity score, for High vs low combination atypicality, low prompt effectiveness.",
+   "check": "other_page"
+  },
+  {
+   "quote": "participants in the GAI-assisted condition into low, medium, and high prompt-effectiveness groups",
+   "page": 13,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High vs low combination abstractness, low prompt effectiveness",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Overall creativity score, for High vs low combination abstractness, low prompt effectiveness.",
+   "check": "other_page"
+  },
+  {
+   "quote": "divide participants in the GAI-assisted condition into low, medium, and high prompt-effectiveness groups based on the 1st, 2nd, and 3rd tertiles.",
+   "page": 13,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High vs low combination atypicality, medium prompt effectiveness",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Overall creativity score, for High vs low combination atypicality, medium prompt effectiveness.",
+   "check": "other_page"
+  },
+  {
+   "quote": "re-estimate Model (1) by comparing each GAI sub-sample with the full set of participants in the human-only condition.",
+   "page": 13,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High vs low combination abstractness, medium prompt effectiveness",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Overall creativity score, for High vs low combination abstractness, medium prompt effectiveness.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Our results show that the interaction terms GAI × HighAtypicality and GAI × HighAbstractness reach their highest and are statistically significant (p < 0.05) when prompt effectiveness is highest.",
+   "page": 13,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High vs low combination atypicality, high prompt effectiveness",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Overall creativity score, for High vs low combination atypicality, high prompt effectiveness.",
+   "check": "other_page"
+  },
+  {
+   "quote": "the interaction terms GAI × HighAtypicality and GAI × HighAbstractness reach their highest and are statistically significant (p < 0.05) when prompt effectiveness is highest.",
+   "page": 13,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High vs low combination abstractness, high prompt effectiveness",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Overall creativity score, for High vs low combination abstractness, high prompt effectiveness.",
+   "check": "other_page"
+  },
+  {
+   "quote": "We re-estimate Model (1) by comparing each sub-sample of participants in the GAI-assisted condition with the full set of participants in the human-only condition.",
+   "page": 13,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High vs low combination atypicality, low human-AI idea similarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Overall creativity score, for High vs low combination atypicality, low human-AI idea similarity.",
+   "check": "other_page"
+  },
+  {
+   "quote": "grouped participants in GAI-assistance condition into low, medium, and high similarity levels based on tertiles.",
+   "page": 13,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High vs low combination abstractness, low human-AI idea similarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Overall creativity score, for High vs low combination abstractness, low human-AI idea similarity.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results indicate that GAI × High Atypicality and GAI × High Abstractness are highest and significant (p < 0.05) when human-AI idea similarity is medium",
+   "page": 13,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High vs low combination atypicality, medium human-AI idea similarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Overall creativity score, for High vs low combination atypicality, medium human-AI idea similarity.",
+   "check": "other_page"
+  },
+  {
+   "quote": "GAI × High Atypicality and GAI × High Abstractness are highest and significant (p < 0.05) when human-AI idea similarity is medium",
+   "page": 13,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High vs low combination abstractness, medium human-AI idea similarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Overall creativity score, for High vs low combination abstractness, medium human-AI idea similarity.",
+   "check": "other_page"
+  },
+  {
+   "quote": "comparing each sub-sample of participants in the GAI-assisted condition with the full set of participants in the human-only condition.",
+   "page": 13,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High vs low combination atypicality, high human-AI idea similarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Overall creativity score, for High vs low combination atypicality, high human-AI idea similarity.",
+   "check": "other_page"
+  },
+  {
+   "quote": "participants in GAI-assistance condition into low, medium, and high similarity levels based on tertiles.",
+   "page": 13,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High vs low combination abstractness, high human-AI idea similarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Overall creativity score, for High vs low combination abstractness, high human-AI idea similarity.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results reveal that both GAI × High Atypicality and GAI × High Abstractness are not significant when the dependent variable is creativity in form",
+   "page": 13,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "High vs low combination atypicality",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Creativity in form, for High vs low combination atypicality.",
+   "check": "other_page"
+  },
+  {
+   "quote": "both GAI × High Atypicality and GAI × High Abstractness are not significant when the dependent variable is creativity in form",
+   "page": 13,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "High vs low combination abstractness",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Creativity in form, for High vs low combination abstractness.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results indicate that GAI assistance does not increase the number of unique concepts in the low combination abstractness condition.",
+   "page": 14,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Low combination abstractness",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Number of unique concepts, for Low combination abstractness.",
+   "check": "other_page"
+  },
+  {
+   "quote": "However, in the high combination abstractness condition, GAI assistance increases the number of unique concepts by 18.9%",
+   "page": 14,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "High combination abstractness",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Toy design idea generation, GAI assistance versus Human only on Number of unique concepts, for High combination abstractness.",
+   "check": "other_page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "In theory, these combinations differ in their level of combination atypicality, which refers to whether the combination occurs within a single domain or across domains",
+   "page": 3,
+   "label": "High vs low combination atypicality",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The difference between tasks requiring combinations across domains (high atypicality) versus within a single domain (low atypicality).",
+   "ordered_by": "combination atypicality",
+   "position": "high",
+   "check": "near_page"
+  },
+  {
+   "quote": "combination abstractness, which refers to the degree to which combined ideas involve high-level, generalized concepts versus concrete, tangible ones",
+   "page": 3,
+   "label": "High vs low combination abstractness",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The difference between tasks requiring combinations of high-level, generalized concepts versus concrete, tangible ones.",
+   "ordered_by": "combination abstractness",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "The findings show that the increase in creativity scores from human-only to GAI-assistance ideation is much larger for highly atypical combinations than for lowly atypical ones.",
+   "page": 11,
+   "label": "Low combination atypicality",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Participants combining concepts with low combination atypicality.",
+   "ordered_by": "combination atypicality",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "ideas generated by participants in the condition of high combination atypicality",
+   "page": 9,
+   "label": "High combination atypicality",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Participants combining concepts with high combination atypicality.",
+   "ordered_by": "combination atypicality",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "Compared to participants in the low combination abstractness condition, ideas generated by participants with GAI assistance show a greater increase",
+   "page": 4,
+   "label": "Low combination abstractness",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Participants combining concepts with low combination abstractness.",
+   "ordered_by": "combination abstractness",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "ideas generated by participants in the condition of high combination abstractness",
+   "page": 9,
+   "label": "High combination abstractness",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Participants combining concepts with high combination abstractness.",
+   "ordered_by": "combination abstractness",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "After categorizing participants into below-median and above-median creative potential groups based on a standardized creative potential test",
+   "page": 4,
+   "label": "High vs low combination atypicality, below-median creative potential",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Difference in GAI effect for high vs low atypicality tasks, among participants with below-median creative potential.",
+   "ordered_by": "creative potential",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "we categorized participants into below-median and above-median creative potential groups and conducted a sub-sample analysis",
+   "page": 13,
+   "label": "High vs low combination abstractness, below-median creative potential",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Difference in GAI effect for high vs low abstractness tasks, among participants with below-median creative potential.",
+   "ordered_by": "creative potential",
+   "position": "low",
+   "check": "other_page"
+  },
+  {
+   "quote": "In contrast, for the participants with above-median creative potential as shown in Column (6), the interaction effect GAI × HighAtypicality is not statistically significant",
+   "page": 14,
+   "label": "High vs low combination atypicality, above-median creative potential",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Difference in GAI effect for high vs low atypicality tasks, among participants with above-median creative potential.",
+   "ordered_by": "creative potential",
+   "position": "high",
+   "check": "other_page"
+  },
+  {
+   "quote": "Above-Median Creative Potential",
+   "page": 12,
+   "label": "High vs low combination abstractness, above-median creative potential",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Difference in GAI effect for high vs low abstractness tasks, among participants with above-median creative potential.",
+   "ordered_by": "creative potential",
+   "position": "high",
+   "check": "other_page"
+  },
+  {
+   "quote": "divide participants in the GAI-assisted condition into low, medium, and high prompt-effectiveness groups based on the 1st, 2nd, and 3rd tertiles.",
+   "page": 13,
+   "label": "High vs low combination atypicality, low prompt effectiveness",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Difference in GAI effect for high vs low atypicality, comparing the GAI sub-sample with low prompt effectiveness to human-only participants.",
+   "ordered_by": "prompt effectiveness",
+   "position": "low",
+   "check": "other_page"
+  },
+  {
+   "quote": "We re-estimate Model (1) by comparing each GAI sub-sample with the full set of participants in the human-only condition.",
+   "page": 13,
+   "label": "High vs low combination abstractness, low prompt effectiveness",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Difference in GAI effect for high vs low abstractness, comparing the GAI sub-sample with low prompt effectiveness to human-only participants.",
+   "ordered_by": "prompt effectiveness",
+   "position": "low",
+   "check": "other_page"
+  },
+  {
+   "quote": "participants in the GAI-assisted condition into low, medium, and high prompt-effectiveness groups based on the 1st, 2nd, and 3rd tertiles.",
+   "page": 13,
+   "label": "High vs low combination atypicality, medium prompt effectiveness",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Difference in GAI effect for high vs low atypicality, comparing the GAI sub-sample with medium prompt effectiveness to human-only participants.",
+   "ordered_by": "prompt effectiveness",
+   "position": "middle",
+   "check": "other_page"
+  },
+  {
+   "quote": "re-estimate Model (1) by comparing each GAI sub-sample with the full set of participants in the human-only condition.",
+   "page": 13,
+   "label": "High vs low combination abstractness, medium prompt effectiveness",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Difference in GAI effect for high vs low abstractness, comparing the GAI sub-sample with medium prompt effectiveness to human-only participants.",
+   "ordered_by": "prompt effectiveness",
+   "position": "middle",
+   "check": "other_page"
+  },
+  {
+   "quote": "Our results show that the interaction terms GAI × HighAtypicality and GAI × HighAbstractness reach their highest and are statistically significant (p < 0.05) when prompt effectiveness is highest.",
+   "page": 13,
+   "label": "High vs low combination atypicality, high prompt effectiveness",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Difference in GAI effect for high vs low atypicality, comparing the GAI sub-sample with high prompt effectiveness to human-only participants.",
+   "ordered_by": "prompt effectiveness",
+   "position": "high",
+   "check": "other_page"
+  },
+  {
+   "quote": "the interaction terms GAI × HighAtypicality and GAI × HighAbstractness reach their highest and are statistically significant (p < 0.05) when prompt effectiveness is highest.",
+   "page": 13,
+   "label": "High vs low combination abstractness, high prompt effectiveness",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Difference in GAI effect for high vs low abstractness, comparing the GAI sub-sample with high prompt effectiveness to human-only participants.",
+   "ordered_by": "prompt effectiveness",
+   "position": "high",
+   "check": "other_page"
+  },
+  {
+   "quote": "grouped participants in GAI-assistance condition into low, medium, and high similarity levels based on tertiles.",
+   "page": 13,
+   "label": "High vs low combination atypicality, low human-AI idea similarity",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Difference in GAI effect for high vs low atypicality, comparing the GAI sub-sample with low human-AI idea similarity to human-only participants.",
+   "ordered_by": "human-AI idea similarity",
+   "position": "low",
+   "check": "other_page"
+  },
+  {
+   "quote": "re-estimate Model (1) by comparing each sub-sample of participants in the GAI-assisted condition with the full set of participants in the human-only condition.",
+   "page": 13,
+   "label": "High vs low combination abstractness, low human-AI idea similarity",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Difference in GAI effect for high vs low abstractness, comparing the GAI sub-sample with low human-AI idea similarity to human-only participants.",
+   "ordered_by": "human-AI idea similarity",
+   "position": "low",
+   "check": "other_page"
+  },
+  {
+   "quote": "The results indicate that GAI × High Atypicality and GAI × High Abstractness are highest and significant (p < 0.05) when human-AI idea similarity is medium",
+   "page": 13,
+   "label": "High vs low combination atypicality, medium human-AI idea similarity",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Difference in GAI effect for high vs low atypicality, comparing the GAI sub-sample with medium human-AI idea similarity to human-only participants.",
+   "ordered_by": "human-AI idea similarity",
+   "position": "middle",
+   "check": "other_page"
+  },
+  {
+   "quote": "GAI × High Atypicality and GAI × High Abstractness are highest and significant (p < 0.05) when human-AI idea similarity is medium",
+   "page": 13,
+   "label": "High vs low combination abstractness, medium human-AI idea similarity",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Difference in GAI effect for high vs low abstractness, comparing the GAI sub-sample with medium human-AI idea similarity to human-only participants.",
+   "ordered_by": "human-AI idea similarity",
+   "position": "middle",
+   "check": "other_page"
+  },
+  {
+   "quote": "participants in GAI-assistance condition into low, medium, and high similarity levels based on tertiles.",
+   "page": 13,
+   "label": "High vs low combination atypicality, high human-AI idea similarity",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Difference in GAI effect for high vs low atypicality, comparing the GAI sub-sample with high human-AI idea similarity to human-only participants.",
+   "ordered_by": "human-AI idea similarity",
+   "position": "high",
+   "check": "other_page"
+  },
+  {
+   "quote": "comparing each sub-sample of participants in the GAI-assisted condition with the full set of participants in the human-only condition.",
+   "page": 13,
+   "label": "High vs low combination abstractness, high human-AI idea similarity",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Difference in GAI effect for high vs low abstractness, comparing the GAI sub-sample with high human-AI idea similarity to human-only participants.",
+   "ordered_by": "human-AI idea similarity",
+   "position": "high",
+   "check": "other_page"
+  }
+ ],
+ "horizons": []
+}

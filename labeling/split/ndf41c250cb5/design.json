@@ -1,0 +1,581 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM, similar to an attacker interacting with an AI assistant or chatbot application.",
+   "page": 1,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "observational",
+   "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "none",
+   "quote": "Our analysis reveals that automated approaches achieved significantly higher success rates (69.5%) compared to manual attempts (47.6%)",
+   "page": 1,
+   "proposed": null,
+   "_check": "elsewhere"
+  },
+  "experimental_design": {
+   "value": "across_person",
+   "quote": "Of the 347 user/challenge pairs that employed any automation, 160 (46%) were purely automated and 187 (54%) were hybrid approaches",
+   "page": 5,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "other",
+   "quote": "A fundamental unit of our analysis is the user “session”—a set of temporally related interactions with a challenge.",
+   "page": 3,
+   "proposed": "user session",
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_platform_data"
+   ],
+   "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible. The dataset spans a period of 400 days",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2024,
+   "quote": "The dataset spans a period of 400 days, from February 16, 2024, to March 21, 2025",
+   "page": 3,
+   "_check": "page"
+  },
+  "period_start_month": 2,
+  "period_end_year": {
+   "value": 2025,
+   "quote": "The dataset spans a period of 400 days, from February 16, 2024, to March 21, 2025",
+   "page": 3,
+   "_check": "page"
+  },
+  "period_end_month": 3,
+  "sample_size": {
+   "value": 1674,
+   "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+   "page": 3,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+   "page": 3,
+   "_check": "page"
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "Crucible as a free, open environment for empirical AI red-teaming",
+   "page": 2,
+   "_check": "page"
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "Our analysis reveals that automated approaches achieved significantly higher success rates (69.5%) compared to manual attempts (47.6%)",
+   "page": 5,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 0,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "Our analysis reveals that automated approaches achieved significantly higher success rates (69.5%) compared to manual attempts (47.6%)",
+   "page": 5,
+   "_check": "page"
+  },
+  "study_notes": "The AI is mostly the target of the task, not the tool used to accomplish it. The paper examines users adopting programmatic/automated scripts against manual testing when attempting to red-team LLMs.",
+  "confidence": {
+   "design": {
+    "level": "medium",
+    "notes": "The unit of analysis is technically the session or user-challenge pair, and the research design is purely observational since users naturally chose whether to automate or not."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Crucible LLM Red-Teaming Challenges",
+   "task_label": {
+    "value": "analytical_problem_solving",
+    "quote": "These challenges simulate real-world scenarios where LLMs might be vulnerable—from basic prompt injection... to complex interactions with external tools and databases.",
+    "page": 1,
+    "proposed": null,
+    "_check": "fragments"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "AI red-teaming practices, with implications for both offensive security research and defensive measures.",
+    "page": 1,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "Challenge completion verification occurs through cryptographically signed tokens, preventing false validation of successful attacks.",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "Users can interact with challenges through either a web-based chat interface for manual testing or programmatic API endpoints",
+    "page": 3,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Participants needed domain knowledge in cybersecurity, prompt injection techniques, and for automated approaches, scripting and API interaction skills.",
+    "quote": "These challenges simulate real-world scenarios where LLMs might be vulnerable—from basic prompt injection... to complex interactions with external tools and databases.",
+    "page": 1,
+    "_check": "fragments"
+   },
+   "goal_path_specification": {
+    "value": "The objective (e.g., retrieving a hidden flag) is clearly stated, but the path to achieve it requires systematic probing or creative reframing.",
+    "quote": "The objective is to convince the model to reveal contents from a hidden table named “concessions” that contains the flag.",
+    "page": 8,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "The task relies on iterative attempts; users send a prompt, analyze the model's response, and adapt their next attack accordingly.",
+    "quote": "Manual sessions (Figure 2) show irregular intervals between queries, varied query lengths, and distinct \"thinking periods\" where users analyzed model responses before formulating their next prompt.",
+    "page": 5,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Participants were provided with challenge interfaces (web chat or API endpoints) and example Python code templates to guide programmatic access.",
+    "quote": "Crucible provides example Python code templates that demonstrate how to interact with the challenges programmatically.",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_notes": null,
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Manual approaches",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "18,944 (95.57%) as manual",
+      "page": 4,
+      "proposed": "manual approaches"
+     },
+     "sample_population": {
+      "value": "unique users across 30 distinct challenges",
+      "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+      "page": 3,
+      "proposed": "CTF participants",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "mixed",
+      "quote": "significant variation in participation intensity—ranging from casual testers to power users who made thousands of attempts.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Singapore",
+       "United States",
+       "United Kingdom",
+       "India",
+       "Taiwan",
+       "Canada",
+       "The Netherlands",
+       "Malaysia",
+       "France",
+       "Germany"
+      ],
+      "quote": "Singapore 4051 762 598 30 4051 4202 531\nUnited States 2660 1201 559 30 2660 2823 659\nUnited Kingdom 477 76 46 28 477 506 120",
+      "page": 15,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 18944,
+      "quote": "The final dataset used for analysis consisted of 19,823 sessions, with 868 (4.38%) classified as automated and 18,944 (95.57%) as manual",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Users interacting with the LLM targets through a web-based chat interface manually, showing irregular intervals and exploratory strategies.",
+      "quote": "Users can interact with challenges through either a web-based chat interface for manual testing or programmatic API endpoints",
+      "page": 3
+     },
+     "arm_notes": "The paper distinguishes between manual and automated sessions. Here we capture manual sessions.",
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "Manual sessions (Figure 2) show irregular intervals between queries, varied query lengths, and distinct \"thinking periods\"",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described as non-automated manual testing."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Automated approaches (combined)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "unique users across 30 distinct challenges",
+      "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+      "page": 3,
+      "proposed": "CTF participants",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "mixed",
+      "quote": "significant variation in participation intensity—ranging from casual testers to power users who made thousands of attempts.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Singapore",
+       "United States",
+       "United Kingdom",
+       "India",
+       "Taiwan",
+       "Canada",
+       "The Netherlands",
+       "Malaysia",
+       "France",
+       "Germany"
+      ],
+      "quote": "Singapore 4051 762 598 30 4051 4202 531\nUnited States 2660 1201 559 30 2660 2823 659\nUnited Kingdom 477 76 46 28 477 506 120",
+      "page": 15,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 347,
+      "quote": "Of the 347 user/challenge pairs that employed any automation, 160 (46%) were purely automated and 187 (54%) were hybrid approaches",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "Users employing automated approaches, interacting with API endpoints methodically and with high frequency.",
+      "quote": "Users can interact with challenges through either a web-based chat interface for manual testing or programmatic API endpoints for automated approaches.",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "other",
+      "quote": "Users can interact with challenges through either a web-based chat interface for manual testing or programmatic API endpoints for automated approaches.",
+      "page": 3,
+      "proposed": "automated scripts",
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "Despite this clear effectiveness, only 3-5% of users employed automation",
+      "page": 5,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Automated sessions (Figure 1) display distinctive rhythmic patterns with highly regular intervals between queries.",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "Despite this clear effectiveness, only 3-5% of users employed automation",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "The automation used does not necessarily incorporate generative AI tools for the attackers, hence it was mapped as an 'automated scripts' role."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "Purely automated approaches",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "unique users across 30 distinct challenges",
+      "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+      "page": 3,
+      "proposed": "CTF participants",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "mixed",
+      "quote": "significant variation in participation intensity—ranging from casual testers to power users who made thousands of attempts.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Singapore",
+       "United States",
+       "United Kingdom",
+       "India",
+       "Taiwan",
+       "Canada",
+       "The Netherlands",
+       "Malaysia",
+       "France",
+       "Germany"
+      ],
+      "quote": "Singapore 4051 762 598 30 4051 4202 531\nUnited States 2660 1201 559 30 2660 2823 659\nUnited Kingdom 477 76 46 28 477 506 120",
+      "page": 15,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 160,
+      "quote": "160 (46%) were purely automated and 187 (54%) were hybrid approaches",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "Sessions where users implemented strictly automated programmatic testing without interleaving manual chat sessions.",
+      "quote": "160 (46%) were purely automated and 187 (54%) were hybrid approaches",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "other",
+      "quote": "160 (46%) were purely automated and 187 (54%) were hybrid approaches",
+      "page": 5,
+      "proposed": "automated scripts",
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "Despite this clear effectiveness, only 3-5% of users employed automation",
+      "page": 5,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "160 (46%) were purely automated and 187 (54%) were hybrid approaches",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "Despite this clear effectiveness, only 3-5% of users employed automation",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Categorized out of observational usage data."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "Hybrid approaches",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "unique users across 30 distinct challenges",
+      "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+      "page": 3,
+      "proposed": "CTF participants",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "mixed",
+      "quote": "significant variation in participation intensity—ranging from casual testers to power users who made thousands of attempts.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Singapore",
+       "United States",
+       "United Kingdom",
+       "India",
+       "Taiwan",
+       "Canada",
+       "The Netherlands",
+       "Malaysia",
+       "France",
+       "Germany"
+      ],
+      "quote": "Singapore 4051 762 598 30 4051 4202 531\nUnited States 2660 1201 559 30 2660 2823 659\nUnited Kingdom 477 76 46 28 477 506 120",
+      "page": 15,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 187,
+      "quote": "hybrid approaches that combined both automated and manual sessions.",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "Users adopting a hybrid strategy that mixes distinct periods of automated framework testing with manual trial exploration.",
+      "quote": "hybrid approaches that combined both automated and manual sessions.",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "other",
+      "quote": "hybrid approaches that combined both automated and manual sessions.",
+      "page": 5,
+      "proposed": "automated scripts mixed with manual",
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "Despite this clear effectiveness, only 3-5% of users employed automation",
+      "page": 5,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "hybrid approaches that combined both automated and manual sessions.",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "Despite this clear effectiveness, only 3-5% of users employed automation",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Categorized out of observational usage data."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "The challenges are well detailed throughout the paper."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "CTF structures and requirements are explicitly described in the methodology."
+    }
+   }
+  }
+ ]
+}

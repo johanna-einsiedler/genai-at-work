@@ -1,0 +1,2503 @@
+{
+ "tasks": [
+  {
+   "quote": "Human decision makers were asked to determine whether a person’s annual income level is higher or lower than $50k with the assistance of an AI model.",
+   "page": 3,
+   "task_id": "T1",
+   "name": "Income Prediction (Experiment 1)",
+   "description": "Participants predict whether a person's annual income is >$50k with AI assistance and LLM-generated analysis.",
+   "sample": "134 U.S.-based Prolific workers",
+   "check": "page"
+  },
+  {
+   "quote": "Human decision makers needed to predict whether a defendant would reoffend within two years.",
+   "page": 3,
+   "task_id": "T2",
+   "name": "Recidivism Prediction (Experiment 1)",
+   "description": "Participants predict whether a defendant would reoffend within two years with AI assistance and LLM-generated analysis.",
+   "sample": "150 U.S.-based Prolific workers",
+   "check": "page"
+  },
+  {
+   "quote": "For each participant in the income prediction task, we randomly sampled 15 different tasks from a pool of about 500 task instances",
+   "page": 9,
+   "task_id": "T3",
+   "name": "Income Prediction (Experiment 2)",
+   "description": "Participants predict income with AI assistance and adaptively selected LLM-generated analyses.",
+   "sample": "447 U.S.-based Prolific workers",
+   "check": "page"
+  },
+  {
+   "quote": "in the recidivism task, we also randomly sampled 15 different tasks from a pool of about 200 task instances",
+   "page": 9,
+   "task_id": "T4",
+   "name": "Recidivism Prediction (Experiment 2)",
+   "description": "Participants predict recidivism with AI assistance and adaptively selected LLM-generated analyses.",
+   "sample": "397 U.S.-based Prolific workers",
+   "check": "page"
+  },
+  {
+   "quote": "For each type of decision making task, we recruited 50 participants for each treatment.",
+   "page": 10,
+   "task_id": "T5",
+   "name": "Income Prediction (Experiment 3)",
+   "description": "Participants predict income with AI assistance, fixing the number of interaction rounds with the LLM.",
+   "sample": "150 U.S.-based Prolific workers",
+   "check": "page"
+  },
+  {
+   "quote": "we controlled the number of interaction rounds in a decision making task in the Seq or Rank treatments to match that experienced by participants in the Alg treatment",
+   "page": 10,
+   "task_id": "T6",
+   "name": "Recidivism Prediction (Experiment 3)",
+   "description": "Participants predict recidivism with AI assistance, fixing the number of interaction rounds with the LLM.",
+   "sample": "150 U.S.-based Prolific workers",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Control: In this treatment, we did not incorporate LLM-powered analysis into the AI-assisted decision making process.",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+   ],
+   "label": "Control",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "AI model's recommendation without any LLM-powered analysis",
+   "sample": "Prolific workers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "in each turn, the LLM’s analysis about one task feature’s contribution to the AI recommendation would be randomly sampled from the generated set and presented to the participant.",
+   "page": 4,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "label": "Seq",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "LLM analysis presented sequentially in random order",
+   "sample": "Prolific workers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "All: In this treatment, we presented all the LLM-powered analyses for each one of the task features to participants at once, along with the task instance and the AI model’s decision recommendation.",
+   "page": 4,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+   ],
+   "label": "All",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "All LLM-powered analyses presented at once",
+   "sample": "Prolific workers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "We then selected the LLM-powered analysis to present according to a decreasing order of the absolute importance score of the corresponding feature",
+   "page": 9,
+   "arm_id": "C4",
+   "task_ids": [
+    "T3",
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "label": "Rank",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "LLM analysis presented sequentially based on LIME feature importance ranking",
+   "sample": "Prolific workers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "in each turn, the LLM-powered analysis to be presented was selected based on Equation 10 to nudge the participant towards relying on the AI model’s recommendation appropriately.",
+   "page": 9,
+   "arm_id": "T1",
+   "task_ids": [
+    "T3",
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "label": "Alg",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "LLM analysis presented sequentially based on algorithmic selection to maximize appropriate reliance",
+   "sample": "Prolific workers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Human-Solo treatment where participants completed the decision making tasks on their own without receiving either the AI model’s recommendation or any LLM-powered analysis.",
+   "page": 9,
+   "arm_id": "C5",
+   "task_ids": [
+    "T3",
+    "T4"
+   ],
+   "label": "Human-Solo",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No AI recommendation and no LLM analysis",
+   "sample": "Prolific workers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "we analyzed whether each LLM-powered analysis presented to them on a decision task aligned with the AI model’s recommendation",
+   "page": 11,
+   "arm_id": "C6",
+   "task_ids": [
+    "T3",
+    "T4"
+   ],
+   "label": "None",
+   "is_reference": true,
+   "control_type": "none",
+   "treatment": "No comparison",
+   "sample": "Tasks",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "we used participants’ decision accuracy to measure the human-AI team performance in decision making",
+   "page": 5,
+   "outcome_id": "O1",
+   "measure": "decision accuracy",
+   "unit": "rate",
+   "direction": "up",
+   "how_measured": "fraction of correct decisions",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Overreliance refers to the fraction of tasks in which the participant’s decision was the same as the AI model’s decision among all tasks where the AI model’s decision was incorrect.",
+   "page": 5,
+   "outcome_id": "O2",
+   "measure": "overreliance",
+   "unit": "fraction",
+   "direction": "down",
+   "how_measured": "fraction of tasks in which the participant agreed with an incorrect AI recommendation",
+   "finding_type": "productivity_quality",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Underreliance refers to the fraction of tasks in which the participant’s decision was different from the AI model’s decision among all tasks where the AI model’s decision was correct.",
+   "page": 5,
+   "outcome_id": "O3",
+   "measure": "underreliance",
+   "unit": "fraction",
+   "direction": "down",
+   "how_measured": "fraction of tasks in which the participant disagreed with a correct AI recommendation",
+   "finding_type": "productivity_quality",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 compares the average number of interaction rounds between participants and the LLM in the Seq, Rank, and Alg treatments in a single decision making task.",
+   "page": 10,
+   "outcome_id": "O4",
+   "measure": "number of interaction rounds",
+   "unit": "rounds",
+   "direction": "down",
+   "how_measured": "average number of interaction rounds between participants and the LLM",
+   "finding_type": "productivity_time",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "when considering only the first analysis selected by the LLM on each task (see the “Initial analysis” column)",
+   "page": 11,
+   "outcome_id": "O5",
+   "measure": "alignment rate of initial LLM analysis",
+   "unit": "percentage",
+   "direction": "neutral",
+   "how_measured": "fraction of selected initial LLM analysis that aligned with AI recommendation",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "alignment",
+   "measure_kind_proposed": null,
+   "check": "page",
+   "finding_type_model": "other"
+  },
+  {
+   "quote": "or considering all analyses selected by the LLM on each task (see the “All analyses” column).",
+   "page": 11,
+   "outcome_id": "O6",
+   "measure": "alignment rate of all selected LLM analyses",
+   "unit": "percentage",
+   "direction": "neutral",
+   "how_measured": "fraction of all selected LLM analyses that aligned with AI recommendation",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "alignment",
+   "measure_kind_proposed": null,
+   "check": "page",
+   "finding_type_model": "other"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Comparing the average decision accuracy, overreliance, and underreliance on the AI model for participants across the Control, Seq, and All treatments",
+   "page": 6,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Income Prediction (Experiment 1), Seq versus Control on decision accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the average decision accuracy, overreliance, and underreliance on the AI model for participants across the Control, Seq, and All treatments",
+   "page": 6,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Income Prediction (Experiment 1), Seq versus Control on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the average decision accuracy, overreliance, and underreliance on the AI model for participants across the Control, Seq, and All treatments",
+   "page": 6,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Income Prediction (Experiment 1), Seq versus Control on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the average decision accuracy, overreliance, and underreliance on the AI model for participants across the Control, Seq, and All treatments",
+   "page": 6,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "C3",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Income Prediction (Experiment 1), All versus Control on decision accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the average decision accuracy, overreliance, and underreliance on the AI model for participants across the Control, Seq, and All treatments",
+   "page": 6,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "C3",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Income Prediction (Experiment 1), All versus Control on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the average decision accuracy, overreliance, and underreliance on the AI model for participants across the Control, Seq, and All treatments",
+   "page": 6,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "C3",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Income Prediction (Experiment 1), All versus Control on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the average decision accuracy, overreliance, and underreliance on the AI model for participants across the Control, Seq, and All treatments",
+   "page": 6,
+   "estimand_id": "E7",
+   "task_id": "T2",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 1), Seq versus Control on decision accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the average decision accuracy, overreliance, and underreliance on the AI model for participants across the Control, Seq, and All treatments",
+   "page": 6,
+   "estimand_id": "E8",
+   "task_id": "T2",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 1), Seq versus Control on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the average decision accuracy, overreliance, and underreliance on the AI model for participants across the Control, Seq, and All treatments",
+   "page": 6,
+   "estimand_id": "E9",
+   "task_id": "T2",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 1), Seq versus Control on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the average decision accuracy, overreliance, and underreliance on the AI model for participants across the Control, Seq, and All treatments",
+   "page": 6,
+   "estimand_id": "E10",
+   "task_id": "T2",
+   "arm_id": "C3",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 1), All versus Control on decision accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the average decision accuracy, overreliance, and underreliance on the AI model for participants across the Control, Seq, and All treatments",
+   "page": 6,
+   "estimand_id": "E11",
+   "task_id": "T2",
+   "arm_id": "C3",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 1), All versus Control on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the average decision accuracy, overreliance, and underreliance on the AI model for participants across the Control, Seq, and All treatments",
+   "page": 6,
+   "estimand_id": "E12",
+   "task_id": "T2",
+   "arm_id": "C3",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 1), All versus Control on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E13",
+   "task_id": "T3",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Seq versus Control on decision accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E14",
+   "task_id": "T3",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Seq versus Control on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E15",
+   "task_id": "T3",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Seq versus Control on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E16",
+   "task_id": "T3",
+   "arm_id": "C3",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), All versus Control on decision accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E17",
+   "task_id": "T3",
+   "arm_id": "C3",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), All versus Control on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E18",
+   "task_id": "T3",
+   "arm_id": "C3",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), All versus Control on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E19",
+   "task_id": "T3",
+   "arm_id": "C4",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Rank versus Control on decision accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E20",
+   "task_id": "T3",
+   "arm_id": "C4",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Rank versus Control on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E21",
+   "task_id": "T3",
+   "arm_id": "C4",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Rank versus Control on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E22",
+   "task_id": "T3",
+   "arm_id": "C5",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Human-Solo versus Control on decision accuracy, for full sample.",
+   "check": "page",
+   "contrast_type_model": "ai_vs_no_ai"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E23",
+   "task_id": "T3",
+   "arm_id": "C5",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Human-Solo versus Control on overreliance, for full sample.",
+   "check": "page",
+   "contrast_type_model": "ai_vs_no_ai"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E24",
+   "task_id": "T3",
+   "arm_id": "C5",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Human-Solo versus Control on underreliance, for full sample.",
+   "check": "page",
+   "contrast_type_model": "ai_vs_no_ai"
+  },
+  {
+   "quote": "participants in the Alg treatment achieved significantly higher accuracy compared to participants in the Control (p < 0.001)",
+   "page": 9,
+   "estimand_id": "E25",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus Control on decision accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "our proposed framework led to participants’ significantly decreased overreliance on AI compared to that of participants in the Control (p = 0.028)",
+   "page": 9,
+   "estimand_id": "E26",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus Control on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E27",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus Control on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "participants in the Alg treatment achieved significantly higher accuracy compared to participants in the Control (p < 0.001), Seq (p = 0.007)",
+   "page": 9,
+   "estimand_id": "E28",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus Seq on decision accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "our proposed framework led to participants’ significantly decreased overreliance on AI compared to that of participants in the Control (p = 0.028), Seq (p = 0.011)",
+   "page": 9,
+   "estimand_id": "E29",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus Seq on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E30",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus Seq on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "participants in the Alg treatment achieved significantly higher accuracy compared to participants in the Control (p < 0.001), Seq (p = 0.007), Rank (p = 0.041)",
+   "page": 9,
+   "estimand_id": "E31",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C4",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus Rank on decision accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "our proposed framework led to participants’ significantly decreased overreliance on AI compared to that of participants in the Control (p = 0.028), Seq (p = 0.011), All (p = 0.014), and Rank (p = 0.034)",
+   "page": 9,
+   "estimand_id": "E32",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C4",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus Rank on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E33",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C4",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus Rank on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E34",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus All on decision accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "our proposed framework led to participants’ significantly decreased overreliance on AI compared to that of participants in the Control (p = 0.028), Seq (p = 0.011), All (p = 0.014)",
+   "page": 9,
+   "estimand_id": "E35",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus All on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E36",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus All on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "participants in the Alg treatment achieved significantly higher accuracy compared to participants in the Control (p < 0.001), Seq (p = 0.007), Rank (p = 0.041) and Human-Solo (p < 0.001)",
+   "page": 9,
+   "estimand_id": "E37",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C5",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus Human-Solo on decision accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E38",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C5",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus Human-Solo on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "participants in the Alg treatment disagreed with correct AI recommendations significantly less than the natural degree of disagreement exhibited by participants in the Human-Solo treatment (p < 0.001).",
+   "page": 10,
+   "estimand_id": "E39",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C5",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus Human-Solo on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The mean and standard deviation in the round of interactions between participants and the LLM in the Seq, Rank, and Alg treatments",
+   "page": 10,
+   "estimand_id": "E40",
+   "task_id": "T3",
+   "arm_id": "C2",
+   "vs_arm_id": "C6",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Seq versus None on number of interaction rounds, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The mean and standard deviation in the round of interactions between participants and the LLM in the Seq, Rank, and Alg treatments",
+   "page": 10,
+   "estimand_id": "E41",
+   "task_id": "T3",
+   "arm_id": "C4",
+   "vs_arm_id": "C6",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Rank versus None on number of interaction rounds, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The mean and standard deviation in the round of interactions between participants and the LLM in the Seq, Rank, and Alg treatments",
+   "page": 10,
+   "estimand_id": "E42",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus None on number of interaction rounds, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "our proposed approach led to significantly fewer rounds of interactions between participants and the LLM compared to the Rank (p < 0.001 for both tasks) and Seq (p < 0.001 for both tasks) treatments.",
+   "page": 10,
+   "estimand_id": "E43",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Income Prediction (Experiment 2), Alg versus Seq on number of interaction rounds, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "our proposed approach led to significantly fewer rounds of interactions between participants and the LLM compared to the Rank (p < 0.001 for both tasks) and Seq (p < 0.001 for both tasks) treatments.",
+   "page": 10,
+   "estimand_id": "E44",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C4",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Income Prediction (Experiment 2), Alg versus Rank on number of interaction rounds, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The alignment rate between the LLM analyses and the AI model recommendations when the AI model’s decision recommendation is correct or incorrect for the income prediction and recidivism prediction tasks.",
+   "page": 11,
+   "estimand_id": "E45",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O5",
+   "subgroup": "AI Correct",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus None on alignment rate of initial LLM analysis, for AI Correct.",
+   "check": "page"
+  },
+  {
+   "quote": "The alignment rate between the LLM analyses and the AI model recommendations when the AI model’s decision recommendation is correct or incorrect for the income prediction and recidivism prediction tasks.",
+   "page": 11,
+   "estimand_id": "E46",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O5",
+   "subgroup": "AI Incorrect",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus None on alignment rate of initial LLM analysis, for AI Incorrect.",
+   "check": "page"
+  },
+  {
+   "quote": "we compared the fraction of selected LLM analysis that aligned with AI recommendation for tasks in which the AI recommendation was correct and tasks in which the AI recommendation was wrong",
+   "page": 11,
+   "estimand_id": "E47",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O5",
+   "subgroup": "AI Correct vs AI Incorrect",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus None on alignment rate of initial LLM analysis, for AI Correct vs AI Incorrect.",
+   "check": "page"
+  },
+  {
+   "quote": "The alignment rate between the LLM analyses and the AI model recommendations when the AI model’s decision recommendation is correct or incorrect for the income prediction and recidivism prediction tasks.",
+   "page": 11,
+   "estimand_id": "E48",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O6",
+   "subgroup": "AI Correct",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus None on alignment rate of all selected LLM analyses, for AI Correct.",
+   "check": "page"
+  },
+  {
+   "quote": "The alignment rate between the LLM analyses and the AI model recommendations when the AI model’s decision recommendation is correct or incorrect for the income prediction and recidivism prediction tasks.",
+   "page": 11,
+   "estimand_id": "E49",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O6",
+   "subgroup": "AI Incorrect",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus None on alignment rate of all selected LLM analyses, for AI Incorrect.",
+   "check": "page"
+  },
+  {
+   "quote": "we compared the fraction of selected LLM analysis that aligned with AI recommendation for tasks in which the AI recommendation was correct and tasks in which the AI recommendation was wrong",
+   "page": 11,
+   "estimand_id": "E50",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O6",
+   "subgroup": "AI Correct vs AI Incorrect",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus None on alignment rate of all selected LLM analyses, for AI Correct vs AI Incorrect.",
+   "check": "page"
+  },
+  {
+   "quote": "The alignment rate between the LLM analyses and the AI model recommendation when the AI model’s decision recommendation matches or does not match the target decision",
+   "page": 11,
+   "estimand_id": "E51",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O5",
+   "subgroup": "AI = Target",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus None on alignment rate of initial LLM analysis, for AI = Target.",
+   "check": "page"
+  },
+  {
+   "quote": "The alignment rate between the LLM analyses and the AI model recommendation when the AI model’s decision recommendation matches or does not match the target decision",
+   "page": 11,
+   "estimand_id": "E52",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O5",
+   "subgroup": "AI ≠ Target",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus None on alignment rate of initial LLM analysis, for AI ≠ Target.",
+   "check": "page"
+  },
+  {
+   "quote": "focusing on the comparison between tasks where the target decision was the same as the AI recommendation (hence the algorithm aimed to nudge the participant towards relying on AI), versus tasks where the target decision was different",
+   "page": 11,
+   "estimand_id": "E53",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O5",
+   "subgroup": "AI = Target vs AI ≠ Target",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus None on alignment rate of initial LLM analysis, for AI = Target vs AI ≠ Target.",
+   "check": "not_found"
+  },
+  {
+   "quote": "The alignment rate between the LLM analyses and the AI model recommendation when the AI model’s decision recommendation matches or does not match the target decision",
+   "page": 11,
+   "estimand_id": "E54",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O6",
+   "subgroup": "AI = Target",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus None on alignment rate of all selected LLM analyses, for AI = Target.",
+   "check": "page"
+  },
+  {
+   "quote": "The alignment rate between the LLM analyses and the AI model recommendation when the AI model’s decision recommendation matches or does not match the target decision",
+   "page": 11,
+   "estimand_id": "E55",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O6",
+   "subgroup": "AI ≠ Target",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus None on alignment rate of all selected LLM analyses, for AI ≠ Target.",
+   "check": "page"
+  },
+  {
+   "quote": "focusing on the comparison between tasks where the target decision was the same as the AI recommendation (hence the algorithm aimed to nudge the participant towards relying on AI), versus tasks where the target decision was different",
+   "page": 11,
+   "estimand_id": "E56",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O6",
+   "subgroup": "AI = Target vs AI ≠ Target",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Income Prediction (Experiment 2), Alg versus None on alignment rate of all selected LLM analyses, for AI = Target vs AI ≠ Target.",
+   "check": "not_found"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E57",
+   "task_id": "T4",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Seq versus Control on decision accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E58",
+   "task_id": "T4",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Seq versus Control on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E59",
+   "task_id": "T4",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Seq versus Control on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E60",
+   "task_id": "T4",
+   "arm_id": "C3",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), All versus Control on decision accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E61",
+   "task_id": "T4",
+   "arm_id": "C3",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), All versus Control on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E62",
+   "task_id": "T4",
+   "arm_id": "C3",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), All versus Control on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E63",
+   "task_id": "T4",
+   "arm_id": "C4",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Rank versus Control on decision accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E64",
+   "task_id": "T4",
+   "arm_id": "C4",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Rank versus Control on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E65",
+   "task_id": "T4",
+   "arm_id": "C4",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Rank versus Control on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E66",
+   "task_id": "T4",
+   "arm_id": "C5",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Human-Solo versus Control on decision accuracy, for full sample.",
+   "check": "page",
+   "contrast_type_model": "ai_vs_no_ai"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E67",
+   "task_id": "T4",
+   "arm_id": "C5",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Human-Solo versus Control on overreliance, for full sample.",
+   "check": "page",
+   "contrast_type_model": "ai_vs_no_ai"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E68",
+   "task_id": "T4",
+   "arm_id": "C5",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Human-Solo versus Control on underreliance, for full sample.",
+   "check": "page",
+   "contrast_type_model": "ai_vs_no_ai"
+  },
+  {
+   "quote": "Our regression results indicate that our proposed algorithmic framework can significantly improve humans’ decision making accuracy in both the income prediction and recidivism prediction tasks.",
+   "page": 9,
+   "estimand_id": "E69",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus Control on decision accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "in the recidivism prediction task, our proposed framework significantly decreased overreliance compared to Control (p = 0.002)",
+   "page": 9,
+   "estimand_id": "E70",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus Control on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E71",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus Control on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "in the recidivism prediction task, participants in the Alg treatment achieved significantly higher accuracy compared to participants in the Seq (p = 0.006)",
+   "page": 9,
+   "estimand_id": "E72",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus Seq on decision accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "in the recidivism prediction task, our proposed framework significantly decreased overreliance compared to Control (p = 0.002), Seq (p = 0.013)",
+   "page": 9,
+   "estimand_id": "E73",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus Seq on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E74",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus Seq on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "in the recidivism prediction task, participants in the Alg treatment achieved significantly higher accuracy compared to participants in the Seq (p = 0.006), All (p < 0.001), Rank (p = 0.047)",
+   "page": 9,
+   "estimand_id": "E75",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C4",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus Rank on decision accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "in the recidivism prediction task, our proposed framework significantly decreased overreliance compared to Control (p = 0.002), Seq (p = 0.013), All (p < 0.001), and Rank (p < 0.001)",
+   "page": 9,
+   "estimand_id": "E76",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C4",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus Rank on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E77",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C4",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus Rank on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "in the recidivism prediction task, participants in the Alg treatment achieved significantly higher accuracy compared to participants in the Seq (p = 0.006), All (p < 0.001)",
+   "page": 9,
+   "estimand_id": "E78",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus All on decision accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "in the recidivism prediction task, our proposed framework significantly decreased overreliance compared to Control (p = 0.002), Seq (p = 0.013), All (p < 0.001)",
+   "page": 9,
+   "estimand_id": "E79",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus All on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E80",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus All on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "in the recidivism prediction task, participants in the Alg treatment achieved significantly higher accuracy compared to participants in the Seq (p = 0.006), All (p < 0.001), Rank (p = 0.047) and Human-Solo (p < 0.001)",
+   "page": 9,
+   "estimand_id": "E81",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C5",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus Human-Solo on decision accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "it even made participants agree with the wrong AI recommendations less than the natural degree of agreement exhibited by participants in the Human-Solo treatment (p < 0.001).",
+   "page": 10,
+   "estimand_id": "E82",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C5",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus Human-Solo on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks.",
+   "page": 10,
+   "estimand_id": "E83",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C5",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus Human-Solo on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The mean and standard deviation in the round of interactions between participants and the LLM in the Seq, Rank, and Alg treatments",
+   "page": 10,
+   "estimand_id": "E84",
+   "task_id": "T4",
+   "arm_id": "C2",
+   "vs_arm_id": "C6",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Seq versus None on number of interaction rounds, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The mean and standard deviation in the round of interactions between participants and the LLM in the Seq, Rank, and Alg treatments",
+   "page": 10,
+   "estimand_id": "E85",
+   "task_id": "T4",
+   "arm_id": "C4",
+   "vs_arm_id": "C6",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Rank versus None on number of interaction rounds, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The mean and standard deviation in the round of interactions between participants and the LLM in the Seq, Rank, and Alg treatments",
+   "page": 10,
+   "estimand_id": "E86",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus None on number of interaction rounds, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "our proposed approach led to significantly fewer rounds of interactions between participants and the LLM compared to the Rank (p < 0.001 for both tasks) and Seq (p < 0.001 for both tasks) treatments.",
+   "page": 10,
+   "estimand_id": "E87",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus Seq on number of interaction rounds, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "our proposed approach led to significantly fewer rounds of interactions between participants and the LLM compared to the Rank (p < 0.001 for both tasks) and Seq (p < 0.001 for both tasks) treatments.",
+   "page": 10,
+   "estimand_id": "E88",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C4",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus Rank on number of interaction rounds, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The alignment rate between the LLM analyses and the AI model recommendations when the AI model’s decision recommendation is correct or incorrect for the income prediction and recidivism prediction tasks.",
+   "page": 11,
+   "estimand_id": "E89",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O5",
+   "subgroup": "AI Correct",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus None on alignment rate of initial LLM analysis, for AI Correct.",
+   "check": "page"
+  },
+  {
+   "quote": "The alignment rate between the LLM analyses and the AI model recommendations when the AI model’s decision recommendation is correct or incorrect for the income prediction and recidivism prediction tasks.",
+   "page": 11,
+   "estimand_id": "E90",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O5",
+   "subgroup": "AI Incorrect",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus None on alignment rate of initial LLM analysis, for AI Incorrect.",
+   "check": "page"
+  },
+  {
+   "quote": "we compared the fraction of selected LLM analysis that aligned with AI recommendation for tasks in which the AI recommendation was correct and tasks in which the AI recommendation was wrong",
+   "page": 11,
+   "estimand_id": "E91",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O5",
+   "subgroup": "AI Correct vs AI Incorrect",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus None on alignment rate of initial LLM analysis, for AI Correct vs AI Incorrect.",
+   "check": "page"
+  },
+  {
+   "quote": "The alignment rate between the LLM analyses and the AI model recommendations when the AI model’s decision recommendation is correct or incorrect for the income prediction and recidivism prediction tasks.",
+   "page": 11,
+   "estimand_id": "E92",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O6",
+   "subgroup": "AI Correct",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus None on alignment rate of all selected LLM analyses, for AI Correct.",
+   "check": "page"
+  },
+  {
+   "quote": "The alignment rate between the LLM analyses and the AI model recommendations when the AI model’s decision recommendation is correct or incorrect for the income prediction and recidivism prediction tasks.",
+   "page": 11,
+   "estimand_id": "E93",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O6",
+   "subgroup": "AI Incorrect",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus None on alignment rate of all selected LLM analyses, for AI Incorrect.",
+   "check": "page"
+  },
+  {
+   "quote": "we compared the fraction of selected LLM analysis that aligned with AI recommendation for tasks in which the AI recommendation was correct and tasks in which the AI recommendation was wrong",
+   "page": 11,
+   "estimand_id": "E94",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O6",
+   "subgroup": "AI Correct vs AI Incorrect",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus None on alignment rate of all selected LLM analyses, for AI Correct vs AI Incorrect.",
+   "check": "page"
+  },
+  {
+   "quote": "The alignment rate between the LLM analyses and the AI model recommendation when the AI model’s decision recommendation matches or does not match the target decision",
+   "page": 11,
+   "estimand_id": "E95",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O5",
+   "subgroup": "AI = Target",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus None on alignment rate of initial LLM analysis, for AI = Target.",
+   "check": "page"
+  },
+  {
+   "quote": "The alignment rate between the LLM analyses and the AI model recommendation when the AI model’s decision recommendation matches or does not match the target decision",
+   "page": 11,
+   "estimand_id": "E96",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O5",
+   "subgroup": "AI ≠ Target",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus None on alignment rate of initial LLM analysis, for AI ≠ Target.",
+   "check": "page"
+  },
+  {
+   "quote": "focusing on the comparison between tasks where the target decision was the same as the AI recommendation (hence the algorithm aimed to nudge the participant towards relying on AI), versus tasks where the target decision was different",
+   "page": 11,
+   "estimand_id": "E97",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O5",
+   "subgroup": "AI = Target vs AI ≠ Target",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus None on alignment rate of initial LLM analysis, for AI = Target vs AI ≠ Target.",
+   "check": "not_found"
+  },
+  {
+   "quote": "The alignment rate between the LLM analyses and the AI model recommendation when the AI model’s decision recommendation matches or does not match the target decision",
+   "page": 11,
+   "estimand_id": "E98",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O6",
+   "subgroup": "AI = Target",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus None on alignment rate of all selected LLM analyses, for AI = Target.",
+   "check": "page"
+  },
+  {
+   "quote": "The alignment rate between the LLM analyses and the AI model recommendation when the AI model’s decision recommendation matches or does not match the target decision",
+   "page": 11,
+   "estimand_id": "E99",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O6",
+   "subgroup": "AI ≠ Target",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus None on alignment rate of all selected LLM analyses, for AI ≠ Target.",
+   "check": "page"
+  },
+  {
+   "quote": "focusing on the comparison between tasks where the target decision was the same as the AI recommendation (hence the algorithm aimed to nudge the participant towards relying on AI), versus tasks where the target decision was different",
+   "page": 11,
+   "estimand_id": "E100",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C6",
+   "outcome_id": "O6",
+   "subgroup": "AI = Target vs AI ≠ Target",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 2), Alg versus None on alignment rate of all selected LLM analyses, for AI = Target vs AI ≠ Target.",
+   "check": "not_found"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks, when fixing the number of interaction rounds",
+   "page": 11,
+   "estimand_id": "E101",
+   "task_id": "T5",
+   "arm_id": "C4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Income Prediction (Experiment 3), Rank versus Seq on decision accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks, when fixing the number of interaction rounds",
+   "page": 11,
+   "estimand_id": "E102",
+   "task_id": "T5",
+   "arm_id": "C4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Income Prediction (Experiment 3), Rank versus Seq on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks, when fixing the number of interaction rounds",
+   "page": 11,
+   "estimand_id": "E103",
+   "task_id": "T5",
+   "arm_id": "C4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Income Prediction (Experiment 3), Rank versus Seq on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "we found that participants in the Alg treatment achieved significantly higher accuracy compared to participants in the Seq (income prediction: p = 0.044, recidivism prediction: p < 0.001)",
+   "page": 10,
+   "estimand_id": "E104",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Income Prediction (Experiment 3), Alg versus Seq on decision accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "participants in the Alg treatment significantly decreased their overreliance on AI compared to those in the Seq treatment for both the income prediction task (p = 0.042) and the recidivism prediction task",
+   "page": 10,
+   "estimand_id": "E105",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Income Prediction (Experiment 3), Alg versus Seq on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks, when fixing the number of interaction rounds",
+   "page": 11,
+   "estimand_id": "E106",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Income Prediction (Experiment 3), Alg versus Seq on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "we found that participants in the Alg treatment achieved significantly higher accuracy compared to participants in the Seq ... and Rank (income prediction: p = 0.032",
+   "page": 10,
+   "estimand_id": "E107",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C4",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Income Prediction (Experiment 3), Alg versus Rank on decision accuracy, for full sample.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks, when fixing the number of interaction rounds",
+   "page": 11,
+   "estimand_id": "E108",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C4",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Income Prediction (Experiment 3), Alg versus Rank on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks, when fixing the number of interaction rounds",
+   "page": 11,
+   "estimand_id": "E109",
+   "task_id": "T5",
+   "arm_id": "T1",
+   "vs_arm_id": "C4",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Income Prediction (Experiment 3), Alg versus Rank on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks, when fixing the number of interaction rounds",
+   "page": 11,
+   "estimand_id": "E110",
+   "task_id": "T6",
+   "arm_id": "C4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 3), Rank versus Seq on decision accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks, when fixing the number of interaction rounds",
+   "page": 11,
+   "estimand_id": "E111",
+   "task_id": "T6",
+   "arm_id": "C4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 3), Rank versus Seq on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks, when fixing the number of interaction rounds",
+   "page": 11,
+   "estimand_id": "E112",
+   "task_id": "T6",
+   "arm_id": "C4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 3), Rank versus Seq on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "we found that participants in the Alg treatment achieved significantly higher accuracy compared to participants in the Seq ... (recidivism prediction: p < 0.001)",
+   "page": 10,
+   "estimand_id": "E113",
+   "task_id": "T6",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 3), Alg versus Seq on decision accuracy, for full sample.",
+   "check": "fragments"
+  },
+  {
+   "quote": "participants in the Alg treatment significantly decreased their overreliance on AI compared to those in the Seq treatment for both the income prediction task (p = 0.042) and the recidivism prediction task (p = 0.004).",
+   "page": 10,
+   "estimand_id": "E114",
+   "task_id": "T6",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 3), Alg versus Seq on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks, when fixing the number of interaction rounds",
+   "page": 11,
+   "estimand_id": "E115",
+   "task_id": "T6",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 3), Alg versus Seq on underreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "we found that participants in the Alg treatment achieved significantly higher accuracy compared to participants in the Seq ... and Rank (income prediction: p = 0.032, recidivism prediction: p = 0.012) treatments.",
+   "page": 10,
+   "estimand_id": "E116",
+   "task_id": "T6",
+   "arm_id": "T1",
+   "vs_arm_id": "C4",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 3), Alg versus Rank on decision accuracy, for full sample.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks, when fixing the number of interaction rounds",
+   "page": 11,
+   "estimand_id": "E117",
+   "task_id": "T6",
+   "arm_id": "T1",
+   "vs_arm_id": "C4",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 3), Alg versus Rank on overreliance, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing the participants’ average decision accuracy, overreliance, and underreliance on AI in different treatments for income prediction and recidivism prediction tasks, when fixing the number of interaction rounds",
+   "page": 11,
+   "estimand_id": "E118",
+   "task_id": "T6",
+   "arm_id": "T1",
+   "vs_arm_id": "C4",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Recidivism Prediction (Experiment 3), Alg versus Rank on underreliance, for full sample.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "tasks in which the AI recommendation was correct",
+   "page": 11,
+   "label": "AI Correct",
+   "task_ids": [
+    "T3",
+    "T4"
+   ],
+   "definition": "tasks in which the AI recommendation was correct",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "tasks in which the AI recommendation was wrong",
+   "page": 11,
+   "label": "AI Incorrect",
+   "task_ids": [
+    "T3",
+    "T4"
+   ],
+   "definition": "tasks in which the AI recommendation was wrong",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "we compared the fraction of selected LLM analysis that aligned with AI recommendation for tasks in which the AI recommendation was correct and tasks in which the AI recommendation was wrong",
+   "page": 11,
+   "label": "AI Correct vs AI Incorrect",
+   "task_ids": [
+    "T3",
+    "T4"
+   ],
+   "definition": "tasks in which the AI recommendation was correct compared to tasks in which the AI recommendation was wrong",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "tasks where the target decision was the same as the AI recommendation",
+   "page": 11,
+   "label": "AI = Target",
+   "task_ids": [
+    "T3",
+    "T4"
+   ],
+   "definition": "tasks where the target decision was the same as the AI recommendation",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "tasks where the target decision was different from the AI recommendation",
+   "page": 12,
+   "label": "AI ≠ Target",
+   "task_ids": [
+    "T3",
+    "T4"
+   ],
+   "definition": "tasks where the target decision was different from the AI recommendation",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "tasks where the target decision was the same as the AI recommendation (hence the algorithm aimed to nudge the participant towards relying on AI), versus tasks where the target decision was different",
+   "page": 11,
+   "label": "AI = Target vs AI ≠ Target",
+   "task_ids": [
+    "T3",
+    "T4"
+   ],
+   "definition": "tasks where the target decision was the same as the AI recommendation compared to tasks where the target decision was different from the AI recommendation",
+   "ordered_by": null,
+   "position": null,
+   "check": "not_found"
+  }
+ ],
+ "horizons": []
+}

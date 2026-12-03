@@ -1,0 +1,3920 @@
+{
+ "record_id": "nd199d8896c2",
+ "title": "Inspiration booster or creative fixation? The dual mechanisms of LLMs in shaping individual creativity in tasks of different complexity",
+ "at": "2026-12-03 16:41",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 45959,
+  "output_tokens": 3869,
+  "thinking_tokens": 15388
+ },
+ "cost": 0.323002,
+ "tasks": [
+  {
+   "quote": "Participants were randomly assigned to one condition in the two (task complexity: low vs high) by two (partner: human vs LLM) between-participants design.",
+   "page": 4,
+   "task_id": "T1",
+   "name": "Experiment 1",
+   "description": "Participants completed a 10-minute creative ideation task (either a simple task of proposing alternative uses for a tire, or a complex task of proposing innovative features for VR glasses) in an online chat system, collaborating with either a human research assistant or an LLM partner.",
+   "sample": "204 participants with experience using LLM tools",
+   "check": "page"
+  },
+  {
+   "quote": "Participants were randomly assigned to one condition in the two (task complexity: low vs high) by two (LLM response type: batch-responsive vs constrained-responsive) between-participants design.",
+   "page": 5,
+   "task_id": "T2",
+   "name": "Experiment 2",
+   "description": "Participants completed a 10-minute creative ideation task (simple or complex) collaborating with an LLM partner that provided either batch responses (10 ideas per response) or constrained responses (2 ideas per response).",
+   "sample": "204 participants with experience using LLM tools",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "When participants were assigned to collaborate with a human partner, LLM was excluded from the room.",
+   "page": 3,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Human partner",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Participants collaborated with a human research assistant who provided ideas from a pre-compiled human idea pool.",
+   "sample": "Participants in the human partner condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "In addition, we integrated ERNIE Bot, the knowledge-enhanced large language model developed by Baidu, as an LLM partner.",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "LLM partner",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Participants collaborated with an ERNIE Bot LLM partner that randomly selected five ideas from a pre-compiled LLM idea pool as responses each time.",
+   "sample": "Participants in the LLM partner condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "batch-responsive LLM: each response contained ten different ideas",
+   "page": 5,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Batch-responsive LLM",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Participants collaborated with an LLM partner configured to generate ten different ideas in each response.",
+   "sample": "Participants in the batch-responsive LLM condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "constrained-responsive LLM: each response contained two different ideas",
+   "page": 5,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Constrained-responsive LLM",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Participants collaborated with an LLM partner configured to generate two different ideas in each response.",
+   "sample": "Participants in the constrained-responsive LLM condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Self-reported creativity was measured using a scale (e.g., “How do you rate your creative performance in this task? ”).",
+   "page": 5,
+   "outcome_id": "O1",
+   "measure": "Self-reported creativity",
+   "unit": "5-point scale",
+   "direction": "up",
+   "how_measured": "Self-reported creativity was measured using a scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The two experts were asked to independently rate each idea based on its overall novelty and usefulness, using a 5-point rating scale",
+   "page": 5,
+   "outcome_id": "O2",
+   "measure": "Objective creativity",
+   "unit": "5-point scale",
+   "direction": "up",
+   "how_measured": "Rated by two independent external experts based on overall novelty and usefulness, then averaged.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We then calculated the gap as the difference between the self-reported creativity (subjective score) and the objective creativity score.",
+   "page": 5,
+   "outcome_id": "O3",
+   "measure": "Gap between self-reported and objective creativity",
+   "unit": "Difference in score",
+   "direction": "neutral",
+   "how_measured": "Calculated as the difference between the self-reported creativity (subjective score) and the objective creativity score.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": "self_assessment_bias",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Two experts were asked to independently rate each idea based on its overall similarity to the ideas already generated by LLM.",
+   "page": 5,
+   "outcome_id": "O4",
+   "measure": "Creative fixation",
+   "unit": "3-point scale",
+   "direction": "down",
+   "how_measured": "Rated by two experts on a 3-point scale based on overall similarity to the ideas already generated by LLM, then averaged.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Inspirational stimulation was measured using ﬁve items from Bottger et al.",
+   "page": 5,
+   "outcome_id": "O5",
+   "measure": "Inspirational stimulation",
+   "unit": "5-point scale",
+   "direction": "up",
+   "how_measured": "Self-reported using a five-item scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Under the constrained-responsive LLM condition, participants perceived that the number of ideas contained in each response of the LLM is signi ﬁcantly less than that under the batch-responsive LLM condition",
+   "page": 6,
+   "outcome_id": "O6",
+   "measure": "Perceived number of ideas per response",
+   "unit": "Scale",
+   "direction": "neutral",
+   "how_measured": "Self-reported perception of the number of ideas contained in each response of the LLM.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "A one-way ANOVA revealed a signi ﬁcant main effect of the partner type... Participants collaborating with an LLM partner (compared to a human partner) rated their proposed ideas as less creative",
+   "page": 5,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Self-reported creativity, for full sample.",
+   "check": "fragments"
+  },
+  {
+   "quote": "the objective creativity score of the AI collaboration group was signi ﬁcantly higher than that of the human collaboration group",
+   "page": 5,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Objective creativity, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "In complex tasks, participants who collaborate with an LLM partner were rated as less creative in their ideas compared to those who collaborate with a human partner",
+   "page": 5,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Complex task",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Objective creativity, for Complex task.",
+   "check": "page"
+  },
+  {
+   "quote": "In simple tasks, participants collaborating with an LLM partner were rated as more creative in their ideas compared to collaborating with a human partner",
+   "page": 5,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Simple task",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Objective creativity, for Simple task.",
+   "check": "page"
+  },
+  {
+   "quote": "we also replicated a signi ﬁcant interaction effect between task complexity and partner type",
+   "page": 5,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Complex vs simple task",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Objective creativity, for Complex vs simple task.",
+   "check": "page"
+  },
+  {
+   "quote": "An independent-samples t-test on this gap revealed a signiﬁcant difference between groups... the human collaboration group showed a larger gap",
+   "page": 5,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Gap between self-reported and objective creativity, for full sample.",
+   "check": "fragments"
+  },
+  {
+   "quote": "we found that collaborating with an LLM partner (compared to collaborating with a human partner) signi ﬁcantly increased creativity ﬁxation in complex tasks",
+   "page": 6,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Complex task",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Creative fixation, for Complex task.",
+   "check": "page"
+  },
+  {
+   "quote": "but not signi ﬁcant under simple task conditions (ωM1 = −0.003; 95% CI; (−0.044, 0.045));",
+   "page": 6,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Simple task",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Creative fixation, for Simple task.",
+   "check": "near_page"
+  },
+  {
+   "quote": "In addition, the index of moderated mediation was signi ﬁcant and negative",
+   "page": 6,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Complex vs simple task",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Creative fixation, for Complex vs simple task.",
+   "check": "page"
+  },
+  {
+   "quote": "We found that collaborating with an LLM partner (compared to collaborating with a human partner) positively inﬂuences cognitive stimulation",
+   "page": 6,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Inspirational stimulation, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The indirect effects were positively signi ﬁcant in both the complex task conditions",
+   "page": 6,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Complex task",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Inspirational stimulation, for Complex task.",
+   "check": "page"
+  },
+  {
+   "quote": "and the simple task conditions (ωM2 = 0.665; 95% CI; (0.271, 1.133))",
+   "page": 6,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Simple task",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Inspirational stimulation, for Simple task.",
+   "check": "near_page"
+  },
+  {
+   "quote": "while the index of moderated mediation was not signi ﬁcant",
+   "page": 6,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Complex vs simple task",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Inspirational stimulation, for Complex vs simple task.",
+   "check": "page"
+  },
+  {
+   "quote": "There was no signi ﬁcant difference in the self-reported creativity of participants collaborating with batch-responsive LLM and constraint-responsive LLM",
+   "page": 6,
+   "estimand_id": "E14",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Experiment 2, Constrained-responsive LLM versus Batch-responsive LLM on Self-reported creativity, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Under the constrained-responsive LLM condition, participants perceived that the number of ideas contained in each response of the LLM is signi ﬁcantly less than that under the batch-responsive LLM condition",
+   "page": 6,
+   "estimand_id": "E15",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Experiment 2, Constrained-responsive LLM versus Batch-responsive LLM on Perceived number of ideas per response, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Our 2 (LLM response type) × 2 (task complexity) ANOVA analysis showed that LLM response type... had no signi ﬁcant effect on creativity.",
+   "page": 6,
+   "estimand_id": "E16",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Experiment 2, Constrained-responsive LLM versus Batch-responsive LLM on Objective creativity, for full sample.",
+   "check": "fragments"
+  },
+  {
+   "quote": "In complex tasks, participants who collaborate with batch-responsive LLM were rated as less creative in their ideas compared to those who collaborate with constrained-responsive LLM",
+   "page": 7,
+   "estimand_id": "E17",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "Complex task",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Experiment 2, Constrained-responsive LLM versus Batch-responsive LLM on Objective creativity, for Complex task.",
+   "check": "near_page"
+  },
+  {
+   "quote": "In simple tasks, participants who collaborate with batch-responsive LLM were rated as more creative in their ideas compared to those who collaborate with constrained-responsive LLM",
+   "page": 7,
+   "estimand_id": "E18",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "Simple task",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Experiment 2, Constrained-responsive LLM versus Batch-responsive LLM on Objective creativity, for Simple task.",
+   "check": "page"
+  },
+  {
+   "quote": "we also replicated a signi ﬁcant interaction effect between LLM response type and task complexity",
+   "page": 6,
+   "estimand_id": "E19",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "Complex vs simple task",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Experiment 2, Constrained-responsive LLM versus Batch-responsive LLM on Objective creativity, for Complex vs simple task.",
+   "check": "page"
+  },
+  {
+   "quote": "we found that collaborating with constrained-responsive LLM (compared to collaborating with batch-responsive LLM) signi ﬁcantly decreased creativity ﬁxation in complex tasks",
+   "page": 7,
+   "estimand_id": "E20",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "Complex task",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Experiment 2, Constrained-responsive LLM versus Batch-responsive LLM on Creative fixation, for Complex task.",
+   "check": "page"
+  },
+  {
+   "quote": "but not signi ﬁcant under simple task conditions (ωM1 = 0.018; 95% CI; (−0.043, 0.090));",
+   "page": 7,
+   "estimand_id": "E21",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "Simple task",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Experiment 2, Constrained-responsive LLM versus Batch-responsive LLM on Creative fixation, for Simple task.",
+   "check": "near_page"
+  },
+  {
+   "quote": "In addition, the index of moderated mediation was signi ﬁcant and positive",
+   "page": 7,
+   "estimand_id": "E22",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "Complex vs simple task",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Experiment 2, Constrained-responsive LLM versus Batch-responsive LLM on Creative fixation, for Complex vs simple task.",
+   "check": "page"
+  },
+  {
+   "quote": "We found that collaborating with constrained-responsive LLM (compared to collaborating with batch-responsive LLM) negatively in ﬂuenced cognitive stimulation in simple tasks",
+   "page": 7,
+   "estimand_id": "E23",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "Simple task",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Experiment 2, Constrained-responsive LLM versus Batch-responsive LLM on Inspirational stimulation, for Simple task.",
+   "check": "page"
+  },
+  {
+   "quote": "but not signi ﬁcant under complex task conditions (ωM2 = 0.012; 95% CI; (−0.067, 0.103))",
+   "page": 7,
+   "estimand_id": "E24",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "Complex task",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Experiment 2, Constrained-responsive LLM versus Batch-responsive LLM on Inspirational stimulation, for Complex task.",
+   "check": "near_page"
+  },
+  {
+   "quote": "while the index of moderated mediation was positively signi ﬁcant",
+   "page": 7,
+   "estimand_id": "E25",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "Complex vs simple task",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Experiment 2, Constrained-responsive LLM versus Batch-responsive LLM on Inspirational stimulation, for Complex vs simple task.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_E1_1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "The raw means, test statistic and confidence interval are reported as the primary test of the main effect.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "ANOVA main effect of partner type",
+   "n_ref": null,
+   "mean_ref": 3.88,
+   "sd_ref": 0.891,
+   "n_treat": null,
+   "mean_treat": 3.404,
+   "sd_treat": 0.782,
+   "n_obs": 204,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": 0.2449,
+   "ci_high": 0.7074,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": "t202 = 4.061",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Participants collaborating with an LLM partner (compared to a human partner) rated their proposed ideas as less creative (Mhuman = 3.880; s.d. = 0.891 vs MLLM = 3.404; s.d. = 0.782; t202 = 4.061; P < 0.001; d = 0.569; 95% CI; (0.2449, 0.7074)).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page"
+  },
+  {
+   "estimate_id": "est_E1_2",
+   "estimand_id": "E1",
+   "role": "supporting",
+   "why_role": "Standardized effect size reported alongside the main raw difference.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "ANOVA main effect of partner type, standardized",
+   "n_ref": null,
+   "mean_ref": 3.88,
+   "sd_ref": 0.891,
+   "n_treat": null,
+   "mean_treat": 3.404,
+   "sd_treat": 0.782,
+   "n_obs": 204,
+   "effect_reported": "d = 0.569",
+   "effect_value": 0.569,
+   "effect_type": "standardized_difference",
+   "effect_units": "SDs",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": "t202 = 4.061",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_removal",
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Participants collaborating with an LLM partner (compared to a human partner) rated their proposed ideas as less creative (Mhuman = 3.880; s.d. = 0.891 vs MLLM = 3.404; s.d. = 0.782; t202 = 4.061; P < 0.001; d = 0.569; 95% CI; (0.2449, 0.7074)).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page"
+  },
+  {
+   "estimate_id": "est_E2_1",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "The raw means, test statistic and confidence interval are reported as the primary test of the main effect.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "ANOVA main effect of partner type",
+   "n_ref": null,
+   "mean_ref": 2.311,
+   "sd_ref": 0.469,
+   "n_treat": null,
+   "mean_treat": 2.45,
+   "sd_treat": 0.453,
+   "n_obs": 204,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": -0.266,
+   "ci_high": -0.012,
+   "p_value": 0.032,
+   "p_reported": null,
+   "statistic": "t202 = -2.154",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "the objective creativity score of the AI collaboration group was signiﬁcantly higher than that of the human collaboration group (Mhuman = 2.311; s.d. = 0.469 vs MLLM = 2.45; s.d. = 0.453; t202 = -2.154; P = 0.032; d = -0.301; 95% CI; (-0.266, -0.012)).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page"
+  },
+  {
+   "estimate_id": "est_E2_2",
+   "estimand_id": "E2",
+   "role": "supporting",
+   "why_role": "Standardized effect size reported alongside the main raw difference.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "ANOVA main effect of partner type, standardized",
+   "n_ref": null,
+   "mean_ref": 2.311,
+   "sd_ref": 0.469,
+   "n_treat": null,
+   "mean_treat": 2.45,
+   "sd_treat": 0.453,
+   "n_obs": 204,
+   "effect_reported": "d = -0.301",
+   "effect_value": -0.301,
+   "effect_type": "standardized_difference",
+   "effect_units": "SDs",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.032,
+   "p_reported": null,
+   "statistic": "t202 = -2.154",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_removal",
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "the objective creativity score of the AI collaboration group was signiﬁcantly higher than that of the human collaboration group (Mhuman = 2.311; s.d. = 0.469 vs MLLM = 2.45; s.d. = 0.453; t202 = -2.154; P = 0.032; d = -0.301; 95% CI; (-0.266, -0.012)).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page"
+  },
+  {
+   "estimate_id": "est_E3_1",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Means and simple effect test statistic.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Simple effect in complex tasks",
+   "n_ref": null,
+   "mean_ref": 2.441,
+   "sd_ref": 0.63,
+   "n_treat": null,
+   "mean_treat": 2.351,
+   "sd_treat": 0.62,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "0.028",
+   "statistic": "F1,200 = 1.021",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "In complex tasks",
+   "placement_page": 5,
+   "quote": "In complex tasks, participants who collaborate with an LLM partner were rated as less creative in their ideas compared to those who collaborate with a human partner (MLLM = 2.351; s.d. = 0.62 vs Mhuman = 2.441; s.d. = 0.63; F1,200 = 1.021; P = 0.028; η2p = 0.005).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "est_E3_2",
+   "estimand_id": "E3",
+   "role": "supporting",
+   "why_role": "Standardized effect size.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Simple effect in complex tasks, standardized",
+   "n_ref": null,
+   "mean_ref": 2.441,
+   "sd_ref": 0.63,
+   "n_treat": null,
+   "mean_treat": 2.351,
+   "sd_treat": 0.62,
+   "n_obs": null,
+   "effect_reported": "η2p = 0.005",
+   "effect_value": 0.005,
+   "effect_type": "other",
+   "effect_units": "partial eta squared",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "0.028",
+   "statistic": "F1,200 = 1.021",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "partial eta squared",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "In complex tasks",
+   "placement_page": 5,
+   "quote": "In complex tasks, participants who collaborate with an LLM partner were rated as less creative in their ideas compared to those who collaborate with a human partner (MLLM = 2.351; s.d. = 0.62 vs Mhuman = 2.441; s.d. = 0.63; F1,200 = 1.021; P = 0.028; η2p = 0.005).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "est_E4_1",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Means and simple effect test statistic.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Simple effect in simple tasks",
+   "n_ref": null,
+   "mean_ref": 2.182,
+   "sd_ref": 0.63,
+   "n_treat": null,
+   "mean_treat": 2.549,
+   "sd_treat": 0.62,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": "F1,200 = 17.152",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "In simple tasks",
+   "placement_page": 5,
+   "quote": "In simple tasks, participants collaborating with an LLM partner were rated as more creative in their ideas compared to collaborating with a human partner (MLLM = 2.549; s.d. = 0.62 vs Mhuman = 2.182; s.d. = 0.63; F1,200 = 17.152; P < 0.001; η2p = 0.079).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "est_E4_2",
+   "estimand_id": "E4",
+   "role": "supporting",
+   "why_role": "Standardized effect size.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Simple effect in simple tasks, standardized",
+   "n_ref": null,
+   "mean_ref": 2.182,
+   "sd_ref": 0.63,
+   "n_treat": null,
+   "mean_treat": 2.549,
+   "sd_treat": 0.62,
+   "n_obs": null,
+   "effect_reported": "η2p = 0.079",
+   "effect_value": 0.079,
+   "effect_type": "other",
+   "effect_units": "partial eta squared",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": "F1,200 = 17.152",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "partial eta squared",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "In simple tasks",
+   "placement_page": 5,
+   "quote": "In simple tasks, participants collaborating with an LLM partner were rated as more creative in their ideas compared to collaborating with a human partner (MLLM = 2.549; s.d. = 0.62 vs Mhuman = 2.182; s.d. = 0.63; F1,200 = 17.152; P < 0.001; η2p = 0.079).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "est_E5_1",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "F statistic of the interaction.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "ANOVA interaction effect",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": "F1,200 = 13.272",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "As shown in Fig. 2, we also replicated a signiﬁcant interaction effect between task complexity and partner type (F1,200 = 13.272; P < 0.001; η2p = 0.062).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page"
+  },
+  {
+   "estimate_id": "est_E5_2",
+   "estimand_id": "E5",
+   "role": "supporting",
+   "why_role": "Standardized effect size of the interaction.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "ANOVA interaction effect, standardized",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "η2p = 0.062",
+   "effect_value": 0.062,
+   "effect_type": "other",
+   "effect_units": "partial eta squared",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": "F1,200 = 13.272",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "partial eta squared",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "As shown in Fig. 2, we also replicated a signiﬁcant interaction effect between task complexity and partner type (F1,200 = 13.272; P < 0.001; η2p = 0.062).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page"
+  },
+  {
+   "estimate_id": "est_E6_1",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Means, test statistic and CI.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Independent samples t-test",
+   "n_ref": null,
+   "mean_ref": 1.569,
+   "sd_ref": 0.899,
+   "n_treat": null,
+   "mean_treat": 0.954,
+   "sd_treat": 0.868,
+   "n_obs": 204,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": 0.371,
+   "ci_high": 0.859,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": "t202 = 4.972",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "An independent-samples t-test on this gap revealed a signiﬁcant difference between groups (Mhuman = 1.569; s.d. = 0.899 vs MLLM = 0.954; s.d. = 0.868; t202 = 4.972; P < 0.001; d = -0.696; 95% CI; (0.371, 0.859)...",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page"
+  },
+  {
+   "estimate_id": "est_E6_2",
+   "estimand_id": "E6",
+   "role": "supporting",
+   "why_role": "Standardized effect size.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Independent samples t-test, standardized",
+   "n_ref": null,
+   "mean_ref": 1.569,
+   "sd_ref": 0.899,
+   "n_treat": null,
+   "mean_treat": 0.954,
+   "sd_treat": 0.868,
+   "n_obs": 204,
+   "effect_reported": "d = -0.696",
+   "effect_value": -0.696,
+   "effect_type": "standardized_difference",
+   "effect_units": "SDs",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": "t202 = 4.972",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "An independent-samples t-test on this gap revealed a signiﬁcant difference between groups (Mhuman = 1.569; s.d. = 0.899 vs MLLM = 0.954; s.d. = 0.868; t202 = 4.972; P < 0.001; d = -0.696; 95% CI; (0.371, 0.859)...",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page"
+  },
+  {
+   "estimate_id": "est_E7_1",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Coefficient for the direct effect on creative fixation.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Direct effect coefficient from moderated parallel mediation model",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "β = 1.449",
+   "effect_value": 1.449,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": 0.154,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "in complex tasks",
+   "placement_page": 6,
+   "quote": "Firstly, we found that collaborating with an LLM partner (compared to collaborating with a human partner) signiﬁcantly increased creativity ﬁxation in complex tasks (β = 1.449; SE = 0.154; P < 0.001).",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "est_E10_1",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "Coefficient for the direct effect on inspiration stimulation.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Direct effect coefficient from moderated parallel mediation model",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "β = 1.661",
+   "effect_value": 1.661,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": 0.117,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "We found that collaborating with an LLM partner (compared to collaborating with a human partner) positively inﬂuences cognitive stimulation (β = 1.661; SE = 0.117; P < 0.001).",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page"
+  },
+  {
+   "estimate_id": "est_E14_1",
+   "estimand_id": "E14",
+   "role": "main",
+   "why_role": "Means, test statistic and CI for the effect of response type on self-reported creativity.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Independent-samples t-test",
+   "n_ref": null,
+   "mean_ref": 3.303,
+   "sd_ref": 0.792,
+   "n_treat": null,
+   "mean_treat": 3.279,
+   "sd_treat": 0.743,
+   "n_obs": 204,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": -0.1608,
+   "ci_high": 0.2631,
+   "p_value": 0.635,
+   "p_reported": null,
+   "statistic": "t202 = 0.476",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "There was no signiﬁcant difference in the self-reported creativity of participants collaborating with batch-responsive LLM and constraint-responsive LLM (Mbatch = 3.303; s.d. = 0.792 vs Mconstrained = 3.279; s.d. = 0.743; t202 = 0.476; P = 0.635; d = 0.067; 95% CI; (-0.1608, 0.2631)).",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page"
+  },
+  {
+   "estimate_id": "est_E14_2",
+   "estimand_id": "E14",
+   "role": "supporting",
+   "why_role": "Standardized effect size.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Independent-samples t-test, standardized",
+   "n_ref": null,
+   "mean_ref": 3.303,
+   "sd_ref": 0.792,
+   "n_treat": null,
+   "mean_treat": 3.279,
+   "sd_treat": 0.743,
+   "n_obs": 204,
+   "effect_reported": "d = 0.067",
+   "effect_value": 0.067,
+   "effect_type": "standardized_difference",
+   "effect_units": "SDs",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.635,
+   "p_reported": null,
+   "statistic": "t202 = 0.476",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "There was no signiﬁcant difference in the self-reported creativity of participants collaborating with batch-responsive LLM and constraint-responsive LLM (Mbatch = 3.303; s.d. = 0.792 vs Mconstrained = 3.279; s.d. = 0.743; t202 = 0.476; P = 0.635; d = 0.067; 95% CI; (-0.1608, 0.2631)).",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page"
+  },
+  {
+   "estimate_id": "est_E15_1",
+   "estimand_id": "E15",
+   "role": "main",
+   "why_role": "Means, test statistic and CI.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Independent-samples t-test",
+   "n_ref": null,
+   "mean_ref": 4.04,
+   "sd_ref": 1.024,
+   "n_treat": null,
+   "mean_treat": 3.058,
+   "sd_treat": 1.105,
+   "n_obs": 204,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": 0.688,
+   "ci_high": 1.278,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": "t202 = 6.580",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "signiﬁcantly less than that under the batch-responsive LLM condition (Mbatch = 4.040; s.d. = 1.024 vs Mconstrained = 3.058; s.d. = 1.105; t202 = 6.580; P < 0.001; d = 0.921; 95% CI; (0.688, 1.278)).",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page"
+  },
+  {
+   "estimate_id": "est_E15_2",
+   "estimand_id": "E15",
+   "role": "supporting",
+   "why_role": "Standardized effect size.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Independent-samples t-test, standardized",
+   "n_ref": null,
+   "mean_ref": 4.04,
+   "sd_ref": 1.024,
+   "n_treat": null,
+   "mean_treat": 3.058,
+   "sd_treat": 1.105,
+   "n_obs": 204,
+   "effect_reported": "d = 0.921",
+   "effect_value": 0.921,
+   "effect_type": "standardized_difference",
+   "effect_units": "SDs",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": "t202 = 6.580",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "signiﬁcantly less than that under the batch-responsive LLM condition (Mbatch = 4.040; s.d. = 1.024 vs Mconstrained = 3.058; s.d. = 1.105; t202 = 6.580; P < 0.001; d = 0.921; 95% CI; (0.688, 1.278)).",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page"
+  },
+  {
+   "estimate_id": "est_E16_1",
+   "estimand_id": "E16",
+   "role": "main",
+   "why_role": "Test statistic of the main effect of response type.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "ANOVA main effect",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.369,
+   "p_reported": null,
+   "statistic": "F1,200 = 0.811",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Our 2 (LLM response type) × 2 (task complexity) ANOVA analysis showed that LLM response type (F1,200 = 0.811; P = 0.369; η2p = 0.004) and task complexity (F1,200 = 0.049; P = 0.826; η2p = 0.001) both had no signiﬁcant effect on creativity.",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page"
+  },
+  {
+   "estimate_id": "est_E16_2",
+   "estimand_id": "E16",
+   "role": "supporting",
+   "why_role": "Standardized effect size.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "ANOVA main effect, standardized",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "η2p = 0.004",
+   "effect_value": 0.004,
+   "effect_type": "other",
+   "effect_units": "partial eta squared",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.369,
+   "p_reported": null,
+   "statistic": "F1,200 = 0.811",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "partial eta squared",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Our 2 (LLM response type) × 2 (task complexity) ANOVA analysis showed that LLM response type (F1,200 = 0.811; P = 0.369; η2p = 0.004) and task complexity (F1,200 = 0.049; P = 0.826; η2p = 0.001) both had no signiﬁcant effect on creativity.",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page"
+  },
+  {
+   "estimate_id": "est_E17_1",
+   "estimand_id": "E17",
+   "role": "main",
+   "why_role": "Means and simple effect test statistic.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Simple effect in complex tasks",
+   "n_ref": null,
+   "mean_ref": 2.139,
+   "sd_ref": 0.048,
+   "n_treat": null,
+   "mean_treat": 2.52,
+   "sd_treat": 0.047,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": "F1,200 = 31.765",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "In complex tasks",
+   "placement_page": 7,
+   "quote": "In complex tasks, participants who collaborate with batch-responsive LLM were rated as less creative in their ideas compared to those who collaborate with constrained-responsive LLM (Mbatch = 2.139; s.d. = 0.048 vs Mconstrained = 2.520; s.d. = 0.047; F1,200 = 31.765; P < 0.001; η2p = 0.137.",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "est_E17_2",
+   "estimand_id": "E17",
+   "role": "supporting",
+   "why_role": "Standardized effect size.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Simple effect in complex tasks, standardized",
+   "n_ref": null,
+   "mean_ref": 2.139,
+   "sd_ref": 0.048,
+   "n_treat": null,
+   "mean_treat": 2.52,
+   "sd_treat": 0.047,
+   "n_obs": null,
+   "effect_reported": "η2p = 0.137",
+   "effect_value": 0.137,
+   "effect_type": "other",
+   "effect_units": "partial eta squared",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": "F1,200 = 31.765",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "partial eta squared",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "In complex tasks",
+   "placement_page": 7,
+   "quote": "In complex tasks, participants who collaborate with batch-responsive LLM were rated as less creative in their ideas compared to those who collaborate with constrained-responsive LLM (Mbatch = 2.139; s.d. = 0.048 vs Mconstrained = 2.520; s.d. = 0.047; F1,200 = 31.765; P < 0.001; η2p = 0.137.",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "est_E18_1",
+   "estimand_id": "E18",
+   "role": "main",
+   "why_role": "Means and simple effect test statistic.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Simple effect in simple tasks",
+   "n_ref": null,
+   "mean_ref": 2.466,
+   "sd_ref": 0.048,
+   "n_treat": null,
+   "mean_treat": 2.171,
+   "sd_treat": 0.047,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": "F1,200 = 19.031",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "In simple tasks",
+   "placement_page": 7,
+   "quote": "In simple tasks, participants who collaborate with batch-responsive LLM were rated as more creative in their ideas compared to those who collaborate with constrained-responsive LLM (Mbatch = 2.466; s.d. = 0.048 vs Mconstrained = 2.171; s.d. = 0.047; F1,200 = 19.031; P < 0.001; η2p = 0.087).",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "est_E18_2",
+   "estimand_id": "E18",
+   "role": "supporting",
+   "why_role": "Standardized effect size.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Simple effect in simple tasks, standardized",
+   "n_ref": null,
+   "mean_ref": 2.466,
+   "sd_ref": 0.048,
+   "n_treat": null,
+   "mean_treat": 2.171,
+   "sd_treat": 0.047,
+   "n_obs": null,
+   "effect_reported": "η2p = 0.087",
+   "effect_value": 0.087,
+   "effect_type": "other",
+   "effect_units": "partial eta squared",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": "F1,200 = 19.031",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "partial eta squared",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "In simple tasks",
+   "placement_page": 7,
+   "quote": "In simple tasks, participants who collaborate with batch-responsive LLM were rated as more creative in their ideas compared to those who collaborate with constrained-responsive LLM (Mbatch = 2.466; s.d. = 0.048 vs Mconstrained = 2.171; s.d. = 0.047; F1,200 = 19.031; P < 0.001; η2p = 0.087).",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "est_E19_1",
+   "estimand_id": "E19",
+   "role": "main",
+   "why_role": "F statistic of the interaction.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "ANOVA interaction effect",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": "F1,200 = 49.984",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "As shown in Fig. 4, we also replicated a signiﬁcant interaction effect between LLM response type and task complexity (F1,200 = 49.984; P < 0.001; η2p = 0.200).",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page"
+  },
+  {
+   "estimate_id": "est_E19_2",
+   "estimand_id": "E19",
+   "role": "supporting",
+   "why_role": "Standardized effect size of the interaction.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "ANOVA interaction effect, standardized",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 204,
+   "effect_reported": "η2p = 0.200",
+   "effect_value": 0.2,
+   "effect_type": "other",
+   "effect_units": "partial eta squared",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": "F1,200 = 49.984",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "partial eta squared",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "As shown in Fig. 4, we also replicated a signiﬁcant interaction effect between LLM response type and task complexity (F1,200 = 49.984; P < 0.001; η2p = 0.200).",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page"
+  },
+  {
+   "estimate_id": "est_E20_1",
+   "estimand_id": "E20",
+   "role": "main",
+   "why_role": "Coefficient for the direct effect on creative fixation.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Direct effect coefficient from moderated parallel mediation model",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "β = -1.433",
+   "effect_value": -1.433,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": 0.159,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "in complex tasks",
+   "placement_page": 7,
+   "quote": "Firstly, we found that collaborating with constrained-responsive LLM (compared to collaborating with batch-responsive LLM) signiﬁcantly decreased creativity ﬁxation in complex tasks (β = -1.433; SE = 0.159; P < 0.001).",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "est_E23_1",
+   "estimand_id": "E23",
+   "role": "main",
+   "why_role": "Coefficient for the direct effect on inspiration stimulation.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Direct effect coefficient from moderated parallel mediation model",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "β = -0.907",
+   "effect_value": -0.907,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": 0.182,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "in simple tasks",
+   "placement_page": 7,
+   "quote": "We found that collaborating with constrained-responsive LLM (compared to collaborating with batch-responsive LLM) negatively inﬂuenced cognitive stimulation in simple tasks (β = -0.907; SE = 0.182; P < 0.001).",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page",
+   "placement_check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O5"
+   ],
+   "estimands": [
+    "E1",
+    "E10",
+    "E11",
+    "E12",
+    "E13"
+   ],
+   "estimates": [
+    "est_E1_1",
+    "est_E1_2",
+    "est_E10_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Additionally, we measured participants’ self-reported creativity of the generated ideas.",
+    "level_page": 4,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Human partner",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "participants with experience using LLM tools",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "LLM partner",
+      "is_reference": false,
+      "ai_model": "ERNIE Bot",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "participants with experience using LLM tools",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O2",
+    "O4"
+   ],
+   "estimands": [
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E7",
+    "E8",
+    "E9"
+   ],
+   "estimates": [
+    "est_E2_1",
+    "est_E2_2",
+    "est_E3_1",
+    "est_E3_2",
+    "est_E4_1",
+    "est_E4_2",
+    "est_E5_1",
+    "est_E5_2",
+    "est_E7_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The interrater agreement was high (ICC = 0.847), so we used their average score as the overall creativity score for each participant ’ s ideas.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Human partner",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "participants with experience using LLM tools",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "LLM partner",
+      "is_reference": false,
+      "ai_model": "ERNIE Bot",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "participants with experience using LLM tools",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T1",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "estimands": [
+    "E6"
+   ],
+   "estimates": [
+    "est_E6_1",
+    "est_E6_2"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "For the measurement of creativity, this study simultaneously assesses self-reported creativity and objective creativity scores, aiming to fully capture the impact of LLMs on Fig. 1 A visual summary of research logic.",
+    "level_page": 4,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Human partner",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "participants with experience using LLM tools",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "LLM partner",
+      "is_reference": false,
+      "ai_model": "ERNIE Bot",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "participants with experience using LLM tools",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T2",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O6",
+    "O5"
+   ],
+   "estimands": [
+    "E14",
+    "E15",
+    "E23",
+    "E24",
+    "E25"
+   ],
+   "estimates": [
+    "est_E14_1",
+    "est_E14_2",
+    "est_E15_1",
+    "est_E15_2",
+    "est_E23_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Additionally, we measured participants ’ self-reported creativity of the generated ideas.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_variant",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Batch-responsive LLM",
+      "is_reference": true,
+      "ai_model": "ERNIE Bot",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "participants with experience using LLM tools",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "Constrained-responsive LLM",
+      "is_reference": false,
+      "ai_model": "ERNIE Bot",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "participants with experience using LLM tools",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U5",
+   "task": "T2",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O2",
+    "O4"
+   ],
+   "estimands": [
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22"
+   ],
+   "estimates": [
+    "est_E16_1",
+    "est_E16_2",
+    "est_E17_1",
+    "est_E17_2",
+    "est_E18_1",
+    "est_E18_2",
+    "est_E19_1",
+    "est_E19_2",
+    "est_E20_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The interrater agreement across the two raters was high (ICC = 0.841), therefore we adopted their average score as the overall creativity score of each participant ’ s ideas.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_variant",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Batch-responsive LLM",
+      "is_reference": true,
+      "ai_model": "ERNIE Bot",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "participants with experience using LLM tools",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "Constrained-responsive LLM",
+      "is_reference": false,
+      "ai_model": "ERNIE Bot",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "participants with experience using LLM tools",
+      "n_arm": null
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P20",
+    "page": 3,
+    "text": "Hence, constraining the output of the LLM partner in such tasks actually reduces exposure to external ideas, potentially reducing inspirational stimulation (Hofstetter et al. 2021). Consequently, we hypothesized that in complex tasks, collaborating with constrained-responsive (vs batch-responsive) LLM increases creativity, and this positive impact is mediated by creative ﬁxation. In simple tasks, collaborating with constrainedresponsive (vs batch-responsive) LLM reduces creativity, and this negative impact is mediated by inspirational stimulation. Materials and methods Study materials . This experiment was conducted online using our self-developed AI collaboration system. Each participant logged in using a pre-assigned username and entered a room with a speciﬁc task theme by inputting the corresponding room ID (see Supplementary Figs. S1 and 2).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 115
+   },
+   {
+    "chunk": "P21",
+    "page": 3,
+    "text": "The system included functions such as task introduction, timer, chat box, and text box for submitting ideas (see Supplementary Fig. S3). The submitted ideas were displayed in a speci ﬁc area and can be edited and deleted (see Supplementary Fig. S4). In addition, we integrated ERNIE Bot, the knowledge-enhanced large language model developed by Baidu, as an LLM partner. To meet the needs of current research, we con ﬁgured LLM partners to follow speci ﬁc scripts when proposing ideas. Speci ﬁcally, we randomly selected 50 different ideas from the ideas proposed by ERNIE Bot in advance as the LLM idea pool (see Supplementary Tables S1 and 2).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 107
+   },
+   {
+    "chunk": "P22",
+    "page": 3,
+    "text": "The ideas in the LLM idea pool for both simple and complex tasks were rated as having moderate creativity ðMcomplex ¼ 2:2; s:d: ¼ 0:404; Measy ¼ 2:16; s:d: ¼ 0:370Þ. In order to simulate the process of using LLMs to assist in generating ideas in reality, we conﬁgured LLM partners as to randomly select ﬁve ideas from the idea pool as responses each time. A time interval of 100 s was imposed between consecutive responses to ensure adequate reading time for the participants. Within the 10-min task duration, the LLM partners responded six times in total.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P24",
+    "page": 3,
+    "text": "In order to eliminate",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 4
+   },
+   {
+    "chunk": "P25",
+    "page": 4,
+    "text": "individual differences among human partners, participants interacted with the same research assistant. The research assistant followed speci ﬁc scripts in the process of proposing ideas. The research assistant would ﬁrst greet the participants and invite them to begin the task. During the 10-min task period, the research assistant would copy ideas from a human idea pool and paste them into the chat. The order of presenting the ideas would depend on their interaction and conversation with the participants. The research assistant could make appropriate modi ﬁcations or expansions to the ideas and provide suitable responses to what the participants say in the chat box.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 104
+   },
+   {
+    "chunk": "P27",
+    "page": 4,
+    "text": "In addition, we referred to creativity literature to manipulate task complexity. Speci ﬁcally, the simple task is alternative use testing (come up with creative uses for the item), which contains fewer interacting elements. The complex task involves coming up with innovative features and proposing solutions for enterprise products, which include more interacting elements (Conroy 2024). Procedure Participants and procedures: We recruited 204 participants in return for monetary compensation, requiring them to have experience using LLM tools. The average age of the participants was 27.73-years-old. 45.1% of the participants were male and 54.9% were female.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "knowledge_education"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P28",
+    "page": 4,
+    "text": "Among them, 91.18% of the participants had a bachelor ’ s degree or above. The demographic data of gender, age, education, and experience in using generative AI tools under different conditions can be seen in Supplementary Table S5. This experiment was conducted online using our selfdeveloped AI collaboration system. Participants were randomly assigned to one condition in the two (task complexity: low vs high) by two (partner: human vs LLM) between-participants design. Participants were ﬁrst required to disclose their demographics and then log into our collaboration system to begin completing creative tasks with a human or a LLM partner (see Supplementary Section S5 for experimental procedure details).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 107
+   },
+   {
+    "chunk": "P29",
+    "page": 4,
+    "text": "The simple task required participants to propose creative uses for the tire as an item. The complex task required participants to propose innovative feature points and solutions for the product (VR glasses) developed by the enterprise. During the task, participants obtained stimulation by reading ideas proposed by their human or LLM partner. Participants had 10 min to generate as many ideas as possible. After completing the task, the participants completed the manipulation check. Additionally, we measured participants’ self-reported creativity of the generated ideas. Measurements: For the measurement of creativity, this study simultaneously assesses self-reported creativity and objective creativity scores, aiming to fully capture the impact of LLMs on Fig. 1 A visual summary of research logic.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "knowledge_education",
+     "interdependence"
+    ],
+    "words": 116
+   },
+   {
+    "chunk": "P32",
+    "page": 5,
+    "text": "individual creativity from the two dimensions of subjective perception and objective outcomes. Self-reported creativity was measured using a scale (e.g., “How do you rate your creative performance in this task? ”). For objective creativity scores, two trained, independent external experts, who were blind to participants’ demographic data, research hypotheses, and experimental design, coded the creativity. The two experts were asked to independently rate each idea based on its overall novelty and usefulness, using a 5-point rating scale (1 = extremely low, 5 = extremely high). The interrater agreement was high (ICC = 0.847), so we used their average score as the overall creativity score for each participant ’ s ideas.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 110
+   },
+   {
+    "chunk": "P33",
+    "page": 5,
+    "text": "We referred to previous research to measure creative ﬁxation (Lu et al. 2017; Shin et al. 2020). Two experts were asked to independently rate each idea based on its overall similarity to the ideas already generated by LLM. The expert was instructed to rate each participant’ s idea using a 3-point scale: 0 = the idea does not copy any keywords or ideas; 1 = the idea copies a keyword or idea, but expands or modi ﬁes it; and 2 = the idea nearly copies an existing one (Shin et al. 2020).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 92
+   }
+  ],
+  "T2": [
+   {
+    "chunk": "P20",
+    "page": 3,
+    "text": "Hence, constraining the output of the LLM partner in such tasks actually reduces exposure to external ideas, potentially reducing inspirational stimulation (Hofstetter et al. 2021). Consequently, we hypothesized that in complex tasks, collaborating with constrained-responsive (vs batch-responsive) LLM increases creativity, and this positive impact is mediated by creative ﬁxation. In simple tasks, collaborating with constrainedresponsive (vs batch-responsive) LLM reduces creativity, and this negative impact is mediated by inspirational stimulation. Materials and methods Study materials . This experiment was conducted online using our self-developed AI collaboration system. Each participant logged in using a pre-assigned username and entered a room with a speciﬁc task theme by inputting the corresponding room ID (see Supplementary Figs. S1 and 2).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 115
+   },
+   {
+    "chunk": "P21",
+    "page": 3,
+    "text": "The system included functions such as task introduction, timer, chat box, and text box for submitting ideas (see Supplementary Fig. S3). The submitted ideas were displayed in a speci ﬁc area and can be edited and deleted (see Supplementary Fig. S4). In addition, we integrated ERNIE Bot, the knowledge-enhanced large language model developed by Baidu, as an LLM partner. To meet the needs of current research, we con ﬁgured LLM partners to follow speci ﬁc scripts when proposing ideas. Speci ﬁcally, we randomly selected 50 different ideas from the ideas proposed by ERNIE Bot in advance as the LLM idea pool (see Supplementary Tables S1 and 2).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 107
+   },
+   {
+    "chunk": "P23",
+    "page": 3,
+    "text": "In Experiment 2, we adjusted the con ﬁguration of the LLM partners to include either two or ten different ideas in each response. In both cases, we ensured that participants received a total of 30 ideas from their LLM partners. Under the condition of generating two ideas per response, the time interval between consecutive responses was set to 40 s (a total of 15 responses), and under the condition of generating 10 ideas per response, the time interval was extended to 200 s (a total of 3 responses). When participants were assigned to collaborate with a human partner, LLM was excluded from the room.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 104
+   },
+   {
+    "chunk": "P27",
+    "page": 4,
+    "text": "In addition, we referred to creativity literature to manipulate task complexity. Speci ﬁcally, the simple task is alternative use testing (come up with creative uses for the item), which contains fewer interacting elements. The complex task involves coming up with innovative features and proposing solutions for enterprise products, which include more interacting elements (Conroy 2024). Procedure Participants and procedures: We recruited 204 participants in return for monetary compensation, requiring them to have experience using LLM tools. The average age of the participants was 27.73-years-old. 45.1% of the participants were male and 54.9% were female.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "knowledge_education"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P34",
+    "page": 5,
+    "text": "The interrater agreement across the two raters was high (ICC = 0.885), therefore, we adopted their average score as the overall creative ﬁxation score for each participant’ s ideas. Inspirational stimulation was measured using ﬁve items from Bottger et al. (e.g., “My imagination was stimulated,” α = 0.968) (Böttger et al. 2017). All of these questions were measured on a 5-point scale. Participants and procedures: We recruited 204 participants in return for monetary compensation, requiring them to have experience using LLM tools. The average age of the participants was 29-years-old.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P35",
+    "page": 5,
+    "text": "41.2% of the participants were male and 58.8% were female. Among them, 94.12% of the participants had a bachelor’ s degree or above. The demographic data of gender, age, education, and experience in using generative AI tools under different conditions can be seen in Supplementary Table S6. This experiment was conducted online using our selfdeveloped AI collaboration system. Participants were randomly assigned to one condition in the two (task complexity: low vs high) by two (LLM response type: batch-responsive vs constrained-responsive) between-participants design. Similarly, participants were ﬁrst required to disclose their demographics, and then collaborated with a LLM partner in the collaborative system to complete creative task (batch-responsive LLM: each response contained ten different ideas vs constrained-responsive LLM: each response contained two different ideas) (Hofstetter et al. 2021).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 128
+   },
+   {
+    "chunk": "P36",
+    "page": 5,
+    "text": "The simple task required participants to propose creative uses for the tire as an item. The complex task required participants to propose innovative feature points and solutions for the product (VR glasses) developed by the enterprise (see Supplementary Section S5 for experimental procedure details). During the task, participants obtained stimulation by reading ideas proposed by the LLM partner. Participants had 10 min to generate as many ideas as possible. After completing the task, the participants completed the manipulation check. Additionally, we measured participants ’ self-reported creativity of the generated ideas.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "knowledge_education",
+     "interdependence"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P37",
+    "page": 5,
+    "text": "Measurements: Two well-trained experts independently coded creativity using the same scales used in Experiment 1. The interrater agreement across the two raters was high (ICC = 0.841), therefore we adopted their average score as the overall creativity score of each participant ’ s ideas. Similarly, two experts independently coded creative ﬁxation using the same scales used in Experiment 1. The interrater agreement across the two raters was high (ICC = 0.900), therefore we adopted their average score as the overall creative ﬁxation score of each participant’ s ideas. Inspirational stimulation was measured using ﬁve items from Bottger et al. (e.g., “My imagination was stimulated, ” α = 0.885) (Böttger et al. 2017).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 112
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 3,
+    "text": "Each participant logged in using a pre-assigned username and entered a room with a speciﬁc task theme by inputting the corresponding room ID (see Supplementary Figs. S1 and 2).",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3",
+     "U4",
+     "U5"
+    ],
+    "may_hold": "screenshots of the login interface and room theme"
+   },
+   {
+    "id": "X2",
+    "page": 3,
+    "text": "The system included functions such as task introduction, timer, chat box, and text box for submitting ideas (see Supplementary Fig. S3).",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3",
+     "U4",
+     "U5"
+    ],
+    "may_hold": "screenshot of the task interface with chat box and timer"
+   },
+   {
+    "id": "X3",
+    "page": 3,
+    "text": "The submitted ideas were displayed in a speci ﬁc area and can be edited and deleted (see Supplementary Fig. S4).",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3",
+     "U4",
+     "U5"
+    ],
+    "may_hold": "screenshot of the submitted ideas display area"
+   },
+   {
+    "id": "X4",
+    "page": 3,
+    "text": "Speci ﬁcally, we randomly selected 50 different ideas from the ideas proposed by ERNIE Bot in advance as the LLM idea pool (see Supplementary Tables S1 and 2).",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3",
+     "U4",
+     "U5"
+    ],
+    "may_hold": "LLM idea pool used in the experiments"
+   },
+   {
+    "id": "X5",
+    "page": 4,
+    "text": "After removing redundant ideas, 50 were randomly selected from their answers and stored (see Supplementary Tables S3 and 4).",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3"
+    ],
+    "may_hold": "human idea pool selected from answers"
+   },
+   {
+    "id": "X6",
+    "page": 4,
+    "text": "The demographic data of gender, age, education, and experience in using generative AI tools under different conditions can be seen in Supplementary Table S5.",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3"
+    ],
+    "may_hold": "demographic data of participants in Experiment 1"
+   },
+   {
+    "id": "X7",
+    "page": 4,
+    "text": "Participants were ﬁrst required to disclose their demographics and then log into our collaboration system to begin completing creative tasks with a human or a LLM partner (see Supplementary Section S5 for experimental procedure details).",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3"
+    ],
+    "may_hold": "experimental procedure details"
+   },
+   {
+    "id": "X8",
+    "page": 5,
+    "text": "The demographic data of gender, age, education, and experience in using generative AI tools under different conditions can be seen in Supplementary Table S6.",
+    "unit_ids": [
+     "U4",
+     "U5"
+    ],
+    "may_hold": "demographic data of participants in Experiment 2"
+   },
+   {
+    "id": "X9",
+    "page": 5,
+    "text": "The complex task required participants to propose innovative feature points and solutions for the product (VR glasses) developed by the enterprise (see Supplementary Section S5 for experimental procedure details).",
+    "unit_ids": [
+     "U4",
+     "U5"
+    ],
+    "may_hold": "experimental procedure details"
+   },
+   {
+    "id": "X10",
+    "page": 6,
+    "text": "model with 10,000 bootstrapped estimates (Hayes 2015; Preacher and Hayes 2008; Preacher et al. 2007) (Fig. 3; for regressions, see Supplementary Table S7).",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3"
+    ],
+    "may_hold": "regression results for the mediation model"
+   },
+   {
+    "id": "X11",
+    "page": 7,
+    "text": "To test whether creative ﬁxation and inspirational stimulation mediate the role of LLM response type on participants’ creativity, we ran a moderated parallel mediation model with 10,000 bootstrapped estimates (Hayes 2015; Preacher and Hayes 2008; Preacher et al. 2007) (Fig. 5; for regressions, see Supplementary Table S8).",
+    "unit_ids": [
+     "U4",
+     "U5"
+    ],
+    "may_hold": "regression results for the mediation model"
+   },
+   {
+    "id": "X12",
+    "page": 10,
+    "text": "Additional information Supplementary information The online version contains supplementary material available at https://doi.org/10.1057/s41599-025-05867-9.",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3",
+     "U4",
+     "U5"
+    ],
+    "may_hold": "supplementary material link"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   7,
+   21
+  ],
+  "text": "The emergence of large language models (LLMs) presents opportunities for stimulating unlimited creative potential. However, how LLMs in ﬂuence individual creativity remains unclear. Therefore, this paper examines the dual-opposing mechanisms through which LLMs inﬂuence individual creativity. In Experiment 1, each participant collaborated with a human partner or a general, unconstrained LLM partner to complete creative tasks. The results showed that compared to collaborating with the human partner, collaborating with the LLM partner signi ﬁcantly improved individual creativity in simple tasks, attributable to inspiration stimulation. However, in complex tasks, collaborating with the LLM partner led to a decrease in creativity, attributable to creative ﬁxation. To mitigate this impact, in Experiment 2, participants were instructed to collaborate with batch-responsive LLM or constrained-responsive LLM to complete creative tasks. We found that constraining the output of LLMs effectively mitigated the creative ﬁxation they induce in complex tasks, thereby enhancing creative performance. However, this constraint may weaken the positive effects of inspiration stimulation in simple tasks. These ﬁndings provide insights for the differentiated application of LLMs in creative tasks."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "The emergence of large language models (LLMs) presents opportunities for stimulating unlimited creative potential.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "However, how LLMs in ﬂuence individual creativity remains unclear.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "Therefore, this paper examines the dual-opposing mechanisms through which LLMs inﬂuence individual creativity.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "In Experiment 1, each participant collaborated with a human partner or a general, unconstrained LLM partner to complete creative tasks.",
+   "kind": "method",
+   "numbers": [
+    "1"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "The results showed that compared to collaborating with the human partner, collaborating with the LLM partner signi ﬁcantly improved individual creativity in simple tasks, attributable to inspiration stimulation.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "The introduction states this as a hypothesis (I62) but does not explicitly restate it as an empirical finding.",
+   "estimate_ids": [
+    "est_E4_1",
+    "est_E4_2",
+    "est_E10_1"
+   ],
+   "coverage": "partial",
+   "why": "The record shows that LLMs improved creativity in simple tasks and increased inspiration stimulation in the full sample, but it lacks the estimates specifically linking the LLM partner to inspiration stimulation or the indirect effect in simple tasks.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "However, in complex tasks, collaborating with the LLM partner led to a decrease in creativity, attributable to creative ﬁxation.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "The introduction states this as a hypothesis (I62) but does not explicitly restate it as an empirical finding.",
+   "estimate_ids": [
+    "est_E3_1",
+    "est_E3_2",
+    "est_E7_1"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "To mitigate this impact, in Experiment 2, participants were instructed to collaborate with batch-responsive LLM or constrained-responsive LLM to complete creative tasks.",
+   "kind": "method",
+   "numbers": [
+    "2"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "We found that constraining the output of LLMs effectively mitigated the creative ﬁxation they induce in complex tasks, thereby enhancing creative performance.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "The introduction states this as a hypothesis (I72) but does not explicitly restate it as an empirical finding.",
+   "estimate_ids": [
+    "est_E17_1",
+    "est_E17_2",
+    "est_E20_1"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "However, this constraint may weaken the positive effects of inspiration stimulation in simple tasks.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "The introduction states this as a hypothesis (I73) but does not explicitly restate it as an empirical finding.",
+   "estimate_ids": [
+    "est_E18_1",
+    "est_E18_2",
+    "est_E23_1"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A10",
+   "page": 1,
+   "text": "These ﬁndings provide insights for the differentiated application of LLMs in creative tasks.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "C1",
+   "sentence_id": "A5",
+   "statement": "In simple tasks, objective creativity was higher when collaborating with an LLM partner compared to a human partner.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "simple tasks",
+   "intro_ids": [
+    "I61",
+    "I62"
+   ],
+   "conclusion_ids": [
+    "D16",
+    "D62"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I61",
+     "page": 3,
+     "text": "Therefore, the positive effects of LLMs outweigh the negative effects, and creativity is improved."
+    },
+    {
+     "id": "I62",
+     "page": 3,
+     "text": "Based on these analyses, we hypothesized that in complex tasks, collaborating with an LLM partner (vs a human partner) reduces creativity, and this negative impact is mediated by creative ﬁxation; In simple tasks, collaborating with an LLM partner (vs a human partner) enhances creativity, and this positive impact is mediated by inspirational stimulation."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D16",
+     "page": 8,
+     "text": "By analyzing objective creativity scores, we found that on the one hand, LLMs enhanced inspirational stimulation, leading to an increase in creativity."
+    },
+    {
+     "id": "D62",
+     "page": 9,
+     "text": "In summary, our ﬁndings indicate that LLMs can improve people’ s creative performance in simple tasks, but this positive effect is reversed in complex tasks."
+    }
+   ],
+   "numbers_in_restatements": [
+    "one"
+   ]
+  },
+  {
+   "id": "C2",
+   "sentence_id": "A5",
+   "statement": "In simple tasks, collaborating with an LLM partner yielded greater inspirational stimulation compared to a human partner.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "simple tasks",
+   "intro_ids": [
+    "I50",
+    "I62"
+   ],
+   "conclusion_ids": [
+    "D16",
+    "D63"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I50",
+     "page": 3,
+     "text": "Existing research shows that, on the one hand, LLMs excel at offering inspirational stimulation, thereby promoting associations and creative thinking (Doshi and Hauser 2024)."
+    },
+    {
+     "id": "I62",
+     "page": 3,
+     "text": "Based on these analyses, we hypothesized that in complex tasks, collaborating with an LLM partner (vs a human partner) reduces creativity, and this negative impact is mediated by creative ﬁxation; In simple tasks, collaborating with an LLM partner (vs a human partner) enhances creativity, and this positive impact is mediated by inspirational stimulation."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D16",
+     "page": 8,
+     "text": "By analyzing objective creativity scores, we found that on the one hand, LLMs enhanced inspirational stimulation, leading to an increase in creativity."
+    },
+    {
+     "id": "D63",
+     "page": 9,
+     "text": "We emphasize how LLMs in ﬂuence human creativity through dual, o pposing processes (inspiration, stimulation, and creativeﬁxation)."
+    }
+   ],
+   "numbers_in_restatements": [
+    "one"
+   ]
+  },
+  {
+   "id": "C3",
+   "sentence_id": "A6",
+   "statement": "In complex tasks, collaborating with an LLM partner led to a decrease in objective creativity and an increase in creative fixation compared to a human partner.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": "complex tasks",
+   "intro_ids": [
+    "I56",
+    "I59",
+    "I62"
+   ],
+   "conclusion_ids": [
+    "D17",
+    "D19",
+    "D30",
+    "D62"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I56",
+     "page": 3,
+     "text": "In this process, people unconsciously follow the logical framework of LLMs, which prevents individuals from escaping established notions and devising innovative solutions, ultimately resulting in creative ﬁxation (Hofstetter et al. 2021)."
+    },
+    {
+     "id": "I59",
+     "page": 3,
+     "text": "Thus, the negative effects of LLMs outweigh the positive effects, reducing creativity."
+    },
+    {
+     "id": "I62",
+     "page": 3,
+     "text": "Based on these analyses, we hypothesized that in complex tasks, collaborating with an LLM partner (vs a human partner) reduces creativity, and this negative impact is mediated by creative ﬁxation; In simple tasks, collaborating with an LLM partner (vs a human partner) enhances creativity, and this positive impact is mediated by inspirational stimulation."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D17",
+     "page": 8,
+     "text": "On the other hand, they reinforced creative ﬁxation, resulting in decreased creativity."
+    },
+    {
+     "id": "D19",
+     "page": 8,
+     "text": "In fact, this main effect should be understood in conjunction with the signi ﬁcant interaction effect, which is the boundary role of task complexity we emphasized — speciﬁcally, in complex tasks, the creative ﬁxation effect induced by LLMs was greater than in the case of simpler tasks, causing a decrease in creativity."
+    },
+    {
+     "id": "D30",
+     "page": 8,
+     "text": "Our results indicate that individual creative ﬁxation increases only in the context of collaborating with general, unconstrained LLMs on complex tasks."
+    },
+    {
+     "id": "D62",
+     "page": 9,
+     "text": "In summary, our ﬁndings indicate that LLMs can improve people’ s creative performance in simple tasks, but this positive effect is reversed in complex tasks."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C4",
+   "sentence_id": "A8",
+   "statement": "In complex tasks, constraining the LLM's output mitigated creative fixation and enhanced creative performance compared to batch-responsive LLMs.",
+   "unit_id": "U5",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "complex tasks",
+   "intro_ids": [
+    "I67",
+    "I72"
+   ],
+   "conclusion_ids": [
+    "D6",
+    "D10",
+    "D23",
+    "D36",
+    "D40",
+    "D65"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I67",
+     "page": 3,
+     "text": "Thus, constraining the output of the LLM partner can prevent individuals from being overwhelmed by too much information, which allows individuals to retain ample idle cognitive resources within their limited working memory for creative thinking, thereby reducing creative ﬁxation and augmenting creativity (Sweller 2010) (Fig. 1)."
+    },
+    {
+     "id": "I72",
+     "page": 3,
+     "text": "Consequently, we hypothesized that in complex tasks, collaborating with constrained-responsive (vs batch-responsive) LLM increases creativity, and this positive impact is mediated by creative ﬁxation."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D6",
+     "page": 7,
+     "text": "A moderated parallel mediation model demonstrates that constraining the output of the LLM partner can signi ﬁcantly reduce potential creative ﬁxation, particularly in the context of complex tasks."
+    },
+    {
+     "id": "D10",
+     "page": 7,
+     "text": "In complex tasks, collaborating with constrained-responsive LLM (vs batch-responsive LLM) enhances creativity; whereas in simple tasks, creativity is instead reduced (study 2; N = 204)."
+    },
+    {
+     "id": "D23",
+     "page": 8,
+     "text": "In complex tasks, the large amount of information generated by unconstrained LLMs tends to lead to over-exploration, whereas constrained LLMs promote individuals to enter the exploitation phase through focusing constraints, reducing ineffective exploration, and thereby alleviating creative ﬁxation."
+    },
+    {
+     "id": "D36",
+     "page": 8,
+     "text": "We found that constraining the output of the LLM partner signi ﬁcantly reduced potential creative ﬁxation, particularly in the context of complex tasks."
+    },
+    {
+     "id": "D40",
+     "page": 8,
+     "text": "In contrast, for complex tasks, constrained-responsive LLMs allocate more cognitive resources for free thinking, thereby preventing cognitive overload and ﬁxation."
+    },
+    {
+     "id": "D65",
+     "page": 9,
+     "text": "In addition, we found that constraining the output of LLMs can mitigate the creative ﬁxation they induce in complex tasks, which has made preliminary efforts to optimize the human-LLM collaboration patterns in creative tasks."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1",
+    "2",
+    "204"
+   ]
+  },
+  {
+   "id": "C5",
+   "sentence_id": "A9",
+   "statement": "In simple tasks, constraining the LLM's output weakened the positive effects of inspirational stimulation.",
+   "unit_id": "U4",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": "simple tasks",
+   "intro_ids": [
+    "I71",
+    "I73"
+   ],
+   "conclusion_ids": [
+    "D24",
+    "D37"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I71",
+     "page": 3,
+     "text": "Hence, constraining the output of the LLM partner in such tasks actually reduces exposure to external ideas, potentially reducing inspirational stimulation (Hofstetter et al. 2021)."
+    },
+    {
+     "id": "I73",
+     "page": 3,
+     "text": "In simple tasks, collaborating with constrainedresponsive (vs batch-responsive) LLM reduces creativity, and this negative impact is mediated by inspirational stimulation."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D24",
+     "page": 8,
+     "text": "In simple tasks, unconstrained LLMs provide rich anchors for the exploration phase, stimulating inspiration, while the focusing effect of constrained LLMs terminates exploration prematurely, thus weakening inspiration stimulation."
+    },
+    {
+     "id": "D37",
+     "page": 8,
+     "text": "Conversely, in simple tasks, such constraints resulted in a decline in inspirational stimulation."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C6",
+   "sentence_id": "A9",
+   "statement": "In simple tasks, constraining the LLM's output had a weakening effect on creativity due to a reduction in inspiration.",
+   "unit_id": "U5",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": "simple tasks",
+   "intro_ids": [
+    "I68",
+    "I73"
+   ],
+   "conclusion_ids": [
+    "D10"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I68",
+     "page": 3,
+     "text": "Conversely, in low complexity tasks, constraining the output of the LLM partner may actually suppress creativity."
+    },
+    {
+     "id": "I73",
+     "page": 3,
+     "text": "In simple tasks, collaborating with constrainedresponsive (vs batch-responsive) LLM reduces creativity, and this negative impact is mediated by inspirational stimulation."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D10",
+     "page": 7,
+     "text": "In complex tasks, collaborating with constrained-responsive LLM (vs batch-responsive LLM) enhances creativity; whereas in simple tasks, creativity is instead reduced (study 2; N = 204)."
+    }
+   ],
+   "numbers_in_restatements": [
+    "2",
+    "204"
+   ]
+  },
+  {
+   "id": "d1",
+   "sentence_id": "D1",
+   "statement": "We found that participants who interacted with an LLM partner (vs a human partner) showed a signi ﬁcant decrease in their selfreported creativity, even though their actual creativity (objective score) was not lower.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D14"
+   ],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D14",
+     "page": 8,
+     "text": "Even though the objective quality of participants ’ ideas does not diminish, the apparent “superhuman performance” of AI still undermines their self-ef ﬁcacy, making them more conservative in evaluating their own ideas (Bandura 1997)."
+    }
+   ],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 7,
+   "text": "Discussion We found that participants who interacted with an LLM partner (vs a human partner) showed a signi ﬁcant decrease in their selfreported creativity, even though their actual creativity (objective score) was not lower."
+  },
+  {
+   "id": "D2",
+   "page": 7,
+   "text": "Thus, the lower self-reported creativity is more likely due to a subjective bias against AI as a collaborator."
+  },
+  {
+   "id": "D3",
+   "page": 7,
+   "text": "When individuals collaborate with human teammates, the creative outputs of both parties are more easily perceived as the result of joint exploration — human limitations (e.g., ﬂaws in ideas) allow participants to more clearly identify their unique contributions to the collaboration, thereby maintaining con ﬁdence in their own creativity."
+  },
+  {
+   "id": "D4",
+   "page": 7,
+   "text": "In contrast, when collaborating with AI, the content generated by AI often exhibits a super ﬁcial perfection (e.g., logical ﬂuency, high information density) and richness (producing a large number of ideas in a short time)."
+  },
+  {
+   "id": "D5",
+   "page": 7,
+   "text": "Such traits Fig. 5 Moderated mediation."
+  },
+  {
+   "id": "D6",
+   "page": 7,
+   "text": "A moderated parallel mediation model demonstrates that constraining the output of the LLM partner can signi ﬁcantly reduce potential creative ﬁxation, particularly in the context of complex tasks."
+  },
+  {
+   "id": "D7",
+   "page": 7,
+   "text": "Numbers in parentheses are effects under a complex task."
+  },
+  {
+   "id": "D8",
+   "page": 7,
+   "text": "Standard errors are bootstrapped with 10,000 replications."
+  },
+  {
+   "id": "D9",
+   "page": 7,
+   "text": "2 2.2 2.4 2.6 2.8 3 Simple task Complex task crea/g415vity Batch-responsive LLM Constrained-responsive LLM Fig. 4 The interaction effect between LLM response type and task complexity."
+  },
+  {
+   "id": "D10",
+   "page": 7,
+   "text": "In complex tasks, collaborating with constrained-responsive LLM (vs batch-responsive LLM) enhances creativity; whereas in simple tasks, creativity is instead reduced (study 2; N = 204)."
+  },
+  {
+   "id": "D11",
+   "page": 7,
+   "text": "Error bars represent s.e.m."
+  },
+  {
+   "id": "D12",
+   "page": 7,
+   "text": "HUMANITIES AND SOCIAL SCIENCES COMMUNICATIONS | https://doi.org/10.1057/s41599-025-05867-9 ARTICLE HUMANITIES AND SOCIAL SCIENCES COMMUNICATIONS | (2025) 12:1563 | https://doi.org/10.1057/s41599-025-05867-9 7"
+  },
+  {
+   "id": "D13",
+   "page": 8,
+   "text": "may implicitly establish a “high benchmark,” leading participants to experience a sense of capability gap when comparing their own ideas."
+  },
+  {
+   "id": "D14",
+   "page": 8,
+   "text": "Even though the objective quality of participants ’ ideas does not diminish, the apparent “superhuman performance” of AI still undermines their self-ef ﬁcacy, making them more conservative in evaluating their own ideas (Bandura 1997)."
+  },
+  {
+   "id": "D15",
+   "page": 8,
+   "text": "This work innovatively introduces cognitive load theory to unravel the dual pathways through which LLMs in ﬂuence creativity and identi ﬁes a boundary condition for these pathways."
+  },
+  {
+   "id": "D16",
+   "page": 8,
+   "text": "By analyzing objective creativity scores, we found that on the one hand, LLMs enhanced inspirational stimulation, leading to an increase in creativity."
+  },
+  {
+   "id": "D17",
+   "page": 8,
+   "text": "On the other hand, they reinforced creative ﬁxation, resulting in decreased creativity."
+  },
+  {
+   "id": "D18",
+   "page": 8,
+   "text": "It is precisely due to the existence of such opposing mechanisms that, the main effect of partner type in Experiment 1 falls into the category of a small effect ( ηp2 = 0.024), but the effect is statistically signi ﬁcant (P = 0.028) (Cohen 1988)."
+  },
+  {
+   "id": "D19",
+   "page": 8,
+   "text": "In fact, this main effect should be understood in conjunction with the signi ﬁcant interaction effect, which is the boundary role of task complexity we emphasized — speciﬁcally, in complex tasks, the creative ﬁxation effect induced by LLMs was greater than in the case of simpler tasks, causing a decrease in creativity."
+  },
+  {
+   "id": "D20",
+   "page": 8,
+   "text": "We creatively extend the cognitive load theory to the scenario of idea generation supported by LLMs, providing a reference for future exploration of cognitive load in more complex human-AI collaboration scenarios."
+  },
+  {
+   "id": "D21",
+   "page": 8,
+   "text": "The above research results can be further explained through the exploration-exploitation mechanism of constraints."
+  },
+  {
+   "id": "D22",
+   "page": 8,
+   "text": "Creativity is fundamentally a dynamic cycle of constraint exploration and exploitation: the exploration phase relies on open associations, and the exploitation phase relies on focused deepening (Tromp 2024)."
+  },
+  {
+   "id": "D23",
+   "page": 8,
+   "text": "In complex tasks, the large amount of information generated by unconstrained LLMs tends to lead to over-exploration, whereas constrained LLMs promote individuals to enter the exploitation phase through focusing constraints, reducing ineffective exploration, and thereby alleviating creative ﬁxation."
+  },
+  {
+   "id": "D24",
+   "page": 8,
+   "text": "In simple tasks, unconstrained LLMs provide rich anchors for the exploration phase, stimulating inspiration, while the focusing effect of constrained LLMs terminates exploration prematurely, thus weakening inspiration stimulation."
+  },
+  {
+   "id": "D25",
+   "page": 8,
+   "text": "This con ﬁrms that the effectiveness of constraints depends on their alignment with the cognitive phase (exploration or exploitation) required by the task (Tromp 2023)."
+  },
+  {
+   "id": "D26",
+   "page": 8,
+   "text": "More importantly, our research contributes to the empirical exploration of the potential negative impact of LLMs on creativity at the individual level."
+  },
+  {
+   "id": "D27",
+   "page": 8,
+   "text": "Previous studies have suggested that LLMs may lead to homogenization of ideas at the group level (Anderson et al. 2024; Doshi and Hauser 2024)."
+  },
+  {
+   "id": "D28",
+   "page": 8,
+   "text": "However, our study observed homogenization at the individual level, namely, creative ﬁxation."
+  },
+  {
+   "id": "D29",
+   "page": 8,
+   "text": "This different ﬁnding can be attributed to our manipulation of LLM response types and task complexity."
+  },
+  {
+   "id": "D30",
+   "page": 8,
+   "text": "Our results indicate that individual creative ﬁxation increases only in the context of collaborating with general, unconstrained LLMs on complex tasks."
+  },
+  {
+   "id": "D31",
+   "page": 8,
+   "text": "We believe that the detrimental effects of such ﬁxation accumulate over repeated interactions and, over time, may impair an individual ’ s long-term creative thinking abilities."
+  },
+  {
+   "id": "D32",
+   "page": 8,
+   "text": "Secondly, there was no signi ﬁcant difference in the creativity of ideas between the human idea pool and the LLM idea pool in the experiment, and both were at a moderate level."
+  },
+  {
+   "id": "D33",
+   "page": 8,
+   "text": "That is to say, we have ruled out the false increase in creativity caused by humans plagiarizing ideas with high creativity scores from their partners."
+  },
+  {
+   "id": "D34",
+   "page": 8,
+   "text": "These false effects may mask the negative effects of creative ﬁxation."
+  },
+  {
+   "id": "D35",
+   "page": 8,
+   "text": "In addition, this article offers valuable insights for balancing the utilization of LLMs to enhance creative output while nurturing long-term creativity in individuals."
+  },
+  {
+   "id": "D36",
+   "page": 8,
+   "text": "We found that constraining the output of the LLM partner signi ﬁcantly reduced potential creative ﬁxation, particularly in the context of complex tasks."
+  },
+  {
+   "id": "D37",
+   "page": 8,
+   "text": "Conversely, in simple tasks, such constraints resulted in a decline in inspirational stimulation."
+  },
+  {
+   "id": "D38",
+   "page": 8,
+   "text": "Based on the above research results, we can tailor suitable LLM response patterns to match different tasks."
+  },
+  {
+   "id": "D39",
+   "page": 8,
+   "text": "Speci ﬁcally, for simple tasks, batch-responsive LLMs can maximize the stimulation of distant associations and inspiration, thereby contributing to the augmentation of creativity."
+  },
+  {
+   "id": "D40",
+   "page": 8,
+   "text": "In contrast, for complex tasks, constrained-responsive LLMs allocate more cognitive resources for free thinking, thereby preventing cognitive overload and ﬁxation."
+  },
+  {
+   "id": "D41",
+   "page": 8,
+   "text": "These ﬁndings provide guidance for the differentiated application of LLMs in a variety of real-world creative tasks."
+  },
+  {
+   "id": "D42",
+   "page": 8,
+   "text": "However, this study has certain limitations."
+  },
+  {
+   "id": "D43",
+   "page": 8,
+   "text": "The experiment solely employed ERNIE Bot as the representative LLM."
+  },
+  {
+   "id": "D44",
+   "page": 8,
+   "text": "Although ERNIE Bot is well-suited to the Chinese language context and the participants’ linguistic background, different models may vary in output characteristics such as diversity and regularity due to differences in training datasets, architectural designs, and training objectives."
+  },
+  {
+   "id": "D45",
+   "page": 8,
+   "text": "These variations may affect the performance intensity of inspiration stimulation and creative ﬁxation."
+  },
+  {
+   "id": "D46",
+   "page": 8,
+   "text": "For instance, models with strong output diversity may induce less ﬁxation in complex tasks, so the generalizability of the research conclusions needs to be veri ﬁed with other models."
+  },
+  {
+   "id": "D47",
+   "page": 8,
+   "text": "Future research can select different types of models (e.g., general models vs domain-speci ﬁc models, models with high output randomness vs those with low output randomness) to conduct comparative experiments, systematically examine how model-speci ﬁc factors regulate the dual mechanisms, and explore the applicable conditions of constrained-responsive interventions in different models."
+  },
+  {
+   "id": "D48",
+   "page": 8,
+   "text": "For example, adjusting the constraint intensity for models with ﬂexible output to avoid weakening the effect of inspiration stimulation, and optimizing constraint methods for models that are prone to inducing ﬁxation."
+  },
+  {
+   "id": "D49",
+   "page": 8,
+   "text": "These efforts will further clarify the generalizability of the proposed framework for the differentiated application of LLMs and provide more precise references for the selection and optimization of LLMs in different scenarios."
+  },
+  {
+   "id": "D50",
+   "page": 8,
+   "text": "This article also raises other questions worth further exploration."
+  },
+  {
+   "id": "D51",
+   "page": 8,
+   "text": "Firstly, we suggest exploring other novel boundary conditions besides task complexity."
+  },
+  {
+   "id": "D52",
+   "page": 8,
+   "text": "Other characteristics, such as task format (texts or images) and industry-speci ﬁc attributes (marketing plan generation, product design, literary composition, etc.), may have different impacts."
+  },
+  {
+   "id": "D53",
+   "page": 8,
+   "text": "In addition, our exploration of human-LLM collaboration patterns in creative tasks is preliminary."
+  },
+  {
+   "id": "D54",
+   "page": 8,
+   "text": "Future research could explore adjusting the timing of LLMs' outputs (allowing human partners to decide when LLMs' outputs are generated) and the style of collaboration (whether LLMs provide direct answers or guidance-based responses) to match various task characteristics and achieve optimal collaborative creativity."
+  },
+  {
+   "id": "D55",
+   "page": 8,
+   "text": "At the same time, we call for the personalized deployment of LLM-based creativity support tools, tailored to the creative task characteristics and tool requirements of diverse industries."
+  },
+  {
+   "id": "D56",
+   "page": 8,
+   "text": "This approach is crucial as different task characteristics may activate distinct in ﬂuence mechanisms."
+  },
+  {
+   "id": "D57",
+   "page": 8,
+   "text": "From the perspective of constraint, future research can advance in three directions."
+  },
+  {
+   "id": "D58",
+   "page": 8,
+   "text": "First, optimize the dynamic design of LLM constraints by matching different types of constraints to different stages of tasks — for example, using exclusionary constraints to break thinking stereotypes in the early stage of complex tasks and switching to focusing constraints to deepen solutions in the later stage (Tromp 2024)."
+  },
+  {
+   "id": "D59",
+   "page": 8,
+   "text": "Second, based on the concept of constraint leveraging power, develop tools to assess individuals ’ ability to utilize LLM constraints, verify whether it moderates the effects of constraints, and provide a basis for personalized AI assistance (Tromp 2023)."
+  },
+  {
+   "id": "D60",
+   "page": 8,
+   "text": "Third, move beyond the current single form of constraint based on quantity limits, and test the threedimensional effect of “constraint intensity × task complexity × ARTICLE HUMANITIES AND SOCIAL SCIENCES COMMUNICATIONS | https://doi.org/10.1057/s41599-025-05867-9 8 HUMANITIES AND SOCIAL SCIENCES COMMUNICATIONS | (2025) 12:1563 | https://doi.org/10.1057/s41599-025-05867-9"
+  },
+  {
+   "id": "D61",
+   "page": 9,
+   "text": "individual leveraging power ” to identify optimal constraint con- ﬁgurations in different contexts, promoting the precise application of LLMs in creative tasks (Tromp and Sternberg 2022)."
+  },
+  {
+   "id": "D62",
+   "page": 9,
+   "text": "In summary, our ﬁndings indicate that LLMs can improve people’ s creative performance in simple tasks, but this positive effect is reversed in complex tasks."
+  },
+  {
+   "id": "D63",
+   "page": 9,
+   "text": "We emphasize how LLMs in ﬂuence human creativity through dual, o pposing processes (inspiration, stimulation, and creativeﬁxation)."
+  },
+  {
+   "id": "D64",
+   "page": 9,
+   "text": "The ultimate impact of LLMs on human creativity depends on the relative magnitude of these two effects."
+  },
+  {
+   "id": "D65",
+   "page": 9,
+   "text": "In addition, we found that constraining the output of LLMs can mitigate the creative ﬁxation they induce in complex tasks, which has made preliminary efforts to optimize the human-LLM collaboration patterns in creative tasks."
+  }
+ ],
+ "uncovered_units": [
+  "U3"
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "C1/D16",
+   "number": "one",
+   "unit_id": "U2",
+   "from": "D16",
+   "statement": "By analyzing objective creativity scores, we found that on the one hand, LLMs enhanced inspirational stimulation, leading to an increase in creativity."
+  },
+  {
+   "claim_id": "C2/I50",
+   "number": "one",
+   "unit_id": "U1",
+   "from": "I50",
+   "statement": "Existing research shows that, on the one hand, LLMs excel at offering inspirational stimulation, thereby promoting associations and creative thinking (Doshi and Hauser 2024)."
+  },
+  {
+   "claim_id": "C2/D16",
+   "number": "one",
+   "unit_id": "U1",
+   "from": "D16",
+   "statement": "By analyzing objective creativity scores, we found that on the one hand, LLMs enhanced inspirational stimulation, leading to an increase in creativity."
+  },
+  {
+   "claim_id": "C4/I67",
+   "number": "1",
+   "unit_id": "U5",
+   "from": "I67",
+   "statement": "Thus, constraining the output of the LLM partner can prevent individuals from being overwhelmed by too much information, which allows individuals to retain ample idle cognitive resources within their limited working memory for creative thinking, thereby reducing creative ﬁxation and augmenting creativity (Sweller 2010) (Fig. 1)."
+  },
+  {
+   "claim_id": "C4/D10",
+   "number": "2",
+   "unit_id": "U5",
+   "from": "D10",
+   "statement": "In complex tasks, collaborating with constrained-responsive LLM (vs batch-responsive LLM) enhances creativity; whereas in simple tasks, creativity is instead reduced (study 2; N = 204)."
+  },
+  {
+   "claim_id": "C4/D10#2",
+   "number": "204",
+   "unit_id": "U5",
+   "from": "D10",
+   "statement": "In complex tasks, collaborating with constrained-responsive LLM (vs batch-responsive LLM) enhances creativity; whereas in simple tasks, creativity is instead reduced (study 2; N = 204)."
+  },
+  {
+   "claim_id": "C6/D10",
+   "number": "2",
+   "unit_id": "U5",
+   "from": "D10",
+   "statement": "In complex tasks, collaborating with constrained-responsive LLM (vs batch-responsive LLM) enhances creativity; whereas in simple tasks, creativity is instead reduced (study 2; N = 204)."
+  },
+  {
+   "claim_id": "C6/D10#2",
+   "number": "204",
+   "unit_id": "U5",
+   "from": "D10",
+   "statement": "In complex tasks, collaborating with constrained-responsive LLM (vs batch-responsive LLM) enhances creativity; whereas in simple tasks, creativity is instead reduced (study 2; N = 204)."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "C1/D16",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The word 'one' is part of the expression 'on the one hand' and does not represent a quantitative result.",
+   "unit_id": "U2",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/I50",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The word 'one' is part of the expression 'on the one hand' and does not represent a quantitative result.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/D16",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The word 'one' is part of the expression 'on the one hand' and does not represent a quantitative result.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C4/I67",
+   "number": "1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 1 refers to a figure index rather than a quantitative outcome.",
+   "unit_id": "U5",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C4/D10",
+   "number": "2",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 2 refers to the study identifier rather than a quantitative finding.",
+   "unit_id": "U5",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C4/D10#2",
+   "number": "204",
+   "estimate_ids": [
+    "est_E16_1"
+   ],
+   "printed_in": "est_E16_1.n_obs",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 204 is the total number of observations in Experiment 2, as printed in the full sample estimate.",
+   "unit_id": "U5",
+   "claimed_value": 204.0,
+   "verified": true,
+   "computed": 204.0,
+   "cells": [
+    {
+     "name": "n_obs",
+     "estimate_id": "est_E16_1",
+     "field": "n_obs",
+     "value": 204,
+     "source": "text",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "claim_id": "C6/D10",
+   "number": "2",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 2 refers to the study identifier rather than a quantitative finding.",
+   "unit_id": "U5",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C6/D10#2",
+   "number": "204",
+   "estimate_ids": [
+    "est_E16_1"
+   ],
+   "printed_in": "est_E16_1.n_obs",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 204 is the total number of observations in Experiment 2, as printed in the full sample estimate.",
+   "unit_id": "U5",
+   "claimed_value": 204.0,
+   "verified": true,
+   "computed": 204.0,
+   "cells": [
+    {
+     "name": "n_obs",
+     "estimate_id": "est_E16_1",
+     "field": "n_obs",
+     "value": 204,
+     "source": "text",
+     "page": 6
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "C2"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_E1_1",
+    "est_E10_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "C1",
+    "C3"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [
+    "est_E2_1",
+    "est_E3_1",
+    "est_E4_1",
+    "est_E5_1",
+    "est_E7_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit",
+   "aggregate": [
+    "O2: Objective creativity — Rated by two independent external experts based on overall novelty and usefulness, then averaged.",
+    "O4: Creative fixation — Rated by two experts on a 3-point scale based on overall similarity to the ideas already generated by LLM, then averaged."
+   ]
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "d1"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_E6_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U4",
+   "claims": [
+    "C5"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_E14_1",
+    "est_E15_1",
+    "est_E23_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U5",
+   "claims": [
+    "C4",
+    "C6"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → one number in the restatements",
+   "main": [
+    "est_E16_1"
+   ],
+   "chain": "C4/D10#2",
+   "note": "",
+   "aggregate": [
+    "O2: Objective creativity — Rated by two independent external experts based on overall novelty and usefulness, then averaged.",
+    "O4: Creative fixation — Rated by two experts on a 3-point scale based on overall similarity to the ideas already generated by LLM, then averaged."
+   ]
+  }
+ ]
+}

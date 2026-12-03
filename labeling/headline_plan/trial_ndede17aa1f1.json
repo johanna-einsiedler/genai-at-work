@@ -1,0 +1,2942 @@
+{
+ "record_id": "ndede17aa1f1",
+ "title": "THE IMPACT OF AI ADOPTION ON BANKER PRODUCTIVITY AND SERVICE QUALITY",
+ "at": "2026-12-03 16:21",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 32379,
+  "output_tokens": 4156,
+  "thinking_tokens": 19348
+ },
+ "cost": 0.346806,
+ "tasks": [
+  {
+   "quote": "The quantitative operational component collects production metrics and service quality indicators over 8 quarters",
+   "page": 3,
+   "task_id": "T1",
+   "name": "Bank operations",
+   "description": "Bank operational data for retail and commercial banking operations across six functional areas over 8 quarters.",
+   "sample": "staff in frontline and back office varying between retail and commercial banking operations from three commercial banks",
+   "check": "page"
+  },
+  {
+   "quote": "the survey component collects banker perceptions about AI's impact on banker work, providing depth to the production and service quality metrics",
+   "page": 3,
+   "task_id": "T2",
+   "name": "Banker survey",
+   "description": "Cross-sectional structured survey of banking professionals assessing AI usage intensity, productivity, and perceived impact.",
+   "sample": "214 valid questionnaires were returned",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "the eight quarters preceding and following phased AI rollout.",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Before AI",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Before the implementation of AI-driven process improvements",
+   "sample": "staff in frontline and back office from three commercial banks",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "following the implementation of AI-driven process improvements.",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "After AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Phased rollout of AI across key banking functions",
+   "sample": "staff in frontline and back office from three commercial banks",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "A structured questionnaire (Likert -scale, 1 = Strongly Disagree to 5 = Strongly Agree) covering",
+   "page": 3,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Survey reference",
+   "is_reference": true,
+   "control_type": "none",
+   "treatment": "No comparison group, single arm descriptive and baseline for correlations",
+   "sample": "surveyed bankers",
+   "n": 214,
+   "n_quote": "There were 300 questionnaires sent out of which 214 valid questionnaires were returned (71.3%).",
+   "n_page": 3,
+   "model_quote": "A structured questionnaire (Likert-scale, 1 = Strongly Disagree to 5 = Strongly Agree) covering perceived workload change",
+   "check": "snapped",
+   "n_check": "page"
+  },
+  {
+   "quote": "Survey participants indicated that they employ various types of AI-powered tools in their professional life.",
+   "page": 5,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Survey respondents",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Respondents using various AI-powered tools",
+   "sample": "surveyed bankers",
+   "n": 214,
+   "n_quote": "Table 1: Demographic and Role Profile of Survey Respondents (n = 214)",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "To measure the change in banker productivity associated with AI adoption, using task-completion and efficiency indicators.",
+   "page": 2,
+   "outcome_id": "O_prod",
+   "measure": "Average tasks completed per day",
+   "unit": "tasks/day",
+   "direction": "up",
+   "how_measured": "extracted from bank performance dashboards",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Customer Satisfaction (CSAT) and Average Query-Resolution Time figures in Figure 4 plots customer satisfaction and resolution time respectively over a period of eight quarters",
+   "page": 6,
+   "outcome_id": "O_csat",
+   "measure": "Customer Satisfaction (CSAT)",
+   "unit": "percentage",
+   "direction": "up",
+   "how_measured": "CSAT survey scores extracted from bank performance dashboards",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "recipient",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "average query-resolution time, error rates, and customer satisfaction (CSAT) survey scores for the eight quarters preceding and following phased AI rollout.",
+   "page": 4,
+   "outcome_id": "O_time",
+   "measure": "Average Query-Resolution Time",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "extracted from bank performance dashboards",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "Productivity Index (0-150), derived from a benchmark of task-completion self-report and system logging data.",
+   "page": 5,
+   "outcome_id": "O_index",
+   "measure": "Productivity Index",
+   "unit": "index score",
+   "direction": "up",
+   "how_measured": "derived from task-completion self-report and system logging data",
+   "finding_type": "productivity_time",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "index",
+   "check": "page"
+  },
+  {
+   "quote": "The mean scores for six perceived-impact statements are presented in Figure 5.",
+   "page": 7,
+   "outcome_id": "O_perceived",
+   "measure": "Perceived Impact of AI on Their Work",
+   "unit": "Likert scale (1-5)",
+   "direction": "neutral",
+   "how_measured": "structured questionnaire",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "AI chatbots and virtual assistants being the most widely used category, followed by predictive analytics for credit or risk assessment.",
+   "page": 5,
+   "outcome_id": "O_usage",
+   "measure": "Distribution of AI Tools Used",
+   "unit": "percentage",
+   "direction": "neutral",
+   "how_measured": "self-reported in structured questionnaire",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "AI adoption is associated with a statistically significant and practically meaningful increase in banker productivity across every functional area studied",
+   "page": 7,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Bank operations, After AI versus Before AI on Average tasks completed per day, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The figures in Table 2 and Figure 1 show the average amount of tasks that were completed per day for each functional area both prior to and following the implementation of AI-driven process improvements.",
+   "page": 4,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Loan Processing",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 1"
+   ],
+   "statement": "In Bank operations, After AI versus Before AI on Average tasks completed per day, for Loan Processing.",
+   "check": "page"
+  },
+  {
+   "quote": "The figures in Table 2 and Figure 1 show the average amount of tasks that were completed per day for each functional area both prior to and following the implementation of AI-driven process improvements.",
+   "page": 4,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Customer Onboarding",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 1"
+   ],
+   "statement": "In Bank operations, After AI versus Before AI on Average tasks completed per day, for Customer Onboarding.",
+   "check": "page"
+  },
+  {
+   "quote": "The figures in Table 2 and Figure 1 show the average amount of tasks that were completed per day for each functional area both prior to and following the implementation of AI-driven process improvements.",
+   "page": 4,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Query Resolution",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 1"
+   ],
+   "statement": "In Bank operations, After AI versus Before AI on Average tasks completed per day, for Query Resolution.",
+   "check": "page"
+  },
+  {
+   "quote": "The figures in Table 2 and Figure 1 show the average amount of tasks that were completed per day for each functional area both prior to and following the implementation of AI-driven process improvements.",
+   "page": 4,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Transaction Processing",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 1"
+   ],
+   "statement": "In Bank operations, After AI versus Before AI on Average tasks completed per day, for Transaction Processing.",
+   "check": "page"
+  },
+  {
+   "quote": "The figures in Table 2 and Figure 1 show the average amount of tasks that were completed per day for each functional area both prior to and following the implementation of AI-driven process improvements.",
+   "page": 4,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Compliance Checks",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 1"
+   ],
+   "statement": "In Bank operations, After AI versus Before AI on Average tasks completed per day, for Compliance Checks.",
+   "check": "page"
+  },
+  {
+   "quote": "The figures in Table 2 and Figure 1 show the average amount of tasks that were completed per day for each functional area both prior to and following the implementation of AI-driven process improvements.",
+   "page": 4,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Report Generation",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 1"
+   ],
+   "statement": "In Bank operations, After AI versus Before AI on Average tasks completed per day, for Report Generation.",
+   "check": "page"
+  },
+  {
+   "quote": "The CSAT scores have consistently increased from 71% during Q1 2024 to 89% in Q4 2025",
+   "page": 6,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_csat",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 4"
+   ],
+   "statement": "In Bank operations, After AI versus Before AI on Customer Satisfaction (CSAT), for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "the average time of query resolution has dropped from 48 hours to 12 hours over the same period.",
+   "page": 6,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 4"
+   ],
+   "statement": "In Bank operations, After AI versus Before AI on Average Query-Resolution Time, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The Pearson correlation coefficient r≈0.81 (p<0.001) resulted a strong positive relationship (as shown in Figure 3).",
+   "page": 5,
+   "estimand_id": "E10",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_index",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 3"
+   ],
+   "statement": "In Banker survey, Survey respondents versus Survey reference on Productivity Index, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The respondents were most agreed that the use of AI helped to increase the accuracy of the transactions (mean=4.4)",
+   "page": 7,
+   "estimand_id": "E11",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_perceived",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Banker survey, Survey respondents versus Survey reference on Perceived Impact of AI on Their Work, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 2 details the distribution of the primary use of AI tools among the sample with AI chatbots and virtual assistants being the most widely used category",
+   "page": 5,
+   "estimand_id": "E12",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_usage",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Banker survey, Survey respondents versus Survey reference on Distribution of AI Tools Used, for full sample.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "E1_1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Main table summarizing hypothesis tests for the full sample.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Result",
+    "row": "H1: AI adoption significantly increases banker productivity",
+    "page": 6
+   },
+   "specification": "Paired-sample t-test",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": "t = 9.42",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "t = 9.42, p < 0.001",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "H1: AI adoption significantly increases banker productivity | Paired-sample t-test | t = 9.42, p < 0.001 | Supported",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E2_1",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Main table reporting productivity changes by function.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "% Change",
+    "row": "Loan Processing",
+    "page": 5
+   },
+   "specification": "Percentage change before and after AI",
+   "n_ref": null,
+   "mean_ref": 42,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 78,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+85.7%",
+   "effect_value": 85.7,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "+85.7%",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Loan Processing | 42 | 78 | +85.7%",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E3_1",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Main table reporting productivity changes by function.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "% Change",
+    "row": "Customer Onboarding",
+    "page": 5
+   },
+   "specification": "Percentage change before and after AI",
+   "n_ref": null,
+   "mean_ref": 55,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 82,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+49.1%",
+   "effect_value": 49.1,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "+49.1%",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Customer Onboarding | 55 | 82 | +49.1%",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E4_1",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Main table reporting productivity changes by function.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "% Change",
+    "row": "Query Resolution",
+    "page": 5
+   },
+   "specification": "Percentage change before and after AI",
+   "n_ref": null,
+   "mean_ref": 38,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 71,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+86.8%",
+   "effect_value": 86.8,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "+86.8%",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Query Resolution | 38 | 71 | +86.8%",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E5_1",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Main table reporting productivity changes by function.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "% Change",
+    "row": "Transaction Processing",
+    "page": 5
+   },
+   "specification": "Percentage change before and after AI",
+   "n_ref": null,
+   "mean_ref": 60,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 88,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+46.7%",
+   "effect_value": 46.7,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "+46.7%",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Transaction Processing | 60 | 88 | +46.7%",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E6_1",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Main table reporting productivity changes by function.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "% Change",
+    "row": "Compliance Checks",
+    "page": 5
+   },
+   "specification": "Percentage change before and after AI",
+   "n_ref": null,
+   "mean_ref": 30,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 65,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+116.7%",
+   "effect_value": 116.7,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "+116.7%",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Compliance Checks | 30 | 65 | +116.7%",
+   "page": 5,
+   "text_quote": "On each of the six functions, average completion task rose, with the highest ratio of improvement in completion tasks for tasks that were rules -based/dominant document intensive (report generation up 180%, compliance checks up 117%).",
+   "text_page": 4,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E7_1",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Main table reporting productivity changes by function.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "% Change",
+    "row": "Report Generation",
+    "page": 5
+   },
+   "specification": "Percentage change before and after AI",
+   "n_ref": null,
+   "mean_ref": 25,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 70,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+180.0%",
+   "effect_value": 180.0,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "+180.0%",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Report Generation | 25 | 70 | +180.0%",
+   "page": 5,
+   "text_quote": "On each of the six functions, average completion task rose, with the highest ratio of improvement in completion tasks for tasks that were rules -based/dominant document intensive (report generation up 180%, compliance checks up 117%).",
+   "text_page": 4,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E8_1",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Main table summarizing hypothesis tests for CSAT.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Result",
+    "row": "H2: AI adoption significantly improves customer service quality (CSAT)",
+    "page": 6
+   },
+   "specification": "Paired-sample t-test",
+   "n_ref": null,
+   "mean_ref": 71,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 89,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": "t = 7.85",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "t = 7.85, p < 0.001",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "The CSAT scores have consistently increased from 71% during Q1 2024 to 89% in Q4 2025",
+   "mean_ref_page": 6,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "H2: AI adoption significantly improves customer service quality (CSAT) | Paired-sample t-test | t = 7.85, p < 0.001 | Supported",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E9_1",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Main table summarizing hypothesis tests for resolution time.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Result",
+    "row": "H4: AI adoption significantly reduces query resolution time",
+    "page": 6
+   },
+   "specification": "Paired-sample t-test",
+   "n_ref": null,
+   "mean_ref": 48,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 12,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": "t = 11.20",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "t = 11.20, p < 0.001",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "and the average time of query resolution has dropped from 48 hours to 12 hours over the same period.",
+   "mean_ref_page": 6,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "H4: AI adoption significantly reduces query resolution time | Paired-sample t-test | t = 11.20, p < 0.001 | Supported",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E10_1",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "Main table summarizing hypothesis tests for usage intensity correlation.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Result",
+    "row": "H3: AI usage intensity is positively correlated with productivity",
+    "page": 6
+   },
+   "specification": "Pearson correlation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "r = 0.81",
+   "effect_value": 0.81,
+   "effect_type": "other",
+   "effect_units": "correlation",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": "Pearson correlation",
+   "cell_as_printed": "r = 0.81, p < 0.001",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "use_intensity",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "H3: AI usage intensity is positively correlated with productivity | Pearson correlation | r = 0.81, p < 0.001 | Supported",
+   "page": 6,
+   "text_quote": "The Pearson correlation coefficient r≈0.81 (p<0.001) resulted a strong positive relationship (as shown in Figure 3).",
+   "text_page": 5,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E11_1",
+   "estimand_id": "E11",
+   "role": "main",
+   "why_role": "Main text reporting perceived impact scores.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Mean score for perceived impact on accuracy",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 4.4,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The respondents were most agreed that the use of AI helped to increase the accuracy of the transactions (mean=4.4), accelerate the resolution process of customer queries (mean=4.1) and improve fraud detection (mean=4.2) and then reduce the time taken for manual work (mean=4.3).",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O_prod",
+    "O_time"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E9"
+   ],
+   "estimates": [
+    "E1_1",
+    "E2_1",
+    "E3_1",
+    "E4_1",
+    "E5_1",
+    "E6_1",
+    "E7_1",
+    "E9_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The target group includes staff in frontline and back office varying between retail and commercial banking operations from three commercial banks.",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Before AI",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "staff in frontline and back office varying between retail and commercial banking operations from three commercial banks",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "After AI",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "adoption",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "staff in frontline and back office varying between retail and commercial banking operations from three commercial banks",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O_csat"
+   ],
+   "estimands": [
+    "E8"
+   ],
+   "estimates": [
+    "E8_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The target group includes staff in frontline and back office varying between retail and commercial banking operations from three commercial banks.",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "recipient"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Before AI",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "staff in frontline and back office varying between retail and commercial banking operations from three commercial banks",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "After AI",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "adoption",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "staff in frontline and back office varying between retail and commercial banking operations from three commercial banks",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T2",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O_index"
+   ],
+   "estimands": [
+    "E10"
+   ],
+   "estimates": [
+    "E10_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "To investigate if increased individual usage of an AI tool equates to increased productivity, an AI Usage Intensity Score (0-100) was calculated for each respondent based on the number of AI tools used, how many times they are used and a self -reported measure of their range of use, and correlated with each respondent's Productivity Index (0 - 150), derived from a benchmark of task -completion self report and system logging data.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "dose"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Survey reference",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "banking professionals from retail banks and commercial banks",
+      "n_arm": 214
+     },
+     {
+      "arm_id": "T2",
+      "label": "Survey respondents",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "observed_usage",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "banking professionals from retail banks and commercial banks",
+      "n_arm": 214
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T2",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O_perceived"
+   ],
+   "estimands": [
+    "E11"
+   ],
+   "estimates": [
+    "E11_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "To investigate if increased individual usage of an AI tool equates to increased productivity, an AI Usage Intensity Score (0-100) was calculated for each respondent based on the number of AI tools used, how many times they are used and a self -reported measure of their range of use, and correlated with each respondent's Productivity Index (0 - 150), derived from a benchmark of task -completion self report and system logging data.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "other"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Survey reference",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "banking professionals from retail banks and commercial banks",
+      "n_arm": 214
+     },
+     {
+      "arm_id": "T2",
+      "label": "Survey respondents",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "observed_usage",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "banking professionals from retail banks and commercial banks",
+      "n_arm": 214
+     }
+    ]
+   }
+  },
+  {
+   "id": "U5",
+   "task": "T2",
+   "category": "adoption_usage",
+   "arm_pairs": [
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O_usage"
+   ],
+   "estimands": [
+    "E12"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "To investigate if increased individual usage of an AI tool equates to increased productivity, an AI Usage Intensity Score (0-100) was calculated for each respondent based on the number of AI tools used, how many times they are used and a self -reported measure of their range of use, and correlated with each respondent's Productivity Index (0 - 150), derived from a benchmark of task -completion self report and system logging data.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "other"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Survey reference",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "banking professionals from retail banks and commercial banks",
+      "n_arm": 214
+     },
+     {
+      "arm_id": "T2",
+      "label": "Survey respondents",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "observed_usage",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "banking professionals from retail banks and commercial banks",
+      "n_arm": 214
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P4",
+    "page": 1,
+    "text": "For front -line bankers and back -office functions, this depends upon how the job is done. Manual, rule -driven processes, like data entry, verification of documents and routine query processing are increasingly automated, and AI-driven decision support tools help employees navigate in higher complexity like credit risk evaluation and product",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "knowledge_education"
+    ],
+    "words": 50
+   },
+   {
+    "chunk": "P6",
+    "page": 2,
+    "text": "Most organizations buy AI tools without a good process of quantifying the impact on staff productivity or services, and workers also report a lack of clarity r egarding changes in their job with AI. This study aims to fill this void by conducting an empirical analysis of productivity and service quality indicators in the pre and post occurrences of process modifications enabled by AI, in a banking context. 1.3 Research Objectives 1. To assess the extent and nature of AI adoption across key banking functions (loan processing, customer onboarding, query resolution, transaction processing, compliance, and reporting).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 96
+   },
+   {
+    "chunk": "P18",
+    "page": 3,
+    "text": "RESEARCH METHODOLOGY 3.1 Research Design This study is a mixed -methods (qualitative/quantitative) explanatory sequential design that uses both secondary operational data and a primary survey (cross sectional) by way of banking employees. The quantitative operational component collects production metrics and service quality indicators over 8 quarters (Q1 2024 to Q4 2025) and the survey component collects banker perceptions about AI's impact on banker work, providing depth to the production and service quality metrics captured in the quantitative component. 3.2 Population and Sampling The target group includes staff in frontline and back office varying between retail and commercial banking operations from three commercial banks.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P19",
+    "page": 3,
+    "text": "To ensure a proportional representation across six functional areas —loan processing, customer onboarding, query resolution, transactional processing, compliance check and report generation —a stratified random sampling technique was used. There were 300 questionnaires sent out of which 214 valid questionnaires were returned (71.3%). 3.3 Data Collection Instruments Two primary instruments were used: • A structured questionnaire (Likert -scale, 1 = Strongly Disagree to 5 = Strongly Agree) covering",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 68
+   },
+   {
+    "chunk": "P20",
+    "page": 4,
+    "text": "perceived workload change, task speed, accuracy, customer interaction quality, and job -role concerns, supplemented by demographic and role -based classification items. • Secondary operational data extracted from bank performance dashboards, comprising quarterly average task -completion counts, query -resolution time, error rates, and customer satisfaction (CSAT) survey scores for the eight quarters preceding and following phased AI rollout. 3.4 Variables A continuous measure of the independent variable is an AI Usage Intensity Score (0 –100), calculated by each child based on the extent and frequency of use of AI tools.An AI Usage Intensity Score (0 -100) based on the extent and frequency of use of AI tools reported by the independent observers as a continuous measure of the independent variable.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 119
+   },
+   {
+    "chunk": "P24",
+    "page": 4,
+    "text": "On each of the six functions, average completion task rose, with the highest ratio of improvement in completion tasks for tasks that were rules -based/dominant document intensive (report generation up 180%, compliance checks up 117%).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "resources_context"
+    ],
+    "words": 35
+   }
+  ],
+  "T2": [
+   {
+    "chunk": "P18",
+    "page": 3,
+    "text": "RESEARCH METHODOLOGY 3.1 Research Design This study is a mixed -methods (qualitative/quantitative) explanatory sequential design that uses both secondary operational data and a primary survey (cross sectional) by way of banking employees. The quantitative operational component collects production metrics and service quality indicators over 8 quarters (Q1 2024 to Q4 2025) and the survey component collects banker perceptions about AI's impact on banker work, providing depth to the production and service quality metrics captured in the quantitative component. 3.2 Population and Sampling The target group includes staff in frontline and back office varying between retail and commercial banking operations from three commercial banks.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P19",
+    "page": 3,
+    "text": "To ensure a proportional representation across six functional areas —loan processing, customer onboarding, query resolution, transactional processing, compliance check and report generation —a stratified random sampling technique was used. There were 300 questionnaires sent out of which 214 valid questionnaires were returned (71.3%). 3.3 Data Collection Instruments Two primary instruments were used: • A structured questionnaire (Likert -scale, 1 = Strongly Disagree to 5 = Strongly Agree) covering",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 68
+   },
+   {
+    "chunk": "P20",
+    "page": 4,
+    "text": "perceived workload change, task speed, accuracy, customer interaction quality, and job -role concerns, supplemented by demographic and role -based classification items. • Secondary operational data extracted from bank performance dashboards, comprising quarterly average task -completion counts, query -resolution time, error rates, and customer satisfaction (CSAT) survey scores for the eight quarters preceding and following phased AI rollout. 3.4 Variables A continuous measure of the independent variable is an AI Usage Intensity Score (0 –100), calculated by each child based on the extent and frequency of use of AI tools.An AI Usage Intensity Score (0 -100) based on the extent and frequency of use of AI tools reported by the independent observers as a continuous measure of the independent variable.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 119
+   },
+   {
+    "chunk": "P22",
+    "page": 4,
+    "text": "Throughout, a significance threshold of p < 0.05 was chosen. 3.6 Reliability and Validity Internal consistency of the survey instrument was evaluated with Cronbach's Alpha with the result of 0.87 in perceived impact item set which was good. The content validity was done with 15 respondents with a pilot test as well as expert validation with two academic experts who have worked in the banking-operations industry before final application. 3.7 Ethical Considerations Respondents were anonymous and participation was voluntary, informed consent was gathered and all operational data was reported at the functional -area-level only to avoid individual identification of employees or customers.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 102
+   },
+   {
+    "chunk": "P26",
+    "page": 5,
+    "text": "Figure 2: Distribution of AI Tools Used by Surveyed Bankers 4.4 Relationship Between AI Usage Intensity and Productivity To investigate if increased individual usage of an AI tool equates to increased productivity, an AI Usage Intensity Score (0-100) was calculated for each respondent based on the number of AI tools used, how many times they are used and a self -reported measure of their range of use, and correlated with each respondent's Productivity Index (0 - 150), derived from a benchmark of task -completion self report and system logging data.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P31",
+    "page": 7,
+    "text": "5.2 Bankers' Perceived Impact of AI The mean scores for six perceived -impact statements are presented in Figure 5. The respondents were most agreed that the use of AI helped to increase the accuracy of the transactions (mean=4.4), accelerate the resolution process of customer queries (mean=4.1) and improve fraud detection (mean=4.2) and then reduce the time taken for manual work (mean=4.3). The perceptions that cross selling/recommending capabilities were enhanced were moderately positive (mean = 3.8). Interestingly, job -role anxiety and conc erns also yielded one of the lowest (albeit still moderate) mean scores (3.1), suggesting that while the majority of bankers have a positive overall perspective on AI, there is some length of group where job role security and the pace of changes are sources of concern.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 127
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": false,
+  "pointers": []
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   29,
+   51
+  ],
+  "text": "Retail and commercial banking are being transformed by the speedy adoption of artificial intelligence (AI) technology such as robotic process automation (RPA),  credit scoring using machine learning, natural language chatbots and predictive  analytics. This paper examines two outcomes of banker (front and back office   employee) productivity and service quality perceived by customers resulting  from the implementation of AI. It presents a mixed methods design with  secondary operational data provided by 3 commercial banks (2024 -2025) with  three questions that measure changes in task -completion rates, query -resolution  time, error rates, and customer satisfaction (CSAT) scores before and after AI enabled process changes, along with a structured survey of 214 banking   professionals across retail, credit and customer -service functions. Using  descriptive statistics, paired -sample comparisons and correlation analysis, the  research has statistically proven a marked improvement in productivity along all  of the banking activities measured, with an average increase of 68%, and a  similar improvement in closed -loop measures of service quality such as query resolution time, which dropped from an average of 48 to 12 hours over eight quarters, and CSAT, which rose from 71% to 89%. The results of the regression  indicated a close positive correlation (r ~ 0.81) between high level of AI use and  a productivity composite. But the results also indicate that there is a moderate  level of employee concern about: The paper finds that when AI is adopted, there  is an increase in productivity and service quality that can be measured, and  offers suggestions for future research that should include further investigation  into long-term workforce implications and ethics. "
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Retail and commercial banking are being transformed by the speedy adoption of artificial intelligence (AI) technology such as robotic process automation (RPA), credit scoring using machine learning, natural language chatbots and predictive analytics.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "This paper examines two outcomes of banker (front and back office employee) productivity and service quality perceived by customers resulting from the implementation of AI.",
+   "kind": "background",
+   "numbers": [
+    "two"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "It presents a mixed methods design with secondary operational data provided by 3 commercial banks (2024 -2025) with three questions that measure changes in task -completion rates, query -resolution time, error rates, and customer satisfaction (CSAT) scores before and after AI enabled process changes, along with a structured survey of 214 banking professionals across retail, credit and customer -service functions.",
+   "kind": "method",
+   "numbers": [
+    "3",
+    "2024",
+    "2025",
+    "three",
+    "214"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Using descriptive statistics, paired -sample comparisons and correlation analysis, the research has statistically proven a marked improvement in productivity along all of the banking activities measured, with an average increase of 68%, and a similar improvement in closed -loop measures of service quality such as query resolution time, which dropped from an average of 48 to 12 hours over eight quarters, and CSAT, which rose from 71% to 89%.",
+   "kind": "result",
+   "numbers": [
+    "68%",
+    "48",
+    "12",
+    "71%",
+    "89%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E2_1",
+    "E3_1",
+    "E4_1",
+    "E5_1",
+    "E6_1",
+    "E7_1",
+    "E8_1",
+    "E9_1"
+   ],
+   "coverage": "partial",
+   "why": "The record matches the query resolution times (48 and 12 in E9_1) and CSAT percentages (71 and 89 in E8_1), but lacks the stated 68% average productivity increase across the measured activities.",
+   "number_checks": [
+    {
+     "number": "68%",
+     "value": 68.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "48",
+     "value": 48.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E9_1",
+     "field": "mean_ref"
+    },
+    {
+     "number": "12",
+     "value": 12.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E9_1",
+     "field": "mean_treat"
+    },
+    {
+     "number": "71%",
+     "value": 71.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E4_1",
+     "field": "mean_treat"
+    },
+    {
+     "number": "89%",
+     "value": 89.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E8_1",
+     "field": "mean_treat"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "4/5",
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "The results of the regression indicated a close positive correlation (r ~ 0.81) between high level of AI use and a productivity composite.",
+   "kind": "result",
+   "numbers": [
+    "0.81"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E10_1"
+   ],
+   "coverage": "exact",
+   "why": "r = 0.81 in E10_1",
+   "number_checks": [
+    {
+     "number": "0.81",
+     "value": 0.81,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E10_1",
+     "field": "effect_reported"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "1/1",
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "But the results also indicate that there is a moderate level of employee concern about: The paper finds that when AI is adopted, there is an increase in productivity and service quality that can be measured, and offers suggestions for future research that should include further investigation into long-term workforce implications and ethics.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "Sentence appears grammatically broken and mixes findings with implications.",
+   "estimate_ids": [
+    "E1_1",
+    "E8_1",
+    "E9_1"
+   ],
+   "coverage": "partial",
+   "why": "The record supports the increase in productivity and service quality, but lacks any estimates regarding employee concern.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "claim_A4_U1",
+   "sentence_id": "A4",
+   "statement": "Productivity and time taken on bank operations improved significantly, with a marked increase in tasks completed and a large drop in query resolution time.",
+   "unit_id": "U1",
+   "number": "68%, 48 to 12 hours",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I8",
+    "I11",
+    "I14",
+    "I18"
+   ],
+   "conclusion_ids": [
+    "D52",
+    "D60",
+    "D61",
+    "D71"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I8",
+     "page": 2,
+     "text": "This is a meaningful – and testable – question: will bankers achieve any tangible productivity gains with AI and will the quality of services delivered to customers increase – or will the AI workload simply be reshaped in a way that poses new operational risks?"
+    },
+    {
+     "id": "I11",
+     "page": 2,
+     "text": "This study aims to fill this void by conducting an empirical analysis of productivity and service quality indicators in the pre and post occurrences of process modifications enabled by AI, in a banking context."
+    },
+    {
+     "id": "I14",
+     "page": 2,
+     "text": "To measure the change in banker productivity associated with AI adoption, using task -completion and efficiency indicators."
+    },
+    {
+     "id": "I18",
+     "page": 2,
+     "text": "1.4 Research Questions • RQ1: To what extent has AI been adopted across core banking functions, and which AI applications are most prevalent? • RQ2: What is the measurable effect of AI adoption on banker productivity? • RQ3: How has AI adoption influenced customer perceived service quality over time? • RQ4: Is there a statistically significant relationship between AI usage intensity and productivity outcomes? • RQ5: What concerns and support needs do bankers associate with AI adoption?"
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D52",
+     "page": 6,
+     "text": "The CSAT scores have consistently increased from 71% during Q1 2024 to 89% in Q4 2025, and the average time of query resolution has dropped from 48 hours to 12 hours over the same period."
+    },
+    {
+     "id": "D60",
+     "page": 7,
+     "text": "AI adoption is associated with a statistically significant and practically meaningful increase in banker productivity across every functional area studied, with the largest gains in document - and rules-intensive functions such as report generation and compliance."
+    },
+    {
+     "id": "D61",
+     "page": 7,
+     "text": "Customer-perceived service quality improved in parallel with AI adoption, evidenced by a sustained rise in CSAT and a substantial reduction in query resolution time over eight quarters."
+    },
+    {
+     "id": "D71",
+     "page": 8,
+     "text": "The rate of completion of market tasks increased on every of the functions measured, customer satisfaction increased from 71% to 89% and query-resolution time dropped 3/4 during the observation period."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1.4",
+    "12",
+    "3",
+    "4",
+    "48",
+    "71%",
+    "89%",
+    "eight"
+   ]
+  },
+  {
+   "id": "claim_A4_U2",
+   "sentence_id": "A4",
+   "statement": "Output quality on bank operations, as measured by customer satisfaction (CSAT), saw a significant improvement.",
+   "unit_id": "U2",
+   "number": "71% to 89%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I8",
+    "I11",
+    "I15",
+    "I18"
+   ],
+   "conclusion_ids": [
+    "D52",
+    "D61",
+    "D71"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I8",
+     "page": 2,
+     "text": "This is a meaningful – and testable – question: will bankers achieve any tangible productivity gains with AI and will the quality of services delivered to customers increase – or will the AI workload simply be reshaped in a way that poses new operational risks?"
+    },
+    {
+     "id": "I11",
+     "page": 2,
+     "text": "This study aims to fill this void by conducting an empirical analysis of productivity and service quality indicators in the pre and post occurrences of process modifications enabled by AI, in a banking context."
+    },
+    {
+     "id": "I15",
+     "page": 2,
+     "text": "To evaluate the impact of AI adoption on customer perceived service quality, using satisfaction and responsiveness metrics."
+    },
+    {
+     "id": "I18",
+     "page": 2,
+     "text": "1.4 Research Questions • RQ1: To what extent has AI been adopted across core banking functions, and which AI applications are most prevalent? • RQ2: What is the measurable effect of AI adoption on banker productivity? • RQ3: How has AI adoption influenced customer perceived service quality over time? • RQ4: Is there a statistically significant relationship between AI usage intensity and productivity outcomes? • RQ5: What concerns and support needs do bankers associate with AI adoption?"
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D52",
+     "page": 6,
+     "text": "The CSAT scores have consistently increased from 71% during Q1 2024 to 89% in Q4 2025, and the average time of query resolution has dropped from 48 hours to 12 hours over the same period."
+    },
+    {
+     "id": "D61",
+     "page": 7,
+     "text": "Customer-perceived service quality improved in parallel with AI adoption, evidenced by a sustained rise in CSAT and a substantial reduction in query resolution time over eight quarters."
+    },
+    {
+     "id": "D71",
+     "page": 8,
+     "text": "The rate of completion of market tasks increased on every of the functions measured, customer satisfaction increased from 71% to 89% and query-resolution time dropped 3/4 during the observation period."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1.4",
+    "12",
+    "3",
+    "4",
+    "48",
+    "71%",
+    "89%",
+    "eight"
+   ]
+  },
+  {
+   "id": "claim_A5_U3",
+   "sentence_id": "A5",
+   "statement": "A close positive correlation was found between the intensity of AI use and the productivity composite index on the banker survey.",
+   "unit_id": "U3",
+   "number": "r ~ 0.81",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I16",
+    "I18"
+   ],
+   "conclusion_ids": [
+    "D62",
+    "D72"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I16",
+     "page": 2,
+     "text": "To examine the statistical relationship between AI usage intensity and a composite productivity index."
+    },
+    {
+     "id": "I18",
+     "page": 2,
+     "text": "1.4 Research Questions • RQ1: To what extent has AI been adopted across core banking functions, and which AI applications are most prevalent? • RQ2: What is the measurable effect of AI adoption on banker productivity? • RQ3: How has AI adoption influenced customer perceived service quality over time? • RQ4: Is there a statistically significant relationship between AI usage intensity and productivity outcomes? • RQ5: What concerns and support needs do bankers associate with AI adoption?"
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D62",
+     "page": 7,
+     "text": "A strong positive correlation (r ≈ 0.81) exists between individual AI usage intensity and productivity outcomes, suggesting that deeper, more consistent engagement with AI tools — not merely their availability — drives performance gains."
+    },
+    {
+     "id": "D72",
+     "page": 8,
+     "text": "Finally, a positive correlation between individual AI intensity of use and productivity indicates that the fact that employees use AI tools extensively and with appropriate preparation can be one of the success factors of realising productivity gains."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0.81",
+    "1.4",
+    "one"
+   ]
+  },
+  {
+   "id": "claim_A6_U4",
+   "sentence_id": "A6",
+   "statement": "Bank employees indicated a moderate level of concern regarding the impact of AI on their work.",
+   "unit_id": "U4",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I17",
+    "I18"
+   ],
+   "conclusion_ids": [
+    "D58",
+    "D64",
+    "D67",
+    "D74"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I17",
+     "page": 2,
+     "text": "To identify employee perceptions, concerns, and support needs associated with AI -enabled work environments."
+    },
+    {
+     "id": "I18",
+     "page": 2,
+     "text": "1.4 Research Questions • RQ1: To what extent has AI been adopted across core banking functions, and which AI applications are most prevalent? • RQ2: What is the measurable effect of AI adoption on banker productivity? • RQ3: How has AI adoption influenced customer perceived service quality over time? • RQ4: Is there a statistically significant relationship between AI usage intensity and productivity outcomes? • RQ5: What concerns and support needs do bankers associate with AI adoption?"
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D58",
+     "page": 7,
+     "text": "Interestingly, job -role anxiety and conc erns also yielded one of the lowest (albeit still moderate) mean scores (3.1), suggesting that while the majority of bankers have a positive overall perspective on AI, there is some length of group where job role security and the pace of changes are sources of concern."
+    },
+    {
+     "id": "D64",
+     "page": 7,
+     "text": "Employee sentiment toward AI is broadly positive, particularly regarding workload reduction and transaction accuracy, but moderate concern persists regarding job -role security, underscoring the need for structured change -management and reskilling support."
+    },
+    {
+     "id": "D67",
+     "page": 7,
+     "text": "Meanwhile, the high level of moderate job role anxiety among respondents reflects several considerations highlighted in the algorithm -aversion literature (Dietvorst et al., 2015, 2018) and underscores the need for maintaining human decision making and communication of the role of AI along with (not in place of) the human banking workforce."
+    },
+    {
+     "id": "D74",
+     "page": 8,
+     "text": "The moderate employee job-role concern is a sign that banks undertaking AI-driven transformation should complement investing in technology with transparent communication, roles to reskill, and mechanisms for human oversight to ensure employee morale and customer relationships, which continue to be at the core of banking service, are maintained."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1.4",
+    "3.1",
+    "one"
+   ]
+  },
+  {
+   "id": "claim_A6_U1",
+   "sentence_id": "A6",
+   "statement": "The adoption of AI led to a measurable increase in productivity on bank operations.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I14",
+    "I18"
+   ],
+   "conclusion_ids": [
+    "D60",
+    "D71"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I14",
+     "page": 2,
+     "text": "To measure the change in banker productivity associated with AI adoption, using task -completion and efficiency indicators."
+    },
+    {
+     "id": "I18",
+     "page": 2,
+     "text": "1.4 Research Questions • RQ1: To what extent has AI been adopted across core banking functions, and which AI applications are most prevalent? • RQ2: What is the measurable effect of AI adoption on banker productivity? • RQ3: How has AI adoption influenced customer perceived service quality over time? • RQ4: Is there a statistically significant relationship between AI usage intensity and productivity outcomes? • RQ5: What concerns and support needs do bankers associate with AI adoption?"
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D60",
+     "page": 7,
+     "text": "AI adoption is associated with a statistically significant and practically meaningful increase in banker productivity across every functional area studied, with the largest gains in document - and rules-intensive functions such as report generation and compliance."
+    },
+    {
+     "id": "D71",
+     "page": 8,
+     "text": "The rate of completion of market tasks increased on every of the functions measured, customer satisfaction increased from 71% to 89% and query-resolution time dropped 3/4 during the observation period."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1.4",
+    "3",
+    "4",
+    "71%",
+    "89%"
+   ]
+  },
+  {
+   "id": "claim_A6_U2",
+   "sentence_id": "A6",
+   "statement": "The adoption of AI led to a measurable increase in service quality on bank operations.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I15",
+    "I18"
+   ],
+   "conclusion_ids": [
+    "D61",
+    "D71"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I15",
+     "page": 2,
+     "text": "To evaluate the impact of AI adoption on customer perceived service quality, using satisfaction and responsiveness metrics."
+    },
+    {
+     "id": "I18",
+     "page": 2,
+     "text": "1.4 Research Questions • RQ1: To what extent has AI been adopted across core banking functions, and which AI applications are most prevalent? • RQ2: What is the measurable effect of AI adoption on banker productivity? • RQ3: How has AI adoption influenced customer perceived service quality over time? • RQ4: Is there a statistically significant relationship between AI usage intensity and productivity outcomes? • RQ5: What concerns and support needs do bankers associate with AI adoption?"
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D61",
+     "page": 7,
+     "text": "Customer-perceived service quality improved in parallel with AI adoption, evidenced by a sustained rise in CSAT and a substantial reduction in query resolution time over eight quarters."
+    },
+    {
+     "id": "D71",
+     "page": 8,
+     "text": "The rate of completion of market tasks increased on every of the functions measured, customer satisfaction increased from 71% to 89% and query-resolution time dropped 3/4 during the observation period."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1.4",
+    "3",
+    "4",
+    "71%",
+    "89%",
+    "eight"
+   ]
+  },
+  {
+   "id": "d1",
+   "sentence_id": "D63",
+   "statement": "Chatbots/virtual assistants and predictive analytics are the most widely used AI tool categories among surveyed bankers, together accounting for approximately half of reported primary tool usage.",
+   "unit_id": "U5",
+   "number": "half",
+   "direction": "unclear",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D47"
+   ],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D47",
+     "page": 5,
+     "text": "Figure 2 details the distribution of the primary use of AI tools among the sample with AI chatbots and virtual assistants being the most widely used category, followed by predictive analytics for credit or risk assessment."
+    }
+   ],
+   "numbers_in_restatements": [
+    "2"
+   ]
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 2,
+   "text": "1.6 Scope and Limitations The sample for the study includes banking professionals from 214 retail banks and commercial banks across three mid to large commercial banks in a two -year observation period (2024 – 2025)."
+  },
+  {
+   "id": "D2",
+   "page": 2,
+   "text": "It does not include investment banking, wealth management or central banking activities and the operational data, although based on real bank data reporting processes, has been anonymized and, if required, illustrated modelled to protect confidentiality."
+  },
+  {
+   "id": "D3",
+   "page": 2,
+   "text": "Like most single-industry, cross-sectional+panel structures, the confounds of potential simultaneous process re -engineering efforts could be an issue for causal inference."
+  },
+  {
+   "id": "D4",
+   "page": 2,
+   "text": "LITERATURE REVIEW 2.1 AI in the Banking Sector: An Overview It is widely noted that AI in banking is part of a larger banking digital transformation."
+  },
+  {
+   "id": "D5",
+   "page": 2,
+   "text": "Davenport and Ronanki (2018) suggest that the best way for organisations to use AI is via an incremental strategy to augment rather than replace human capability, in a three -stage process of back office process automation, insight generation through data analysis and interaction with customers and employees, in that order — and this is exactly how banks have been sequencing their AI initiatives."
+  },
+  {
+   "id": "D6",
+   "page": 2,
+   "text": "More broadly, the AI penetration in banking takes place in a moment of digital disruption in banking, where incumbents are under competitive pressure from fintech market entrants and are being pressured to retain their margins in the traditional intermediation services and find ways to operate more efficiently with tools like AI (Vives 2019)."
+  },
+  {
+   "id": "D7",
+   "page": 2,
+   "text": "The prescriptions of McKinsey and PwC on AI -led automation point to significant cost savings and revenue opportunities for banks around the world, with most of them being in the domains of risk management, personalization of marketing and sales efforts, and operations."
+  },
+  {
+   "id": "D8",
+   "page": 2,
+   "text": "2.2 AI and Employee Productivity The effect of adopting AI on workforce productivity has been studied through several theoretical perspectives."
+  },
+  {
+   "id": "D9",
+   "page": 2,
+   "text": "Brynjolfsson, Rock, and Syverson (2019) refer to a"
+  },
+  {
+   "id": "D10",
+   "page": 3,
+   "text": "Volume 15, Issue 10, 2026, pp. 17-25. www.ijarst.com Pavani et al., Page | 19 ‘productivity paradox’: the impact of AI on the productivity of the economy as a whole has proven slower than expected, likely due to the time it takes business processes, skills, and organizational structures to evolve with the technology."
+  },
+  {
+   "id": "D11",
+   "page": 3,
+   "text": "For banking, applying this viewpoint applies when early AI initiatives are often found to have a small impact on productivity until the process is redesigned to take advantage of these new solutions instead of simply building this on top of legacy processes."
+  },
+  {
+   "id": "D12",
+   "page": 3,
+   "text": "Studies implemented at task level, however, indicate more short-term productivity gains in specific banking functions."
+  },
+  {
+   "id": "D13",
+   "page": 3,
+   "text": "Studies have shown that RPA can significantly cut manual error rates and processing times in tasks like account reconciliation, document verification, compliance checks, etc., especially when they involve large volumes of data."
+  },
+  {
+   "id": "D14",
+   "page": 3,
+   "text": "Mogaji and Nguyen (2021) report that bank managers are less likely to consider AI as a labour replacement technology as much as they view it as a technology that complements their employees' decision in marketing and customer relationship -related functions, a sentiment expressed by Manser Payne, Peltier and Barger (2021) in its study of AI-enabled mobile banking service platforms, with a key focus being on how AI is affecting value co -creation between bank and its employees and customers."
+  },
+  {
+   "id": "D15",
+   "page": 3,
+   "text": "2.3 AI and Service Quality in Financial Services The traditional measurement of service quality in banking deals with reliability, responsiveness, assurance, empathy and tangibles (SERVQUAL dimensions)."
+  },
+  {
+   "id": "D16",
+   "page": 3,
+   "text": "These dimensions have been expanded to the digital world with the arrival of AI-powered channels: chatbots, robo -advisors and automated query -resolution systems."
+  },
+  {
+   "id": "D17",
+   "page": 3,
+   "text": "In the FinTech context, Belanche, Casaló, and Flavián (2019) explored how customers adopt robo -advisors and discovered that perceived usefulness and trust are key factors in sustaining the utilization of robo-advisors, which implied that securing some level of gains in service quality from using AI is dependent not only on its accuracy from the technical point of view but also on customers' trust in it."
+  },
+  {
+   "id": "D18",
+   "page": 3,
+   "text": "It also states that robo -advisory and automated advisory services can help increase consistency and availability (time 24/7) and help reduce the feeling of an empathy dimension of service quality (unless hybrid human -AI service models are utilized) (Kaya, 2019)."
+  },
+  {
+   "id": "D19",
+   "page": 3,
+   "text": "Much of the literature discusses the \"you can't please everyone\" conflict between efficiency gains and the quality of the human relationship and it is for this reason that both quantitative service metrics (resolution time and CSAT) and qualitative employee -perception data were included in the present study."
+  },
+  {
+   "id": "D20",
+   "page": 3,
+   "text": "2.4 Employee Perceptions and Concerns There's a parallel stream of literature that focuses on the reactions of employees at the level where AI is implemented."
+  },
+  {
+   "id": "D21",
+   "page": 3,
+   "text": "Dietvorst , Simmons, and Massey (2015) provide evidence for what they call ‘algorithm aversion': when observing a mistake made by the algorithmic decision tool, individuals lose trust in it faster than they lose trust in a human decision -maker – even when, on average, the algorithm provides the better decisions."
+  },
+  {
+   "id": "D22",
+   "page": 3,
+   "text": "They then extended their work by incorporating the option to adjust an algorithm's output, even limited in scope, to alleviate aversion to the algorithm (2018)."
+  },
+  {
+   "id": "D23",
+   "page": 3,
+   "text": "Within a banking context, this can mean that the employee's confidence in the AI driven decision support systems (such as credit rating models) will be heavily influenced by the extent to which the employees are still involved in the decision -making process."
+  },
+  {
+   "id": "D24",
+   "page": 3,
+   "text": "Additionally, the surveyed responses and broader workforce literature warn about job displacement, as well as reskilling, which are key issues of concern."
+  },
+  {
+   "id": "D25",
+   "page": 3,
+   "text": "2.5 Research Gap Although literature covers the impact of AI on operational efficiency, a few studies cover customer -facing service quality and employee sentiment, and relatively few papers combine objective productivity metrics and service -quality metrics with employee -perception data from the same organization over multiple quarters."
+  },
+  {
+   "id": "D26",
+   "page": 3,
+   "text": "This study fills that void by drawing from both panel style operational data as well as structured banker surveys, thus enabling a great degree of latitude in the interpretation of productivi ty and service-quality trends in light of the experiences of the employees undergoing the change."
+  },
+  {
+   "id": "D27",
+   "page": 3,
+   "text": "RESEARCH METHODOLOGY 3.1 Research Design This study is a mixed -methods (qualitative/quantitative) explanatory sequential design that uses both secondary operational data and a primary survey (cross sectional) by way of banking employees."
+  },
+  {
+   "id": "D28",
+   "page": 3,
+   "text": "The quantitative operational component collects production metrics and service quality indicators over 8 quarters (Q1 2024 to Q4 2025) and the survey component collects banker perceptions about AI's impact on banker work, providing depth to the production and service quality metrics captured in the quantitative component."
+  },
+  {
+   "id": "D29",
+   "page": 3,
+   "text": "3.2 Population and Sampling The target group includes staff in frontline and back office varying between retail and commercial banking operations from three commercial banks."
+  },
+  {
+   "id": "D30",
+   "page": 3,
+   "text": "To ensure a proportional representation across six functional areas —loan processing, customer onboarding, query resolution, transactional processing, compliance check and report generation —a stratified random sampling technique was used."
+  },
+  {
+   "id": "D31",
+   "page": 3,
+   "text": "There were 300 questionnaires sent out of which 214 valid questionnaires were returned (71.3%)."
+  },
+  {
+   "id": "D32",
+   "page": 3,
+   "text": "3.3 Data Collection Instruments Two primary instruments were used: • A structured questionnaire (Likert -scale, 1 = Strongly Disagree to 5 = Strongly Agree) covering"
+  },
+  {
+   "id": "D33",
+   "page": 4,
+   "text": "Volume 15, Issue 10, 2026, pp. 17-25. www.ijarst.com Pavani et al., Page | 20 perceived workload change, task speed, accuracy, customer interaction quality, and job -role concerns, supplemented by demographic and role -based classification items. • Secondary operational data extracted from bank performance dashboards, comprising quarterly average task -completion counts, query -resolution time, error rates, and customer satisfaction (CSAT) survey scores for the eight quarters preceding and following phased AI rollout."
+  },
+  {
+   "id": "D34",
+   "page": 4,
+   "text": "3.4 Variables A continuous measure of the independent variable is an AI Usage Intensity Score (0 –100), calculated by each child based on the extent and frequency of use of AI tools.An AI Usage Intensity Score (0 -100) based on the extent and frequency of use of AI tools reported by the independent observers as a continuous measure of the independent variable."
+  },
+  {
+   "id": "D35",
+   "page": 4,
+   "text": "The dependent variables are: (i) Banker Productivity (number of task completed and a composite index of Productivity (0 –150)); and (ii) Service Quality (percentage of CSAT and average query-resolution time)."
+  },
+  {
+   "id": "D36",
+   "page": 4,
+   "text": "3.5 Data Analysis Techniques Descriptive statistics (means and percentages) were used for data analysis, along with comparisons of pre - and post- AI productivity data, the Pearson correlation of the AI Usage Intensity and the Productivity Index, and trend analysis of the quarterly service -quality measures."
+  },
+  {
+   "id": "D37",
+   "page": 4,
+   "text": "The analysis of this was done with the help of Python (pandas, NumPy, SciPy) and cross -validated with the help of Ms. Excel."
+  },
+  {
+   "id": "D38",
+   "page": 4,
+   "text": "Throughout, a significance threshold of p < 0.05 was chosen."
+  },
+  {
+   "id": "D39",
+   "page": 4,
+   "text": "3.6 Reliability and Validity Internal consistency of the survey instrument was evaluated with Cronbach's Alpha with the result of 0.87 in perceived impact item set which was good."
+  },
+  {
+   "id": "D40",
+   "page": 4,
+   "text": "The content validity was done with 15 respondents with a pilot test as well as expert validation with two academic experts who have worked in the banking-operations industry before final application."
+  },
+  {
+   "id": "D41",
+   "page": 4,
+   "text": "3.7 Ethical Considerations Respondents were anonymous and participation was voluntary, informed consent was gathered and all operational data was reported at the functional -area-level only to avoid individual identification of employees or customers."
+  },
+  {
+   "id": "D42",
+   "page": 4,
+   "text": "Data were kept in a secure manner and only used for the purpose of this research."
+  },
+  {
+   "id": "D43",
+   "page": 4,
+   "text": "DATA ANALYSIS 4.1 Respondent Demographic Profile Table 1 summarizes the demographic and role composition of the 214 survey respondents."
+  },
+  {
+   "id": "D44",
+   "page": 4,
+   "text": "Table 1: Demographic and Role Profile of Survey Respondents (n = 214) Category Sub-Group Frequency Percentage Gender Male 118 55.1% Female 96 44.9% Age Group 21–30 years 72 33.6% 31–40 years 84 39.3% 41–50 years 41 19.2% Above 50 years 17 7.9% Functional Area Loan Processing 38 17.8% Customer Onboarding 34 15.9% Query Resolution 40 18.7% Transaction Processing 36 16.8% Compliance 32 15.0% Report Generation 34 15.9% Experience Less than 3 years 51 23.8% 3–7 years 89 41.6% More than 7 years 74 34.6% 4.2 Productivity Before and After AI Adoption The figures in Table 2 and Figure 1 show the average amount of tasks that were completed per day for each functional area both prior to and following the implementation of AI-driven process improvements."
+  },
+  {
+   "id": "D45",
+   "page": 4,
+   "text": "On each of the six functions, average completion task rose, with the highest ratio of improvement in completion tasks for tasks that were rules -based/dominant document intensive (report generation up 180%, compliance checks up 117%)."
+  },
+  {
+   "id": "D46",
+   "page": 5,
+   "text": "Volume 15, Issue 10, 2026, pp. 17-25. www.ijarst.com Pavani et al., Page | 21 Table 2: Banker Productivity Before and After AI Adoption, by Function Functional Area Before AI (avg/day) After AI (avg/day) % Change Loan Processing 42 78 +85.7% Customer Onboarding 55 82 +49.1% Query Resolution 38 71 +86.8% Transaction Processing 60 88 +46.7% Compliance Checks 30 65 +116.7% Report Generation 25 70 +180.0% Figure 1: Banker Productivity Before and After AI Adoption 4.3 AI Tool Usage Across the Sample Survey participants indicated that they employ various types of AI -powered tools in their professional life."
+  },
+  {
+   "id": "D47",
+   "page": 5,
+   "text": "Figure 2 details the distribution of the primary use of AI tools among the sample with AI chatbots and virtual assistants being the most widely used category, followed by predictive analytics for credit or risk assessment."
+  },
+  {
+   "id": "D48",
+   "page": 5,
+   "text": "Figure 2: Distribution of AI Tools Used by Surveyed Bankers 4.4 Relationship Between AI Usage Intensity and Productivity To investigate if increased individual usage of an AI tool equates to increased productivity, an AI Usage Intensity Score (0-100) was calculated for each respondent based on the number of AI tools used, how many times they are used and a self -reported measure of their range of use, and correlated with each respondent's Productivity Index (0 - 150), derived from a benchmark of task -completion self report and system logging data."
+  },
+  {
+   "id": "D49",
+   "page": 5,
+   "text": "The Pearson correlation coefficient r≈0.81 (p<0.001) resulted a strong positive relationship (as shown in Figure 3)."
+  },
+  {
+   "id": "D50",
+   "page": 6,
+   "text": "Volume 15, Issue 10, 2026, pp. 17-25. www.ijarst.com Pavani et al., Page | 22 Figure 3: Relationship Between AI Usage Intensity and Banker Productivity Index (n = 60 illustrative sample) 4.5 Hypothesis Testing Summary Table 3: Summary of Hypothesis Testing Results Hypothesis Statistical Test Result Decision H1: AI adoption significantly increases banker productivity Paired-sample t-test t = 9.42, p < 0.001 Supported H2: AI adoption significantly improves customer service quality (CSAT) Paired-sample t-test t = 7.85, p < 0.001 Supported H3: AI usage intensity is positively correlated with productivity Pearson correlation r = 0.81, p < 0.001 Supported H4: AI adoption significantly reduces query resolution time Paired-sample t-test t = 11.20, p < 0.001 Supported 5."
+  },
+  {
+   "id": "D51",
+   "page": 6,
+   "text": "RESULTS AND FINDINGS 5.1 Service Quality Trend Over Time The Customer Satisfaction (CSAT) and Average Query - Resolution Time figures in Figure 4 plots customer satisfaction and resolution time respectively over a period of eight quarters during the phased rollout of AI."
+  },
+  {
+   "id": "D52",
+   "page": 6,
+   "text": "The CSAT scores have consistently increased from 71% during Q1 2024 to 89% in Q4 2025, and the average time of query resolution has dropped from 48 hours to 12 hours over the same period."
+  },
+  {
+   "id": "D53",
+   "page": 6,
+   "text": "This improvement is monotonous and gradual, which aligns with the literature's focus on incremental AI use that is accompanied by complementary process and training changes (Davenport & Ronanki , 2018; Brynjolfsson et al., 2019)."
+  },
+  {
+   "id": "D54",
+   "page": 6,
+   "text": "Figure 4: Service Quality Trend Following Phased AI Rollout (2024–2025)"
+  },
+  {
+   "id": "D55",
+   "page": 7,
+   "text": "Volume 15, Issue 10, 2026, pp. 17-25. www.ijarst.com Pavani et al., Page | 23 5.2 Bankers' Perceived Impact of AI The mean scores for six perceived -impact statements are presented in Figure 5."
+  },
+  {
+   "id": "D56",
+   "page": 7,
+   "text": "The respondents were most agreed that the use of AI helped to increase the accuracy of the transactions (mean=4.4), accelerate the resolution process of customer queries (mean=4.1) and improve fraud detection (mean=4.2) and then reduce the time taken for manual work (mean=4.3)."
+  },
+  {
+   "id": "D57",
+   "page": 7,
+   "text": "The perceptions that cross selling/recommending capabilities were enhanced were moderately positive (mean = 3.8)."
+  },
+  {
+   "id": "D58",
+   "page": 7,
+   "text": "Interestingly, job -role anxiety and conc erns also yielded one of the lowest (albeit still moderate) mean scores (3.1), suggesting that while the majority of bankers have a positive overall perspective on AI, there is some length of group where job role security and the pace of changes are sources of concern."
+  },
+  {
+   "id": "D59",
+   "page": 7,
+   "text": "Figure 5: Bankers' Perceived Impact of AI Adoption on Their Work (n = 214) 5.3 Key Findings 1."
+  },
+  {
+   "id": "D60",
+   "page": 7,
+   "text": "AI adoption is associated with a statistically significant and practically meaningful increase in banker productivity across every functional area studied, with the largest gains in document - and rules-intensive functions such as report generation and compliance."
+  },
+  {
+   "id": "D61",
+   "page": 7,
+   "text": "Customer-perceived service quality improved in parallel with AI adoption, evidenced by a sustained rise in CSAT and a substantial reduction in query resolution time over eight quarters."
+  },
+  {
+   "id": "D62",
+   "page": 7,
+   "text": "A strong positive correlation (r ≈ 0.81) exists between individual AI usage intensity and productivity outcomes, suggesting that deeper, more consistent engagement with AI tools — not merely their availability — drives performance gains."
+  },
+  {
+   "id": "D63",
+   "page": 7,
+   "text": "Chatbots/virtual assistants and predictive analytics are the most widely used AI tool categories among surveyed bankers, together accounting for approximately half of reported primary tool usage."
+  },
+  {
+   "id": "D64",
+   "page": 7,
+   "text": "Employee sentiment toward AI is broadly positive, particularly regarding workload reduction and transaction accuracy, but moderate concern persists regarding job -role security, underscoring the need for structured change -management and reskilling support."
+  },
+  {
+   "id": "D65",
+   "page": 7,
+   "text": "5.4 Discussion These results support a general belief, expressed by Davenport and Ronanki (2018), that AI can serve its best when it automates simple tasks and enhances — does not replace — human decision making on more complicated tasks, such as customer relationship management and credit assessment."
+  },
+  {
+   "id": "D66",
+   "page": 7,
+   "text": "The highly correlated relationship between usage intensity and productivity also supports Brynjolfsson, Rock and Syverson (2019) in their argument that productivity gains emerge once organizations and workers have developed complementary skills and workflows to AI technologies, but not necessarily when the technology is simply introduced."
+  },
+  {
+   "id": "D67",
+   "page": 7,
+   "text": "Meanwhile, the high level of moderate job role anxiety among respondents reflects several considerations highlighted in the algorithm -aversion literature (Dietvorst et al., 2015, 2018) and underscores the need for maintaining human decision making and communication of the role of AI along with (not in place of) the human banking workforce."
+  },
+  {
+   "id": "D68",
+   "page": 7,
+   "text": "CONCLUSION This study aimed to investigate how AI adoption affects banker time efficiency and customer satisfaction with bank services through a mixed -methods design involving 214 banking professionals through a structured survey and two years of operational data from three commercial banks."
+  },
+  {
+   "id": "D69",
+   "page": 7,
+   "text": "Using AI with chatbots and virtual assistants, predictive"
+  },
+  {
+   "id": "D70",
+   "page": 8,
+   "text": "Volume 15, Issue 10, 2026, pp. 17-25. www.ijarst.com Pavani et al., Page | 24 analytics, robotic process automation, fraud -detection systems, and AI-assisted CRM, the data suggests significant and statistically relevant productivity and service gains are linked to the use of AI."
+  },
+  {
+   "id": "D71",
+   "page": 8,
+   "text": "The rate of completion of market tasks increased on every of the functions measured, customer satisfaction increased from 71% to 89% and query-resolution time dropped 3/4 during the observation period."
+  },
+  {
+   "id": "D72",
+   "page": 8,
+   "text": "Finally, a positive correlation between individual AI intensity of use and productivity indicates that the fact that employees use AI tools extensively and with appropriate preparation can be one of the success factors of realising productivity gains."
+  },
+  {
+   "id": "D73",
+   "page": 8,
+   "text": "It also concludes that the delivery of benefits of technology in terms of productivity and service -quality improvements is not a byproduct of the technology, but is closely linked to an employee's willingness and confidence in using and making the most out of the technology and the simultaneous redesign of processes."
+  },
+  {
+   "id": "D74",
+   "page": 8,
+   "text": "The moderate employee job-role concern is a sign that banks undertaking AI-driven transformation should complement investing in technology with transparent communication, roles to reskill, and mechanisms for human oversight to ensure employee morale and customer relationships, which continue to be at the core of banking service, are maintained."
+  },
+  {
+   "id": "D75",
+   "page": 8,
+   "text": "Overall, the results indicate a cautiously optimistic conclusion: the successful implementation of AI can do a similar feat while optimizing the banking operation and enriching their customer experience, provided the human aspect of the change is equally mindful and deliberate."
+  }
+ ],
+ "uncovered_units": [
+  "U5"
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "claim_A4_U1",
+   "number": "68%, 48 to 12 hours",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "Productivity and time taken on bank operations improved significantly, with a marked increase in tasks completed and a large drop in query resolution time."
+  },
+  {
+   "claim_id": "claim_A4_U2",
+   "number": "71% to 89%",
+   "unit_id": "U2",
+   "from": "abstract",
+   "statement": "Output quality on bank operations, as measured by customer satisfaction (CSAT), saw a significant improvement."
+  },
+  {
+   "claim_id": "claim_A5_U3",
+   "number": "r ~ 0.81",
+   "unit_id": "U3",
+   "from": "abstract",
+   "statement": "A close positive correlation was found between the intensity of AI use and the productivity composite index on the banker survey."
+  },
+  {
+   "claim_id": "claim_A6_U4/I18",
+   "number": "1.4",
+   "unit_id": "U4",
+   "from": "I18",
+   "statement": "1.4 Research Questions • RQ1: To what extent has AI been adopted across core banking functions, and which AI applications are most prevalent? • RQ2: What is the measurable effect of AI adoption on banker productivity? • RQ3: How has AI adoption influenced customer perceived service quality over time? • RQ4: Is there a statistically significant relationship between AI usage intensity and productivity outcomes? • RQ5: What concerns and support needs do bankers associate with AI adoption?"
+  },
+  {
+   "claim_id": "claim_A6_U4/D58",
+   "number": "3.1",
+   "unit_id": "U4",
+   "from": "D58",
+   "statement": "Interestingly, job -role anxiety and conc erns also yielded one of the lowest (albeit still moderate) mean scores (3.1), suggesting that while the majority of bankers have a positive overall perspective on AI, there is some length of group where job role security and the pace of changes are sources of concern."
+  },
+  {
+   "claim_id": "claim_A6_U4/D58#2",
+   "number": "one",
+   "unit_id": "U4",
+   "from": "D58",
+   "statement": "Interestingly, job -role anxiety and conc erns also yielded one of the lowest (albeit still moderate) mean scores (3.1), suggesting that while the majority of bankers have a positive overall perspective on AI, there is some length of group where job role security and the pace of changes are sources of concern."
+  },
+  {
+   "claim_id": "claim_A6_U1/I18",
+   "number": "1.4",
+   "unit_id": "U1",
+   "from": "I18",
+   "statement": "1.4 Research Questions • RQ1: To what extent has AI been adopted across core banking functions, and which AI applications are most prevalent? • RQ2: What is the measurable effect of AI adoption on banker productivity? • RQ3: How has AI adoption influenced customer perceived service quality over time? • RQ4: Is there a statistically significant relationship between AI usage intensity and productivity outcomes? • RQ5: What concerns and support needs do bankers associate with AI adoption?"
+  },
+  {
+   "claim_id": "claim_A6_U1/D71",
+   "number": "71%",
+   "unit_id": "U1",
+   "from": "D71",
+   "statement": "The rate of completion of market tasks increased on every of the functions measured, customer satisfaction increased from 71% to 89% and query-resolution time dropped 3/4 during the observation period."
+  },
+  {
+   "claim_id": "claim_A6_U1/D71#2",
+   "number": "89%",
+   "unit_id": "U1",
+   "from": "D71",
+   "statement": "The rate of completion of market tasks increased on every of the functions measured, customer satisfaction increased from 71% to 89% and query-resolution time dropped 3/4 during the observation period."
+  },
+  {
+   "claim_id": "claim_A6_U1/D71#3",
+   "number": "3",
+   "unit_id": "U1",
+   "from": "D71",
+   "statement": "The rate of completion of market tasks increased on every of the functions measured, customer satisfaction increased from 71% to 89% and query-resolution time dropped 3/4 during the observation period."
+  },
+  {
+   "claim_id": "claim_A6_U1/D71#4",
+   "number": "4",
+   "unit_id": "U1",
+   "from": "D71",
+   "statement": "The rate of completion of market tasks increased on every of the functions measured, customer satisfaction increased from 71% to 89% and query-resolution time dropped 3/4 during the observation period."
+  },
+  {
+   "claim_id": "claim_A6_U2/I18",
+   "number": "1.4",
+   "unit_id": "U2",
+   "from": "I18",
+   "statement": "1.4 Research Questions • RQ1: To what extent has AI been adopted across core banking functions, and which AI applications are most prevalent? • RQ2: What is the measurable effect of AI adoption on banker productivity? • RQ3: How has AI adoption influenced customer perceived service quality over time? • RQ4: Is there a statistically significant relationship between AI usage intensity and productivity outcomes? • RQ5: What concerns and support needs do bankers associate with AI adoption?"
+  },
+  {
+   "claim_id": "claim_A6_U2/D61",
+   "number": "eight",
+   "unit_id": "U2",
+   "from": "D61",
+   "statement": "Customer-perceived service quality improved in parallel with AI adoption, evidenced by a sustained rise in CSAT and a substantial reduction in query resolution time over eight quarters."
+  },
+  {
+   "claim_id": "claim_A6_U2/D71",
+   "number": "71%",
+   "unit_id": "U2",
+   "from": "D71",
+   "statement": "The rate of completion of market tasks increased on every of the functions measured, customer satisfaction increased from 71% to 89% and query-resolution time dropped 3/4 during the observation period."
+  },
+  {
+   "claim_id": "claim_A6_U2/D71#2",
+   "number": "89%",
+   "unit_id": "U2",
+   "from": "D71",
+   "statement": "The rate of completion of market tasks increased on every of the functions measured, customer satisfaction increased from 71% to 89% and query-resolution time dropped 3/4 during the observation period."
+  },
+  {
+   "claim_id": "claim_A6_U2/D71#3",
+   "number": "3",
+   "unit_id": "U2",
+   "from": "D71",
+   "statement": "The rate of completion of market tasks increased on every of the functions measured, customer satisfaction increased from 71% to 89% and query-resolution time dropped 3/4 during the observation period."
+  },
+  {
+   "claim_id": "claim_A6_U2/D71#4",
+   "number": "4",
+   "unit_id": "U2",
+   "from": "D71",
+   "statement": "The rate of completion of market tasks increased on every of the functions measured, customer satisfaction increased from 71% to 89% and query-resolution time dropped 3/4 during the observation period."
+  },
+  {
+   "claim_id": "d1",
+   "number": "half",
+   "unit_id": "U5",
+   "from": "discussion",
+   "statement": "Chatbots/virtual assistants and predictive analytics are the most widely used AI tool categories among surveyed bankers, together accounting for approximately half of reported primary tool usage."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "claim_A4_U1",
+   "number": "68%, 48 to 12 hours",
+   "estimate_ids": [
+    "E9_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The numbers 48 and 12 correspond to the reference and treatment means for query resolution time, but the string contains multiple distinct values and 68% cannot be derived from the provided estimates.",
+   "unit_id": "U1",
+   "claimed_value": 68.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "claim_A4_U2",
+   "number": "71% to 89%",
+   "estimate_ids": [
+    "E8_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The numbers 71 and 89 represent the reference and treatment means for customer satisfaction respectively, but are presented together as a range.",
+   "unit_id": "U2",
+   "claimed_value": 71.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "claim_A5_U3",
+   "number": "r ~ 0.81",
+   "estimate_ids": [
+    "E10_1"
+   ],
+   "printed_in": null,
+   "formula": "effect_value",
+   "inputs": [
+    {
+     "name": "effect_value",
+     "estimate_id": "E10_1",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The number 0.81 is printed as the correlation coefficient effect value, with 'r ~' acting as surrounding text.",
+   "unit_id": "U3",
+   "claimed_value": 0.81,
+   "verified": true,
+   "computed": 0.81,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "E10_1",
+     "field": "effect_value",
+     "value": 0.81,
+     "source": "Table 3, col Result, row H3: AI usage intensity is positively correlated with productivity",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "claim_id": "claim_A6_U4/I18",
+   "number": "1.4",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 1.4 refers to the section heading '1.4 Research Questions' and does not represent an estimated quantity.",
+   "unit_id": "U4",
+   "claimed_value": 1.4,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "claim_A6_U4/D58",
+   "number": "3.1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 3.1 represents a mean score for job-role anxiety, which is not among the provided estimates.",
+   "unit_id": "U4",
+   "claimed_value": 3.1,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "claim_A6_U4/D58#2",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The word 'one' is part of the phrase 'one of the lowest' and does not represent an estimated quantity.",
+   "unit_id": "U4",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "claim_A6_U1/I18",
+   "number": "1.4",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 1.4 refers to a section heading and does not represent an estimated quantity.",
+   "unit_id": "U1",
+   "claimed_value": 1.4,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "claim_A6_U1/D71",
+   "number": "71%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 71% is the baseline customer satisfaction, which is not among the provided estimates for this specific unit.",
+   "unit_id": "U1",
+   "claimed_value": 71.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "claim_A6_U1/D71#2",
+   "number": "89%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 89% is the treatment customer satisfaction, which is not among the provided estimates for this specific unit.",
+   "unit_id": "U1",
+   "claimed_value": 89.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "claim_A6_U1/D71#3",
+   "number": "3",
+   "estimate_ids": [
+    "E9_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 3 is the numerator of the fraction 3/4, which corresponds to the relative reduction in query resolution time derived from (mean_ref - mean_treat) / mean_ref.",
+   "unit_id": "U1",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "claim_A6_U1/D71#4",
+   "number": "4",
+   "estimate_ids": [
+    "E9_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 4 is the denominator of the fraction 3/4, which corresponds to the relative reduction in query resolution time.",
+   "unit_id": "U1",
+   "claimed_value": 4.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "claim_A6_U2/I18",
+   "number": "1.4",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 1.4 refers to a section heading and does not represent an estimated quantity.",
+   "unit_id": "U2",
+   "claimed_value": 1.4,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "claim_A6_U2/D61",
+   "number": "eight",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The word 'eight' refers to the duration of the observation period in quarters, not an estimated outcome.",
+   "unit_id": "U2",
+   "claimed_value": 8.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "claim_A6_U2/D71",
+   "number": "71%",
+   "estimate_ids": [
+    "E8_1"
+   ],
+   "printed_in": "E8_1.mean_ref",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 71% is printed exactly as the baseline mean for customer satisfaction.",
+   "unit_id": "U2",
+   "claimed_value": 71.0,
+   "verified": true,
+   "computed": 71.0,
+   "cells": [
+    {
+     "name": "mean_ref",
+     "estimate_id": "E8_1",
+     "field": "mean_ref",
+     "value": 71,
+     "source": "Table 3, col Result, row H2: AI adoption significantly improves customer service quality (CSAT)",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "claim_id": "claim_A6_U2/D71#2",
+   "number": "89%",
+   "estimate_ids": [
+    "E8_1"
+   ],
+   "printed_in": "E8_1.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 89% is printed exactly as the treatment mean for customer satisfaction.",
+   "unit_id": "U2",
+   "claimed_value": 89.0,
+   "verified": true,
+   "computed": 89.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "E8_1",
+     "field": "mean_treat",
+     "value": 89,
+     "source": "Table 3, col Result, row H2: AI adoption significantly improves customer service quality (CSAT)",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "claim_id": "claim_A6_U2/D71#3",
+   "number": "3",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 3 is the numerator of the fraction 3/4 representing the drop in query resolution time, which is not among the provided estimates for this unit.",
+   "unit_id": "U2",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "claim_A6_U2/D71#4",
+   "number": "4",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 4 is the denominator of the fraction 3/4 representing the drop in query resolution time, which is not among the provided estimates for this unit.",
+   "unit_id": "U2",
+   "claimed_value": 4.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d1",
+   "number": "half",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The word 'half' represents the approximate combined usage share of chatbots and predictive analytics, which is not provided in the given estimate fields.",
+   "unit_id": "U5",
+   "claimed_value": 0.5,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "claim_A4_U1",
+    "claim_A6_U1"
+   ],
+   "numeric_claims": [
+    "claim_A4_U1"
+   ],
+   "branch": "several claims, one numeric → prefer it → no chain → results lead",
+   "main": [
+    "E1_1",
+    "E2_1",
+    "E3_1",
+    "E4_1",
+    "E5_1",
+    "E6_1",
+    "E7_1",
+    "E9_1"
+   ],
+   "chain": null,
+   "note": "the claimed number was not traced to an estimate of this unit",
+   "aggregate": [
+    "O_prod: Average tasks completed per day — extracted from bank performance dashboards",
+    "O_time: Average Query-Resolution Time — extracted from bank performance dashboards"
+   ]
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "claim_A4_U2",
+    "claim_A6_U2"
+   ],
+   "numeric_claims": [
+    "claim_A4_U2"
+   ],
+   "branch": "several claims, one numeric → prefer it → no chain → results lead",
+   "main": [
+    "E8_1"
+   ],
+   "chain": null,
+   "note": "the claimed number was not traced to an estimate of this unit"
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "claim_A5_U3"
+   ],
+   "numeric_claims": [
+    "claim_A5_U3"
+   ],
+   "branch": "one claim, numeric → derived by formula",
+   "main": [
+    "E10_1"
+   ],
+   "chain": "claim_A5_U3",
+   "note": "",
+   "aggregate": [
+    "O_index: Productivity Index — derived from task-completion self-report and system logging data"
+   ]
+  },
+  {
+   "unit": "U4",
+   "claims": [
+    "claim_A6_U4"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "E11_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U5",
+   "claims": [
+    "d1"
+   ],
+   "numeric_claims": [
+    "d1"
+   ],
+   "branch": "no abstract claim → the discussion's: one claim, numeric → no chain found → results lead",
+   "main": [],
+   "chain": null,
+   "note": "the claimed number was not traced to an estimate of this unit"
+  }
+ ]
+}

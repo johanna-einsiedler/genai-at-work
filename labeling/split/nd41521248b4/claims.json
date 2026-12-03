@@ -1,0 +1,1389 @@
+{
+ "record_id": "nd41521248b4",
+ "title": "The Amplifier Problem: A Constraint-Based Model of Generative-AI Impact on Software Project Delivery, with a Governance Framework for Project Managers",
+ "status": "done",
+ "at": "2026-12-03 16:04",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 24180,
+  "output_tokens": 2279,
+  "thinking_tokens": 15302
+ },
+ "cost": 0.259332,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   7,
+   37
+  ],
+  "text": " Generative-AI coding assistants are sold to project sponsors as schedule accelerators, yet the empirical   record points in different directions. A 2023 controlled experiment reported tasks finished 55.8% faster; a   2025 randomized trial of experienced open-source developers reported tasks taking 19% longer; and the   2024 DORA survey of more than 39,000 professionals associated higher AI adoption with an estimated   1.5% fall in delivery throughput and 7.2% fall in delivery stability. These results measure different things   in different populations, and none of them is a project schedule. This paper asks when a task-level AI   effect becomes a project-level schedule effect. We propose the  Delivery Constraint Model (DCM) ,  which combines Amdahl’s law (coding is only one part of lead time) with a queueing model of code   review (faster coding raises the arrival rate at a fixed-capacity stage). The model gives a closed-form   saturation condition, a break-even map in the space of review utilization and coding speed-up, and a   planning  rule.  A  closed-form  M/G/2  approximation  reproduces  a  discrete-event  simulation  of  64   conditions within 0.31 percentage points on average (maximum 1.68) wherever review is not saturated.   Using published effect sizes as inputs, the same tool yields a project-level change ranging from about   22% faster to about 8% slower, or an unbounded review queue, depending on the coding share of lead   time, baseline review utilization and the size of AI-assisted changes. In the simulation, adding one   reviewer or using a pull-based review gate keeps lead time bounded where the ungoverned system   saturates; the gate costs 2% to 10% of throughput relative to the ungoverned system, and the extra   reviewer raises throughput. We also define the  Perception–Reality Gap (PRG) , a 43-point difference   between forecast and measured effect in the 2025 trial, as a risk indicator, and propose five governance   controls (AADG) and a stepped-wedge validation protocol. Two real-data checks are reported. In 8,576   merged pull requests from 13 open-source repositories (191 AI-attributed), AI-attributed changes took   longer to merge: 93% longer after adjustment for size, commit count, repository and quarter (95% CI   +49% to +150%; randomization p < 0.002), with a positive estimate in each of the six repositories that   have at least eight such changes, a pooled random-effects estimate of +60% (95% CI +23% to +108%),   and no single repository driving the result (leave-one-out range +82% to +99%). Lead time is first commit  to merge, not review wait, and AI use is identified only by disclosed trailers, so this is observational   evidence. Published AIDev statistics (33,596 agentic pull requests) show that agents whose output relies   on human review were merged less often and more slowly than human changes, and that merge rates fell   for  every  agent  in  repositories  with  500  or  more  stars.  The  empirical  evidence  is  observational;   confirmatory tests are left to the protocol in Section 7."
+ },
+ "intro": {
+  "lines": [
+   38,
+   145
+  ],
+  "pages": [
+   1,
+   4
+  ],
+  "how": "heading: 4. Results",
+  "chars": 8511
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Generative-AI coding assistants are sold to project sponsors as schedule accelerators, yet the empirical record points in different directions.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "A 2023 controlled experiment reported tasks finished 55.8% faster; a 2025 randomized trial of experienced open-source developers reported tasks taking 19% longer; and the 2024 DORA survey of more than 39,000 professionals associated higher AI adoption with an estimated 1.5% fall in delivery throughput and 7.2% fall in delivery stability.",
+   "kind": "background",
+   "numbers": [
+    "2023",
+    "55.8%",
+    "2025",
+    "19%",
+    "2024",
+    "39,000",
+    "1.5%",
+    "7.2%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "These results measure different things in different populations, and none of them is a project schedule.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "This paper asks when a task-level AI effect becomes a project-level schedule effect.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "We propose the Delivery Constraint Model (DCM) , which combines Amdahl’s law (coding is only one part of lead time) with a queueing model of code review (faster coding raises the arrival rate at a fixed-capacity stage).",
+   "kind": "method",
+   "numbers": [
+    "one"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "The model gives a closed-form saturation condition, a break-even map in the space of review utilization and coding speed-up, and a planning rule.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I12",
+     "page": 2,
+     "text": "The contributions are: (1) a model that converts published task-level effects into project-level schedule ranges, with a closed-form saturation condition and break-even map (Sections 3 and 4.1–4.3); (2) a simulation and an independent closed-form approximation that agree closely, and a comparison of governance options inside the simulation (Section 4.4); (3) the Perception–Reality Gap indicator (Section 3.3); (4) the AADG governance framework and a planning rule (Section 6); (5) a pre-registrable validation protocol (Section 7); and (6) two real-data checks: 8,576 mined merged pull requests from 13 repositories and published statistics for 33,596 agentic pull requests from the AIDev dataset (Sections 4.5 and 4.6)."
+    },
+    {
+     "id": "I47",
+     "page": 3,
+     "text": "Proposition 1 (saturation condition)."
+    },
+    {
+     "id": "I48",
+     "page": 3,
+     "text": "The review stage is stable if and only if ρ′ < 1, that is, if and only if the coding-time multiplier satisfies m > m_sat = 1 − (1 − ρ₀ s) / q."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The claim is a qualitative description of mathematical derivations (saturation condition, break-even map, planning rule), which are not empirical estimates captured in the record.",
+   "number_checks": [
+    {
+     "number": "1",
+     "value": 1.0,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "3",
+     "value": 3.0,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "4.1",
+     "value": 4.1,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "4.3",
+     "value": 4.3,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "2",
+     "value": 2.0,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "4.4",
+     "value": 4.4,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "3.3",
+     "value": 3.3,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "4",
+     "value": 4.0,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "6",
+     "value": 6.0,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "5",
+     "value": 5.0,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "7",
+     "value": 7.0,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "8,576",
+     "value": 8576.0,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "13",
+     "value": 13.0,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "33,596",
+     "value": 33596.0,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "4.5",
+     "value": 4.5,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "4.6",
+     "value": 4.6,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "1",
+     "value": 1.0,
+     "from": "I47",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "1,",
+     "value": 1.0,
+     "from": "I48",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/18",
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "A closed-form M/G/2 approximation reproduces a discrete-event simulation of 64 conditions within 0.31 percentage points on average (maximum 1.68) wherever review is not saturated.",
+   "kind": "result",
+   "numbers": [
+    "2",
+    "64",
+    "0.31",
+    "1.68"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I12",
+     "page": 2,
+     "text": "The contributions are: (1) a model that converts published task-level effects into project-level schedule ranges, with a closed-form saturation condition and break-even map (Sections 3 and 4.1–4.3); (2) a simulation and an independent closed-form approximation that agree closely, and a comparison of governance options inside the simulation (Section 4.4); (3) the Perception–Reality Gap indicator (Section 3.3); (4) the AADG governance framework and a planning rule (Section 6); (5) a pre-registrable validation protocol (Section 7); and (6) two real-data checks: 8,576 mined merged pull requests from 13 repositories and published statistics for 33,596 agentic pull requests from the AIDev dataset (Sections 4.5 and 4.6)."
+    }
+   ],
+   "intro_has_number": true,
+   "note": "'2' is extracted from the mathematical notation 'M/G/2'",
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record contains simulation results and analytical calculations, but lacks any estimates of the approximation error between them, such as the 0.31 average or 1.68 maximum percentage points.",
+   "number_checks": [
+    {
+     "number": "2",
+     "value": 2.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "64",
+     "value": 64.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "0.31",
+     "value": 0.31,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "1.68",
+     "value": 1.68,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "1",
+     "value": 1.0,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "3",
+     "value": 3.0,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "4.1",
+     "value": 4.1,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "4.3",
+     "value": 4.3,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "2",
+     "value": 2.0,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "4.4",
+     "value": 4.4,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "3.3",
+     "value": 3.3,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "4",
+     "value": 4.0,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "6",
+     "value": 6.0,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "5",
+     "value": 5.0,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "7",
+     "value": 7.0,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "8,576",
+     "value": 8576.0,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "13",
+     "value": 13.0,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "33,596",
+     "value": 33596.0,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "4.5",
+     "value": 4.5,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "4.6",
+     "value": 4.6,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/20",
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "Using published effect sizes as inputs, the same tool yields a project-level change ranging from about 22% faster to about 8% slower, or an unbounded review queue, depending on the coding share of lead time, baseline review utilization and the size of AI-assisted changes.",
+   "kind": "result",
+   "numbers": [
+    "22%",
+    "8%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "Est_T4_Peng_40",
+    "Est_T4_METR_40"
+   ],
+   "coverage": "partial",
+   "why": "The record includes analytical estimates of a 22.3% decrease and a 7.6% increase in lead time, which align with 'about 22%' and 'about 8%', and notes scenarios where the queue is unbounded, but the exact rounded numbers 22 and 8 are not printed in the corresponding estimates.",
+   "number_checks": [
+    {
+     "number": "22%",
+     "value": 22.0,
+     "from": "abstract",
+     "found": "rounded",
+     "in": "Est_T4_Peng_40",
+     "field": "effect_reported"
+    },
+    {
+     "number": "8%",
+     "value": 8.0,
+     "from": "abstract",
+     "found": "rounded",
+     "in": "Est_T4_METR_40",
+     "field": "effect_reported"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "2/2",
+   "flag": "every stated number printed, but not called exact"
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "In the simulation, adding one reviewer or using a pull-based review gate keeps lead time bounded where the ungoverned system saturates; the gate costs 2% to 10% of throughput relative to the ungoverned system, and the extra reviewer raises throughput.",
+   "kind": "result",
+   "numbers": [
+    "one",
+    "2%",
+    "10%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "Est_T1_METR_T1",
+    "Est_T1_METR_T2",
+    "Est_T1_METR_T3",
+    "Est_T1_METR_T4",
+    "Est_T1_METR_T5",
+    "Est_T1_METR_T6"
+   ],
+   "coverage": "partial",
+   "why": "The record includes simulation throughput changes for the ungoverned, pull gate, and extra reviewer conditions (-8%, -10%, -13%, -7%), which show the gate reducing throughput and the reviewer increasing it relative to ungoverned, but the exact relative costs of 2% and 10% are computed differences not printed as estimates in the record.",
+   "number_checks": [
+    {
+     "number": "one",
+     "value": 1.0,
+     "from": "abstract",
+     "found": "rounded",
+     "in": "Est_T1_METR_T1",
+     "field": "mean_ref"
+    },
+    {
+     "number": "2%",
+     "value": 2.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "10%",
+     "value": 10.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "Est_T1_METR_T2",
+     "field": "effect_reported"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "2/3",
+   "flag": null
+  },
+  {
+   "id": "A10",
+   "page": 1,
+   "text": "We also define the Perception–Reality Gap (PRG) , a 43-point difference between forecast and measured effect in the 2025 trial, as a risk indicator, and propose five governance controls (AADG) and a stepped-wedge validation protocol.",
+   "kind": "method",
+   "numbers": [
+    "43-point",
+    "2025",
+    "five"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A11",
+   "page": 1,
+   "text": "Two real-data checks are reported.",
+   "kind": "method",
+   "numbers": [
+    "Two"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A12",
+   "page": 1,
+   "text": "In 8,576 merged pull requests from 13 open-source repositories (191 AI-attributed), AI-attributed changes took longer to merge: 93% longer after adjustment for size, commit count, repository and quarter (95% CI +49% to +150%; randomization p < 0.002), with a positive estimate in each of the six repositories that have at least eight such changes, a pooled random-effects estimate of +60% (95% CI +23% to +108%), and no single repository driving the result (leave-one-out range +82% to +99%).",
+   "kind": "result",
+   "numbers": [
+    "8,576",
+    "13",
+    "191",
+    "93%",
+    "95%",
+    "+49%",
+    "+150%",
+    "0.002",
+    "six",
+    "eight",
+    "+60%",
+    "95%",
+    "+23%",
+    "+108%",
+    "one",
+    "+82%",
+    "+99%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "Introduction only states the sample size in I12 without the actual findings.",
+   "estimate_ids": [
+    "est_T2_Lead_Full_tbl6",
+    "est_T2_Lead_Full_adj_q",
+    "est_T2_Lead_Full_rand1",
+    "est_T2_Lead_six_meta",
+    "est_T2_Lead_Full_loo_moby",
+    "est_T2_Lead_Full_loo_rails",
+    "est_T2_Lead_rails_tbl7",
+    "est_T2_Lead_PrestaShop_tbl7",
+    "est_T2_Lead_moby_tbl7",
+    "est_T2_Lead_vscode_tbl7",
+    "est_T2_Lead_symfony_tbl7",
+    "est_T2_Lead_opencv_tbl7",
+    "est_T2_Lead_opencv_tbl6"
+   ],
+   "coverage": "exact",
+   "why": "The stated quantities are exactly printed in the main adjusted model (+93%, CI 49 to 150), randomization test (p < 0.002), meta-analysis (+60%, CI 23 to 108), leave-one-out bounds (+82%, +99%), and individual repository regressions which show positive effects for the six repositories with at least 8 AI-attributed changes.",
+   "number_checks": [
+    {
+     "number": "8,576",
+     "value": 8576.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "13",
+     "value": 13.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_T2_Lead_six_meta",
+     "field": "text_quote"
+    },
+    {
+     "number": "191",
+     "value": 191.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_T2_Lead_Full_tbl6",
+     "field": "n_treat"
+    },
+    {
+     "number": "93%",
+     "value": 93.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_T2_Lead_Full_adj_q",
+     "field": "effect_reported"
+    },
+    {
+     "number": "95%",
+     "value": 95.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_T2_Lead_Full_adj_q",
+     "field": "text_quote"
+    },
+    {
+     "number": "49%",
+     "value": 49.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_T2_Lead_Full_adj_q",
+     "field": "ci_low"
+    },
+    {
+     "number": "150%",
+     "value": 150.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_T2_Lead_Full_adj_q",
+     "field": "ci_high"
+    },
+    {
+     "number": "0.002",
+     "value": 0.002,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_T2_Lead_Full_adj_q",
+     "field": "text_quote"
+    },
+    {
+     "number": "six",
+     "value": 6.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_T2_Lead_six_meta",
+     "field": "quote"
+    },
+    {
+     "number": "eight",
+     "value": 8.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_T2_Lead_PrestaShop_tbl7",
+     "field": "ci_low"
+    },
+    {
+     "number": "60%",
+     "value": 60.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_T2_Lead_six_meta",
+     "field": "effect_reported"
+    },
+    {
+     "number": "23%",
+     "value": 23.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_T2_Lead_six_meta",
+     "field": "ci_low"
+    },
+    {
+     "number": "108%",
+     "value": 108.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_T2_Lead_six_meta",
+     "field": "ci_high"
+    },
+    {
+     "number": "one",
+     "value": 1.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_T2_Lead_Full_loo_moby",
+     "field": "quote"
+    },
+    {
+     "number": "82%",
+     "value": 82.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_T2_Lead_Full_loo_moby",
+     "field": "effect_reported"
+    },
+    {
+     "number": "99%",
+     "value": 99.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_T2_Lead_Full_loo_moby",
+     "field": "text_quote"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "15/16",
+   "flag": null
+  },
+  {
+   "id": "A13",
+   "page": 1,
+   "text": "Lead time is first commit to merge, not review wait, and AI use is identified only by disclosed trailers, so this is observational evidence.",
+   "kind": "method",
+   "numbers": [
+    "first"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A14",
+   "page": 1,
+   "text": "Published AIDev statistics (33,596 agentic pull requests) show that agents whose output relies on human review were merged less often and more slowly than human changes, and that merge rates fell for every agent in repositories with 500 or more stars.",
+   "kind": "result",
+   "numbers": [
+    "33,596",
+    "500"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "Introduction mentions the 33,596 pull requests in I12 but does not restate the finding.",
+   "estimate_ids": [
+    "est_T3_Codex_Merged_tbl8",
+    "est_T3_Cursor_Merged_tbl8",
+    "est_T3_Claude_Merged_tbl8",
+    "est_T3_Devin_Merged_tbl8",
+    "est_T3_Copilot_Merged_tbl8",
+    "est_T3_Codex_Accept_tbl8",
+    "est_T3_Cursor_Accept_tbl8",
+    "est_T3_Claude_Accept_tbl8",
+    "est_T3_Devin_Accept_tbl8",
+    "est_T3_Copilot_Accept_tbl8",
+    "EST_E_T3_Codex_Delta_Main",
+    "EST_E_T3_Cursor_Delta_Main",
+    "EST_E_T3_Claude_Delta_Main",
+    "EST_E_T3_Devin_Delta_Main",
+    "EST_E_T3_Copilot_Delta_Main",
+    "EST_E_T3_Codex_Merged_500plus_Main",
+    "Est_T3_Claude_Merged_500plus"
+   ],
+   "coverage": "partial",
+   "why": "The record shows that some agents (e.g., Copilot) were merged less often and more slowly, and includes merge rates for 500+ star repositories for Codex and Claude, but it lacks 500+ star estimates for other agents to support 'every agent', and shows faster accept times for several agents rather than slower.",
+   "number_checks": [
+    {
+     "number": "33,596",
+     "value": 33596.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "500",
+     "value": 500.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "EST_E_T3_Codex_Merged_500plus_Main",
+     "field": "quote"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "1/2",
+   "flag": null
+  },
+  {
+   "id": "A15",
+   "page": 1,
+   "text": "The empirical evidence is observational; confirmatory tests are left to the protocol in Section 7.",
+   "kind": "implication",
+   "numbers": [
+    "7"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "Keywords: generative AI; software project management; schedule performance; Amdahl’s law; theory of constraints; queueing; code review; DORA metrics; governance 1."
+  },
+  {
+   "id": "I2",
+   "page": 1,
+   "text": "Introduction Project managers now receive AI-adoption mandates before they receive evidence."
+  },
+  {
+   "id": "I3",
+   "page": 1,
+   "text": "The business case is usually a single headline number, such as “developers are 55% faster”, transplanted from a benchmark task into a project plan."
+  },
+  {
+   "id": "I4",
+   "page": 1,
+   "text": "This is a category error."
+  },
+  {
+   "id": "I5",
+   "page": 1,
+   "text": "A project schedule is not the sum of coding minutes; it is 1"
+  },
+  {
+   "id": "I6",
+   "page": 2,
+   "text": "the output of a flow system containing requirements clarification, design, implementation, review, integration, testing, release and operation (Reinertsen, 2009)."
+  },
+  {
+   "id": "I7",
+   "page": 2,
+   "text": "Brooks (1975) made the earlier point that effort and calendar time are not interchangeable."
+  },
+  {
+   "id": "I8",
+   "page": 2,
+   "text": "Accelerating one stage of a serial system changes the system only to the extent that the stage is the binding constraint (Goldratt & Cox, 1984)."
+  },
+  {
+   "id": "I9",
+   "page": 2,
+   "text": "The research questions are therefore not “does AI make developers faster?” but:  RQ1."
+  },
+  {
+   "id": "I10",
+   "page": 2,
+   "text": "Under what structural conditions does a task-level AI effect translate into a project-level schedule effect?  RQ2."
+  },
+  {
+   "id": "I11",
+   "page": 2,
+   "text": "Which project-management controls keep a positive task-level effect from being absorbed, or reversed, downstream?"
+  },
+  {
+   "id": "I12",
+   "page": 2,
+   "text": "The contributions are: (1) a model that converts published task-level effects into project-level schedule ranges, with a closed-form saturation condition and break-even map (Sections 3 and 4.1–4.3); (2) a simulation and an independent closed-form approximation that agree closely, and a comparison of governance options inside the simulation (Section 4.4); (3) the Perception–Reality Gap indicator (Section 3.3); (4) the AADG governance framework and a planning rule (Section 6); (5) a pre-registrable validation protocol (Section 7); and (6) two real-data checks: 8,576 mined merged pull requests from 13 repositories and published statistics for 33,596 agentic pull requests from the AIDev dataset (Sections 4.5 and 4.6)."
+  },
+  {
+   "id": "I13",
+   "page": 2,
+   "text": "The paper does not claim to resolve the disagreement among the anchoring studies."
+  },
+  {
+   "id": "I14",
+   "page": 2,
+   "text": "Those studies differ in population, task and tooling, and the model takes each study’s effect as an input."
+  },
+  {
+   "id": "I15",
+   "page": 2,
+   "text": "What the model adds is a way to see what each input implies for a project schedule, and which downstream conditions decide whether a task-level gain survives."
+  },
+  {
+   "id": "I16",
+   "page": 2,
+   "text": "Evidence Base Four sources anchor the analysis."
+  },
+  {
+   "id": "I17",
+   "page": 2,
+   "text": "They differ in design, population, task and tooling."
+  },
+  {
+   "id": "I18",
+   "page": 2,
+   "text": "Peng et al. (2023) ran a controlled experiment in which recruited developers implemented an HTTP server in JavaScript as quickly as possible."
+  },
+  {
+   "id": "I19",
+   "page": 2,
+   "text": "The group with GitHub Copilot finished 55.8% faster (95% CI 21–89%)."
+  },
+  {
+   "id": "I20",
+   "page": 2,
+   "text": "The task was greenfield, self-contained and short."
+  },
+  {
+   "id": "I21",
+   "page": 2,
+   "text": "Becker et al. (METR, 2025) ran a randomized controlled trial with 16 experienced open-source developers working on 246 real issues in their own mature repositories (over one million lines of code; on average five years of prior experience on the project)."
+  },
+  {
+   "id": "I22",
+   "page": 2,
+   "text": "Issues were randomly assigned to AI-allowed or AI-disallowed conditions."
+  },
+  {
+   "id": "I23",
+   "page": 2,
+   "text": "Developers forecast a 24% speed-up beforehand and estimated a 20% speed-up afterwards, yet AI-allowed issues took 19% longer."
+  },
+  {
+   "id": "I24",
+   "page": 2,
+   "text": "The authors list implicit repository context, review standards and prompting overhead among contributing factors, and caution that the result does not imply AI never helps, particularly for less experienced developers or unfamiliar codebases."
+  },
+  {
+   "id": "I25",
+   "page": 2,
+   "text": "Paradis et al. (Google, 2024) ran a randomized trial with 96 engineers on an enterprise-grade task and estimated a time reduction of about 21% with a large confidence interval (ICSE 2025, SEIP track)."
+  },
+  {
+   "id": "I26",
+   "page": 2,
+   "text": "DORA (Google Cloud, 2024) surveyed more than 39,000 professionals, building on the deliveryperformance metrics of Forsgren, Humble and Kim (2018)."
+  },
+  {
+   "id": "I27",
+   "page": 2,
+   "text": "Modeling associated a 25% increase in AI adoption with an estimated 1.5% decrease in delivery throughput and 7.2% decrease in delivery stability, alongside individual-level gains in perceived productivity."
+  },
+  {
+   "id": "I28",
+   "page": 2,
+   "text": "The 2025 edition (about 5,000 respondents), retitled State of AI-assisted Software Development , reports that AI adoption is now positively associated with throughput but still with higher delivery instability, and itself describes AI as an amplifier of an organization’s existing strengths and weaknesses."
+  },
+  {
+   "id": "I29",
+   "page": 2,
+   "text": "This paper therefore treats throughput as contextdependent and instability as the more persistent risk."
+  },
+  {
+   "id": "I30",
+   "page": 2,
+   "text": "The 2025 characterization rests on the report’s 2"
+  },
+  {
+   "id": "I31",
+   "page": 3,
+   "text": "published headline findings and secondary summaries, because the full report sits behind a registration form."
+  },
+  {
+   "id": "I32",
+   "page": 3,
+   "text": "Summary of anchoring evidence Source Design Population / task Headline effect Peng et al. (2023) Controlled experiment Recruited developers; greenfield HTTP server 55.8% faster Paradis et al. (2024) Randomized trial, n = 96 Google engineers; enterprise task ≈ 21% faster (wide CI) Becker et al. (2025) RCT, 16 developers, 246 issues Experts, mature own repositories 19% slower DORA (2024) Survey, n > 39,000 Global practitioners Throughput −1.5%, stability −7.2% per +25% adoption 3."
+  },
+  {
+   "id": "I33",
+   "page": 3,
+   "text": "Model This is an analytical synthesis plus a computational experiment (Section 4.4) and two real-data analyses (Sections 4.5 and 4.6); it is not a controlled field experiment."
+  },
+  {
+   "id": "I34",
+   "page": 3,
+   "text": "Effect sizes from Table 1 are used as inputs."
+  },
+  {
+   "id": "I35",
+   "page": 3,
+   "text": "The structural parameters (coding share, review utilization, review-size multiplier) are scenario assumptions, because no published dataset measures them across contexts."
+  },
+  {
+   "id": "I36",
+   "page": 3,
+   "text": "They should be replaced by organization-specific measurements (Section 7)."
+  },
+  {
+   "id": "I37",
+   "page": 3,
+   "text": "3.1 Part A: Amdahl-type schedule model Let p be the share of end-to-end lead time spent in the AI-affected activity (code authoring), and m the time multiplier on that activity ( m = 0.442 for a 55.8% reduction; m = 1.19 for a 19% increase)."
+  },
+  {
+   "id": "I38",
+   "page": 3,
+   "text": "Holding all else constant, the relative lead time is T′ / T = (1 − p) + p · m."
+  },
+  {
+   "id": "I39",
+   "page": 3,
+   "text": "This is Amdahl’s (1967) argument applied to delivery lead time."
+  },
+  {
+   "id": "I40",
+   "page": 3,
+   "text": "It is deliberately optimistic about downstream stages, which Part B relaxes."
+  },
+  {
+   "id": "I41",
+   "page": 3,
+   "text": "3.2 Part B: Review-saturation model Model review as a stage with c reviewers."
+  },
+  {
+   "id": "I42",
+   "page": 3,
+   "text": "Let one developer’s individual cycle (coding C plus other individual work D) be followed by submission for review, a review whose mean duration is s·S, where s ≥ 1 is a multiplier for the larger changes AI assistance tends to produce, and a post-merge stage of length T. With N developers and no blocking, submissions arrive at rate λ = N / (C·m + D), so reviewer utilization is ρ′ = ρ₀ · s · (C + D) / (C·m + D) = ρ₀ · s / (1 − q (1 − m)), where ρ₀ is baseline utilization and q = C/(C+D) is coding’s share of an individual cycle."
+  },
+  {
+   "id": "I43",
+   "page": 3,
+   "text": "(This differs from p in Part A, which is coding’s share of the whole lead time, including waits and post-merge stages.)"
+  },
+  {
+   "id": "I44",
+   "page": 3,
+   "text": "Mean waiting time follows the Erlang-C result for c servers, corrected for arrival variability with the Allen–Cunneen factor ( cₐ² + 1)/2, where cₐ² is the squared coefficient of variation of an individual cycle (Allen, 1978; Kingman, 1961)."
+  },
+  {
+   "id": "I45",
+   "page": 3,
+   "text": "For a single server this reduces to waiting time proportional to ρ/(1 − ρ)."
+  },
+  {
+   "id": "I46",
+   "page": 3,
+   "text": "Little’s (1961) law, L = λW, links waiting to work in progress: queue growth is nonlinear as ρ′ approaches 1, and the queue, not the typing, becomes the schedule."
+  },
+  {
+   "id": "I47",
+   "page": 3,
+   "text": "Proposition 1 (saturation condition)."
+  },
+  {
+   "id": "I48",
+   "page": 3,
+   "text": "The review stage is stable if and only if ρ′ < 1, that is, if and only if the coding-time multiplier satisfies m > m_sat = 1 − (1 − ρ₀ s) / q."
+  },
+  {
+   "id": "I49",
+   "page": 4,
+   "text": "A tool that cuts coding time by more than (1 − ρ₀s)/q saturates review, whatever its task-level merit."
+  },
+  {
+   "id": "I50",
+   "page": 4,
+   "text": "With q = 3/7, a team at ρ₀ = 0.7 whose AI-assisted changes are 20% larger (s = 1.2) saturates when coding time falls by more than 37%; at ρ₀ = 0.8 and s = 1.2 the threshold is only 9%."
+  },
+  {
+   "id": "I51",
+   "page": 4,
+   "text": "The proposition follows directly from the arrival and service definitions; it is stated because it converts “review might become a bottleneck” into a number a planner can compute from two measurements."
+  },
+  {
+   "id": "I52",
+   "page": 4,
+   "text": "3.3 Perception–Reality Gap Define PRG = forecast effect − measured effect, in percentage points of task time."
+  },
+  {
+   "id": "I53",
+   "page": 4,
+   "text": "In Becker et al., the forecast was a 24% reduction (−24) and the measurement a 19% increase (+19), so PRG = 43 points."
+  },
+  {
+   "id": "I54",
+   "page": 4,
+   "text": "PRG is proposed as a leading indicator: where teams cannot measure their own effect, forecasts and status reports inherit the bias."
+  },
+  {
+   "id": "I55",
+   "page": 4,
+   "text": "It rests on one small trial and is offered as a hypothesis to test (H4, Section 7), not as an established regularity."
+  }
+ ],
+ "estimates_claimed": {
+  "Est_T4_Peng_40": [
+   "A8"
+  ],
+  "Est_T4_METR_40": [
+   "A8"
+  ],
+  "Est_T1_METR_T1": [
+   "A9"
+  ],
+  "Est_T1_METR_T2": [
+   "A9"
+  ],
+  "Est_T1_METR_T3": [
+   "A9"
+  ],
+  "Est_T1_METR_T4": [
+   "A9"
+  ],
+  "Est_T1_METR_T5": [
+   "A9"
+  ],
+  "Est_T1_METR_T6": [
+   "A9"
+  ],
+  "est_T2_Lead_Full_tbl6": [
+   "A12"
+  ],
+  "est_T2_Lead_Full_adj_q": [
+   "A12"
+  ],
+  "est_T2_Lead_Full_rand1": [
+   "A12"
+  ],
+  "est_T2_Lead_six_meta": [
+   "A12"
+  ],
+  "est_T2_Lead_Full_loo_moby": [
+   "A12"
+  ],
+  "est_T2_Lead_Full_loo_rails": [
+   "A12"
+  ],
+  "est_T2_Lead_rails_tbl7": [
+   "A12"
+  ],
+  "est_T2_Lead_PrestaShop_tbl7": [
+   "A12"
+  ],
+  "est_T2_Lead_moby_tbl7": [
+   "A12"
+  ],
+  "est_T2_Lead_vscode_tbl7": [
+   "A12"
+  ],
+  "est_T2_Lead_symfony_tbl7": [
+   "A12"
+  ],
+  "est_T2_Lead_opencv_tbl7": [
+   "A12"
+  ],
+  "est_T2_Lead_opencv_tbl6": [
+   "A12"
+  ],
+  "est_T3_Codex_Merged_tbl8": [
+   "A14"
+  ],
+  "est_T3_Cursor_Merged_tbl8": [
+   "A14"
+  ],
+  "est_T3_Claude_Merged_tbl8": [
+   "A14"
+  ],
+  "est_T3_Devin_Merged_tbl8": [
+   "A14"
+  ],
+  "est_T3_Copilot_Merged_tbl8": [
+   "A14"
+  ],
+  "est_T3_Codex_Accept_tbl8": [
+   "A14"
+  ],
+  "est_T3_Cursor_Accept_tbl8": [
+   "A14"
+  ],
+  "est_T3_Claude_Accept_tbl8": [
+   "A14"
+  ],
+  "est_T3_Devin_Accept_tbl8": [
+   "A14"
+  ],
+  "est_T3_Copilot_Accept_tbl8": [
+   "A14"
+  ],
+  "EST_E_T3_Codex_Delta_Main": [
+   "A14"
+  ],
+  "EST_E_T3_Cursor_Delta_Main": [
+   "A14"
+  ],
+  "EST_E_T3_Claude_Delta_Main": [
+   "A14"
+  ],
+  "EST_E_T3_Devin_Delta_Main": [
+   "A14"
+  ],
+  "EST_E_T3_Copilot_Delta_Main": [
+   "A14"
+  ],
+  "EST_E_T3_Codex_Merged_500plus_Main": [
+   "A14"
+  ],
+  "Est_T3_Claude_Merged_500plus": [
+   "A14"
+  ]
+ },
+ "main_unclaimed": [
+  "est_T2_Size_Full_adj",
+  "est_T2_Size_rails_tbl6",
+  "est_T2_Size_PrestaShop_tbl6",
+  "est_T2_Size_moby_tbl6",
+  "est_T2_Size_vscode_tbl6",
+  "est_T2_Size_symfony_tbl6",
+  "est_T2_Size_opencv_tbl6",
+  "est_T2_Lead_containerd_tbl6",
+  "est_T2_Size_containerd_tbl6",
+  "est_T2_Lead_doctrine_tbl6",
+  "est_T2_Size_doctrine_tbl6",
+  "est_T2_Lead_laravel_tbl6",
+  "est_T2_Size_laravel_tbl6",
+  "est_T2_Lead_90days_tbl7",
+  "est_T3_Codex_Reject_tbl8",
+  "est_T3_Cursor_Reject_tbl8",
+  "est_T3_Claude_Reject_tbl8",
+  "est_T3_Devin_Reject_tbl8",
+  "est_T3_Copilot_Reject_tbl8",
+  "est_T3_Codex_Unmerged_tbl8",
+  "est_T3_Cursor_Unmerged_tbl8",
+  "est_T3_Claude_Unmerged_tbl8",
+  "EST_E_T3_Devin_Unmerged_Main",
+  "EST_E_T3_Copilot_Unmerged_Main",
+  "EST_E_T3_Codex_NoExplicitReview_Main",
+  "EST_E_T3_Claude_NoExplicitReview_Main",
+  "EST_E_T3_Devin_NoExplicitReview_Main",
+  "EST_E_T3_Cursor_NoExplicitReview_Main",
+  "EST_E_T3_Copilot_NoExplicitReview_Main",
+  "EST_E_T3_AllAgents_NoExplicitReview_Main",
+  "EST_E_T3_Codex_AnyHumanReview_Main",
+  "EST_E_T3_Claude_AnyHumanReview_Main",
+  "EST_E_T3_Devin_AnyHumanReview_Main",
+  "EST_E_T3_Cursor_AnyHumanReview_Main",
+  "EST_E_T3_Copilot_AnyHumanReview_Main",
+  "EST_E_T3_AllAgents_AnyHumanReview_Main",
+  "EST_E_T3_Codex_HumanOnly_Main",
+  "EST_E_T3_Claude_HumanOnly_Main",
+  "EST_E_T3_Devin_HumanOnly_Main",
+  "EST_E_T3_Cursor_HumanOnly_Main",
+  "EST_E_T3_Copilot_HumanOnly_Main",
+  "EST_E_T3_AllAgents_HumanOnly_Main",
+  "EST_E_T3_Codex_BotOnly_Main",
+  "EST_E_T3_Claude_BotOnly_Main",
+  "EST_E_T3_Devin_BotOnly_Main",
+  "EST_E_T3_Cursor_BotOnly_Main",
+  "EST_E_T3_Copilot_BotOnly_Main",
+  "EST_E_T3_AllAgents_BotOnly_Main",
+  "EST_E_T3_Codex_HumanAndBot_Main",
+  "EST_E_T3_Claude_HumanAndBot_Main",
+  "EST_E_T3_Devin_HumanAndBot_Main",
+  "EST_E_T3_Cursor_HumanAndBot_Main",
+  "EST_E_T3_Copilot_HumanAndBot_Main",
+  "EST_E_T3_AllAgents_HumanAndBot_Main",
+  "EST_E_T3_Codex_Merged_100to500_Main",
+  "EST_E_T3_Claude_Merged_100to500_Main",
+  "Est_T3_Codex_Accept_100to500",
+  "Est_T3_Codex_Accept_500plus",
+  "Est_T1_METR_L1",
+  "Est_T1_METR_L2",
+  "Est_T1_METR_L3",
+  "Est_T1_METR_L4",
+  "Est_T1_METR_L5",
+  "Est_T1_METR_L6_T4",
+  "Est_T1_METR_L7",
+  "Est_T1_METR_L8_T4",
+  "Est_T1_METR_L9",
+  "Est_T1_METR_L10",
+  "Est_T1_METR_L11",
+  "Est_T1_METR_L12",
+  "Est_T4_METR_20",
+  "Est_T4_METR_30",
+  "Est_T4_Google_20",
+  "Est_T4_Google_30",
+  "Est_T4_Google_40",
+  "Est_T4_Peng_20",
+  "Est_T4_Peng_30",
+  "Est_T4_Vol25_WF",
+  "Est_T4_Vol25_WC",
+  "Est_T4_Vol50_WF",
+  "Est_T4_Vol50_WC"
+ ],
+ "counts": {
+  "sentences": 15,
+  "results": 6,
+  "with_number": 5,
+  "without_number": 1,
+  "intro_gives_number": 1,
+  "restated": 2,
+  "exact": 1,
+  "consistent": 0,
+  "partial": 3,
+  "none": 2,
+  "numbers_stated": 61,
+  "numbers_found": 20
+ }
+}

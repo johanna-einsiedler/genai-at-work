@@ -931,6 +931,15 @@ def write_import_file(out_dir, rid, obj, spec=None, PS=None):
     src = PDF / f"{rid}.pdf"
     if src.exists():
         shutil.copyfile(src, Path(out_dir) / f"{rid}.pdf")
+    elif rid.startswith("nd"):
+        # a paper of the widened search: its PDF lies under pdf/no_design/, or on the external drive (hand downloads). The import
+        # folder gets a link, not a copy: the internal disk had under 1 GB free on 3 Dec 2026, and the engine only reads the file.
+        from ..screening.doc_audit import pdf_of
+        src, dst = pdf_of(rid, "wide"), Path(out_dir) / f"{rid}.pdf"
+        if src.exists():
+            if dst.is_symlink() or dst.exists():
+                dst.unlink()
+            dst.symlink_to(src)
     return n
 
 

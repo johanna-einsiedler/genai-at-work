@@ -1,0 +1,1108 @@
+{
+ "record_id": "nde8bc2c14cd",
+ "title": "LLM-Augmented Ticket Aggregation for Low-cost Mobile OS Defect Resolution",
+ "status": "done",
+ "at": "2026-12-03 16:04",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 15042,
+  "output_tokens": 695,
+  "thinking_tokens": 4008
+ },
+ "cost": 0.08652,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   39,
+   63
+  ],
+  "text": " Mobile OS often exhibit defects due to their complexity and frequent updates, adversely affecting user experience. To resolve these defects, OS providers enlist beta users to test the OS. During testing, any defects encountered are recorded in tickets and reported back to the providers. However, the sheer volume of these tickets significantly challenges the efficiency of the ticket handling system, especially during the triage phase, where engineers assign tickets to appropriate development teams for resolution. Enhancing triage efficiency is possible by aggregating duplicate tickets related to the same defect, allowing simultaneous assignment of multiple tickets. Nonetheless, current ticket aggregation methods demand substantial labeled data for training, imposing a labor cost that hinders their practical implementation in production environments. To reduce this labor cost, we propose TixFusion, an LLM-augmented ticket aggregation framework. TixFusion employs unsupervised clustering to aggregate tickets, minimizing the need for labeled data, and integrates an LLM to extract discriminative information from tickets, improving aggregation accuracy. Extensive experiments using a dataset collected from the production environment of a top-tier global mobile OS provider Huawei demonstrate that TixFusion outperforms existing methods while maintaining a low labor cost. Additionally, TixFusion has been deployed in Huawei for over three months, processing more than 200,000 tickets, and has increased the processing speed of triage engineers by 3.78 times."
+ },
+ "intro": {
+  "lines": [
+   64,
+   540
+  ],
+  "pages": [
+   1,
+   5
+  ],
+  "how": "cap",
+  "chars": 30057
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Mobile OS often exhibit defects due to their complexity and frequent updates, adversely affecting user experience.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "To resolve these defects, OS providers enlist beta users to test the OS.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "During testing, any defects encountered are recorded in tickets and reported back to the providers.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "However, the sheer volume of these tickets significantly challenges the efficiency of the ticket handling system, especially during the triage phase, where engineers assign tickets to appropriate development teams for resolution.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "Enhancing triage efficiency is possible by aggregating duplicate tickets related to the same defect, allowing simultaneous assignment of multiple tickets.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "Nonetheless, current ticket aggregation methods demand substantial labeled data for training, imposing a labor cost that hinders their practical implementation in production environments.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "To reduce this labor cost, we propose TixFusion, an LLM-augmented ticket aggregation framework.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "TixFusion employs unsupervised clustering to aggregate tickets, minimizing the need for labeled data, and integrates an LLM to extract discriminative information from tickets, improving aggregation accuracy.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "Extensive experiments using a dataset collected from the production environment of a top-tier global mobile OS provider Huawei demonstrate that TixFusion outperforms existing methods while maintaining a low labor cost.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I46",
+     "page": 2,
+     "text": "The 𝐹1-score of TixFusion demonstrates a significant improvement of 0.44 compared to baseline methods."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "E12_1",
+    "E15_1",
+    "E18_1",
+    "E21_1",
+    "E55_1"
+   ],
+   "coverage": "partial",
+   "why": "The record shows that TixFusion achieves higher F1-scores than the baseline methods and reduces labor time consumption, but does not print the exact computed F1-score improvement of 0.44 stated in the introduction.",
+   "number_checks": [
+    {
+     "number": "1",
+     "value": 1.0,
+     "from": "I46",
+     "found": "exact",
+     "in": "E12_1",
+     "field": "text_quote"
+    },
+    {
+     "number": "0.44",
+     "value": 0.44,
+     "from": "I46",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "1/2",
+   "flag": null
+  },
+  {
+   "id": "A10",
+   "page": 1,
+   "text": "Additionally, TixFusion has been deployed in Huawei for over three months, processing more than 200,000 tickets, and has increased the processing speed of triage engineers by 3.78 times.",
+   "kind": "result",
+   "numbers": [
+    "3.78 times"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I47",
+     "page": 2,
+     "text": "Furthermore, TixFusion has been deployed in Huawei for over three months, processing more than 200,000 tickets, and improving the processing speed of triage engineers by 3.78 times."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "E56_1"
+   ],
+   "coverage": "exact",
+   "why": "The stated increase of 3.78 times in processing speed is exactly matched by the reported effect in E56_1.",
+   "number_checks": [
+    {
+     "number": "3.78",
+     "value": 3.78,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E56_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "200,000",
+     "value": 200000.0,
+     "from": "I47",
+     "found": "exact",
+     "in": "E56_1",
+     "field": "quote"
+    },
+    {
+     "number": "3.78",
+     "value": 3.78,
+     "from": "I47",
+     "found": "exact",
+     "in": "E56_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "three",
+     "value": 3.0,
+     "from": "I47",
+     "found": "exact",
+     "in": "E56_1",
+     "field": "quote"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "4/4",
+   "flag": null
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "∗Shenglin Zhang is the corresponding author."
+  },
+  {
+   "id": "I2",
+   "page": 1,
+   "text": "Email: zhangsl@nankai.edu.cn."
+  },
+  {
+   "id": "I3",
+   "page": 1,
+   "text": "HL-IT, TKL-SEHCI, and BNRist are short for Haihe Laboratory of Information Technology Application Innovation, Tianjin Key Laboratory of Software Experience and Human Computer Interaction, and Beijing National Research Center for Information Science and Technology, respectively."
+  },
+  {
+   "id": "I4",
+   "page": 1,
+   "text": "This work is licensed under a Creative Commons Attribution 4.0 International License."
+  },
+  {
+   "id": "I5",
+   "page": 1,
+   "text": "FSE Companion ’25, Trondheim, Norway © 2025 Copyright held by the owner/author(s)."
+  },
+  {
+   "id": "I6",
+   "page": 1,
+   "text": "ACM ISBN 979-8-4007-1276-0/2025/06 https://doi.org/10.1145/3696630.3728547 CCS Concepts •Software and its engineering → Software defect analysis."
+  },
+  {
+   "id": "I7",
+   "page": 1,
+   "text": "Keywords Ticket Aggregation, Mobile Operating Systems, Defect ACM Reference Format: Yongqian Sun, Bowen Hao, Xiaotian Wang, Chenyu Zhao, Yongxin Zhao, Binpeng Shi, Shenglin Zhang, Qiao Ge, Wenhu Li, Hua Wei, and Dan Pei."
+  },
+  {
+   "id": "I8",
+   "page": 1,
+   "text": "LLM-Augmented Ticket Aggregation for Low-cost Mobile OS Defect Resolution."
+  },
+  {
+   "id": "I9",
+   "page": 1,
+   "text": "In 33rd ACM International Conference on the Foundations of Software Engineering (FSE Companion ’25), June 23–28, 2025, Trondheim, Norway."
+  },
+  {
+   "id": "I10",
+   "page": 1,
+   "text": "ACM, New York, NY, USA,12 pages. https://doi.org/10.1145/3696630.3728547 1 Introduction With the advancement of mobile Internet technology, the global user base of smart mobile devices has exceeded 4.3 billion [ 17]."
+  },
+  {
+   "id": "I11",
+   "page": 1,
+   "text": "Mobile OS, as the foundation of these devices, plays a vital role in modern life."
+  },
+  {
+   "id": "I12",
+   "page": 1,
+   "text": "However, the complexity and continuous evolution of the mobile OS often introduce defects, ranging from minor errors to critical malfunctions [37], adversely affecting user experience and potentially causing significant business consequences."
+  },
+  {
+   "id": "I13",
+   "page": 1,
+   "text": "For example, a defect named “MediaProvider” was identified within Google’s Android OS, which permitted attackers to execute arbitrary code on vulnerable devices by manipulating specially crafted media files."
+  },
+  {
+   "id": "I14",
+   "page": 1,
+   "text": "This defect affected approximately 1.5 billion Android users, severely harming Google’s reputation [45]."
+  },
+  {
+   "id": "I15",
+   "page": 1,
+   "text": "To identify and fix such defects, mobile OS providers usually implement strict testing procedures before releasing updates."
+  },
+  {
+   "id": "I16",
+   "page": 1,
+   "text": "The beta test is a crucial final stage [ 26], during which various beta users interact with the updated OS to report defects."
+  },
+  {
+   "id": "I17",
+   "page": 1,
+   "text": "As demonstrated in Figure 1a, each defect is recorded in a dedicated ticket."
+  },
+  {
+   "id": "I18",
+   "page": 1,
+   "text": "A vast volume of tickets is generated every day (e.g., over 3,000 in a top-tier global mobile OS provider)."
+  },
+  {
+   "id": "I19",
+   "page": 1,
+   "text": "The ticket handling system is responsible for triaging, and fixing these tickets to ensure a high-quality user experience [3], as shown in Figure 1b."
+  },
+  {
+   "id": "I20",
+   "page": 1,
+   "text": "During the triage stage, collected tickets must be assigned to the appropriate development teams by triage engineers."
+  },
+  {
+   "id": "I21",
+   "page": 1,
+   "text": "This process is time-consuming, requiring triage engineers to carefully review the 215"
+  },
+  {
+   "id": "I22",
+   "page": 2,
+   "text": "On average, an experienced triage engineer can process only about 40 tickets per day."
+  },
+  {
+   "id": "I23",
+   "page": 2,
+   "text": "Furthermore, the number of experienced triage engineers is limited, as they require specialized knowledge of the mobile OS and its associated development teams."
+  },
+  {
+   "id": "I24",
+   "page": 2,
+   "text": "As a result, the reliance on manual triage and the scarcity of skilled triage engineers often lead to delays, reducing the overall efficiency of the ticket handling system."
+  },
+  {
+   "id": "I25",
+   "page": 2,
+   "text": "Within the extensive volume of tickets, many duplicate tickets refer to the same defect."
+  },
+  {
+   "id": "I26",
+   "page": 2,
+   "text": "These duplicate tickets waste valuable time for the triage engineers because they must assign these tickets individually."
+  },
+  {
+   "id": "I27",
+   "page": 2,
+   "text": "To allow the triage engineers to assign duplicate tickets collectively and improve efficiency, we can aggregate these tickets [27]."
+  },
+  {
+   "id": "I28",
+   "page": 2,
+   "text": "Over the years, a series of ticket aggregation methods have been proposed [5, 8, 27, 32]."
+  },
+  {
+   "id": "I29",
+   "page": 2,
+   "text": "However, these methods rely heavily on a large number of labeled tickets to achieve satisfactory performance."
+  },
+  {
+   "id": "I30",
+   "page": 2,
+   "text": "They require the labeling of connections between tickets, a process more labor-intensive than the triage itself, rendering these methods impractical for large-scale production environments (as detailed in Section 5.4)."
+  },
+  {
+   "id": "I31",
+   "page": 2,
+   "text": "Therefore, we try to propose a low-cost ticket aggregation method that relies on the fewest labeled tickets."
+  },
+  {
+   "id": "I32",
+   "page": 2,
+   "text": "Intuitively, we can apply an unsupervised clustering approach to aggregate duplicate tickets based on their semantic information."
+  },
+  {
+   "id": "I33",
+   "page": 2,
+   "text": "However, it faces the following two challenges (see Section 3 for more details)."
+  },
+  {
+   "id": "I34",
+   "page": 2,
+   "text": "Challenge 1: Utilization of discriminative information."
+  },
+  {
+   "id": "I35",
+   "page": 2,
+   "text": "Due to the lack of domain-specific training, unsupervised clustering cannot effectively identify and utilize discriminative information in tickets to distinguish between defects, impeding aggregation performance."
+  },
+  {
+   "id": "I36",
+   "page": 2,
+   "text": "Challenge 2: Lack of explainability."
+  },
+  {
+   "id": "I37",
+   "page": 2,
+   "text": "Neither clustering approaches nor existing ticket aggregation methods can provide aggregation results with explanatory content."
+  },
+  {
+   "id": "I38",
+   "page": 2,
+   "text": "Triage engineers still need to invest substantial time and effort in further examining the tickets before they are assigned to the appropriate development teams."
+  },
+  {
+   "id": "I39",
+   "page": 2,
+   "text": "This paper presents TixFusion, an LLM-augmented ticket aggregation framework."
+  },
+  {
+   "id": "I40",
+   "page": 2,
+   "text": "To address Challenge 1, we propose an incontext learning-based method to extract discriminative information from tickets."
+  },
+  {
+   "id": "I41",
+   "page": 2,
+   "text": "To address Challenge 2, we generate explanations for each group of aggregated tickets."
+  },
+  {
+   "id": "I42",
+   "page": 2,
+   "text": "Additionally, recognizing the direct visual insights from image data, we integrate image data into our framework to enhance explainability."
+  },
+  {
+   "id": "I43",
+   "page": 2,
+   "text": "The contributions of this paper are summarized as follows: • We propose an LLM-augmented ticket aggregation framework that achieves accurate aggregation while significantly reducing the labeling overhead. • We introduce an in-context learning-based method for discriminative information extraction, enhancing extraction effectiveness by incorporating domain knowledge and segmenting the process into multiple rounds."
+  },
+  {
+   "id": "I44",
+   "page": 2,
+   "text": "The discriminative information is then used to improve aggregation accuracy. • To the best of our knowledge, we are the first to integrate image data in ticket aggregation, offering a simple yet effective strategy for utilizing image data."
+  },
+  {
+   "id": "I45",
+   "page": 2,
+   "text": "By combining image and text data, we generate effective and readable explanations for aggregation results, thereby enhancing the explainability. • To substantiate the effectiveness of TixFusion, we conduct a comprehensive evaluation using a dataset collected fromHuawei."
+  },
+  {
+   "id": "I46",
+   "page": 2,
+   "text": "The 𝐹1-score of TixFusion demonstrates a significant improvement of 0.44 compared to baseline methods."
+  },
+  {
+   "id": "I47",
+   "page": 2,
+   "text": "Furthermore, TixFusion has been deployed in Huawei for over three months, processing more than 200,000 tickets, and improving the processing speed of triage engineers by 3.78 times."
+  },
+  {
+   "id": "I48",
+   "page": 2,
+   "text": "2 Background 2.1 Beta Test and Ticket The inherent complexity and frequent updates of mobile OS inevitably introduce numerous defects."
+  },
+  {
+   "id": "I49",
+   "page": 2,
+   "text": "A defect is any flaw that causes the OS to behave incorrectly or deviate from its intended functionality, encompassing issues from minor glitches to major malfunctions [37]."
+  },
+  {
+   "id": "I50",
+   "page": 2,
+   "text": "Such defects can degrade user experience and result in adverse business impacts."
+  },
+  {
+   "id": "I51",
+   "page": 2,
+   "text": "To address these defects, mobile OS providers usually conduct rigorous tests before releasing updates."
+  },
+  {
+   "id": "I52",
+   "page": 2,
+   "text": "The beta test is the last phase of this testing process [26]."
+  },
+  {
+   "id": "I53",
+   "page": 2,
+   "text": "During this phase, providers distribute the updated OS to a selected group of beta users to identify as many defects as possible."
+  },
+  {
+   "id": "I54",
+   "page": 2,
+   "text": "Upon encountering defects in the updated OS, beta users report them to the provider via tickets, as shown in Figure 1a."
+  },
+  {
+   "id": "I55",
+   "page": 2,
+   "text": "Each ticket serves as a detailed record, capturing all necessary information for the triage, diagnosis, and resolution of the defect."
+  },
+  {
+   "id": "I56",
+   "page": 2,
+   "text": "A ticket includes the following fields: system version, device name, report time, defect description (user’s detailed description of the encountered defect), and attached files (screenshots or videos reflecting the defect)."
+  },
+  {
+   "id": "I57",
+   "page": 2,
+   "text": "2.2 Ticket Triage Mobile OS providers commonly employ a robust ticket handling system to efficiently manage tickets reported by beta users."
+  },
+  {
+   "id": "I58",
+   "page": 3,
+   "text": "illustrate the workflow of a ticket handling system of Huawei in Figure 1b."
+  },
+  {
+   "id": "I59",
+   "page": 3,
+   "text": "The system first collects tickets from beta users."
+  },
+  {
+   "id": "I60",
+   "page": 3,
+   "text": "Next, the triage team assigns these tickets to appropriate development teams by examining the detailed information in the tickets [ 4, 43, 49]."
+  },
+  {
+   "id": "I61",
+   "page": 3,
+   "text": "Upon receiving assigned tickets, the development teams analyze the corresponding defects and fix them."
+  },
+  {
+   "id": "I62",
+   "page": 3,
+   "text": "Through this systematic process, the providers aim to ensure a seamless experience for mobile OS users by identifying and rectifying defects in the OS."
+  },
+  {
+   "id": "I63",
+   "page": 3,
+   "text": "The triage phase is pivotal in this workflow, as it ensures timely and accurate ticket assignment, optimizing the development teams’ productivity, and enhancing the overall efficiency of the ticket handling system."
+  },
+  {
+   "id": "I64",
+   "page": 3,
+   "text": "3 Motivation The ticket handling system of Huawei generates over 3,000 tickets per day, presenting a significant challenge to the efficiency of triage engineers."
+  },
+  {
+   "id": "I65",
+   "page": 3,
+   "text": "Among the vast number of these tickets, many duplicate tickets point to the same defect."
+  },
+  {
+   "id": "I66",
+   "page": 3,
+   "text": "Aggregation of these duplicate tickets can improve the efficiency of triage engineers by allowing collective processing."
+  },
+  {
+   "id": "I67",
+   "page": 3,
+   "text": "Existing methods for ticket aggregation [5, 8, 27, 32] are generally effective but depend on an extensive amount of labeled tickets."
+  },
+  {
+   "id": "I68",
+   "page": 3,
+   "text": "They require the labeling of connections between tickets, a task more labor-intensive than the triage due to the presence of thousands of distinct defects."
+  },
+  {
+   "id": "I69",
+   "page": 3,
+   "text": "Our evaluation in Section5.4 reveals that preparing the dataset for large-scale deployment of existing methods would require over 1,000 person-days."
+  },
+  {
+   "id": "I70",
+   "page": 3,
+   "text": "Furthermore, the dynamic nature of the mobile OS introduces new defects, necessitating frequent updates to the labeled data and compounding the labor cost."
+  },
+  {
+   "id": "I71",
+   "page": 3,
+   "text": "These factors render existing methods impractical for our production environment."
+  },
+  {
+   "id": "I72",
+   "page": 3,
+   "text": "However, it confronts the following two challenges: utilization of discriminative information and lack of explainability."
+  },
+  {
+   "id": "I73",
+   "page": 3,
+   "text": "3.1 Challenge 1: Utilization of Discriminative Information During manual ticket processing, triage engineers concentrate on defect-related information, including affected OS components, functions, and defect behavior."
+  },
+  {
+   "id": "I74",
+   "page": 3,
+   "text": "This discriminative information is crucial for distinguishing between defects."
+  },
+  {
+   "id": "I75",
+   "page": 3,
+   "text": "We categorize it into three segments: component (the OS component affected by the defect), function (the function of the affected component), and behavior (the observed behavior of the defect), as shown in Figure 3a."
+  },
+  {
+   "id": "I76",
+   "page": 3,
+   "text": "Since beta users typically do not possess specialized knowledge of the mobile OS, discriminative information is often not directly present in the raw tickets and requires extraction by triage engineers based on their expertise."
+  },
+  {
+   "id": "I77",
+   "page": 3,
+   "text": "This absence leads to poor aggregation performance of unsupervised clustering, as it lacks domainspecific training to effectively extract discriminative information from tickets."
+  },
+  {
+   "id": "I78",
+   "page": 3,
+   "text": "To address this, we propose a two-step strategy: first, extract discriminative information from tickets, and then use this information as input for unsupervised clustering."
+  },
+  {
+   "id": "I79",
+   "page": 3,
+   "text": "This strategy allows for direct leveraging of discriminative information to differentiate between defects, thereby potentially improving aggregation performance."
+  },
+  {
+   "id": "I80",
+   "page": 3,
+   "text": "Given that one of the primary data in tickets is the detailed user description of defects, and considering the powerful natural language processing capabilities of Large Language Models (LLMs), we employ an LLM to perform the extraction [ 58]."
+  },
+  {
+   "id": "I81",
+   "page": 3,
+   "text": "Furthermore, LLMs can achieve satisfactory performance on downstream tasks without requiring a large amount of labeled data, which aligns with our goal of reducing the labor cost of labeling [56]."
+  },
+  {
+   "id": "I82",
+   "page": 3,
+   "text": "We conduct an empirical study to assess the effectiveness of discriminative information extraction on unsupervised clustering."
+  },
+  {
+   "id": "I83",
+   "page": 3,
+   "text": "The DBSCAN clustering algorithm is tested with three embedding models from a widely recognized text embedding benchmark MTEB [36] on a test set comprising 1,479 tickets collected from Huawei."
+  },
+  {
+   "id": "I84",
+   "page": 3,
+   "text": "We use the widely accepted Rand Index (RI) [ 38] as the evaluation metric, which computes precision, recall, and 𝐹1-score by comparing the aggregation results with the ground truth."
+  },
+  {
+   "id": "I85",
+   "page": 3,
+   "text": "Table 1: Comparison of aggregation performance."
+  },
+  {
+   "id": "I86",
+   "page": 3,
+   "text": "Data Embedding model Precision Recall 𝐹1-score Raw acge [22] 0.163 0.332 0.219 conan_v1 [29] 0.141 0.416 0.211 xiaobu_v2 [42] 0.134 0.437 0.205 Discriminative acge 0.657 0.835 0.735 conan_v1 0.635 0.826 0.718 xiaobu_v2 0.644 0.823 0.723 The results are presented in Table 1."
+  },
+  {
+   "id": "I87",
+   "page": 3,
+   "text": "The top three rows represent the aggregation performance of unsupervised clustering using raw tickets, while the bottom three rows show its performance when discriminative information is used."
+  },
+  {
+   "id": "I88",
+   "page": 3,
+   "text": "The results reveal that aggregation using raw tickets exhibits poor performance, supporting the finding that unsupervised clustering algorithms cannot effectively utilize the discriminative information in tickets."
+  },
+  {
+   "id": "I89",
+   "page": 3,
+   "text": "In contrast, when discriminative information extracted by the LLM is employed, the average 𝐹1-score improves by 0.514, demonstrating the significant enhancement in aggregation performance achieved by this extraction strategy."
+  },
+  {
+   "id": "I90",
+   "page": 3,
+   "text": "3.2 Challenge 2: Lack of Explainability Clustering approaches and existing ticket aggregation methods [5, 8, 27, 32] only deliver aggregation results without offering any explanatory content."
+  },
+  {
+   "id": "I91",
+   "page": 3,
+   "text": "This lack of explainability restricts their effectiveness in facilitating the triage phase, as the triage engineers must inspect multiple tickets within each group to assign them to the appropriate development teams."
+  },
+  {
+   "id": "I92",
+   "page": 3,
+   "text": "The review process is timeconsuming, requiring engineers to examine 20% to 30% of the tickets in each group to confirm assignments, with each ticket review taking about one minute."
+  },
+  {
+   "id": "I93",
+   "page": 3,
+   "text": "To address this challenge, our framework generates explanations for each group of aggregated tickets."
+  },
+  {
+   "id": "I94",
+   "page": 3,
+   "text": "These explanations offer clear overviews of common characteristics within each group, enabling 217"
+  },
+  {
+   "id": "I95",
+   "page": 4,
+   "text": "Tickets often contain screenshots and videos reflecting the defects, this image data can significantly enhance the explainability by providing direct visual insights of the OS’s state."
+  },
+  {
+   "id": "I96",
+   "page": 4,
+   "text": "Therefore, we integrate image data into our framework to enhance explainability."
+  },
+  {
+   "id": "I97",
+   "page": 4,
+   "text": "4 Methodology In this section, we introduce TixFusion, an LLM-augmented ticket aggregation framework."
+  },
+  {
+   "id": "I98",
+   "page": 4,
+   "text": "TixFusion takes text and image data from tickets (example in Figure 1a) as input and outputs aggregated tickets with the same defect along with explanations."
+  },
+  {
+   "id": "I99",
+   "page": 4,
+   "text": "The overall framework of TixFusion is illustrated in Figure 2, which comprises two stages."
+  },
+  {
+   "id": "I100",
+   "page": 4,
+   "text": "In the offline stage, TixFusion collects a small number of labeled tickets for in-context learning (ICL) samples [10], constructs a knowledge base, and fine-tunes the LLM."
+  },
+  {
+   "id": "I101",
+   "page": 4,
+   "text": "In the online stage, TixFusion first preprocesses the tickets for noise reduction and multimodal alignment."
+  },
+  {
+   "id": "I102",
+   "page": 4,
+   "text": "Then, TixFusion extracts discriminative information from the processed tickets using LLM."
+  },
+  {
+   "id": "I103",
+   "page": 4,
+   "text": "After that, to aggregate duplicate tickets, a clustering module is built to vectorize this discriminative information through a pre-trained embedding model and perform aggregation through unsupervised clustering."
+  },
+  {
+   "id": "I104",
+   "page": 4,
+   "text": "Finally, TixFusion combines the extracted discriminative information and original tickets to generate explanations for each group of tickets with the same defect and presents the results to the triage engineers for assignment."
+  },
+  {
+   "id": "I105",
+   "page": 4,
+   "text": "4.1 Preprocessing Module Tickets comprise both text and image data."
+  },
+  {
+   "id": "I106",
+   "page": 4,
+   "text": "In this stage, TixFusion removes noise present in tickets and aligns the modalities."
+  },
+  {
+   "id": "I107",
+   "page": 4,
+   "text": "The text data in tickets refers to defect descriptions, which are beta users’ detailed descriptions of the encountered defects."
+  },
+  {
+   "id": "I108",
+   "page": 4,
+   "text": "Since defect descriptions are manually written, they sometimes contain irrelevant information such as users’ complaints, which act as noise and obstruct subsequent processing."
+  },
+  {
+   "id": "I109",
+   "page": 4,
+   "text": "Large Language Models (LLMs) have demonstrated powerful capabilities in summarizing and refining text [58]."
+  },
+  {
+   "id": "I110",
+   "page": 4,
+   "text": "Therefore, TixFusion inputs the raw text of defect descriptions into an LLM (an original GLM-4-9B) and requests a refined version."
+  },
+  {
+   "id": "I111",
+   "page": 4,
+   "text": "To help the LLM identify and filter out noise, TixFusion incorporates five fixed examples into the prompt."
+  },
+  {
+   "id": "I112",
+   "page": 4,
+   "text": "The image data comprises screenshots and videos submitted by beta users to depict defects."
+  },
+  {
+   "id": "I113",
+   "page": 4,
+   "text": "To align the image data with the defect descriptions in text form, TixFusion converts this image data into text."
+  },
+  {
+   "id": "I114",
+   "page": 4,
+   "text": "Specifically, we individually process each image using a multimodal large language model (mLLM, such as GLM-4v[16]), generating detailed image descriptions."
+  },
+  {
+   "id": "I115",
+   "page": 4,
+   "text": "For videos, we extract frames at a constant interval of 180 frames and feed these frames into the mLLM for descriptions."
+  },
+  {
+   "id": "I116",
+   "page": 4,
+   "text": "4.2 Extraction Module To facilitate the subsequent unsupervised clustering, TixFusion utilizes an LLM to extract discriminative information from the preprocessed defect descriptions and image descriptions."
+  },
+  {
+   "id": "I117",
+   "page": 4,
+   "text": "However, tickets contain certain domain knowledge, and the performance of direct extraction through LLM is not satisfactory (see Section 5.3.1 for details)."
+  },
+  {
+   "id": "I118",
+   "page": 4,
+   "text": "In light of this, in addition to conventional techniques such as in-context learning prompting, chain-of-thought prompting[51], and fine-tuning, TixFusion introduces two enhancements: knowledge base construction and multi-round extraction."
+  },
+  {
+   "id": "I119",
+   "page": 4,
+   "text": "4.2.1 Knowledge Base Construction."
+  },
+  {
+   "id": "I120",
+   "page": 4,
+   "text": "A knowledge base that encompasses triage engineers’ understanding of defects can provide the LLM with additional context and enhance the quality of discriminative information extraction."
+  },
+  {
+   "id": "I121",
+   "page": 4,
+   "text": "Such knowledge bases are usually constructed through domain-specific documents [15]."
+  },
+  {
+   "id": "I122",
+   "page": 4,
+   "text": "However, there are no such documents in our scenario, and creating them from scratch requires a substantial amount of manual labor."
+  },
+  {
+   "id": "I123",
+   "page": 4,
+   "text": "Therefore, we request experienced triage engineers to label a small number (e.g., 10,000 in our scenario) of tickets and extract their knowledge from these labels."
+  },
+  {
+   "id": "I124",
+   "page": 4,
+   "text": "The labels represent discriminative information in the defect descriptions, formatted as “component (the OS component affected by the defect) - function (the function of the affected component) - behavior (the observed behavior of the defect)\", as illustrated in the left part ofFigure 3a."
+  },
+  {
+   "id": "I125",
+   "page": 4,
+   "text": "This information is critical to triage engineers during manual ticket processing, as outlined in Section 3.1."
+  },
+  {
+   "id": "I126",
+   "page": 4,
+   "text": "The knowledge reflects typical behaviors of components and functions in defect descriptions."
+  },
+  {
+   "id": "I127",
+   "page": 4,
+   "text": "We derive two types of knowledge from the labeled tickets, corresponding to the OS’s components and the functions of those components."
+  },
+  {
+   "id": "I128",
+   "page": 4,
+   "text": "Initially, we group the labeled tickets by component."
+  },
+  {
+   "id": "I129",
+   "page": 4,
+   "text": "Within each group, we batch the defect descriptions and corresponding labels, input them into an LLM (an original GLM-4-9B) along 218"
+  },
+  {
+   "id": "I130",
+   "page": 5,
+   "text": "Next, within each component group, we further group tickets by function and request similar summarizations."
+  },
+  {
+   "id": "I131",
+   "page": 5,
+   "text": "These summarizations collectively form a knowledge base, which provides additional context to the LLM to enhance the quality of discriminative information extraction."
+  },
+  {
+   "id": "I132",
+   "page": 5,
+   "text": "4.2.2 Multi-Round Extraction."
+  },
+  {
+   "id": "I133",
+   "page": 5,
+   "text": "Inspired by inference scaling laws [1, 41, 52], which suggest that increased computational resources during inference can improve the model’s performance,TixFusion adopts a multi-round extraction approach for defect descriptions to enhance discriminative information extraction."
+  },
+  {
+   "id": "I134",
+   "page": 5,
+   "text": "Initially, we prompt an LLM (a fine-tuned GLM-4-9B for extraction) to identify the OS component impacted by the defect."
+  },
+  {
+   "id": "I135",
+   "page": 5,
+   "text": "Subsequently, we direct the LLM to determine the specific function of the identified component."
+  },
+  {
+   "id": "I136",
+   "page": 5,
+   "text": "Throughout the initial two rounds, we integrate relevant knowledge about components and functions from the knowledge base to assist identification."
+  },
+  {
+   "id": "I137",
+   "page": 5,
+   "text": "Finally, we ask the LLM to summarize the anomalous behavior of the defect based on the previously identified component and function."
+  },
+  {
+   "id": "I138",
+   "page": 5,
+   "text": "These three rounds of interaction yield a structured “component - function behavior\" format for discriminative information, as illustrated in the left part of Figure 3a."
+  },
+  {
+   "id": "I139",
+   "page": 5,
+   "text": "During each extraction round, TixFusion calculates the similarity between the current defect description and the training set and incorporates the top-ranked (five in this paper) examples into the prompts."
+  },
+  {
+   "id": "I140",
+   "page": 5,
+   "text": "Motivated by [12, 15, 47], we employ the pre-trained Sentence-BERT [39] embedding model for similarity calculation."
+  },
+  {
+   "id": "I141",
+   "page": 5,
+   "text": "Note that the calculation of similarity is not the contribution of TixFusion."
+  },
+  {
+   "id": "I142",
+   "page": 5,
+   "text": "To more clearly illustrate the multi-round extraction process, we use the following equations."
+  },
+  {
+   "id": "I143",
+   "page": 5,
+   "text": "Here, 𝐶 represents the identified component, 𝐹 represents the identified function, 𝐵 represents the summarized anomalous behavior,𝐾 represents the knowledge matched through the components and functions of the examples."
+  },
+  {
+   "id": "I144",
+   "page": 5,
+   "text": "LLM(query, examples, 𝐾comp) → 𝐶identified (1) LLM(query, examples, 𝐶identified, 𝐾func) → 𝐹identified (2) LLM(query, examples, 𝐶identified, 𝐹identified) → Banomalous (3) Although multi-round extraction with the LLM requires more computational time, we have adopted a daily-batch processing workflow for deployment (see Section 6.1), where tickets received during the day are processed at night."
+  },
+  {
+   "id": "I145",
+   "page": 5,
+   "text": "Therefore, the time consumption is not a significant concern."
+  },
+  {
+   "id": "I146",
+   "page": 5,
+   "text": "4.2.3 Image Data Utilization."
+  },
+  {
+   "id": "I147",
+   "page": 5,
+   "text": "Image descriptions are detailed depictions of device screens where users encounter defects, offering direct visual insights of the OS’s state."
+  },
+  {
+   "id": "I148",
+   "page": 5,
+   "text": "These descriptions are derived from user-uploaded screenshots and videos through the preprocessing module."
+  },
+  {
+   "id": "I149",
+   "page": 5,
+   "text": "We extract discriminative information from image descriptions following the experience of triage engineers."
+  },
+  {
+   "id": "I150",
+   "page": 5,
+   "text": "During manual ticket processing, triage engineers require only information from image data that indicates the specific page or application in which the user encountered the defect."
+  },
+  {
+   "id": "I151",
+   "page": 5,
+   "text": "This coarse-grained information derived from image data is sufficient to facilitate the assignment of tickets."
+  }
+ ],
+ "estimates_claimed": {
+  "E12_1": [
+   "A9"
+  ],
+  "E15_1": [
+   "A9"
+  ],
+  "E18_1": [
+   "A9"
+  ],
+  "E21_1": [
+   "A9"
+  ],
+  "E55_1": [
+   "A9"
+  ],
+  "E56_1": [
+   "A10"
+  ]
+ },
+ "main_unclaimed": [
+  "E1_1",
+  "E2_1",
+  "E3_1",
+  "E4_1",
+  "E5_1",
+  "E6_1",
+  "E7_1",
+  "E8_1",
+  "E9_1",
+  "E10_1",
+  "E11_1",
+  "E13_1",
+  "E14_1",
+  "E16_1",
+  "E17_1",
+  "E19_1",
+  "E20_1",
+  "E22_1",
+  "E23_1",
+  "E24_1",
+  "E25_1",
+  "E26_1",
+  "E27_1",
+  "E28_1",
+  "E29_1",
+  "E30_1",
+  "E31_1",
+  "E32_1",
+  "E33_1",
+  "E34_1",
+  "E35_1",
+  "E36_1",
+  "E37_1",
+  "E38_1",
+  "E39_1",
+  "E40_1",
+  "E41_1",
+  "E42_1",
+  "E43_1",
+  "E44_1",
+  "E45_1",
+  "E46_1",
+  "E47_1",
+  "E48_1",
+  "E49_1",
+  "E50_1",
+  "E51_1"
+ ],
+ "counts": {
+  "sentences": 10,
+  "results": 2,
+  "with_number": 1,
+  "without_number": 1,
+  "intro_gives_number": 1,
+  "restated": 2,
+  "exact": 1,
+  "consistent": 0,
+  "partial": 1,
+  "none": 0,
+  "numbers_stated": 6,
+  "numbers_found": 5
+ }
+}

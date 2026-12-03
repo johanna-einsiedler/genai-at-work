@@ -97,8 +97,15 @@ def union():
     doc = {r["record_id"]: r.get("decision", "") for r in read(ND / "fulltext" / "document" / "document_check.csv")}
     gone = {rid for rid, d in doc.items() if d.startswith(("excluded", "wrong file"))}
     full = {r["record_id"]: r for r in read(ND / "fulltext" / "fulltext_decisions.csv")}
-    routing = read(WIDE / "routed.csv")
+    # the routing of the widened records: the drive's file (every extracted paper), and, for the papers copied into the records in use
+    # for a release, the pool's file, which also carries the triage of their headline estimates
+    routing = read(WIDE / "routed.csv") + [r for r in read(POOL / "routed.csv") if r["record_id"].startswith("nd")]
     out_by_size = {r["record_id"] for r in routing if r["code"].startswith("C5_excluded")}
+    if not (WIDE / "routed.csv").exists():
+        # without the drive: the widened papers that are in so far are the ones copied into the records in use for a release
+        # (screening/scopes/no_design/fulltext/to_release_*.txt); every other extracted paper counts as out
+        release = {x for f in sorted((ND / "fulltext").glob("to_release_*.txt")) for x in f.read_text().split()}
+        gone |= {rid for rid in full if rid not in release and full[rid]["decision"].startswith("included")}
     wmeta = lambda rid: {"title": (full.get(rid) or {}).get("title", ""), "doi": (full.get(rid) or {}).get("doi", ""), "pages": (full.get(rid) or {}).get("pages", ""),
                          "gate": "; ".join(f"run {i}: {(full.get(rid) or {}).get(k) or 'no count'}" for i, k in ((1, "n_max_r1"), (2, "n_max_r2"))),
                          "doc_note": doc.get(rid, "") if doc.get(rid, "").startswith("passes:") else ""}
@@ -125,7 +132,7 @@ def pdf_of(rid, which):
 
 
 def record_of(rid, which):
-    p = (POOL if which == "pool" else WIDE) / rid / "record.json"
+    p = (POOL if which == "pool" or (POOL / rid / "record.json").exists() else WIDE) / rid / "record.json"
     try:
         return json.loads(p.read_text(encoding="utf-8")), p.parent
     except (OSError, ValueError):
@@ -267,7 +274,7 @@ def main() -> int:
     if not (a.list or a.page):
         ap.error("--list or --page")
     if not WIDE.exists():
-        print(f"the widened set's records are not reachable ({WIDE}): connect the external drive"); return 1
+        print(f"the external drive is not connected ({WIDE}): the widened papers are read from the records in use (labeling/split), and the links to PDFs that lie on the drive will not open")
     rows = union()
     write_list(rows)
     if a.page:

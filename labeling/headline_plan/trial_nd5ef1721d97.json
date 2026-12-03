@@ -1,0 +1,1250 @@
+{
+ "record_id": "nd5ef1721d97",
+ "title": "The Productivity-Entry Paradox: AI Coding Tools Boost Output but Do Not Lower Barriers to Open-Source Contribution",
+ "at": "2026-12-03 16:36",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 12906,
+  "output_tokens": 1340,
+  "thinking_tokens": 8862
+ },
+ "cost": 0.148236,
+ "tasks": [
+  {
+   "quote": "We collected data from GHArchive, a comprehensive record of all public GitHub events. Our dataset covers the period from January 2019 to December 2023, encompassing the pre- and post-Copilot periods.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Open-source development on GitHub",
+   "description": "Contributors making commits to open-source repositories on GitHub in 10 programming languages, analyzed before and after the release of GitHub Copilot.",
+   "sample": "54,539 unique contributors across 42,000 repositories in 10 programming languages",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Concretely, our treated group is {Python, JavaScript, TypeScript, Go, Ruby} and our control group is {C, C++, Rust, Julia, Haskell}.",
+   "page": 2,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control languages",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Less-supported languages (C, C++, Rust, Julia, Haskell) with sparser or more complex codebases",
+   "sample": "Repositories and contributors using control languages",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Languages with more abundant training data (Python, JavaScript, TypeScript) receive substantially higher-quality suggestions than languages with sparser or more complex codebases (Rust, Haskell, Julia).",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Treated languages",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Well-supported languages (Python, JavaScript, TypeScript, Go, Ruby) receiving substantially higher-quality suggestions from Copilot",
+   "sample": "Repositories and contributors using treated languages",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "The natural log of total commit counts per language per month.",
+   "page": 2,
+   "outcome_id": "O1",
+   "measure": "Commits (log)",
+   "unit": "log count",
+   "direction": "up",
+   "how_measured": "The natural log of total commit counts per language per month.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The natural log of the count of developers making their first-ever commit to any repository in a given language during that month.",
+   "page": 2,
+   "outcome_id": "O2",
+   "measure": "First-Time Contributors (log)",
+   "unit": "log count",
+   "direction": "up",
+   "how_measured": "The natural log of the count of developers making their first-ever commit to any repository in a given language during that month.",
+   "finding_type": "employment_hiring",
+   "measure_kind": null,
+   "outcome_class": "labour_market",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Count of contributors per repository classified as newcomers by platform tenure",
+   "page": 2,
+   "outcome_id": "O3",
+   "measure": "Contributors per repository",
+   "unit": "count / log count",
+   "direction": "up",
+   "how_measured": "Count of contributors per repository",
+   "finding_type": "employment_hiring",
+   "measure_kind": null,
+   "outcome_class": "labour_market",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We estimate a triple-difference model at the repository level:",
+   "page": 3,
+   "outcome_id": "O4",
+   "measure": "Commits per repository",
+   "unit": "count / log count",
+   "direction": "up",
+   "how_measured": "Total commits at the repository level",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Copilot increased commit output by approximately 20% (𝛽 = 0.179, 𝑝 = 0.016).",
+   "page": 4,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Post-Copilot",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In T1, Treat1 versus C1 on Commits (log), at Post-Copilot",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 shows that the effect on first-time contributors is precisely zero across all specifications.",
+   "page": 4,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Post-Copilot",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In T1, Treat1 versus C1 on First-Time Contributors (log), at Post-Copilot",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 presents the DDD results. The DDD coefficient 𝛿 is uniformly small, negative, and statistically insignificant across all specifications",
+   "page": 4,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "newcomers vs veterans",
+   "horizon": "Post-Copilot",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, Treat1 versus C1 on Contributors per repository, for newcomers vs veterans, at Post-Copilot",
+   "check": "page"
+  },
+  {
+   "quote": "so Copilot does not differentially benefit newcomers or veterans—the productivity boost is uniform.",
+   "page": 4,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "newcomers vs veterans",
+   "horizon": "Post-Copilot",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, Treat1 versus C1 on Commits per repository, for newcomers vs veterans, at Post-Copilot",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "E1_1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "quoted in the text as the main effect and uses the full set of controls",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "Commits (log) Model 2",
+    "row": "Treated×Post",
+    "page": 3
+   },
+   "specification": "TWFE difference-in-differences model with time-varying controls, dependent variable is natural log of total commit counts",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 663,
+   "effect_reported": "0.179*",
+   "effect_value": 0.179,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log_points",
+   "se": 0.061,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0,
+   "p_reported": "*",
+   "statistic": null,
+   "cluster_level": "language level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.179*",
+   "se_cell_as_printed": "(0.061)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Treated×Post 0.179*",
+   "page": 3,
+   "text_quote": "Copilot increased commit output by approximately 20% (𝛽= 0.179, 𝑝= 0.016).",
+   "text_page": 4,
+   "check": "table_cells",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E1_2",
+   "estimand_id": "E1",
+   "role": "supporting",
+   "why_role": "model without time-varying controls",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "Commits (log) Model 1",
+    "row": "Treated×Post",
+    "page": 3
+   },
+   "specification": "TWFE difference-in-differences model without time-varying controls, dependent variable is natural log of total commit counts",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 720,
+   "effect_reported": "0.369 †",
+   "effect_value": 0.369,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log_points",
+   "se": 0.193,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.05,
+   "p_reported": "†",
+   "statistic": null,
+   "cluster_level": "language level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.369 †",
+   "se_cell_as_printed": "(0.193)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Treated×Post 0.369 †",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E2_1",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "the full-sample estimate in the main-text table that carries the paper's preferred controls",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "First-Time Contributors (log) Model 2",
+    "row": "Treated×Post",
+    "page": 3
+   },
+   "specification": "TWFE difference-in-differences model with time-varying controls, dependent variable is natural log of first-time contributors",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 663,
+   "effect_reported": "−0.029",
+   "effect_value": -0.029,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log_points",
+   "se": 0.07,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 1.0,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "language level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "−0.029",
+   "se_cell_as_printed": "(0.070)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Treated×Post −0.029",
+   "page": 3,
+   "text_quote": "Point estimates are consistently small and negative (𝛽 ranging from−0.029to −0.060)... The wild cluster bootstrap confirms this null with 𝑝= 1.000 for the full controls model.",
+   "text_page": 4,
+   "check": "table_cells",
+   "text_check": "fragments"
+  },
+  {
+   "estimate_id": "E2_2",
+   "estimand_id": "E2",
+   "role": "supporting",
+   "why_role": "model without time-varying controls",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "First-Time Contributors (log) Model 1",
+    "row": "Treated×Post",
+    "page": 3
+   },
+   "specification": "TWFE difference-in-differences model without time-varying controls, dependent variable is natural log of first-time contributors",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 720,
+   "effect_reported": "−0.060",
+   "effect_value": -0.06,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log_points",
+   "se": 0.096,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.571,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "language level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "−0.060",
+   "se_cell_as_printed": "(0.096)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Treated×Post −0.060",
+   "page": 3,
+   "text_quote": "Point estimates are consistently small and negative (𝛽 ranging from−0.029to −0.060)",
+   "text_page": 4,
+   "check": "table_cells",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E3_1",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "first column of the table for this outcome (OLS)",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Contributors OLS (log)",
+    "row": "Treated×Newcomer×Post (𝛿)",
+    "page": 4
+   },
+   "specification": "Triple-difference model using OLS, dependent variable is natural log of contributor count",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 9109,
+   "effect_reported": "−0.094",
+   "effect_value": -0.094,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log_points",
+   "se": 0.053,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": ">0.10",
+   "statistic": null,
+   "cluster_level": "language level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "−0.094",
+   "se_cell_as_printed": "(0.053)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "where 𝑔∈ {newcomer,veteran} . The triple-difference 𝛿 identifies whether Copilot differentially benefits newcomers.",
+   "placement_page": 3,
+   "quote": "Treated×Newcomer×Post (𝛿) −0.094",
+   "page": 4,
+   "text_quote": "The DDD coefficient 𝛿 is uniformly small, negative, and statistically insignificant across all specifications (𝑝> 0.10in all models)",
+   "text_page": 4,
+   "check": "page",
+   "text_check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E3_2",
+   "estimand_id": "E3",
+   "role": "robustness",
+   "why_role": "alternative estimator (Poisson)",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Contributors Poisson",
+    "row": "Treated×Newcomer×Post (𝛿)",
+    "page": 4
+   },
+   "specification": "Triple-difference model using Poisson regression, dependent variable is count of contributors",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 9109,
+   "effect_reported": "−0.063",
+   "effect_value": -0.063,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log_points",
+   "se": 0.068,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": ">0.10",
+   "statistic": null,
+   "cluster_level": "language level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "−0.063",
+   "se_cell_as_printed": "(0.068)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "where 𝑔∈ {newcomer,veteran} . The triple-difference 𝛿 identifies whether Copilot differentially benefits newcomers.",
+   "placement_page": 3,
+   "quote": "Treated×Newcomer×Post (𝛿) −0.063",
+   "page": 4,
+   "text_quote": "The DDD coefficient 𝛿 is uniformly small, negative, and statistically insignificant across all specifications (𝑝> 0.10in all models)",
+   "text_page": 4,
+   "check": "near_page",
+   "text_check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E4_1",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "first column of the table for this outcome (OLS)",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Commits OLS (log)",
+    "row": "Treated×Newcomer×Post (𝛿)",
+    "page": 4
+   },
+   "specification": "Triple-difference model using OLS, dependent variable is natural log of commit count",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 9109,
+   "effect_reported": "−0.183",
+   "effect_value": -0.183,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log_points",
+   "se": 0.169,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": ">0.10",
+   "statistic": null,
+   "cluster_level": "language level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "−0.183",
+   "se_cell_as_printed": "(0.169)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "where 𝑔∈ {newcomer,veteran} . The triple-difference 𝛿 identifies whether Copilot differentially benefits newcomers.",
+   "placement_page": 3,
+   "quote": "Treated×Newcomer×Post (𝛿) −0.183",
+   "page": 4,
+   "text_quote": "The DDD coefficient 𝛿 is uniformly small, negative, and statistically insignificant across all specifications (𝑝> 0.10in all models)",
+   "text_page": 4,
+   "check": "other_page",
+   "text_check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E4_2",
+   "estimand_id": "E4",
+   "role": "robustness",
+   "why_role": "alternative estimator (Poisson)",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Commits Poisson",
+    "row": "Treated×Newcomer×Post (𝛿)",
+    "page": 4
+   },
+   "specification": "Triple-difference model using Poisson regression, dependent variable is count of commits",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 9109,
+   "effect_reported": "−0.089",
+   "effect_value": -0.089,
+   "effect_type": "difference_in_differences",
+   "effect_units": "log_points",
+   "se": 0.202,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": ">0.10",
+   "statistic": null,
+   "cluster_level": "language level",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "−0.089",
+   "se_cell_as_printed": "(0.202)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "where 𝑔∈ {newcomer,veteran} . The triple-difference 𝛿 identifies whether Copilot differentially benefits newcomers.",
+   "placement_page": 3,
+   "quote": "Treated×Newcomer×Post (𝛿) −0.089",
+   "page": 4,
+   "text_quote": "The DDD coefficient 𝛿 is uniformly small, negative, and statistically insignificant across all specifications (𝑝> 0.10in all models)",
+   "text_page": 4,
+   "check": "other_page",
+   "text_check": "page",
+   "placement_check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O4"
+   ],
+   "estimands": [
+    "E1",
+    "E4"
+   ],
+   "estimates": [
+    "E1_1",
+    "E1_2",
+    "E4_1",
+    "E4_2"
+   ],
+   "attributes": {
+    "level": "other",
+    "unit_size": null,
+    "level_quote": "We examine two primary outcomes at the language-month level: Commits (log).",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "other",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_ai",
+     "interaction"
+    ],
+    "cluster_levels": [
+     "language level"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control languages",
+      "is_reference": true,
+      "ai_model": "GitHub Copilot",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "exposure",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "Repositories and contributors using control languages",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treated languages",
+      "is_reference": false,
+      "ai_model": "GitHub Copilot",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "exposure",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "Repositories and contributors using treated languages",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "employment_hiring",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O2",
+    "O3"
+   ],
+   "estimands": [
+    "E2",
+    "E3"
+   ],
+   "estimates": [
+    "E2_1",
+    "E2_2",
+    "E3_1",
+    "E3_2"
+   ],
+   "attributes": {
+    "level": "other",
+    "unit_size": null,
+    "level_quote": "As a complementary, project-agnostic measure we also trackfirst-time contributors—developers making their first-ever commit to any repository in a language-month—which captures platform entry directly.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "other",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_ai",
+     "interaction"
+    ],
+    "cluster_levels": [
+     "language level"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control languages",
+      "is_reference": true,
+      "ai_model": "GitHub Copilot",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "exposure",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "Repositories and contributors using control languages",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Treated languages",
+      "is_reference": false,
+      "ai_model": "GitHub Copilot",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "exposure",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "mixed",
+      "sample_population": "Repositories and contributors using treated languages",
+      "n_arm": null
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P2",
+    "page": 1,
+    "text": "The health of OSS ecosystems depends critically on a steady inflow of new contributors to bring fresh perspectives and sustain project longevity [ 13]. However, extensive research documents substantial barriers facing newcomers: complex codebases, opaque norms, unresponsive maintainers, and This work is licensed under a Creative Commons Attribution 4.0 International License. CSCW Companion ’26, Salt Lake City, UT, USA ©2026 Copyright held by the owner/author(s). ACM ISBN 979-8-4007-2378-0/2026/10 https://doi.org/10.1145/3785651.3831552 steep learning curves deter potential contributors [ 12, 15]. The emergence of AI coding assistants, notably GitHub Copilot (released June 2022), is widely framed as a democratizing technology that could lower these barriers.",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 102
+   },
+   {
+    "chunk": "P8",
+    "page": 2,
+    "text": "Steinmacher et al. [13] systematically reviewed 20 studies and identified 15 categories of barriers facing newcomers, including: finding a suitable task, setting up the development environment, understanding project architecture, navigating social norms, and surviving code review. Notably, “difficulty writing code” ranked among the less frequently reported barriers. Steinmacher et al. [12] further documented that social barriers, unresponsive maintainers, lack of mentoring, hostile community norms, were more deterrent than technical ones. Halfaker et al. [8] found a similar pattern in Wikipedia. The analogous pattern in OSS would be that AI tools help existing contributors produce more code, potentially overwhelming maintainers andraisingreview barriers for newcomers.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P10",
+    "page": 2,
+    "text": "If Copilot primarily operates through reducing code-writing difficulty, its benefits should be larger for those who find code-writing most challenging, namely, newcomers. The “leveling” hypothesis from the productivity literature [5, 10] predicts that lower-skilled workers benefit disproportionately from AI assistance. However, if the binding constraint on newcomer contribution is not code-writing but rather project comprehension and community navigation, then Copilot should boost all developers equally. Experienced developers benefit from faster implementation of alreadyunderstood tasks; newcomers benefit equally per unit of code they write, but still face the same non-technical barriers before reaching the code-writing stage.",
+    "found": true,
+    "informs": [
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P11",
+    "page": 2,
+    "text": "H3: AI coding assistance benefits newcomers and veteran contributors equally (no differential effect), indicating that the barrier to entry is not code-writing difficulty. 3 Methods 3.1 Data We collected data from GHArchive, a comprehensive record of all public GitHub events. Our dataset covers the period from January 2019 to December 2023, encompassing the pre- and post-Copilot periods. We identified repositories meeting the following criteria: (1) at least 50 stars, (2) primary language in our treatment or control group, (3) active (at least one push event per quarter). This yielded 42,000 repositories across 10 programming languages.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P12",
+    "page": 2,
+    "text": "For the contributor tenure analysis, we used the GitHub REST API to collect individual contribution records for 4,804 active repositories, identifying 54,539 unique contributors and their account creation dates. We define anewcomeras a contributor whose GitHubaccountwas created less than 24 months before Copilot’s launch, and aveteranas one whose account is 24 or more months old at launch. We emphasize that “newcomer” here denotes tenure on the GitHubplatform(proxied by account age), not tenure within a specific project or company. Account age is the most reliable newcomer proxy available at this scale and is standard in OSS research, though it is imperfect: a developer may create an account years before their first meaningful contribution.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 112
+   },
+   {
+    "chunk": "P13",
+    "page": 2,
+    "text": "We therefore treat 24 months as one cut point among several and show in a thresholdsensitivity analysis (Appendix) that our null result holds at 12, 24, 36, and 48 months. As a complementary, project-agnostic measure we also trackfirst-time contributors—developers making their first-ever commit to any repository in a language-month—which captures platform entry directly. 3.2 Dependent Variables We examine two primary outcomes at the language-month level: Commits (log).The natural log of total commit counts per language per month. Commits represent the fundamental unit of code contribution in Git-based workflows, capturing both new feature development and maintenance work.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 96
+   },
+   {
+    "chunk": "P15",
+    "page": 2,
+    "text": "Languages with more abundant training data (Python, JavaScript, TypeScript) receive substantially higher-quality suggestions than languages with sparser or more complex codebases (Rust, Haskell, Julia). Concretely, our treatedgroup is {Python, JavaScript, TypeScript, Go, Ruby} and our controlgroup is {C, C++, Rust, Julia, Haskell}. This grouping follows the differential training-data availability documented by GitHub [16] and the well-established gradient in AI code-completion accuracy across languages. We acknowledge that these language groups differ along dimensions beyond Copilot support quality—community size, maturity, typical project types, and contributor demographics. Our design addresses this concern in three ways.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 92
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 2,
+    "text": "We therefore treat 24 months as one cut point among several and show in a thresholdsensitivity analysis (Appendix) that our null result holds at 12, 24, 36, and 48 months.",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "threshold sensitivity analysis"
+   },
+   {
+    "id": "X2",
+    "page": 3,
+    "text": "Third, because Copilot does provide some assistance in control languages, any residual contamination biases our productivity estimate toward zero, making it a conservative lower bound (see contamination sensitivity analysis in the Appendix).",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "contamination sensitivity analysis"
+   },
+   {
+    "id": "X3",
+    "page": 3,
+    "text": "Given the small number of clusters, we supplement analytical cluster-robust standard errors withwild cluster bootstrapinference [3], which provides more reliable 𝑝-values when the number of clusters is small.",
+    "unit_ids": [],
+    "may_hold": "nothing in appendix"
+   },
+   {
+    "id": "X4",
+    "page": 3,
+    "text": "We report the full event-study estimates and figure in the Appendix.",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "full event-study estimates and figure"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   14,
+   29
+  ],
+  "text": " AI-powered coding tools have been widely celebrated as democratizing technologies that could lower barriers to software development, yet whether they actually facilitate newcomer entry into opensource communities remains understudied. We leveraged the differential language support of GitHub Copilot as a quasi-experiment and examined its causal impact on both developer productivity and newcomer participation across 42,000 repositories and 54,000 contributors. Using a difference-in-differences design comparing well-supported languages against less-supported languages, we found that Copilot significantly increased commit output by approximately 20% among existing developers. However, it had no significant effect on first-time contributor entry. Our study provides causal evidence for a “productivity–entry paradox”: AI tools that reduce the cost of code production do not reduce the cost of community entry."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "AI-powered coding tools have been widely celebrated as democratizing technologies that could lower barriers to software development, yet whether they actually facilitate newcomer entry into opensource communities remains understudied.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "We leveraged the differential language support of GitHub Copilot as a quasi-experiment and examined its causal impact on both developer productivity and newcomer participation across 42,000 repositories and 54,000 contributors.",
+   "kind": "method",
+   "numbers": [
+    "42,000",
+    "54,000"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "Using a difference-in-differences design comparing well-supported languages against less-supported languages, we found that Copilot significantly increased commit output by approximately 20% among existing developers.",
+   "kind": "result",
+   "numbers": [
+    "20%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I16",
+     "page": 1,
+     "text": "Comparing well-supported with less-supported languages, we find Copilot increased commit output by 20% but had zero effect on first-time contributors."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "E1_1"
+   ],
+   "coverage": "partial",
+   "why": "The claim states a 20% increase, which is computed from the 0.179 log points effect in E1_1, but the number 20 is not printed in the record.",
+   "number_checks": [
+    {
+     "number": "20%",
+     "value": 20.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E1_1",
+     "field": "text_quote"
+    },
+    {
+     "number": "20%",
+     "value": 20.0,
+     "from": "I16",
+     "found": "exact",
+     "in": "E1_1",
+     "field": "text_quote"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "2/2",
+   "flag": "every stated number printed, but not called exact"
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "However, it had no significant effect on first-time contributor entry.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I16",
+     "page": 1,
+     "text": "Comparing well-supported with less-supported languages, we find Copilot increased commit output by 20% but had zero effect on first-time contributors."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "E2_1",
+    "E2_2"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [
+    {
+     "number": "20%",
+     "value": 20.0,
+     "from": "I16",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/1",
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "Our study provides causal evidence for a “productivity–entry paradox”: AI tools that reduce the cost of code production do not reduce the cost of community entry.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "C1",
+   "sentence_id": "A3",
+   "statement": "commit output on the open-source development task: higher, by approximately 20%",
+   "unit_id": "U1",
+   "number": "20%",
+   "direction": "better",
+   "subgroup_or_horizon": "existing developers",
+   "intro_ids": [
+    "I16"
+   ],
+   "conclusion_ids": [
+    "D2"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I16",
+     "page": 1,
+     "text": "Comparing well-supported with less-supported languages, we find Copilot increased commit output by 20% but had zero effect on first-time contributors."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 4,
+     "text": "First, while prior studies have demonstrated individual-level gains in controlled experiments [10, 11], our study shows these gains aggregate to meaningful ecosystem-level effects: a 20% increase in commit output that is robust to multiple inference strategies."
+    }
+   ],
+   "numbers_in_restatements": [
+    "10,",
+    "11",
+    "20%"
+   ]
+  },
+  {
+   "id": "C2",
+   "sentence_id": "A4",
+   "statement": "first-time contributor entry on the open-source development task: no significant effect",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I16"
+   ],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I16",
+     "page": 1,
+     "text": "Comparing well-supported with less-supported languages, we find Copilot increased commit output by 20% but had zero effect on first-time contributors."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": [
+    "20%"
+   ]
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 4,
+   "text": "5 Discussion Our findings contribute to understanding of AI’s impact on collaborative digital production in three ways."
+  },
+  {
+   "id": "D2",
+   "page": 4,
+   "text": "First, while prior studies have demonstrated individual-level gains in controlled experiments [10, 11], our study shows these gains aggregate to meaningful ecosystem-level effects: a 20% increase in commit output that is robust to multiple inference strategies."
+  },
+  {
+   "id": "D3",
+   "page": 4,
+   "text": "Second, we introduce the “productivity–entry paradox” as a theoretical contribution: interventions aimed at increasing OSS diversity and inclusion should focus on social infrastructure—mentoring, better documentation, streamlined onboarding—rather than coding tools alone, aligning with Steinmacher et al.’s (2019) finding that social barriers outweigh technical ones."
+  },
+  {
+   "id": "D4",
+   "page": 4,
+   "text": "Third, our study challenges the “democratization” narrative surrounding AI tools, paralleling other domains: Hargittai [9] showed that internet access alone does not close participation gaps, and Halfaker et al. [8] documented how Wikipedia’s quality-control mechanisms excluded newcomers despite lowering editing costs."
+  },
+  {
+   "id": "D5",
+   "page": 4,
+   "text": "The practical implication is clear: if the goal is to diversify open-source contributor pools, AI coding tools are insufficient—the bottleneck lies in community design, not code production."
+  },
+  {
+   "id": "D6",
+   "page": 4,
+   "text": "6 Limitations Our study has two main limitations."
+  },
+  {
+   "id": "D7",
+   "page": 4,
+   "text": "First, our identification relies on differential treatment intensity across languages rather than binary access; we show our estimates are conservative lower bounds robust to varying contamination assumptions, but cannot fully rule out non-linear contamination."
+  },
+  {
+   "id": "D8",
+   "page": 4,
+   "text": "Second, first-time commits capture only successfulentry: newcomers rejected during review are unobserved, so a positive effect could be masked downstream."
+  }
+ ],
+ "uncovered_units": [],
+ "numeric_claims": [
+  {
+   "claim_id": "C1",
+   "number": "20%",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "commit output on the open-source development task: higher, by approximately 20%"
+  },
+  {
+   "claim_id": "C2/I16",
+   "number": "20%",
+   "unit_id": "U2",
+   "from": "I16",
+   "statement": "Comparing well-supported with less-supported languages, we find Copilot increased commit output by 20% but had zero effect on first-time contributors."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "C1",
+   "number": "20%",
+   "estimate_ids": [
+    "E1_1"
+   ],
+   "printed_in": null,
+   "formula": "exp(effect) - 1",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "E1_1",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The approximately 20% increase is derived by exponentiating the 0.179 log-point effect from the main difference-in-differences model and subtracting 1 (which yields roughly 19.6%).",
+   "unit_id": "U1",
+   "claimed_value": 20.0,
+   "verified": true,
+   "computed": 0.19602074416788362,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "E1_1",
+     "field": "effect_value",
+     "value": 0.179,
+     "source": "Table 1, col Commits (log) Model 2, row Treated×Post",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/I16",
+   "number": "20%",
+   "estimate_ids": [
+    "E1_1"
+   ],
+   "printed_in": null,
+   "formula": "exp(effect) - 1",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "E1_1",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The 20% increase in commit output corresponds to the 0.179 log-point effect size estimated in the main model (exp(0.179) - 1 = 19.6%).",
+   "unit_id": "U2",
+   "claimed_value": 20.0,
+   "verified": true,
+   "computed": 0.19602074416788362,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "E1_1",
+     "field": "effect_value",
+     "value": 0.179,
+     "source": "Table 1, col Commits (log) Model 2, row Treated×Post",
+     "page": 3
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "C1"
+   ],
+   "numeric_claims": [
+    "C1"
+   ],
+   "branch": "one claim, numeric → derived by formula",
+   "main": [
+    "E1_1"
+   ],
+   "chain": "C1",
+   "note": ""
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "C2"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "E2_1",
+    "E3_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  }
+ ]
+}

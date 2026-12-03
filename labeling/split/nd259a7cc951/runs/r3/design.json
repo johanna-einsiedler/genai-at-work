@@ -1,0 +1,801 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "The unit of analysis is the (repository URL, year) pair.",
+   "page": 3,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "natural_experiment",
+   "quote": "Cohort year therefore acts as a natural-experiment proxy for AI adoption.",
+   "page": 1,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "pre_post",
+   "quote": "We compare three consecutive cohorts of undergraduate teams (2024, 2025, 2026) working under the same assignment brief",
+   "page": 1,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "across_person",
+   "quote": "We compare three consecutive cohorts of undergraduate teams",
+   "page": 1,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "team",
+   "quote": "The unit of analysis is the (repository URL, year) pair.",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_platform_data"
+   ],
+   "quote": "github.com/<owner>/<repo> URLs",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2024,
+   "quote": "We compare three consecutive cohorts of undergraduate teams (2024, 2025, 2026)",
+   "page": 1,
+   "_check": "page"
+  },
+  "period_start_month": null,
+  "period_end_year": {
+   "value": 2026,
+   "quote": "We compare three consecutive cohorts of undergraduate teams (2024, 2025, 2026)",
+   "page": 1,
+   "_check": "page"
+  },
+  "period_end_month": null,
+  "sample_size": {
+   "value": -1,
+   "quote": "Teams of four to five students",
+   "page": 2,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "yes",
+   "quote": "assignment also mandates a fixed set of automated quality gates that students are graded on",
+   "page": 2,
+   "_check": "page"
+  },
+  "focus_topic": {
+   "value": "other",
+   "quote": "What does a real software project , accumulated over weeks of AI-assisted work, look like a year or two on?",
+   "page": 1,
+   "proposed": "software_quality",
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [
+    "productivity"
+   ],
+   "quote": "AI assistants make code cheap to produce, so cohorts produce more of it under the same brief.",
+   "page": 5,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "What does a real software project , accumulated over weeks of AI-assisted work, look like a year or two on?",
+   "page": 1,
+   "_check": "page"
+  },
+  "study_notes": "Sample size (participants) is not precisely stated; there are 98 teams in the dataset of 4-5 students each.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Clear descriptions of cohort study acting as a natural experiment."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "building a small Python web application",
+   "task_label": {
+    "value": "programming",
+    "quote": "built a small Python web application using a fixed technology stack",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "built a small Python web application using a fixed technology stack",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "Each team negotiates its own project topic",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "github.com/<owner>/<repo> URLs",
+    "page": 3,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Teams of four to five students built a small Python web application using a fixed technology stack: FastAPI for the backend, Streamlit for the frontend, SQLite for storage",
+    "quote": "Teams of four to five students built a small Python web application using a fixed technology stack: FastAPI for the backend, Streamlit for the frontend, SQLite for storage",
+    "page": 2,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "The assignment specifies three or more interconnected features, an external API integration, and a simple UI",
+    "quote": "The assignment specifies three or more interconnected features, an external API integration, and a simple UI",
+    "page": 2,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "multi-week greenfield projects may accumulate complexity",
+    "quote": "multi-week greenfield projects may accumulate complexity",
+    "page": 5,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "FastAPI for the backend, Streamlit for the frontend, SQLite for storage, and GitHub Actions for continuous integration",
+    "quote": "FastAPI for the backend, Streamlit for the frontend, SQLite for storage, and GitHub Actions for continuous integration",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_notes": "Cohort year acts as a proxy for AI adoption in an educational setting.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "2024 cohort",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "The 2024 cohort started before AI coding assistants reached widespread adoption",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "undergraduate teams",
+      "quote": "undergraduate teams",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "undergraduate teams",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "undergraduate teams",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "at a single university",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "at a single university",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 37,
+      "quote": "37 / 31 / 30 (98 in total) contained Python content and were clonable",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "The 2024 cohort started before AI coding assistants reached widespread adoption",
+      "quote": "The 2024 cohort started before AI coding assistants reached widespread adoption",
+      "page": 1
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "The 2024 cohort started before AI coding assistants reached widespread adoption",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "The 2024 cohort started before AI coding assistants reached widespread adoption",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "The 2024 cohort started before AI coding assistants reached widespread adoption",
+      "page": 1,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "The 2024 cohort started before AI coding assistants reached widespread adoption",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "The 2024 cohort started before AI coding assistants reached widespread adoption",
+      "page": 1,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Pre-AI cohort clearly defined"
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "2025 cohort",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "undergraduate teams",
+      "quote": "undergraduate teams",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "undergraduate teams",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "undergraduate teams",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "at a single university",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "at a single university",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 31,
+      "quote": "37 / 31 / 30 (98 in total) contained Python content and were clonable",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "the 2025 cohort overlapped with their mainstreaming",
+      "quote": "the 2025 cohort overlapped with their mainstreaming",
+      "page": 1
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "AI coding assistants",
+      "quote": "AI coding assistants reached widespread adoption; the 2025 cohort overlapped with their mainstreaming",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "developers ask, the model proposes, the human accepts, revises, or moves on",
+      "page": 1,
+      "proposed": null,
+      "_check": "not_found"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "the 2025 cohort overlapped with their mainstreaming",
+      "page": 1,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "developers ask, the model proposes, the human accepts, revises, or moves on",
+      "page": 1,
+      "_check": "not_found"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "Cohort year therefore acts as a natural-experiment proxy for AI adoption.",
+      "page": 1,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "2025 cohort clearly described"
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "2026 cohort",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "undergraduate teams",
+      "quote": "undergraduate teams",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "undergraduate teams",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "undergraduate teams",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "at a single university",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "at a single university",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 30,
+      "quote": "37 / 31 / 30 (98 in total) contained Python content and were clonable",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "the 2026 cohort began with these tools already an assumed part of the toolchain",
+      "quote": "the 2026 cohort began with these tools already an assumed part of the toolchain",
+      "page": 1
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "AI tools",
+      "quote": "the 2026 cohort began with these tools already an assumed part of the toolchain",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "developers ask, the model proposes, the human accepts, revises, or moves on",
+      "page": 1,
+      "proposed": null,
+      "_check": "not_found"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "the 2026 cohort began with these tools already an assumed part of the toolchain",
+      "page": 1,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "developers ask, the model proposes, the human accepts, revises, or moves on",
+      "page": 1,
+      "_check": "not_found"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "Cohort year therefore acts as a natural-experiment proxy for AI adoption.",
+      "page": 1,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "2026 cohort clearly described"
+      }
+     }
+    },
+    {
+     "arm_id": "C2",
+     "arm_label": "2025 cohort (reference)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "the 2025 cohort overlapped with their mainstreaming",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "undergraduate teams",
+      "quote": "undergraduate teams",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "undergraduate teams",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "undergraduate teams",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "at a single university",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "at a single university",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 31,
+      "quote": "37 / 31 / 30 (98 in total) contained Python content and were clonable",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "the 2025 cohort overlapped with their mainstreaming",
+      "quote": "the 2025 cohort overlapped with their mainstreaming",
+      "page": 1
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "AI coding assistants",
+      "quote": "AI coding assistants reached widespread adoption; the 2025 cohort overlapped with their mainstreaming",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "developers ask, the model proposes, the human accepts, revises, or moves on",
+      "page": 1,
+      "proposed": null,
+      "_check": "not_found"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "the 2025 cohort overlapped with their mainstreaming",
+      "page": 1,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "developers ask, the model proposes, the human accepts, revises, or moves on",
+      "page": 1,
+      "_check": "not_found"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "Cohort year therefore acts as a natural-experiment proxy for AI adoption.",
+      "page": 1,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "2025 cohort as reference clearly defined"
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Clear description of software project"
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Clear details on project requirements"
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "A voluntary post-project survey",
+   "task_label": {
+    "value": null,
+    "quote": "",
+    "page": 5,
+    "proposed": null
+   },
+   "soc_major_group": {
+    "value": "not_applicable",
+    "quote": "A voluntary post-project survey of the 2026 cohort",
+    "page": 5,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": null,
+    "quote": "",
+    "page": 5
+   },
+   "task_embodiment": {
+    "value": null,
+    "quote": "",
+    "page": 5
+   },
+   "knowledge_education": {
+    "value": "A voluntary post-project survey of the 2026 cohort received 23 responses",
+    "quote": "A voluntary post-project survey of the 2026 cohort received 23 responses",
+    "page": 5,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "A voluntary post-project survey",
+    "quote": "A voluntary post-project survey",
+    "page": 5,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "A voluntary post-project survey",
+    "quote": "A voluntary post-project survey",
+    "page": 5,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "A voluntary post-project survey",
+    "quote": "A voluntary post-project survey",
+    "page": 5,
+    "_check": "page"
+   },
+   "task_notes": "Survey of 2026 cohort",
+   "arms": [
+    {
+     "arm_id": "C3",
+     "arm_label": "2026 cohort survey respondents",
+     "is_baseline": true,
+     "control_type": {
+      "value": "none",
+      "quote": "A voluntary post-project survey of the 2026 cohort received 23 responses",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "members of 17 distinct project teams",
+      "quote": "members of 17 distinct project teams",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "members of 17 distinct project teams",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "members of 17 distinct project teams",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "A voluntary post-project survey of the 2026 cohort",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "at a single university",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 23,
+      "quote": "A voluntary post-project survey of the 2026 cohort received 23 responses",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "A voluntary post-project survey of the 2026 cohort",
+      "quote": "A voluntary post-project survey of the 2026 cohort",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "A voluntary post-project survey of the 2026 cohort",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "A voluntary post-project survey of the 2026 cohort",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "A voluntary post-project survey of the 2026 cohort",
+      "page": 5,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "A voluntary post-project survey of the 2026 cohort",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "A voluntary post-project survey of the 2026 cohort",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Survey baseline"
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "2026 cohort survey respondents",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "members of 17 distinct project teams",
+      "quote": "members of 17 distinct project teams",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "members of 17 distinct project teams",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "members of 17 distinct project teams",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "A voluntary post-project survey of the 2026 cohort",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "at a single university",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 23,
+      "quote": "A voluntary post-project survey of the 2026 cohort received 23 responses",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "A voluntary post-project survey of the 2026 cohort",
+      "quote": "A voluntary post-project survey of the 2026 cohort",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Codex, GitHub Copilot, ChatGPT, Deepseek, Cursor, Claude, Perplexity, and Qwen",
+      "quote": "Reported tools span Codex, GitHub Copilot, ChatGPT, Deepseek, Cursor, Claude, Perplexity, and Qwen",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "usage modes were led by project-structure planning (8), code writing (6), debugging (3), and test generation (2)",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "A voluntary post-project survey",
+      "page": 5,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "usage modes were led by project-structure planning (8), code writing (6), debugging (3), and test generation (2)",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "82.6% reported personal AI-tool use",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Survey respondents AI usage"
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Survey task clear"
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Voluntary survey"
+    }
+   }
+  }
+ ]
+}

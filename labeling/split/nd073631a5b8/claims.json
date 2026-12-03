@@ -1,0 +1,644 @@
+{
+ "record_id": "nd073631a5b8",
+ "title": "Offline Reinforcement Learning for Adaptive Support in AI-Assisted Decision-Making",
+ "status": "done",
+ "at": "2026-12-03 16:04",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 7899,
+  "output_tokens": 983,
+  "thinking_tokens": 9402
+ },
+ "cost": 0.140418,
+ "abstract": {
+  "source": "pool",
+  "how": "pdf abstract cut short at line 60 (848 of 2318 characters)",
+  "page": 1,
+  "lines": [
+   49,
+   60
+  ],
+  "text": "AI decision-support tools typically offer a fixed type of assistance, like AI recommendations and explanations, regardless of the specific decision, individual, or broader context. This fixed design has been shown to hinder both human-AI decision accuracy and human skill improvement in the task. We posit that AI assistance needs to be dynamic, changing in response to contextual factors (e.g., AI uncertainty, task difficulty), individual differences, and specified objectives (e.g., decision accuracy, skill improvement). To enable such adaptive support, we propose reinforcement learning (RL) as a general approach for modeling human-AI decision-making to optimize human-AI interaction for diverse objectives. RL enables optimizing various objectives in AI-assisted decision-making by tailoring and adaptively providing decision support to humans - the right type of assistance, to the right person, at the right time. We instantiated our approach with two objectives: human-AI accuracy on the decision-making task and human skill improvement (i.e., learning about the task) and learned decision support policies from previous human-AI interaction data. We compared the optimized policies against several baselines in AI-assisted decision-making. Across two experiments (N = 316 and N = 964), our results consistently demonstrated that people interacting with policies optimized for accuracy achieve significantly higher accuracy - and even human-AI complementarity - compared to those interacting with any other type of AI support. Our results further indicated that human learning was more difficult to optimize than accuracy. While the policies learned the best available actions to optimize learning, participants who interacted with learning-optimized policies showed significant learning improvement only at times. Our research (1) demonstrates offline RL to be a promising approach to model the dynamics of human-AI decision-making, leading to policies that may optimize various objectives and provide novel insights about the AI-assisted decision-making space, and (2) emphasizes the importance of considering skill improvement and other human-centric objectives beyond accuracy in AI-assisted decision-making, opening up the novel research challenge of optimizing human-AI interaction for such objectives."
+ },
+ "intro": {
+  "lines": [
+   61,
+   259
+  ],
+  "pages": [
+   1,
+   3
+  ],
+  "how": "heading: 2 BACKGROUND & RELATED WORK",
+  "chars": 12176
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "AI decision-support tools typically offer a fixed type of assistance, like AI recommendations and explanations, regardless of the specific decision, individual, or broader context.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "This fixed design has been shown to hinder both human-AI decision accuracy and human skill improvement in the task.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "We posit that AI assistance needs to be dynamic, changing in response to contextual factors (e.g., AI uncertainty, task difficulty), individual differences, and specified objectives (e.g., decision accuracy, skill improvement).",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "To enable such adaptive support, we propose reinforcement learning (RL) as a general approach for modeling human-AI decision-making to optimize human-AI interaction for diverse objectives.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "Classified as 'other' because it states the paper's proposal/contribution.",
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "RL enables optimizing various objectives in AI-assisted decision-making by tailoring and adaptively providing decision support to humans - the right type of assistance, to the right person, at the right time.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "We instantiated our approach with two objectives: human-AI accuracy on the decision-making task and human skill improvement (i.e., learning about the task) and learned decision support policies from previous human-AI interaction data.",
+   "kind": "method",
+   "numbers": [
+    "two"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "We compared the optimized policies against several baselines in AI-assisted decision-making.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "Across two experiments (N = 316 and N = 964), our results consistently demonstrated that people interacting with policies optimized for accuracy achieve significantly higher accuracy - and even human-AI complementarity - compared to those interacting with any other type of AI support.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I5",
+     "page": 1,
+     "text": "Across two experiments (N = 316 and N = 964), our results consistently demonstrated that people interacting with policies optimized for arXiv:2403.05911v2 [cs.HC] 14 Apr 2024"
+    },
+    {
+     "id": "I6",
+     "page": 2,
+     "text": "accuracy achieve significantly better accuracy — and even human- AI complementarity — compared to those interacting with any other type of AI support."
+    },
+    {
+     "id": "I45",
+     "page": 3,
+     "text": "Second, our results from the first (N=316) and second (N=964) human-subject studies demonstrated that policies optimized for accuracy consistently, and significantly improved the immediate decision accuracy of both NFC groups compared to various baselines and learningoptimized policies."
+    }
+   ],
+   "intro_has_number": true,
+   "note": "Quantities 'two', '316' and '964' are omitted as they relate to the number of experiments and sample sizes, not the quantities of the finding itself.",
+   "estimate_ids": [
+    "est_E1",
+    "est_E2",
+    "est_E3",
+    "est_E4",
+    "est_E11",
+    "est_E12",
+    "est_E13",
+    "est_E14",
+    "est_E15",
+    "est_E16",
+    "est_E17",
+    "est_E18",
+    "est_E19_1",
+    "est_E20_1"
+   ],
+   "coverage": "partial",
+   "why": "The record supports the higher immediate accuracy of the accuracy-optimized policy compared to all other types of AI support, but it lacks an estimate for human-AI complementarity (such as a comparison to a human-alone baseline).",
+   "number_checks": [
+    {
+     "number": "316",
+     "value": 316.0,
+     "from": "I5",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "964",
+     "value": 964.0,
+     "from": "I5",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "2403.05911",
+     "value": 2403.05911,
+     "from": "I5",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "14",
+     "value": 14.0,
+     "from": "I5",
+     "found": "rounded",
+     "in": "est_E1",
+     "field": "statistic"
+    },
+    {
+     "number": "two",
+     "value": 2.0,
+     "from": "I5",
+     "found": "rounded",
+     "in": "est_E4",
+     "field": "statistic"
+    },
+    {
+     "number": "316",
+     "value": 316.0,
+     "from": "I45",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "964",
+     "value": 964.0,
+     "from": "I45",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "2/7",
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "Our results further indicated that human learning was more difficult to optimize than accuracy.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I7",
+     "page": 2,
+     "text": "Our results further indicated that human learning was more difficult to optimize than accuracy, with participants who interacted with learning-optimized policies showing significant learning improvement only at times."
+    },
+    {
+     "id": "I47",
+     "page": 3,
+     "text": "Our results indicate that it was more challenging to optimize for learning compared to immediate decision accuracy."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record explicitly notes that the actual learning outcome was measured as a post-test and is excluded from the outcomes, making it impossible to support claims about human learning.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A10",
+   "page": 1,
+   "text": "While the policies learned the best available actions to optimize learning, participants who interacted with learning-optimized policies showed significant learning improvement only at times.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I7",
+     "page": 2,
+     "text": "Our results further indicated that human learning was more difficult to optimize than accuracy, with participants who interacted with learning-optimized policies showing significant learning improvement only at times."
+    },
+    {
+     "id": "I46",
+     "page": 3,
+     "text": "On the other hand, the learning-optimized policy led to significantly more learning than the accuracy-optimized policy only for the group low in NFC and only in the first experiment."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record excludes the actual learning outcome, so it lacks the estimates comparing the learning-optimized policy to the accuracy-optimized policy on actual learning.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A11",
+   "page": 1,
+   "text": "Our research (1) demonstrates offline RL to be a promising approach to model the dynamics of human-AI decision-making, leading to policies that may optimize various objectives and provide novel insights about the AI-assisted decision-making space, and (2) emphasizes the importance of considering skill improvement and other human-centric objectives beyond accuracy in AI-assisted decision-making, opening up the novel research challenge of optimizing human-AI interaction for such objectives.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "The digits '(1)' and '(2)' serve as formatting items for listing rather than quantities.",
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "Request permissions from permissions@acm.org."
+  },
+  {
+   "id": "I2",
+   "page": 1,
+   "text": "Conference’17, July 2017, Washington, DC, USA © 2024 Association for Computing Machinery."
+  },
+  {
+   "id": "I3",
+   "page": 1,
+   "text": "ACM ISBN 978-x-xxxx-xxxx-x/YY/MM. . . $15.00 https://doi.org/XXXXXXX.XXXXXXX predominantly focused on decision accuracy alone."
+  },
+  {
+   "id": "I4",
+   "page": 1,
+   "text": "To address this gap, we propose offline reinforcement learning (RL) as a general approach for modeling human-AI decision-making to optimize human-AI interaction for diverse objectives."
+  },
+  {
+   "id": "I5",
+   "page": 1,
+   "text": "Across two experiments (N = 316 and N = 964), our results consistently demonstrated that people interacting with policies optimized for arXiv:2403.05911v2 [cs.HC] 14 Apr 2024"
+  },
+  {
+   "id": "I6",
+   "page": 2,
+   "text": "accuracy achieve significantly better accuracy — and even human- AI complementarity — compared to those interacting with any other type of AI support."
+  },
+  {
+   "id": "I7",
+   "page": 2,
+   "text": "Our results further indicated that human learning was more difficult to optimize than accuracy, with participants who interacted with learning-optimized policies showing significant learning improvement only at times."
+  },
+  {
+   "id": "I8",
+   "page": 2,
+   "text": "Our research (1) demonstrates offline RL to be a promising approach to model the dynamics of human-AI decision-making, leading to policies that may optimize human-centric objectives and provide novel insights about the AI-assisted decision-making space, and (2) emphasizes the importance of considering human-centric objectives beyond decision accuracy in AI-assisted decision-making, opening up the novel research challenge of optimizing human-AI interaction for such objectives."
+  },
+  {
+   "id": "I9",
+   "page": 2,
+   "text": "CCS CONCEPTS •Human-centered computing → Systems and tools for interaction design; Interaction paradigms; Empirical studies in HCI."
+  },
+  {
+   "id": "I10",
+   "page": 2,
+   "text": "KEYWORDS AI-assisted decision-making, overreliance, human-centric objectives, human-centered AI, explainable AI, human-AI interaction, decision support systems ACM Reference Format: Zana Buçinca, Siddharth Swaroop, Amanda E. Paluch, Susan A. Murphy, and Krzysztof Z. Gajos."
+  },
+  {
+   "id": "I11",
+   "page": 2,
+   "text": "Towards Optimizing Human-Centric Objectives in AI-Assisted Decision-Making With Offline Reinforcement Learning."
+  },
+  {
+   "id": "I12",
+   "page": 2,
+   "text": "In Proceedings of ACM Conference (Conference’17)."
+  },
+  {
+   "id": "I13",
+   "page": 2,
+   "text": "ACM, New York, NY, USA, 25 pages. https://doi.org/XXXXXXX.XXXXXXX 1 INTRODUCTION AI-powered assistance is increasingly woven into our decisionmaking with the promise of improving the quality and efficiency of our decisions."
+  },
+  {
+   "id": "I14",
+   "page": 2,
+   "text": "However, beyond decision quality and efficiency, how will this assistance affect us — our skills and growth, the joy we derive from our tasks, the way we collaborate with others, or the agency we feel in the workplace?"
+  },
+  {
+   "id": "I15",
+   "page": 2,
+   "text": "The emerging human-AI dyads form sociotechnical systems that produce both tangible (e.g., decisions) and socio-psychological outcomes [68, 80]."
+  },
+  {
+   "id": "I16",
+   "page": 2,
+   "text": "Decades of research in work design have highlighted and empirically demonstrated that human-centric socio-psychological outcomes, like competence or autonomy, are crucial mediators of motivation, performance, and overall well-being in the workplace [24, 34, 56, 61, 62]."
+  },
+  {
+   "id": "I17",
+   "page": 2,
+   "text": "Yet, the present design and development of AI decision aids has been narrowly fixated on improving only the accuracy of the decisions, largely neglecting other human-centric objectives that the decision-maker may value and find motivating in their work (e.g., skill improvement, autonomy, social belonging [ 25])."
+  },
+  {
+   "id": "I18",
+   "page": 2,
+   "text": "While immense effort has been invested in the development of human-AI interaction techniques to enhance accuracy (e.g., [11, 23, 55, 57]), almost no research has considered or explicitly studied how to optimize human-centric objectives in AI-assisted decision-making."
+  },
+  {
+   "id": "I19",
+   "page": 2,
+   "text": "We posit that as AI assistance becomes integral to our daily tasks and workflow, it is essential that we maintain control over its both shortand long-term impact on decision-maker’s well-being and quality of life."
+  },
+  {
+   "id": "I20",
+   "page": 2,
+   "text": "To guide this impact effectively, we must account for the human decision-maker and devise methods and techniques to explicitly optimize for human-centric objectives along with accuracy in AI-assisted decision-making."
+  },
+  {
+   "id": "I21",
+   "page": 2,
+   "text": "But why may the existing decision support paradigm be insufficient in optimizing such human-centric objectives?"
+  },
+  {
+   "id": "I22",
+   "page": 2,
+   "text": "First, even with decision accuracy as the primary objective, the design of current AI decision-support tools generally provides a fixed type of support — like an AI recommendation and an explanation — regardless of the specific decision, person, or context."
+  },
+  {
+   "id": "I23",
+   "page": 2,
+   "text": "Meanwhile, alternative human-AI interaction approaches are being developed (e.g., cognitive forcing [11], evaluative AI [55], self explanation [23], explanation without decision recommendation [31])."
+  },
+  {
+   "id": "I24",
+   "page": 2,
+   "text": "Additionally, there is growing evidence that the choice of the optimal human-AI interaction approach — even when considering only accuracy as the objective — depends on multiple contextual factors, including factors specific to a decision instance (such as a person’s knowledge and confidence related to particular a decision instance) as well as AI’s confidence [59]."
+  },
+  {
+   "id": "I25",
+   "page": 2,
+   "text": "However, we do not yet have fully systematized knowledge to indicate what type of interaction should be presented under what circumstances."
+  },
+  {
+   "id": "I26",
+   "page": 2,
+   "text": "Considering multiple objectives and importance of context in AI-assisted decision-making, we believe that AI support needs to be dynamic, changing in response to context and individuals while optimizing decision accuracy and other specified human-centric objectives."
+  },
+  {
+   "id": "I27",
+   "page": 2,
+   "text": "For instance, such dynamic assistance may prevent human overreliance on AI by withholding AI assistance in cases when the AI is uncertain, rather than offering recommendations and explanations for every decision task."
+  },
+  {
+   "id": "I28",
+   "page": 2,
+   "text": "When focusing on improving human skills, it may show partial support (e.g., only explanations) instead of providing decision recommendations (“the answer”) to encourage deeper cognitive engagement and learning [31]."
+  },
+  {
+   "id": "I29",
+   "page": 2,
+   "text": "Or envisioning futures in which we seek to enhance collaboration and relatedness in the workplace [24], such dynamic assistance may even at appropriate times advise decision-makers to seek insights from a more experienced colleague, or to form a team to tackle complex decision-making scenarios that an individual is uncertain about."
+  },
+  {
+   "id": "I30",
+   "page": 2,
+   "text": "To enable dynamic AI support that adapts based on the context and objectives, in this paper, we cast the problem of human-AI decision-making as a Markov Decision Process and learn policies that optimize different objectives with offline reinforcement learning (RL)."
+  },
+  {
+   "id": "I31",
+   "page": 2,
+   "text": "We propose RL as a particularly appealing approach for optimizing human-centric objectives in AI-assisted decision-making due to its ability to model objectives that are sparse or harder to capture (like human learning or task enjoyment) as part of the reward, to capture human-centric and contextual factors (e.g., human’s skill, load, motivation, AI’s uncertainty) as part of the state space, and adapt the support with an action space comprised of different types of human-AI interaction techniques effective for specific contexts."
+  },
+  {
+   "id": "I32",
+   "page": 2,
+   "text": "Our proposed approach uses offline RL to derive optimal support policies from existing datasets of human-AI decisions with various AI assistance."
+  },
+  {
+   "id": "I33",
+   "page": 2,
+   "text": "Our proposed approach is highly customizable, with the potential to optimize various objectives in AI-assisted decisionmaking by appropriately crafting the reward and constructing the state and action spaces."
+  },
+  {
+   "id": "I34",
+   "page": 2,
+   "text": "For this paper, we focus on optimizingdecision accuracy and human learning about the task as two important objectives to optimize in AI-assisted decision-making, and examples"
+  },
+  {
+   "id": "I35",
+   "page": 3,
+   "text": "of dense (accuracy) and sparse (human learning) rewards in our proposed approach."
+  },
+  {
+   "id": "I36",
+   "page": 3,
+   "text": "Drawing on insights from prior work, we construct (i) an action space with four different assistance types that may be effective to optimize these two objectives and (ii) a state space that, along with relevant contextual factors (e.g., AI uncertainty), includes human-centric factors and individual differences, such as people’s Need for Cognition (NFC)."
+  },
+  {
+   "id": "I37",
+   "page": 3,
+   "text": "NFC, a stable personality trait indicating a person’s inclination towards cognitively demanding activities, plays a crucial role in determining how likely a person is to engage with AI support [11, 31], thereby influencing the effectiveness of different human-AI interaction techniques to achieve objectives that require cognitive engagement (e.g., human learning)."
+  },
+  {
+   "id": "I38",
+   "page": 3,
+   "text": "We first conducted a data collection study (N=142) in which participants made sequential decisions related to an exercise prescription task."
+  },
+  {
+   "id": "I39",
+   "page": 3,
+   "text": "In the data collection study, participants interacted with an exploratory decision-support policy that sampled AI assistance types uniformly."
+  },
+  {
+   "id": "I40",
+   "page": 3,
+   "text": "From these interaction data, we applied Q-learning to learn policies that optimized accuracy (immediate accuracy on the task), human learning (accuracy on post-intervention questions), or a combination of both."
+  },
+  {
+   "id": "I41",
+   "page": 3,
+   "text": "We conducted two types of evaluations of our approach: a computational evaluation of the optimized policies, and two studies with human-subjects interacting with the optimized policies and various baselines."
+  },
+  {
+   "id": "I42",
+   "page": 3,
+   "text": "First, our computational analysis and interpretation of the learned policies revealed that optimal policies are different, in meaningful ways and in line with current understanding of the space, for different objectives, contexts, and people with different levels of Need for Cognition (NFC)."
+  },
+  {
+   "id": "I43",
+   "page": 3,
+   "text": "Examining the policies further led to discovering new insights about the AI-assisted decision-making space."
+  },
+  {
+   "id": "I44",
+   "page": 3,
+   "text": "Specifically, we discovered that participants low in NFC are unlikely to request AI assistance when that assistance is offered on demand."
+  },
+  {
+   "id": "I45",
+   "page": 3,
+   "text": "Second, our results from the first (N=316) and second (N=964) human-subject studies demonstrated that policies optimized for accuracy consistently, and significantly improved the immediate decision accuracy of both NFC groups compared to various baselines and learningoptimized policies."
+  },
+  {
+   "id": "I46",
+   "page": 3,
+   "text": "On the other hand, the learning-optimized policy led to significantly more learning than the accuracy-optimized policy only for the group low in NFC and only in the first experiment."
+  },
+  {
+   "id": "I47",
+   "page": 3,
+   "text": "Our results indicate that it was more challenging to optimize for learning compared to immediate decision accuracy."
+  },
+  {
+   "id": "I48",
+   "page": 3,
+   "text": "We believe this is partially due to the weakness of the signal and the lack of actions (i.e., human-AI interaction techniques) that robustly improve learning."
+  }
+ ],
+ "estimates_claimed": {
+  "est_E1": [
+   "A8"
+  ],
+  "est_E2": [
+   "A8"
+  ],
+  "est_E3": [
+   "A8"
+  ],
+  "est_E4": [
+   "A8"
+  ],
+  "est_E11": [
+   "A8"
+  ],
+  "est_E12": [
+   "A8"
+  ],
+  "est_E13": [
+   "A8"
+  ],
+  "est_E14": [
+   "A8"
+  ],
+  "est_E15": [
+   "A8"
+  ],
+  "est_E16": [
+   "A8"
+  ],
+  "est_E17": [
+   "A8"
+  ],
+  "est_E18": [
+   "A8"
+  ],
+  "est_E19_1": [
+   "A8"
+  ],
+  "est_E20_1": [
+   "A8"
+  ]
+ },
+ "main_unclaimed": [
+  "est_E5",
+  "est_E6",
+  "est_E7",
+  "est_E8",
+  "est_E9",
+  "est_E10",
+  "est_E21",
+  "est_E22",
+  "est_E23",
+  "est_E24",
+  "est_E25",
+  "est_E26",
+  "est_E27",
+  "est_E28",
+  "est_E29"
+ ],
+ "counts": {
+  "sentences": 11,
+  "results": 3,
+  "with_number": 0,
+  "without_number": 3,
+  "intro_gives_number": 1,
+  "restated": 3,
+  "exact": 0,
+  "consistent": 0,
+  "partial": 1,
+  "none": 2,
+  "numbers_stated": 7,
+  "numbers_found": 2
+ }
+}

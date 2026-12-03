@@ -1,0 +1,495 @@
+{
+ "tasks": [
+  {
+   "quote": "The quantitative operational component collects production metrics and service quality indicators over 8 quarters",
+   "page": 3,
+   "task_id": "T1",
+   "name": "Bank operations",
+   "description": "Bank operational data for retail and commercial banking operations across six functional areas over 8 quarters.",
+   "sample": "staff in frontline and back office varying between retail and commercial banking operations from three commercial banks",
+   "check": "page"
+  },
+  {
+   "quote": "the survey component collects banker perceptions about AI's impact on banker work, providing depth to the production and service quality metrics",
+   "page": 3,
+   "task_id": "T2",
+   "name": "Banker survey",
+   "description": "Cross-sectional structured survey of banking professionals assessing AI usage intensity, productivity, and perceived impact.",
+   "sample": "214 valid questionnaires were returned",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "the eight quarters preceding and following phased AI rollout.",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Before AI",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Before the implementation of AI-driven process improvements",
+   "sample": "staff in frontline and back office from three commercial banks",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "following the implementation of AI-driven process improvements.",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "After AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Phased rollout of AI across key banking functions",
+   "sample": "staff in frontline and back office from three commercial banks",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "A structured questionnaire (Likert -scale, 1 = Strongly Disagree to 5 = Strongly Agree) covering",
+   "page": 3,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Survey reference",
+   "is_reference": true,
+   "control_type": "none",
+   "treatment": "No comparison group, single arm descriptive and baseline for correlations",
+   "sample": "surveyed bankers",
+   "n": 214,
+   "n_quote": "There were 300 questionnaires sent out of which 214 valid questionnaires were returned (71.3%).",
+   "n_page": 3,
+   "model_quote": "A structured questionnaire (Likert-scale, 1 = Strongly Disagree to 5 = Strongly Agree) covering perceived workload change",
+   "check": "snapped",
+   "n_check": "page"
+  },
+  {
+   "quote": "Survey participants indicated that they employ various types of AI-powered tools in their professional life.",
+   "page": 5,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Survey respondents",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Respondents using various AI-powered tools",
+   "sample": "surveyed bankers",
+   "n": 214,
+   "n_quote": "Table 1: Demographic and Role Profile of Survey Respondents (n = 214)",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "To measure the change in banker productivity associated with AI adoption, using task-completion and efficiency indicators.",
+   "page": 2,
+   "outcome_id": "O_prod",
+   "measure": "Average tasks completed per day",
+   "unit": "tasks/day",
+   "direction": "up",
+   "how_measured": "extracted from bank performance dashboards",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Customer Satisfaction (CSAT) and Average Query-Resolution Time figures in Figure 4 plots customer satisfaction and resolution time respectively over a period of eight quarters",
+   "page": 6,
+   "outcome_id": "O_csat",
+   "measure": "Customer Satisfaction (CSAT)",
+   "unit": "percentage",
+   "direction": "up",
+   "how_measured": "CSAT survey scores extracted from bank performance dashboards",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "recipient",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "average query-resolution time, error rates, and customer satisfaction (CSAT) survey scores for the eight quarters preceding and following phased AI rollout.",
+   "page": 4,
+   "outcome_id": "O_time",
+   "measure": "Average Query-Resolution Time",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "extracted from bank performance dashboards",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "Productivity Index (0-150), derived from a benchmark of task-completion self-report and system logging data.",
+   "page": 5,
+   "outcome_id": "O_index",
+   "measure": "Productivity Index",
+   "unit": "index score",
+   "direction": "up",
+   "how_measured": "derived from task-completion self-report and system logging data",
+   "finding_type": "productivity_time",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "index",
+   "check": "page"
+  },
+  {
+   "quote": "The mean scores for six perceived-impact statements are presented in Figure 5.",
+   "page": 7,
+   "outcome_id": "O_perceived",
+   "measure": "Perceived Impact of AI on Their Work",
+   "unit": "Likert scale (1-5)",
+   "direction": "neutral",
+   "how_measured": "structured questionnaire",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "AI chatbots and virtual assistants being the most widely used category, followed by predictive analytics for credit or risk assessment.",
+   "page": 5,
+   "outcome_id": "O_usage",
+   "measure": "Distribution of AI Tools Used",
+   "unit": "percentage",
+   "direction": "neutral",
+   "how_measured": "self-reported in structured questionnaire",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "AI adoption is associated with a statistically significant and practically meaningful increase in banker productivity across every functional area studied",
+   "page": 7,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Bank operations, After AI versus Before AI on Average tasks completed per day, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The figures in Table 2 and Figure 1 show the average amount of tasks that were completed per day for each functional area both prior to and following the implementation of AI-driven process improvements.",
+   "page": 4,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Loan Processing",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 1"
+   ],
+   "statement": "In Bank operations, After AI versus Before AI on Average tasks completed per day, for Loan Processing.",
+   "check": "page"
+  },
+  {
+   "quote": "The figures in Table 2 and Figure 1 show the average amount of tasks that were completed per day for each functional area both prior to and following the implementation of AI-driven process improvements.",
+   "page": 4,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Customer Onboarding",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 1"
+   ],
+   "statement": "In Bank operations, After AI versus Before AI on Average tasks completed per day, for Customer Onboarding.",
+   "check": "page"
+  },
+  {
+   "quote": "The figures in Table 2 and Figure 1 show the average amount of tasks that were completed per day for each functional area both prior to and following the implementation of AI-driven process improvements.",
+   "page": 4,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Query Resolution",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 1"
+   ],
+   "statement": "In Bank operations, After AI versus Before AI on Average tasks completed per day, for Query Resolution.",
+   "check": "page"
+  },
+  {
+   "quote": "The figures in Table 2 and Figure 1 show the average amount of tasks that were completed per day for each functional area both prior to and following the implementation of AI-driven process improvements.",
+   "page": 4,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Transaction Processing",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 1"
+   ],
+   "statement": "In Bank operations, After AI versus Before AI on Average tasks completed per day, for Transaction Processing.",
+   "check": "page"
+  },
+  {
+   "quote": "The figures in Table 2 and Figure 1 show the average amount of tasks that were completed per day for each functional area both prior to and following the implementation of AI-driven process improvements.",
+   "page": 4,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Compliance Checks",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 1"
+   ],
+   "statement": "In Bank operations, After AI versus Before AI on Average tasks completed per day, for Compliance Checks.",
+   "check": "page"
+  },
+  {
+   "quote": "The figures in Table 2 and Figure 1 show the average amount of tasks that were completed per day for each functional area both prior to and following the implementation of AI-driven process improvements.",
+   "page": 4,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_prod",
+   "subgroup": "Report Generation",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 1"
+   ],
+   "statement": "In Bank operations, After AI versus Before AI on Average tasks completed per day, for Report Generation.",
+   "check": "page"
+  },
+  {
+   "quote": "The CSAT scores have consistently increased from 71% during Q1 2024 to 89% in Q4 2025",
+   "page": 6,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_csat",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 4"
+   ],
+   "statement": "In Bank operations, After AI versus Before AI on Customer Satisfaction (CSAT), for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "the average time of query resolution has dropped from 48 hours to 12 hours over the same period.",
+   "page": 6,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 4"
+   ],
+   "statement": "In Bank operations, After AI versus Before AI on Average Query-Resolution Time, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The Pearson correlation coefficient r≈0.81 (p<0.001) resulted a strong positive relationship (as shown in Figure 3).",
+   "page": 5,
+   "estimand_id": "E10",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_index",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 3"
+   ],
+   "statement": "In Banker survey, Survey respondents versus Survey reference on Productivity Index, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The respondents were most agreed that the use of AI helped to increase the accuracy of the transactions (mean=4.4)",
+   "page": 7,
+   "estimand_id": "E11",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_perceived",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Banker survey, Survey respondents versus Survey reference on Perceived Impact of AI on Their Work, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 2 details the distribution of the primary use of AI tools among the sample with AI chatbots and virtual assistants being the most widely used category",
+   "page": 5,
+   "estimand_id": "E12",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_usage",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Banker survey, Survey respondents versus Survey reference on Distribution of AI Tools Used, for full sample.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "To ensure a proportional representation across six functional areas —loan processing, customer onboarding, query resolution, transactional processing, compliance check and report generation —a stratified random sampling technique was used.",
+   "page": 3,
+   "label": "Loan Processing",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Functional area: Loan Processing",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "To ensure a proportional representation across six functional areas —loan processing, customer onboarding, query resolution, transactional processing, compliance check and report generation —a stratified random sampling technique was used.",
+   "page": 3,
+   "label": "Customer Onboarding",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Functional area: Customer Onboarding",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "To ensure a proportional representation across six functional areas —loan processing, customer onboarding, query resolution, transactional processing, compliance check and report generation —a stratified random sampling technique was used.",
+   "page": 3,
+   "label": "Query Resolution",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Functional area: Query Resolution",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "To ensure a proportional representation across six functional areas —loan processing, customer onboarding, query resolution, transactional processing, compliance check and report generation —a stratified random sampling technique was used.",
+   "page": 3,
+   "label": "Transaction Processing",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Functional area: Transaction Processing",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "On each of the six functions, average completion task rose, with the highest ratio of improvement in completion tasks for tasks that were rules-based/dominant document intensive (report generation up 180%, compliance checks up 117%).",
+   "page": 4,
+   "label": "Compliance Checks",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Functional area: Compliance Checks",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "On each of the six functions, average completion task rose, with the highest ratio of improvement in completion tasks for tasks that were rules-based/dominant document intensive (report generation up 180%, compliance checks up 117%).",
+   "page": 4,
+   "label": "Report Generation",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Functional area: Report Generation",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

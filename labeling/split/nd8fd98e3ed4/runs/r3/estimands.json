@@ -1,0 +1,1215 @@
+{
+ "tasks": [
+  {
+   "quote": "We tackle this question by examining a novel dataset of more than 160,000 entrepreneurial entries on Product Hunt, an online platform where entrepreneurs introduce new digital products to the public.",
+   "page": 3,
+   "task_id": "T1",
+   "name": "Entrepreneurial entry and outcomes on Product Hunt",
+   "description": "Entrepreneurs launch new digital products to the public on Product Hunt, where they are evaluated and ranked daily.",
+   "sample": "160,143 product launches",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "We examine monthly data from April 2020 to July 2025 and yearly data from 2019 to 2025 which provide balanced pre- and post-period around the release of ChatGPT-3.5",
+   "page": 5,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Pre-ChatGPT",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "before the public release of ChatGPT-3.5",
+   "sample": "new digital products",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "We leverage the public release of ChatGPT-3.5 in November 2022 as a shock that sharply expanded access to generative AI technology.",
+   "page": 7,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Post-ChatGPT",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "public release of ChatGPT-3.5",
+   "sample": "new digital products",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "The outcome variable is the logarithm of the number of entries per month, separately for solo",
+   "page": 8,
+   "outcome_id": "O1",
+   "measure": "the logarithm of the number of entries per month",
+   "unit": "log count",
+   "direction": "up",
+   "how_measured": "aggregate product launches to the monthly level",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "model_quote": "The outcome variable is the logarithm of the number of entries per month, separately for solo and team-founded ventures.",
+   "check": "snapped"
+  },
+  {
+   "quote": "Specifically, a venture is classified as one-shot if it exhibits no subsequent updates within 12 months of its initial launch.",
+   "page": 6,
+   "outcome_id": "O2",
+   "measure": "indicator for one-shot entry",
+   "unit": "share",
+   "direction": "neutral",
+   "how_measured": "exhibits no subsequent updates within 12 months of its initial launch",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "output",
+   "finding_type_proposed": "persistence",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "We measure the distinctiveness of newly launched products based on the rarity of their tag combinations relative to other products launched on the same day.",
+   "page": 7,
+   "outcome_id": "O3",
+   "measure": "rarity of their tag combinations",
+   "unit": "distinctiveness",
+   "direction": "up",
+   "how_measured": "relative to other products launched on the same day",
+   "finding_type": "output_diversity",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "P reSharec denotes the average monthly solo share for category c during the pre-ChatGPT period.",
+   "page": 23,
+   "outcome_id": "O4",
+   "measure": "solo share",
+   "unit": "share",
+   "direction": "neutral",
+   "how_measured": "average monthly solo share",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "output",
+   "finding_type_proposed": "founder composition",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "The outcome variable is an indicator equal to one if a newly launched venture is team-based, and zero otherwise.",
+   "page": 8,
+   "outcome_id": "O5",
+   "measure": "indicator equal to one if a newly launched venture is team-based",
+   "unit": "share",
+   "direction": "neutral",
+   "how_measured": "share of products appearing in different ranking tiers",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "output",
+   "finding_type_proposed": "founder composition",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "the dependent variable is an indicator for the given team size",
+   "page": 39,
+   "outcome_id": "O6",
+   "measure": "indicator for team size 1",
+   "unit": "share",
+   "direction": "neutral",
+   "how_measured": "share of launches by team size",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "output",
+   "finding_type_proposed": "founder composition",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Changes in distribution of team sizes within Top 10 rankings",
+   "page": 39,
+   "outcome_id": "O7",
+   "measure": "indicator for team size 2",
+   "unit": "share",
+   "direction": "neutral",
+   "how_measured": "share of launches by team size",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "output",
+   "finding_type_proposed": "founder composition",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "share of team size categories within the Top 10 rankings.",
+   "page": 10,
+   "outcome_id": "O8",
+   "measure": "indicator for team size 3",
+   "unit": "share",
+   "direction": "neutral",
+   "how_measured": "share of launches by team size",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "output",
+   "finding_type_proposed": "founder composition",
+   "measure_kind_proposed": null,
+   "check": "table_cells"
+  },
+  {
+   "quote": "Quarterly share of team size categories within the Top 10 rankings.",
+   "page": 12,
+   "outcome_id": "O9",
+   "measure": "indicator for team size 4",
+   "unit": "share",
+   "direction": "neutral",
+   "how_measured": "share of launches by team size",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "output",
+   "finding_type_proposed": "founder composition",
+   "measure_kind_proposed": null,
+   "check": "table_cells"
+  },
+  {
+   "quote": "Quarterly share of ventures by founding team size within Top 10",
+   "page": 32,
+   "outcome_id": "O10",
+   "measure": "indicator for team size 5",
+   "unit": "share",
+   "direction": "neutral",
+   "how_measured": "share of launches by team size",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "output",
+   "finding_type_proposed": "founder composition",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Share of new ventures launched by team size.",
+   "page": 27,
+   "outcome_id": "O11",
+   "measure": "indicator for team size 5+",
+   "unit": "share",
+   "direction": "neutral",
+   "how_measured": "share of launches by team size",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "output",
+   "finding_type_proposed": "founder composition",
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The key coefficient captures differential change in entry rates between solo and team-based ventures after November 30, 2022.",
+   "page": 7,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "solo vs. team",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A2",
+    "Figure 1b"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on the logarithm of the number of entries per month, for solo vs. team.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "In Equation 2, the coefficients βk trace this differential effect across event years, allowing us to assess pre-treatment trends and the dynamic evolution of the response.",
+   "page": 8,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "solo vs. team",
+   "horizon": "Event year -3",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3",
+    "Figure A2"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on the logarithm of the number of entries per month, for solo vs. team, at Event year -3.",
+   "check": "other_page"
+  },
+  {
+   "quote": "In Equation 2, the coefficients βk trace this differential effect across event years, allowing us to assess pre-treatment trends and the dynamic evolution of the response.",
+   "page": 8,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "solo vs. team",
+   "horizon": "Event year -2",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3",
+    "Figure A2"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on the logarithm of the number of entries per month, for solo vs. team, at Event year -2.",
+   "check": "other_page"
+  },
+  {
+   "quote": "In Equation 2, the coefficients βk trace this differential effect across event years, allowing us to assess pre-treatment trends and the dynamic evolution of the response.",
+   "page": 8,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "solo vs. team",
+   "horizon": "Event year -1",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3",
+    "Figure A2"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on the logarithm of the number of entries per month, for solo vs. team, at Event year -1.",
+   "check": "other_page"
+  },
+  {
+   "quote": "In Equation 2, the coefficients βk trace this differential effect across event years, allowing us to assess pre-treatment trends and the dynamic evolution of the response.",
+   "page": 8,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "solo vs. team",
+   "horizon": "Event year 1",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3",
+    "Figure A2"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on the logarithm of the number of entries per month, for solo vs. team, at Event year 1.",
+   "check": "other_page"
+  },
+  {
+   "quote": "In Equation 2, the coefficients βk trace this differential effect across event years, allowing us to assess pre-treatment trends and the dynamic evolution of the response.",
+   "page": 8,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "solo vs. team",
+   "horizon": "Event year 2",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3",
+    "Figure A2"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on the logarithm of the number of entries per month, for solo vs. team, at Event year 2.",
+   "check": "other_page"
+  },
+  {
+   "quote": "In Equation 2, the coefficients βk trace this differential effect across event years, allowing us to assess pre-treatment trends and the dynamic evolution of the response.",
+   "page": 8,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "solo vs. team",
+   "horizon": "Event year 3",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A3",
+    "Figure A2"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on the logarithm of the number of entries per month, for solo vs. team, at Event year 3.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Model-free evidence in Figure 1a shows that while both solo and team entries increase following the shock, the growth in solo entries is substantially larger",
+   "page": 9,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "solo ventures",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1a"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on the logarithm of the number of entries per month, for solo ventures.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Model-free evidence in Figure 1a shows that while both solo and team entries increase following the shock, the growth in solo entries is substantially larger",
+   "page": 9,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "team ventures",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1a"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on the logarithm of the number of entries per month, for team ventures.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Figure 4a shows that the share of one-shot entries increased following the release of ChatGPT-3.5.",
+   "page": 13,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "solo ventures",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4a"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on indicator for one-shot entry, for solo ventures.",
+   "check": "other_page"
+  },
+  {
+   "quote": "more than twice the increase observed for team-based ventures in Figure 4b.",
+   "page": 13,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "team ventures",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4b"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on indicator for one-shot entry, for team ventures.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The coefficient β captures the differential change in product distinctiveness for solo ventures relative to team ventures in the post-ChatGPT period.",
+   "page": 25,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "solo vs. team",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A4",
+    "Figure 5b"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on rarity of their tag combinations, for solo vs. team.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The coefficients βk trace the evolution of the distinctiveness gap between solo and team ventures over time.",
+   "page": 25,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "solo vs. team",
+   "horizon": "Event year -3",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5",
+    "Figure A4"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on rarity of their tag combinations, for solo vs. team, at Event year -3.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The coefficients βk trace the evolution of the distinctiveness gap between solo and team ventures over time.",
+   "page": 25,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "solo vs. team",
+   "horizon": "Event year -2",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5",
+    "Figure A4"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on rarity of their tag combinations, for solo vs. team, at Event year -2.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The coefficients βk trace the evolution of the distinctiveness gap between solo and team ventures over time.",
+   "page": 25,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "solo vs. team",
+   "horizon": "Event year -1",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5",
+    "Figure A4"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on rarity of their tag combinations, for solo vs. team, at Event year -1.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The coefficients βk trace the evolution of the distinctiveness gap between solo and team ventures over time.",
+   "page": 25,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "solo vs. team",
+   "horizon": "Event year 1",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5",
+    "Figure A4"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on rarity of their tag combinations, for solo vs. team, at Event year 1.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The coefficients βk trace the evolution of the distinctiveness gap between solo and team ventures over time.",
+   "page": 25,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "solo vs. team",
+   "horizon": "Event year 2",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5",
+    "Figure A4"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on rarity of their tag combinations, for solo vs. team, at Event year 2.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The coefficients βk trace the evolution of the distinctiveness gap between solo and team ventures over time.",
+   "page": 25,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "solo vs. team",
+   "horizon": "Event year 3",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A5",
+    "Figure A4"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on rarity of their tag combinations, for solo vs. team, at Event year 3.",
+   "check": "other_page"
+  },
+  {
+   "quote": "As shown in Figure 5a, product distinctiveness increases following the release of ChatGPT-3.5 for both solo and team ventures",
+   "page": 14,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "solo ventures",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5a"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on rarity of their tag combinations, for solo ventures.",
+   "check": "other_page"
+  },
+  {
+   "quote": "As shown in Figure 5a, product distinctiveness increases following the release of ChatGPT-3.5 for both solo and team ventures",
+   "page": 14,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "team ventures",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5a"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on rarity of their tag combinations, for team ventures.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Consistent with the cross-sectional evidence, historically team-heavy categories displayed a pronounced and sustained increase in solo share following Q4 2022 (Figure 3a)",
+   "page": 12,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "team-heavy categories",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3a"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on solo share, for team-heavy categories.",
+   "check": "other_page"
+  },
+  {
+   "quote": "whereas historically solo-heavy categories exhibited comparatively modest changes (Figure 3b).",
+   "page": 12,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "solo-heavy categories",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3b"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on solo share, for solo-heavy categories.",
+   "check": "other_page"
+  },
+  {
+   "quote": "This pattern is corroborated by a category-level regression, in which higher pre-shock solo-founder shares are associated with smaller post-shock increases in solo entry",
+   "page": 11,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2",
+    "Figure A3"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on solo share.",
+   "check": "other_page"
+  },
+  {
+   "quote": "teams account for the majority of the Top 10, with their share even increasing from 50% to 53%",
+   "page": 15,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Top 10 tier",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6",
+    "Figure 6a",
+    "Figure A5"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on indicator equal to one if a newly launched venture is team-based, for Top 10 tier.",
+   "check": "other_page"
+  },
+  {
+   "quote": "A similar pattern holds for the Top 30, where team representation rises from 38% to 40%",
+   "page": 15,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Top 30 tier",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6",
+    "Figure 6a",
+    "Figure A5"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on indicator equal to one if a newly launched venture is team-based, for Top 30 tier.",
+   "check": "other_page"
+  },
+  {
+   "quote": "As the definition of “top” is broadened to include relatively lower-quality products, however, team representation declines",
+   "page": 15,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Top 50 tier",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6",
+    "Figure 6a",
+    "Figure A5"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on indicator equal to one if a newly launched venture is team-based, for Top 50 tier.",
+   "check": "not_found"
+  },
+  {
+   "quote": "Across all products, the share of team-based ventures decreased by two percentage points.",
+   "page": 16,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A6",
+    "Figure 6a",
+    "Figure A5"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on indicator equal to one if a newly launched venture is team-based.",
+   "check": "other_page"
+  },
+  {
+   "quote": "The coefficient β in captures the post-ChatGPT change in the share of solo ventures",
+   "page": 26,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Top 10 tier",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A7",
+    "Figure 6b",
+    "Figure A6"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on indicator for team size 1, for Top 10 tier.",
+   "check": "other_page"
+  },
+  {
+   "quote": "while β + δs captures the corresponding post-ChatGPT change for team size s.",
+   "page": 26,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "Top 10 tier",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A7",
+    "Figure 6b",
+    "Figure A6"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on indicator for team size 2, for Top 10 tier.",
+   "check": "other_page"
+  },
+  {
+   "quote": "while β + δs captures the corresponding post-ChatGPT change for team size s.",
+   "page": 26,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "Top 10 tier",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A7",
+    "Figure 6b",
+    "Figure A6"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on indicator for team size 3, for Top 10 tier.",
+   "check": "other_page"
+  },
+  {
+   "quote": "while β + δs captures the corresponding post-ChatGPT change for team size s.",
+   "page": 26,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "Top 10 tier",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A7",
+    "Figure 6b",
+    "Figure A6"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on indicator for team size 4, for Top 10 tier.",
+   "check": "other_page"
+  },
+  {
+   "quote": "while β + δs captures the corresponding post-ChatGPT change for team size s.",
+   "page": 26,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "Top 10 tier",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A7",
+    "Figure 6b",
+    "Figure A6"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on indicator for team size 5, for Top 10 tier.",
+   "check": "other_page"
+  },
+  {
+   "quote": "while β + δs captures the corresponding post-ChatGPT change for team size s.",
+   "page": 26,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "Top 10 tier",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table A7",
+    "Figure 6b",
+    "Figure A6"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on indicator for team size 5+, for Top 10 tier.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Monthly counts of new ventures launched by team size, normalized to 1 in the pre-ChatGPT period.",
+   "page": 27,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "team size 1",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A1"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on the logarithm of the number of entries per month, for team size 1.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Monthly counts of new ventures launched by team size, normalized to 1 in the pre-ChatGPT period.",
+   "page": 27,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "team size 2",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A1"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on the logarithm of the number of entries per month, for team size 2.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Monthly counts of new ventures launched by team size, normalized to 1 in the pre-ChatGPT period.",
+   "page": 27,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "team size 3",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A1"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on the logarithm of the number of entries per month, for team size 3.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Monthly counts of new ventures launched by team size, normalized to 1 in the pre-ChatGPT period.",
+   "page": 27,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "team size 4",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A1"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on the logarithm of the number of entries per month, for team size 4.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Monthly counts of new ventures launched by team size, normalized to 1 in the pre-ChatGPT period.",
+   "page": 27,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "team size 5",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A1"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on the logarithm of the number of entries per month, for team size 5.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Monthly counts of new ventures launched by team size, normalized to 1 in the pre-ChatGPT period.",
+   "page": 27,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "team size 5+",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A1"
+   ],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on the logarithm of the number of entries per month, for team size 5+.",
+   "check": "other_page"
+  },
+  {
+   "quote": "Entrepreneurial entry increased sharply following the release of ChatGPT-3.5, rising by 40% from 29,326 in 2022 to 41,169 in 2023",
+   "page": 9,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Entrepreneurial entry and outcomes on Product Hunt, Post-ChatGPT versus Pre-ChatGPT on the logarithm of the number of entries per month.",
+   "check": "other_page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "We distinguish between solo ventures (one maker) and team-based ventures (two or more makers)",
+   "page": 6,
+   "label": "solo vs. team",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "solo ventures compared to team-based ventures",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "post-ChatGPT growth in entry is driven disproportionately by solo founders.",
+   "page": 9,
+   "label": "solo ventures",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "solo ventures (one maker)",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "while both solo and team entries increase following the shock, the growth in solo entries is substantially larger",
+   "page": 9,
+   "label": "team ventures",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "team-based ventures (two or more makers)",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Categories that were more team-heavy before the shock experienced larger increases in solo entries",
+   "page": 11,
+   "label": "team-heavy categories",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "pre-shock solo-founder share falls below ... the overall mean",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "whereas categories that were solo-dominated showed more modest changes.",
+   "page": 11,
+   "label": "solo-heavy categories",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "pre-shock solo-founder share falls ... above the overall mean",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "teams account for the majority of the Top 10, with their share even increasing from 50% to 53%",
+   "page": 15,
+   "label": "Top 10 tier",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Top 10",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "A similar pattern holds for the Top 30, where team representation rises from 38% to 40%",
+   "page": 15,
+   "label": "Top 30 tier",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Top 30",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "As the definition of “top” is broadened to include relatively lower-quality products, however, team representation declines",
+   "page": 15,
+   "label": "Top 50 tier",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Top 50",
+   "ordered_by": null,
+   "position": null,
+   "check": "not_found"
+  },
+  {
+   "quote": "indicator variables for team sizes 2, 3, 4, 5, and 5+, with solo ventures (team size 1) serving as the reference category.",
+   "page": 26,
+   "label": "team size 1",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "team size 1",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "indicator variables for team sizes 2, 3, 4, 5, and 5+, with solo ventures (team size 1) serving as the reference category.",
+   "page": 26,
+   "label": "team size 2",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "team sizes 2",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "indicator variables for team sizes 2, 3, 4, 5, and 5+, with solo ventures (team size 1) serving as the reference category.",
+   "page": 26,
+   "label": "team size 3",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "team sizes 3",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "indicator variables for team sizes 2, 3, 4, 5, and 5+, with solo ventures (team size 1) serving as the reference category.",
+   "page": 26,
+   "label": "team size 4",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "team sizes 4",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "indicator variables for team sizes 2, 3, 4, 5, and 5+, with solo ventures (team size 1) serving as the reference category.",
+   "page": 26,
+   "label": "team size 5",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "team sizes 5",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "indicator variables for team sizes 2, 3, 4, 5, and 5+, with solo ventures (team size 1) serving as the reference category.",
+   "page": 26,
+   "label": "team size 5+",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "team sizes 5+",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "earlier pre-treatment periods (event years -3 and -2, 2019 and 2020) exhibit coefficients",
+   "page": 35,
+   "label": "Event year -3",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "2019",
+   "check": "other_page"
+  },
+  {
+   "quote": "earlier pre-treatment periods (event years -3 and -2, 2019 and 2020) exhibit coefficients",
+   "page": 35,
+   "label": "Event year -2",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "2020",
+   "check": "other_page"
+  },
+  {
+   "quote": "estimate for the year immediately preceding the release (event year -1, 2021) is negative",
+   "page": 35,
+   "label": "Event year -1",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "2021",
+   "check": "other_page"
+  },
+  {
+   "quote": "Event year indexes calendar years relative to the release, with coefficients reported relative to calendar year 2022 (event year 0).",
+   "page": 35,
+   "label": "Event year 1",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "2023",
+   "check": "other_page"
+  },
+  {
+   "quote": "Event year indexes calendar years relative to the release, with coefficients reported relative to calendar year 2022 (event year 0).",
+   "page": 35,
+   "label": "Event year 2",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "2024",
+   "check": "other_page"
+  },
+  {
+   "quote": "Event year indexes calendar years relative to the release, with coefficients reported relative to calendar year 2022 (event year 0).",
+   "page": 35,
+   "label": "Event year 3",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "2025",
+   "check": "other_page"
+  }
+ ]
+}

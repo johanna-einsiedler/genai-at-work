@@ -1,0 +1,3503 @@
+{
+ "record_id": "ndf7074ede80",
+ "title": "ChatGPT Access and Writing Skill: A Bayesian Reanalysis of an Online Randomized Experiment",
+ "at": "2026-12-03 16:21",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 47736,
+  "output_tokens": 5472,
+  "thinking_tokens": 12361
+ },
+ "cost": 0.309468,
+ "tasks": [
+  {
+   "quote": "College-educated professionals recruited on Prolific, working in marketing, grant writing, consulting, data analysis, human resources, and management, completed two occupation-specific writing tasks under a monetary incentive.",
+   "page": 4,
+   "task_id": "T1",
+   "name": "occupation-specific writing task",
+   "description": "Participants completed an occupation-specific writing task (the second of two tasks) with or without access to ChatGPT, and a follow-up survey two months later.",
+   "sample": "College-educated professionals",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Participants in the comparison condition were instructed to create an account on Overleaf, a document editor, and were not given ChatGPT access for the second task",
+   "page": 12,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Comparison",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "instructed to create an account on Overleaf, a document editor, and were not given ChatGPT access for the second task",
+   "sample": "College-educated professionals",
+   "n": 187,
+   "n_quote": "Primary sample (linear and convex conditions) 172 187",
+   "n_page": 40,
+   "check": "page",
+   "model_n_quote": "Primary sample (linear and convex conditions) [Comparison] 187",
+   "n_check": "snapped"
+  },
+  {
+   "quote": "After the first task, participants in the access condition were instructed to create a ChatGPT account and told they could use it on the second task.",
+   "page": 12,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "ChatGPT access",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "instructed to create a ChatGPT account and told they could use it on the second task",
+   "sample": "College-educated professionals",
+   "n": 172,
+   "n_quote": "Primary sample (linear and convex conditions) 172",
+   "n_page": 40,
+   "check": "page",
+   "model_n_quote": "Primary sample (linear and convex conditions) [ChatGPT access] 172",
+   "n_check": "snapped"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Graders who were not told the writer’s condition rated each essay on a 1–7 scale for overall quality, writing quality, content quality, and originality.",
+   "page": 13,
+   "outcome_id": "O1",
+   "measure": "second-task writing grade",
+   "unit": "1 to 7 scale",
+   "direction": "up",
+   "how_measured": "rated each essay on a 1–7 scale for writing quality",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "For Hypothesis 2, writing and content grades were modeled jointly with a residual correlation; the estimand is the content interaction minus the writing interaction.",
+   "page": 17,
+   "outcome_id": "O2",
+   "measure": "content minus writing interaction",
+   "unit": "difference in standardized interactions",
+   "direction": "neutral",
+   "how_measured": "writing and content grades were modeled jointly with a residual correlation; the estimand is the content interaction minus the writing interaction",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "For Hypothesis 3, a location-scale model let the mean and the standard deviation of each grade differ by condition, with no other predictors",
+   "page": 17,
+   "outcome_id": "O3",
+   "measure": "originality minus writing log standard-deviation ratio",
+   "unit": "difference in log standard-deviation ratios",
+   "direction": "neutral",
+   "how_measured": "a location-scale model let the mean and the standard deviation of each grade differ by condition",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Two single items, each rated from 1 to 10, ask how skilled or effective the person felt on the task just completed and how much the person enjoyed it.",
+   "page": 14,
+   "outcome_id": "O4",
+   "measure": "felt effectiveness",
+   "unit": "1 to 10 scale",
+   "direction": "up",
+   "how_measured": "single item rated from 1 to 10 asking how skilled or effective the person felt on the task just completed",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Two single items, each rated from 1 to 10, ask how skilled or effective the person felt on the task just completed and how much the person enjoyed it.",
+   "page": 14,
+   "outcome_id": "O5",
+   "measure": "enjoyment",
+   "unit": "1 to 10 scale",
+   "direction": "up",
+   "how_measured": "single item rated from 1 to 10 asking how much the person enjoyed the task",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "At the two-month follow-up, participants reported whether they had used ChatGPT or a similar chatbot in their job in the past week.",
+   "page": 13,
+   "outcome_id": "O6",
+   "measure": "workplace adoption of ChatGPT",
+   "unit": "percentage points",
+   "direction": "up",
+   "how_measured": "self-reported use of ChatGPT or a similar chatbot in their job in the past week",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "In the access group, second-task writing grades depended less on first-task writing grades than in the comparison group: the condition-by-baseline interaction was −0.159",
+   "page": 21,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "first-task writing grade",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on O1, for first-task writing grade.",
+   "check": "page"
+  },
+  {
+   "quote": "The content interaction minus the writing interaction was −0.01 [−0.14, 0.11], with P(direction) = .423, an interval that includes zero",
+   "page": 21,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference of condition-by-baseline interactions",
+   "exhibits": [
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on O2.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The originality-minus-writing difference in log standard-deviation ratios was −0.01 [−0.14, 0.12], with P(direction) = .576",
+   "page": 21,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference of log standard-deviation ratios",
+   "exhibits": [
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on O3.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The condition effect on felt effectiveness on the second task was 0.12 [−0.06, 0.29], with P(direction) = .905",
+   "page": 21,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on O4.",
+   "check": "page"
+  },
+  {
+   "quote": "the condition-by-grade interaction for felt effectiveness was −0.11 [−0.27, 0.06], with P(direction) = .894",
+   "page": 21,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "first-essay overall grade",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on O4, for first-essay overall grade.",
+   "check": "page"
+  },
+  {
+   "quote": "Access was associated with higher enjoyment of the second task, 0.44 [0.29, 0.60], with P(direction) = 1.000",
+   "page": 21,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on O5.",
+   "check": "page"
+  },
+  {
+   "quote": "the condition-by-grade interaction for enjoyment was 0.04 [−0.11, 0.19], with P(direction) = .299",
+   "page": 21,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "first-essay overall grade",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on O5, for first-essay overall grade.",
+   "check": "page"
+  },
+  {
+   "quote": "Two months later, the risk difference in use at work was 13.4 [3.0, 23.5] percentage points, with P(difference > 0) = .994",
+   "page": 24,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "two-month follow-up",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on O6, at two-month follow-up.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_1_1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Main table reporting Bayesian posteriors for the hypotheses.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Mdn [95% CrI]",
+    "row": "H1: condition × first-task writing grade",
+    "page": 41
+   },
+   "specification": "Bayesian regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 352,
+   "effect_reported": "−0.159",
+   "effect_value": -0.159,
+   "effect_type": "regression_coefficient",
+   "effect_units": "sd_units",
+   "se": null,
+   "ci_low": -0.317,
+   "ci_high": -0.002,
+   "p_value": null,
+   "p_reported": ".976",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "−0.159 [−0.317, −0.002]",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "sd_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "H1: condition × first-task writing grade | −0.159 [−0.317, −0.002] | .976",
+   "page": 41,
+   "text_quote": "In the access group, second-task writing grades depended less on first-task writing grades than in the comparison group: the condition-by-baseline interaction was −0.159 [−0.317, −0.002], with P(direction) = .976 (Hypothesis 1).",
+   "text_page": 21,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_1_2",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Alternative estimator (OLS).",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 22
+   },
+   "specification": "Ordinary least squares",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "−0.17",
+   "effect_value": -0.17,
+   "effect_type": "regression_coefficient",
+   "effect_units": "sd_units",
+   "se": null,
+   "ci_low": -0.35,
+   "ci_high": 0.02,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "sd_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The ordinary least squares estimates had the same signs as the posterior medians; for Hypothesis 1 the estimate was −0.17, with an HC3 95% confidence interval of [−0.35, 0.02] and a person-bootstrap interval of [−0.35, 0.02]",
+   "page": 22,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_1_3",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Alternative estimator (Censored model).",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 22
+   },
+   "specification": "Censored model",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "−0.18",
+   "effect_value": -0.18,
+   "effect_type": "regression_coefficient",
+   "effect_units": "sd_units",
+   "se": null,
+   "ci_low": -0.34,
+   "ci_high": -0.01,
+   "p_value": null,
+   "p_reported": ".983",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "sd_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Among the exploratory models, censored models for the bounded grades gave a Hypothesis 1 interaction of −0.18 [−0.34, −0.01], with P(direction) = .983",
+   "page": 22,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_1_4",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Alternative estimator (Grader-level).",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 22
+   },
+   "specification": "Grader-level model with random intercepts",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "−0.09",
+   "effect_value": -0.09,
+   "effect_type": "regression_coefficient",
+   "effect_units": "sd_units",
+   "se": null,
+   "ci_low": -0.18,
+   "ci_high": -0.01,
+   "p_value": null,
+   "p_reported": ".981",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "sd_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The grader-level model with grader and person random intercepts gave −0.09 [−0.18, −0.01], with P(direction) = .981",
+   "page": 22,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_1_5",
+   "estimand_id": "E1",
+   "role": "robustness",
+   "why_role": "Alternative priors (halved).",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 22
+   },
+   "specification": "Bayesian regression with halved prior scales",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "−0.147",
+   "effect_value": -0.147,
+   "effect_type": "regression_coefficient",
+   "effect_units": "sd_units",
+   "se": null,
+   "ci_low": -0.301,
+   "ci_high": 0.004,
+   "p_value": null,
+   "p_reported": ".972",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "sd_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "the largest change was for Hypothesis 1 under halved scales, −0.147 [−0.301, 0.004], with P(direction) = .972",
+   "page": 22,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_2_1",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Main table reporting Bayesian posteriors.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Mdn [95% CrI]",
+    "row": "H2: content minus writing interaction",
+    "page": 41
+   },
+   "specification": "Joint model of correlated grades",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 352,
+   "effect_reported": "−0.01",
+   "effect_value": -0.01,
+   "effect_type": "other",
+   "effect_units": "sd_units",
+   "se": null,
+   "ci_low": -0.14,
+   "ci_high": 0.11,
+   "p_value": null,
+   "p_reported": ".423",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "difference_of_interactions",
+   "cell_as_printed": "−0.01 [−0.14, 0.11]",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "sd_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "H2: content minus writing interaction | −0.01 [−0.14, 0.11] | .423",
+   "page": 41,
+   "text_quote": "The content interaction minus the writing interaction was −0.01 [−0.14, 0.11], with P(direction) = .423, an interval that includes zero, so the data do not distinguish the two interactions (Hypothesis 2).",
+   "text_page": 21,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_3_1",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Main table reporting Bayesian posteriors.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Mdn [95% CrI]",
+    "row": "H3: originality minus writing log SD ratio",
+    "page": 41
+   },
+   "specification": "Location-scale model",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 353,
+   "effect_reported": "−0.01",
+   "effect_value": -0.01,
+   "effect_type": "other",
+   "effect_units": "difference of log SD ratios",
+   "se": null,
+   "ci_low": -0.14,
+   "ci_high": 0.12,
+   "p_value": null,
+   "p_reported": ".576",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "difference_of_log_sd_ratios",
+   "cell_as_printed": "−0.01 [−0.14, 0.12]",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "other",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "H3: originality minus writing log SD ratio | −0.01 [−0.14, 0.12] | .576",
+   "page": 41,
+   "text_quote": "The originality-minus-writing difference in log standard-deviation ratios was −0.01 [−0.14, 0.12], with P(direction) = .576 (Hypothesis 3).",
+   "text_page": 21,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_3_2",
+   "estimand_id": "E3",
+   "role": "robustness",
+   "why_role": "Alternative estimator (censored model).",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 22
+   },
+   "specification": "Censored model",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "−0.03",
+   "effect_value": -0.03,
+   "effect_type": "other",
+   "effect_units": "difference of log SD ratios",
+   "se": null,
+   "ci_low": -0.24,
+   "ci_high": 0.19,
+   "p_value": null,
+   "p_reported": ".595",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "difference_of_log_sd_ratios",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "other",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "and a Hypothesis 3 contrast of −0.03 [−0.24, 0.19], with P(direction) = .595.",
+   "page": 22,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_4_1",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Main table reporting Bayesian posteriors.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Mdn [95% CrI]",
+    "row": "H4: condition, felt effectiveness",
+    "page": 41
+   },
+   "specification": "Bayesian regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 352,
+   "effect_reported": "0.12",
+   "effect_value": 0.12,
+   "effect_type": "regression_coefficient",
+   "effect_units": "sd_units",
+   "se": null,
+   "ci_low": -0.06,
+   "ci_high": 0.29,
+   "p_value": null,
+   "p_reported": ".905",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.12 [−0.06, 0.29]",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "H4: condition, felt effectiveness | 0.12 [−0.06, 0.29] | .905",
+   "page": 41,
+   "text_quote": "The condition effect on felt effectiveness on the second task was 0.12 [−0.06, 0.29], with P(direction) = .905",
+   "text_page": 21,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_4_2",
+   "estimand_id": "E4",
+   "role": "robustness",
+   "why_role": "Alternative estimator (ordinal model).",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 22
+   },
+   "specification": "Ordinal model",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.38",
+   "effect_value": 0.38,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log odds",
+   "se": null,
+   "ci_low": 0.0,
+   "ci_high": 0.75,
+   "p_value": null,
+   "p_reported": ".977",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "logit_or_probit",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Ordinal models gave, on the log-odds scale, condition effects of 0.38 [0.00, 0.75], with P(direction) = .977, on felt effectiveness",
+   "page": 22,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_5_1",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Main table reporting Bayesian posteriors.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Mdn [95% CrI]",
+    "row": "H4: condition × first-essay overall grade",
+    "page": 41
+   },
+   "specification": "Bayesian regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 352,
+   "effect_reported": "−0.11",
+   "effect_value": -0.11,
+   "effect_type": "regression_coefficient",
+   "effect_units": "sd_units",
+   "se": null,
+   "ci_low": -0.27,
+   "ci_high": 0.06,
+   "p_value": null,
+   "p_reported": ".894",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "−0.11 [−0.27, 0.06]",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "sd_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "H4: condition × first-essay overall grade | −0.11 [−0.27, 0.06] | .894",
+   "page": 41,
+   "text_quote": "and the condition-by-grade interaction for felt effectiveness was −0.11 [−0.27, 0.06], with P(direction) = .894 (Hypothesis 4).",
+   "text_page": 21,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_5_2",
+   "estimand_id": "E5",
+   "role": "robustness",
+   "why_role": "Alternative estimator (ordinal model).",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 22
+   },
+   "specification": "Ordinal model",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "−0.28",
+   "effect_value": -0.28,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log odds",
+   "se": null,
+   "ci_low": -0.63,
+   "ci_high": 0.07,
+   "p_value": null,
+   "p_reported": ".937",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "logit_or_probit",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "and condition-by-grade interactions of −0.28 [−0.63, 0.07], with P(direction) = .937, and 0.14 [−0.22, 0.50], with P(direction) = .227, respectively.",
+   "page": 22,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_6_1",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Main table reporting Bayesian posteriors.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Mdn [95% CrI]",
+    "row": "H5: condition, enjoyment",
+    "page": 41
+   },
+   "specification": "Bayesian regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 352,
+   "effect_reported": "0.44",
+   "effect_value": 0.44,
+   "effect_type": "regression_coefficient",
+   "effect_units": "sd_units",
+   "se": null,
+   "ci_low": 0.29,
+   "ci_high": 0.6,
+   "p_value": null,
+   "p_reported": "1.000",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.44 [0.29, 0.60]",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "H5: condition, enjoyment | 0.44 [0.29, 0.60] | 1.000",
+   "page": 41,
+   "text_quote": "Access was associated with higher enjoyment of the second task, 0.44 [0.29, 0.60], with P(direction) = 1.000",
+   "text_page": 21,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_6_2",
+   "estimand_id": "E6",
+   "role": "robustness",
+   "why_role": "Alternative estimator (OLS).",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 22
+   },
+   "specification": "Ordinary least squares",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.45",
+   "effect_value": 0.45,
+   "effect_type": "regression_coefficient",
+   "effect_units": "sd_units",
+   "se": null,
+   "ci_low": 0.28,
+   "ci_high": 0.61,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "and for the condition effect on enjoyment it was 0.45, with intervals of [0.28, 0.61] and [0.28, 0.61].",
+   "page": 22,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_6_3",
+   "estimand_id": "E6",
+   "role": "robustness",
+   "why_role": "Alternative estimator (ordinal model).",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 22
+   },
+   "specification": "Ordinal model",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.17",
+   "effect_value": 1.17,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log odds",
+   "se": null,
+   "ci_low": 0.79,
+   "ci_high": 1.57,
+   "p_value": null,
+   "p_reported": "1.000",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "logit_or_probit",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "and 1.17 [0.79, 1.57], with P(direction) = 1.000, on enjoyment",
+   "page": 22,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_7_1",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Main table reporting Bayesian posteriors.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Mdn [95% CrI]",
+    "row": "H5: condition × first-essay overall grade",
+    "page": 41
+   },
+   "specification": "Bayesian regression",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 352,
+   "effect_reported": "0.04",
+   "effect_value": 0.04,
+   "effect_type": "regression_coefficient",
+   "effect_units": "sd_units",
+   "se": null,
+   "ci_low": -0.11,
+   "ci_high": 0.19,
+   "p_value": null,
+   "p_reported": ".299",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.04 [−0.11, 0.19]",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "sd_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "H5: condition × first-essay overall grade | 0.04 [−0.11, 0.19] | .299",
+   "page": 41,
+   "text_quote": "and the condition-by-grade interaction for enjoyment was 0.04 [−0.11, 0.19], with P(direction) = .299 (Hypothesis 5).",
+   "text_page": 21,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_7_2",
+   "estimand_id": "E7",
+   "role": "robustness",
+   "why_role": "Alternative estimator (ordinal model).",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 22
+   },
+   "specification": "Ordinal model",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.14",
+   "effect_value": 0.14,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log odds",
+   "se": null,
+   "ci_low": -0.22,
+   "ci_high": 0.5,
+   "p_value": null,
+   "p_reported": ".227",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "logit_or_probit",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "and condition-by-grade interactions of −0.28 [−0.63, 0.07], with P(direction) = .937, and 0.14 [−0.22, 0.50], with P(direction) = .227, respectively.",
+   "page": 22,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_8_1",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Multiple imputation model indicated as primary in table note.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "RD, pp [95% CrI]",
+    "row": "MI (primary)",
+    "page": 42
+   },
+   "specification": "Multiple imputation",
+   "n_ref": null,
+   "mean_ref": 28.8,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 42.2,
+   "sd_treat": null,
+   "n_obs": 359,
+   "effect_reported": "13.4",
+   "effect_value": 13.4,
+   "effect_type": "mean_difference",
+   "effect_units": "percentage points",
+   "se": null,
+   "ci_low": 3.0,
+   "ci_high": 23.5,
+   "p_value": null,
+   "p_reported": ".994",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "13.4 [3.0, 23.5]",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "MI (primary) | 42.2 | 28.8 | 13.4 [3.0, 23.5] | .994",
+   "page": 42,
+   "text_quote": "Over all 359 participants in the primary sample, the multiple-imputation risk difference was 13.4 [3.0, 23.5] percentage points, with P(difference > 0) = .994, and model-standardized adoption was 42.2% in the access group and 28.8% in the comparison group.",
+   "text_page": 23,
+   "check": "page",
+   "text_check": "not_found"
+  },
+  {
+   "estimate_id": "est_8_2",
+   "estimand_id": "E8",
+   "role": "robustness",
+   "why_role": "Complete case sample restriction.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "RD, pp [95% CrI]",
+    "row": "Complete case",
+    "page": 42
+   },
+   "specification": "Complete case",
+   "n_ref": null,
+   "mean_ref": 28.3,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 41.8,
+   "sd_treat": null,
+   "n_obs": 276,
+   "effect_reported": "13.5",
+   "effect_value": 13.5,
+   "effect_type": "mean_difference",
+   "effect_units": "percentage points",
+   "se": null,
+   "ci_low": 3.1,
+   "ci_high": 23.7,
+   "p_value": null,
+   "p_reported": ".995",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "13.5 [3.1, 23.7]",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Complete case | 41.8 | 28.3 | 13.5 [3.1, 23.7] | .995",
+   "page": 42,
+   "text_quote": "Among the 276 participants with the adoption item and every covariate observed, the complete-case risk difference was 13.5 [3.1, 23.7] percentage points, with P(difference > 0) = .995.",
+   "text_page": 23,
+   "check": "page",
+   "text_check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O2"
+   ],
+   "estimands": [
+    "E1",
+    "E2"
+   ],
+   "estimates": [
+    "est_1_1",
+    "est_1_2",
+    "est_1_3",
+    "est_1_4",
+    "est_1_5",
+    "est_2_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "College-educated professionals recruited on Prolific, working in marketing, grant writing, consulting, data analysis, human resources, and management, completed two occupation-specific writing tasks under a monetary incentive.",
+    "level_page": 4,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Comparison",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "College-educated professionals",
+      "n_arm": 187
+     },
+     {
+      "arm_id": "T1",
+      "label": "ChatGPT access",
+      "is_reference": false,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "College-educated professionals",
+      "n_arm": 172
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "performance_dispersion",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "estimands": [
+    "E3"
+   ],
+   "estimates": [
+    "est_3_1",
+    "est_3_2"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "College-educated professionals recruited on Prolific, working in marketing, grant writing, consulting, data analysis, human resources, and management, completed two occupation-specific writing tasks under a monetary incentive.",
+    "level_page": 4,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Comparison",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "College-educated professionals",
+      "n_arm": 187
+     },
+     {
+      "arm_id": "T1",
+      "label": "ChatGPT access",
+      "is_reference": false,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "College-educated professionals",
+      "n_arm": 172
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T1",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O4",
+    "O5"
+   ],
+   "estimands": [
+    "E4",
+    "E5",
+    "E6",
+    "E7"
+   ],
+   "estimates": [
+    "est_4_1",
+    "est_4_2",
+    "est_5_1",
+    "est_5_2",
+    "est_6_1",
+    "est_6_2",
+    "est_6_3",
+    "est_7_1",
+    "est_7_2"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "College-educated professionals recruited on Prolific, working in marketing, grant writing, consulting, data analysis, human resources, and management, completed two occupation-specific writing tasks under a monetary incentive.",
+    "level_page": 4,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Comparison",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "College-educated professionals",
+      "n_arm": 187
+     },
+     {
+      "arm_id": "T1",
+      "label": "ChatGPT access",
+      "is_reference": false,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "College-educated professionals",
+      "n_arm": 172
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T1",
+   "category": "adoption_usage",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O6"
+   ],
+   "estimands": [
+    "E8"
+   ],
+   "estimates": [
+    "est_8_1",
+    "est_8_2"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "College-educated professionals recruited on Prolific, working in marketing, grant writing, consulting, data analysis, human resources, and management, completed two occupation-specific writing tasks under a monetary incentive.",
+    "level_page": 4,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Comparison",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "College-educated professionals",
+      "n_arm": 187
+     },
+     {
+      "arm_id": "T1",
+      "label": "ChatGPT access",
+      "is_reference": false,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "College-educated professionals",
+      "n_arm": 172
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P6",
+    "page": 4,
+    "text": "Random assignment rules out that self-selection. One such experiment assigned access to ChatGPT at random (Noy & Zhang, 2023a). College-educated professionals recruited on Prolific, working in marketing, grant writing, consulting, data analysis, human resources, and management, completed two occupation-specific writing tasks under a monetary incentive. After the first task, a random half were instructed to sign up for ChatGPT and permitted to use it on the second task; the other half signed up for a document editor. In the main incentive conditions, the access group spent less time and received higher grades (Noy & Zhang, 2023a, p. 188).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P7",
+    "page": 4,
+    "text": "A follow-up survey two months later invited everyone who completed the main survey (Noy & Zhang, 2023b, p. 6), and 42% of the access group and 27% of the comparison group reported using ChatGPT in their jobs in the past week (Noy & Zhang, 2023a, p. 190). People whose first essay received a lower grade gained more on the second (Noy & Zhang, 2023a, p. 188; Figure 2, p. 190). The data and code are public (Noy, 2023). Studies of generative tools in other kinds of work report average gains that are uneven across workers.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P15",
+    "page": 7,
+    "text": "went with larger gains (Noy & Zhang, 2023a, p. 188) favors compensation, and the hypotheses below take that direction; a result in the opposite direction would favor accumulation. Work-design research adds that the effect of a digital technology depends on how it is inserted into the task and on the person’s skill, autonomy, and feedback (Parker & Grote, 2022). In this experiment, people were free to use the tool however they liked on one task, so differences between people in the effect reflect access as offered, not any prescribed way of using the tool.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P25",
+    "page": 10,
+    "text": "Participants Participants were college-educated professionals recruited on Prolific in six occupations: marketing, grant writing, consulting, data analysis, human resources, and management (Noy & Zhang, 2023a). The original authors screened participants on self-reported occupation and preferentially recruited those with college degrees and full-time employment; after the first 20 data-analyst responses, data analysts were screened in only if they reported writing code to analyze data as one of their main job tasks, and respondents who twice failed the comprehension checks on the instructions were screened out (Noy & Zhang, 2023b, pp. 2, 8).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P30",
+    "page": 12,
+    "text": "Design and Randomization The design is a two-group, parallel online randomized experiment with a pretest (first task) and posttest (second task) in a single online session, with a follow-up survey about two months later. Access condition was assigned after the first task and its follow-up questions (Noy & Zhang, 2023b, Figure S.1, p. 5). Payment scheme was randomized at the start of the survey: a linear bonus per grade point, a convex bonus with an extra payment for high grades, or an exacttime condition that fixed time on each task (Noy & Zhang, 2023b, p. 3).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 96
+   },
+   {
+    "chunk": "P31",
+    "page": 12,
+    "text": "For payment scheme, the first 189 respondents were assigned with a Qualtrics random-integer function; because it did not produce the intended 40/40/20 split, the original authors then used the Qualtrics randomly present element feature with allocations of 36% linear, 42% convex, and 22% exact-time (Noy & Zhang, 2023b, p. 8). Task order (which of two occupation-specific prompts came first) was also randomized (Noy & Zhang, 2023b, Figure S.1, p. 5). Half of the participants were assigned to the access condition and half to the comparison condition (Noy & Zhang, 2023a, p. 187).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P32",
+    "page": 12,
+    "text": "Neither the article nor the supplement describes how the assignment to condition was generated, and the archival files record each participant’s condition but no random draw for it (Noy, 2023). The randomization procedure, allocation concealment, and implementation were the original authors’; I had no role in them. Participants could not be blinded to condition. Graders were a separate Prolific sample who rated essays without being told the writer’s condition. Intervention After the first task, participants in the access condition were instructed to create a ChatGPT account and told they could use it on the second task.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 96
+   },
+   {
+    "chunk": "P33",
+    "page": 12,
+    "text": "Participants in the comparison condition were instructed to create an account on Overleaf, a document editor, and were not given ChatGPT access for the second task (Noy & Zhang, 2023a). Use of ChatGPT was",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 34
+   },
+   {
+    "chunk": "P34",
+    "page": 13,
+    "text": "permitted, not required, and how participants used it was not controlled. The estimand is therefore the effect of being offered access (an intention-to-treat effect), not the effect of using the tool. Self-reported use on the second task is described but does not define the groups, because use was not randomized. Measures Writing Quality Graders who were not told the writer’s condition rated each essay on a 1–7 scale for overall quality, writing quality, content quality, and originality. Following the original authors’ code (Noy, 2023), every grader whose grades correlate below .10 with those of the other graders who saw the same essays was screened out (in the original report, 23 of 148 graders; Noy & Zhang, 2023b, p. 7), and each person-level score was the mean of the remaining graders’ ratings.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 131
+   },
+   {
+    "chunk": "P35",
+    "page": 13,
+    "text": "The writing, content, and originality grades of the second essay are the outcomes for Hypotheses 1–3, and the same grades of the first essay are baseline covariates. In the original report, each essay had three graders, and the mean within-essay correlation among graders was .44 (Noy & Zhang, 2023a, p. 187). Grading rows marked as retries were dropped before the mean was taken. Interrater agreement on the analysis sample is reported in the Table 1 note as intraclass correlation coefficients, ICC(1) and ICC(k). Workplace Adoption At the two-month follow-up, participants reported whether they had used ChatGPT or a similar chatbot in their job in the past week.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 107
+   },
+   {
+    "chunk": "P40",
+    "page": 15,
+    "text": "of general self-efficacy or job satisfaction, and they are described here by their content. Ratings of the first task are covariates; ratings of the second task are the outcomes for Hypotheses 4 and 5. Procedure In one online session, participants consented, completed the first writing task, rated how much they enjoyed it and how effective they felt, were assigned to condition and set up the assigned tool, completed the second task, and rated it again. A separate pool of graders rated the essays. About two months later, participants were invited to a follow-up survey that asked about use of ChatGPT in their jobs (Noy & Zhang, 2023a).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 107
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": true,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 6,
+    "text": "Aims taken up and withdrawn in earlier revisions are listed in the Appendix (Earlier Aims Withdrawn and the Hypotheses Restored).",
+    "unit_ids": [],
+    "may_hold": "Earlier aims withdrawn and hypotheses restored"
+   },
+   {
+    "id": "X2",
+    "page": 7,
+    "text": "The original supplement found that ChatGPT “does not have greater benefits for treated respondents whose writing skills are poor relative to their other skills” (Noy & Zhang, 2023b, Figure S.4(b), p. 91), so this hypothesis rests on that reasoning and tests it directly.",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "Benefits for respondents with poor writing skills"
+   },
+   {
+    "id": "X3",
+    "page": 10,
+    "text": "Neither the article nor the supplement reports a screen on country of residence, and the archival survey files contain no country item (Noy, 2023), so the participants’ countries cannot be described.",
+    "unit_ids": [],
+    "may_hold": "Screening on country of residence"
+   },
+   {
+    "id": "X4",
+    "page": 10,
+    "text": "The original authors’ published analysis sample is 453 participants (Noy & Zhang, 2023a, p. 187), whereas the supplement reports that recruitment stopped at 450 responses (Noy & Zhang, 2023b, p. 8); neither source explains the difference.",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3",
+     "U4"
+    ],
+    "may_hold": "Recruitment stopping response count"
+   },
+   {
+    "id": "X5",
+    "page": 11,
+    "text": "The primary sample is the participants in the linear and convex incentive conditions, 359; the exact-time condition is described but not modeled (see Appendix, Exploratory Analyses and Model Checks Not Built).",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3",
+     "U4"
+    ],
+    "may_hold": "Exploratory analyses and model checks not built"
+   },
+   {
+    "id": "X6",
+    "page": 12,
+    "text": "Neither the article nor the supplement describes how the assignment to condition was generated, and the archival files record each participant’s condition but no random draw for it (Noy, 2023).",
+    "unit_ids": [],
+    "may_hold": "Generation of assignment to condition"
+   },
+   {
+    "id": "X7",
+    "page": 14,
+    "text": "A posttask item asking whether ChatGPT was used on the second task (Noy, 2023, ReadMe for Replication Pkg.pdf, p. 4) is reported by condition for description only and is not a covariate (see Appendix, Posttask ChatGPT-Use Items Excluded as Covariates).",
+    "unit_ids": [],
+    "may_hold": "Posttask ChatGPT-use items excluded as covariates"
+   },
+   {
+    "id": "X8",
+    "page": 15,
+    "text": "The original authors give a budget reason for the stop and report no interim analysis or statistical stopping rule (Noy & Zhang, 2023b, p. 8), and this reanalysis has no interim analysis: the outcomes were analyzed in a planned real-data analysis on October 30, 2026, and, for the adoption analyses, in a corrected follow-up analysis the same day after a disclosed postfreeze correction (see Appendix, Adoption Analyses Reestimated After a Code Correction).",
+    "unit_ids": [
+     "U4"
+    ],
+    "may_hold": "Adoption analyses reestimated after a code correction"
+   },
+   {
+    "id": "X9",
+    "page": 15,
+    "text": "No harms or adverse-event data were collected; neither the article nor the supplement reports harms collection, the supplement’s protocol deviations (§A.3) include no harms-related procedure (Noy & Zhang, 2023a, 2023b), and the replication package has no harms variable (Noy, 2023).",
+    "unit_ids": [],
+    "may_hold": "Harms collection and protocol deviations"
+   },
+   {
+    "id": "X10",
+    "page": 16,
+    "text": "On October 29, 2026, I ratified version 3 of the analysis plan and authorized a planned real-data analysis; the plan that was frozen and run is version 3d, dated October 30, 2026, which incorporates refinements made by AI agents working under my direction, and the AI agents applied my October 29 authorization to it without a separate ratification of version 3d (see Appendix, Plan Version Ratified and Plan Version Run).",
+    "unit_ids": [],
+    "may_hold": "Plan version ratified and plan version run"
+   },
+   {
+    "id": "X11",
+    "page": 16,
+    "text": "The real data were analyzed in a planned real-data analysis on October 30, 2026, and, for the adoption analyses, in a corrected follow-up analysis the same day after a disclosed postfreeze correction that I authorized for that read (see Appendix, Adoption Analyses Reestimated After a Code Correction).",
+    "unit_ids": [
+     "U4"
+    ],
+    "may_hold": "Adoption analyses reestimated after a code correction"
+   },
+   {
+    "id": "X12",
+    "page": 17,
+    "text": "Hypothesis 2 is theory-driven under conservation-ofresources compensation; the original frequentist supplement finding (Noy & Zhang, 2023b, Figure S.4(b), p. 91) is not used as a prior for this Bayesian estimand.",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "Original frequentist supplement finding"
+   },
+   {
+    "id": "X13",
+    "page": 18,
+    "text": "The exploratory models use the priors listed in Table S2 of the Online Supplement; they differ from those above in that the ordinal models for Hypotheses 4 and 5 give the condition coefficient a Normal(0, 1.5) prior and the condition-by-grade interaction a Normal(0, 0.75) prior, and the grader-level model gives the standard deviations of its grader and person random intercepts Exponential(2) priors.",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3"
+    ],
+    "may_hold": "Priors for exploratory and grader-level models"
+   },
+   {
+    "id": "X14",
+    "page": 19,
+    "text": "For every fit, the sampler settings, number of attempts, largest R-hat, smallest bulk and tail effective sample sizes, divergences, smallest E-BFMI, and the ratio of the MCSE of the posterior median to the posterior standard deviation were reported in Table S1 of the Online Supplement, the priors as coded in Table S2, and each attempt of the planned real-data analysis in Table S3.",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3",
+     "U4"
+    ],
+    "may_hold": "Sampler settings, convergence diagnostics, and priors"
+   },
+   {
+    "id": "X15",
+    "page": 20,
+    "text": "and sensitivity results were reported in the text, and the priors as coded and the convergence diagnostics of every fit in Tables S1 to S3 of the Online Supplement.",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3",
+     "U4"
+    ],
+    "may_hold": "Priors and convergence diagnostics of every fit"
+   },
+   {
+    "id": "X16",
+    "page": 20,
+    "text": "All counts were reported exactly (see Appendix, Exact Counts for Public Data).",
+    "unit_ids": [],
+    "may_hold": "Exact counts for public data"
+   },
+   {
+    "id": "X17",
+    "page": 21,
+    "text": "comparison for Hypothesis 3; these were not built under the frozen plan and were not reported (see Appendix, Exploratory Analyses and Model Checks Not Built).",
+    "unit_ids": [
+     "U2"
+    ],
+    "may_hold": "Exploratory analyses and model checks not built"
+   },
+   {
+    "id": "X18",
+    "page": 22,
+    "text": "These estimates come from the corrected follow-up analysis after the disclosed correction to the code that averages model predictions (see Appendix, Adoption Analyses Reestimated After a Code Correction).",
+    "unit_ids": [
+     "U4"
+    ],
+    "may_hold": "Adoption analyses reestimated after a code correction"
+   },
+   {
+    "id": "X19",
+    "page": 24,
+    "text": "Two months later, the risk difference in use at work was 13.4 [3.0, 23.5] percentage points, with P(difference > 0) = .994, estimated in the corrected follow-up analysis after a disclosed code correction (see Appendix, Adoption Analyses Reestimated After a Code Correction).",
+    "unit_ids": [
+     "U4"
+    ],
+    "may_hold": "Adoption analyses reestimated after a code correction"
+   },
+   {
+    "id": "X20",
+    "page": 25,
+    "text": "Limitations I did not design or run the experiment, and earlier analyses within this project looked at overlapping outcomes: the hypotheses, as worded in the frozen plan, had been tested once on these outcomes in the October 22 analysis, before the plan was written, so the planned real-data analysis is a retest (see Appendix, Earlier Aims Withdrawn and the Hypotheses Restored).",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3",
+     "U4"
+    ],
+    "may_hold": "Earlier aims withdrawn and hypotheses restored"
+   },
+   {
+    "id": "X21",
+    "page": 30,
+    "text": "Supplementary materials for “Experimental evidence on the productivity effects of generative artificial intelligence” [Supplemental material].",
+    "unit_ids": [],
+    "may_hold": "Supplemental material reference"
+   },
+   {
+    "id": "X22",
+    "page": 31,
+    "text": "Statistics in Medicine, 29(28), 2920– 2931. https://doi.org/10.1002/sim.3944 Appendix Deviations From the Frozen Analysis Plan Every departure from the first fixed plan for this reanalysis (October 22, 2026) is listed below, with its date where one is recorded.",
+    "unit_ids": [],
+    "may_hold": "Deviations from the frozen analysis plan"
+   },
+   {
+    "id": "X23",
+    "page": 44,
+    "text": "Values come only from fits that met every convergence and Monte Carlo error criterion in Method; estimates for Hypotheses 1, 2, 4, and 5 are in the standardized units defined in Method, the Hypothesis 3 estimate is a difference of log standard-deviation ratios, and adoption is a risk difference in percentage points from the corrected follow-up analysis (see Appendix, Adoption Analyses Reestimated After a Code Correction).",
+    "unit_ids": [
+     "U4"
+    ],
+    "may_hold": "Adoption analyses reestimated after a code correction"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 3,
+  "lines": [
+   27,
+   46
+  ],
+  "text": " Generative writing tools are entering professional work, and their effects differ across people. I  reanalyze a published online randomized experiment in which college-educated professionals in  six writing-intensive occupations completed two incentivized writing tasks, and a randomly  assigned half were given access to ChatGPT before the second task (Noy & Zhang, 2023a). I ask  whether access weakens the link between first-task and second-task writing grades, whether that  weakening is stronger for writing than for content, whether access narrows differences between  people more for originality than for writing quality, and how access relates to felt effectiveness  and enjoyment on the task. Grades and ratings are standardized; the analysis plan, fixed  beforehand, retests hypotheses already tested on these data. Bayesian regression models with  weakly informative priors are fit to the linear and convex incentive conditions. Each estimate is a  posterior median with a 95% equal-tailed credible interval and the posterior probability of the  predicted direction, P(direction), with no decision cutoffs. Under access, second-task writing  grades depended less on first-task grades, −0.159 [−0.317, −0.002], with P(direction) = .976; the  data did not distinguish content from writing interactions, or originality from writing spread  ratios. Access was associated with higher enjoyment (0.44 [0.29, 0.60]); felt effectiveness was  0.12 [−0.06, 0.29], P(direction) = .905. After a disclosed code correction, two-month workplace  use of ChatGPT, the secondary outcome, was 13.4 [3.0, 23.5] percentage points higher under  access. For organizations, results suggest one structured encounter was associated with higher  enjoyment and followed by more use at work."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 3,
+   "text": "Generative writing tools are entering professional work, and their effects differ across people.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 3,
+   "text": "I reanalyze a published online randomized experiment in which college-educated professionals in six writing-intensive occupations completed two incentivized writing tasks, and a randomly assigned half were given access to ChatGPT before the second task (Noy & Zhang, 2023a).",
+   "kind": "method",
+   "numbers": [
+    "six",
+    "two",
+    "half"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 3,
+   "text": "I ask whether access weakens the link between first-task and second-task writing grades, whether that weakening is stronger for writing than for content, whether access narrows differences between people more for originality than for writing quality, and how access relates to felt effectiveness and enjoyment on the task.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 3,
+   "text": "Grades and ratings are standardized; the analysis plan, fixed beforehand, retests hypotheses already tested on these data.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 3,
+   "text": "Bayesian regression models with weakly informative priors are fit to the linear and convex incentive conditions.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 3,
+   "text": "Each estimate is a posterior median with a 95% equal-tailed credible interval and the posterior probability of the predicted direction, P(direction), with no decision cutoffs.",
+   "kind": "method",
+   "numbers": [
+    "95%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A7",
+   "page": 3,
+   "text": "Under access, second-task writing grades depended less on first-task grades, −0.159 [−0.317, −0.002], with P(direction) = .976; the data did not distinguish content from writing interactions, or originality from writing spread ratios.",
+   "kind": "result",
+   "numbers": [
+    "−0.159",
+    "−0.317",
+    "−0.002",
+    ".976"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "States multiple findings: one on grade dependence and null results on interactions and spread ratios.",
+   "estimate_ids": [
+    "est_1_1",
+    "est_2_1",
+    "est_3_1"
+   ],
+   "coverage": "exact",
+   "why": "−0.159 is the effect of ChatGPT access on the dependence of second-task writing grades on first-task grades in est_1_1",
+   "number_checks": [
+    {
+     "number": "−0.159",
+     "value": 0.159,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_1_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "−0.317",
+     "value": 0.317,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_1_1",
+     "field": "ci_low"
+    },
+    {
+     "number": "−0.002",
+     "value": 0.002,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_1_1",
+     "field": "ci_high"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "3/3",
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 3,
+   "text": "Access was associated with higher enjoyment (0.44 [0.29, 0.60]); felt effectiveness was 0.12 [−0.06, 0.29], P(direction) = .905.",
+   "kind": "result",
+   "numbers": [
+    "0.44",
+    "0.29",
+    "0.60",
+    "0.12",
+    "−0.06",
+    "0.29",
+    ".905"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "States two findings: one on enjoyment and one on felt effectiveness.",
+   "estimate_ids": [
+    "est_6_1",
+    "est_4_1"
+   ],
+   "coverage": "exact",
+   "why": "0.44 is the effect of ChatGPT access on enjoyment in est_6_1; 0.12 is the effect on felt effectiveness in est_4_1",
+   "number_checks": [
+    {
+     "number": "0.44",
+     "value": 0.44,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_6_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "0.29",
+     "value": 0.29,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_6_1",
+     "field": "ci_low"
+    },
+    {
+     "number": "0.60",
+     "value": 0.6,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_6_1",
+     "field": "ci_high"
+    },
+    {
+     "number": "0.12",
+     "value": 0.12,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_4_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "−0.06",
+     "value": 0.06,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_4_1",
+     "field": "ci_low"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "5/5",
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 3,
+   "text": "After a disclosed code correction, two-month workplace use of ChatGPT, the secondary outcome, was 13.4 [3.0, 23.5] percentage points higher under access.",
+   "kind": "result",
+   "numbers": [
+    "13.4",
+    "3.0",
+    "23.5"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_8_1"
+   ],
+   "coverage": "exact",
+   "why": "13.4 is the effect of ChatGPT access on workplace adoption of ChatGPT in est_8_1",
+   "number_checks": [
+    {
+     "number": "13.4",
+     "value": 13.4,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_8_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "3.0",
+     "value": 3.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_8_1",
+     "field": "ci_low"
+    },
+    {
+     "number": "23.5",
+     "value": 23.5,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_8_1",
+     "field": "ci_high"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "3/3",
+   "flag": null
+  },
+  {
+   "id": "A10",
+   "page": 3,
+   "text": "For organizations, results suggest one structured encounter was associated with higher enjoyment and followed by more use at work.",
+   "kind": "implication",
+   "numbers": [
+    "one"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "A7.1",
+   "sentence_id": "A7",
+   "statement": "The dependence of second-task writing grades on first-task grades was reduced under AI access by -0.159.",
+   "unit_id": "U1",
+   "number": "-0.159",
+   "direction": "mixed",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I14",
+    "I31"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D3",
+    "D9",
+    "D16",
+    "D19"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I14",
+     "page": 4,
+     "text": "People whose first essay received a lower grade gained more on the second (Noy & Zhang, 2023a, p. 188; Figure 2, p. 190)."
+    },
+    {
+     "id": "I31",
+     "page": 6,
+     "text": "I therefore ask how access changes the relation between a person’s earlier and later writing, how it changes the spread of quality across people, and how it relates to how effective people felt and how much they enjoyed the task."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 23,
+     "text": "Across the five hypotheses, the evidence was strongest for the writing-grade interaction (Hypothesis 1) and the enjoyment effect (Hypothesis 5), weaker for the felt-effectiveness effect (Hypothesis 4), and the estimates were near zero for the two contrasts between grade types (Hypotheses 2 and 3)."
+    },
+    {
+     "id": "D3",
+     "page": 23,
+     "text": "Second-task writing grades depended less on first-task writing grades in the access group than in the comparison group: the condition-by-baseline interaction was −0.159 [−0.317, −0.002], with P(direction) = .976, so for each standard deviation higher on the first-task writing grade, the difference between conditions in the second-task writing grade was smaller."
+    },
+    {
+     "id": "D9",
+     "page": 24,
+     "text": "In relation to compensation and accumulation (Hobfoll et al., 2018), the writing interaction is in the direction compensation predicts, which is the direction the hypotheses took: the difference between conditions was larger for writers whose first essays were graded lower, as the original authors reported (Noy & Zhang, 2023a, p. 188)."
+    },
+    {
+     "id": "D16",
+     "page": 25,
+     "text": "The gain from access was largest for writers whose first essays were graded lower, so the case for early access and training is strongest for them rather than for the strongest writers, for whom the difference between conditions was smallest."
+    },
+    {
+     "id": "D19",
+     "page": 25,
+     "text": "In this experiment, access to ChatGPT weakened the link between earlier and later writing grades, was associated with higher enjoyment of the task, and was followed two months later by more use at work."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1",
+    "188",
+    "190",
+    "2",
+    "2,",
+    "3",
+    "4",
+    "5",
+    "five",
+    "two",
+    "−0.002",
+    "−0.159",
+    "−0.317"
+   ]
+  },
+  {
+   "id": "A7.2",
+   "sentence_id": "A7",
+   "statement": "There was no clear difference between the content and writing grade interactions with first-task grades.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I33"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D6"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I33",
+     "page": 6,
+     "text": "These questions are the five hypotheses fixed in the analysis plan, four primary and a fifth, on enjoyment, that the plan labels secondary."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 23,
+     "text": "Across the five hypotheses, the evidence was strongest for the writing-grade interaction (Hypothesis 1) and the enjoyment effect (Hypothesis 5), weaker for the felt-effectiveness effect (Hypothesis 4), and the estimates were near zero for the two contrasts between grade types (Hypotheses 2 and 3)."
+    },
+    {
+     "id": "D6",
+     "page": 24,
+     "text": "The Hypothesis 2 contrast, a difference between two interactions on correlated grades, was expected to be imprecise; its estimate was −0.01 [−0.14, 0.11], with P(direction) = .423, so the data do not distinguish the content and writing interactions."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0.11",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "five",
+    "four",
+    "two",
+    "−0.01",
+    "−0.14"
+   ]
+  },
+  {
+   "id": "A7.3",
+   "sentence_id": "A7",
+   "statement": "There was no clear difference between originality and writing in their spread ratios.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I29",
+    "I31"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D7"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I29",
+     "page": 6,
+     "text": "Access to the same tool may lift some writers a great deal and leave others unchanged; whether it also makes the work of different writers more alike is a possibility this study tests."
+    },
+    {
+     "id": "I31",
+     "page": 6,
+     "text": "I therefore ask how access changes the relation between a person’s earlier and later writing, how it changes the spread of quality across people, and how it relates to how effective people felt and how much they enjoyed the task."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 23,
+     "text": "Across the five hypotheses, the evidence was strongest for the writing-grade interaction (Hypothesis 1) and the enjoyment effect (Hypothesis 5), weaker for the felt-effectiveness effect (Hypothesis 4), and the estimates were near zero for the two contrasts between grade types (Hypotheses 2 and 3)."
+    },
+    {
+     "id": "D7",
+     "page": 24,
+     "text": "The originality-minus-writing difference in the log ratio of spread in the access group to spread in the comparison group was −0.01 [−0.14, 0.12], with P(direction) = .576, so the data do not distinguish originality from writing grades on this ratio."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0.12",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "five",
+    "two",
+    "−0.01",
+    "−0.14"
+   ]
+  },
+  {
+   "id": "A8.1",
+   "sentence_id": "A8",
+   "statement": "Enjoyment of the task was higher with AI access, by 0.44.",
+   "unit_id": "U3",
+   "number": "0.44",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I31",
+    "I33"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D8",
+    "D14",
+    "D17",
+    "D19"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I31",
+     "page": 6,
+     "text": "I therefore ask how access changes the relation between a person’s earlier and later writing, how it changes the spread of quality across people, and how it relates to how effective people felt and how much they enjoyed the task."
+    },
+    {
+     "id": "I33",
+     "page": 6,
+     "text": "These questions are the five hypotheses fixed in the analysis plan, four primary and a fifth, on enjoyment, that the plan labels secondary."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 23,
+     "text": "Across the five hypotheses, the evidence was strongest for the writing-grade interaction (Hypothesis 1) and the enjoyment effect (Hypothesis 5), weaker for the felt-effectiveness effect (Hypothesis 4), and the estimates were near zero for the two contrasts between grade types (Hypotheses 2 and 3)."
+    },
+    {
+     "id": "D8",
+     "page": 24,
+     "text": "Access was associated with higher enjoyment of the second task, 0.44 [0.29, 0.60], with P(direction) = 1.000, and the condition effect on felt effectiveness was 0.12 [−0.06, 0.29], with P(direction) = .905."
+    },
+    {
+     "id": "D14",
+     "page": 25,
+     "text": "ACCESS TO CHATGPT AND WRITING SKILL 25 reactions to later use; what the results show is that a single structured encounter was followed by higher enjoyment of the task and, two months later, by more use at work."
+    },
+    {
+     "id": "D17",
+     "page": 25,
+     "text": "One structured encounter was followed by higher enjoyment of the task and, two months later, by more use at work, so a single supported first use is a reasonable way to introduce the tool."
+    },
+    {
+     "id": "D19",
+     "page": 25,
+     "text": "In this experiment, access to ChatGPT weakened the link between earlier and later writing grades, was associated with higher enjoyment of the task, and was followed two months later by more use at work."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0.12",
+    "0.29",
+    "0.44",
+    "0.60",
+    "1",
+    "1.000",
+    "2",
+    "25",
+    "3",
+    "4",
+    "5",
+    "five",
+    "four",
+    "one",
+    "two",
+    "−0.06"
+   ]
+  },
+  {
+   "id": "A8.2",
+   "sentence_id": "A8",
+   "statement": "The effect of AI access on felt effectiveness was 0.12, without clear certainty in the direction.",
+   "unit_id": "U3",
+   "number": "0.12",
+   "direction": "unclear",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I31"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D8"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I31",
+     "page": 6,
+     "text": "I therefore ask how access changes the relation between a person’s earlier and later writing, how it changes the spread of quality across people, and how it relates to how effective people felt and how much they enjoyed the task."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 23,
+     "text": "Across the five hypotheses, the evidence was strongest for the writing-grade interaction (Hypothesis 1) and the enjoyment effect (Hypothesis 5), weaker for the felt-effectiveness effect (Hypothesis 4), and the estimates were near zero for the two contrasts between grade types (Hypotheses 2 and 3)."
+    },
+    {
+     "id": "D8",
+     "page": 24,
+     "text": "Access was associated with higher enjoyment of the second task, 0.44 [0.29, 0.60], with P(direction) = 1.000, and the condition effect on felt effectiveness was 0.12 [−0.06, 0.29], with P(direction) = .905."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0.12",
+    "0.29",
+    "0.44",
+    "0.60",
+    "1",
+    "1.000",
+    "2",
+    "3",
+    "4",
+    "5",
+    "five",
+    "two",
+    "−0.06"
+   ]
+  },
+  {
+   "id": "A9.1",
+   "sentence_id": "A9",
+   "statement": "Two-month workplace use of ChatGPT was 13.4 percentage points higher for those who had AI access.",
+   "unit_id": "U4",
+   "number": "13.4 percentage points",
+   "direction": "better",
+   "subgroup_or_horizon": "two-month",
+   "intro_ids": [
+    "I5",
+    "I13",
+    "I32"
+   ],
+   "conclusion_ids": [
+    "D13",
+    "D14",
+    "D17",
+    "D19"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I5",
+     "page": 4,
+     "text": "The second concerns the worker: after one structured encounter with the tool, does the person keep using it on the job?"
+    },
+    {
+     "id": "I13",
+     "page": 4,
+     "text": "A follow-up survey two months later invited everyone who completed the main survey (Noy & Zhang, 2023b, p. 6), and 42% of the access group and 27% of the comparison group reported using ChatGPT in their jobs in the past week (Noy & Zhang, 2023a, p. 190)."
+    },
+    {
+     "id": "I32",
+     "page": 6,
+     "text": "Whether people were using ChatGPT or a similar chatbot at work in the past week, at the two-month follow-up, is a secondary question."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D13",
+     "page": 24,
+     "text": "Two months later, the risk difference in use at work was 13.4 [3.0, 23.5] percentage points, with P(difference > 0) = .994, estimated in the corrected follow-up analysis after a disclosed code correction (see Appendix, Adoption Analyses Reestimated After a Code Correction)."
+    },
+    {
+     "id": "D14",
+     "page": 25,
+     "text": "ACCESS TO CHATGPT AND WRITING SKILL 25 reactions to later use; what the results show is that a single structured encounter was followed by higher enjoyment of the task and, two months later, by more use at work."
+    },
+    {
+     "id": "D17",
+     "page": 25,
+     "text": "One structured encounter was followed by higher enjoyment of the task and, two months later, by more use at work, so a single supported first use is a reasonable way to introduce the tool."
+    },
+    {
+     "id": "D19",
+     "page": 25,
+     "text": "In this experiment, access to ChatGPT weakened the link between earlier and later writing grades, was associated with higher enjoyment of the task, and was followed two months later by more use at work."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0",
+    "13.4",
+    "190",
+    "23.5",
+    "25",
+    "27%",
+    "3.0",
+    "42%",
+    "6",
+    "one",
+    "two"
+   ]
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 23,
+   "text": "Discussion Findings and Interpretation This reanalysis asked whether access to ChatGPT changes the pattern of writing outcomes across people, beyond its average effect."
+  },
+  {
+   "id": "D2",
+   "page": 23,
+   "text": "Across the five hypotheses, the evidence was strongest for the writing-grade interaction (Hypothesis 1) and the enjoyment effect (Hypothesis 5), weaker for the felt-effectiveness effect (Hypothesis 4), and the estimates were near zero for the two contrasts between grade types (Hypotheses 2 and 3)."
+  },
+  {
+   "id": "D3",
+   "page": 23,
+   "text": "Second-task writing grades depended less on first-task writing grades in the access group than in the comparison group: the condition-by-baseline interaction was −0.159 [−0.317, −0.002], with P(direction) = .976, so for each standard deviation higher on the first-task writing grade, the difference between conditions in the second-task writing grade was smaller."
+  },
+  {
+   "id": "D4",
+   "page": 23,
+   "text": "The upper bound of the interval lies just below zero and is at zero to two decimals, and the size of the estimate changed little under the alternative priors, the censored model, and ordinary least squares, although the least squares"
+  },
+  {
+   "id": "D5",
+   "page": 24,
+   "text": "ACCESS TO CHATGPT AND WRITING SKILL 24 intervals and the interval under halved prior scales included zero."
+  },
+  {
+   "id": "D6",
+   "page": 24,
+   "text": "The Hypothesis 2 contrast, a difference between two interactions on correlated grades, was expected to be imprecise; its estimate was −0.01 [−0.14, 0.11], with P(direction) = .423, so the data do not distinguish the content and writing interactions."
+  },
+  {
+   "id": "D7",
+   "page": 24,
+   "text": "The originality-minus-writing difference in the log ratio of spread in the access group to spread in the comparison group was −0.01 [−0.14, 0.12], with P(direction) = .576, so the data do not distinguish originality from writing grades on this ratio."
+  },
+  {
+   "id": "D8",
+   "page": 24,
+   "text": "Access was associated with higher enjoyment of the second task, 0.44 [0.29, 0.60], with P(direction) = 1.000, and the condition effect on felt effectiveness was 0.12 [−0.06, 0.29], with P(direction) = .905."
+  },
+  {
+   "id": "D9",
+   "page": 24,
+   "text": "In relation to compensation and accumulation (Hobfoll et al., 2018), the writing interaction is in the direction compensation predicts, which is the direction the hypotheses took: the difference between conditions was larger for writers whose first essays were graded lower, as the original authors reported (Noy & Zhang, 2023a, p. 188)."
+  },
+  {
+   "id": "D10",
+   "page": 24,
+   "text": "The felt-effectiveness interaction was −0.11 [−0.27, 0.06], with P(direction) = .894, and the enjoyment interaction was 0.04 [−0.11, 0.19], with P(direction) = .299, so the compensation pattern was clear for writing grades but not for either rating."
+  },
+  {
+   "id": "D11",
+   "page": 24,
+   "text": "Felt effectiveness, enjoyment, and adoption bear on whether a first encounter with the tool is one that people want to repeat (Ryan & Deci, 2000)."
+  },
+  {
+   "id": "D12",
+   "page": 24,
+   "text": "I read the two ratings as reported reactions to the task rather than as measures of competence satisfaction, and no model estimated the difference between the condition effects on the two ratings."
+  },
+  {
+   "id": "D13",
+   "page": 24,
+   "text": "Two months later, the risk difference in use at work was 13.4 [3.0, 23.5] percentage points, with P(difference > 0) = .994, estimated in the corrected follow-up analysis after a disclosed code correction (see Appendix, Adoption Analyses Reestimated After a Code Correction)."
+  },
+  {
+   "id": "D14",
+   "page": 25,
+   "text": "ACCESS TO CHATGPT AND WRITING SKILL 25 reactions to later use; what the results show is that a single structured encounter was followed by higher enjoyment of the task and, two months later, by more use at work."
+  },
+  {
+   "id": "D15",
+   "page": 25,
+   "text": "For organizations, the pattern of effects carries two practical points."
+  },
+  {
+   "id": "D16",
+   "page": 25,
+   "text": "The gain from access was largest for writers whose first essays were graded lower, so the case for early access and training is strongest for them rather than for the strongest writers, for whom the difference between conditions was smallest."
+  },
+  {
+   "id": "D17",
+   "page": 25,
+   "text": "One structured encounter was followed by higher enjoyment of the task and, two months later, by more use at work, so a single supported first use is a reasonable way to introduce the tool."
+  },
+  {
+   "id": "D18",
+   "page": 25,
+   "text": "Studies that measure ownership and meaningfulness, follow use beyond two months, and vary how the tool is inserted into the task (Parker & Grote, 2022) can test the mechanisms this design could not."
+  },
+  {
+   "id": "D19",
+   "page": 25,
+   "text": "In this experiment, access to ChatGPT weakened the link between earlier and later writing grades, was associated with higher enjoyment of the task, and was followed two months later by more use at work."
+  },
+  {
+   "id": "D20",
+   "page": 25,
+   "text": "Limitations I did not design or run the experiment, and earlier analyses within this project looked at overlapping outcomes: the hypotheses, as worded in the frozen plan, had been tested once on these outcomes in the October 22 analysis, before the plan was written, so the planned real-data analysis is a retest (see Appendix, Earlier Aims Withdrawn and the Hypotheses Restored)."
+  },
+  {
+   "id": "D21",
+   "page": 25,
+   "text": "Demographics were not released."
+  },
+  {
+   "id": "D22",
+   "page": 25,
+   "text": "Each grade is the mean of a few graders, 2.72 per essay on average, on a bounded 1–7 scale, and agreement among graders was limited, ICC(k) = .63 for writing and .53 for originality, so compression near the ends of the scale and grader noise can shape slopes and spreads mechanically; the Hypothesis 1 and 3 contrasts therefore describe the graded scores, although few second-task writing grades lay at a bound (7 grades at the floor of 1 and 3 at the ceiling of 7, among 353) and the censored model gave a Hypothesis 1 estimate of the"
+  },
+  {
+   "id": "D23",
+   "page": 26,
+   "text": "ACCESS TO CHATGPT AND WRITING SKILL 26 same sign (see Results)."
+  },
+  {
+   "id": "D24",
+   "page": 26,
+   "text": "Felt effectiveness, enjoyment, and adoption are single self-report items from participants who knew their condition, so the ratings are open to demand characteristics and are reported reactions to the task, not measures of competence satisfaction."
+  },
+  {
+   "id": "D25",
+   "page": 26,
+   "text": "Ownership and meaningfulness were not measured."
+  },
+  {
+   "id": "D26",
+   "page": 26,
+   "text": "Adoption is missing for participants who did not answer the follow-up."
+  },
+  {
+   "id": "D27",
+   "page": 26,
+   "text": "Conditioning on postassignment process variables would change the estimand (Montgomery et al., 2018), so those items stay out of the five planned models."
+  },
+  {
+   "id": "D28",
+   "page": 26,
+   "text": "Immediate task outcomes cannot establish durable workplace value; two-month adoption is observed only among follow-up responders (Lee, 2009; Noy & Zhang, 2023a)."
+  },
+  {
+   "id": "D29",
+   "page": 26,
+   "text": "Missing baseline covariates are handled by complete cases in the grade and rating models, and adoption is compared across imputed and complete-case estimates (Little & Rubin, 2019; White & Carlin, 2010)."
+  },
+  {
+   "id": "D30",
+   "page": 26,
+   "text": "Claims are limited to early-2023 ChatGPT among the archival Prolific occupations and may not generalize to current tools or workplaces."
+  },
+  {
+   "id": "D31",
+   "page": 27,
+   "text": "ACCESS TO CHATGPT AND WRITING SKILL 27"
+  }
+ ],
+ "uncovered_units": [],
+ "numeric_claims": [
+  {
+   "claim_id": "A7.1",
+   "number": "-0.159",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "The dependence of second-task writing grades on first-task grades was reduced under AI access by -0.159."
+  },
+  {
+   "claim_id": "A7.2/I33",
+   "number": "five",
+   "unit_id": "U1",
+   "from": "I33",
+   "statement": "These questions are the five hypotheses fixed in the analysis plan, four primary and a fifth, on enjoyment, that the plan labels secondary."
+  },
+  {
+   "claim_id": "A7.2/I33#2",
+   "number": "four",
+   "unit_id": "U1",
+   "from": "I33",
+   "statement": "These questions are the five hypotheses fixed in the analysis plan, four primary and a fifth, on enjoyment, that the plan labels secondary."
+  },
+  {
+   "claim_id": "A7.2/D2",
+   "number": "1",
+   "unit_id": "U1",
+   "from": "D2",
+   "statement": "Across the five hypotheses, the evidence was strongest for the writing-grade interaction (Hypothesis 1) and the enjoyment effect (Hypothesis 5), weaker for the felt-effectiveness effect (Hypothesis 4), and the estimates were near zero for the two contrasts between grade types (Hypotheses 2 and 3)."
+  },
+  {
+   "claim_id": "A7.2/D2#2",
+   "number": "5",
+   "unit_id": "U1",
+   "from": "D2",
+   "statement": "Across the five hypotheses, the evidence was strongest for the writing-grade interaction (Hypothesis 1) and the enjoyment effect (Hypothesis 5), weaker for the felt-effectiveness effect (Hypothesis 4), and the estimates were near zero for the two contrasts between grade types (Hypotheses 2 and 3)."
+  },
+  {
+   "claim_id": "A7.2/D2#3",
+   "number": "4",
+   "unit_id": "U1",
+   "from": "D2",
+   "statement": "Across the five hypotheses, the evidence was strongest for the writing-grade interaction (Hypothesis 1) and the enjoyment effect (Hypothesis 5), weaker for the felt-effectiveness effect (Hypothesis 4), and the estimates were near zero for the two contrasts between grade types (Hypotheses 2 and 3)."
+  },
+  {
+   "claim_id": "A7.2/D2#4",
+   "number": "2",
+   "unit_id": "U1",
+   "from": "D2",
+   "statement": "Across the five hypotheses, the evidence was strongest for the writing-grade interaction (Hypothesis 1) and the enjoyment effect (Hypothesis 5), weaker for the felt-effectiveness effect (Hypothesis 4), and the estimates were near zero for the two contrasts between grade types (Hypotheses 2 and 3)."
+  },
+  {
+   "claim_id": "A7.2/D2#5",
+   "number": "3",
+   "unit_id": "U1",
+   "from": "D2",
+   "statement": "Across the five hypotheses, the evidence was strongest for the writing-grade interaction (Hypothesis 1) and the enjoyment effect (Hypothesis 5), weaker for the felt-effectiveness effect (Hypothesis 4), and the estimates were near zero for the two contrasts between grade types (Hypotheses 2 and 3)."
+  },
+  {
+   "claim_id": "A7.2/D2#6",
+   "number": "five",
+   "unit_id": "U1",
+   "from": "D2",
+   "statement": "Across the five hypotheses, the evidence was strongest for the writing-grade interaction (Hypothesis 1) and the enjoyment effect (Hypothesis 5), weaker for the felt-effectiveness effect (Hypothesis 4), and the estimates were near zero for the two contrasts between grade types (Hypotheses 2 and 3)."
+  },
+  {
+   "claim_id": "A7.2/D2#7",
+   "number": "two",
+   "unit_id": "U1",
+   "from": "D2",
+   "statement": "Across the five hypotheses, the evidence was strongest for the writing-grade interaction (Hypothesis 1) and the enjoyment effect (Hypothesis 5), weaker for the felt-effectiveness effect (Hypothesis 4), and the estimates were near zero for the two contrasts between grade types (Hypotheses 2 and 3)."
+  },
+  {
+   "claim_id": "A7.2/D6",
+   "number": "2",
+   "unit_id": "U1",
+   "from": "D6",
+   "statement": "The Hypothesis 2 contrast, a difference between two interactions on correlated grades, was expected to be imprecise; its estimate was −0.01 [−0.14, 0.11], with P(direction) = .423, so the data do not distinguish the content and writing interactions."
+  },
+  {
+   "claim_id": "A7.2/D6#2",
+   "number": "−0.01",
+   "unit_id": "U1",
+   "from": "D6",
+   "statement": "The Hypothesis 2 contrast, a difference between two interactions on correlated grades, was expected to be imprecise; its estimate was −0.01 [−0.14, 0.11], with P(direction) = .423, so the data do not distinguish the content and writing interactions."
+  },
+  {
+   "claim_id": "A7.2/D6#3",
+   "number": "−0.14",
+   "unit_id": "U1",
+   "from": "D6",
+   "statement": "The Hypothesis 2 contrast, a difference between two interactions on correlated grades, was expected to be imprecise; its estimate was −0.01 [−0.14, 0.11], with P(direction) = .423, so the data do not distinguish the content and writing interactions."
+  },
+  {
+   "claim_id": "A7.2/D6#4",
+   "number": "0.11",
+   "unit_id": "U1",
+   "from": "D6",
+   "statement": "The Hypothesis 2 contrast, a difference between two interactions on correlated grades, was expected to be imprecise; its estimate was −0.01 [−0.14, 0.11], with P(direction) = .423, so the data do not distinguish the content and writing interactions."
+  },
+  {
+   "claim_id": "A7.2/D6#5",
+   "number": "two",
+   "unit_id": "U1",
+   "from": "D6",
+   "statement": "The Hypothesis 2 contrast, a difference between two interactions on correlated grades, was expected to be imprecise; its estimate was −0.01 [−0.14, 0.11], with P(direction) = .423, so the data do not distinguish the content and writing interactions."
+  },
+  {
+   "claim_id": "A7.3/D2",
+   "number": "1",
+   "unit_id": "U2",
+   "from": "D2",
+   "statement": "Across the five hypotheses, the evidence was strongest for the writing-grade interaction (Hypothesis 1) and the enjoyment effect (Hypothesis 5), weaker for the felt-effectiveness effect (Hypothesis 4), and the estimates were near zero for the two contrasts between grade types (Hypotheses 2 and 3)."
+  },
+  {
+   "claim_id": "A7.3/D2#2",
+   "number": "5",
+   "unit_id": "U2",
+   "from": "D2",
+   "statement": "Across the five hypotheses, the evidence was strongest for the writing-grade interaction (Hypothesis 1) and the enjoyment effect (Hypothesis 5), weaker for the felt-effectiveness effect (Hypothesis 4), and the estimates were near zero for the two contrasts between grade types (Hypotheses 2 and 3)."
+  },
+  {
+   "claim_id": "A7.3/D2#3",
+   "number": "4",
+   "unit_id": "U2",
+   "from": "D2",
+   "statement": "Across the five hypotheses, the evidence was strongest for the writing-grade interaction (Hypothesis 1) and the enjoyment effect (Hypothesis 5), weaker for the felt-effectiveness effect (Hypothesis 4), and the estimates were near zero for the two contrasts between grade types (Hypotheses 2 and 3)."
+  },
+  {
+   "claim_id": "A7.3/D2#4",
+   "number": "2",
+   "unit_id": "U2",
+   "from": "D2",
+   "statement": "Across the five hypotheses, the evidence was strongest for the writing-grade interaction (Hypothesis 1) and the enjoyment effect (Hypothesis 5), weaker for the felt-effectiveness effect (Hypothesis 4), and the estimates were near zero for the two contrasts between grade types (Hypotheses 2 and 3)."
+  },
+  {
+   "claim_id": "A7.3/D2#5",
+   "number": "3",
+   "unit_id": "U2",
+   "from": "D2",
+   "statement": "Across the five hypotheses, the evidence was strongest for the writing-grade interaction (Hypothesis 1) and the enjoyment effect (Hypothesis 5), weaker for the felt-effectiveness effect (Hypothesis 4), and the estimates were near zero for the two contrasts between grade types (Hypotheses 2 and 3)."
+  },
+  {
+   "claim_id": "A7.3/D2#6",
+   "number": "five",
+   "unit_id": "U2",
+   "from": "D2",
+   "statement": "Across the five hypotheses, the evidence was strongest for the writing-grade interaction (Hypothesis 1) and the enjoyment effect (Hypothesis 5), weaker for the felt-effectiveness effect (Hypothesis 4), and the estimates were near zero for the two contrasts between grade types (Hypotheses 2 and 3)."
+  },
+  {
+   "claim_id": "A7.3/D2#7",
+   "number": "two",
+   "unit_id": "U2",
+   "from": "D2",
+   "statement": "Across the five hypotheses, the evidence was strongest for the writing-grade interaction (Hypothesis 1) and the enjoyment effect (Hypothesis 5), weaker for the felt-effectiveness effect (Hypothesis 4), and the estimates were near zero for the two contrasts between grade types (Hypotheses 2 and 3)."
+  },
+  {
+   "claim_id": "A7.3/D7",
+   "number": "−0.01",
+   "unit_id": "U2",
+   "from": "D7",
+   "statement": "The originality-minus-writing difference in the log ratio of spread in the access group to spread in the comparison group was −0.01 [−0.14, 0.12], with P(direction) = .576, so the data do not distinguish originality from writing grades on this ratio."
+  },
+  {
+   "claim_id": "A7.3/D7#2",
+   "number": "−0.14",
+   "unit_id": "U2",
+   "from": "D7",
+   "statement": "The originality-minus-writing difference in the log ratio of spread in the access group to spread in the comparison group was −0.01 [−0.14, 0.12], with P(direction) = .576, so the data do not distinguish originality from writing grades on this ratio."
+  },
+  {
+   "claim_id": "A7.3/D7#3",
+   "number": "0.12",
+   "unit_id": "U2",
+   "from": "D7",
+   "statement": "The originality-minus-writing difference in the log ratio of spread in the access group to spread in the comparison group was −0.01 [−0.14, 0.12], with P(direction) = .576, so the data do not distinguish originality from writing grades on this ratio."
+  },
+  {
+   "claim_id": "A8.1",
+   "number": "0.44",
+   "unit_id": "U3",
+   "from": "abstract",
+   "statement": "Enjoyment of the task was higher with AI access, by 0.44."
+  },
+  {
+   "claim_id": "A8.2",
+   "number": "0.12",
+   "unit_id": "U3",
+   "from": "abstract",
+   "statement": "The effect of AI access on felt effectiveness was 0.12, without clear certainty in the direction."
+  },
+  {
+   "claim_id": "A9.1",
+   "number": "13.4 percentage points",
+   "unit_id": "U4",
+   "from": "abstract",
+   "statement": "Two-month workplace use of ChatGPT was 13.4 percentage points higher for those who had AI access."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "A7.1",
+   "number": "-0.159",
+   "estimate_ids": [
+    "est_1_1"
+   ],
+   "printed_in": "est_1_1.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is the reported effect value for the reduction in the dependence of second-task writing grades on first-task grades under AI access.",
+   "unit_id": "U1",
+   "claimed_value": 0.159,
+   "verified": true,
+   "computed": 0.159,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_1_1",
+     "field": "effect_value",
+     "value": -0.159,
+     "source": "Table 3, col Mdn [95% CrI], row H1: condition × first-task writing grade",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "claim_id": "A7.2/I33",
+   "number": "five",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number is a count of hypotheses in the analysis plan, not a statistical estimate.",
+   "unit_id": "U1",
+   "claimed_value": 5.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A7.2/I33#2",
+   "number": "four",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number is a count of primary hypotheses, not derived from the printed estimates.",
+   "unit_id": "U1",
+   "claimed_value": 4.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A7.2/D2",
+   "number": "1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number refers to a hypothesis label (Hypothesis 1), not a statistical estimate.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A7.2/D2#2",
+   "number": "5",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number refers to a hypothesis label (Hypothesis 5), not an estimate.",
+   "unit_id": "U1",
+   "claimed_value": 5.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A7.2/D2#3",
+   "number": "4",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number refers to a hypothesis label (Hypothesis 4), not an estimate.",
+   "unit_id": "U1",
+   "claimed_value": 4.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A7.2/D2#4",
+   "number": "2",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number refers to a hypothesis label (Hypothesis 2), not an estimate.",
+   "unit_id": "U1",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A7.2/D2#5",
+   "number": "3",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number refers to a hypothesis label (Hypothesis 3), not an estimate.",
+   "unit_id": "U1",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A7.2/D2#6",
+   "number": "five",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number is a count of the hypotheses being discussed.",
+   "unit_id": "U1",
+   "claimed_value": 5.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A7.2/D2#7",
+   "number": "two",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number is a count of contrasts between grade types.",
+   "unit_id": "U1",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A7.2/D6",
+   "number": "2",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number is a hypothesis label.",
+   "unit_id": "U1",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A7.2/D6#2",
+   "number": "-0.01",
+   "estimate_ids": [
+    "est_2_1"
+   ],
+   "printed_in": "est_2_1.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is the reported effect value for the Hypothesis 2 contrast.",
+   "unit_id": "U1",
+   "claimed_value": 0.01,
+   "verified": true,
+   "computed": 0.01,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_2_1",
+     "field": "effect_value",
+     "value": -0.01,
+     "source": "Table 3, col Mdn [95% CrI], row H2: content minus writing interaction",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "claim_id": "A7.2/D6#3",
+   "number": "-0.14",
+   "estimate_ids": [
+    "est_2_1"
+   ],
+   "printed_in": "est_2_1.ci_low",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is the lower bound of the credible interval for the effect.",
+   "unit_id": "U1",
+   "claimed_value": 0.14,
+   "verified": true,
+   "computed": 0.14,
+   "cells": [
+    {
+     "name": "ci_low",
+     "estimate_id": "est_2_1",
+     "field": "ci_low",
+     "value": -0.14,
+     "source": "Table 3, col Mdn [95% CrI], row H2: content minus writing interaction",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "claim_id": "A7.2/D6#4",
+   "number": "0.11",
+   "estimate_ids": [
+    "est_2_1"
+   ],
+   "printed_in": "est_2_1.ci_high",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is the upper bound of the credible interval for the effect.",
+   "unit_id": "U1",
+   "claimed_value": 0.11,
+   "verified": true,
+   "computed": 0.11,
+   "cells": [
+    {
+     "name": "ci_high",
+     "estimate_id": "est_2_1",
+     "field": "ci_high",
+     "value": 0.11,
+     "source": "Table 3, col Mdn [95% CrI], row H2: content minus writing interaction",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "claim_id": "A7.2/D6#5",
+   "number": "two",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number is a count of interactions.",
+   "unit_id": "U1",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A7.3/D2",
+   "number": "1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number refers to a hypothesis label.",
+   "unit_id": "U2",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A7.3/D2#2",
+   "number": "5",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number refers to a hypothesis label.",
+   "unit_id": "U2",
+   "claimed_value": 5.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A7.3/D2#3",
+   "number": "4",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number refers to a hypothesis label.",
+   "unit_id": "U2",
+   "claimed_value": 4.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A7.3/D2#4",
+   "number": "2",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number refers to a hypothesis label.",
+   "unit_id": "U2",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A7.3/D2#5",
+   "number": "3",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number refers to a hypothesis label.",
+   "unit_id": "U2",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A7.3/D2#6",
+   "number": "five",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number is a count of hypotheses.",
+   "unit_id": "U2",
+   "claimed_value": 5.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A7.3/D2#7",
+   "number": "two",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number is a count of contrasts.",
+   "unit_id": "U2",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A7.3/D7",
+   "number": "-0.01",
+   "estimate_ids": [
+    "est_3_1"
+   ],
+   "printed_in": "est_3_1.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is the reported effect value for the originality-minus-writing difference.",
+   "unit_id": "U2",
+   "claimed_value": 0.01,
+   "verified": true,
+   "computed": 0.01,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_3_1",
+     "field": "effect_value",
+     "value": -0.01,
+     "source": "Table 3, col Mdn [95% CrI], row H3: originality minus writing log SD ratio",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "claim_id": "A7.3/D7#2",
+   "number": "-0.14",
+   "estimate_ids": [
+    "est_3_1"
+   ],
+   "printed_in": "est_3_1.ci_low",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is the lower bound of the credible interval.",
+   "unit_id": "U2",
+   "claimed_value": 0.14,
+   "verified": true,
+   "computed": 0.14,
+   "cells": [
+    {
+     "name": "ci_low",
+     "estimate_id": "est_3_1",
+     "field": "ci_low",
+     "value": -0.14,
+     "source": "Table 3, col Mdn [95% CrI], row H3: originality minus writing log SD ratio",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "claim_id": "A7.3/D7#3",
+   "number": "0.12",
+   "estimate_ids": [
+    "est_3_1"
+   ],
+   "printed_in": "est_3_1.ci_high",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is the upper bound of the credible interval.",
+   "unit_id": "U2",
+   "claimed_value": 0.12,
+   "verified": true,
+   "computed": 0.12,
+   "cells": [
+    {
+     "name": "ci_high",
+     "estimate_id": "est_3_1",
+     "field": "ci_high",
+     "value": 0.12,
+     "source": "Table 3, col Mdn [95% CrI], row H3: originality minus writing log SD ratio",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "claim_id": "A8.1",
+   "number": "0.44",
+   "estimate_ids": [
+    "est_6_1"
+   ],
+   "printed_in": "est_6_1.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is the reported effect value for enjoyment of the task.",
+   "unit_id": "U3",
+   "claimed_value": 0.44,
+   "verified": true,
+   "computed": 0.44,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_6_1",
+     "field": "effect_value",
+     "value": 0.44,
+     "source": "Table 3, col Mdn [95% CrI], row H5: condition, enjoyment",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "claim_id": "A8.2",
+   "number": "0.12",
+   "estimate_ids": [
+    "est_4_1"
+   ],
+   "printed_in": "est_4_1.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is the reported effect value for felt effectiveness.",
+   "unit_id": "U3",
+   "claimed_value": 0.12,
+   "verified": true,
+   "computed": 0.12,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_4_1",
+     "field": "effect_value",
+     "value": 0.12,
+     "source": "Table 3, col Mdn [95% CrI], row H4: condition, felt effectiveness",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "claim_id": "A9.1",
+   "number": "13.4 percentage points",
+   "estimate_ids": [
+    "est_8_1"
+   ],
+   "printed_in": "est_8_1.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is the reported effect value for two-month workplace use of ChatGPT.",
+   "unit_id": "U4",
+   "claimed_value": 13.4,
+   "verified": true,
+   "computed": 13.4,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_8_1",
+     "field": "effect_value",
+     "value": 13.4,
+     "source": "Table 4, col RD, pp [95% CrI], row MI (primary)",
+     "page": 42
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "A7.1",
+    "A7.2"
+   ],
+   "numeric_claims": [
+    "A7.1"
+   ],
+   "branch": "several claims, one numeric → prefer it → printed",
+   "main": [
+    "est_1_1"
+   ],
+   "chain": "A7.1",
+   "note": ""
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "A7.3"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → intro/conclusion give one number",
+   "main": [
+    "est_3_1"
+   ],
+   "chain": "A7.3/D7",
+   "note": ""
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "A8.1",
+    "A8.2"
+   ],
+   "numeric_claims": [
+    "A8.1",
+    "A8.2"
+   ],
+   "branch": "several numeric claims → most mentioned",
+   "main": [
+    "est_6_1"
+   ],
+   "chain": null,
+   "note": "mentions: est_6_1 ×8, est_4_1 ×4"
+  },
+  {
+   "unit": "U4",
+   "claims": [
+    "A9.1"
+   ],
+   "numeric_claims": [
+    "A9.1"
+   ],
+   "branch": "one claim, numeric → printed",
+   "main": [
+    "est_8_1"
+   ],
+   "chain": "A9.1",
+   "note": ""
+  }
+ ]
+}

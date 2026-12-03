@@ -1,0 +1,1198 @@
+{
+ "tasks": [
+  {
+   "quote": "16,223 individual contributor Software Engineers within Microsoft’s Cloud+AI organization, observed over 43 weeks (Feb 23 – Dec 21, 2025).",
+   "page": 3,
+   "task_id": "T1",
+   "name": "Software engineering work",
+   "description": "Software engineers completing pull requests and code reviews over 43 weeks.",
+   "sample": "Software Engineers within Microsoft’s Cloud+AI organization",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Zero Usage: 0 interactions (32.5% of engineer-weeks)",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Zero Usage",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "0 interactions",
+   "sample": "Software Engineers within Microsoft’s Cloud+AI organization",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Low: 1–41 interactions (22.6%)",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Low GHCP usage",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "1–41 interactions",
+   "sample": "Software Engineers within Microsoft’s Cloud+AI organization",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Moderate: 42–164 interactions (22.5%)",
+   "page": 4,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Moderate GHCP usage",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "42–164 interactions",
+   "sample": "Software Engineers within Microsoft’s Cloud+AI organization",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "High: 165+ interactions (22.4%)",
+   "page": 4,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "High GHCP usage",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "165+ interactions",
+   "sample": "Software Engineers within Microsoft’s Cloud+AI organization",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "We operationalize the placebo treatment as breadth (days per week with any non-coding Copilot usage)",
+   "page": 5,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Zero M365 Copilot usage",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "zero days per week with any non-coding Copilot usage",
+   "sample": "Software Engineers within Microsoft’s Cloud+AI organization",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "replace GHCP usage with non-coding M365 Copilot usage in Word, Excel, PowerPoint, Teams, and Outlook.",
+   "page": 5,
+   "arm_id": "T4",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Low M365 Copilot usage",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Low days per week with any non-coding Copilot usage",
+   "sample": "Software Engineers within Microsoft’s Cloud+AI organization",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "because depth-equivalent interaction counts are not available across all M365 surfaces.",
+   "page": 5,
+   "arm_id": "T5",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Mod M365 Copilot usage",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Moderate days per week with any non-coding Copilot usage",
+   "sample": "Software Engineers within Microsoft’s Cloud+AI organization",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "This is conservative, since breadth is the more attendance-correlated measure and therefore more likely to spuriously track PR output if any engagement signal exists.",
+   "page": 5,
+   "arm_id": "T6",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "High M365 Copilot usage",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "High days per week with any non-coding Copilot usage",
+   "sample": "Software Engineers within Microsoft’s Cloud+AI organization",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "breadth is days per week with at least one GHCP interaction, bucketed into None (0d)",
+   "page": 8,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "None (0d)",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "0 days per week with at least one GHCP interaction",
+   "sample": "Software Engineers within Microsoft’s Cloud+AI organization",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "bucketed into None (0d), Low (1d), Moderate (2–3d), and High (4d+).",
+   "page": 8,
+   "arm_id": "T7",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Low (1d)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "1 day per week with at least one GHCP interaction",
+   "sample": "Software Engineers within Microsoft’s Cloud+AI organization",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Breadth and depth are correlated but capture different aspects of usage: breadth is largely a proxy for days spent coding",
+   "page": 8,
+   "arm_id": "T8",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Moderate (2–3d)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "2–3 days per week with at least one GHCP interaction",
+   "sample": "Software Engineers within Microsoft’s Cloud+AI organization",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "while depth measures engagement volume conditional on working.",
+   "page": 8,
+   "arm_id": "T9",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "High (4d+)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "4+ days per week with at least one GHCP interaction",
+   "sample": "Software Engineers within Microsoft’s Cloud+AI organization",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "A lag model includes the prior week’s usage (𝑡− 1)",
+   "page": 6,
+   "arm_id": "C4",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Zero lagged GHCP usage",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Zero interactions in the prior week",
+   "sample": "Software Engineers within Microsoft’s Cloud+AI organization",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "neither displaced measure should have meaningful positive predictive power once we condition on this week’s usage.",
+   "page": 6,
+   "arm_id": "T10",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Low GHCP usage (t-1)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Low usage in the prior week",
+   "sample": "Software Engineers within Microsoft’s Cloud+AI organization",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The lag coefficients are near zero, meaning last week’s GHCP usage adds essentially no information.",
+   "page": 6,
+   "arm_id": "T11",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Moderate GHCP usage (t-1)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Moderate usage in the prior week",
+   "sample": "Software Engineers within Microsoft’s Cloud+AI organization",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "A positive association does not bleed across week boundaries",
+   "page": 6,
+   "arm_id": "T12",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "High GHCP usage (t-1)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "High usage in the prior week",
+   "sample": "Software Engineers within Microsoft’s Cloud+AI organization",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "and a lead model includes the following week’s usage (𝑡+ 1).",
+   "page": 6,
+   "arm_id": "C5",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Zero lead GHCP usage",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Zero interactions in the following week",
+   "sample": "Software Engineers within Microsoft’s Cloud+AI organization",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The lead coefficients are slightly negative, consistent with mean reversion.",
+   "page": 6,
+   "arm_id": "T13",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Low GHCP usage (t+1)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Low usage in the following week",
+   "sample": "Software Engineers within Microsoft’s Cloud+AI organization",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "which is not the pattern a persistent unobserved state explanation would predict.",
+   "page": 6,
+   "arm_id": "T14",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Moderate GHCP usage (t+1)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Moderate usage in the following week",
+   "sample": "Software Engineers within Microsoft’s Cloud+AI organization",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "timing tests: current ( 𝑡), lagged (𝑡−1), and leading (𝑡+1) GHCP usage coefficients.",
+   "page": 6,
+   "arm_id": "T15",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "High GHCP usage (t+1)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "High usage in the following week",
+   "sample": "Software Engineers within Microsoft’s Cloud+AI organization",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "PRs are attributed to the week they were created, not merged. This anchors the outcome to the period of active work",
+   "page": 3,
+   "outcome_id": "O1",
+   "measure": "Completed PRs",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "PRs are attributed to the week they were created, not merged. ... A 28-day completion window ensures equal opportunity",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "leave-one-out team PR count (PRs completed by the individual’s teammates that week).",
+   "page": 5,
+   "outcome_id": "O2",
+   "measure": "Teammates' PRs",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "leave-one-out team PR count (PRs completed by the individual’s teammates that week)",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "re-estimating the headline specification with PR reviews given as the outcome, holding all controls and the treatment definition fixed.",
+   "page": 6,
+   "outcome_id": "O3",
+   "measure": "PR reviews given",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "re-estimating the headline specification with PR reviews given as the outcome",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Decompose the Azure DevOps (ADO) PR count into three sub-counts by files touched",
+   "page": 7,
+   "outcome_id": "O4",
+   "measure": "Small PRs (1 file)",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "files touched is the sum of files added, changed, and deleted in the PR (small: 1 file)",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "files touched is the sum of files added, changed, and deleted in the PR",
+   "page": 7,
+   "outcome_id": "O5",
+   "measure": "Medium PRs (2-6 files)",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "medium: 2–6 files",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "effect is concentrated in PRs touching seven or more files, which are less easily dismissed as trivial slicing.",
+   "page": 7,
+   "outcome_id": "O6",
+   "measure": "Large PRs (7+ files)",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "large: 7+ files",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "classified as config/documentation-only if every file it touches has an extension in a curated config/doc set",
+   "page": 7,
+   "outcome_id": "O7",
+   "measure": "Config/documentation-only PRs",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "every file it touches has an extension in a curated config/doc set",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "All remaining PRs, including those touching at least one source code file, form the other PRs outcome.",
+   "page": 7,
+   "outcome_id": "O8",
+   "measure": "Other PRs",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "All remaining PRs, including those touching at least one source code file",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The gradient is monotonic (Low +21%, Moderate +39%, High +41%) but flattens from Moderate to High.",
+   "page": 4,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 3",
+    "Figure 5",
+    "Figure 6",
+    "Figure 7"
+   ],
+   "statement": "In Software engineering work, Low GHCP usage versus Zero Usage on Completed PRs.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "This saturation pattern is consistent with diminishing returns, whereas a perfectly linear gradient would be harder to distinguish from mechanical confounding.",
+   "page": 4,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 3",
+    "Figure 5",
+    "Figure 6",
+    "Figure 7"
+   ],
+   "statement": "In Software engineering work, Moderate GHCP usage versus Zero Usage on Completed PRs.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Engineers complete 40.5% more pull requests in their highest GHCP usage weeks compared to their zero-usage weeks",
+   "page": 4,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 3",
+    "Figure 5",
+    "Figure 6",
+    "Figure 7"
+   ],
+   "statement": "In Software engineering work, High GHCP usage versus Zero Usage on Completed PRs.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "The non-coding M365 Copilot gradient is essentially flat across all usage levels.",
+   "page": 5,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Software engineering work, Low M365 Copilot usage versus Zero M365 Copilot usage on Completed PRs.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Point estimates oscillate narrowly around zero (Low and Moderate marginally negative",
+   "page": 5,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Software engineering work, Mod M365 Copilot usage versus Zero M365 Copilot usage on Completed PRs.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "High marginally positive at roughly +3%), with confidence intervals that span or sit adjacent to zero.",
+   "page": 5,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T6",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Software engineering work, High M365 Copilot usage versus Zero M365 Copilot usage on Completed PRs.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "The breadth gradient is also monotonically increasing",
+   "page": 8,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T7",
+   "vs_arm_id": "C3",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In Software engineering work, Low (1d) versus None (0d) on Completed PRs.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "with high-breadth weeks associated with a +54% increase in PRs relative to zero-breadth weeks.",
+   "page": 8,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T8",
+   "vs_arm_id": "C3",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In Software engineering work, Moderate (2–3d) versus None (0d) on Completed PRs.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "The two operationalizations converge on the same qualitative story, suggesting the headline finding is not sensitive to this particular alternative operationalization.",
+   "page": 8,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T9",
+   "vs_arm_id": "C3",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In Software engineering work, High (4d+) versus None (0d) on Completed PRs.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Threat: Multi-week productive states drive both GHCP usage and PR output across consecutive weeks, contaminating the contemporaneous estimate.",
+   "page": 6,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T10",
+   "vs_arm_id": "C4",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Software engineering work, Low GHCP usage (t-1) versus Zero lagged GHCP usage on Completed PRs.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Test: Fit two models, each adding one displaced GHCP usage measure alongside the current-week levels.",
+   "page": 6,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T11",
+   "vs_arm_id": "C4",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Software engineering work, Moderate GHCP usage (t-1) versus Zero lagged GHCP usage on Completed PRs.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Figure 7: Timing tests: current ( 𝑡), lagged (𝑡−1), and leading (𝑡+1) GHCP usage coefficients.",
+   "page": 6,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T12",
+   "vs_arm_id": "C4",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Software engineering work, High GHCP usage (t-1) versus Zero lagged GHCP usage on Completed PRs.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Result: Neither displaced measure is positively predictive.",
+   "page": 6,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T13",
+   "vs_arm_id": "C5",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Software engineering work, Low GHCP usage (t+1) versus Zero lead GHCP usage on Completed PRs.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "The robustness battery narrows the space of plausible confounds substantially",
+   "page": 8,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T14",
+   "vs_arm_id": "C5",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Software engineering work, Moderate GHCP usage (t+1) versus Zero lead GHCP usage on Completed PRs.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "and the timing tests (Section 4.4) indicate the association is contemporaneous rather than driven by cross-week contamination.",
+   "page": 8,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T15",
+   "vs_arm_id": "C5",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Software engineering work, High GHCP usage (t+1) versus Zero lead GHCP usage on Completed PRs.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "The placebo gradient is negligible.",
+   "page": 5,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Software engineering work, Low GHCP usage versus Zero Usage on Teammates' PRs.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "GHCP usage coefficients on teammates’ PRs are on the order of 1–2%",
+   "page": 5,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Software engineering work, Moderate GHCP usage versus Zero Usage on Teammates' PRs.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "compared to 20–40% for the individual’s own PRs. This weighs against shared team-level shocks as the confound.",
+   "page": 5,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Software engineering work, High GHCP usage versus Zero Usage on Teammates' PRs.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "The reviews-given gradient is monotonically positive across the GHCP usage levels",
+   "page": 6,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Software engineering work, Low GHCP usage versus Zero Usage on PR reviews given.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "mirroring the authored-PRs gradient rather than offsetting it (Figure 6).",
+   "page": 6,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Software engineering work, Moderate GHCP usage versus Zero Usage on PR reviews given.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Both throughput measures rise together at higher GHCP usage",
+   "page": 6,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Software engineering work, High GHCP usage versus Zero Usage on PR reviews given.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "The dose-response steepens with PR size.",
+   "page": 7,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "ADO subsample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Software engineering work, Low GHCP usage versus Zero Usage on Small PRs (1 file), for ADO subsample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "The small- and medium-PR gradients both rise from Low to Moderate usage",
+   "page": 7,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "ADO subsample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Software engineering work, Moderate GHCP usage versus Zero Usage on Small PRs (1 file), for ADO subsample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "and then plateau or attenuate at High usage",
+   "page": 7,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "ADO subsample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Software engineering work, High GHCP usage versus Zero Usage on Small PRs (1 file), for ADO subsample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "while the large-PR gradient is monotonically increasing",
+   "page": 7,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "ADO subsample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Software engineering work, Low GHCP usage versus Zero Usage on Medium PRs (2-6 files), for ADO subsample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "and the steepest of the three (+11% / +47% / +70%).",
+   "page": 7,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "ADO subsample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Software engineering work, Moderate GHCP usage versus Zero Usage on Medium PRs (2-6 files), for ADO subsample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "If GHCP throughput gains were driven by engineers slicing the same work into more, smaller PRs",
+   "page": 7,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "ADO subsample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Software engineering work, High GHCP usage versus Zero Usage on Medium PRs (2-6 files), for ADO subsample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "the small-PR series would dominate;",
+   "page": 7,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "ADO subsample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Software engineering work, Low GHCP usage versus Zero Usage on Large PRs (7+ files), for ADO subsample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "instead, the effect is concentrated in PRs touching seven or more files",
+   "page": 7,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "ADO subsample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Software engineering work, Moderate GHCP usage versus Zero Usage on Large PRs (7+ files), for ADO subsample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Decomposing by PR size (Section 4.5) shows the gradient is steepest for large (7+ file) PRs",
+   "page": 8,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "ADO subsample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Software engineering work, High GHCP usage versus Zero Usage on Large PRs (7+ files), for ADO subsample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "If the threat holds, the gradient should be concentrated in config/documentation-only PRs",
+   "page": 7,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "ADO subsample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Software engineering work, Low GHCP usage versus Zero Usage on Config/documentation-only PRs, for ADO subsample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "with the “other PRs” gradient flat or substantially attenuated.",
+   "page": 7,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "ADO subsample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Software engineering work, Moderate GHCP usage versus Zero Usage on Config/documentation-only PRs, for ADO subsample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "Because this series excludes config/documentation-only PRs by construction",
+   "page": 7,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "ADO subsample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Software engineering work, High GHCP usage versus Zero Usage on Config/documentation-only PRs, for ADO subsample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "The “other PRs” gradient is monotonic (+21% / +51% / +58%)",
+   "page": 7,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "ADO subsample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Software engineering work, Low GHCP usage versus Zero Usage on Other PRs, for ADO subsample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "and actually steeper at moderate and high usage than the pooled headline gradient.",
+   "page": 7,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "ADO subsample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Software engineering work, Moderate GHCP usage versus Zero Usage on Other PRs, for ADO subsample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  },
+  {
+   "quote": "if anything, removing those PRs sharpens the dose-response on the remaining slice",
+   "page": 7,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "ADO subsample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Software engineering work, High GHCP usage versus Zero Usage on Other PRs, for ADO subsample.",
+   "check": "page",
+   "contrast_type_model": "dose"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "Figure 8: PR size decomposition: dose-response by files touched (ADO subsample).",
+   "page": 7,
+   "label": "ADO subsample",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Azure DevOps (ADO) subsample",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

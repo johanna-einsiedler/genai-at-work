@@ -1,0 +1,918 @@
+{
+ "tasks": [
+  {
+   "quote": "The participants were presented with three accounting scenarios involving judgment under uncertainty: the revenue recognition, the impairment assessment, and the lease classification problem and they were asked to recommend a treatment and to report their level of confidence in the recommendation.",
+   "page": 8,
+   "task_id": "T1",
+   "name": "Survey of Accounting Professionals",
+   "description": "Cross-sectional survey of external and internal accountants assessing GenAI usage, automation bias, collaboration mode, professional scepticism, and decision-making and professional judgement quality via a scenario-based instrument.",
+   "sample": "277 professional accountants",
+   "check": "page"
+  },
+  {
+   "quote": "We partnered with a technology firm with AI-powered accounting software and sourced transaction-level data from 79 small and mid-sized businesses with 1,896 firm-month observations for the field-level analysis.",
+   "page": 7,
+   "task_id": "T2",
+   "name": "Firm-Level Archival Analysis",
+   "description": "Analysis of transaction-level data from small and mid-sized businesses using AI-powered accounting software to assess financial reporting quality.",
+   "sample": "79 small and mid-sized businesses",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Reponses were taken on a scale of 1 to 5 (1 = never to 5 = daily).",
+   "page": 8,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Lower GenAI usage",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Lower or no use of GenAI for accounting tasks",
+   "sample": "Surveyed accountants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The items that were captured were related to frequency of use, number of ways they were used in accounting",
+   "page": 7,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Higher GenAI usage",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Higher frequency and integration of GenAI use in workflows",
+   "sample": "Surveyed accountants",
+   "n": 277,
+   "n_quote": "A final sample for the survey consisted of 277 respondents",
+   "n_page": 7,
+   "model_quote": "The items that were captured were related to frequency of use, number of ways they were used in accounting tasks, and the level of integration into workflow.",
+   "check": "snapped",
+   "n_check": "page"
+  },
+  {
+   "quote": "Alternative response: 'I use GenAI to create alternative ideas, then assess them in light of my professional judgment.'",
+   "page": 8,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Augmentation-oriented GenAI collaboration",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Use of GenAI to create alternative ideas and assess them with professional judgment",
+   "sample": "Surveyed accountants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Substitution sample item: 'I trust GenAI to make decisions for me which I would make otherwise.'",
+   "page": 8,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Substitution-oriented GenAI collaboration",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Trusting GenAI to make decisions that would otherwise be made by the accountant",
+   "sample": "Surveyed accountants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "In 60% of firm-months, accountants used the GenAI platform.",
+   "page": 7,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Firm-months without GenAI",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Standard accounting software without GenAI features enabled",
+   "sample": "Small and mid-sized businesses",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "PostAIinFR_{f,t} is a dummy that equals one if the firm f employs GenAI at time t",
+   "page": 9,
+   "arm_id": "T4",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Firm-months with GenAI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Use of GenAI platform for accounting processes",
+   "sample": "Small and mid-sized businesses",
+   "n": 1896,
+   "n_quote": "sourced transaction-level data from 79 small and mid-sized businesses with 1,896 firm-month observations",
+   "n_page": 7,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "The quality of judgments was rated on a scale of 0–100, reflecting adherence to professional standards and the appropriateness of the level of confidence and calibration.",
+   "page": 8,
+   "outcome_id": "professional_judgement_quality",
+   "measure": "Professional Judgement Quality",
+   "unit": "0-100 scale",
+   "direction": "up",
+   "how_measured": "scenario-based instrument assessing treatment recommendation, confidence, and calibration",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Professional scepticism was assessed using a six item scale based on previous auditing studies (Hurtt, 2010).",
+   "page": 8,
+   "outcome_id": "professional_scepticism",
+   "measure": "Professional Scepticism",
+   "unit": "5-point Likert scale",
+   "direction": "up",
+   "how_measured": "six-item self-report scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The measures of decision-making quality included a four item self-report measure assessing how accurately, timely, and defensibly decisions are made with the help of GenAI.",
+   "page": 8,
+   "outcome_id": "decision_making_quality",
+   "measure": "Decision-Making Quality",
+   "unit": "Scale",
+   "direction": "up",
+   "how_measured": "four-item self-report measure",
+   "finding_type": "productivity_quality",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "level of detail and disaggregation of financial reporting that a client has in the general ledger.",
+   "page": 8,
+   "outcome_id": "general_ledger_granularity",
+   "measure": "General Ledger Granularity",
+   "unit": "number of unique accounts",
+   "direction": "up",
+   "how_measured": "archival count of unique accounts in the general ledger",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "granularity",
+   "check": "page"
+  },
+  {
+   "quote": "The delay (in days) between a transaction date and the time when it is recorded in the ledger.",
+   "page": 8,
+   "outcome_id": "reporting_timeliness",
+   "measure": "Reporting Timeliness",
+   "unit": "days",
+   "direction": "down",
+   "how_measured": "archival delay between transaction date and recording date",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Collaboration mode was operationalised by a four-item scale for each mode developed for this study",
+   "page": 8,
+   "outcome_id": "augmentation_mode",
+   "measure": "Augmentation Mode Collaboration",
+   "unit": "Scale",
+   "direction": "up",
+   "how_measured": "four-item self-report scale",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Substitution sample item: 'I trust GenAI to make decisions for me which I would make otherwise.'",
+   "page": 8,
+   "outcome_id": "substitution_mode",
+   "measure": "Substitution Mode Collaboration",
+   "unit": "Scale",
+   "direction": "neutral",
+   "how_measured": "four-item self-report scale",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "To assess automation bias, a five-item scale modified from Mosier et al. (2013) was used. Items reflected the tendency to accept AI-generated outputs without checking them",
+   "page": 8,
+   "outcome_id": "automation_bias",
+   "measure": "Automation Bias",
+   "unit": "5-point Likert scale",
+   "direction": "down",
+   "how_measured": "five-item self-report scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "8. Financial Reporting Quality",
+   "page": 11,
+   "outcome_id": "financial_reporting_quality_survey",
+   "measure": "Financial Reporting Quality (Survey Measure)",
+   "unit": "Scale",
+   "direction": "up",
+   "how_measured": "self-report scale",
+   "finding_type": "productivity_quality",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 6: Moderated Regression Analysis... GenAI Usage",
+   "page": 12,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "professional_judgement_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Table 11"
+   ],
+   "statement": "In Task_1, T1 versus C1 on professional_judgement_quality.",
+   "check": "fragments"
+  },
+  {
+   "quote": "at low automation bias, the slope is positive and significant.",
+   "page": 12,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "professional_judgement_quality",
+   "subgroup": "low automation bias",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Task_1, T1 versus C1 on professional_judgement_quality, for low automation bias.",
+   "check": "page"
+  },
+  {
+   "quote": "At high automation bias, the slope is non-significant",
+   "page": 12,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "professional_judgement_quality",
+   "subgroup": "high automation bias",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Task_1, T1 versus C1 on professional_judgement_quality, for high automation bias.",
+   "check": "page"
+  },
+  {
+   "quote": "The interaction between GenAI use and automation bias was significant and negative",
+   "page": 12,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "professional_judgement_quality",
+   "subgroup": "low automation bias vs high automation bias",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Task_1, T1 versus C1 on professional_judgement_quality, for low automation bias vs high automation bias.",
+   "check": "page"
+  },
+  {
+   "quote": "Augmentation → Decision-Making Quality",
+   "page": 13,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "decision_making_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Task_1, T2 versus C1 on decision_making_quality.",
+   "check": "page"
+  },
+  {
+   "quote": "Substitution → Decision-Making Quality",
+   "page": 13,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "decision_making_quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Task_1, T3 versus C1 on decision_making_quality.",
+   "check": "page"
+  },
+  {
+   "quote": "GenAI → Scepticism",
+   "page": 14,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "professional_scepticism",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 11"
+   ],
+   "statement": "In Task_1, T1 versus C1 on professional_scepticism.",
+   "check": "page"
+  },
+  {
+   "quote": "GenAI Usage → Augmentation",
+   "page": 13,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "augmentation_mode",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Task_1, T1 versus C1 on augmentation_mode.",
+   "check": "page"
+  },
+  {
+   "quote": "GenAI Usage → Substitution",
+   "page": 13,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "substitution_mode",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Task_1, T1 versus C1 on substitution_mode.",
+   "check": "page"
+  },
+  {
+   "quote": "GenAI Adoption 0.912**",
+   "page": 11,
+   "estimand_id": "E10",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "general_ledger_granularity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Table 9",
+    "Table 10"
+   ],
+   "statement": "In Task_2, T4 versus C2 on general_ledger_granularity.",
+   "check": "page"
+  },
+  {
+   "quote": "GenAI Adoption ... −7.52***",
+   "page": 11,
+   "estimand_id": "E11",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "reporting_timeliness",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Table 9",
+    "Table 10"
+   ],
+   "statement": "In Task_2, T4 versus C2 on reporting_timeliness.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "The GenAI × Augmentation interaction was significant for general ledger granularity",
+   "page": 13,
+   "estimand_id": "E12",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "general_ledger_granularity",
+   "subgroup": "higher augmentation mode vs lower augmentation mode",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8",
+    "Figure 3"
+   ],
+   "statement": "In Task_2, T4 versus C2 on general_ledger_granularity, for higher augmentation mode vs lower augmentation mode.",
+   "check": "page"
+  },
+  {
+   "quote": "marginally significant for reporting timeliness (β = −2.14, SE = 1.21, p = .078).",
+   "page": 13,
+   "estimand_id": "E13",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "reporting_timeliness",
+   "subgroup": "higher augmentation mode vs lower augmentation mode",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Task_2, T4 versus C2 on reporting_timeliness, for higher augmentation mode vs lower augmentation mode.",
+   "check": "page"
+  },
+  {
+   "quote": "GenAI × Substitution",
+   "page": 13,
+   "estimand_id": "E14",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "general_ledger_granularity",
+   "subgroup": "higher substitution mode vs lower substitution mode",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Task_2, T4 versus C2 on general_ledger_granularity, for higher substitution mode vs lower substitution mode.",
+   "check": "page"
+  },
+  {
+   "quote": "The GenAI × Substitution interaction was non-significant for both outcomes.",
+   "page": 13,
+   "estimand_id": "E15",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "reporting_timeliness",
+   "subgroup": "higher substitution mode vs lower substitution mode",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Task_2, T4 versus C2 on reporting_timeliness, for higher substitution mode vs lower substitution mode.",
+   "check": "page"
+  },
+  {
+   "quote": "Big Four (n = 89) 1.14**",
+   "page": 15,
+   "estimand_id": "E16",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "general_ledger_granularity",
+   "subgroup": "Big Four",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Task_2, T4 versus C2 on general_ledger_granularity, for Big Four.",
+   "check": "page"
+  },
+  {
+   "quote": "Non-Big Four (n = 188) 0.62*",
+   "page": 15,
+   "estimand_id": "E17",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "general_ledger_granularity",
+   "subgroup": "Non-Big Four",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Task_2, T4 versus C2 on general_ledger_granularity, for Non-Big Four.",
+   "check": "page"
+  },
+  {
+   "quote": "Chow test F = 4.87, p = .028",
+   "page": 15,
+   "estimand_id": "E18",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "general_ledger_granularity",
+   "subgroup": "Big Four vs Non-Big Four",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Task_2, T4 versus C2 on general_ledger_granularity, for Big Four vs Non-Big Four.",
+   "check": "page"
+  },
+  {
+   "quote": "Automation Bias Moderation",
+   "page": 15,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "professional_judgement_quality",
+   "subgroup": "low automation bias vs high automation bias (Big Four)",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Task_1, T1 versus C1 on professional_judgement_quality, for low automation bias vs high automation bias (Big Four).",
+   "model_quote": "Automation Bias Moderation (β) ... -0.28*",
+   "check": "snapped"
+  },
+  {
+   "quote": "Automation Bias Moderation",
+   "page": 15,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "professional_judgement_quality",
+   "subgroup": "low automation bias vs high automation bias (Non-Big Four)",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Task_1, T1 versus C1 on professional_judgement_quality, for low automation bias vs high automation bias (Non-Big Four).",
+   "model_quote": "Automation Bias Moderation (β) ... -0.37**",
+   "check": "snapped"
+  },
+  {
+   "quote": "Experienced (≥ 10 years; n = 148) ... -0.19",
+   "page": 15,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "professional_judgement_quality",
+   "subgroup": "low automation bias vs high automation bias (Experienced)",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Task_1, T1 versus C1 on professional_judgement_quality, for low automation bias vs high automation bias (Experienced).",
+   "check": "page"
+  },
+  {
+   "quote": "Less experienced (< 10 years; n = 129) ... -0.41**",
+   "page": 15,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "professional_judgement_quality",
+   "subgroup": "low automation bias vs high automation bias (Less experienced)",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Task_1, T1 versus C1 on professional_judgement_quality, for low automation bias vs high automation bias (Less experienced).",
+   "check": "page"
+  },
+  {
+   "quote": "Chow test ... F = 5.12, p = .024",
+   "page": 15,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "professional_judgement_quality",
+   "subgroup": "low automation bias vs high automation bias (Less experienced vs Experienced)",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Task_1, T1 versus C1 on professional_judgement_quality, for low automation bias vs high automation bias (Less experienced vs Experienced).",
+   "check": "fragments"
+  },
+  {
+   "quote": "1. GenAI Usage ... .22**",
+   "page": 11,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "automation_bias",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Task_1, T1 versus C1 on automation_bias.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "8. Financial Reporting Quality ... .34**",
+   "page": 11,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "financial_reporting_quality_survey",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Task_1, T1 versus C1 on financial_reporting_quality_survey.",
+   "check": "elsewhere"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "at low automation bias, the slope is positive and significant.",
+   "page": 12,
+   "label": "low automation bias",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "At low automation bias (-1 SD)",
+   "ordered_by": "automation bias",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "At high automation bias, the slope is non-significant",
+   "page": 12,
+   "label": "high automation bias",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "At high automation bias (+1 SD)",
+   "ordered_by": "automation bias",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "The interaction between GenAI use and automation bias was significant and negative",
+   "page": 12,
+   "label": "low automation bias vs high automation bias",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "GenAI × Automation Bias interaction",
+   "ordered_by": "automation bias",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "The GenAI × Augmentation interaction was significant for general ledger granularity",
+   "page": 13,
+   "label": "higher augmentation mode vs lower augmentation mode",
+   "task_ids": [
+    "Task_2"
+   ],
+   "definition": "GenAI × Augmentation interaction",
+   "ordered_by": "augmentation mode",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "The GenAI × Substitution interaction was non-significant for both outcomes.",
+   "page": 13,
+   "label": "higher substitution mode vs lower substitution mode",
+   "task_ids": [
+    "Task_2"
+   ],
+   "definition": "GenAI × Substitution interaction",
+   "ordered_by": "substitution mode",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "The positive association between GenAI adoption and reporting quality was stronger for Big Four firms (β = 1.14)",
+   "page": 15,
+   "label": "Big Four",
+   "task_ids": [
+    "Task_2"
+   ],
+   "definition": "Big Four (n = 89)",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "than for non-Big Four firms (β = 0.62; Chow test F = 4.87, p = .028).",
+   "page": 15,
+   "label": "Non-Big Four",
+   "task_ids": [
+    "Task_2"
+   ],
+   "definition": "Non-Big Four (n = 188)",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Chow test F = 4.87, p = .028;",
+   "page": 15,
+   "label": "Big Four vs Non-Big Four",
+   "task_ids": [
+    "Task_2"
+   ],
+   "definition": "Big Four vs Non-Big Four",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Big Four (n = 89)",
+   "page": 15,
+   "label": "low automation bias vs high automation bias (Big Four)",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "GenAI × Automation Bias interaction for Big Four",
+   "ordered_by": "automation bias",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "Non-Big Four (n = 188)",
+   "page": 15,
+   "label": "low automation bias vs high automation bias (Non-Big Four)",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "GenAI × Automation Bias interaction for Non-Big Four",
+   "ordered_by": "automation bias",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "Experienced (≥ 10 years; n = 148)",
+   "page": 15,
+   "label": "Experienced",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "Experienced (≥ 10 years; n = 148)",
+   "ordered_by": "experience",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "Less experienced (< 10 years; n = 129)",
+   "page": 15,
+   "label": "Less experienced",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "Less experienced (< 10 years; n = 129)",
+   "ordered_by": "experience",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "than for experienced professionals (β = −0.19; Chow test F = 5.12, p = .024).",
+   "page": 15,
+   "label": "low automation bias vs high automation bias (Experienced)",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "GenAI × Automation Bias interaction for Experienced",
+   "ordered_by": "automation bias",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "The negative moderation by automation bias was stronger for less experienced professionals (< 10 years; β = −0.41)",
+   "page": 15,
+   "label": "low automation bias vs high automation bias (Less experienced)",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "GenAI × Automation Bias interaction for Less experienced",
+   "ordered_by": "automation bias",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "Chow test F = 5.12, p = .024",
+   "page": 15,
+   "label": "low automation bias vs high automation bias (Less experienced vs Experienced)",
+   "task_ids": [
+    "Task_1"
+   ],
+   "definition": "3-way interaction of GenAI × Automation Bias × Experience",
+   "ordered_by": "experience",
+   "position": "low",
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

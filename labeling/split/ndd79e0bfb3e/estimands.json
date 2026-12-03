@@ -1,0 +1,2867 @@
+{
+ "tasks": [
+  {
+   "quote": "Comparison of Althea and baseline models on the AVeriTeC development set.",
+   "page": 9,
+   "task_id": "T1",
+   "name": "AVeriTeC Benchmark Evaluation",
+   "description": "Evaluation of Althea and baseline claim verification methods on the AVeriTeC dataset of real-world claims.",
+   "sample": "AVeriTeC development set claims",
+   "check": "page"
+  },
+  {
+   "quote": "A longitudinal survey experiment (N = 961) ... participants complete baseline measures, are assigned to one of four conditions that vary how much of the verification procedure the system performs for them, and are reassessed immediately (Wave 1)",
+   "page": 1,
+   "task_id": "T2",
+   "name": "Survey Experiment (Study 2)",
+   "description": "Participants evaluated the accuracy of news claims online under varying levels of AI assistance, with a post-test 10 days later with the system removed.",
+   "sample": "Adults in the United States recruited via CloudResearch",
+   "check": "fragments"
+  },
+  {
+   "quote": "Post-hoc comparison of general-purpose tools against ten claims from Study 3’s stimulus pool, run after data collection concluded.",
+   "page": 35,
+   "task_id": "T3",
+   "name": "Post-hoc comparison of tools",
+   "description": "Comparison of Althea's outputs on ten claims against Perplexity, ChatGPT, Google Search, and Google AI Mode.",
+   "sample": "Ten selected claims from the stimulus pool",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "the AVeriTeC shared-task pipeline itself (question generation, web-search evidence retrieval, re-ranking, and verification via fine-tuned BART/BERT models)",
+   "page": 7,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "baseline",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "The AVeriTeC shared-task pipeline",
+   "sample": "AVeriTeC development set claims",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "GPT-3.5-turbo, the benchmark’s original zero-shot baseline retained for comparability with prior reported results, which few-shot predicts the label directly without evidence retrieval",
+   "page": 7,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "gpt-3.5-turbo",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "GPT-3.5-turbo predicting labels directly without evidence retrieval",
+   "sample": "AVeriTeC development set claims",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "SynApSe [16], which enriches questions with a fact-checker–style retrieval module and ensembles LLMs for verification.",
+   "page": 7,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "SynApSe",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "SynApSe utilizing question enrichment and LLM ensembles",
+   "sample": "AVeriTeC development set claims",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Althea, a retrieval-augmented fact-checking system, and test it as two AI-assisted treatments against two baselines.",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Althea",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Althea retrieval-augmented fact-checking system",
+   "sample": "AVeriTeC development set claims",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Participants were shown unrelated news content without prompts, guidance, or verification affordances, approximating a minimal-intervention baseline.",
+   "page": 12,
+   "arm_id": "C4",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Random News (Control)",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "Random but thematically related static news articles",
+   "sample": "Adults in the United States recruited via CloudResearch",
+   "n": 219,
+   "n_quote": "Control 𝑛 = 219",
+   "n_page": 11,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Participants verified the claim on their own... without algorithmic scaffolding or synthesized outputs: structured but self-directed reasoning",
+   "page": 12,
+   "arm_id": "C5",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Self-search",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Self-directed verification without algorithmic assistance",
+   "sample": "Adults in the United States recruited via CloudResearch",
+   "n": 321,
+   "n_quote": "Self-search 𝑛 = 321",
+   "n_page": 11,
+   "check": "fragments",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "Participants were presented with a static, system-generated synthesis: a suggested verdict with visible supporting sources but no stepwise reasoning or strategic guidance.",
+   "page": 12,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Summary Mode",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI-generated synthesized verdict and supporting evidence",
+   "sample": "Adults in the United States recruited via CloudResearch",
+   "n": 218,
+   "n_quote": "Summary 𝑛 = 218",
+   "n_page": 11,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Participants interacted with Althea’s sidebar, selecting among modular verification strategies and iteratively updating their judgments as new evidence was surfaced.",
+   "page": 12,
+   "arm_id": "T3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Exploratory Mode",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Interactive modular AI assistance via Althea's sidebar",
+   "sample": "Adults in the United States recruited via CloudResearch",
+   "n": 203,
+   "n_quote": "Exploratory 𝑛 = 203",
+   "n_page": 11,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Sonar, Perplexity’s default model as of September 2025",
+   "page": 35,
+   "arm_id": "C6",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Perplexity",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Perplexity AI conversational search engine",
+   "sample": "Ten selected claims",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "ChatGPT (GPT-5)",
+   "page": 35,
+   "arm_id": "C7",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "ChatGPT",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "ChatGPT language model",
+   "sample": "Ten selected claims",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Google Search (organic results)",
+   "page": 35,
+   "arm_id": "C8",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Google Search",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "Organic results from Google Search",
+   "sample": "Ten selected claims",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Google AI Mode (a Gemini-based model; Google does not publish exact version numbers for this feature).",
+   "page": 35,
+   "arm_id": "C9",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Google AI Mode",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Google's Gemini-based AI Mode",
+   "sample": "Ten selected claims",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Althea matched or exceeded every general-purpose tool tested",
+   "page": 15,
+   "arm_id": "T4",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Althea",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Althea's claim verification outputs",
+   "sample": "Ten selected claims",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Macro-F1 (0.57) and the best score on every label except Refuted",
+   "page": 8,
+   "outcome_id": "O_AV_Macro",
+   "measure": "Macro-F1",
+   "unit": "Score",
+   "direction": "up",
+   "how_measured": "Macro-F1 score computed exactly from the full confusion matrix",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "F1-score",
+   "check": "table_cells"
+  },
+  {
+   "quote": "F1-scores for each label (Supported (Sup), Refuted (Ref), and Not Enough Evidence / Conflicting (Nee+Conf)",
+   "page": 9,
+   "outcome_id": "O_AV_Sup",
+   "measure": "Supported F1",
+   "unit": "Score",
+   "direction": "up",
+   "how_measured": "F1-score for the Supported label",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "F1-score",
+   "check": "page"
+  },
+  {
+   "quote": "F1-scores for each label (Supported (Sup), Refuted (Ref), and Not Enough Evidence / Conflicting (Nee+Conf)",
+   "page": 9,
+   "outcome_id": "O_AV_Ref",
+   "measure": "Refuted F1",
+   "unit": "Score",
+   "direction": "up",
+   "how_measured": "F1-score for the Refuted label",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "F1-score",
+   "check": "page"
+  },
+  {
+   "quote": "F1-scores for each label (Supported (Sup), Refuted (Ref), and Not Enough Evidence / Conflicting (Nee+Conf)",
+   "page": 9,
+   "outcome_id": "O_AV_Nee",
+   "measure": "Nee+Conf F1",
+   "unit": "Score",
+   "direction": "up",
+   "how_measured": "F1-score for the Not Enough Evidence / Conflicting label",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "F1-score",
+   "check": "page"
+  },
+  {
+   "quote": "Accuracy was scored correct when a true claim was judged Supported, a false claim Refuted, or a mixed-truth claim matched the majority fact-checker label",
+   "page": 13,
+   "outcome_id": "O_S_Acc",
+   "measure": "Mean fact-checking accuracy",
+   "unit": "% correct",
+   "direction": "up",
+   "how_measured": "Percentage of claims correctly evaluated against ground truth labels",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Confidence used a five-point scale (Not at all confident to Extremely confident) at baseline, Wave 1, and Wave 2",
+   "page": 13,
+   "outcome_id": "O_S_Conf",
+   "measure": "Fact-checking confidence",
+   "unit": "1-5 scale",
+   "direction": "up",
+   "how_measured": "Self-reported confidence on a 5-point scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "sharing intentions used the same scale, reported as mean change from baseline.",
+   "page": 13,
+   "outcome_id": "O_S_Share",
+   "measure": "Willingness to share",
+   "unit": "change from baseline on a 1-5 scale",
+   "direction": "neutral",
+   "how_measured": "Mean change from baseline in reported sharing intentions",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "strategy use was self-reported at baseline and reassessed immediately post-intervention... constructed three aggregate indices",
+   "page": 13,
+   "outcome_id": "O_S_Strat_Source",
+   "measure": "Strategy use: Source analysis",
+   "unit": "z-score units",
+   "direction": "up",
+   "how_measured": "Standardized change in invocation of the source analysis verification strategy",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "strategy use was self-reported at baseline and reassessed immediately post-intervention... constructed three aggregate indices",
+   "page": 13,
+   "outcome_id": "O_S_Strat_Expert",
+   "measure": "Strategy use: Expert search",
+   "unit": "z-score units",
+   "direction": "up",
+   "how_measured": "Standardized change in invocation of the expert search verification strategy",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "strategy use was self-reported at baseline and reassessed immediately post-intervention... constructed three aggregate indices",
+   "page": 13,
+   "outcome_id": "O_S_Strat_Persp",
+   "measure": "Strategy use: Perspective integration",
+   "unit": "z-score units",
+   "direction": "up",
+   "how_measured": "Standardized change in invocation of the perspective integration verification strategy",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "strategy use was self-reported at baseline and reassessed immediately post-intervention... constructed three aggregate indices",
+   "page": 13,
+   "outcome_id": "O_S_Strat_Multi",
+   "measure": "Strategy use: Multi-hop reasoning",
+   "unit": "z-score units",
+   "direction": "up",
+   "how_measured": "Standardized change in invocation of the multi-hop reasoning verification strategy",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "strategy use was self-reported at baseline and reassessed immediately post-intervention... constructed three aggregate indices",
+   "page": 13,
+   "outcome_id": "O_S_Strat_Evid",
+   "measure": "Strategy use: Evidence synthesis",
+   "unit": "z-score units",
+   "direction": "up",
+   "how_measured": "Standardized change in invocation of the evidence synthesis verification strategy",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "Exploratory participants engaged a mean of 3.99 distinct strategies (𝑆𝐷 = 1.58, of five available)",
+   "page": 16,
+   "outcome_id": "O_S_Strat_Num",
+   "measure": "Number of distinct strategies used",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Aggregate count of distinct verification strategies used per participant",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "or 5.51 versus 2.60 invocations per claim once normalized for claims engaged.",
+   "page": 16,
+   "outcome_id": "O_S_Strat_Total",
+   "measure": "Total strategy uses",
+   "unit": "z-score units",
+   "direction": "up",
+   "how_measured": "Total uses of verification strategies across the task",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "entropy of strategy use (breadth). All outcomes were 𝑧-scored within measure prior to analysis.",
+   "page": 13,
+   "outcome_id": "O_S_Strat_Ent",
+   "measure": "Entropy of strategy use",
+   "unit": "z-score units",
+   "direction": "up",
+   "how_measured": "Entropy calculated on the distribution of strategies used",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Panel B: aggregate indices. Points are means with 95% CI. ... . Entropy (norm)",
+   "page": 17,
+   "outcome_id": "O_S_Strat_EntNorm",
+   "measure": "Normalized entropy of strategy use",
+   "unit": "z-score units",
+   "direction": "up",
+   "how_measured": "Normalized entropy calculated on the distribution of strategies used",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "Cognitive load was assessed post-task with the NASA–TLX",
+   "page": 13,
+   "outcome_id": "O_S_CogLoad",
+   "measure": "Cognitive load",
+   "unit": "NASA-TLX score",
+   "direction": "down",
+   "how_measured": "Self-reported cognitive load using the NASA-TLX instrument",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "engagement with a 12-item affective/cognitive/behavioral scale",
+   "page": 13,
+   "outcome_id": "O_S_Engage",
+   "measure": "User engagement",
+   "unit": "1-5 scale",
+   "direction": "up",
+   "how_measured": "Self-reported engagement on a 12-item affective/cognitive/behavioral scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "overall improvement (claims out of 5 improved from pre- to post-task) on treatment, covariates, and party identification interaction",
+   "page": 39,
+   "outcome_id": "O_S_Improv",
+   "measure": "Overall improvement",
+   "unit": "claims",
+   "direction": "up",
+   "how_measured": "Number of claims out of 5 where accuracy improved from pre-task to post-task",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page",
+   "finding_type_model": "productivity_quality"
+  },
+  {
+   "quote": "✓ = verdict matched ground truth; × = verdict contradicted ground truth; ∼ = no clear verdict offered",
+   "page": 35,
+   "outcome_id": "O_T3_Correct",
+   "measure": "Correct verdicts",
+   "unit": "count / 10",
+   "direction": "up",
+   "how_measured": "Number of verdicts out of 10 matching ground truth",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Althea achieves the best overall Macro-F1 (0.57) and the best score on",
+   "page": 8,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_AV_Macro",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In AVeriTeC Benchmark Evaluation, Althea versus baseline on Macro-F1",
+   "model_quote": "Althea achieves the best overall Macro-F1 (0.57) and the best score on every label except Refuted",
+   "check": "snapped"
+  },
+  {
+   "quote": "Comparison of Althea and baseline models on the AVeriTeC development set.",
+   "page": 9,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_AV_Macro",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In AVeriTeC Benchmark Evaluation, Althea versus gpt-3.5-turbo on Macro-F1",
+   "check": "page"
+  },
+  {
+   "quote": "Comparison of Althea and baseline models on the AVeriTeC development set.",
+   "page": 9,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_AV_Macro",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In AVeriTeC Benchmark Evaluation, Althea versus SynApSe on Macro-F1",
+   "check": "page"
+  },
+  {
+   "quote": "Comparison of Althea and baseline models on the AVeriTeC development set.",
+   "page": 9,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_AV_Sup",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In AVeriTeC Benchmark Evaluation, Althea versus baseline on Supported F1",
+   "check": "page"
+  },
+  {
+   "quote": "Comparison of Althea and baseline models on the AVeriTeC development set.",
+   "page": 9,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_AV_Sup",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In AVeriTeC Benchmark Evaluation, Althea versus gpt-3.5-turbo on Supported F1",
+   "check": "page"
+  },
+  {
+   "quote": "Comparison of Althea and baseline models on the AVeriTeC development set.",
+   "page": 9,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_AV_Sup",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In AVeriTeC Benchmark Evaluation, Althea versus SynApSe on Supported F1",
+   "check": "page"
+  },
+  {
+   "quote": "Comparison of Althea and baseline models on the AVeriTeC development set.",
+   "page": 9,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_AV_Ref",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In AVeriTeC Benchmark Evaluation, Althea versus baseline on Refuted F1",
+   "check": "page"
+  },
+  {
+   "quote": "Comparison of Althea and baseline models on the AVeriTeC development set.",
+   "page": 9,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_AV_Ref",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In AVeriTeC Benchmark Evaluation, Althea versus gpt-3.5-turbo on Refuted F1",
+   "check": "page"
+  },
+  {
+   "quote": "Comparison of Althea and baseline models on the AVeriTeC development set.",
+   "page": 9,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_AV_Ref",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In AVeriTeC Benchmark Evaluation, Althea versus SynApSe on Refuted F1",
+   "check": "page"
+  },
+  {
+   "quote": "Comparison of Althea and baseline models on the AVeriTeC development set.",
+   "page": 9,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_AV_Nee",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In AVeriTeC Benchmark Evaluation, Althea versus baseline on Nee+Conf F1",
+   "check": "page"
+  },
+  {
+   "quote": "Comparison of Althea and baseline models on the AVeriTeC development set.",
+   "page": 9,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_AV_Nee",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In AVeriTeC Benchmark Evaluation, Althea versus gpt-3.5-turbo on Nee+Conf F1",
+   "check": "page"
+  },
+  {
+   "quote": "Comparison of Althea and baseline models on the AVeriTeC development set.",
+   "page": 9,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_AV_Nee",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In AVeriTeC Benchmark Evaluation, Althea versus SynApSe on Nee+Conf F1",
+   "check": "page"
+  },
+  {
+   "quote": "At Wave 1, both Summary Mode (𝑀 = 84.0%) and Exploratory Mode (𝑀 = 83.5%) substantially outperformed Control",
+   "page": 15,
+   "estimand_id": "E13",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4",
+    "Table 14",
+    "Table 19"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Mean fact-checking accuracy, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "At Wave 1, both Summary Mode (𝑀 = 84.0%) and Exploratory Mode (𝑀 = 83.5%) substantially outperformed Control",
+   "page": 15,
+   "estimand_id": "E14",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4",
+    "Table 14",
+    "Table 19"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Mean fact-checking accuracy, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Self-search also exceeded Control (𝑀 = 73.2%; 𝑝 < .001).",
+   "page": 15,
+   "estimand_id": "E15",
+   "task_id": "T2",
+   "arm_id": "C5",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "no_ai_vs_placebo",
+   "exhibits": [
+    "Fig. 4",
+    "Table 19"
+   ],
+   "statement": "In Survey Experiment (Study 2), Self-search versus Random News (Control) on Mean fact-checking accuracy, at Wave 1",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Exploratory and Summary did not differ from each other at Wave 1",
+   "page": 15,
+   "estimand_id": "E16",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Summary Mode on Mean fact-checking accuracy, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "at Wave 1, Summary (𝑀 = 4.43) and Exploratory (𝑀 = 4.38) led with medium-to-large effects over Control",
+   "page": 16,
+   "estimand_id": "E17",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Conf",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4",
+    "Table 15"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Fact-checking confidence, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "at Wave 1, Summary (𝑀 = 4.43) and Exploratory (𝑀 = 4.38) led with medium-to-large effects over Control",
+   "page": 16,
+   "estimand_id": "E18",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Conf",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4",
+    "Table 15"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Fact-checking confidence, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Summary and Exploratory participants were more confident than Self-search",
+   "page": 18,
+   "estimand_id": "E19",
+   "task_id": "T2",
+   "arm_id": "C5",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Conf",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "no_ai_vs_placebo",
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Survey Experiment (Study 2), Self-search versus Random News (Control) on Fact-checking confidence, at Wave 1",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Summary and Exploratory participants were more confident than Self-search",
+   "page": 18,
+   "estimand_id": "E20",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_S_Conf",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Summary Mode on Fact-checking confidence, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Mean change in willingness to share across intervention stages.",
+   "page": 37,
+   "estimand_id": "E21",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Share",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 16"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Willingness to share, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Mean change in willingness to share across intervention stages.",
+   "page": 37,
+   "estimand_id": "E22",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Share",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 16"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Willingness to share, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "At Wave 1, Exploratory produced large, consistent increases across all five verification strategies",
+   "page": 16,
+   "estimand_id": "E23",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_Source",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Strategy use: Source analysis, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "At Wave 1, Exploratory produced large, consistent increases across all five verification strategies",
+   "page": 16,
+   "estimand_id": "E24",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_Source",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Strategy use: Source analysis, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Effects of interaction mode on verification strategy use.",
+   "page": 17,
+   "estimand_id": "E25",
+   "task_id": "T2",
+   "arm_id": "C5",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_Source",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "no_ai_vs_placebo",
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Self-search versus Random News (Control) on Strategy use: Source analysis, at Wave 1",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Effects of interaction mode on verification strategy use.",
+   "page": 17,
+   "estimand_id": "E26",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_S_Strat_Source",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Summary Mode on Strategy use: Source analysis, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "At Wave 1, Exploratory produced large, consistent increases across all five verification strategies",
+   "page": 16,
+   "estimand_id": "E27",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_Expert",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Strategy use: Expert search, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "At Wave 1, Exploratory produced large, consistent increases across all five verification strategies",
+   "page": 16,
+   "estimand_id": "E28",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_Expert",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Strategy use: Expert search, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Effects of interaction mode on verification strategy use.",
+   "page": 17,
+   "estimand_id": "E29",
+   "task_id": "T2",
+   "arm_id": "C5",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_Expert",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "no_ai_vs_placebo",
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Self-search versus Random News (Control) on Strategy use: Expert search, at Wave 1",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Effects of interaction mode on verification strategy use.",
+   "page": 17,
+   "estimand_id": "E30",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_S_Strat_Expert",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Summary Mode on Strategy use: Expert search, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "At Wave 1, Exploratory produced large, consistent increases across all five verification strategies",
+   "page": 16,
+   "estimand_id": "E31",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_Persp",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Strategy use: Perspective integration, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "At Wave 1, Exploratory produced large, consistent increases across all five verification strategies",
+   "page": 16,
+   "estimand_id": "E32",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_Persp",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Strategy use: Perspective integration, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Effects of interaction mode on verification strategy use.",
+   "page": 17,
+   "estimand_id": "E33",
+   "task_id": "T2",
+   "arm_id": "C5",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_Persp",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "no_ai_vs_placebo",
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Self-search versus Random News (Control) on Strategy use: Perspective integration, at Wave 1",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Effects of interaction mode on verification strategy use.",
+   "page": 17,
+   "estimand_id": "E34",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_S_Strat_Persp",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Summary Mode on Strategy use: Perspective integration, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "At Wave 1, Exploratory produced large, consistent increases across all five verification strategies",
+   "page": 16,
+   "estimand_id": "E35",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_Multi",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Strategy use: Multi-hop reasoning, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "At Wave 1, Exploratory produced large, consistent increases across all five verification strategies",
+   "page": 16,
+   "estimand_id": "E36",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_Multi",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Strategy use: Multi-hop reasoning, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Effects of interaction mode on verification strategy use.",
+   "page": 17,
+   "estimand_id": "E37",
+   "task_id": "T2",
+   "arm_id": "C5",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_Multi",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "no_ai_vs_placebo",
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Self-search versus Random News (Control) on Strategy use: Multi-hop reasoning, at Wave 1",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Effects of interaction mode on verification strategy use.",
+   "page": 17,
+   "estimand_id": "E38",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_S_Strat_Multi",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Summary Mode on Strategy use: Multi-hop reasoning, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "At Wave 1, Exploratory produced large, consistent increases across all five verification strategies",
+   "page": 16,
+   "estimand_id": "E39",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_Evid",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Strategy use: Evidence synthesis, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "At Wave 1, Exploratory produced large, consistent increases across all five verification strategies",
+   "page": 16,
+   "estimand_id": "E40",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_Evid",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Strategy use: Evidence synthesis, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Effects of interaction mode on verification strategy use.",
+   "page": 17,
+   "estimand_id": "E41",
+   "task_id": "T2",
+   "arm_id": "C5",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_Evid",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "no_ai_vs_placebo",
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Self-search versus Random News (Control) on Strategy use: Evidence synthesis, at Wave 1",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Effects of interaction mode on verification strategy use.",
+   "page": 17,
+   "estimand_id": "E42",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_S_Strat_Evid",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Summary Mode on Strategy use: Evidence synthesis, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Panel B: aggregate indices.",
+   "page": 17,
+   "estimand_id": "E43",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_Num",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Number of distinct strategies used, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Panel B: aggregate indices.",
+   "page": 17,
+   "estimand_id": "E44",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_Num",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Number of distinct strategies used, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Panel B: aggregate indices.",
+   "page": 17,
+   "estimand_id": "E45",
+   "task_id": "T2",
+   "arm_id": "C5",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_Num",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "no_ai_vs_placebo",
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Self-search versus Random News (Control) on Number of distinct strategies used, at Wave 1",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Exploratory participants engaged a mean of 3.99 distinct strategies (𝑆𝐷 = 1.58, of five available) versus 3.12 (𝑆𝐷 = 1.83) in Summary",
+   "page": 16,
+   "estimand_id": "E46",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_S_Strat_Num",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5",
+    "Table 22"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Summary Mode on Number of distinct strategies used, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Panel B: aggregate indices.",
+   "page": 17,
+   "estimand_id": "E47",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_Total",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Total strategy uses, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Panel B: aggregate indices.",
+   "page": 17,
+   "estimand_id": "E48",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_Total",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Total strategy uses, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Panel B: aggregate indices.",
+   "page": 17,
+   "estimand_id": "E49",
+   "task_id": "T2",
+   "arm_id": "C5",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_Total",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "no_ai_vs_placebo",
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Self-search versus Random News (Control) on Total strategy uses, at Wave 1",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "or 5.51 versus 2.60 invocations per claim once normalized for claims engaged.",
+   "page": 16,
+   "estimand_id": "E50",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_S_Strat_Total",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Summary Mode on Total strategy uses, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Panel B: aggregate indices.",
+   "page": 17,
+   "estimand_id": "E51",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_Ent",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Entropy of strategy use, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Panel B: aggregate indices.",
+   "page": 17,
+   "estimand_id": "E52",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_Ent",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Entropy of strategy use, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Panel B: aggregate indices.",
+   "page": 17,
+   "estimand_id": "E53",
+   "task_id": "T2",
+   "arm_id": "C5",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_Ent",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "no_ai_vs_placebo",
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Self-search versus Random News (Control) on Entropy of strategy use, at Wave 1",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Panel B: aggregate indices.",
+   "page": 17,
+   "estimand_id": "E54",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_S_Strat_Ent",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Summary Mode on Entropy of strategy use, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Panel B: aggregate indices.",
+   "page": 17,
+   "estimand_id": "E55",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_EntNorm",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Normalized entropy of strategy use, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Panel B: aggregate indices.",
+   "page": 17,
+   "estimand_id": "E56",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_EntNorm",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Normalized entropy of strategy use, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Panel B: aggregate indices.",
+   "page": 17,
+   "estimand_id": "E57",
+   "task_id": "T2",
+   "arm_id": "C5",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Strat_EntNorm",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "no_ai_vs_placebo",
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Self-search versus Random News (Control) on Normalized entropy of strategy use, at Wave 1",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Panel B: aggregate indices.",
+   "page": 17,
+   "estimand_id": "E58",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_S_Strat_EntNorm",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Summary Mode on Normalized entropy of strategy use, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Cognitive workload scores were near zero in both conditions (Exploratory: 𝑀 = 0.06, 𝑆𝐸 = 0.06; Summary: 𝑀 = −0.05, 𝑆𝐸 = 0.06; 𝑝 = ns)",
+   "page": 17,
+   "estimand_id": "E59",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_S_CogLoad",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Summary Mode on Cognitive load, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Treatment had no significant effect on engagement once corrected ... Summary nominally higher: 𝑀 = 3.62 ... vs. Exploratory 𝑀 = 3.47",
+   "page": 17,
+   "estimand_id": "E60",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_S_Engage",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Summary Mode on User engagement, at Wave 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "Linear regression of overall improvement (claims out of 5 improved from pre- to post-task) on treatment, covariates, and party identification interaction",
+   "page": 39,
+   "estimand_id": "E61",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Improv",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 18",
+    "Fig. 9"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Overall improvement, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Linear regression of overall improvement (claims out of 5 improved from pre- to post-task) on treatment, covariates, and party identification interaction",
+   "page": 39,
+   "estimand_id": "E62",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Improv",
+   "subgroup": "full sample",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 18",
+    "Fig. 9"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Overall improvement, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Summary Mode (simple slope 𝛽 = −0.054, 95% CI [−0.134, 0.026], corrected 𝑝 = 1.00), where Democrat- and Republican-leaning participants achieved closer accuracy",
+   "page": 41,
+   "estimand_id": "E63",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Improv",
+   "subgroup": "Democrat-leaning vs Republican-leaning",
+   "horizon": "Wave 1",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 18",
+    "Fig. 9"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Overall improvement, for Democrat-leaning vs Republican-leaning, at Wave 1",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Exploratory Mode (simple slope 𝛽 = −0.142, 95% CI [−0.222, −0.062], corrected 𝑝 = .052), where Democrat-leaning participants achieved 𝑀 = 85.3% accuracy versus 𝑀 = 78.8% for Republican-leaning participants",
+   "page": 41,
+   "estimand_id": "E64",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Improv",
+   "subgroup": "Democrat-leaning vs Republican-leaning",
+   "horizon": "Wave 1",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 18",
+    "Fig. 9"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Overall improvement, for Democrat-leaning vs Republican-leaning, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Mean change in accuracy across intervention stages",
+   "page": 37,
+   "estimand_id": "E65",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "full sample",
+   "horizon": "After 1 Intervention",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 14"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Mean fact-checking accuracy, at After 1 Intervention",
+   "check": "page"
+  },
+  {
+   "quote": "Mean change in accuracy across intervention stages",
+   "page": 37,
+   "estimand_id": "E66",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "full sample",
+   "horizon": "After 1 Intervention",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 14"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Mean fact-checking accuracy, at After 1 Intervention",
+   "check": "page"
+  },
+  {
+   "quote": "Mean change in accuracy across intervention stages",
+   "page": 37,
+   "estimand_id": "E67",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "full sample",
+   "horizon": "After 2 Interventions",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 14"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Mean fact-checking accuracy, at After 2 Interventions",
+   "check": "page"
+  },
+  {
+   "quote": "Mean change in accuracy across intervention stages",
+   "page": 37,
+   "estimand_id": "E68",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "full sample",
+   "horizon": "After 2 Interventions",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 14"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Mean fact-checking accuracy, at After 2 Interventions",
+   "check": "page"
+  },
+  {
+   "quote": "Mean change in accuracy across intervention stages",
+   "page": 37,
+   "estimand_id": "E69",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "full sample",
+   "horizon": "After 5 Interventions",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 14"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Mean fact-checking accuracy, at After 5 Interventions",
+   "check": "page"
+  },
+  {
+   "quote": "Mean change in accuracy across intervention stages",
+   "page": 37,
+   "estimand_id": "E70",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "full sample",
+   "horizon": "After 5 Interventions",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 14"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Mean fact-checking accuracy, at After 5 Interventions",
+   "check": "page"
+  },
+  {
+   "quote": "Mean change in confidence across intervention stages",
+   "page": 37,
+   "estimand_id": "E71",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Conf",
+   "subgroup": "full sample",
+   "horizon": "After 1 Intervention",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 15"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Fact-checking confidence, at After 1 Intervention",
+   "check": "page"
+  },
+  {
+   "quote": "Mean change in confidence across intervention stages",
+   "page": 37,
+   "estimand_id": "E72",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Conf",
+   "subgroup": "full sample",
+   "horizon": "After 1 Intervention",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 15"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Fact-checking confidence, at After 1 Intervention",
+   "check": "page"
+  },
+  {
+   "quote": "Mean change in confidence across intervention stages",
+   "page": 37,
+   "estimand_id": "E73",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Conf",
+   "subgroup": "full sample",
+   "horizon": "After 2 Interventions",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 15"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Fact-checking confidence, at After 2 Interventions",
+   "check": "page"
+  },
+  {
+   "quote": "Mean change in confidence across intervention stages",
+   "page": 37,
+   "estimand_id": "E74",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Conf",
+   "subgroup": "full sample",
+   "horizon": "After 2 Interventions",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 15"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Fact-checking confidence, at After 2 Interventions",
+   "check": "page"
+  },
+  {
+   "quote": "Mean change in confidence across intervention stages",
+   "page": 37,
+   "estimand_id": "E75",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Conf",
+   "subgroup": "full sample",
+   "horizon": "After 5 Interventions",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 15"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Fact-checking confidence, at After 5 Interventions",
+   "check": "page"
+  },
+  {
+   "quote": "Mean change in confidence across intervention stages",
+   "page": 37,
+   "estimand_id": "E76",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Conf",
+   "subgroup": "full sample",
+   "horizon": "After 5 Interventions",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 15"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Fact-checking confidence, at After 5 Interventions",
+   "check": "page"
+  },
+  {
+   "quote": "Mean change in willingness to share across intervention stages.",
+   "page": 37,
+   "estimand_id": "E77",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Share",
+   "subgroup": "full sample",
+   "horizon": "After 1 Intervention",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 16"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Willingness to share, at After 1 Intervention",
+   "check": "page"
+  },
+  {
+   "quote": "Mean change in willingness to share across intervention stages.",
+   "page": 37,
+   "estimand_id": "E78",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Share",
+   "subgroup": "full sample",
+   "horizon": "After 1 Intervention",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 16"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Willingness to share, at After 1 Intervention",
+   "check": "page"
+  },
+  {
+   "quote": "Mean change in willingness to share across intervention stages.",
+   "page": 37,
+   "estimand_id": "E79",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Share",
+   "subgroup": "full sample",
+   "horizon": "After 2 Interventions",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 16"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Willingness to share, at After 2 Interventions",
+   "check": "page"
+  },
+  {
+   "quote": "Mean change in willingness to share across intervention stages.",
+   "page": 37,
+   "estimand_id": "E80",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Share",
+   "subgroup": "full sample",
+   "horizon": "After 2 Interventions",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 16"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Willingness to share, at After 2 Interventions",
+   "check": "page"
+  },
+  {
+   "quote": "Mean change in willingness to share across intervention stages.",
+   "page": 37,
+   "estimand_id": "E81",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Share",
+   "subgroup": "full sample",
+   "horizon": "After 5 Interventions",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 16"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Willingness to share, at After 5 Interventions",
+   "check": "page"
+  },
+  {
+   "quote": "Mean change in willingness to share across intervention stages.",
+   "page": 37,
+   "estimand_id": "E82",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Share",
+   "subgroup": "full sample",
+   "horizon": "After 5 Interventions",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 16"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Willingness to share, at After 5 Interventions",
+   "check": "page"
+  },
+  {
+   "quote": "Overview of experimental claims with post-task accuracy (% correct) by condition.",
+   "page": 38,
+   "estimand_id": "E83",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS015",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Mean fact-checking accuracy, for Claim STS015, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Overview of experimental claims with post-task accuracy (% correct) by condition.",
+   "page": 38,
+   "estimand_id": "E84",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS015",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Mean fact-checking accuracy, for Claim STS015, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Summary exceeds Exploratory on five claims... and Exploratory exceeds Summary on the other five",
+   "page": 38,
+   "estimand_id": "E85",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS015",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Summary Mode on Mean fact-checking accuracy, for Claim STS015, at Wave 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "Overview of experimental claims with post-task accuracy (% correct) by condition.",
+   "page": 38,
+   "estimand_id": "E86",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS107",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Mean fact-checking accuracy, for Claim STS107, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Overview of experimental claims with post-task accuracy (% correct) by condition.",
+   "page": 38,
+   "estimand_id": "E87",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS107",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Mean fact-checking accuracy, for Claim STS107, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Summary exceeds Exploratory on five claims... and Exploratory exceeds Summary on the other five",
+   "page": 38,
+   "estimand_id": "E88",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS107",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Summary Mode on Mean fact-checking accuracy, for Claim STS107, at Wave 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "Overview of experimental claims with post-task accuracy (% correct) by condition.",
+   "page": 38,
+   "estimand_id": "E89",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS006",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Mean fact-checking accuracy, for Claim STS006, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Overview of experimental claims with post-task accuracy (% correct) by condition.",
+   "page": 38,
+   "estimand_id": "E90",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS006",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Mean fact-checking accuracy, for Claim STS006, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Summary exceeds Exploratory on five claims... and Exploratory exceeds Summary on the other five",
+   "page": 38,
+   "estimand_id": "E91",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS006",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Summary Mode on Mean fact-checking accuracy, for Claim STS006, at Wave 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "Overview of experimental claims with post-task accuracy (% correct) by condition.",
+   "page": 38,
+   "estimand_id": "E92",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS104",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Mean fact-checking accuracy, for Claim STS104, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Overview of experimental claims with post-task accuracy (% correct) by condition.",
+   "page": 38,
+   "estimand_id": "E93",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS104",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Mean fact-checking accuracy, for Claim STS104, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Summary exceeds Exploratory on five claims... and Exploratory exceeds Summary on the other five",
+   "page": 38,
+   "estimand_id": "E94",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS104",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Summary Mode on Mean fact-checking accuracy, for Claim STS104, at Wave 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "Overview of experimental claims with post-task accuracy (% correct) by condition.",
+   "page": 38,
+   "estimand_id": "E95",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS106",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Mean fact-checking accuracy, for Claim STS106, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Overview of experimental claims with post-task accuracy (% correct) by condition.",
+   "page": 38,
+   "estimand_id": "E96",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS106",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Mean fact-checking accuracy, for Claim STS106, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Summary exceeds Exploratory on five claims... and Exploratory exceeds Summary on the other five",
+   "page": 38,
+   "estimand_id": "E97",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS106",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Summary Mode on Mean fact-checking accuracy, for Claim STS106, at Wave 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "Overview of experimental claims with post-task accuracy (% correct) by condition.",
+   "page": 38,
+   "estimand_id": "E98",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS016",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Mean fact-checking accuracy, for Claim STS016, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Overview of experimental claims with post-task accuracy (% correct) by condition.",
+   "page": 38,
+   "estimand_id": "E99",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS016",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Mean fact-checking accuracy, for Claim STS016, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Summary exceeds Exploratory on five claims... and Exploratory exceeds Summary on the other five",
+   "page": 38,
+   "estimand_id": "E100",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS016",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Summary Mode on Mean fact-checking accuracy, for Claim STS016, at Wave 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "Overview of experimental claims with post-task accuracy (% correct) by condition.",
+   "page": 38,
+   "estimand_id": "E101",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS001",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Mean fact-checking accuracy, for Claim STS001, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Overview of experimental claims with post-task accuracy (% correct) by condition.",
+   "page": 38,
+   "estimand_id": "E102",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS001",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Mean fact-checking accuracy, for Claim STS001, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Summary exceeds Exploratory on five claims... and Exploratory exceeds Summary on the other five",
+   "page": 38,
+   "estimand_id": "E103",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS001",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Summary Mode on Mean fact-checking accuracy, for Claim STS001, at Wave 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "Overview of experimental claims with post-task accuracy (% correct) by condition.",
+   "page": 38,
+   "estimand_id": "E104",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS017",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Mean fact-checking accuracy, for Claim STS017, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Overview of experimental claims with post-task accuracy (% correct) by condition.",
+   "page": 38,
+   "estimand_id": "E105",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS017",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Mean fact-checking accuracy, for Claim STS017, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Summary exceeds Exploratory on five claims... and Exploratory exceeds Summary on the other five",
+   "page": 38,
+   "estimand_id": "E106",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS017",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Summary Mode on Mean fact-checking accuracy, for Claim STS017, at Wave 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "Overview of experimental claims with post-task accuracy (% correct) by condition.",
+   "page": 38,
+   "estimand_id": "E107",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS005",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Mean fact-checking accuracy, for Claim STS005, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Overview of experimental claims with post-task accuracy (% correct) by condition.",
+   "page": 38,
+   "estimand_id": "E108",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS005",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Mean fact-checking accuracy, for Claim STS005, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Summary exceeds Exploratory on five claims... and Exploratory exceeds Summary on the other five",
+   "page": 38,
+   "estimand_id": "E109",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS005",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Summary Mode on Mean fact-checking accuracy, for Claim STS005, at Wave 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "Overview of experimental claims with post-task accuracy (% correct) by condition.",
+   "page": 38,
+   "estimand_id": "E110",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS014",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Summary Mode versus Random News (Control) on Mean fact-checking accuracy, for Claim STS014, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Overview of experimental claims with post-task accuracy (% correct) by condition.",
+   "page": 38,
+   "estimand_id": "E111",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS014",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Random News (Control) on Mean fact-checking accuracy, for Claim STS014, at Wave 1",
+   "check": "page"
+  },
+  {
+   "quote": "Summary exceeds Exploratory on five claims... and Exploratory exceeds Summary on the other five",
+   "page": 38,
+   "estimand_id": "E112",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O_S_Acc",
+   "subgroup": "Claim STS014",
+   "horizon": "Wave 1",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 17"
+   ],
+   "statement": "In Survey Experiment (Study 2), Exploratory Mode versus Summary Mode on Mean fact-checking accuracy, for Claim STS014, at Wave 1",
+   "check": "fragments"
+  },
+  {
+   "quote": "Althea matched or exceeded every general-purpose tool tested",
+   "page": 36,
+   "estimand_id": "E113",
+   "task_id": "T3",
+   "arm_id": "T4",
+   "vs_arm_id": "C6",
+   "outcome_id": "O_T3_Correct",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 11"
+   ],
+   "statement": "In Post-hoc comparison of tools, Althea versus Perplexity on Correct verdicts",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Althea matched or exceeded every general-purpose tool tested",
+   "page": 36,
+   "estimand_id": "E114",
+   "task_id": "T3",
+   "arm_id": "T4",
+   "vs_arm_id": "C7",
+   "outcome_id": "O_T3_Correct",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 11"
+   ],
+   "statement": "In Post-hoc comparison of tools, Althea versus ChatGPT on Correct verdicts",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Althea matched or exceeded every general-purpose tool tested",
+   "page": 36,
+   "estimand_id": "E115",
+   "task_id": "T3",
+   "arm_id": "T4",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_T3_Correct",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 11"
+   ],
+   "statement": "In Post-hoc comparison of tools, Althea versus Google Search on Correct verdicts",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Althea matched or exceeded every general-purpose tool tested",
+   "page": 36,
+   "estimand_id": "E116",
+   "task_id": "T3",
+   "arm_id": "T4",
+   "vs_arm_id": "C9",
+   "outcome_id": "O_T3_Correct",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 11"
+   ],
+   "statement": "In Post-hoc comparison of tools, Althea versus Google AI Mode on Correct verdicts",
+   "check": "elsewhere"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "interaction term between condition and partisan self-identification (7-point scale, recoded so higher values = more Republican)",
+   "page": 37,
+   "label": "Democrat-leaning vs Republican-leaning",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Participants identifying as Democrat-leaning versus Republican-leaning on the 7-point party identification scale",
+   "ordered_by": "Party identification",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "STS015 ... Duolingo apologized for calling JK Rowling ‘mean’ in a German lesson.",
+   "page": 38,
+   "label": "Claim STS015",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Performance specifically on claim STS015",
+   "ordered_by": null,
+   "position": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "STS107 ... Bill Gates-backed company created lab-made butter.",
+   "page": 38,
+   "label": "Claim STS107",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Performance specifically on claim STS107",
+   "ordered_by": null,
+   "position": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "STS006 ... Paul Pogba, who plays for Manchester United and the French national team, retired from international football",
+   "page": 38,
+   "label": "Claim STS006",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Performance specifically on claim STS006",
+   "ordered_by": null,
+   "position": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "STS104 ... A law called The Flora and Fauna Act classified aboriginal people as animals",
+   "page": 38,
+   "label": "Claim STS104",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Performance specifically on claim STS104",
+   "ordered_by": null,
+   "position": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "STS106 ... China is pushing the frontiers of reproductive technology with the development of the world’s first humanoid pregnancy robot.",
+   "page": 38,
+   "label": "Claim STS106",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Performance specifically on claim STS106",
+   "ordered_by": null,
+   "position": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "STS016 ... Obamas sold Martha’s Vineyard house to former Epstein client Les Wexner.",
+   "page": 38,
+   "label": "Claim STS016",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Performance specifically on claim STS016",
+   "ordered_by": null,
+   "position": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "STS001 ... The United States of America and its Western allies have been using their media outlets to publish articles based on fabricated information",
+   "page": 38,
+   "label": "Claim STS001",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Performance specifically on claim STS001",
+   "ordered_by": null,
+   "position": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "STS017 ... Trump ordered the clearance of homeless people nationwide.",
+   "page": 38,
+   "label": "Claim STS017",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Performance specifically on claim STS017",
+   "ordered_by": null,
+   "position": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "STS005 ... Sleeping under a mosquito bed net treated with insecticide is ineffective and harmful to human health.",
+   "page": 38,
+   "label": "Claim STS005",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Performance specifically on claim STS005",
+   "ordered_by": null,
+   "position": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "STS014 ... Scientific American magazine warned that 5G technology is not safe.",
+   "page": 38,
+   "label": "Claim STS014",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Performance specifically on claim STS014",
+   "ordered_by": null,
+   "position": null,
+   "check": "near_page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "reassessed immediately (Wave 1) and ten days later with the system removed (Wave 2)",
+   "page": 1,
+   "label": "Wave 1",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Immediately after the task.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean change in accuracy across intervention stages ... After 1 Intervention",
+   "page": 37,
+   "label": "After 1 Intervention",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "After verification of 1 claim.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Mean change in accuracy across intervention stages ... After 2 Interventions",
+   "page": 37,
+   "label": "After 2 Interventions",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "After verification of 2 claims.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Mean change in accuracy across intervention stages ... After 5 Interventions",
+   "page": 37,
+   "label": "After 5 Interventions",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "After verification of 5 claims.",
+   "check": "fragments"
+  }
+ ]
+}

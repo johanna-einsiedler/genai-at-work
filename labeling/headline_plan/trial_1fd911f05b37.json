@@ -1,0 +1,1983 @@
+{
+ "record_id": "1fd911f05b37",
+ "title": "When Generative AI Devalues Quantity Signals: Strategic Reallocation on Online Programming Platforms",
+ "at": "2026-12-03 16:02",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 16616,
+  "output_tokens": 1436,
+  "thinking_tokens": 6203
+ },
+ "cost": 0.1249,
+ "tasks": [
+  {
+   "quote": "These platforms allow developers to solve algorithmic challenges and build public portfolios that record granular behavioral traces, including submission counts, problem-solving success, and task difficulty.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "HackerRank algorithm submissions",
+   "description": "Users solve algorithmic challenges and build public portfolios on HackerRank over a 27-week period centered around ChatGPT's public release. Estimates include placebo tests prior to AI access, which are excluded here.",
+   "sample": "HackerRank users",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "The control group comprises users from geo-blocked regions (e.g., China and Russia) based on OpenAI's access list",
+   "page": 5,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Geo-blocked users",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No access to ChatGPT",
+   "sample": "Users from geo-blocked regions (e.g., China and Russia)",
+   "n": 12400,
+   "n_quote": "to select 20,000 treated users to match with all 12,400 control users.",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "while the treated group consists of users from GAI-accessible regions.",
+   "page": 5,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "GAI-accessible users",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to ChatGPT",
+   "sample": "Users from GAI-accessible regions",
+   "n": 20000,
+   "n_quote": "to select 20,000 treated users to match with all 12,400 control users.",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Weekly Submissions, the total number of accepted submissions for user i in week t",
+   "page": 5,
+   "outcome_id": "O1",
+   "measure": "Weekly Submissions",
+   "unit": "Count",
+   "direction": "up",
+   "how_measured": "the total number of accepted submissions for user i in week t",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Weekly Avg. Difficulty, the average difficulty of challenges submitted (standardized to [0, 1])",
+   "page": 5,
+   "outcome_id": "O2",
+   "measure": "Weekly Avg. Difficulty",
+   "unit": "Standardized score [0, 1]",
+   "direction": "up",
+   "how_measured": "the average difficulty of challenges submitted (standardized to [0, 1])",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "task_complexity",
+   "measure_kind_proposed": "task_difficulty",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "while overall practice intensity remains statistically unchanged (ATT Estimate = -0.00587, p = 0.647).",
+   "page": 6,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Submissions.",
+   "check": "page"
+  },
+  {
+   "quote": "Following the GAI shock, we observe a significant increase in average task difficulty (ATT Estimate = 0.00046, p < 0.001)",
+   "page": 6,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Avg. Difficulty.",
+   "check": "page"
+  },
+  {
+   "quote": "The aggregate patterns mask significant structural shifts across user groups (Table 2).",
+   "page": 6,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Low-skill",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Submissions, for Low-skill.",
+   "check": "page"
+  },
+  {
+   "quote": "Conversely, high-skill users exhibited a significant reduction in practice intensity (ATT Estimate = -0.22447, p = 0.020)",
+   "page": 6,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High-skill",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Submissions, for High-skill.",
+   "check": "page"
+  },
+  {
+   "quote": "the escalation in difficulty is primarily driven by low-skill users (ATT Estimate = 0.00081, p < 0.001).",
+   "page": 6,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Low-skill",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Avg. Difficulty, for Low-skill.",
+   "check": "page"
+  },
+  {
+   "quote": "High-skill Weekly Avg. Difficulty -0.00074 0.610",
+   "page": 7,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "High-skill",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Avg. Difficulty, for High-skill.",
+   "check": "page"
+  },
+  {
+   "quote": "while newcomers showed no significant change.",
+   "page": 6,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Newcomers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Submissions, for Newcomers.",
+   "check": "page"
+  },
+  {
+   "quote": "Regarding Platform Tenure, incumbents (established users) significantly reduced their submission volume (ATT Estimate = -0.08038, p < 0.001)",
+   "page": 6,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Incumbents",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Submissions, for Incumbents.",
+   "check": "page"
+  },
+  {
+   "quote": "Newcomers Weekly Avg. Difficulty 0.00017 0.406",
+   "page": 7,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Newcomers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Avg. Difficulty, for Newcomers.",
+   "check": "page"
+  },
+  {
+   "quote": "Incumbents Weekly Avg. Difficulty 0.00028 0.533",
+   "page": 7,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Incumbents",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Avg. Difficulty, for Incumbents.",
+   "check": "page"
+  },
+  {
+   "quote": "The signal-insulated group (those with alternative signaling capital) showed no statistically significant change in behavior.",
+   "page": 7,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "With alternative signaling",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Submissions, for With alternative signaling.",
+   "check": "page"
+  },
+  {
+   "quote": "In contrast, the signal-vulnerable group exhibited a marginal contraction in submissions alongside a significant increase in difficulty.",
+   "page": 7,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Without alternative signaling",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Submissions, for Without alternative signaling.",
+   "check": "page"
+  },
+  {
+   "quote": "With alternative signaling Weekly Avg. Difficulty 0.00153 0.185",
+   "page": 7,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "With alternative signaling",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Avg. Difficulty, for With alternative signaling.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Without alternative signaling Weekly Avg. Difficulty 0.00032* 0.090",
+   "page": 7,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Without alternative signaling",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Avg. Difficulty, for Without alternative signaling.",
+   "check": "table_cells"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_E1_1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "This is the primary SDID estimate for this estimand reported in the main results table.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "ATT Estimate",
+    "row": "Weekly Submissions",
+    "page": 6
+   },
+   "specification": "Synthetic Difference-in-Differences (SDID) comparing GAI-accessible users to geo-blocked users",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.00587",
+   "effect_value": -0.00587,
+   "effect_type": "difference_in_differences",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.647,
+   "p_reported": "0.647",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.00587",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Weekly Submissions | -0.00587 | 0.647",
+   "page": 6,
+   "text_quote": "Following the GAI shock, we observe a significant increase in average task difficulty (ATT Estimate = 0.00046, p < 0.001), while overall practice intensity remains statistically unchanged (ATT Estimate = -0.00587, p = 0.647).",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E2_1",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "This is the primary SDID estimate for this estimand reported in the main results table.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "ATT Estimate",
+    "row": "Weekly Avg. Difficulty",
+    "page": 6
+   },
+   "specification": "Synthetic Difference-in-Differences (SDID) comparing GAI-accessible users to geo-blocked users",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.00046***",
+   "effect_value": 0.00046,
+   "effect_type": "difference_in_differences",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.001,
+   "p_reported": "< 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.00046***",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Weekly Avg. Difficulty | 0.00046*** | < 0.001",
+   "page": 6,
+   "text_quote": "Following the GAI shock, we observe a significant increase in average task difficulty (ATT Estimate = 0.00046, p < 0.001), while overall practice intensity remains statistically unchanged (ATT Estimate = -0.00587, p = 0.647).",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E3_1",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "This is the sole estimate for the low-skill subgroup on weekly submissions.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "ATT Estimate",
+    "row": "Low-skill",
+    "page": 6
+   },
+   "specification": "Synthetic Difference-in-Differences (SDID) for the Low-skill subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.01063",
+   "effect_value": 0.01063,
+   "effect_type": "difference_in_differences",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.42,
+   "p_reported": "0.420",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.01063",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Low-skill | Weekly Submissions | 0.01063 | 0.420",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E4_1",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "This is the sole estimate for the high-skill subgroup on weekly submissions.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "ATT Estimate",
+    "row": "High-skill",
+    "page": 6
+   },
+   "specification": "Synthetic Difference-in-Differences (SDID) for the High-skill subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.22447**",
+   "effect_value": -0.22447,
+   "effect_type": "difference_in_differences",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.02,
+   "p_reported": "0.020",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.22447**",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "High-skill | Weekly Submissions | -0.22447** | 0.020",
+   "page": 6,
+   "text_quote": "Conversely, high-skill users exhibited a significant reduction in practice intensity (ATT Estimate = -0.22447, p = 0.020), consistent with the \"strategic withdrawal\" prediction (H2 & H3).",
+   "text_page": 6,
+   "check": "other_page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E5_1",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "This is the sole estimate for the low-skill subgroup on weekly avg. difficulty.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "ATT Estimate",
+    "row": "Low-skill",
+    "page": 6
+   },
+   "specification": "Synthetic Difference-in-Differences (SDID) for the Low-skill subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.00081***",
+   "effect_value": 0.00081,
+   "effect_type": "difference_in_differences",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.001,
+   "p_reported": "< 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.00081***",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Low-skill | Weekly Avg. Difficulty | 0.00081*** | < 0.001",
+   "page": 6,
+   "text_quote": "Regarding Skill Tier, the escalation in difficulty is primarily driven by low -skill users (ATT Estimate = 0.00081, p < 0.001).",
+   "text_page": 6,
+   "check": "other_page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E6_1",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "This is the sole estimate for the high-skill subgroup on weekly avg. difficulty.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "ATT Estimate",
+    "row": "High-skill",
+    "page": 6
+   },
+   "specification": "Synthetic Difference-in-Differences (SDID) for the High-skill subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.00074",
+   "effect_value": -0.00074,
+   "effect_type": "difference_in_differences",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.61,
+   "p_reported": "0.610",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.00074",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "High-skill | Weekly Avg. Difficulty | -0.00074 | 0.610",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_E7_1",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "This is the sole estimate for the newcomers subgroup on weekly submissions.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "ATT Estimate",
+    "row": "Newcomers",
+    "page": 6
+   },
+   "specification": "Synthetic Difference-in-Differences (SDID) for the Newcomers subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.00901",
+   "effect_value": 0.00901,
+   "effect_type": "difference_in_differences",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.488,
+   "p_reported": "0.488",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.00901",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Newcomers | Weekly Submissions | 0.00901 | 0.488",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_E8_1",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "This is the sole estimate for the incumbents subgroup on weekly submissions.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "ATT Estimate",
+    "row": "Incumbents",
+    "page": 6
+   },
+   "specification": "Synthetic Difference-in-Differences (SDID) for the Incumbents subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.08038***",
+   "effect_value": -0.08038,
+   "effect_type": "difference_in_differences",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.001,
+   "p_reported": "< 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.08038***",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Incumbents | Weekly Submissions | -0.08038*** | < 0.001",
+   "page": 6,
+   "text_quote": "Regarding Platform Tenure, incumbents (established users) significantly reduced their submission volume (ATT Estimate = -0.08038, p < 0.001), while newcomers showed no significant change.",
+   "text_page": 6,
+   "check": "other_page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E9_1",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "This is the sole estimate for the newcomers subgroup on weekly avg. difficulty.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "ATT Estimate",
+    "row": "Newcomers",
+    "page": 6
+   },
+   "specification": "Synthetic Difference-in-Differences (SDID) for the Newcomers subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.00017",
+   "effect_value": 0.00017,
+   "effect_type": "difference_in_differences",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.406,
+   "p_reported": "0.406",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.00017",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Newcomers | Weekly Avg. Difficulty | 0.00017 | 0.406",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_E10_1",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "This is the sole estimate for the incumbents subgroup on weekly avg. difficulty.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "ATT Estimate",
+    "row": "Incumbents",
+    "page": 6
+   },
+   "specification": "Synthetic Difference-in-Differences (SDID) for the Incumbents subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.00028",
+   "effect_value": 0.00028,
+   "effect_type": "difference_in_differences",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.533,
+   "p_reported": "0.533",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.00028",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Incumbents | Weekly Avg. Difficulty | 0.00028 | 0.533",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "est_E11_1",
+   "estimand_id": "E11",
+   "role": "main",
+   "why_role": "This is the sole estimate for the with alternative signaling subgroup on weekly submissions.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "ATT Estimate",
+    "row": "With alternative signaling",
+    "page": 7
+   },
+   "specification": "Synthetic Difference-in-Differences (SDID) for the With alternative signaling subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.10026",
+   "effect_value": 0.10026,
+   "effect_type": "difference_in_differences",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.144,
+   "p_reported": "0.144",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.10026",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "With alternative signaling | Weekly Submissions | 0.10026 | 0.144",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E12_1",
+   "estimand_id": "E12",
+   "role": "main",
+   "why_role": "This is the sole estimate for the without alternative signaling subgroup on weekly submissions.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "ATT Estimate",
+    "row": "Without alternative signaling",
+    "page": 7
+   },
+   "specification": "Synthetic Difference-in-Differences (SDID) for the Without alternative signaling subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.02438*",
+   "effect_value": -0.02438,
+   "effect_type": "difference_in_differences",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.08,
+   "p_reported": "0.080",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.02438*",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Without alternative signaling | Weekly Submissions | -0.02438* | 0.080",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E13_1",
+   "estimand_id": "E13",
+   "role": "main",
+   "why_role": "This is the sole estimate for the with alternative signaling subgroup on weekly avg. difficulty.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "ATT Estimate",
+    "row": "With alternative signaling",
+    "page": 7
+   },
+   "specification": "Synthetic Difference-in-Differences (SDID) for the With alternative signaling subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.00153",
+   "effect_value": 0.00153,
+   "effect_type": "difference_in_differences",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.185,
+   "p_reported": "0.185",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.00153",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "With alternative signaling | Weekly Avg. Difficulty | 0.00153 | 0.185",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "est_E14_1",
+   "estimand_id": "E14",
+   "role": "main",
+   "why_role": "This is the sole estimate for the without alternative signaling subgroup on weekly avg. difficulty.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "ATT Estimate",
+    "row": "Without alternative signaling",
+    "page": 7
+   },
+   "specification": "Synthetic Difference-in-Differences (SDID) for the Without alternative signaling subgroup",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.00032*",
+   "effect_value": 0.00032,
+   "effect_type": "difference_in_differences",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.09,
+   "p_reported": "0.090",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.00032*",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Without alternative signaling | Weekly Avg. Difficulty | 0.00032* | 0.090",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "estimands": [
+    "E1",
+    "E3",
+    "E4",
+    "E7",
+    "E8",
+    "E11",
+    "E12"
+   ],
+   "estimates": [
+    "est_E1_1",
+    "est_E3_1",
+    "est_E4_1",
+    "est_E7_1",
+    "est_E8_1",
+    "est_E11_1",
+    "est_E12_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Our primary dependent variables are: (1) Weekly Submissions, the total number of accepted submissions for user i in week t; and (2) Weekly Avg. Difficulty, the average difficulty of challenges submitted (standardized to [0, 1]).",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Geo-blocked users",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "mixed",
+      "sample_population": "users from geo-blocked regions (e.g., China and Russia)",
+      "n_arm": 12400
+     },
+     {
+      "arm_id": "T1",
+      "label": "GAI-accessible users",
+      "is_reference": false,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "adoption",
+      "sample_population_type": "general_population",
+      "sample_expertise": "mixed",
+      "sample_population": "users from GAI-accessible regions",
+      "n_arm": 20000
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "estimands": [
+    "E2",
+    "E5",
+    "E6",
+    "E9",
+    "E10",
+    "E13",
+    "E14"
+   ],
+   "estimates": [
+    "est_E2_1",
+    "est_E5_1",
+    "est_E6_1",
+    "est_E9_1",
+    "est_E10_1",
+    "est_E13_1",
+    "est_E14_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Our primary dependent variables are: (1) Weekly Submissions, the total number of accepted submissions for user i in week t; and (2) Weekly Avg. Difficulty, the average difficulty of challenges submitted (standardized to [0, 1]).",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Geo-blocked users",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "mixed",
+      "sample_population": "users from geo-blocked regions (e.g., China and Russia)",
+      "n_arm": 12400
+     },
+     {
+      "arm_id": "T1",
+      "label": "GAI-accessible users",
+      "is_reference": false,
+      "ai_model": "ChatGPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "adoption",
+      "sample_population_type": "general_population",
+      "sample_expertise": "mixed",
+      "sample_population": "users from GAI-accessible regions",
+      "n_arm": 20000
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P4",
+    "page": 2,
+    "text": "To mitigate this issue, Online Programming Platforms (OPPs) —such as HackerRank and LeetCode —have emerged as vital intermediaries. These platforms allow developers to solve algorithmic challenges and build public portfolios that record granular behavioral traces, including submission counts, problem -solving success, and task difficulty. Increasingly, recruiters and headhunters utilize these data points as critical proxies to evaluate and screen candidates (Marlow & Dabbish, 2013; Huang & Zhang, 2016). Consequently, activity",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification",
+     "resources_context"
+    ],
+    "words": 70
+   },
+   {
+    "chunk": "P5",
+    "page": 3,
+    "text": "2 on OPPs carries a dual attribute: while it serves as a personal learning endeavor, it simultaneously functions as a professional \"reputation signal\" with substantial economic value in the labor market. This signaling system operates under the logic of classic signaling theory (Spence, 1973). The effectiveness of such signals depends on their \"non -imitability\"—a separating equilibrium is maintained only when the cost for low-ability individuals to fake the signal is prohibitively high. For years, the high cognitive cost and significant time investment required to independently write and debug code sustained this balance.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P19",
+    "page": 5,
+    "text": "Therefore, our theoretical expectation is that the reallocation toward high -difficulty tasks is not a universal productivity leap, but is predominantly driven by \"signal-vulnerable\" users attempting to repair their signal premium. Methodology Data Source and Sample Construction We obtained a comprehensive dataset of 806,109 users via web scraping from HackerRank. Crucially, the data consists exclusively of publicly visible profile information and activity traces —such as submission counts and problem-solving success—mirroring the information accessible to recruiters and headhunters. To robustly identify the causal impact of the GAI shock, we constructed a strictly balanced week-level panel spanning 27 weeks (August 29, 2022, to March 5, 2023), centered around ChatGPT's public relea se (November 30, 2022) as Week 0.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 116
+   },
+   {
+    "chunk": "P20",
+    "page": 5,
+    "text": "During data cleaning, we applied strict quality controls: standardizing timestamps to UTC, excluding users without pre -treatment activity to mitigate reverse survivor bias, and truncating the top 5% of weekly submissions to remove potential bot activity. The control group comprises users from geo -blocked regions (e.g., China and Russia) based on OpenAI's access list, while the treated group consists of users from GAI-accessible regions. To mitigate attrition bias and accurately capture both intensive (output volume) and extensive (participation) margins of signaling behavior, we retained all selected users across the entire 27 -week window, applying zero -filling for weeks without successfu l activity.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 102
+   },
+   {
+    "chunk": "P21",
+    "page": 5,
+    "text": "We exclusively measured \"accepted submissions,\" as only successful solutions become public reputation signals, whereas failed attempts remain private trials. Given the intensive matrix optimization required by the Synthetic Difference -in- Differences (SDID) algorithm, computing the full population with bootstrapping exceeded standard cluster memory limits. Consequently, we employed stratified random sampling —ensuring baseline skill and geographical representativeness—to select 20,000 treated users to match with all 12,400 control users. The final balanced panel contains 32,400 users and 874,800 observations (32,400 * 27). Variables and Operationalization Our primary dependent variables are: (1) Weekly Submissions, the total number of accepted submissions for user i in week t; and (2) Weekly Avg.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 107
+   },
+   {
+    "chunk": "P22",
+    "page": 5,
+    "text": "Difficulty, the average difficulty of challenges submitted (standardized to [0, 1]). The key independent variabl e is the DiD interaction term, Treat * Post. For heterogeneity analysis, we define Skill Tier as a dummy for the top 25% of users based on pre -shock cumulative difficulty, and User Platform Tenure to distinguish Incumbents (registered before Jan 1, 2022) from Newcomers. Notably, to empirically isolate strategic signaling from universal productivity gains, we operationalized Alternative Signaling Capital using profile completeness. To rigorously exclude system -generated noise (e.g., auto-filled country tags or default avatar links generated during registration), we counted only actively entered professional fields (e.g., education, work experience).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 106
+   },
+   {
+    "chunk": "P38",
+    "page": 9,
+    "text": "GAI’s impact across technical ecosystems is highly asymmetric. For basic syntax-driven routine tasks (e.g., simple SQL/frontend components), AI effici ently destroys their capability barriers, causing a cliff -like devaluation of quantity signals. Conversely, areas involving deep logical reasoning or complex system architecture maintain a solid \"cognitive moat.\" Because existing LLMs struggle to cross thi s \"reasoning chasm\" and remain prone to hallucinations, these complex tasks retain high anti -counterfeit value. Thus, signal reallocation is not a homogeneous migration, but a dynamic restructuring exhibiting differentiated speeds across domains based on technological barriers.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 91
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": false,
+  "pointers": []
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "head",
+  "page": 2,
+  "lines": [
+   51,
+   64
+  ],
+  "text": " Information asymmetry in software recruitment drives employers to rely on Online  Programming Platforms (OPPs), where submission counts traditionally served as costly,  reliable signals. However, Generative AI (GAI) drastically lowers coding costs, inflating   quantity metrics and triggering \"signal devaluation.\" How do users maintain  distinctiveness amidst these devalued signals? Applying Synthetic Difference -in- Differences to a large panel of HackerRank users around ChatGPT's release, we identify  a \"strategic  reallocation\": users shift their effort from submission volume toward task  difficulty, focusing on complex problems where AI still struggles. Notably, low-skill users  escalate difficulty to capture signal premiums, whereas high -skill incumbents  strategically withdraw to avoid information noise. Crucially, we isolate this signaling  motive from pure productivity gains  from GAI , demonstrating that only \"signal vulnerable\" users lacking external credentials drive this escalation. This study provides  critical insights for reshaping talent screening and platform governance in the AI era. "
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 2,
+   "text": "Information asymmetry in software recruitment drives employers to rely on Online Programming Platforms (OPPs), where submission counts traditionally served as costly, reliable signals.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 2,
+   "text": "However, Generative AI (GAI) drastically lowers coding costs, inflating quantity metrics and triggering \"signal devaluation.\"",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 2,
+   "text": "How do users maintain distinctiveness amidst these devalued signals?",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 2,
+   "text": "Applying Synthetic Difference -in- Differences to a large panel of HackerRank users around ChatGPT's release, we identify a \"strategic reallocation\": users shift their effort from submission volume toward task difficulty, focusing on complex problems where AI still struggles.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I24",
+     "page": 3,
+     "text": "To address these questions, we treat the public release of ChatGPT as an exogenous shock and leverage its initial geographic access restrictions to construct a quasi -natural experiment."
+    },
+    {
+     "id": "I25",
+     "page": 3,
+     "text": "Using a comprehensive dataset from HackerRank and the synthetic difference-in-differences (SDID) method (Arkhangelsky et al., 2021), we identify a clear pattern of strategic reallocation: while aggregate submission volume remains stagnant, the average difficulty of tasks solved by users has significantly increased."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_E1_1",
+    "est_E2_1"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 2,
+   "text": "Notably, low-skill users escalate difficulty to capture signal premiums, whereas high -skill incumbents strategically withdraw to avoid information noise.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I26",
+     "page": 3,
+     "text": "We also f ind that lowskill users attempt to \"climb\" the difficulty ladder, while high -skill incumbents exhibit a \"strategic retreat\" from the noise."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_E4_1",
+    "est_E5_1",
+    "est_E8_1"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 2,
+   "text": "Crucially, we isolate this signaling motive from pure productivity gains from GAI , demonstrating that only \"signal vulnerable\" users lacking external credentials drive this escalation.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I64",
+     "page": 5,
+     "text": "In contrast, \"signal -vulnerable\" users lacking external endorsements urgently need to escalate difficulty to restore distinctiveness."
+    },
+    {
+     "id": "I65",
+     "page": 5,
+     "text": "Therefore, our theoretical expectation is that the reallocation toward high -difficulty tasks is not a universal productivity leap, but is predominantly driven by \"signal-vulnerable\" users attempting to repair their signal premium."
+    }
+   ],
+   "intro_has_number": false,
+   "note": "The introduction states this finding as a theoretical expectation rather than a confirmed result.",
+   "estimate_ids": [
+    "est_E13_1",
+    "est_E14_1"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 2,
+   "text": "This study provides critical insights for reshaping talent screening and platform governance in the AI era.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "C1",
+   "sentence_id": "A4",
+   "statement": "Users shift their effort away from submission volume, resulting in an aggregate submission volume that remains stagnant.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I25",
+    "I39",
+    "I44"
+   ],
+   "conclusion_ids": [
+    "D3",
+    "D37"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I25",
+     "page": 3,
+     "text": "Using a comprehensive dataset from HackerRank and the synthetic difference-in-differences (SDID) method (Arkhangelsky et al., 2021), we identify a clear pattern of strategic reallocation: while aggregate submission volume remains stagnant, the average difficulty of tasks solved by users has significantly increased."
+    },
+    {
+     "id": "I39",
+     "page": 4,
+     "text": "To rebuild distinctiveness, users face a strateg ic choice: shifting their efforts from the contaminated quantity dimension to a more defensible dimension (Goldfarb & Tucker, 2019)."
+    },
+    {
+     "id": "I44",
+     "page": 4,
+     "text": "Consequently, the shrinking marginal returns of the quantity dimension will offset productivity -driven expansion motives, prompting users to su bstitute quantity with quality: H1: Following the GAI shock, the average task difficulty on OPPs will increase significantly, while overall practice intensity (submission count) will not necessarily show a significant increase."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 8,
+     "text": "Using the Syntheti c Difference-in-Differences (SDID) method, our empirical results provide robust evidence for the \"quantity-signal devaluation driving strategic reallocation\" logic."
+    },
+    {
+     "id": "D37",
+     "page": 9,
+     "text": "Instead, it evolves a clear pattern of \"strategic reallocation\" —characterized by a \"strategic withdrawal\" from the inflation game by high -skill incumbents, and a \"strategic escalation\" toward high -difficulty tasks by low -skill users lacking alternative signals."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C2",
+   "sentence_id": "A4",
+   "statement": "Users reallocate their efforts toward complex problems, leading to a significant increase in average task difficulty.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I19",
+    "I25",
+    "I44"
+   ],
+   "conclusion_ids": [
+    "D3",
+    "D37"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I19",
+     "page": 3,
+     "text": "Rather than focusing on easily mimicked quantity, they are likely to reallocate their efforts toward \"task difficulty\" —challenges that remain cognitively demanding for humans and technically challenging for current AI, thus retaining high signaling value."
+    },
+    {
+     "id": "I25",
+     "page": 3,
+     "text": "Using a comprehensive dataset from HackerRank and the synthetic difference-in-differences (SDID) method (Arkhangelsky et al., 2021), we identify a clear pattern of strategic reallocation: while aggregate submission volume remains stagnant, the average difficulty of tasks solved by users has significantly increased."
+    },
+    {
+     "id": "I44",
+     "page": 4,
+     "text": "Consequently, the shrinking marginal returns of the quantity dimension will offset productivity -driven expansion motives, prompting users to su bstitute quantity with quality: H1: Following the GAI shock, the average task difficulty on OPPs will increase significantly, while overall practice intensity (submission count) will not necessarily show a significant increase."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 8,
+     "text": "Using the Syntheti c Difference-in-Differences (SDID) method, our empirical results provide robust evidence for the \"quantity-signal devaluation driving strategic reallocation\" logic."
+    },
+    {
+     "id": "D37",
+     "page": 9,
+     "text": "Instead, it evolves a clear pattern of \"strategic reallocation\" —characterized by a \"strategic withdrawal\" from the inflation game by high -skill incumbents, and a \"strategic escalation\" toward high -difficulty tasks by low -skill users lacking alternative signals."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C3",
+   "sentence_id": "A5",
+   "statement": "Low-skill users increase the difficulty of the tasks they attempt in order to capture signal premiums.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "low-skill users",
+   "intro_ids": [
+    "I26",
+    "I53",
+    "I54"
+   ],
+   "conclusion_ids": [
+    "D37"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I26",
+     "page": 3,
+     "text": "We also f ind that lowskill users attempt to \"climb\" the difficulty ladder, while high -skill incumbents exhibit a \"strategic retreat\" from the noise."
+    },
+    {
+     "id": "I53",
+     "page": 4,
+     "text": "This is not an instantaneous leap in independent programming proficiency, but rather a \"strategic escalation\" to capture the \"difficulty premium.\""
+    },
+    {
+     "id": "I54",
+     "page": 4,
+     "text": "Because high -skill users already operate at a high -difficulty baseline, this migration trend is most pronounced among low-skill groups, subsequently driving the platform-wide increase in difficulty: H3: Low -skill users will increase their task difficulty choices more significantly than high -skill users following the GAI shock."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D37",
+     "page": 9,
+     "text": "Instead, it evolves a clear pattern of \"strategic reallocation\" —characterized by a \"strategic withdrawal\" from the inflation game by high -skill incumbents, and a \"strategic escalation\" toward high -difficulty tasks by low -skill users lacking alternative signals."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "C4",
+   "sentence_id": "A5",
+   "statement": "High-skill incumbents strategically withdraw from generating quantity signals, leading to a reduction in their submission volume.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": "high-skill incumbents",
+   "intro_ids": [
+    "I26",
+    "I47",
+    "I48",
+    "I57",
+    "I59"
+   ],
+   "conclusion_ids": [
+    "D6",
+    "D37"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I26",
+     "page": 3,
+     "text": "We also f ind that lowskill users attempt to \"climb\" the difficulty ladder, while high -skill incumbents exhibit a \"strategic retreat\" from the noise."
+    },
+    {
+     "id": "I47",
+     "page": 4,
+     "text": "Once quantity ceases to be an exclusive marker of high ability —and given their abundant external visibility options (e.g., leading open -source projects) and higher opportunity costs— high-skill users will engage in a \"strategic withdrawal.\""
+    },
+    {
+     "id": "I48",
+     "page": 4,
+     "text": "This predicts a sharp divergence in submission volumes between the two groups: H2: High-skill users will reduce their practice intensity more significantly than low-skill users following the GAI shock."
+    },
+    {
+     "id": "I57",
+     "page": 4,
+     "text": "Therefore, continuing to generate contaminated new signals is meaningless and potentially counterproductive, prompting incumbents to strategically withdraw."
+    },
+    {
+     "id": "I59",
+     "page": 4,
+     "text": "Facing blank profiles, even with devalued quantity signals, they must maintain basic activity levels to overcome entry barriers and build initial profiles: H4: Incumbents will reduce their practice intensity more significantly than newcomers following the GAI shock."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D6",
+     "page": 8,
+     "text": "Our findings indicate that when low-ability groups can easily leverage AI to mimic the quantitative performance of high-ability groups, highability individuals rationally reduce their investment in these devalued signals to avoid being pooled and mitigate the risks of information asymmetry."
+    },
+    {
+     "id": "D37",
+     "page": 9,
+     "text": "Instead, it evolves a clear pattern of \"strategic reallocation\" —characterized by a \"strategic withdrawal\" from the inflation game by high -skill incumbents, and a \"strategic escalation\" toward high -difficulty tasks by low -skill users lacking alternative signals."
+    }
+   ],
+   "numbers_in_restatements": [
+    "two"
+   ]
+  },
+  {
+   "id": "C5",
+   "sentence_id": "A6",
+   "statement": "The escalation in average task difficulty is driven by signal-vulnerable users who lack external credentials.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "signal-vulnerable users lacking external credentials",
+   "intro_ids": [
+    "I64",
+    "I65"
+   ],
+   "conclusion_ids": [
+    "D8",
+    "D9"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I64",
+     "page": 5,
+     "text": "In contrast, \"signal -vulnerable\" users lacking external endorsements urgently need to escalate difficulty to restore distinctiveness."
+    },
+    {
+     "id": "I65",
+     "page": 5,
+     "text": "Therefore, our theoretical expectation is that the reallocation toward high -difficulty tasks is not a universal productivity leap, but is predominantly driven by \"signal-vulnerable\" users attempting to repair their signal premium."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D8",
+     "page": 8,
+     "text": "Only the \"signal -vulnerable\" group —lacking external hard endorsements —exhibited significant difficulty escalation."
+    },
+    {
+     "id": "D9",
+     "page": 8,
+     "text": "This proves the behavioral restructuring is driven by a strategic signaling motive aimed at restoring reputation premiums, rather than sheer technological feasibility, filling a critical literature gap regarding the vulnerability and contamination of digital reputational signals (e.g., Dellarocas, 2003; Tadelis, 2016) under unprecedented technological shocks."
+    }
+   ],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 8,
+   "text": "Discussion and Conclusion This study examines how the generative AI (GAI) shock reshapes user behavior on online programming platforms (OPPs)."
+  },
+  {
+   "id": "D2",
+   "page": 8,
+   "text": "As hybrid environments for learning and labor -market signaling, OPPs are undergoing profound ecological transformations."
+  },
+  {
+   "id": "D3",
+   "page": 8,
+   "text": "Using the Syntheti c Difference-in-Differences (SDID) method, our empirical results provide robust evidence for the \"quantity-signal devaluation driving strategic reallocation\" logic."
+  },
+  {
+   "id": "D4",
+   "page": 8,
+   "text": "Theoretical Implications This study extends signaling theory to the context of continuous behavioral traces on digital platforms."
+  },
+  {
+   "id": "D5",
+   "page": 8,
+   "text": "The advent of GAI does not uniformly enhance the value of all outputs; rather, it drastically reduces the cognitive cost and imitability of quantity-based indicators (e.g., submission counts)."
+  },
+  {
+   "id": "D6",
+   "page": 8,
+   "text": "Our findings indicate that when low-ability groups can easily leverage AI to mimic the quantitative performance of high-ability groups, highability individuals rationally reduce their investment in these devalued signals to avoid being pooled and mitigate the risks of information asymmetry."
+  },
+  {
+   "id": "D7",
+   "page": 8,
+   "text": "Furthermore, by examining \"alternative signaling capital,\" we successfully isolate the pure productivity effect."
+  },
+  {
+   "id": "D8",
+   "page": 8,
+   "text": "Only the \"signal -vulnerable\" group —lacking external hard endorsements —exhibited significant difficulty escalation."
+  },
+  {
+   "id": "D9",
+   "page": 8,
+   "text": "This proves the behavioral restructuring is driven by a strategic signaling motive aimed at restoring reputation premiums, rather than sheer technological feasibility, filling a critical literature gap regarding the vulnerability and contamination of digital reputational signals (e.g., Dellarocas, 2003; Tadelis, 2016) under unprecedented technological shocks."
+  },
+  {
+   "id": "D10",
+   "page": 8,
+   "text": "Practical Implications For platforms, single quantity metrics no longer reliably reflect ability."
+  },
+  {
+   "id": "D11",
+   "page": 8,
+   "text": "Managers must increase the \"non imitable costs\" of signal generation by weighting high -difficulty tasks, introducing process -based signals, or incorporating proctored assessments."
+  },
+  {
+   "id": "D12",
+   "page": 9,
+   "text": "Strategic Reallocation Under the GAI Shock Pacific-Asia Conference on Information Systems, Jakarta 2026 8 For recruiters, the \"high volume equals high effort\" logic is obsolete; evaluations should prioritize performance stability on extreme difficulties alongside high -cost external evidence (e.g., open -source contributions)."
+  },
+  {
+   "id": "D13",
+   "page": 9,
+   "text": "For individual users, simply inflating task difficulty is insufficient."
+  },
+  {
+   "id": "D14",
+   "page": 9,
+   "text": "Our findings suggest that authentic professional backgrounds (e.g., education, experience) provide a crucial \"signal insulation layer.\""
+  },
+  {
+   "id": "D15",
+   "page": 9,
+   "text": "Users must proactively diversify their signaling portfolios, binding high -difficulty achievements with hard credentials that AI cannot forge, thereby building robust competitive barriers against informational noise."
+  },
+  {
+   "id": "D16",
+   "page": 9,
+   "text": "Boundary Conditions: Domain Heterogeneity Based on our signal reallocation mechanism, we identify a key theoretical boundary: Domain Heterogeneity."
+  },
+  {
+   "id": "D17",
+   "page": 9,
+   "text": "GAI’s impact across technical ecosystems is highly asymmetric."
+  },
+  {
+   "id": "D18",
+   "page": 9,
+   "text": "For basic syntax-driven routine tasks (e.g., simple SQL/frontend components), AI effici ently destroys their capability barriers, causing a cliff -like devaluation of quantity signals."
+  },
+  {
+   "id": "D19",
+   "page": 9,
+   "text": "Conversely, areas involving deep logical reasoning or complex system architecture maintain a solid \"cognitive moat.\""
+  },
+  {
+   "id": "D20",
+   "page": 9,
+   "text": "Because existing LLMs struggle to cross thi s \"reasoning chasm\" and remain prone to hallucinations, these complex tasks retain high anti -counterfeit value."
+  },
+  {
+   "id": "D21",
+   "page": 9,
+   "text": "Thus, signal reallocation is not a homogeneous migration, but a dynamic restructuring exhibiting differentiated speeds across domains based on technological barriers."
+  },
+  {
+   "id": "D22",
+   "page": 9,
+   "text": "Limitations and Future Work This study has limitations that highlight future research directions: First, the dynamic evolution of LLMs."
+  },
+  {
+   "id": "D23",
+   "page": 9,
+   "text": "We capture the immediate restructuring post-ChatGPT."
+  },
+  {
+   "id": "D24",
+   "page": 9,
+   "text": "However, an ongoing \"cat -and-mouse game\" exists."
+  },
+  {
+   "id": "D25",
+   "page": 9,
+   "text": "As LLM reasoning advances (e.g., GPT-5.5), the distinctiveness of current high-difficulty tasks may dilute."
+  },
+  {
+   "id": "D26",
+   "page": 9,
+   "text": "Due to subsequent control group contamination (e.g., staggered releases of domestic LLMs in geo -blocked regions), we cannot longitudinally test across model versions."
+  },
+  {
+   "id": "D27",
+   "page": 9,
+   "text": "Future research must explore how evolving AI capabilities alter \"difficulty escalation.\""
+  },
+  {
+   "id": "D28",
+   "page": 9,
+   "text": "Second, computational limits."
+  },
+  {
+   "id": "D29",
+   "page": 9,
+   "text": "SDID estimation on massive panels is intensive; our 50 bootstrap repetitions provide preliminary significance."
+  },
+  {
+   "id": "D30",
+   "page": 9,
+   "text": "Future work should implement rigorous resampling (e.g., 500 repetitions) via high-performance computing clusters."
+  },
+  {
+   "id": "D31",
+   "page": 9,
+   "text": "Third, regional confounders."
+  },
+  {
+   "id": "D32",
+   "page": 9,
+   "text": "Using geo -blocked control groups introduces potential disparities."
+  },
+  {
+   "id": "D33",
+   "page": 9,
+   "text": "Although SDID weights perfect pre -treatment alignment, and VPN non -compliance conservatively biases estimates toward zero, regional differences remain a limitation."
+  },
+  {
+   "id": "D34",
+   "page": 9,
+   "text": "Finally, future work should leverage survival analysis (e.g., Cox -DID) to examine if forced difficulty escalation ultimately increases cognitive load, frustration, and platform churn risk among low-skill users."
+  },
+  {
+   "id": "D35",
+   "page": 9,
+   "text": "Conclusion In conclusion, this study demonstrates through rigorous causal inference that the impact of generative AI (GAI) on online programming platforms is not merely a simple \"productivity accelerator,\" but a profound restructuring of the underlying signaling ecology."
+  },
+  {
+   "id": "D36",
+   "page": 9,
+   "text": "When low-cost AI output drastically devalues traditional quantity signals, the platform ecosystem does not descend into chaos."
+  },
+  {
+   "id": "D37",
+   "page": 9,
+   "text": "Instead, it evolves a clear pattern of \"strategic reallocation\" —characterized by a \"strategic withdrawal\" from the inflation game by high -skill incumbents, and a \"strategic escalation\" toward high -difficulty tasks by low -skill users lacking alternative signals."
+  },
+  {
+   "id": "D38",
+   "page": 9,
+   "text": "This finding successfully isolates the pure productivity effect from signaling motives, offering highly valuable, novel perspectives on how digital labor market evaluation systems should evolve and how human developers can adjust their strategies to cope with information asymmetry in the AI era."
+  }
+ ],
+ "uncovered_units": [],
+ "numeric_claims": [
+  {
+   "claim_id": "C4/I48",
+   "number": "two",
+   "unit_id": "U1",
+   "from": "I48",
+   "statement": "This predicts a sharp divergence in submission volumes between the two groups: H2: High-skill users will reduce their practice intensity more significantly than low-skill users following the GAI shock."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "C4/I48",
+   "number": "two",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number two is a count of the groups (high-skill and low-skill) being compared, not derived from the printed estimates.",
+   "unit_id": "U1",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "C1",
+    "C4"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [
+    "est_E1_1",
+    "est_E3_1",
+    "est_E4_1",
+    "est_E7_1",
+    "est_E8_1",
+    "est_E11_1",
+    "est_E12_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "C2",
+    "C3",
+    "C5"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [
+    "est_E2_1",
+    "est_E5_1",
+    "est_E6_1",
+    "est_E9_1",
+    "est_E10_1",
+    "est_E13_1",
+    "est_E14_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit",
+   "aggregate": [
+    "O2: Weekly Avg. Difficulty — the average difficulty of challenges submitted (standardized to [0, 1])"
+   ]
+  }
+ ]
+}

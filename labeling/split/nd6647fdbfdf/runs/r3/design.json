@@ -1,0 +1,2786 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "We present results from two large-scale experiments ... to examine how XAI assistance, particularly multimodal large language models (LLMs), influences diagnostic performance.",
+   "page": 1,
+   "_check": "fragments"
+  },
+  "research_design": {
+   "value": "online_rct",
+   "quote": "We developed a reactive experiment interface based on Qualtrics for online digital experiments. ... Each participant was randomly assigned to one of the eight experimental conditions",
+   "page": 30,
+   "proposed": null,
+   "_check": "not_found"
+  },
+  "identification_strategy": {
+   "value": "random_assignment",
+   "quote": "Each participant was randomly assigned to one of the eight experimental conditions varying in the four XAI types ... and two human-AI decision paradigms",
+   "page": 30,
+   "proposed": null,
+   "_check": "fragments"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "Each participant went through 12 clinical images and made two rounds of decisions per image (with/without AI).",
+   "page": 3,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "Each participant went through 12 clinical images and made two rounds of decisions per image",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "experimental_data"
+   ],
+   "quote": "We designed two complementary large-scale digital studies to evaluate human-AI collaborative diagnostic performance",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2024,
+   "quote": "Study 1 (March 20 - May 1, 2024). In Study 2 (June 10 - Sept 3, 2024)",
+   "page": 30,
+   "_check": "page"
+  },
+  "period_start_month": 3,
+  "period_end_year": {
+   "value": 2024,
+   "quote": "Study 1 (March 20 - May 1, 2024). In Study 2 (June 10 - Sept 3, 2024)",
+   "page": 30,
+   "_check": "page"
+  },
+  "period_end_month": 9,
+  "sample_size": {
+   "value": 623,
+   "quote": "Study 1 engaged 623 subjects ... from the general public",
+   "page": 3,
+   "_check": "fragments"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "examine how XAI assistance, particularly multimodal large language models (LLMs), influences diagnostic performance.",
+   "page": 1,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [
+    "inequality"
+   ],
+   "quote": "investigated the overall effectiveness of XAI assistance in improving dermatological diagnostic accuracy, reducing the disparities across skin tones",
+   "page": 2,
+   "proposed": null,
+   "_check": "near_page"
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "examine how XAI assistance, particularly multimodal large language models (LLMs), influences diagnostic performance.",
+   "page": 1,
+   "_check": "page"
+  },
+  "study_notes": null,
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Large-scale online experiment with random assignment clearly described."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "binary classification task to distinguish melanoma vs. nevus",
+   "task_label": {
+    "value": "evaluating_classifying",
+    "quote": "reviewed clinical images of skin and performed a binary classification task to distinguish melanoma vs. nevus",
+    "page": 3,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "29",
+    "quote": "reviewed clinical images of skin and performed a binary classification task to distinguish melanoma vs. nevus",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "binary classification task to distinguish melanoma vs. nevus",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "digital studies ... reviewed clinical images of skin",
+    "page": 3,
+    "_check": "fragments"
+   },
+   "knowledge_education": {
+    "value": "General public participants without medical backgrounds. Tutorials were provided on ABCDE rules of melanoma recognition.",
+    "quote": "general public without medical backgrounds ... provided with educational content and common recognition guidelines about melanoma (ABCDE rules",
+    "page": 30,
+    "_check": "fragments"
+   },
+   "goal_path_specification": {
+    "value": "Reviewing images to make a binary classification decision. The objective is determinate (melanoma vs nevus) with a defined route (ABCDE visual features).",
+    "quote": "reviewed clinical images of skin and performed a binary classification task to distinguish melanoma vs. nevus",
+    "page": 3,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Stream of independent image classification units.",
+    "quote": "Each participant went through 12 clinical images and made two rounds of decisions per image",
+    "page": 3,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Images presented on the screen, self-contained task.",
+    "quote": "Participants could hover on each image (including GradCAM or CBIR images) to use a magnifier for closer inspection.",
+    "page": 30,
+    "_check": "page"
+   },
+   "task_notes": null,
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Without AI Assistance",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "the Human-First condition naturally required participants to make two rounds of decisions (the first round without AI and the second round with AI)",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "general public without medical backgrounds",
+      "quote": "from the general public without medical backgrounds",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "recruited general public participants from Prolific",
+      "page": 30,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "general public without medical backgrounds",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruited general public participants from Prolific and Facebook Groups",
+      "page": 30,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Participants made unassisted initial diagnoses",
+      "quote": "participants made unassisted initial diagnoses and reported their confidence before receiving AI input",
+      "page": 30
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "without AI",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 4
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 4
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 4
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described as the Round 1 no-AI condition."
+      }
+     }
+    },
+    {
+     "arm_id": "C2",
+     "arm_label": "Basic AI",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "Basic outcomes with model prediction and confidence",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "general public without medical backgrounds",
+      "quote": "from the general public without medical backgrounds",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "recruited general public participants from Prolific",
+      "page": 30,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "general public without medical backgrounds",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruited general public participants from Prolific and Facebook Groups",
+      "page": 30,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Basic outcomes with model prediction and confidence",
+      "quote": "Basic outcomes with model prediction and confidence",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ViT-B/32",
+      "quote": "deep-learning model ViT-B/32 for the binary classification task in Study 1",
+      "page": 5,
+      "_check": "near_page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "Basic outcomes with model prediction and confidence",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "They then reviewed the AI suggestions and explanations (depending on their experiment group) and reported Round 2 decision",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Basic outcomes with model prediction and confidence",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were randomly assigned to one of the eight experimental conditions",
+      "page": 30,
+      "model_quote": "Each participant was randomly assigned to one of the eight experimental conditions",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described AI reference arm."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "GradCAM",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "general public without medical backgrounds",
+      "quote": "from the general public without medical backgrounds",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "recruited general public participants from Prolific",
+      "page": 30,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "general public without medical backgrounds",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruited general public participants from Prolific and Facebook Groups",
+      "page": 30,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "highlighting which areas contribute to the model prediction",
+      "quote": "GradCAM: highlighting which areas contribute to the model prediction",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ViT-B/32",
+      "quote": "deep-learning model ViT-B/32 for the binary classification task in Study 1",
+      "page": 5,
+      "_check": "near_page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "GradCAM: highlighting which areas contribute to the model prediction",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "They then reviewed the AI suggestions and explanations (depending on their experiment group) and reported Round 2 decision",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "GradCAM: highlighting which areas contribute to the model prediction",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were randomly assigned to one of the eight experimental conditions",
+      "page": 30,
+      "model_quote": "Each participant was randomly assigned to one of the eight experimental conditions",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arm description clear."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "CBIR",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "general public without medical backgrounds",
+      "quote": "from the general public without medical backgrounds",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "recruited general public participants from Prolific",
+      "page": 30,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "general public without medical backgrounds",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruited general public participants from Prolific and Facebook Groups",
+      "page": 30,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "presenting similar images with the same label as the prediction",
+      "quote": "CBIR: presenting similar images with the same label as the prediction",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ViT-B/32",
+      "quote": "deep-learning model ViT-B/32 for the binary classification task in Study 1",
+      "page": 5,
+      "_check": "near_page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "CBIR: presenting similar images with the same label as the prediction",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "They then reviewed the AI suggestions and explanations (depending on their experiment group) and reported Round 2 decision",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "CBIR: presenting similar images with the same label as the prediction",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were randomly assigned to one of the eight experimental conditions",
+      "page": 30,
+      "model_quote": "Each participant was randomly assigned to one of the eight experimental conditions",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arm description clear."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "LLM",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "general public without medical backgrounds",
+      "quote": "from the general public without medical backgrounds",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "recruited general public participants from Prolific",
+      "page": 30,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "general public without medical backgrounds",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruited general public participants from Prolific and Facebook Groups",
+      "page": 30,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "semantic explanations of the reason for the model prediction",
+      "quote": "multimodal LLM: semantic explanations of the reason for the model prediction",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-4V",
+      "quote": "we used multimodal GPT-4V (a vision-language model)",
+      "page": 29,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "multimodal LLM: semantic explanations of the reason for the model prediction",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "They then reviewed the AI suggestions and explanations (depending on their experiment group) and reported Round 2 decision",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "multimodal LLM: semantic explanations of the reason for the model prediction",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were randomly assigned to one of the eight experimental conditions",
+      "page": 30,
+      "model_quote": "Each participant was randomly assigned to one of the eight experimental conditions",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arm description clear."
+      }
+     }
+    },
+    {
+     "arm_id": "T4",
+     "arm_label": "AI Assistance",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "general public without medical backgrounds",
+      "quote": "from the general public without medical backgrounds",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "recruited general public participants from Prolific",
+      "page": 30,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "general public without medical backgrounds",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruited general public participants from Prolific and Facebook Groups",
+      "page": 30,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Participants made decisions with the help of AI model outcomes and explanations",
+      "quote": "we first measured the general public’s performance (Study 1) without and with AI assistance.",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ViT-B/32",
+      "quote": "deep-learning model ViT-B/32 for the binary classification task in Study 1",
+      "page": 5,
+      "_check": "near_page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "we first measured the general public’s performance (Study 1) without and with AI assistance.",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "They then reviewed the AI suggestions and explanations (depending on their experiment group) and reported Round 2 decision",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "AI assistance",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were randomly assigned to one of the eight experimental conditions",
+      "page": 30,
+      "model_quote": "Each participant was randomly assigned to one of the eight experimental conditions",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Pooled treatment arm described appropriately."
+      }
+     }
+    },
+    {
+     "arm_id": "C3",
+     "arm_label": "AI-First",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "AI-First, where users review both images and AI suggestions before making the final decision",
+      "page": 4,
+      "proposed": "AI-First paradigm"
+     },
+     "sample_population": {
+      "value": "general public without medical backgrounds",
+      "quote": "from the general public without medical backgrounds",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "recruited general public participants from Prolific",
+      "page": 30,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "general public without medical backgrounds",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruited general public participants from Prolific and Facebook Groups",
+      "page": 30,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "AI-First, where users review both images and AI suggestions before making the final decision",
+      "quote": "AI-First, where users review both images and AI suggestions before making the final decision",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ViT-B/32",
+      "quote": "deep-learning model ViT-B/32 for the binary classification task in Study 1",
+      "page": 5,
+      "_check": "near_page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "AI-First, where users review both images and AI suggestions before making the final decision",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "AI suggestions and explanations were presented alongside the initial image at Round 1",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "AI-First, where users review both images and AI suggestions",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were randomly assigned to one of the eight experimental conditions",
+      "page": 30,
+      "model_quote": "Each participant was randomly assigned to one of the eight experimental conditions",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described alternate experimental paradigm."
+      }
+     }
+    },
+    {
+     "arm_id": "T5",
+     "arm_label": "Human-First",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "general public without medical backgrounds",
+      "quote": "from the general public without medical backgrounds",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "crowdworkers_online_panel",
+      "quote": "recruited general public participants from Prolific",
+      "page": 30,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "general public without medical backgrounds",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruited general public participants from Prolific and Facebook Groups",
+      "page": 30,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Human-First, where users make a decision first before reviewing AI suggestions",
+      "quote": "Human-First, where users make a decision first before reviewing AI suggestions",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ViT-B/32",
+      "quote": "deep-learning model ViT-B/32 for the binary classification task in Study 1",
+      "page": 5,
+      "_check": "near_page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "Human-First, where users make a decision first before reviewing AI suggestions",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "They then reviewed the AI suggestions and explanations (depending on their experiment group) and reported Round 2 decision",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Human-First, where users make a decision first before reviewing AI suggestions",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were randomly assigned to one of the eight experimental conditions",
+      "page": 30,
+      "model_quote": "Each participant was randomly assigned to one of the eight experimental conditions",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described alternate experimental paradigm."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Classification task detailed."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Task components directly described."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "open-ended differential diagnosis of skin diseases with free-text entry",
+   "task_label": {
+    "value": "evaluating_classifying",
+    "quote": "performed a more complex open-ended differential diagnosis with free-text entry.",
+    "page": 4,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "29",
+    "quote": "performed a more complex open-ended differential diagnosis with free-text entry.",
+    "page": 4,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "evaluate all text entered in the “Diagnosis” section to determine the top-1 (based on the first entry) and top-3 accuracy (based on all three entries) compared to the ground truth",
+    "page": 5,
+    "_check": "near_page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "digital studies ... based on clinical images",
+    "page": 3,
+    "_check": "fragments"
+   },
+   "knowledge_education": {
+    "value": "Specialized domain knowledge required to make differential diagnosis of multiple conditions based on images.",
+    "quote": "This task was more challenging and required detailed dermatological knowledge.",
+    "page": 9,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Evaluating patient images to determine the most likely top-3 diagnosis out of a specified subset, relying on domain knowledge applied to visual cues.",
+    "quote": "Participants were asked to enter their top three diagnoses",
+    "page": 4,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Participants evaluated a stream of independent images.",
+    "quote": "Each participant evaluated 12 cases",
+    "page": 4,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Images presented on the screen, text box with auto-completion mapping from 445 diseases provided.",
+    "quote": "Text entry was assisted by auto-completion based on string matching from a comprehensive list of 445 skin diseases.",
+    "page": 4,
+    "_check": "page"
+   },
+   "task_notes": null,
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Without AI Assistance",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "In the Human-First paradigm, participants made unassisted initial diagnoses and reported their confidence before receiving AI input at Round 1.",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "primary care physicians",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we leverage several clinical networks and platforms to recruit medical experts",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Participants made unassisted initial diagnoses",
+      "quote": "participants made unassisted initial diagnoses and reported their confidence before receiving AI input at Round 1.",
+      "page": 30
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "without AI",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 4
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 4
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 4
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described as the Round 1 no-AI condition."
+      }
+     }
+    },
+    {
+     "arm_id": "C2",
+     "arm_label": "Basic AI",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "Basic outcomes with model prediction and confidence",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "primary care physicians",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we leverage several clinical networks and platforms to recruit medical experts",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Basic outcomes with model prediction and confidence",
+      "quote": "Basic outcomes with model prediction and confidence",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "Basic outcomes with model prediction and confidence",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "They then reviewed the AI suggestions and explanations",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Basic outcomes with model prediction and confidence",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were randomly assigned to one of the eight experimental conditions",
+      "page": 30,
+      "model_quote": "Each participant was randomly assigned to one of the eight experimental conditions",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described AI reference arm."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "GradCAM",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "primary care physicians",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we leverage several clinical networks and platforms to recruit medical experts",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "highlighting which areas contribute to the model prediction",
+      "quote": "GradCAM: highlighting which areas contribute to the model prediction",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "GradCAM: highlighting which areas contribute to the model prediction",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "They then reviewed the AI suggestions and explanations",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "GradCAM: highlighting which areas contribute to the model prediction",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were randomly assigned to one of the eight experimental conditions",
+      "page": 30,
+      "model_quote": "Each participant was randomly assigned to one of the eight experimental conditions",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arm description clear."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "CBIR",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "primary care physicians",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we leverage several clinical networks and platforms to recruit medical experts",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "presenting similar images with the same label as the prediction",
+      "quote": "CBIR: presenting similar images with the same label as the prediction",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "CBIR: presenting similar images with the same label as the prediction",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "They then reviewed the AI suggestions and explanations",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "CBIR: presenting similar images with the same label as the prediction",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were randomly assigned to one of the eight experimental conditions",
+      "page": 30,
+      "model_quote": "Each participant was randomly assigned to one of the eight experimental conditions",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arm description clear."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "LLM",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "primary care physicians",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we leverage several clinical networks and platforms to recruit medical experts",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "semantic explanations of the reason for the model prediction",
+      "quote": "multimodal LLM: semantic explanations of the reason for the model prediction",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-4V",
+      "quote": "we used multimodal GPT-4V (a vision-language model)",
+      "page": 29,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "multimodal LLM: semantic explanations of the reason for the model prediction",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "They then reviewed the AI suggestions and explanations",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "multimodal LLM: semantic explanations of the reason for the model prediction",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were randomly assigned to one of the eight experimental conditions",
+      "page": 30,
+      "model_quote": "Each participant was randomly assigned to one of the eight experimental conditions",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arm description clear."
+      }
+     }
+    },
+    {
+     "arm_id": "T4",
+     "arm_label": "AI Assistance",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "primary care physicians",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we leverage several clinical networks and platforms to recruit medical experts",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Participants made decisions with the help of AI model outcomes and explanations",
+      "quote": "The performance was significantly improved with AI suggestions",
+      "page": 9
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "The performance was significantly improved with AI suggestions",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "They then reviewed the AI suggestions and explanations",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "AI suggestions",
+      "page": 9,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were randomly assigned to one of the eight experimental conditions",
+      "page": 30,
+      "model_quote": "Each participant was randomly assigned to one of the eight experimental conditions",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Pooled treatment arm described appropriately."
+      }
+     }
+    },
+    {
+     "arm_id": "C3",
+     "arm_label": "AI-First",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "AI-First, where users review both images and AI suggestions before making the final decision",
+      "page": 4,
+      "proposed": "AI-First paradigm"
+     },
+     "sample_population": {
+      "value": "primary care physicians",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we leverage several clinical networks and platforms to recruit medical experts",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "AI-First, where users review both images and AI suggestions before making the final decision",
+      "quote": "AI-First, where users review both images and AI suggestions before making the final decision",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "AI-First, where users review both images and AI suggestions before making the final decision",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "AI suggestions and explanations were presented alongside the initial image at Round 1",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "AI-First, where users review both images and AI suggestions before making the final decision",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were randomly assigned to one of the eight experimental conditions",
+      "page": 30,
+      "model_quote": "Each participant was randomly assigned to one of the eight experimental conditions",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described alternate experimental paradigm."
+      }
+     }
+    },
+    {
+     "arm_id": "T5",
+     "arm_label": "Human-First",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "primary care physicians",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we leverage several clinical networks and platforms to recruit medical experts",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Human-First, where users make a decision first before reviewing AI suggestions",
+      "quote": "Human-First, where users make a decision first before reviewing AI suggestions",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "Human-First, where users make a decision first before reviewing AI suggestions",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "They then reviewed the AI suggestions and explanations",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Human-First, where users make a decision first before reviewing AI suggestions",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were randomly assigned to one of the eight experimental conditions",
+      "page": 30,
+      "model_quote": "Each participant was randomly assigned to one of the eight experimental conditions",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described alternate experimental paradigm."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Diagnosis task well detailed."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Task components directly described."
+    }
+   }
+  },
+  {
+   "task_id": "T3",
+   "task_name": "same open-ended differential diagnosis task as Study 2",
+   "task_label": {
+    "value": "evaluating_classifying",
+    "quote": "same open-ended differential diagnosis task as Study 2",
+    "page": 4,
+    "proposed": null,
+    "_check": "table_cells"
+   },
+   "soc_major_group": {
+    "value": "29",
+    "quote": "same open-ended differential diagnosis task as Study 2",
+    "page": 4,
+    "_check": "table_cells"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "evaluate all text entered in the “Diagnosis” section to determine the top-1 (based on the first entry) and top-3 accuracy",
+    "page": 5,
+    "_check": "near_page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "digital studies ... based on clinical images",
+    "page": 3,
+    "_check": "fragments"
+   },
+   "knowledge_education": {
+    "value": "Specialized domain knowledge required to make differential diagnosis of multiple conditions based on images, intermediate expertise level.",
+    "quote": "medical students ... with less expertise in dermatology",
+    "page": 4,
+    "_check": "fragments"
+   },
+   "goal_path_specification": {
+    "value": "Evaluating patient images to determine the most likely top-3 diagnosis out of a specified subset, relying on domain knowledge applied to visual cues.",
+    "quote": "same open-ended differential diagnosis task as Study 2",
+    "page": 4,
+    "_check": "table_cells"
+   },
+   "interdependence": {
+    "value": "Participants evaluated a stream of independent images.",
+    "quote": "same open-ended differential diagnosis task as Study 2",
+    "page": 4,
+    "_check": "table_cells"
+   },
+   "resources_context": {
+    "value": "Images presented on the screen, text box with auto-completion mapping from 445 diseases provided.",
+    "quote": "same open-ended differential diagnosis task as Study 2",
+    "page": 4,
+    "_check": "table_cells"
+   },
+   "task_notes": null,
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Without AI Assistance",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "In the Human-First paradigm, participants made unassisted initial diagnoses and reported their confidence before receiving AI input at Round 1.",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "medical students",
+      "quote": "we additionally recruited 320 medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "we additionally recruited 320 medical students",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "medical students ... with less expertise in dermatology",
+      "page": 4,
+      "_check": "fragments"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we leverage several clinical networks and platforms to recruit medical experts",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Participants made unassisted initial diagnoses",
+      "quote": "participants made unassisted initial diagnoses and reported their confidence before receiving AI input at Round 1.",
+      "page": 30
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "without AI",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 4
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 4
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 4
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described as the Round 1 no-AI condition."
+      }
+     }
+    },
+    {
+     "arm_id": "C2",
+     "arm_label": "Basic AI",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "Basic outcomes with model prediction and confidence",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "medical students",
+      "quote": "we additionally recruited 320 medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "we additionally recruited 320 medical students",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "medical students ... with less expertise in dermatology",
+      "page": 4,
+      "_check": "fragments"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we leverage several clinical networks and platforms to recruit medical experts",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Basic outcomes with model prediction and confidence",
+      "quote": "Basic outcomes with model prediction and confidence",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "Basic outcomes with model prediction and confidence",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "They then reviewed the AI suggestions and explanations",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Basic outcomes with model prediction and confidence",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were randomly assigned to one of the eight experimental conditions",
+      "page": 30,
+      "model_quote": "Each participant was randomly assigned to one of the eight experimental conditions",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described AI reference arm."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "GradCAM",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "medical students",
+      "quote": "we additionally recruited 320 medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "we additionally recruited 320 medical students",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "medical students ... with less expertise in dermatology",
+      "page": 4,
+      "_check": "fragments"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we leverage several clinical networks and platforms to recruit medical experts",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "highlighting which areas contribute to the model prediction",
+      "quote": "GradCAM: highlighting which areas contribute to the model prediction",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "GradCAM: highlighting which areas contribute to the model prediction",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "They then reviewed the AI suggestions and explanations",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "GradCAM: highlighting which areas contribute to the model prediction",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were randomly assigned to one of the eight experimental conditions",
+      "page": 30,
+      "model_quote": "Each participant was randomly assigned to one of the eight experimental conditions",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arm description clear."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "CBIR",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "medical students",
+      "quote": "we additionally recruited 320 medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "we additionally recruited 320 medical students",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "medical students ... with less expertise in dermatology",
+      "page": 4,
+      "_check": "fragments"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we leverage several clinical networks and platforms to recruit medical experts",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "presenting similar images with the same label as the prediction",
+      "quote": "CBIR: presenting similar images with the same label as the prediction",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "CBIR: presenting similar images with the same label as the prediction",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "They then reviewed the AI suggestions and explanations",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "CBIR: presenting similar images with the same label as the prediction",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were randomly assigned to one of the eight experimental conditions",
+      "page": 30,
+      "model_quote": "Each participant was randomly assigned to one of the eight experimental conditions",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arm description clear."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "LLM",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "medical students",
+      "quote": "we additionally recruited 320 medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "we additionally recruited 320 medical students",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "medical students ... with less expertise in dermatology",
+      "page": 4,
+      "_check": "fragments"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we leverage several clinical networks and platforms to recruit medical experts",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "semantic explanations of the reason for the model prediction",
+      "quote": "multimodal LLM: semantic explanations of the reason for the model prediction",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-4V",
+      "quote": "we used multimodal GPT-4V (a vision-language model)",
+      "page": 29,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "multimodal LLM: semantic explanations of the reason for the model prediction",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "They then reviewed the AI suggestions and explanations",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "multimodal LLM: semantic explanations of the reason for the model prediction",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were randomly assigned to one of the eight experimental conditions",
+      "page": 30,
+      "model_quote": "Each participant was randomly assigned to one of the eight experimental conditions",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arm description clear."
+      }
+     }
+    },
+    {
+     "arm_id": "T4",
+     "arm_label": "AI Assistance",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "medical students",
+      "quote": "we additionally recruited 320 medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "we additionally recruited 320 medical students",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "medical students ... with less expertise in dermatology",
+      "page": 4,
+      "_check": "fragments"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we leverage several clinical networks and platforms to recruit medical experts",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Participants made decisions with the help of AI model outcomes and explanations",
+      "quote": "EFig. 4 showed that medical students had more reliance on AI",
+      "page": 9
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "EFig. 4 showed that medical students had more reliance on AI",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "They then reviewed the AI suggestions and explanations",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "reliance on AI",
+      "page": 9,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were randomly assigned to one of the eight experimental conditions",
+      "page": 30,
+      "model_quote": "Each participant was randomly assigned to one of the eight experimental conditions",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Pooled treatment arm described appropriately."
+      }
+     }
+    },
+    {
+     "arm_id": "C3",
+     "arm_label": "AI-First",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "AI-First, where users review both images and AI suggestions before making the final decision",
+      "page": 4,
+      "proposed": "AI-First paradigm"
+     },
+     "sample_population": {
+      "value": "medical students",
+      "quote": "we additionally recruited 320 medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "we additionally recruited 320 medical students",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "medical students ... with less expertise in dermatology",
+      "page": 4,
+      "_check": "fragments"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we leverage several clinical networks and platforms to recruit medical experts",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "AI-First, where users review both images and AI suggestions before making the final decision",
+      "quote": "AI-First, where users review both images and AI suggestions before making the final decision",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "AI-First, where users review both images and AI suggestions before making the final decision",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "AI suggestions and explanations were presented alongside the initial image at Round 1",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "AI-First, where users review both images and AI suggestions before making the final decision",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were randomly assigned to one of the eight experimental conditions",
+      "page": 30,
+      "model_quote": "Each participant was randomly assigned to one of the eight experimental conditions",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described alternate experimental paradigm."
+      }
+     }
+    },
+    {
+     "arm_id": "T5",
+     "arm_label": "Human-First",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "medical students",
+      "quote": "we additionally recruited 320 medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "we additionally recruited 320 medical students",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "medical students ... with less expertise in dermatology",
+      "page": 4,
+      "_check": "fragments"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we leverage several clinical networks and platforms to recruit medical experts",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Human-First, where users make a decision first before reviewing AI suggestions",
+      "quote": "Human-First, where users make a decision first before reviewing AI suggestions",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "Human-First, where users make a decision first before reviewing AI suggestions",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "They then reviewed the AI suggestions and explanations",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Human-First, where users make a decision first before reviewing AI suggestions",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were randomly assigned to one of the eight experimental conditions",
+      "page": 30,
+      "model_quote": "Each participant was randomly assigned to one of the eight experimental conditions",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described alternate experimental paradigm."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Diagnosis task well detailed."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Task components directly described."
+    }
+   }
+  },
+  {
+   "task_id": "T4",
+   "task_name": "open-ended differential diagnosis task with free-text entry",
+   "task_label": {
+    "value": "evaluating_classifying",
+    "quote": "same open-ended differential diagnosis task as Study 2",
+    "page": 4,
+    "proposed": null,
+    "_check": "table_cells"
+   },
+   "soc_major_group": {
+    "value": "29",
+    "quote": "same open-ended differential diagnosis task as Study 2",
+    "page": 4,
+    "_check": "table_cells"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "evaluate all text entered in the “Diagnosis” section to determine the top-1 (based on the first entry) and top-3 accuracy",
+    "page": 5,
+    "_check": "near_page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "digital studies ... based on clinical images",
+    "page": 3,
+    "_check": "fragments"
+   },
+   "knowledge_education": {
+    "value": "Specialized domain knowledge required to make differential diagnosis of multiple conditions based on images.",
+    "quote": "This task was more challenging and required detailed dermatological knowledge.",
+    "page": 9,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Evaluating patient images to determine the most likely top-3 diagnosis out of a specified subset, relying on domain knowledge applied to visual cues.",
+    "quote": "same open-ended differential diagnosis task as Study 2",
+    "page": 4,
+    "_check": "table_cells"
+   },
+   "interdependence": {
+    "value": "Participants evaluated a stream of independent images.",
+    "quote": "Each participant evaluated 12 cases",
+    "page": 4,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Images presented on the screen, text box with auto-completion mapping from 445 diseases provided.",
+    "quote": "Text entry was assisted by auto-completion based on string matching from a comprehensive list of 445 skin diseases.",
+    "page": 4,
+    "_check": "page"
+   },
+   "task_notes": null,
+   "arms": [
+    {
+     "arm_id": "C4",
+     "arm_label": "Medical Students",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "we additionally recruited 320 medical students ... to compare to the cohort reported in Study 2",
+      "page": 4,
+      "proposed": "medical students"
+     },
+     "sample_population": {
+      "value": "medical students",
+      "quote": "we additionally recruited 320 medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "we additionally recruited 320 medical students",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "medical students ... with less expertise in dermatology",
+      "page": 4,
+      "_check": "fragments"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we leverage several clinical networks and platforms to recruit medical experts",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 320,
+      "quote": "we additionally recruited 320 medical students",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Medical students performing the diagnosis task",
+      "quote": "we additionally recruited 320 medical students ... to compare to the cohort reported in Study 2",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "EFig. 4 showed that medical students had more reliance on AI",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "They then reviewed the AI suggestions and explanations",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "reliance on AI",
+      "page": 9,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were randomly assigned to one of the eight experimental conditions",
+      "page": 30,
+      "model_quote": "Each participant was randomly assigned to one of the eight experimental conditions",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Distinct population comparison described."
+      }
+     }
+    },
+    {
+     "arm_id": "T6",
+     "arm_label": "PCPs",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "primary care physicians",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we leverage several clinical networks and platforms to recruit medical experts",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "online digital experiments",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 153,
+      "quote": "Study 2 involved 153 PCPs",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Primary care physicians performing the diagnosis task",
+      "quote": "Study 2 involved 153 PCPs ... performed a more complex open-ended differential diagnosis",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "The performance was significantly improved with AI suggestions",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "They then reviewed the AI suggestions and explanations",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "AI suggestions",
+      "page": 9,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Participants were randomly assigned to one of the eight experimental conditions",
+      "page": 30,
+      "model_quote": "Each participant was randomly assigned to one of the eight experimental conditions",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Distinct population comparison described."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Comparison between PCPs and medical students clearly noted."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Task components directly described."
+    }
+   }
+  }
+ ]
+}

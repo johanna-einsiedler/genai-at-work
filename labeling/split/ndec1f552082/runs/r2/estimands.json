@@ -1,0 +1,821 @@
+{
+ "tasks": [
+  {
+   "quote": "All participants viewed one experimental PDP in a simulated mobile flow (neutral filler screens between steps) and then completed the measures.",
+   "page": 8,
+   "task_id": "T1",
+   "name": "Study 1: Consumer shopping task",
+   "description": "Participants completed a simulated mobile shopping flow viewing a product detail page (PDP) and answered survey measures.",
+   "sample": "Adult online shoppers in the United Kingdom",
+   "check": "page"
+  },
+  {
+   "quote": "each participant performed a set of tasks drawn from three domains: (a) promotional pricing... (b) assortment curation... and (c) customer-service triage",
+   "page": 11,
+   "task_id": "T2",
+   "name": "Study 2: Managerial decision tasks",
+   "description": "Participants performed a set of retail tasks including promotional pricing, assortment curation, and customer-service triage in a browser-based lab.",
+   "sample": "Retail managers and practitioners in the United Kingdom",
+   "check": "fragments"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Control featured a standard PDP with static bullets and generic recommendations.",
+   "page": 10,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control (Standard PDP)",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "Standard product detail page with static bullets and generic recommendations",
+   "sample": "Adult online shoppers in the United Kingdom",
+   "n": 209,
+   "n_quote": "With N = 418 (balanced cells = 209)",
+   "n_page": 10,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "GenAI featured AI-generated attribute copy, personalised recommendations, and a conversational shopping assistant.",
+   "page": 10,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "GenAI (Enhanced PDP)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI-generated attribute copy, personalised recommendations, and a conversational shopping assistant",
+   "sample": "Adult online shoppers in the United Kingdom",
+   "n": 209,
+   "n_quote": "With N = 418 (balanced cells = 209)",
+   "n_page": 10,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "We implemented a between-subjects design with one factor (GenAI decision aid: absent vs. present).",
+   "page": 11,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Control (Standard dashboards)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Standard dashboards without GenAI decision aids",
+   "sample": "Retail managers and practitioners in the United Kingdom",
+   "n": 152,
+   "n_quote": "yielded a final N = 304 ( = 152 control, 152 GenAI",
+   "n_page": 11,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "GenAI decision aids support managers in high-variety tasks (pricing, assortment, service triage) by accelerating information processing",
+   "page": 3,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "GenAI decision aids",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "GenAI decision aids for pricing, assortment, and customer-service tasks",
+   "sample": "Retail managers and practitioners in the United Kingdom",
+   "n": 152,
+   "n_quote": "yielded a final N = 304 ( = 152 control, 152 GenAI",
+   "n_page": 11,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Mediators: Customer satisfaction (3 – 4 items; α = .88)",
+   "page": 10,
+   "outcome_id": "o1_sat",
+   "measure": "Customer satisfaction",
+   "unit": "7-point scale",
+   "direction": "up",
+   "how_measured": "Self-reported on a 3-4 item 7-point scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "customer trust (benevolence, integrity, competence; 8 – 9 items; α = .90).",
+   "page": 10,
+   "outcome_id": "o1_trust",
+   "measure": "Customer trust",
+   "unit": "7-point scale",
+   "direction": "up",
+   "how_measured": "Self-reported on an 8-9 item 7-point scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "session-level financial performance operationalized as expected gross margin per visitor, E [Margin] = Pr (buy) × AOV × margin%.",
+   "page": 10,
+   "outcome_id": "o1_margin",
+   "measure": "Expected gross margin per visitor",
+   "unit": "£/visitor",
+   "direction": "up",
+   "how_measured": "Calculated as probability of buying (from self-reported purchase likelihood) multiplied by average order value and margin percentage",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": "financial_performance",
+   "measure_kind_proposed": "expected_margin",
+   "check": "page"
+  },
+  {
+   "quote": "Brand awareness showed equivalence across conditions in Two One-Sided Tests ( ± 0.25 points).",
+   "page": 10,
+   "outcome_id": "o1_brand",
+   "measure": "Brand awareness",
+   "unit": "points",
+   "direction": "up",
+   "how_measured": "Aided recall and logo recognition tasks scored against an answer key",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": "brand_awareness",
+   "measure_kind_proposed": null,
+   "check": "page",
+   "finding_type_model": "other"
+  },
+  {
+   "quote": "Participants reported how satisfied they expected customers to be with the decision outcomes",
+   "page": 11,
+   "outcome_id": "o2_sat",
+   "measure": "Customer satisfaction with decision outputs",
+   "unit": "7-point scale",
+   "direction": "up",
+   "how_measured": "Managers' self-reported expected customer satisfaction on a 3-4 item 7-point scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "how much trust the firm would inspire through those outcomes.",
+   "page": 11,
+   "outcome_id": "o2_trust",
+   "measure": "Customer trust in decision outputs",
+   "unit": "7-point scale",
+   "direction": "up",
+   "how_measured": "Managers' self-reported expected firm trust inspired by outcomes on an 8-9 item 7-point scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Financial Performance Index (FPI) equal to the average of standardized gross margin per task, standardized revenue lift versus baseline policy, and standardized ( - ) cost-to-serve minutes",
+   "page": 11,
+   "outcome_id": "o2_fpi",
+   "measure": "Financial Performance Index (FPI)",
+   "unit": "z-score",
+   "direction": "up",
+   "how_measured": "Average of standardized gross margin, revenue lift, and negative cost-to-serve minutes",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "financial_performance_index",
+   "measure_kind_proposed": "composite_index",
+   "check": "page"
+  },
+  {
+   "quote": "Gross margin per task increased from £ 3.10 (SD = 0.74) in the control condition to £ 3.42 (SD = 0.72) with GenAI assistance",
+   "page": 11,
+   "outcome_id": "o2_margin",
+   "measure": "Gross margin per task",
+   "unit": "£",
+   "direction": "up",
+   "how_measured": "Calculated objectively from decision task outputs",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "financial_performance",
+   "measure_kind_proposed": "margin",
+   "check": "page"
+  },
+  {
+   "quote": "Revenue lift, expressed as a percentage relative to a baseline policy, improved from + 1.2 percent (SD = 2.9) in the control group to + 3.4 percent",
+   "page": 11,
+   "outcome_id": "o2_rev",
+   "measure": "Revenue lift",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Percentage relative to a baseline policy calculated from decision task outputs",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "financial_performance",
+   "measure_kind_proposed": "revenue",
+   "check": "page"
+  },
+  {
+   "quote": "cost-to-serve minutes a measure of time efficiency fell from 1.11 min (SD = 0.28) to 0.91 min",
+   "page": 11,
+   "outcome_id": "o2_cost",
+   "measure": "Cost-to-serve minutes",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "Time spent on decision tasks logged automatically",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Satisfaction Control M = 4.25 (SD = 0.92) vs. GenAI M = 4.73 (0.90), d = 0.52",
+   "page": 10,
+   "estimand_id": "e1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1_sat",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Study 1: Consumer shopping task, GenAI (Enhanced PDP) versus Control (Standard PDP) on Customer satisfaction.",
+   "check": "page"
+  },
+  {
+   "quote": "Trust Control M = 4.30 (0.95) vs. GenAI M = 4.68 (0.93), d = 0.40.",
+   "page": 10,
+   "estimand_id": "e2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1_trust",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Study 1: Consumer shopping task, GenAI (Enhanced PDP) versus Control (Standard PDP) on Customer trust.",
+   "check": "page"
+  },
+  {
+   "quote": "The financial DV increased under GenAI: E [Gross margin] Control £ 3.20 (SD = 1.08) vs. GenAI £ 3.58 (1.10), d = 0.35.",
+   "page": 10,
+   "estimand_id": "e3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1_margin",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Study 1: Consumer shopping task, GenAI (Enhanced PDP) versus Control (Standard PDP) on Expected gross margin per visitor.",
+   "check": "page"
+  },
+  {
+   "quote": "a-moderation (AI × Familiarity → Satisfaction) = 0.08",
+   "page": 10,
+   "estimand_id": "e4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1_sat",
+   "subgroup": "High vs Low AI Familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Study 1: Consumer shopping task, GenAI (Enhanced PDP) versus Control (Standard PDP) on Customer satisfaction, for High vs Low AI Familiarity.",
+   "check": "page"
+  },
+  {
+   "quote": "a-moderation (AI × Familiarity → Trust) = 0.06",
+   "page": 10,
+   "estimand_id": "e5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1_trust",
+   "subgroup": "High vs Low AI Familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Study 1: Consumer shopping task, GenAI (Enhanced PDP) versus Control (Standard PDP) on Customer trust, for High vs Low AI Familiarity.",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in Fig. 2 and Table 1, Panels E to E2, the effect of GenAI on satisfaction and trust increases with GenAI familiarity.",
+   "page": 13,
+   "estimand_id": "e6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1_sat",
+   "subgroup": "Low AI Familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Study 1: Consumer shopping task, GenAI (Enhanced PDP) versus Control (Standard PDP) on Customer satisfaction, for Low AI Familiarity.",
+   "check": "page"
+  },
+  {
+   "quote": "Fig. 2. Conditional effects of GenAI on mediators at low ( - 1 SD) vs. high ( + 1 SD) AI familiarity.",
+   "page": 13,
+   "estimand_id": "e7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1_sat",
+   "subgroup": "High AI Familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Study 1: Consumer shopping task, GenAI (Enhanced PDP) versus Control (Standard PDP) on Customer satisfaction, for High AI Familiarity.",
+   "check": "page"
+  },
+  {
+   "quote": "Bar charts showing the conditional effects of GenAI on satisfaction and trust by low and high AI familiarity.",
+   "page": 13,
+   "estimand_id": "e8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1_trust",
+   "subgroup": "Low AI Familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Study 1: Consumer shopping task, GenAI (Enhanced PDP) versus Control (Standard PDP) on Customer trust, for Low AI Familiarity.",
+   "check": "not_found"
+  },
+  {
+   "quote": "Indices of moderated mediation were positive and significant for both moderators: GenAI familiarity on the a-paths",
+   "page": 10,
+   "estimand_id": "e9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1_trust",
+   "subgroup": "High AI Familiarity",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Study 1: Consumer shopping task, GenAI (Enhanced PDP) versus Control (Standard PDP) on Customer trust, for High AI Familiarity.",
+   "check": "page"
+  },
+  {
+   "quote": "At low familiarity ( - 1 SD) and low risk ( - 1 SD), the corresponding indirects were 0.041 (95 % CI [0.017, 0.072]) and 0.034 (95 % CI [0.012, 0.062]).",
+   "page": 10,
+   "estimand_id": "e10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1_margin",
+   "subgroup": "Low AI Familiarity and Low Category Risk",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Study 1: Consumer shopping task, GenAI (Enhanced PDP) versus Control (Standard PDP) on Expected gross margin per visitor, for Low AI Familiarity and Low Category Risk.",
+   "check": "page"
+  },
+  {
+   "quote": "Conditional indirect effects increased with both moderators.",
+   "page": 10,
+   "estimand_id": "e11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1_margin",
+   "subgroup": "Low AI Familiarity and High Category Risk",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Study 1: Consumer shopping task, GenAI (Enhanced PDP) versus Control (Standard PDP) on Expected gross margin per visitor, for Low AI Familiarity and High Category Risk.",
+   "check": "page"
+  },
+  {
+   "quote": "and via trust was 0.108 (95 % CI [0.060, 0.160]).",
+   "page": 10,
+   "estimand_id": "e12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1_margin",
+   "subgroup": "High AI Familiarity and Low Category Risk",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Study 1: Consumer shopping task, GenAI (Enhanced PDP) versus Control (Standard PDP) on Expected gross margin per visitor, for High AI Familiarity and Low Category Risk.",
+   "check": "page"
+  },
+  {
+   "quote": "For example, at high GenAI familiarity ( + 1 SD) and high category risk ( + 1 SD), the indirect via satisfaction was 0.151",
+   "page": 10,
+   "estimand_id": "e13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1_margin",
+   "subgroup": "High AI Familiarity and High Category Risk",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Study 1: Consumer shopping task, GenAI (Enhanced PDP) versus Control (Standard PDP) on Expected gross margin per visitor, for High AI Familiarity and High Category Risk.",
+   "check": "page"
+  },
+  {
+   "quote": "Brand awareness showed equivalence across conditions in Two One-Sided Tests ( ± 0.25 points).",
+   "page": 10,
+   "estimand_id": "e14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "o1_brand",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Study 1: Consumer shopping task, GenAI (Enhanced PDP) versus Control (Standard PDP) on Brand awareness.",
+   "check": "page"
+  },
+  {
+   "quote": "Customer Satisfaction with GenAI-assisted decision outputs was significantly higher when managers used GenAI decision aids (M = 4.58, SD = 0.87) compared with the control condition (M = 4.22, SD = 0.89)",
+   "page": 11,
+   "estimand_id": "e15",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o2_sat",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Study 2: Managerial decision tasks, GenAI decision aids versus Control (Standard dashboards) on Customer satisfaction with decision outputs.",
+   "check": "page"
+  },
+  {
+   "quote": "participants in the GenAI condition expressed greater confidence in the firm's competence and benevolence (M = 4.56, SD = 0.90) relative to control (M = 4.10, SD = 0.92)",
+   "page": 11,
+   "estimand_id": "e16",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o2_trust",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Study 2: Managerial decision tasks, GenAI decision aids versus Control (Standard dashboards) on Customer trust in decision outputs.",
+   "check": "page"
+  },
+  {
+   "quote": "the FPI an aggregate of standardized gross margin, revenue lift, and ( - ) cost-to-serve minutes was markedly higher under GenAI (M = 0.17, SD = 0.68) than under control (M = - 0.17, SD = 0.71)",
+   "page": 11,
+   "estimand_id": "e17",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o2_fpi",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Study 2: Managerial decision tasks, GenAI decision aids versus Control (Standard dashboards) on Financial Performance Index (FPI).",
+   "check": "page"
+  },
+  {
+   "quote": "Gross margin per task increased from £ 3.10 (SD = 0.74) in the control condition to £ 3.42 (SD = 0.72) with GenAI assistance",
+   "page": 11,
+   "estimand_id": "e18",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o2_margin",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Study 2: Managerial decision tasks, GenAI decision aids versus Control (Standard dashboards) on Gross margin per task.",
+   "check": "page"
+  },
+  {
+   "quote": "Revenue lift, expressed as a percentage relative to a baseline policy, improved from + 1.2 percent (SD = 2.9) in the control group to + 3.4 percent (SD = 3.1) with GenAI",
+   "page": 11,
+   "estimand_id": "e19",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o2_rev",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Study 2: Managerial decision tasks, GenAI decision aids versus Control (Standard dashboards) on Revenue lift.",
+   "check": "page"
+  },
+  {
+   "quote": "cost-to-serve minutes a measure of time efficiency fell from 1.11 min (SD = 0.28) to 0.91 min (SD = 0.26)",
+   "page": 11,
+   "estimand_id": "e20",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o2_cost",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Study 2: Managerial decision tasks, GenAI decision aids versus Control (Standard dashboards) on Cost-to-serve minutes.",
+   "check": "page"
+  },
+  {
+   "quote": "AI × Familiarity → Satisfaction (a-path moderation) 0.09",
+   "page": 12,
+   "estimand_id": "e21",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o2_sat",
+   "subgroup": "High vs Low AI Familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Study 2: Managerial decision tasks, GenAI decision aids versus Control (Standard dashboards) on Customer satisfaction with decision outputs, for High vs Low AI Familiarity.",
+   "check": "page"
+  },
+  {
+   "quote": "AI × Familiarity → Trust (a-path moderation) 0.10",
+   "page": 12,
+   "estimand_id": "e22",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o2_trust",
+   "subgroup": "High vs Low AI Familiarity",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Study 2: Managerial decision tasks, GenAI decision aids versus Control (Standard dashboards) on Customer trust in decision outputs, for High vs Low AI Familiarity.",
+   "check": "page"
+  },
+  {
+   "quote": "At low familiarity ( - 1 SD) and low risk ( - 1 SD), the corresponding indirects were 0.055 (95 % CI [0.026, 0.089]) and 0.055 (95 % CI [0.024, 0.092]).",
+   "page": 13,
+   "estimand_id": "e23",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o2_fpi",
+   "subgroup": "Low AI Familiarity and Low Category Risk",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Study 2: Managerial decision tasks, GenAI decision aids versus Control (Standard dashboards) on Financial Performance Index (FPI), for Low AI Familiarity and Low Category Risk.",
+   "check": "page"
+  },
+  {
+   "quote": "Indices of moderated mediation were positive and significant for both moderators: GenAI familiarity on the a-paths",
+   "page": 13,
+   "estimand_id": "e24",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o2_fpi",
+   "subgroup": "Low AI Familiarity and High Category Risk",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Study 2: Managerial decision tasks, GenAI decision aids versus Control (Standard dashboards) on Financial Performance Index (FPI), for Low AI Familiarity and High Category Risk.",
+   "check": "page"
+  },
+  {
+   "quote": "Category risk on the b-paths (Satisfaction = 0.037, 95 % CI [0.014, 0.067]; Trust = 0.032, 95 % CI [0.012, 0.060]).",
+   "page": 13,
+   "estimand_id": "e25",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o2_fpi",
+   "subgroup": "High AI Familiarity and Low Category Risk",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Study 2: Managerial decision tasks, GenAI decision aids versus Control (Standard dashboards) on Financial Performance Index (FPI), for High AI Familiarity and Low Category Risk.",
+   "check": "page"
+  },
+  {
+   "quote": "At high GenAI familiarity ( + 1 SD) and high category risk ( + 1 SD), the indirect via satisfaction was 0.189 (95 % CI [0.130, 0.254]) and via trust was 0.179",
+   "page": 13,
+   "estimand_id": "e26",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "o2_fpi",
+   "subgroup": "High AI Familiarity and High Category Risk",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Study 2: Managerial decision tasks, GenAI decision aids versus Control (Standard dashboards) on Financial Performance Index (FPI), for High AI Familiarity and High Category Risk.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "Fig. 2. Conditional effects of GenAI on mediators at low ( - 1 SD) vs. high ( + 1 SD) AI familiarity.",
+   "page": 13,
+   "label": "Low AI Familiarity",
+   "task_ids": [
+    "t1",
+    "t2"
+   ],
+   "definition": "Participants with self-reported AI familiarity 1 standard deviation below the mean",
+   "ordered_by": "AI Familiarity",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "at high AI familiarity, one standard deviation above the mean, the indirect effect of GenAI on financial performance via satisfaction is 0.151",
+   "page": 13,
+   "label": "High AI Familiarity",
+   "task_ids": [
+    "t1",
+    "t2"
+   ],
+   "definition": "Participants with self-reported AI familiarity 1 standard deviation above the mean",
+   "ordered_by": "AI Familiarity",
+   "position": "high",
+   "check": "near_page"
+  },
+  {
+   "quote": "AI × Familiarity → Satisfaction (a-path moderation)",
+   "page": 9,
+   "label": "High vs Low AI Familiarity",
+   "task_ids": [
+    "t1",
+    "t2"
+   ],
+   "definition": "Difference in AI effect between high and low AI familiarity",
+   "ordered_by": "AI Familiarity",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "At low familiarity ( - 1 SD) and low risk ( - 1 SD), the corresponding indirects were 0.041",
+   "page": 10,
+   "label": "Low AI Familiarity and Low Category Risk",
+   "task_ids": [
+    "t1",
+    "t2"
+   ],
+   "definition": "Participants 1 SD below the mean on both AI familiarity and category risk",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table 1. Panel E1. Conditional indirect effects by AI Familiarity and Category Risk",
+   "page": 9,
+   "label": "Low AI Familiarity and High Category Risk",
+   "task_ids": [
+    "t1",
+    "t2"
+   ],
+   "definition": "Participants 1 SD below mean on AI familiarity and 1 SD above mean on category risk",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table 2. Panel E1. Conditional indirect effects by AI Familiarity and Category Risk",
+   "page": 12,
+   "label": "High AI Familiarity and Low Category Risk",
+   "task_ids": [
+    "t1",
+    "t2"
+   ],
+   "definition": "Participants 1 SD above mean on AI familiarity and 1 SD below mean on category risk",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "At high GenAI familiarity ( + 1 SD) and high category risk ( + 1 SD), the indirect via satisfaction was 0.151",
+   "page": 10,
+   "label": "High AI Familiarity and High Category Risk",
+   "task_ids": [
+    "t1",
+    "t2"
+   ],
+   "definition": "Participants 1 SD above the mean on both AI familiarity and category risk",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

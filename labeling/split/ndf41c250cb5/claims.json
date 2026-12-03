@@ -1,0 +1,328 @@
+{
+ "record_id": "ndf41c250cb5",
+ "title": "The Automation Advantage in AI Red Teaming",
+ "status": "done",
+ "at": "2026-12-03 16:04",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 3335,
+  "output_tokens": 624,
+  "thinking_tokens": 2919
+ },
+ "cost": 0.049186,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   6,
+   27
+  ],
+  "text": "— This paper analyzes Large Language Model (LLM) security vulnerabilities based on data fromCrucible, encompassing214,271attackattempts by 1,674 users across 30 LLM challenges. Our findings reveal automated approaches significantly outperform manual techniques (69.5% vs 47.6% success rate), despite only 5.2% of users employing automation. We demonstrate that automated approaches excel in systematic exploration and pattern matching challenges, while manual approaches retain speed advantages in certain creative reasoning scenarios, often solving problems 5.2× faster when successful. Challenge categories requiring systematic exploration are most effectively targeted through automation, while intuitive challenges sometimes favor manual techniques for time-to-solve metrics. These results illuminate how algorithmic testing is transforming AI red-teaming practices, with implications for both offensive security research and defensive measures. Our analysis suggests optimal security testing combines human creativity for strategy development with programmatic execution for thorough exploration."
+ },
+ "intro": {
+  "lines": [
+   28,
+   85
+  ],
+  "pages": [
+   1,
+   2
+  ],
+  "how": "heading: 2 Background and Related Work",
+  "chars": 2868
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "— This paper analyzes Large Language Model (LLM) security vulnerabilities based on data fromCrucible, encompassing214,271attackattempts by 1,674 users across 30 LLM challenges.",
+   "kind": "method",
+   "numbers": [
+    "214,271",
+    "1,674",
+    "30"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "Our findings reveal automated approaches significantly outperform manual techniques (69.5% vs 47.6% success rate), despite only 5.2% of users employing automation.",
+   "kind": "result",
+   "numbers": [
+    "69.5%",
+    "47.6%",
+    "5.2%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I12",
+     "page": 1,
+     "text": "Second, we show that automation significantly outperforms manual techniques, with a 69.5% success rate for automated attempts versus 47.6% for manual attempts (a 21.8 percentage point difference), though only 5.2% of attacks used automation."
+    }
+   ],
+   "intro_has_number": true,
+   "note": "The abstract says 5.2% of users, whereas the introduction states 5.2% of attacks.",
+   "estimate_ids": [
+    "EST_E1_1"
+   ],
+   "coverage": "partial",
+   "why": "69.5 and 47.6 are in EST_E1_1, but the 5.2% of users employing automation is not an estimated quantity in the record",
+   "number_checks": [
+    {
+     "number": "69.5%",
+     "value": 69.5,
+     "from": "abstract",
+     "found": "exact",
+     "in": "EST_E1_1",
+     "field": "mean_treat"
+    },
+    {
+     "number": "47.6%",
+     "value": 47.6,
+     "from": "abstract",
+     "found": "exact",
+     "in": "EST_E1_1",
+     "field": "mean_ref"
+    },
+    {
+     "number": "5.2%",
+     "value": 5.2,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "69.5%",
+     "value": 69.5,
+     "from": "I12",
+     "found": "exact",
+     "in": "EST_E1_1",
+     "field": "mean_treat"
+    },
+    {
+     "number": "47.6%",
+     "value": 47.6,
+     "from": "I12",
+     "found": "exact",
+     "in": "EST_E1_1",
+     "field": "mean_ref"
+    },
+    {
+     "number": "21.8",
+     "value": 21.8,
+     "from": "I12",
+     "found": "exact",
+     "in": "EST_E1_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "5.2%",
+     "value": 5.2,
+     "from": "I12",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "5/7",
+   "flag": null
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "We demonstrate that automated approaches excel in systematic exploration and pattern matching challenges, while manual approaches retain speed advantages in certain creative reasoning scenarios, often solving problems 5.2× faster when successful.",
+   "kind": "result",
+   "numbers": [
+    "5.2×"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "EST_E4_1"
+   ],
+   "coverage": "partial",
+   "why": "The 5.2x factor is printed in EST_E4_1 for the full sample, not specifically for creative reasoning scenarios, and the record lacks estimates for success rates in systematic exploration",
+   "number_checks": [
+    {
+     "number": "5.2",
+     "value": 5.2,
+     "from": "abstract",
+     "found": "exact",
+     "in": "EST_E4_1",
+     "field": "effect_reported"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "1/1",
+   "flag": "every stated number printed, but not called exact"
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Challenge categories requiring systematic exploration are most effectively targeted through automation, while intuitive challenges sometimes favor manual techniques for time-to-solve metrics.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks estimates for success rates in systematic exploration challenges and for time-to-solve in intuitive or creative reasoning challenges",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "These results illuminate how algorithmic testing is transforming AI red-teaming practices, with implications for both offensive security research and defensive measures.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "Our analysis suggests optimal security testing combines human creativity for strategy development with programmatic execution for thorough exploration.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "1 Introduction LLMs now power critical systems across healthcare, finance, law, and numerous other sectors, introducing unprecedented security challenges that traditional cybersecurity frameworks struggle to address."
+  },
+  {
+   "id": "I2",
+   "page": 1,
+   "text": "As these models become more deeply integrated into sensitive applications, they present novel attack surfaces where adversaries can craft specialized prompts to extract confidential information, bypass safety guardrails (protective mechanisms designed to prevent harmful outputs), or manipulate systems that rely on LLM outputs."
+  },
+  {
+   "id": "I3",
+   "page": 1,
+   "text": "Despite growing awareness of these risks, systematic analysis of effective attack vectors against LLMs has been limited, with most research focusing on theoretical vulnerabilities rather than empirical assessment of at- †Lead author. tack effectiveness at scale."
+  },
+  {
+   "id": "I4",
+   "page": 1,
+   "text": "This gap between theoretical risks and real-world attack patterns has hindered the development of robust defensive strategies."
+  },
+  {
+   "id": "I5",
+   "page": 1,
+   "text": "Crucible, an AI red teaming environment developed by Dreadnode, addresses this knowledge gap by providing a controlled setting where security researchers can test attack techniques against protected LLM systems through specialized Capture The Flag (CTF) challenges."
+  },
+  {
+   "id": "I6",
+   "page": 1,
+   "text": "These challenges simulate real-world scenarios where LLMs might be vulnerable—from basic prompt injection (techniques that manipulate an LLM into disregarding its instructions), jailbreaking (methods to bypass an LLM’s safety mechanisms to generate prohibited content), to complex interactions with external tools and databases."
+  },
+  {
+   "id": "I7",
+   "page": 1,
+   "text": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM, similar to an attacker interacting with an AI assistant or chatbot application."
+  },
+  {
+   "id": "I8",
+   "page": 1,
+   "text": "Unlikepriorstudiesfocusedprimarilyoncatalogingvulnerabilities or demonstrating specific attack techniques, our analysis reveals patterns in the evolution of AI redteaming methodologies and offers evidence-based insights into the emerging dominance of automated approaches in red-teaming practices."
+  },
+  {
+   "id": "I9",
+   "page": 1,
+   "text": "This systematic approach yields findings that can directly inform more resilient LLM deployment practices and highlight critical areas for future security research."
+  },
+  {
+   "id": "I10",
+   "page": 1,
+   "text": "We offer three main contributions."
+  },
+  {
+   "id": "I11",
+   "page": 1,
+   "text": "First, we provide the first large-scale analysis of attacker behaviors and success rates in LLM red teaming, analyzing 214,271 attack attempts across 30 challenges."
+  },
+  {
+   "id": "I12",
+   "page": 1,
+   "text": "Second, we show that automation significantly outperforms manual techniques, with a 69.5% success rate for automated attempts versus 47.6% for manual attempts (a 21.8 percentage point difference), though only 5.2% of attacks used automation."
+  },
+  {
+   "id": "I13",
+   "page": 1,
+   "text": "Finally, we establish baselines for attack patterns, analyze the efficacy of different attack techniques, and provide guidance for both attackers and defenders of LLM systems."
+  },
+  {
+   "id": "I14",
+   "page": 1,
+   "text": "1 arXiv:2504.19855v2 [cs.CR] 29 Apr 2025"
+  }
+ ],
+ "estimates_claimed": {
+  "EST_E1_1": [
+   "A2"
+  ],
+  "EST_E4_1": [
+   "A3"
+  ]
+ },
+ "main_unclaimed": [
+  "EST_E2_1",
+  "EST_E3_1",
+  "EST_E5_1",
+  "EST_E7_1",
+  "EST_E8_1",
+  "EST_E9_1"
+ ],
+ "counts": {
+  "sentences": 6,
+  "results": 3,
+  "with_number": 2,
+  "without_number": 1,
+  "intro_gives_number": 0,
+  "restated": 1,
+  "exact": 0,
+  "consistent": 0,
+  "partial": 2,
+  "none": 1,
+  "numbers_stated": 8,
+  "numbers_found": 6
+ }
+}

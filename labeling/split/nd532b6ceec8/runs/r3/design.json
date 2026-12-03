@@ -1,0 +1,606 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "For developer-level outcomes, we estimate the effects with a matrix-completion counterfactual estimator, well suited to sparse and heterogeneous activity panels.",
+   "page": 4,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "observational",
+   "quote": "Because developers who begin using AI coding agents may differ systematically from those who do not, we employ rolling-entry matching: each treated developer is paired, at the month before first observed use, with a control developer",
+   "page": 4,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "matching",
+   "quote": "we employ rolling-entry matching: each treated developer is paired, at the month before first observed use, with a control developer drawn from the same calendar period and matched on pre-treatment activity",
+   "page": 4,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "across_person",
+   "quote": "each treated developer is paired, at the month before first observed use, with a control developer drawn from the same calendar period and matched on pre-treatment activity",
+   "page": 4,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "For developer-level outcomes, we estimate the effects with a matrix-completion counterfactual estimator, well suited to sparse and heterogeneous activity panels.",
+   "page": 4,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_platform_data"
+   ],
+   "quote": "We study this question on GitHub, the leading platform for open-source software development, with more than 180 million developers and 630 million repositories",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2025,
+   "quote": "yielding 61,056 treated and 61,056 control developers observed monthly from January 2025 through March 2026.",
+   "page": 4,
+   "_check": "page"
+  },
+  "period_start_month": 1,
+  "period_end_year": {
+   "value": 2026,
+   "quote": "yielding 61,056 treated and 61,056 control developers observed monthly from January 2025 through March 2026.",
+   "page": 4,
+   "_check": "page"
+  },
+  "period_end_month": 3,
+  "sample_size": {
+   "value": 122112,
+   "quote": "yielding 61,056 treated and 61,056 control developers observed monthly from January 2025 through March 2026.",
+   "page": 4,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 0
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 0
+  },
+  "focus_topic": {
+   "value": "other",
+   "quote": "Answering these questions shifts the study of generative AI in software development from the intensive margin, i.e., how quickly assigned tasks are completed, to the extensive margin: who produces software, whether they explore or exploit, and whether the resulting work persists securely over time.",
+   "page": 3,
+   "proposed": "exploration and security",
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 0,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "Answering these questions shifts the study of generative AI in software development from the intensive margin, i.e., how quickly assigned tasks are completed, to the extensive margin: who produces software, whether they explore or exploit, and whether the resulting work persists securely over time.",
+   "page": 3,
+   "_check": "page"
+  },
+  "study_notes": "Observational study on GitHub using matched rolling entry to assess the impact of Claude Code usage.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Clear descriptions of data source, setting, sampling design, and estimation approach are provided."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Developer GitHub activity",
+   "task_label": {
+    "value": "programming",
+    "quote": "Developers on GitHub engage in a range of observable activities, including pushing code, opening pull requests, creating issues, commenting on discussions, creating repositories, and forking existing projects.",
+    "page": 15,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "Developers on GitHub engage in a range of observable activities, including pushing code, opening pull requests, creating issues, commenting on discussions, creating repositories, and forking existing projects.",
+    "page": 15,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "In OSS, original-repository work is closer to exploration because the developer initiates a project space, chooses its direction, and turns an idea into a public artifact.",
+    "page": 11,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "We study this question on GitHub, the leading platform for open-source software development, with more than 180 million developers and 630 million repositories",
+    "page": 3,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Requires programming knowledge, understanding of GitHub workflows (commits, pushes, pull requests), and software engineering practices to create repositories and contribute to open-source software.",
+    "quote": "Developers on GitHub engage in a range of observable activities, including pushing code, opening pull requests, creating issues, commenting on discussions, creating repositories, and forking existing projects.",
+    "page": 15,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Exploratory open-ended creation; the developer must define the project goals, create the code, and manage the repository independently without a prescribed route.",
+    "quote": "In OSS, original-repository work is closer to exploration because the developer initiates a project space, chooses its direction, and turns an idea into a public artifact.",
+    "page": 11,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Work involves complex interdependent code files within repositories, integrating with existing systems or building from scratch.",
+    "quote": "A developer must turn an intention into files that work together, run the relevant tooling, and place the result in a repository that others can inspect",
+    "page": 2,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Requires a computing environment, internet access, an IDE, a GitHub account, and potentially various software dependencies.",
+    "quote": "We study this question on GitHub, the leading platform for open-source software development, with more than 180 million developers and 630 million repositories",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_notes": "Measures include overall repository initiation, push activity, and separate analysis of exploration (original repositories) versus exploitation (forks).",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Matched Control",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "each treated developer is paired, at the month before first observed use, with a control developer drawn from the same calendar period and matched on pre-treatment activity",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Matched never-treated GitHub developers",
+      "quote": "each treated developer is paired, at the month before first observed use, with a control developer drawn from the same calendar period and matched on pre-treatment activity",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "We study this question on GitHub, the leading platform for open-source software development",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "Developers on GitHub engage in a range of observable activities, including pushing code, opening pull requests, creating issues",
+      "page": 15,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "The final matched monthly activity panel contains 61,056 treated developers and 61,056 matched control developers.",
+      "page": 19,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We study this question on GitHub, the leading platform for open-source software development",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 61056,
+      "quote": "yielding 61,056 treated and 61,056 control developers observed monthly from January 2025 through March 2026.",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Matched control developers drawn from the same calendar period, acting as the untreated counterfactual.",
+      "quote": "each treated developer is paired, at the month before first observed use, with a control developer drawn from the same calendar period and matched on pre-treatment activity",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Matched control pool is explicitly detailed in the text."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Claude Code",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Treated GitHub developers with observed Claude Code commit-message markers.",
+      "quote": "We identify developers’ Claude Code use through commit-message markers on GitHub.",
+      "page": 16,
+      "_check": "near_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "We study this question on GitHub, the leading platform for open-source software development",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "Developers on GitHub engage in a range of observable activities, including pushing code, opening pull requests, creating issues",
+      "page": 15,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "The final matched monthly activity panel contains 61,056 treated developers and 61,056 matched control developers.",
+      "page": 19,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We study this question on GitHub, the leading platform for open-source software development",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 61056,
+      "quote": "yielding 61,056 treated and 61,056 control developers observed monthly from January 2025 through March 2026.",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Claude Code, an AI coding agent that accepts goal-level instructions and executes tasks end to end.",
+      "quote": "We focus on the quasi-experimental setting of Claude Code, an agentic coding tool released by Anthropic in early 2025.",
+      "page": 15
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Claude Code",
+      "quote": "We focus on the quasi-experimental setting of Claude Code, an agentic coding tool released by Anthropic in early 2025.",
+      "page": 15,
+      "_check": "near_page"
+     },
+     "ai_role": {
+      "value": "ai_acts_human_oversees",
+      "quote": "an AI coding agent accepts a goal-level instruction and executes the task end to end: it inspects a repository, plans and writes changes across files, runs and debugs them, and iterates under human oversight",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "We identify agentic coding from the co-author trailer that Claude Code writes into the commit messages it generates—an observed marker of agent use rather than an inferred or self-reported one.",
+      "page": 4,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": true,
+      "quote": "an AI coding agent accepts a goal-level instruction and executes the task end to end: it inspects a repository, plans and writes changes across files, runs and debugs them, and iterates under human oversight",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "We identify agentic coding from the co-author trailer that Claude Code writes into the commit messages it generates—an observed marker of agent use rather than an inferred or self-reported one.",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment arm definition relies on explicit commit markers observed by the researchers."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task nature and measures are well defined as typical GitHub coding activities."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Software development entails clear interdependence and resources constraints explicitly covered in text."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "Repository Security",
+   "task_label": {
+    "value": "programming",
+    "quote": "We measure repository security performance for repositories created by developers. We use the OpenSSF Scorecard framework",
+    "page": 17,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "We measure repository security performance for repositories created by developers. We use the OpenSSF Scorecard framework",
+    "page": 17,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "In OSS, original-repository work is closer to exploration because the developer initiates a project space, chooses its direction, and turns an idea into a public artifact.",
+    "page": 11,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "We study this question on GitHub, the leading platform for open-source software development",
+    "page": 3,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Requires programming knowledge, understanding of GitHub workflows, dependency management, and software security practices.",
+    "quote": "We measure repository security performance for repositories created by developers. We use the OpenSSF Scorecard framework",
+    "page": 17,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Developers must set up repositories and maintain dependencies independently over time without a fully dictated approach.",
+    "quote": "In OSS, original-repository work is closer to exploration because the developer initiates a project space, chooses its direction, and turns an idea into a public artifact.",
+    "page": 11,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Work involves complex interdependent code files and external software dependencies that require ongoing updates to maintain a secure state.",
+    "quote": "a repository’s freedom from known open vulnerabilities in its code and dependencies, which only ongoing maintenance sustains",
+    "page": 18,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Requires a computing environment, internet access, GitHub account, and tools for vulnerability scanning and dependency updates.",
+    "quote": "We measure repository security performance for repositories created by developers. We use the OpenSSF Scorecard framework",
+    "page": 17,
+    "_check": "page"
+   },
+   "task_notes": "Evaluated on OpenSSF Scorecard metrics: security policy, SAST check, and vulnerabilities check for the repositories created by the developers.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Matched Control",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "The security sample includes repositories created by matched developers before and after treatment onset, as well as repositories created by matched control developers.",
+      "page": 21,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Matched never-treated GitHub developers",
+      "quote": "The security sample includes repositories created by matched developers before and after treatment onset, as well as repositories created by matched control developers.",
+      "page": 21,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "The security sample includes repositories created by matched developers before and after treatment onset, as well as repositories created by matched control developers.",
+      "page": 21,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "The security sample includes repositories created by matched developers before and after treatment onset, as well as repositories created by matched control developers.",
+      "page": 21,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "The security sample includes repositories created by matched developers before and after treatment onset, as well as repositories created by matched control developers.",
+      "page": 21,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We study this question on GitHub, the leading platform for open-source software development",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 61056,
+      "quote": "yielding 61,056 treated and 61,056 control developers observed monthly from January 2025 through March 2026.",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Repositories created by matched control developers drawn from the same calendar period.",
+      "quote": "The security sample includes repositories created by matched developers before and after treatment onset, as well as repositories created by matched control developers.",
+      "page": 21
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Sample relies on the same matching pool as T1."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Claude Code",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Treated GitHub developers with observed Claude Code commit-message markers.",
+      "quote": "We identify developers’ Claude Code use through commit-message markers on GitHub.",
+      "page": 16,
+      "_check": "near_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "The security sample includes repositories created by matched developers before and after treatment onset, as well as repositories created by matched control developers.",
+      "page": 21,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "The security sample includes repositories created by matched developers before and after treatment onset, as well as repositories created by matched control developers.",
+      "page": 21,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "The security sample includes repositories created by matched developers before and after treatment onset, as well as repositories created by matched control developers.",
+      "page": 21,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We study this question on GitHub, the leading platform for open-source software development",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 61056,
+      "quote": "yielding 61,056 treated and 61,056 control developers observed monthly from January 2025 through March 2026.",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Repositories created by developers using Claude Code, an AI coding agent.",
+      "quote": "We focus on the quasi-experimental setting of Claude Code, an agentic coding tool released by Anthropic in early 2025.",
+      "page": 15
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Claude Code",
+      "quote": "We focus on the quasi-experimental setting of Claude Code, an agentic coding tool released by Anthropic in early 2025.",
+      "page": 15,
+      "_check": "near_page"
+     },
+     "ai_role": {
+      "value": "ai_acts_human_oversees",
+      "quote": "an AI coding agent accepts a goal-level instruction and executes the task end to end: it inspects a repository, plans and writes changes across files, runs and debugs them, and iterates under human oversight",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "We identify agentic coding from the co-author trailer that Claude Code writes into the commit messages it generates—an observed marker of agent use rather than an inferred or self-reported one.",
+      "page": 4,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": true,
+      "quote": "an AI coding agent accepts a goal-level instruction and executes the task end to end: it inspects a repository, plans and writes changes across files, runs and debugs them, and iterates under human oversight",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "We identify agentic coding from the co-author trailer that Claude Code writes into the commit messages it generates—an observed marker of agent use rather than an inferred or self-reported one.",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Based on explicitly detailed repository evaluation samples matching the activity pool."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Scores clearly mapped out using the OpenSSF scorecard metrics."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Maintaining project security represents ongoing software engineering challenges adequately covered."
+    }
+   }
+  }
+ ]
+}

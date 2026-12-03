@@ -1,0 +1,774 @@
+{
+ "tasks": [
+  {
+   "quote": "The chatbot was tested with 5,000 real-time user queries.",
+   "page": 4,
+   "task_id": "T1",
+   "name": "Performance Comparison of ML Algorithms",
+   "description": "Evaluation of different machine learning algorithms (Naive Bayes, SVM, LSTM, BERT) on a dataset of real-time user queries to measure their performance.",
+   "sample": "5,000 real-time user queries",
+   "check": "page"
+  },
+  {
+   "quote": "A survey involving 300 citizens was conducted. Table 5: Citizen Satisfaction Survey",
+   "page": 4,
+   "task_id": "T2",
+   "name": "Citizen Satisfaction Survey",
+   "description": "Citizens who interacted with the SARTHI chatbot were surveyed to rate their satisfaction across multiple parameters.",
+   "sample": "300 citizens",
+   "check": "page"
+  },
+  {
+   "quote": "Government officers reported a substantial reduction in repetitive query handling.",
+   "page": 4,
+   "task_id": "T3",
+   "name": "Administrative Efficiency Improvement",
+   "description": "Evaluation of the administrative workload and operational efficiency before and after the deployment of the SARTHI chatbot.",
+   "sample": "Government administrative processes and officers",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "The following algorithms were implemented: • Naive Bayes • Support Vector Machine (SVM) • Long Short-Term Memory (LSTM) • Bidirectional Encoder Representations from Transformers (BERT)",
+   "page": 3,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Naive Bayes",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Naive Bayes algorithm",
+   "sample": "5,000 real-time user queries",
+   "n": 5000,
+   "n_quote": "The chatbot was tested with 5,000 real-time user queries.",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The following algorithms were implemented: • Naive Bayes • Support Vector Machine (SVM) • Long Short-Term Memory (LSTM) • Bidirectional Encoder Representations from Transformers (BERT)",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "SVM",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Support Vector Machine (SVM) algorithm",
+   "sample": "5,000 real-time user queries",
+   "n": 5000,
+   "n_quote": "The chatbot was tested with 5,000 real-time user queries.",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The following algorithms were implemented: • Naive Bayes • Support Vector Machine (SVM) • Long Short-Term Memory (LSTM) • Bidirectional Encoder Representations from Transformers (BERT)",
+   "page": 3,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "LSTM",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Long Short-Term Memory (LSTM) algorithm",
+   "sample": "5,000 real-time user queries",
+   "n": 5000,
+   "n_quote": "The chatbot was tested with 5,000 real-time user queries.",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The BERT -based model achieved the highest performance due to contextual understanding and semantic processing capabilities.",
+   "page": 4,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "BERT",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Bidirectional Encoder Representations from Transformers (BERT) algorithm",
+   "sample": "5,000 real-time user queries",
+   "n": 5000,
+   "n_quote": "The chatbot was tested with 5,000 real-time user queries.",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Table 5: Citizen Satisfaction Survey Parameter Satisfaction (%) Ease of Use 92",
+   "page": 4,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "No comparison",
+   "is_reference": true,
+   "control_type": "none",
+   "treatment": "No comparison condition",
+   "sample": "Not applicable",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "A survey involving 300 citizens was conducted. Table 5: Citizen Satisfaction Survey",
+   "page": 4,
+   "arm_id": "T4",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "SARTHI Chatbot",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Interacted with the SARTHI chatbot",
+   "sample": "300 citizens",
+   "n": 300,
+   "n_quote": "A survey involving 300 citizens was conducted.",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Table 6: Administrative Efficiency Improvement Parameter Before SARTHI After SARTHI",
+   "page": 4,
+   "arm_id": "C3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Before SARTHI",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Administrative processes before the deployment of SARTHI",
+   "sample": "Government administrative processes",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The deployment of SARTHI reduced administrative workload by approximately 61%.",
+   "page": 4,
+   "arm_id": "T5",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "After SARTHI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Administrative processes with the assistance of the SARTHI chatbot",
+   "sample": "Government administrative processes",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Table 4: Performance Comparison of ML Algorithms Algorithm Accuracy (%) Precision (%) Recall (%) F1-Score (%)",
+   "page": 4,
+   "outcome_id": "O1_T1",
+   "measure": "Accuracy",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Automated evaluation against true labels in the dataset",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Performance Comparison of ML Algorithms Algorithm Accuracy (%) Precision (%) Recall (%) F1-Score (%)",
+   "page": 4,
+   "outcome_id": "O2_T1",
+   "measure": "Precision",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Automated evaluation against true labels in the dataset",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "precision",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Performance Comparison of ML Algorithms Algorithm Accuracy (%) Precision (%) Recall (%) F1-Score (%)",
+   "page": 4,
+   "outcome_id": "O3_T1",
+   "measure": "Recall",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Automated evaluation against true labels in the dataset",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "recall",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Performance Comparison of ML Algorithms Algorithm Accuracy (%) Precision (%) Recall (%) F1-Score (%)",
+   "page": 4,
+   "outcome_id": "O4_T1",
+   "measure": "F1-Score",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Automated evaluation against true labels in the dataset",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "f1-score",
+   "check": "page"
+  },
+  {
+   "quote": "Table 5: Citizen Satisfaction Survey Parameter Satisfaction (%) Ease of Use 92",
+   "page": 4,
+   "outcome_id": "O1_T2",
+   "measure": "Ease of Use",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Self-reported through a survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "recipient",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table 5: Citizen Satisfaction Survey Parameter Satisfaction (%) Response Speed 95",
+   "page": 4,
+   "outcome_id": "O2_T2",
+   "measure": "Response Speed",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Self-reported through a survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "recipient",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "Table 5: Citizen Satisfaction Survey Parameter Satisfaction (%) Information Accuracy 91",
+   "page": 4,
+   "outcome_id": "O3_T2",
+   "measure": "Information Accuracy",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Self-reported through a survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "recipient",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "table_cells"
+  },
+  {
+   "quote": "Table 5: Citizen Satisfaction Survey Parameter Satisfaction (%) Ease of Use 92 Response",
+   "page": 4,
+   "outcome_id": "O4_T2",
+   "measure": "Accessibility",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Self-reported through a survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "recipient",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "model_quote": "Table 5: Citizen Satisfaction Survey Parameter Satisfaction (%) Accessibility 89",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 5: Citizen Satisfaction Survey Parameter Satisfaction (%) Overall Satisfaction 93",
+   "page": 4,
+   "outcome_id": "O5_T2",
+   "measure": "Overall Satisfaction",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Self-reported through a survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "recipient",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "table_cells"
+  },
+  {
+   "quote": "Table 6: Administrative Efficiency Improvement Parameter Before SARTHI After SARTHI Average Response Time",
+   "page": 4,
+   "outcome_id": "O1_T3",
+   "measure": "Average Response Time",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "System logs and administrative reporting",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table 6: Administrative Efficiency Improvement Parameter Before SARTHI After SARTHI Average Response",
+   "page": 4,
+   "outcome_id": "O2_T3",
+   "measure": "Daily Manual Queries",
+   "unit": "queries",
+   "direction": "down",
+   "how_measured": "System logs and administrative reporting",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "model_quote": "Table 6: Administrative Efficiency Improvement Parameter Before SARTHI After SARTHI Daily Manual Queries",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 6: Administrative Efficiency Improvement Parameter Before SARTHI After SARTHI Average Response Time",
+   "page": 4,
+   "outcome_id": "O3_T3",
+   "measure": "Citizen Waiting Time",
+   "unit": "ordinal (High/Low)",
+   "direction": "down",
+   "how_measured": "System logs and administrative reporting",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "recipient",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "model_quote": "Table 6: Administrative Efficiency Improvement Parameter Before SARTHI After SARTHI Citizen Waiting Time",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 6: Administrative Efficiency Improvement Parameter Before SARTHI After SARTHI Average Response Time 18 minutes",
+   "page": 4,
+   "outcome_id": "O4_T3",
+   "measure": "Operational Efficiency",
+   "unit": "ordinal (Moderate/High)",
+   "direction": "up",
+   "how_measured": "System logs and administrative reporting",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": "operational_efficiency",
+   "measure_kind_proposed": "efficiency_level",
+   "model_quote": "Table 6: Administrative Efficiency Improvement Parameter Before SARTHI After SARTHI Operational Efficiency",
+   "check": "snapped"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 4: Performance Comparison of ML Algorithms Algorithm Accuracy (%) Precision (%) Recall (%) F1-Score (%)",
+   "page": 4,
+   "estimand_id": "E1_T1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_T1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Performance Comparison of ML Algorithms, SVM versus Naive Bayes on Accuracy.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Performance Comparison of ML Algorithms Algorithm Accuracy (%) Precision (%) Recall (%) F1-Score (%)",
+   "page": 4,
+   "estimand_id": "E2_T1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2_T1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Performance Comparison of ML Algorithms, SVM versus Naive Bayes on Precision.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Performance Comparison of ML Algorithms Algorithm Accuracy (%) Precision (%) Recall (%) F1-Score (%)",
+   "page": 4,
+   "estimand_id": "E3_T1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3_T1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Performance Comparison of ML Algorithms, SVM versus Naive Bayes on Recall.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Performance Comparison of ML Algorithms Algorithm Accuracy (%) Precision (%) Recall (%) F1-Score (%)",
+   "page": 4,
+   "estimand_id": "E4_T1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4_T1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Performance Comparison of ML Algorithms, SVM versus Naive Bayes on F1-Score.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Performance Comparison of ML Algorithms Algorithm Accuracy (%) Precision (%) Recall (%) F1-Score (%)",
+   "page": 4,
+   "estimand_id": "E5_T1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_T1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Performance Comparison of ML Algorithms, LSTM versus Naive Bayes on Accuracy.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Performance Comparison of ML Algorithms Algorithm Accuracy (%) Precision (%) Recall (%) F1-Score (%)",
+   "page": 4,
+   "estimand_id": "E6_T1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2_T1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Performance Comparison of ML Algorithms, LSTM versus Naive Bayes on Precision.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Performance Comparison of ML Algorithms Algorithm Accuracy (%) Precision (%) Recall (%) F1-Score (%)",
+   "page": 4,
+   "estimand_id": "E7_T1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3_T1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Performance Comparison of ML Algorithms, LSTM versus Naive Bayes on Recall.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Performance Comparison of ML Algorithms Algorithm Accuracy (%) Precision (%) Recall (%) F1-Score (%)",
+   "page": 4,
+   "estimand_id": "E8_T1",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O4_T1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Performance Comparison of ML Algorithms, LSTM versus Naive Bayes on F1-Score.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Performance Comparison of ML Algorithms Algorithm Accuracy (%) Precision (%) Recall (%) F1-Score (%)",
+   "page": 4,
+   "estimand_id": "E9_T1",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_T1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Performance Comparison of ML Algorithms, BERT versus Naive Bayes on Accuracy.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Performance Comparison of ML Algorithms Algorithm Accuracy (%) Precision (%) Recall (%) F1-Score (%)",
+   "page": 4,
+   "estimand_id": "E10_T1",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O2_T1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Performance Comparison of ML Algorithms, BERT versus Naive Bayes on Precision.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Performance Comparison of ML Algorithms Algorithm Accuracy (%) Precision (%) Recall (%) F1-Score (%)",
+   "page": 4,
+   "estimand_id": "E11_T1",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O3_T1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Performance Comparison of ML Algorithms, BERT versus Naive Bayes on Recall.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Performance Comparison of ML Algorithms Algorithm Accuracy (%) Precision (%) Recall (%) F1-Score (%)",
+   "page": 4,
+   "estimand_id": "E12_T1",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O4_T1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Performance Comparison of ML Algorithms, BERT versus Naive Bayes on F1-Score.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 5: Citizen Satisfaction Survey Parameter Satisfaction (%) Ease of Use 92",
+   "page": 4,
+   "estimand_id": "E1_T2",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_T2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "single_arm_descriptive",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Citizen Satisfaction Survey, SARTHI Chatbot versus No comparison on Ease of Use.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 5: Citizen Satisfaction Survey Parameter Satisfaction (%) Response Speed 95",
+   "page": 4,
+   "estimand_id": "E2_T2",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2_T2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "single_arm_descriptive",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Citizen Satisfaction Survey, SARTHI Chatbot versus No comparison on Response Speed.",
+   "check": "near_page"
+  },
+  {
+   "quote": "Table 5: Citizen Satisfaction Survey Parameter Satisfaction (%) Information Accuracy 91",
+   "page": 4,
+   "estimand_id": "E3_T2",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3_T2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "single_arm_descriptive",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Citizen Satisfaction Survey, SARTHI Chatbot versus No comparison on Information Accuracy.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Table 5: Citizen Satisfaction Survey Parameter Satisfaction (%) Ease of Use 92 Response",
+   "page": 4,
+   "estimand_id": "E4_T2",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4_T2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "single_arm_descriptive",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Citizen Satisfaction Survey, SARTHI Chatbot versus No comparison on Accessibility.",
+   "model_quote": "Table 5: Citizen Satisfaction Survey Parameter Satisfaction (%) Accessibility 89",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 5: Citizen Satisfaction Survey Parameter Satisfaction (%) Overall Satisfaction 93",
+   "page": 4,
+   "estimand_id": "E5_T2",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5_T2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "single_arm_descriptive",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Citizen Satisfaction Survey, SARTHI Chatbot versus No comparison on Overall Satisfaction.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Table 6: Administrative Efficiency Improvement Parameter Before SARTHI After SARTHI Average Response Time",
+   "page": 4,
+   "estimand_id": "E1_T3",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "O1_T3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Administrative Efficiency Improvement, After SARTHI versus Before SARTHI on Average Response Time.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 6: Administrative Efficiency Improvement Parameter Before SARTHI After SARTHI Average Response",
+   "page": 4,
+   "estimand_id": "E2_T3",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2_T3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Administrative Efficiency Improvement, After SARTHI versus Before SARTHI on Daily Manual Queries.",
+   "model_quote": "Table 6: Administrative Efficiency Improvement Parameter Before SARTHI After SARTHI Daily Manual Queries",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 6: Administrative Efficiency Improvement Parameter Before SARTHI After SARTHI Average Response Time",
+   "page": 4,
+   "estimand_id": "E3_T3",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_T3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Administrative Efficiency Improvement, After SARTHI versus Before SARTHI on Citizen Waiting Time.",
+   "model_quote": "Table 6: Administrative Efficiency Improvement Parameter Before SARTHI After SARTHI Citizen Waiting Time",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 6: Administrative Efficiency Improvement Parameter Before SARTHI After SARTHI Average Response Time 18 minutes",
+   "page": 4,
+   "estimand_id": "E4_T3",
+   "task_id": "T3",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "O4_T3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Administrative Efficiency Improvement, After SARTHI versus Before SARTHI on Operational Efficiency.",
+   "model_quote": "Table 6: Administrative Efficiency Improvement Parameter Before SARTHI After SARTHI Operational Efficiency",
+   "check": "snapped"
+  }
+ ],
+ "subgroups": [],
+ "horizons": []
+}

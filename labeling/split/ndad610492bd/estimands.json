@@ -1,0 +1,87 @@
+{
+ "tasks": [
+  {
+   "quote": "The project is about developing a server/URL analyzer.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Server/URL analyzer development",
+   "description": "Developing a web-based server/URL analyzer to test AI-assisted development across different user expertise levels and process structures.",
+   "sample": "A non-CS colleague and the authors (software engineering experts)",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "In the first experiment, the AI was tasked with generating the final project outcome solely from the initially provided information.",
+   "page": 2,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Monolithic request (AI only)",
+   "is_reference": true,
+   "control_type": "ai_alone",
+   "treatment": "AI was tasked with generating the final project outcome solely from the initially provided information.",
+   "sample": "AI model",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Finally, the third experiment adopted a structured software engineering methodology in which the development tasks were organized into sequential stages.",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Structured SDLC methodology",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "A structured software engineering methodology in which development tasks were organized into sequential stages with granular, stepwise prompts.",
+   "sample": "Software developer (author)",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Our experiments showed that granular, stepwise prompts aligned with a staged SDLC workflow produce higher-quality outputs than monolithic requests.",
+   "page": 6,
+   "outcome_id": "O1",
+   "measure": "Output quality",
+   "unit": "qualitative assessment",
+   "direction": "up",
+   "how_measured": "Qualitative observation of the generated code and architecture",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "qualitative assessment",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Our experiments showed that granular, stepwise prompts aligned with a staged SDLC workflow produce higher-quality outputs than monolithic requests.",
+   "page": 6,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "human_ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Server/URL analyzer development, Structured SDLC methodology versus Monolithic request (AI only) on Output quality.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [],
+ "horizons": []
+}

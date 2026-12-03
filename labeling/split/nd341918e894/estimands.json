@@ -1,0 +1,1416 @@
+{
+ "tasks": [
+  {
+   "quote": "Using roughly 38,000 freelance developers observed quarterly on GitHub from 2019 to 2025, we estimate within-person changes in the association between a Productivity Index... and a Social Connectivity Index",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Panel analysis of freelance developers",
+   "description": "Observational panel study analyzing the activity of roughly 38,000 freelance developers on GitHub between 2019 and 2025, tracking their productivity and social connectivity.",
+   "sample": "freelance developers on GitHub",
+   "check": "fragments"
+  },
+  {
+   "quote": "We draw a stratified random sample from the identified panel rather than from social media... 237 developers completed the survey and provided valid GitHub usernames",
+   "page": 17,
+   "task_id": "T2",
+   "name": "Survey subsample of developers",
+   "description": "A survey of a subsample of the developers from the main panel, capturing self-reported AI adoption dates, usage intensity, and changes in help-seeking behavior.",
+   "sample": "survey respondents from the freelance developer panel",
+   "check": "fragments"
+  },
+  {
+   "quote": "A supplementary employee comparison yields β2 = −0.072 (SE = 0.006): negative and significant, but roughly half the freelancer magnitude.",
+   "page": 22,
+   "task_id": "T3",
+   "name": "Employee comparison",
+   "description": "A supplementary analysis comparing the productivity-infrastructure decoupling among organizationally embedded developers (employees) rather than freelancers.",
+   "sample": "organizationally embedded developers",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "The descriptive pre/post table uses the local 2021-Q1–2022-Q1 period as the immediate pre-AI baseline",
+   "page": 12,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Pre-AI baseline",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Behavior prior to the general availability of AI coding tools",
+   "sample": "freelance developers on GitHub",
+   "n": 38000,
+   "n_quote": "Using roughly 38,000 freelance developers observed quarterly on GitHub from 2019 to 2025",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Postt is a binary indicator equal to one from 2022-Q2 onward",
+   "page": 11,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Post-AI availability",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Availability of generative AI coding tools (Copilot GA and subsequent models)",
+   "sample": "freelance developers on GitHub",
+   "n": 38000,
+   "n_quote": "Unique developers ~38,000",
+   "n_page": 15,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Pre-adoption coefficients cluster near zero; post-adoption coefficients turn negative and strengthen over subsequent quarters.",
+   "page": 18,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Pre-adoption baseline",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Behavior prior to each individual's self-reported adoption of AI coding tools",
+   "sample": "survey respondents from the freelance developer panel",
+   "n": 237,
+   "n_quote": "237 developers completed the survey and provided valid GitHub usernames that matched the panel",
+   "n_page": 17,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Postindividual,it... Binary: 1 if ≥ developer i’s self-reported AI adoption quarter",
+   "page": 10,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Post-adoption",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Behavior after the individual's self-reported adoption quarter of AI tools",
+   "sample": "survey respondents from the freelance developer panel",
+   "n": 237,
+   "n_quote": "237 developers completed the survey and provided valid GitHub usernames",
+   "n_page": 17,
+   "check": "fragments",
+   "n_check": "page"
+  },
+  {
+   "quote": "Organizational settings form the natural boundary case.",
+   "page": 22,
+   "arm_id": "C3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Employee Pre-AI baseline",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Behavior of employees prior to AI tool availability",
+   "sample": "organizationally embedded developers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "A supplementary employee comparison yields β2 = −0.072 (SE = 0.006): negative and significant",
+   "page": 22,
+   "arm_id": "T3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Employee Post-AI availability",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Behavior of employees after AI tool availability",
+   "sample": "organizationally embedded developers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "The primary measure, SCIoutgoing, is a within-person z-scored composite of three outgoing interaction types: @-mentions sent to other developers, code reviews given on others’ pull requests, and issue comments",
+   "page": 9,
+   "outcome_id": "O1",
+   "measure": "Regression interaction coefficient (beta2) between Productivity Index and Post-AI indicator",
+   "unit": "standard deviations",
+   "direction": "down",
+   "how_measured": "Estimated within-person changes in the association between standard deviations of a Productivity Index and a Social Connectivity Index",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "productivity_social_coupling",
+   "measure_kind_proposed": null,
+   "check": "not_found"
+  },
+  {
+   "quote": "A secondary specification, PImerged, retains only merged pull requests, a measure that requires human review and is therefore more resistant to inflation by AI-generated code.",
+   "page": 9,
+   "outcome_id": "O2",
+   "measure": "Regression interaction coefficient using PImerged",
+   "unit": "standard deviations",
+   "direction": "down",
+   "how_measured": "Estimated using PImerged, which retains only merged pull requests, interacting with the Post indicator",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "productivity_social_coupling",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "A robustness specification, SCIfull, adds incoming interactions and network structure variables (unique interaction partners, reciprocal ties).",
+   "page": 10,
+   "outcome_id": "O3",
+   "measure": "Regression interaction coefficient using SCIfull",
+   "unit": "standard deviations",
+   "direction": "down",
+   "how_measured": "Estimated using SCIfull, which includes incoming interactions and network structure variables",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "productivity_social_coupling",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Question-bearing comments are issue comments with question or help-seeking markers",
+   "page": 6,
+   "outcome_id": "O4",
+   "measure": "Regression interaction coefficient for Question-bearing comments",
+   "unit": "standard deviations",
+   "direction": "down",
+   "how_measured": "Estimated regression interaction on issue comments with question or help-seeking markers",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "productivity_social_coupling",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "troubleshooting mentions are @-mentions in issue or pull-request threads containing bug, error, failure, or fix language",
+   "page": 6,
+   "outcome_id": "O5",
+   "measure": "Regression interaction coefficient for Troubleshooting @-mentions",
+   "unit": "standard deviations",
+   "direction": "down",
+   "how_measured": "Estimated regression interaction on @-mentions in threads containing bug or error language",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "productivity_social_coupling",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Code reviews given on others’ PRs... Captures participation in distributed evaluation; covers both routine and substantive judgment",
+   "page": 5,
+   "outcome_id": "O6",
+   "measure": "Regression interaction coefficient for Code reviews given",
+   "unit": "standard deviations",
+   "direction": "down",
+   "how_measured": "Estimated regression interaction on code reviews given on others' pull requests",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "productivity_social_coupling",
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "cross-domain contributions are contributions outside a developer’s established repository or language profile",
+   "page": 6,
+   "outcome_id": "O7",
+   "measure": "Regression interaction coefficient for Cross-domain contributions",
+   "unit": "standard deviations",
+   "direction": "down",
+   "how_measured": "Estimated regression interaction on contributions outside established language profile",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "productivity_social_coupling",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "first-contact engagements are first-observed outgoing interactions with a previously unseen account in the public work graph",
+   "page": 6,
+   "outcome_id": "O8",
+   "measure": "Regression interaction coefficient for First-contact engagements",
+   "unit": "standard deviations",
+   "direction": "down",
+   "how_measured": "Estimated regression interaction on first-observed outgoing interactions with a previously unseen account",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "productivity_social_coupling",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "When asked whether their frequency of “asking other developers for help” had changed since adopting AI coding tools, 58.2 percent of respondents chose “somewhat less” or “much less.”",
+   "page": 18,
+   "outcome_id": "O9",
+   "measure": "Share of respondents reporting less help-seeking",
+   "unit": "percentage",
+   "direction": "down",
+   "how_measured": "Self-reported survey response on a categorical scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "commits rise from a quarterly mean of 89.3 to 118.7, and merged pull requests from 12.1 to 14.9",
+   "page": 15,
+   "outcome_id": "O10",
+   "measure": "Quarterly mean number of commits",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Count of commits per person-quarter extracted from GitHub trace data",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Merged PRs per quarter",
+   "page": 15,
+   "outcome_id": "O11",
+   "measure": "Quarterly mean number of merged pull requests",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Count of merged pull requests per person-quarter",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "reviews given fall from 6.3 to 4.7 per quarter, issue comments on others’ repositories from 4.8 to 3.2",
+   "page": 15,
+   "outcome_id": "O12",
+   "measure": "Quarterly mean number of code reviews given",
+   "unit": "count",
+   "direction": "down",
+   "how_measured": "Count of reviews given on others' pull requests per person-quarter",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "collaboration_volume",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Issue comments (others’ repos)",
+   "page": 15,
+   "outcome_id": "O13",
+   "measure": "Quarterly mean number of issue comments",
+   "unit": "count",
+   "direction": "down",
+   "how_measured": "Count of issue comments on others' repositories per person-quarter",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "collaboration_volume",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "and @-mentions sent from 8.1 to 5.9. The number of unique interaction partners per quarter drops from 7.4 to 5.6",
+   "page": 15,
+   "outcome_id": "O14",
+   "measure": "Quarterly mean number of @-mentions sent",
+   "unit": "count",
+   "direction": "down",
+   "how_measured": "Count of @-mentions sent per person-quarter",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "collaboration_volume",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Unique interaction partners",
+   "page": 15,
+   "outcome_id": "O15",
+   "measure": "Quarterly mean number of unique interaction partners",
+   "unit": "count",
+   "direction": "down",
+   "how_measured": "Count of distinct accounts interacted with per person-quarter",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "network_size",
+   "measure_kind_proposed": "unique_partners",
+   "check": "page"
+  },
+  {
+   "quote": "Active days per quarter",
+   "page": 15,
+   "outcome_id": "O16",
+   "measure": "Quarterly mean number of active days",
+   "unit": "days",
+   "direction": "up",
+   "how_measured": "Count of days with activity on GitHub per person-quarter",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "activity_level",
+   "measure_kind_proposed": "days",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 7: Primary regression results: productivity–infrastructure decoupling.",
+   "page": 15,
+   "estimand_id": "E_T1_O1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 7",
+    "Figure 2"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Association between Productivity Index and outgoing Social Connectivity Index.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "A secondary specification, PImerged, retains only merged pull requests, a measure that requires human review and is therefore more resistant to inflation",
+   "page": 9,
+   "estimand_id": "E_T1_O2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Association between merged PR Productivity Index and SCIoutgoing.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "A robustness specification, SCIfull, adds incoming interactions and network structure variables",
+   "page": 10,
+   "estimand_id": "E_T1_O3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Association between Productivity Index and full Social Connectivity Index.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 10: Decomposition of productivity–infrastructure decoupling by public exchange function.",
+   "page": 19,
+   "estimand_id": "E_T1_O4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Association between Productivity Index and Question-bearing comments.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Troubleshooting @-mentions Attention routing for diagnosis Direct private support",
+   "page": 19,
+   "estimand_id": "E_T1_O5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Association between Productivity Index and Troubleshooting @-mentions.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Code reviews given Public evaluation and quality governance Partial private support",
+   "page": 19,
+   "estimand_id": "E_T1_O6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Association between Productivity Index and Code reviews given.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Cross-domain contributions Boundary-crossing across problem spaces Socially contextual",
+   "page": 19,
+   "estimand_id": "E_T1_O7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Association between Productivity Index and Cross-domain contributions.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "First-contact engagements New-tie formation Socially contextual",
+   "page": 19,
+   "estimand_id": "E_T1_O8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Association between Productivity Index and First-contact engagements.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Column 5 applies the Tier 2 activity decomposition and attributes about sixty-eight percent of the overall effect to the intensive margin.",
+   "page": 16,
+   "estimand_id": "E_T1_O1_Intensive",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "intensive margin",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Association between Productivity Index and outgoing Social Connectivity Index, for intensive margin.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Figure 3: Sub-window robustness checks.",
+   "page": 14,
+   "estimand_id": "E_T1_O1_W1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "2022-Q2 to 2023-Q1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Association between Productivity Index and outgoing Social Connectivity Index, at 2022-Q2 to 2023-Q1.",
+   "check": "elsewhere",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Panel (b) reports within-person interaction estimates (β2) from three post-AI sub-windows: 2022-Q2–2023-Q1, 2023-Q1–2024-Q1, and 2024-Q1–2025-Q4.",
+   "page": 14,
+   "estimand_id": "E_T1_O1_W2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "2023-Q1 to 2024-Q1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Association between Productivity Index and outgoing Social Connectivity Index, at 2023-Q1 to 2024-Q1.",
+   "check": "elsewhere",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Points show estimates; horizontal bars show 95% confidence intervals.",
+   "page": 14,
+   "estimand_id": "E_T1_O1_W3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "2024-Q1 to 2025-Q4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Association between Productivity Index and outgoing Social Connectivity Index, at 2024-Q1 to 2025-Q4.",
+   "check": "elsewhere",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "restricting the observation window to end at 2025-Q2, before any agentic AI tool reached general availability, yields substantively identical results",
+   "page": 9,
+   "estimand_id": "E_T1_O1_W4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "window ending at 2025-Q2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Association between Productivity Index and outgoing Social Connectivity Index, at window ending at 2025-Q2.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 8: Event study coefficients around Copilot general availability (2022-Q2).",
+   "page": 17,
+   "estimand_id": "E_T1_O1_km4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "k = -4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 8",
+    "Figure 4"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Association between Productivity Index and outgoing Social Connectivity Index, at k = -4.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Event study estimates of the PI–SCI coupling by relative quarter. The omitted reference period is k = −1.",
+   "page": 17,
+   "estimand_id": "E_T1_O1_km3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "k = -3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 8",
+    "Figure 4"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Association between Productivity Index and outgoing Social Connectivity Index, at k = -3.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The event-time coefficients δk capture how the PI–SCI slope differs from the reference quarter at each relative quarter",
+   "page": 12,
+   "estimand_id": "E_T1_O1_km2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "k = -2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 8",
+    "Figure 4"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Association between Productivity Index and outgoing Social Connectivity Index, at k = -2.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The onset at k = 0 is muted, with the effect becoming statistically significant only at k = +2 and substantively large by k = +4.",
+   "page": 16,
+   "estimand_id": "E_T1_O1_k0",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "k = 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 8",
+    "Figure 4"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Association between Productivity Index and outgoing Social Connectivity Index, at k = 0.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Asterisks, where shown in the figure and accompanying event-study table, indicate significance levels",
+   "page": 17,
+   "estimand_id": "E_T1_O1_kp1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "k = +1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 8",
+    "Figure 4"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Association between Productivity Index and outgoing Social Connectivity Index, at k = +1.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "with the effect becoming statistically significant only at k = +2 and substantively large by k = +4",
+   "page": 16,
+   "estimand_id": "E_T1_O1_kp2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "k = +2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 8",
+    "Figure 4"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Association between Productivity Index and outgoing Social Connectivity Index, at k = +2.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The orange shaded band in Panel (a) highlights the post-GA diffusion/adaptation path",
+   "page": 17,
+   "estimand_id": "E_T1_O1_kp3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "k = +3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 8",
+    "Figure 4"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Association between Productivity Index and outgoing Social Connectivity Index, at k = +3.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "and substantively large by k = +4.",
+   "page": 16,
+   "estimand_id": "E_T1_O1_kp4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "k = +4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 8",
+    "Figure 4"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Association between Productivity Index and outgoing Social Connectivity Index, at k = +4.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "and the green shaded band in Panel (b) marks the post-Claude 3.5 window.",
+   "page": 17,
+   "estimand_id": "E_T1_O1_kp5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "k = +5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 8",
+    "Figure 4"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Association between Productivity Index and outgoing Social Connectivity Index, at k = +5.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Plots event study coefficients around Copilot general availability.",
+   "page": 14,
+   "estimand_id": "E_T1_O1_kp6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "k = +6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 8",
+    "Figure 4"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Association between Productivity Index and outgoing Social Connectivity Index, at k = +6.",
+   "check": "elsewhere",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 6: Descriptive statistics: Analytic window, pre- and post-AI periods.",
+   "page": 15,
+   "estimand_id": "E_T1_O10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Commits per quarter.",
+   "check": "page"
+  },
+  {
+   "quote": "Pre-AI Mean (2021Q1–2022Q1) | Pre-AI SD | Post-AI Mean (2022Q2–2025Q4)",
+   "page": 15,
+   "estimand_id": "E_T1_O11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Merged PRs per quarter.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Reviews given per quarter",
+   "page": 15,
+   "estimand_id": "E_T1_O12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Reviews given per quarter.",
+   "check": "page"
+  },
+  {
+   "quote": "Issue comments (others’ repos)",
+   "page": 15,
+   "estimand_id": "E_T1_O13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Issue comments on others' repositories.",
+   "check": "page"
+  },
+  {
+   "quote": "@-mentions sent per quarter",
+   "page": 15,
+   "estimand_id": "E_T1_O14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on @-mentions sent per quarter.",
+   "check": "page"
+  },
+  {
+   "quote": "Unique interaction partners",
+   "page": 15,
+   "estimand_id": "E_T1_O15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Unique interaction partners.",
+   "check": "page"
+  },
+  {
+   "quote": "Active days per quarter",
+   "page": 15,
+   "estimand_id": "E_T1_O16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Panel analysis of freelance developers, Post-AI availability versus Pre-AI baseline on Active days per quarter.",
+   "check": "page"
+  },
+  {
+   "quote": "In the survey subsample, individual AI adoption timing is aligned with the population pattern at a larger magnitude: β2 = −0.168",
+   "page": 17,
+   "estimand_id": "E_T2_O1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [],
+   "statement": "In Survey subsample of developers, Post-adoption versus Pre-adoption baseline on Association between Productivity Index and outgoing Social Connectivity Index.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The dose–response test adds a second triangulation check: the triple interaction is β3 = −0.057",
+   "page": 18,
+   "estimand_id": "E_T2_O1_dose",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "heavy users vs light users",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Survey subsample of developers, Post-adoption versus Pre-adoption baseline on Association between Productivity Index and outgoing Social Connectivity Index, for heavy users vs light users.",
+   "check": "page"
+  },
+  {
+   "quote": "When asked whether their frequency of “asking other developers for help” had changed since adopting AI coding tools",
+   "page": 18,
+   "estimand_id": "E_T2_O9",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Survey subsample of developers, Post-adoption versus Pre-adoption baseline on Self-reported change in help-seeking frequency.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 9: Staggered event study: individual adoption dates (survey subsample, n = 237).",
+   "page": 18,
+   "estimand_id": "E_T2_O1_km4",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "k = -4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 9",
+    "Figure 5"
+   ],
+   "statement": "In Survey subsample of developers, Post-adoption versus Pre-adoption baseline on Association between Productivity Index and outgoing Social Connectivity Index, at k = -4.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Staggered event study estimates using individual AI adoption dates (survey subsample, n = 237).",
+   "page": 18,
+   "estimand_id": "E_T2_O1_km3",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "k = -3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 9",
+    "Figure 5"
+   ],
+   "statement": "In Survey subsample of developers, Post-adoption versus Pre-adoption baseline on Association between Productivity Index and outgoing Social Connectivity Index, at k = -3.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Pre-adoption coefficients cluster near zero; post-adoption coefficients turn negative and strengthen over subsequent quarters.",
+   "page": 18,
+   "estimand_id": "E_T2_O1_km2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "k = -2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 9",
+    "Figure 5"
+   ],
+   "statement": "In Survey subsample of developers, Post-adoption versus Pre-adoption baseline on Association between Productivity Index and outgoing Social Connectivity Index, at k = -2.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The gray ribbon denotes IPW-corrected estimates; the pale-yellow pre-adoption shaded zone marks the ±0.10 SD TOST equivalence region.",
+   "page": 18,
+   "estimand_id": "E_T2_O1_k0",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "k = 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 9",
+    "Figure 5"
+   ],
+   "statement": "In Survey subsample of developers, Post-adoption versus Pre-adoption baseline on Association between Productivity Index and outgoing Social Connectivity Index, at k = 0.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "SD. Figure 5. Staggered event study estimates using individual AI adoption dates",
+   "page": 18,
+   "estimand_id": "E_T2_O1_kp1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "k = +1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 9",
+    "Figure 5"
+   ],
+   "statement": "In Survey subsample of developers, Post-adoption versus Pre-adoption baseline on Association between Productivity Index and outgoing Social Connectivity Index, at k = +1.",
+   "model_quote": "Shows staggered event study estimates using individual AI adoption dates.",
+   "check": "snapped",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Relative Quarter | δk | SE | 95% CI | Pre-Trend TOST",
+   "page": 18,
+   "estimand_id": "E_T2_O1_kp2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "k = +2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 9",
+    "Figure 5"
+   ],
+   "statement": "In Survey subsample of developers, Post-adoption versus Pre-adoption baseline on Association between Productivity Index and outgoing Social Connectivity Index, at k = +2.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "k = −4; k = −3; k = −2; k = −1 (ref.); k = 0; k = +1; k = +2; k = +3; k = +4; k = +5; k = +6",
+   "page": 18,
+   "estimand_id": "E_T2_O1_kp3",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "k = +3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 9",
+    "Figure 5"
+   ],
+   "statement": "In Survey subsample of developers, Post-adoption versus Pre-adoption baseline on Association between Productivity Index and outgoing Social Connectivity Index, at k = +3.",
+   "check": "table_cells",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Treatment onset is each developer’s self-reported AI adoption quarter.",
+   "page": 18,
+   "estimand_id": "E_T2_O1_kp4",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "k = +4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 9",
+    "Figure 5"
+   ],
+   "statement": "In Survey subsample of developers, Post-adoption versus Pre-adoption baseline on Association between Productivity Index and outgoing Social Connectivity Index, at k = +4.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Pre-trend TOST equivalence bounds set at ±0.10 SD.",
+   "page": 18,
+   "estimand_id": "E_T2_O1_kp5",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "k = +5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 9",
+    "Figure 5"
+   ],
+   "statement": "In Survey subsample of developers, Post-adoption versus Pre-adoption baseline on Association between Productivity Index and outgoing Social Connectivity Index, at k = +5.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "k = +6 −0.183 *** 0.056 [−0.293, −0.073]",
+   "page": 18,
+   "estimand_id": "E_T2_O1_kp6",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "k = +6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [
+    "Table 9",
+    "Figure 5"
+   ],
+   "statement": "In Survey subsample of developers, Post-adoption versus Pre-adoption baseline on Association between Productivity Index and outgoing Social Connectivity Index, at k = +6.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "A supplementary employee comparison yields β2 = −0.072 (SE = 0.006): negative and significant",
+   "page": 22,
+   "estimand_id": "E_T3_O1",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "pre_vs_post_association_change",
+   "exhibits": [],
+   "statement": "In Employee comparison, Employee Post-AI availability versus Employee Pre-AI baseline on Association between Productivity Index and outgoing Social Connectivity Index.",
+   "check": "page",
+   "contrast_type_model": "other"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "Column 5 applies the Tier 2 activity decomposition and attributes about sixty-eight percent of the overall effect to the intensive margin.",
+   "page": 16,
+   "label": "intensive margin",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "subset isolating changes in how much interacting developers interact, by decomposing the activity level confound",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "heavy users as those reporting more than one hour per day and light users as those reporting less than thirty minutes per day",
+   "page": 12,
+   "label": "heavy users vs light users",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "heavy users as those reporting more than one hour per day and light users as those reporting less than thirty minutes per day",
+   "ordered_by": "daily AI use intensity",
+   "position": "high",
+   "check": "page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "The Copilot-centered pre-treatment coefficients in relative quarters k = −4 through k = −1 are collectively indistinguishable from zero",
+   "page": 16,
+   "label": "k = -4",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "Four quarters prior to the reference event (Copilot general availability or individual adoption)",
+   "check": "page"
+  },
+  {
+   "quote": "Pre-release coefficients remain near zero; post-release coefficients become increasingly negative over subsequent quarters.",
+   "page": 17,
+   "label": "k = -3",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "Three quarters prior to the reference event",
+   "check": "page"
+  },
+  {
+   "quote": "Pre-adoption coefficients cluster near zero; post-adoption coefficients turn negative and strengthen over subsequent quarters.",
+   "page": 18,
+   "label": "k = -2",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "Two quarters prior to the reference event",
+   "check": "page"
+  },
+  {
+   "quote": "The onset at k = 0 is muted, with the effect becoming statistically significant only at k = +2 and substantively large by k = +4.",
+   "page": 16,
+   "label": "k = 0",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "The quarter of the reference event (Copilot general availability or individual adoption)",
+   "check": "page"
+  },
+  {
+   "quote": "Asterisks, where shown in the figure and accompanying event-study table, indicate significance levels",
+   "page": 17,
+   "label": "k = +1",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "One quarter after the reference event",
+   "check": "page"
+  },
+  {
+   "quote": "with the effect becoming statistically significant only at k = +2 and substantively large by k = +4",
+   "page": 16,
+   "label": "k = +2",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "Two quarters after the reference event",
+   "check": "page"
+  },
+  {
+   "quote": "The event-time coefficients δk capture how the PI–SCI slope differs from the reference quarter at each relative quarter",
+   "page": 12,
+   "label": "k = +3",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "Three quarters after the reference event",
+   "check": "page"
+  },
+  {
+   "quote": "and substantively large by k = +4.",
+   "page": 16,
+   "label": "k = +4",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "Four quarters after the reference event",
+   "check": "page"
+  },
+  {
+   "quote": "The orange shaded band in Panel (a) highlights the post-GA diffusion/adaptation path",
+   "page": 17,
+   "label": "k = +5",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "Five quarters after the reference event",
+   "check": "page"
+  },
+  {
+   "quote": "and the green shaded band in Panel (b) marks the post-Claude 3.5 window.",
+   "page": 17,
+   "label": "k = +6",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "Six quarters after the reference event",
+   "check": "page"
+  },
+  {
+   "quote": "Panel (b) reports within-person interaction estimates (β2) from three post-AI sub-windows: 2022-Q2–2023-Q1, 2023-Q1–2024-Q1, and 2024-Q1–2025-Q4.",
+   "page": 14,
+   "label": "2022-Q2 to 2023-Q1",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "First post-AI sub-window",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Shows correlation trajectory and within-person interaction estimates from three post-AI sub-windows.",
+   "page": 14,
+   "label": "2023-Q1 to 2024-Q1",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Second post-AI sub-window",
+   "check": "not_found"
+  },
+  {
+   "quote": "Points show estimates; horizontal bars show 95% confidence intervals.",
+   "page": 14,
+   "label": "2024-Q1 to 2025-Q4",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Third post-AI sub-window",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "restricting the observation window to end at 2025-Q2, before any agentic AI tool reached general availability, yields substantively identical results",
+   "page": 9,
+   "label": "window ending at 2025-Q2",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Observation window restricted to end before agentic AI tool general availability",
+   "check": "page"
+  }
+ ]
+}

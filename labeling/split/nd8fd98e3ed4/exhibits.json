@@ -1,0 +1,733 @@
+{
+ "tables": [
+  {
+   "id": "Table A1",
+   "page": 34,
+   "caption": "Entrepreneurial entry descriptive statistics",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Variables",
+      "Mean",
+      "SD",
+      "Min",
+      "Max",
+      "Mean",
+      "SD",
+      "Min",
+      "Max"
+     ],
+     "rows": [
+      [
+       "Total ventures",
+       "1,664.53",
+       "260.26",
+       "1,298",
+       "2,254",
+       "3,339.94",
+       "1,152.12",
+       "2,202",
+       "6,934"
+      ],
+      [
+       "Solo ventures",
+       "1,318.78",
+       "220.65",
+       "1,011",
+       "1,837",
+       "2,798.44",
+       "1,073.05",
+       "1,750",
+       "6,106"
+      ],
+      [
+       "Team ventures",
+       "345.75",
+       "49.60",
+       "262",
+       "481",
+       "541.50",
+       "87.73",
+       "409",
+       "828"
+      ]
+     ],
+     "markdown": "| Variables | Mean | SD | Min | Max | Mean | SD | Min | Max |\n|---|---|---|---|---|---|---|---|---|\n| Total ventures | 1,664.53 | 260.26 | 1,298 | 2,254 | 3,339.94 | 1,152.12 | 2,202 | 6,934 |\n| Solo ventures | 1,318.78 | 220.65 | 1,011 | 1,837 | 2,798.44 | 1,073.05 | 1,750 | 6,106 |\n| Team ventures | 345.75 | 49.60 | 262 | 481 | 541.50 | 87.73 | 409 | 828 |"
+    }
+   ],
+   "notes": "Notes. Monthly descriptive statistics for new venture creations on Product Hunt from April 1, 2020 to July 31, 2025. Statistics are reported separately for the pre-ChatGPT period (April 2020 to November 2022) and the post-ChatGPT period (December 2022 to July 2025).",
+   "cells_checked": 24,
+   "cells_found": 24,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table A2",
+   "page": 35,
+   "caption": "Solo vs. team entry difference-in-differences estimate",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "",
+      "Entrepreneurial entry: solo vs. team"
+     ],
+     "rows": [
+      [
+       "Post x Treat",
+       "0.264***"
+      ],
+      [
+       "Post x Treat (SE)",
+       "(0.040)"
+      ],
+      [
+       "Observations",
+       "128"
+      ],
+      [
+       "Founding structure FE",
+       "YES"
+      ],
+      [
+       "Time FE",
+       "YES"
+      ]
+     ],
+     "markdown": "|  | Entrepreneurial entry: solo vs. team |\n|---|---|\n| Post x Treat | 0.264*** |\n| Post x Treat (SE) | (0.040) |\n| Observations | 128 |\n| Founding structure FE | YES |\n| Time FE | YES |"
+    }
+   ],
+   "notes": "Notes. Difference-in-differences specifications based on Equation 1, examining changes in monthly venture creation following the public release of ChatGPT in November 2022. The dependent variable is the logarithm of one plus the number of new venture creations per month by founding structure (solo vs. team). Standard errors are clustered at the month level. The unit of observation is founding structure by month. Robust standard errors are in brackets; ***p <0.001, **p <0.01, *p <0.05.",
+   "cells_checked": 3,
+   "cells_found": 3,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table A3",
+   "page": 36,
+   "caption": "Solo vs. team entry event-study estimates",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Event year",
+      "Estimate",
+      "SE",
+      "p-value"
+     ],
+     "rows": [
+      [
+       "−3",
+       "0.061",
+       "0.037",
+       "0.108"
+      ],
+      [
+       "−2",
+       "0.047",
+       "0.036",
+       "0.192"
+      ],
+      [
+       "−1",
+       "-0.105",
+       "0.037",
+       "0.006"
+      ],
+      [
+       "1",
+       "0.093",
+       "0.031",
+       "0.003"
+      ],
+      [
+       "2",
+       "0.205",
+       "0.036",
+       "<0.001"
+      ],
+      [
+       "3",
+       "0.621",
+       "0.046",
+       "<0.001"
+      ]
+     ],
+     "markdown": "| Event year | Estimate | SE | p-value |\n|---|---|---|---|\n| −3 | 0.061 | 0.037 | 0.108 |\n| −2 | 0.047 | 0.036 | 0.192 |\n| −1 | -0.105 | 0.037 | 0.006 |\n| 1 | 0.093 | 0.031 | 0.003 |\n| 2 | 0.205 | 0.036 | <0.001 |\n| 3 | 0.621 | 0.046 | <0.001 |"
+    }
+   ],
+   "notes": "Notes. Event-study specifications based on Equation 2, examining changes in monthly entrepreneurial entry following the public release of ChatGPT in November 2022. The dependent variable is the logarithm of one plus the number of new venture creations per month by founding structure (solo vs. team). Event year indexes calendar years relative to the release, with coefficients reported relative to calendar year 2022 (event year 0). Standard errors are clustered at the month level. The unit of observation is founding structure by month. The event-study estimates indicate that earlier pre-treatment periods (event years -3 and -2, 2019 and 2020) exhibit coefficients that are small and statistically indistinguishable from zero which is consistent with parallel trends. In contrast, the estimate for the year immediately preceding the release (event year -1, 2021) is negative and statistically significant (-0.105, p = 0 .006). Further analysis shows that this result is driven by localized fluctuations in a small number of months (specifically February, March, and August 2021) which are temporally distant from the November 2022 treatment. Excluding these three months attenuates the estimate to -0.069 ( p = 0 .053) making it statistically insignificant. This pattern suggests that the apparent pre-treatment difference in one of the three pre-trend years reflects temporary, localized variation rather than a sustained divergence in trends. This pattern is also evident in the monthly trends shown in Figure 1a in the main text.",
+   "cells_checked": 24,
+   "cells_found": 24,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table A4",
+   "page": 37,
+   "caption": "Solo vs. team product distinctiveness difference-in-differences estimate",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "",
+      "Product distinctiveness: Solo vs. Team"
+     ],
+     "rows": [
+      [
+       "Post x Treat",
+       "0.036***"
+      ],
+      [
+       "Post x Treat (SE)",
+       "(0.004)"
+      ],
+      [
+       "Observations",
+       "128"
+      ],
+      [
+       "Founding structure FE",
+       "YES"
+      ],
+      [
+       "Time FE",
+       "YES"
+      ]
+     ],
+     "markdown": "|  | Product distinctiveness: Solo vs. Team |\n|---|---|\n| Post x Treat | 0.036*** |\n| Post x Treat (SE) | (0.004) |\n| Observations | 128 |\n| Founding structure FE | YES |\n| Time FE | YES |"
+    }
+   ],
+   "notes": "Notes. Difference-in-differences specification examining changes in monthly product distinctiveness following the public release of ChatGPT in November 2022. The dependent variable is the monthly mean product distinctiveness by founding structure (solo vs. team). Product distinctiveness is measured as the negative log of the number of products sharing the same tag combination on a given day, such that higher values indicate more distinctive product attributes. Standard errors are clustered at the month level. The unit of observation is founding structure by month. Robust standard errors are in brackets; ***p <0.001, **p <0.01, *p <0.05.",
+   "cells_checked": 3,
+   "cells_found": 3,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table A5",
+   "page": 38,
+   "caption": "Solo vs. team product distinctiveness event-study estimates",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Event year",
+      "Estimate",
+      "SE",
+      "p-value"
+     ],
+     "rows": [
+      [
+       "−3",
+       "-0.004",
+       "0.008",
+       "0.613"
+      ],
+      [
+       "−2",
+       "-0.006",
+       "0.007",
+       "0.411"
+      ],
+      [
+       "−1",
+       "-0.005",
+       "0.009",
+       "0.552"
+      ],
+      [
+       "1",
+       "0.028",
+       "0.006",
+       "<0.001"
+      ],
+      [
+       "2",
+       "0.037",
+       "0.005",
+       "<0.001"
+      ],
+      [
+       "3",
+       "0.037",
+       "0.006",
+       "<0.001"
+      ]
+     ],
+     "markdown": "| Event year | Estimate | SE | p-value |\n|---|---|---|---|\n| −3 | -0.004 | 0.008 | 0.613 |\n| −2 | -0.006 | 0.007 | 0.411 |\n| −1 | -0.005 | 0.009 | 0.552 |\n| 1 | 0.028 | 0.006 | <0.001 |\n| 2 | 0.037 | 0.005 | <0.001 |\n| 3 | 0.037 | 0.006 | <0.001 |"
+    }
+   ],
+   "notes": "Notes. Event-study specification examining changes in monthly product distinctiveness following the public release of ChatGPT in November 2022. The dependent variable is the monthly mean product distinctiveness by founding structure (solo vs. team). Product distinctiveness is measured as the negative log of the number of products sharing the same tag combination on a given day, such that higher values indicate more distinctive product positioning. Event year indexes calendar years relative to the release, with coefficients reported relative to calendar year 2022 (event year 0). Standard errors are clustered at the month level and reported in parentheses. The unit of observation is founding structure by month. The event-study estimates indicate that pre-treatment coefficients are small and statistically indistinguishable from zero, providing no evidence of differential pre-trends between solo and team entries prior to the release of ChatGPT. The absence of systematic differences in the pre-period supports the validity of the identification strategy and suggests that the post-treatment divergence reflects a structural shift rather than a continuation of prior trends.",
+   "cells_checked": 24,
+   "cells_found": 24,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table A6",
+   "page": 39,
+   "caption": "Changes in team share across ranking tiers",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Tier",
+      "Pre share",
+      "Post share",
+      "Change",
+      "95% CI",
+      "p-value",
+      "N pre",
+      "N post"
+     ],
+     "rows": [
+      [
+       "Top 10",
+       "0.497",
+       "0.530",
+       "0.033",
+       "[0.009, 0.056]",
+       "0.006",
+       "6,616",
+       "6,919"
+      ],
+      [
+       "Top 30",
+       "0.381",
+       "0.395",
+       "0.014",
+       "[0.000, 0.029]",
+       "0.057",
+       "18,043",
+       "18,867"
+      ],
+      [
+       "Top 50",
+       "0.344",
+       "0.339",
+       "-0.005",
+       "[-0.018, 0.007]",
+       "0.389",
+       "22,196",
+       "26,831"
+      ],
+      [
+       "All",
+       "0.342",
+       "0.191",
+       "-0.151",
+       "[-0.164, -0.139]",
+       "<0.001",
+       "22,405",
+       "58,353"
+      ]
+     ],
+     "markdown": "| Tier | Pre share | Post share | Change | 95% CI | p-value | N pre | N post |\n|---|---|---|---|---|---|---|---|\n| Top 10 | 0.497 | 0.530 | 0.033 | [0.009, 0.056] | 0.006 | 6,616 | 6,919 |\n| Top 30 | 0.381 | 0.395 | 0.014 | [0.000, 0.029] | 0.057 | 18,043 | 18,867 |\n| Top 50 | 0.344 | 0.339 | -0.005 | [-0.018, 0.007] | 0.389 | 22,196 | 26,831 |\n| All | 0.342 | 0.191 | -0.151 | [-0.164, -0.139] | <0.001 | 22,405 | 58,353 |"
+    }
+   ],
+   "notes": "Notes. The table reports estimated pre- and post-ChatGPT changes in the share of team-based ventures within each ranking tier. The pre-period spans April 2020 to November 2022, and the post-period spans December 2022 to July 2025. Change is defined as the post minus pre difference. Estimates are obtained from the linear probability model in Equation 3, which interacts the post indicator with tier indicators. Confidence intervals are 95% and are based on standard errors clustered by launch date.",
+   "cells_checked": 31,
+   "cells_found": 31,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table A7",
+   "page": 40,
+   "caption": "Changes in distribution of team sizes within Top 10 rankings",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Team size",
+      "Pre share",
+      "Post share",
+      "Change",
+      "95% CI",
+      "p-value",
+      "N pre",
+      "N post"
+     ],
+     "rows": [
+      [
+       "1",
+       "0.491",
+       "0.453",
+       "-0.038",
+       "[-0.061, -0.014]",
+       "0.002",
+       "3,171",
+       "3,036"
+      ],
+      [
+       "2",
+       "0.202",
+       "0.200",
+       "-0.003",
+       "[-0.017, 0.011]",
+       "0.723",
+       "1,308",
+       "1,340"
+      ],
+      [
+       "3",
+       "0.113",
+       "0.115",
+       "0.002",
+       "[-0.009, 0.014]",
+       "0.676",
+       "729",
+       "773"
+      ],
+      [
+       "4",
+       "0.060",
+       "0.071",
+       "0.011",
+       "[0.003, 0.020]",
+       "0.010",
+       "388",
+       "479"
+      ],
+      [
+       "5",
+       "0.038",
+       "0.044",
+       "0.006",
+       "[-0.001, 0.013]",
+       "0.087",
+       "247",
+       "297"
+      ],
+      [
+       "5+",
+       "0.096",
+       "0.116",
+       "0.020",
+       "[0.008, 0.033]",
+       "0.001",
+       "618",
+       "778"
+      ]
+     ],
+     "markdown": "| Team size | Pre share | Post share | Change | 95% CI | p-value | N pre | N post |\n|---|---|---|---|---|---|---|---|\n| 1 | 0.491 | 0.453 | -0.038 | [-0.061, -0.014] | 0.002 | 3,171 | 3,036 |\n| 2 | 0.202 | 0.200 | -0.003 | [-0.017, 0.011] | 0.723 | 1,308 | 1,340 |\n| 3 | 0.113 | 0.115 | 0.002 | [-0.009, 0.014] | 0.676 | 729 | 773 |\n| 4 | 0.060 | 0.071 | 0.011 | [0.003, 0.020] | 0.010 | 388 | 479 |\n| 5 | 0.038 | 0.044 | 0.006 | [-0.001, 0.013] | 0.087 | 247 | 297 |\n| 5+ | 0.096 | 0.116 | 0.020 | [0.008, 0.033] | 0.001 | 618 | 778 |"
+    }
+   ],
+   "notes": "Notes. The table reports estimated pre- and post-ChatGPT changes in the share of launches by team size among products ranked in the Top 10. The pre-period spans April 2020 to November 2022, and the post-period spans December 2022 to July 2025. Change is defined as the post minus pre difference. Estimates are obtained from linear probability models, estimated separately for each team size, in which the dependent variable is an indicator for the given team size and the post indicator captures the effect of ChatGPT’s release. Confidence intervals are 95% and are based on standard errors clustered by launch date.",
+   "cells_checked": 48,
+   "cells_found": 48,
+   "check": "table_cells"
+  }
+ ],
+ "figures": [
+  {
+   "id": "Figure 1",
+   "page": 11,
+   "caption": "Entrepreneurial entry",
+   "numbers": [],
+   "note": "Model-free and flexible difference-in-differences estimates for entry rates.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 2",
+   "page": 12,
+   "caption": "Changes in solo share across categories",
+   "numbers": [
+    {
+     "label": "b",
+     "value": "-0.324"
+    },
+    {
+     "label": "p",
+     "value": "<0.001"
+    }
+   ],
+   "note": "Scatter plot showing correlation between pre-ChatGPT solo share and post-ChatGPT changes.",
+   "numbers_checked": 2,
+   "numbers_found": 2
+  },
+  {
+   "id": "Figure 3",
+   "page": 13,
+   "caption": "Changes in solo share across representative categories",
+   "numbers": [],
+   "note": "Time trends of solo entry share for specific team-heavy and solo-heavy categories.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 4",
+   "page": 14,
+   "caption": "One-shot entry",
+   "numbers": [
+    {
+     "label": "(a) Solo b",
+     "value": "0.009"
+    },
+    {
+     "label": "(a) Solo p",
+     "value": "<0.001"
+    },
+    {
+     "label": "(b) Team b",
+     "value": "0.004"
+    },
+    {
+     "label": "(b) Team p",
+     "value": "<0.05"
+    }
+   ],
+   "note": "Quarterly shares of one-shot entries for solo and team ventures with difference estimates.",
+   "numbers_checked": 4,
+   "numbers_found": 4
+  },
+  {
+   "id": "Figure 5",
+   "page": 15,
+   "caption": "Product distinctiveness",
+   "numbers": [],
+   "note": "Shows product distinctiveness trends for solo vs. team ventures before and after ChatGPT release.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 6",
+   "page": 17,
+   "caption": "Team representation in top ranks",
+   "numbers": [
+    {
+     "label": "Top 10 Post-ChatGPT gain",
+     "value": "+3.3pp"
+    },
+    {
+     "label": "Top 30 Post-ChatGPT gain",
+     "value": "+1.4pp"
+    },
+    {
+     "label": "Top 50 Post-ChatGPT loss",
+     "value": "-0.5pp"
+    },
+    {
+     "label": "All Post-ChatGPT loss",
+     "value": "-2.0pp"
+    },
+    {
+     "label": "Team size 1 Post-ChatGPT loss",
+     "value": "-3.8pp"
+    },
+    {
+     "label": "Team size 2 Post-ChatGPT loss",
+     "value": "-0.3pp"
+    },
+    {
+     "label": "Team size 3 Post-ChatGPT gain",
+     "value": "+0.2pp"
+    },
+    {
+     "label": "Team size 4 Post-ChatGPT gain",
+     "value": "+1.1pp"
+    },
+    {
+     "label": "Team size 5 Post-ChatGPT gain",
+     "value": "+0.6pp"
+    },
+    {
+     "label": "Team size 5+ Post-ChatGPT gain",
+     "value": "+2.0pp"
+    }
+   ],
+   "note": "Changes in the share of team-founded ventures across rank tiers and by team size within the Top 10.",
+   "numbers_checked": 10,
+   "numbers_found": 10
+  },
+  {
+   "id": "Figure A1",
+   "page": 28,
+   "caption": "Entrepreneurial entry by team size",
+   "numbers": [],
+   "note": "Trends in entry counts and shares by team size.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure A2",
+   "page": 29,
+   "caption": "Placebo permutation tests for entrepreneurial entry",
+   "numbers": [],
+   "note": "Event study estimates compared with placebo permutation estimates.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure A3",
+   "page": 30,
+   "caption": "Changes in solo share across top-n categories",
+   "numbers": [
+    {
+     "label": "(a) b",
+     "value": "-0.315"
+    },
+    {
+     "label": "(a) p",
+     "value": "<0.001"
+    },
+    {
+     "label": "(b) b",
+     "value": "-0.324"
+    },
+    {
+     "label": "(b) p",
+     "value": "<0.001"
+    },
+    {
+     "label": "(c) b",
+     "value": "-0.401"
+    },
+    {
+     "label": "(c) p",
+     "value": "<0.001"
+    },
+    {
+     "label": "(d) b",
+     "value": "-0.439"
+    },
+    {
+     "label": "(d) p",
+     "value": "<0.001"
+    }
+   ],
+   "note": "Robustness check with different top-n category thresholds for solo share changes.",
+   "numbers_checked": 8,
+   "numbers_found": 8
+  },
+  {
+   "id": "Figure A4",
+   "page": 31,
+   "caption": "Placebo permutation tests for product distinctiveness",
+   "numbers": [],
+   "note": "Event study estimates of distinctiveness compared to placebo permutations.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure A5",
+   "page": 32,
+   "caption": "Changes in team share across rank tiers",
+   "numbers": [],
+   "note": "Quarterly share of team ventures across rank tiers over time.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure A6",
+   "page": 33,
+   "caption": "Changes in share across team size within Top 10",
+   "numbers": [],
+   "note": "Quarterly share of team size categories within the Top 10 rankings.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  }
+ ],
+ "text_numbers": [
+  {
+   "page": 3,
+   "quote": "We tackle this question by examining a novel dataset of more than 160,000 entrepreneurial entries on Product Hunt, an online platform where entrepreneurs introduce new digital products to the public.",
+   "about": "Sample size of entrepreneurial entries on Product Hunt",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "For the main analyses, we examine monthly data from April 2020 to July 2025 and yearly data from 2019 to 2025 which provide balanced pre- and post-period around the release of ChatGPT-3.5 in November 2022. The sample includes 160,143 product launches.",
+   "about": "Sample size and time frame of product launches",
+   "check": "page"
+  },
+  {
+   "page": 10,
+   "quote": "Entrepreneurial entry increased sharply following the release of ChatGPT-3.5, rising by 40% from 29,326 in 2022 to 41,169 in 2023, and continued to grow toward twice its pre-release level by 2025 (summary statistics are reported in Table A1).",
+   "about": "Overall increase in entrepreneurial entry post-ChatGPT",
+   "check": "page"
+  },
+  {
+   "page": 10,
+   "quote": "By 2025, solo entry grew nearly 90% more than team entry ( β = 0.621, p < 0.001).",
+   "about": "Relative growth of solo entry vs team entry by 2025",
+   "check": "other_page"
+  },
+  {
+   "page": 12,
+   "quote": "This pattern is corroborated by a category-level regression, in which higher pre-shock solo-founder shares are associated with smaller post-shock increases in solo entry (β=−0.324,p <0.001) 1.",
+   "about": "Category-level regression on solo entry changes",
+   "check": "page"
+  },
+  {
+   "page": 14,
+   "quote": "The one-shot rate among solo ventures rises from 95.1% to 97% , more than twice the increase observed for team-based ventures in Figure 4b.",
+   "about": "Increase in one-shot entry rate for solo ventures",
+   "check": "page"
+  },
+  {
+   "page": 14,
+   "quote": "The magnitude of the effect translates into approximately 215 additional such entries per year.",
+   "about": "Number of additional one-shot entries per year",
+   "check": "page"
+  },
+  {
+   "page": 14,
+   "quote": "Given a mean time to first update of 9.6 months, most ventures that update do so within the first year.",
+   "about": "Mean time to first update for ventures",
+   "check": "page"
+  },
+  {
+   "page": 14,
+   "quote": "Note that, because this is a tech product based online platform where anyone can post applications, the baseline one-shot rate is already relatively high at around 95%.",
+   "about": "Baseline one-shot rate on the platform",
+   "check": "page"
+  },
+  {
+   "page": 14,
+   "quote": "The fact that ChatGPT-3.5 further increased this figure to nearly 97% represents a substantial effect.",
+   "about": "Post-ChatGPT one-shot rate increase",
+   "check": "page"
+  },
+  {
+   "page": 15,
+   "quote": "Consistently, the difference-in-differences estimates indicate that solo ventures experienced approximately 4% larger increase in product distinctiveness relative to team ventures in the post-ChatGPT period (β = 0.036, p < 0.001; Figure 5b, Table A4).",
+   "about": "Increase in product distinctiveness for solo ventures",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "Figure 6a shows that teams account for the majority of the Top 10, with their share even increasing from 50% to 53% ( p = 0.006) following the release of ChatGPT-3.5.",
+   "about": "Share of teams in the Top 10 ranking tier",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "A similar pattern holds for the Top 30, where team representation rises from 38% to 40% ( p = 0.057).",
+   "about": "Share of teams in the Top 30 ranking tier",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "Across all products, the share of team-based ventures decreased by two percentage points.",
+   "about": "Change in overall share of team-based ventures",
+   "check": "page"
+  },
+  {
+   "page": 22,
+   "quote": "As of July 30, 2025, more than 315,000 products had been launched on the platform.",
+   "about": "Total products launched on Product Hunt",
+   "check": "page"
+  },
+  {
+   "page": 36,
+   "quote": "In contrast, the estimate for the year immediately preceding the release (event year -1, 2021) is negative and statistically significant (-0.105, p = 0 .006).",
+   "about": "Pre-treatment estimate in event study",
+   "check": "page"
+  },
+  {
+   "page": 36,
+   "quote": "Excluding these three months attenuates the estimate to -0.069 ( p = 0 .053) making it statistically insignificant.",
+   "about": "Adjusted pre-treatment estimate excluding outlier months",
+   "check": "page"
+  }
+ ]
+}

@@ -1,0 +1,277 @@
+{
+ "tasks": [
+  {
+   "quote": "Participants generated creative uses for common household objects within 5-minute time limits. The task was administered at pre-test (fork) and post-test (frisbee) using different objects to avoid practice effects.",
+   "page": 4,
+   "task_id": "T1",
+   "name": "Guilford Alternative Uses Test",
+   "description": "Generating novel and practical uses for a common household object (a frisbee at post-test) within a 5-minute time limit, followed by a self-report questionnaire evaluating the ideation process.",
+   "sample": "Prolific workers residing in the United States or Canada",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Participants in the Human-Search condition used a custom, text-only search engine to complete the Frisbee task.",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Human-Search",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "a custom, text-only search engine for inspiration",
+   "sample": "Prolific workers residing in the United States or Canada",
+   "n": 150,
+   "n_quote": "The final sample included 300 participants, with 150 assigned to each experimental condition.",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The Human-AI condition involved a custom AI chatbot powered by OpenAI's GPT-4o API, which acted as a brainstorming partner rather than an answer provider.",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Human-AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "a custom AI chatbot powered by OpenAI's GPT-4o API designed to stimulate divergent thinking",
+   "sample": "Prolific workers residing in the United States or Canada",
+   "n": 150,
+   "n_quote": "The final sample included 300 participants, with 150 assigned to each experimental condition.",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Responses were scored using a large language model (LLM)-based automated system that evaluates novelty, usefulness, and divergence from typical applications",
+   "page": 4,
+   "outcome_id": "O1",
+   "measure": "Creativity Rating",
+   "unit": "composite creativity score",
+   "direction": "up",
+   "how_measured": "Evaluated and scored using a large language model (LLM)-based automated system on novelty, usefulness, and divergence.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Ideation was measured at both pre-test and post-test using a shortened three-item version adapted from the Runco Ideational Behavior Scale",
+   "page": 5,
+   "outcome_id": "O2",
+   "measure": "Ideation",
+   "unit": "7-point Likert scale",
+   "direction": "up",
+   "how_measured": "Self-reported ratings on a shortened three-item version of the Runco Ideational Behavior Scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "After controlling for pre-test creativity and demographic covariates, participants in the Human-AI condition demonstrated significantly higher creativity scores",
+   "page": 5,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "post-test",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 1"
+   ],
+   "statement": "In Task 1, Human-AI versus Human-Search on Creativity Rating, at post-test.",
+   "check": "page"
+  },
+  {
+   "quote": "indicating that participants in the Human-AI condition reported higher ideation than those in the Human-Search condition.",
+   "page": 6,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "post-test",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Task 1, Human-AI versus Human-Search on Ideation, at post-test.",
+   "check": "page"
+  },
+  {
+   "quote": "The interaction between condition and CSE significantly predicted ideation (B = −0.271, SE = 0.075, z = −3.61, p < .001),",
+   "page": 6,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "high CSE vs low CSE",
+   "horizon": "post-test",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In Task 1, Human-AI versus Human-Search on Ideation, for high CSE vs low CSE, at post-test.",
+   "check": "page"
+  },
+  {
+   "quote": "The index of moderated mediation was also significant (B = −0.008, SE = 0.004, z = −2.05, p = .040), supporting Hypothesis 3.",
+   "page": 6,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "high CSE vs low CSE",
+   "horizon": "post-test",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Task 1, Human-AI versus Human-Search on Creativity Rating, for high CSE vs low CSE, at post-test.",
+   "check": "page"
+  },
+  {
+   "quote": "The indirect effect of AI on creativity through ideation was strongest for participants with low CSE (−1 SD;",
+   "page": 6,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "At MOD = -1 SD",
+   "horizon": "post-test",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Task 1, Human-AI versus Human-Search on Creativity Rating, for At MOD = -1 SD, at post-test.",
+   "check": "page"
+  },
+  {
+   "quote": "moderate for those with average CSE (B = 0.031, SE = 0.013, z = 2.38, p = .017, 95% CI [0.010, 0.062]),",
+   "page": 6,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "At MOD = Mean",
+   "horizon": "post-test",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Task 1, Human-AI versus Human-Search on Creativity Rating, for At MOD = Mean, at post-test.",
+   "check": "page"
+  },
+  {
+   "quote": "and weakest for those with high CSE (+1 SD; B = 0.021, SE = 0.010, z = 2.18, p = .029, 95% CI [0.006, 0.050]).",
+   "page": 6,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "At MOD = +1 SD",
+   "horizon": "post-test",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Task 1, Human-AI versus Human-Search on Creativity Rating, for At MOD = +1 SD, at post-test.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "In contrast, low-CSE individuals have minimal identity investment in their creative output and are thus more likely to view AI as a helpful partner",
+   "page": 3,
+   "label": "At MOD = -1 SD",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Participants with low creative self-efficacy, one standard deviation below the mean on the baseline assessment.",
+   "ordered_by": "creative self-efficacy",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "Conditional indirect effects were probed at low (−1 SD), mean, and high (+1 SD) levels of CSE.",
+   "page": 5,
+   "label": "At MOD = Mean",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Participants with average creative self-efficacy, at the mean score of the baseline assessment.",
+   "ordered_by": "creative self-efficacy",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "We posit that AI tools pose an identity threat to high-CSE individuals by undermining their sense of unique creative value.",
+   "page": 3,
+   "label": "At MOD = +1 SD",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Participants with high creative self-efficacy, one standard deviation above the mean on the baseline assessment.",
+   "ordered_by": "creative self-efficacy",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "The difference between high and low CSE conditions was significant (B = −0.019, SE = 0.009, z = −2.05, p = .041),",
+   "page": 6,
+   "label": "high CSE vs low CSE",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The difference in the treatment effect between individuals with high (+1 SD) and low (-1 SD) creative self-efficacy.",
+   "ordered_by": "creative self-efficacy",
+   "position": "high",
+   "check": "page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "Participants were then randomly assigned to one of two conditions for the post-test creativity assessment, in which they generated uses for a Frisbee",
+   "page": 4,
+   "label": "post-test",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Measurement taken after participants completed the assigned post-test creativity task.",
+   "check": "page"
+  }
+ ]
+}

@@ -1,0 +1,537 @@
+{
+ "tasks": [
+  {
+   "quote": "We conducted large-scale online experiments on collective creativity, where participants (either human or AI) were embedded in a 5 ×5 social network and engaged in a creative storytelling task.",
+   "page": 3,
+   "task_id": "T1",
+   "name": "Collective Storytelling Task",
+   "description": "Participants were embedded in a 5x5 social network where they selected, modified, and transmitted short stories over 25 iterations.",
+   "sample": "879 human participants and 996 GPT-4o calls",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "human-only, where all nodes were occupied by human participants (N=625)",
+   "page": 3,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Human-only network",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "All nodes in the network were occupied by human participants.",
+   "sample": "Human participants",
+   "n": 625,
+   "n_quote": "human-only, where all nodes were occupied by human participants (N=625)",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "AI-only, where all nodes were simulated using GPT-4o (625 calls to the OpenAI API",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI-only network",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "All nodes in the network were simulated using GPT-4o.",
+   "sample": "GPT-4o agents",
+   "n": 625,
+   "n_quote": "AI-only, where all nodes were simulated using GPT-4o (625 calls to the OpenAI API",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "human-AI, consisting of an equal distribution of human participants (N=254, 50%) and GPT-4o agents (50%).",
+   "page": 3,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Human-AI network",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Equal distribution of human participants and GPT-4o agents (50% each).",
+   "sample": "Human participants and GPT-4o agents",
+   "n": 254,
+   "n_quote": "human-AI, consisting of an equal distribution of human participants (N=254, 50%) and GPT-4o agents (50%).",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Creativity and diversity gain: The improvement in measured creativity and diversity from the first iteration to the last.",
+   "page": 4,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Descriptive baseline",
+   "is_reference": true,
+   "control_type": "none",
+   "treatment": "Zero change over time (used as a reference for within-group gain estimates).",
+   "sample": "Stories",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "asked to rate their creativity on a 5-point scale, ranging from 1 (not creative at all) to 5 (extremely creative).",
+   "page": 4,
+   "outcome_id": "O1",
+   "measure": "Creativity ratings",
+   "unit": "5-point scale",
+   "direction": "up",
+   "how_measured": "Evaluated by a separate group of 100 human participants.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Diversity was operationalized as the inverse of the mean cosine similarity, with lower similarity indicating greater diversity.",
+   "page": 4,
+   "outcome_id": "O2",
+   "measure": "Diversity of stories",
+   "unit": "Inverse mean cosine similarity",
+   "direction": "up",
+   "how_measured": "Calculated pairwise cosine similarity between stories using TF-IDF vectorization.",
+   "finding_type": "output_diversity",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "showing a significantly positive gain by the end of the experiment",
+   "page": 4,
+   "outcome_id": "O3",
+   "measure": "Creativity gain",
+   "unit": "Difference in 5-point scale rating",
+   "direction": "up",
+   "how_measured": "Difference in mean creativity ratings from the first iteration to the last.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "over iterations, diversity steadily declined, with a drop of M = -0.034, SD = 0.17, 95% CI: [-0.047, -0.021]",
+   "page": 4,
+   "outcome_id": "O4",
+   "measure": "Diversity gain",
+   "unit": "Difference in inverse similarity",
+   "direction": "up",
+   "how_measured": "Difference in diversity scores from the first iteration to the last.",
+   "finding_type": "output_diversity",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The AI-only condition exhibited the highest creativity rating ... significantly higher than both Human-only and Human-AI conditions",
+   "page": 4,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, AI-only network versus Human-only network on creativity ratings.",
+   "check": "fragments"
+  },
+  {
+   "quote": "The AI-only condition exhibited the highest creativity rating ... significantly higher than both Human-only and Human-AI conditions",
+   "page": 4,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, AI-only network versus Human-AI network on creativity ratings.",
+   "check": "fragments"
+  },
+  {
+   "quote": "The average creativity ratings in the Human-only condition ... were similar to the Human-AI condition",
+   "page": 4,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, Human-AI network versus Human-only network on creativity ratings.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Here, the AI-only condition exhibited the highest diversity ... followed by Human-AI ..., and Human-only, which showed the lowest diversity",
+   "page": 4,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, AI-only network versus Human-only network on diversity of stories.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Here, the AI-only condition exhibited the highest diversity ... followed by Human-AI ..., and Human-only, which showed the lowest diversity",
+   "page": 4,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, Human-AI network versus Human-only network on diversity of stories.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Here, the AI-only condition exhibited the highest diversity ... followed by Human-AI ..., and Human-only, which showed the lowest diversity",
+   "page": 4,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, AI-only network versus Human-AI network on diversity of stories.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Initially (iteration 1-5), stories in the AI-only network were the highest in creativity and diversity",
+   "page": 4,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Initial (iteration 1-5)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, AI-only network versus Human-only network on creativity ratings, at Initial (iteration 1-5).",
+   "check": "page"
+  },
+  {
+   "quote": "Initially (iteration 1-5), stories in the AI-only network were the highest in creativity and diversity",
+   "page": 4,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Initial (iteration 1-5)",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, AI-only network versus Human-AI network on creativity ratings, at Initial (iteration 1-5).",
+   "check": "page"
+  },
+  {
+   "quote": "Initially (iteration 1-5), stories in the AI-only network were the highest in creativity and diversity",
+   "page": 4,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Initial (iteration 1-5)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, AI-only network versus Human-only network on diversity of stories, at Initial (iteration 1-5).",
+   "check": "page"
+  },
+  {
+   "quote": "Initially (iteration 1-5), stories in the AI-only network were the highest in creativity and diversity",
+   "page": 4,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Initial (iteration 1-5)",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, AI-only network versus Human-AI network on diversity of stories, at Initial (iteration 1-5).",
+   "check": "page"
+  },
+  {
+   "quote": "In contrast, the Human-AI network started with lower collective diversity (similar levels to Human-only)",
+   "page": 4,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Initial (iteration 1-5)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, Human-AI network versus Human-only network on diversity of stories, at Initial (iteration 1-5).",
+   "check": "page"
+  },
+  {
+   "quote": "exhibited the largest increase over time ... ultimately achieving the highest overall diversity score in the final iterations.",
+   "page": 4,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Final iterations",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, Human-AI network versus AI-only network on diversity of stories, at Final iterations.",
+   "check": "fragments"
+  },
+  {
+   "quote": "exhibited the largest increase over time ... ultimately achieving the highest overall diversity score in the final iterations.",
+   "page": 4,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Final iterations",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, Human-AI network versus Human-only network on diversity of stories, at Final iterations.",
+   "check": "fragments"
+  },
+  {
+   "quote": "AI-only and Human-AI networks consistently improved over time, showing a significantly positive gain by the end of the experiment",
+   "page": 4,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "change over time",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, AI-only network versus Descriptive baseline on creativity gain.",
+   "check": "page"
+  },
+  {
+   "quote": "AI-only and Human-AI networks consistently improved over time, showing a significantly positive gain by the end of the experiment",
+   "page": 4,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "change over time",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, Human-AI network versus Descriptive baseline on creativity gain.",
+   "check": "page"
+  },
+  {
+   "quote": "but Human-only networks did not improve over time (M = -0.133, SD = 0.067, p = 1.000)",
+   "page": 4,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "change over time",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, Human-only network versus Descriptive baseline on creativity gain.",
+   "check": "page"
+  },
+  {
+   "quote": "over iterations, diversity steadily declined, with a drop of M = -0.034, SD = 0.17, 95% CI: [-0.047, -0.021]",
+   "page": 4,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "change over time",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, AI-only network versus Descriptive baseline on diversity gain.",
+   "check": "page"
+  },
+  {
+   "quote": "exhibited the largest increase over time ( M = 0.098, SD = 0.039, 95% CI: [0.064, 0.131])",
+   "page": 4,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "change over time",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, Human-AI network versus Descriptive baseline on diversity gain.",
+   "check": "page"
+  },
+  {
+   "quote": "exhibited the largest increase over time ( M = 0.098, SD = 0.039, 95% CI: [0.064, 0.131])",
+   "page": 4,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, Human-AI network versus AI-only network on diversity gain.",
+   "check": "page"
+  },
+  {
+   "quote": "exhibited the largest increase over time ( M = 0.098, SD = 0.039, 95% CI: [0.064, 0.131])",
+   "page": 4,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Collective Storytelling Task, Human-AI network versus Human-only network on diversity gain.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [],
+ "horizons": [
+  {
+   "quote": "Initially (iteration 1-5), stories in the AI-only network were the highest in creativity and diversity",
+   "page": 4,
+   "label": "Initial (iteration 1-5)",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The first 5 iterations of the 25-iteration experiment.",
+   "check": "page"
+  },
+  {
+   "quote": "ultimately achieving the highest overall diversity score in the final iterations.",
+   "page": 4,
+   "label": "Final iterations",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The final iterations of the 25-iteration experiment.",
+   "check": "page"
+  }
+ ]
+}

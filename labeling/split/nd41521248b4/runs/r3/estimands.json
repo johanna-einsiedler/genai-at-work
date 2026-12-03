@@ -1,0 +1,3124 @@
+{
+ "tasks": [
+  {
+   "quote": "We built a discrete-event simulation in Python with SimPy 4.1.2: ten developers feed two reviewers.",
+   "page": 5,
+   "task_id": "T1",
+   "name": "Simulation experiment",
+   "description": "A discrete-event simulation of software delivery modeling ten developers and two reviewers under various conditions.",
+   "sample": "Simulated developers and reviewers",
+   "check": "page"
+  },
+  {
+   "quote": "The analysis set has 8,576 pull requests. A pull request is AI-attributed only when a commit on its branch, or the merge message, carries a vendor trailer",
+   "page": 8,
+   "task_id": "T2",
+   "name": "13 open-source repositories",
+   "description": "Observational analysis of merged pull requests to compare those with AI attribution against others.",
+   "sample": "8,576 merged pull requests from 13 open-source repositories",
+   "check": "page"
+  },
+  {
+   "quote": "Its AIDev-pop subset covers 33,596 agentic pull requests in 2,807 repositories with more than 100 stars, plus 6,618 human pull requests as a baseline.",
+   "page": 10,
+   "task_id": "T3",
+   "name": "AIDev agentic pull requests",
+   "description": "Summary statistics for pull requests opened by coding agents compared to a human baseline in repositories with over 100 stars.",
+   "sample": "33,596 agentic and 6,618 human pull requests",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 applies Part A with p set to 20%, 30% and 40% of lead time (scenario assumptions) and m taken from three evidence sources.",
+   "page": 4,
+   "task_id": "T4",
+   "name": "Analytical schedule model",
+   "description": "Closed-form calculations of lead-time change and review wait under various hypothetical scenarios.",
+   "sample": "Mathematical scenarios",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Baseline coding share of lead time is 30.4% (3.0 of 9.87 days at ρ₀ = 0.5).",
+   "page": 6,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "No-AI baseline (simulated)",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "Baseline simulation without AI speed-up.",
+   "sample": "Simulated developers and reviewers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "AI scales coding time by m (1.19, 1.00, 0.79 or 0.442, the effects in Table 1)",
+   "page": 5,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "METR (m = 1.19)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Simulation with coding time scaled by 1.19.",
+   "sample": "Simulated developers and reviewers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "table_cells"
+  },
+  {
+   "quote": "No coding effect (m = 1.00)",
+   "page": 6,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "No coding effect (m = 1.00)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Simulation with coding time scaled by 1.00.",
+   "sample": "Simulated developers and reviewers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Google (m = 0.79)",
+   "page": 6,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Google (m = 0.79)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Simulation with coding time scaled by 0.79.",
+   "sample": "Simulated developers and reviewers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Peng (m = 0.442)",
+   "page": 6,
+   "arm_id": "T4",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Peng (m = 0.442)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Simulation with coding time scaled by 0.442.",
+   "sample": "Simulated developers and reviewers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "All AI-attributed merges were kept and other merges were randomly sampled to about 1,500 per repository",
+   "page": 8,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Other merges",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Pull requests without AI attribution.",
+   "sample": "8,385 other merges",
+   "n": 8385,
+   "n_quote": "All 8,385 191 22.3 111.7 31 71",
+   "n_page": 8,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "A pull request is AI-attributed only when a commit on its branch, or the merge message, carries a vendor trailer or generation notice",
+   "page": 8,
+   "arm_id": "T5",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "AI-attributed pull requests",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Pull requests marked with an AI attribution trailer or notice.",
+   "sample": "191 AI merges",
+   "n": 191,
+   "n_quote": "All 8,385 191 22.3 111.7 31 71",
+   "n_page": 8,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "plus 6,618 human pull requests as a baseline.",
+   "page": 10,
+   "arm_id": "C3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Human (baseline)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Pull requests opened by humans.",
+   "sample": "Human pull requests",
+   "n": 6618,
+   "n_quote": "plus 6,618 human pull requests as a baseline.",
+   "n_page": 10,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "OpenAI Codex 18,004 0.014 82.6% 2,989 1.65 13.7%",
+   "page": 10,
+   "arm_id": "T6",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "OpenAI Codex",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Pull requests opened by OpenAI Codex agent.",
+   "sample": "Codex pull requests",
+   "n": 20993,
+   "n_quote": "OpenAI Codex 18,004 0.014 82.6% 2,989 1.65 13.7%",
+   "n_page": 10,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Cursor 1,005 0.64 65.2% 342 5.80 22.2%",
+   "page": 10,
+   "arm_id": "T7",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Cursor",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Pull requests opened by Cursor agent.",
+   "sample": "Cursor pull requests",
+   "n": 1347,
+   "n_quote": "Cursor 1,005 0.64 65.2% 342 5.80 22.2%",
+   "n_page": 10,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Claude Code 271 1.47 59.0% 109 8.26 23.8%",
+   "page": 10,
+   "arm_id": "T8",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Claude Code",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Pull requests opened by Claude Code agent.",
+   "sample": "Claude Code pull requests",
+   "n": 380,
+   "n_quote": "Claude Code 271 1.47 59.0% 109 8.26 23.8%",
+   "n_page": 10,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Devin 2,595 2.27 53.8% 2,078 94.04 43.0%",
+   "page": 10,
+   "arm_id": "T9",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Devin",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Pull requests opened by Devin agent.",
+   "sample": "Devin pull requests",
+   "n": 4673,
+   "n_quote": "Devin 2,595 2.27 53.8% 2,078 94.04 43.0%",
+   "n_page": 10,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "GitHub Copilot 2,139 17.65 43.0% 1,752 7.33 35.2%",
+   "page": 10,
+   "arm_id": "T10",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "GitHub Copilot",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Pull requests opened by GitHub Copilot agent.",
+   "sample": "GitHub Copilot pull requests",
+   "n": 3891,
+   "n_quote": "GitHub Copilot 2,139 17.65 43.0% 1,752 7.33 35.2%",
+   "n_page": 10,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "All agents 58.2 21.8 9.1 11.0 32.8",
+   "page": 11,
+   "arm_id": "T11",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "All agents",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Pull requests opened by any of the coding agents.",
+   "sample": "All agentic pull requests",
+   "n": 33596,
+   "n_quote": "Its AIDev-pop subset covers 33,596 agentic pull requests",
+   "n_page": 10,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "values are the change in end-to-end lead time (negative is faster), computed from the formula in Section 3.1.",
+   "page": 4,
+   "arm_id": "C4",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "No-AI baseline (analytical)",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "Baseline analytical parameters without AI.",
+   "sample": "Mathematical scenarios",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "METR 2025 (m = 1.19)",
+   "page": 4,
+   "arm_id": "T12",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "METR (m = 1.19)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Analytical calculation using m = 1.19.",
+   "sample": "Mathematical scenarios",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Google 2024 (m = 0.79)",
+   "page": 4,
+   "arm_id": "T13",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Google (m = 0.79)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Analytical calculation using m = 0.79.",
+   "sample": "Mathematical scenarios",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Peng 2023 (m = 0.442)",
+   "page": 4,
+   "arm_id": "T14",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Peng (m = 0.442)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Analytical calculation using m = 0.442.",
+   "sample": "Mathematical scenarios",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Change-volume increase New utilization Relative wait factor Wait vs baseline",
+   "page": 4,
+   "arm_id": "T15",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "+25% volume",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Analytical calculation with +25% change volume.",
+   "sample": "Mathematical scenarios",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "+50% 0.90 9.0 6.0×",
+   "page": 4,
+   "arm_id": "T16",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "+50% volume",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Analytical calculation with +50% change volume.",
+   "sample": "Mathematical scenarios",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "+66% ≈ 1.00 unbounded queue grows without limit",
+   "page": 4,
+   "arm_id": "T17",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "+66% volume",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Analytical calculation with +66% change volume.",
+   "sample": "Mathematical scenarios",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Simulated lead-time change versus the no-AI baseline (ungoverned)",
+   "page": 6,
+   "outcome_id": "O1_LeadTime",
+   "measure": "Simulated lead-time change",
+   "unit": "%",
+   "direction": "down",
+   "how_measured": "Computed as the change in lead time relative to baseline from the discrete-event simulation.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "throughput change versus the no-AI baseline at the same ρ₀",
+   "page": 7,
+   "outcome_id": "O1_Throughput",
+   "measure": "Throughput change",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Computed as the change in completed changes per day relative to baseline.",
+   "finding_type": "productivity_time",
+   "measure_kind": "throughput",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Lead time runs from the earliest author date on the branch to the merge date, a proxy that includes development time, not only review wait.",
+   "page": 8,
+   "outcome_id": "O2_Lead",
+   "measure": "Lead time",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "Time elapsed between the first commit on a branch and its merge.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Change size (lines), adjusted, AI vs other",
+   "page": 9,
+   "outcome_id": "O2_Size",
+   "measure": "Size",
+   "unit": "lines",
+   "direction": "neutral",
+   "how_measured": "Number of lines changed in the pull request.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Turnaround is the time from opening to merge (accepted) or to closing without merge (rejected).",
+   "page": 10,
+   "outcome_id": "O3_AcceptTime",
+   "measure": "Hours to accept",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "Time elapsed from opening the pull request to it being merged.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table 8. Turnaround and outcome by agent... Merged share",
+   "page": 10,
+   "outcome_id": "O3_MergedShare",
+   "measure": "Merged share",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Percentage of opened pull requests that were merged.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "Median hours to reject",
+   "page": 10,
+   "outcome_id": "O3_RejectTime",
+   "measure": "Hours to reject",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "Time elapsed from opening the pull request to it being closed unmerged.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Closed-unmerged share",
+   "page": 10,
+   "outcome_id": "O3_UnmergedShare",
+   "measure": "Closed-unmerged share",
+   "unit": "%",
+   "direction": "down",
+   "how_measured": "Percentage of opened pull requests that were closed without being merged.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Accept time vs human (Cliff’s δ)",
+   "page": 10,
+   "outcome_id": "O3_AcceptTimeVsHuman",
+   "measure": "Accept time vs human",
+   "unit": "Cliff’s δ",
+   "direction": "down",
+   "how_measured": "Effect size comparing agentic turnaround time against human baseline.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Who reviewed the pull requests (share of PRs, %) ... Any human review",
+   "page": 10,
+   "outcome_id": "O3_AnyHumanReview",
+   "measure": "Any human review",
+   "unit": "%",
+   "direction": "neutral",
+   "how_measured": "Share of pull requests that received review from a human.",
+   "finding_type": "behaviour",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "No explicit review | Human only | Bot only | Human and bot | Any human review",
+   "page": 10,
+   "outcome_id": "O3_NoExplicitReview",
+   "measure": "No explicit review",
+   "unit": "%",
+   "direction": "neutral",
+   "how_measured": "Share of pull requests with no explicit review recorded.",
+   "finding_type": "behaviour",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table 9. Who reviewed the pull requests (share of PRs, %)... Human only",
+   "page": 10,
+   "outcome_id": "O3_HumanOnly",
+   "measure": "Human only",
+   "unit": "%",
+   "direction": "neutral",
+   "how_measured": "Share of pull requests reviewed only by a human.",
+   "finding_type": "behaviour",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "Table 9. Who reviewed the pull requests (share of PRs, %) Agent No explicit",
+   "page": 10,
+   "outcome_id": "O3_BotOnly",
+   "measure": "Bot only",
+   "unit": "%",
+   "direction": "neutral",
+   "how_measured": "Share of pull requests reviewed only by a bot.",
+   "finding_type": "behaviour",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "model_quote": "Table 9. Who reviewed the pull requests (share of PRs, %)... Bot only",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 9. Who reviewed the pull requests (share of PRs, %)... Human and bot",
+   "page": 10,
+   "outcome_id": "O3_HumanAndBot",
+   "measure": "Human and bot",
+   "unit": "%",
+   "direction": "neutral",
+   "how_measured": "Share of pull requests reviewed by both a human and a bot.",
+   "finding_type": "behaviour",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "Net lead-time change by coding share and evidence source (Part A)",
+   "page": 4,
+   "outcome_id": "O4_LeadTime",
+   "measure": "Net lead-time change",
+   "unit": "%",
+   "direction": "down",
+   "how_measured": "Change in end-to-end lead time against the no-AI baseline, calculated analytically.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The relative wait is ρ′/(1 − ρ′) after versus before.",
+   "page": 4,
+   "outcome_id": "O4_WaitFactor",
+   "measure": "Relative wait factor",
+   "unit": "factor",
+   "direction": "down",
+   "how_measured": "Multiplier applied to waiting time due to increased volume.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Wait vs baseline",
+   "page": 4,
+   "outcome_id": "O4_WaitChange",
+   "measure": "Wait vs baseline",
+   "unit": "multiplier",
+   "direction": "down",
+   "how_measured": "Waiting time expressed as a multiple of the baseline wait.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Adjusted, plus quarter effects (primary) +93%",
+   "page": 8,
+   "estimand_id": "E_T2_Lead_Full",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2_Lead",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Table 7",
+    "Figure 4"
+   ],
+   "statement": "In 13 open-source repositories, AI-attributed pull requests versus Other merges on Lead time, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Change size (lines), adjusted, AI vs other −7%",
+   "page": 9,
+   "estimand_id": "E_T2_Size_Full",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2_Size",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Table 7"
+   ],
+   "statement": "In 13 open-source repositories, AI-attributed pull requests versus Other merges on Size, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "rails/rails alone (62 AI)",
+   "page": 9,
+   "estimand_id": "E_T2_Lead_rails",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2_Lead",
+   "subgroup": "rails/rails",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Table 7",
+    "Figure 4"
+   ],
+   "statement": "In 13 open-source repositories, AI-attributed pull requests versus Other merges on Lead time, for rails/rails.",
+   "check": "page"
+  },
+  {
+   "quote": "rails/rails 656 62 12.7 46.8 17 28",
+   "page": 8,
+   "estimand_id": "E_T2_Size_rails",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2_Size",
+   "subgroup": "rails/rails",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In 13 open-source repositories, AI-attributed pull requests versus Other merges on Size, for rails/rails.",
+   "check": "page"
+  },
+  {
+   "quote": "PrestaShop/PrestaShop alone (59 AI)",
+   "page": 9,
+   "estimand_id": "E_T2_Lead_PrestaShop",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2_Lead",
+   "subgroup": "PrestaShop/PrestaShop",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Table 7",
+    "Figure 4"
+   ],
+   "statement": "In 13 open-source repositories, AI-attributed pull requests versus Other merges on Lead time, for PrestaShop/PrestaShop.",
+   "check": "page"
+  },
+  {
+   "quote": "PrestaShop/PrestaShop 1,361 59 68.0 337.1 56 138",
+   "page": 8,
+   "estimand_id": "E_T2_Size_PrestaShop",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2_Size",
+   "subgroup": "PrestaShop/PrestaShop",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In 13 open-source repositories, AI-attributed pull requests versus Other merges on Size, for PrestaShop/PrestaShop.",
+   "check": "page"
+  },
+  {
+   "quote": "moby/moby alone (29 AI)",
+   "page": 9,
+   "estimand_id": "E_T2_Lead_moby",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2_Lead",
+   "subgroup": "moby/moby",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Table 7",
+    "Figure 4"
+   ],
+   "statement": "In 13 open-source repositories, AI-attributed pull requests versus Other merges on Lead time, for moby/moby.",
+   "check": "page"
+  },
+  {
+   "quote": "moby/moby 1,454 29 20.2 90.6 41 229",
+   "page": 8,
+   "estimand_id": "E_T2_Size_moby",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2_Size",
+   "subgroup": "moby/moby",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In 13 open-source repositories, AI-attributed pull requests versus Other merges on Size, for moby/moby.",
+   "check": "page"
+  },
+  {
+   "quote": "microsoft/vscode alone (13 AI)",
+   "page": 9,
+   "estimand_id": "E_T2_Lead_vscode",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2_Lead",
+   "subgroup": "microsoft/vscode",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Table 7",
+    "Figure 4"
+   ],
+   "statement": "In 13 open-source repositories, AI-attributed pull requests versus Other merges on Lead time, for microsoft/vscode.",
+   "check": "page"
+  },
+  {
+   "quote": "microsoft/vscode 1,022 13 1.9 19.9 35 154",
+   "page": 8,
+   "estimand_id": "E_T2_Size_vscode",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2_Size",
+   "subgroup": "microsoft/vscode",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In 13 open-source repositories, AI-attributed pull requests versus Other merges on Size, for microsoft/vscode.",
+   "check": "page"
+  },
+  {
+   "quote": "symfony/symfony alone (12 AI)",
+   "page": 9,
+   "estimand_id": "E_T2_Lead_symfony",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2_Lead",
+   "subgroup": "symfony/symfony",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Table 7",
+    "Figure 4"
+   ],
+   "statement": "In 13 open-source repositories, AI-attributed pull requests versus Other merges on Lead time, for symfony/symfony.",
+   "check": "page"
+  },
+  {
+   "quote": "symfony/symfony 593 12 18.9 12.4 42 28",
+   "page": 8,
+   "estimand_id": "E_T2_Size_symfony",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2_Size",
+   "subgroup": "symfony/symfony",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In 13 open-source repositories, AI-attributed pull requests versus Other merges on Size, for symfony/symfony.",
+   "check": "page"
+  },
+  {
+   "quote": "opencv/opencv alone (8 AI)",
+   "page": 9,
+   "estimand_id": "E_T2_Lead_opencv",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2_Lead",
+   "subgroup": "opencv/opencv",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Table 7",
+    "Figure 4"
+   ],
+   "statement": "In 13 open-source repositories, AI-attributed pull requests versus Other merges on Lead time, for opencv/opencv.",
+   "check": "page"
+  },
+  {
+   "quote": "opencv/opencv 682 8 22.4 32.4 15 19",
+   "page": 8,
+   "estimand_id": "E_T2_Size_opencv",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2_Size",
+   "subgroup": "opencv/opencv",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In 13 open-source repositories, AI-attributed pull requests versus Other merges on Size, for opencv/opencv.",
+   "check": "page"
+  },
+  {
+   "quote": "containerd/containerd 1,449 5 37.9 132.7 26 175",
+   "page": 8,
+   "estimand_id": "E_T2_Lead_containerd",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2_Lead",
+   "subgroup": "containerd/containerd",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In 13 open-source repositories, AI-attributed pull requests versus Other merges on Lead time, for containerd/containerd.",
+   "check": "page"
+  },
+  {
+   "quote": "containerd/containerd 1,449 5 37.9 132.7 26 175",
+   "page": 8,
+   "estimand_id": "E_T2_Size_containerd",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2_Size",
+   "subgroup": "containerd/containerd",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In 13 open-source repositories, AI-attributed pull requests versus Other merges on Size, for containerd/containerd.",
+   "check": "page"
+  },
+  {
+   "quote": "doctrine/orm 420 2 60.9 225.6 54 77",
+   "page": 8,
+   "estimand_id": "E_T2_Lead_doctrine",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2_Lead",
+   "subgroup": "doctrine/orm",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In 13 open-source repositories, AI-attributed pull requests versus Other merges on Lead time, for doctrine/orm.",
+   "check": "page"
+  },
+  {
+   "quote": "doctrine/orm 420 2 60.9 225.6 54 77",
+   "page": 8,
+   "estimand_id": "E_T2_Size_doctrine",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2_Size",
+   "subgroup": "doctrine/orm",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In 13 open-source repositories, AI-attributed pull requests versus Other merges on Size, for doctrine/orm.",
+   "check": "page"
+  },
+  {
+   "quote": "laravel/framework 9 1 0.1 906.0 6 413",
+   "page": 8,
+   "estimand_id": "E_T2_Lead_laravel",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2_Lead",
+   "subgroup": "laravel/framework",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In 13 open-source repositories, AI-attributed pull requests versus Other merges on Lead time, for laravel/framework.",
+   "check": "page"
+  },
+  {
+   "quote": "laravel/framework 9 1 0.1 906.0 6 413",
+   "page": 8,
+   "estimand_id": "E_T2_Size_laravel",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2_Size",
+   "subgroup": "laravel/framework",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In 13 open-source repositories, AI-attributed pull requests versus Other merges on Size, for laravel/framework.",
+   "check": "page"
+  },
+  {
+   "quote": "Random-effects meta-analysis, six repositories +60%",
+   "page": 9,
+   "estimand_id": "E_T2_Lead_six",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2_Lead",
+   "subgroup": "six repositories",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7",
+    "Figure 4"
+   ],
+   "statement": "In 13 open-source repositories, AI-attributed pull requests versus Other merges on Lead time, for six repositories.",
+   "check": "page"
+  },
+  {
+   "quote": "Lead time ≤ 90 days only (sensitivity) +135%",
+   "page": 9,
+   "estimand_id": "E_T2_Lead_90days",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2_Lead",
+   "subgroup": "Lead time ≤ 90 days only",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In 13 open-source repositories, AI-attributed pull requests versus Other merges on Lead time, for Lead time ≤ 90 days only.",
+   "check": "page"
+  },
+  {
+   "quote": "OpenAI Codex 18,004 0.014 82.6%",
+   "page": 10,
+   "estimand_id": "E_T3_Codex_Accept",
+   "task_id": "T3",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_AcceptTime",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, OpenAI Codex versus Human (baseline) on Hours to accept, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Cursor 1,005 0.64 65.2%",
+   "page": 10,
+   "estimand_id": "E_T3_Cursor_Accept",
+   "task_id": "T3",
+   "arm_id": "T7",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_AcceptTime",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, Cursor versus Human (baseline) on Hours to accept, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Claude Code 271 1.47 59.0%",
+   "page": 10,
+   "estimand_id": "E_T3_Claude_Accept",
+   "task_id": "T3",
+   "arm_id": "T8",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_AcceptTime",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, Claude Code versus Human (baseline) on Hours to accept, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Devin 2,595 2.27 53.8%",
+   "page": 10,
+   "estimand_id": "E_T3_Devin_Accept",
+   "task_id": "T3",
+   "arm_id": "T9",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_AcceptTime",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, Devin versus Human (baseline) on Hours to accept, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "GitHub Copilot 2,139 17.65 43.0%",
+   "page": 10,
+   "estimand_id": "E_T3_Copilot_Accept",
+   "task_id": "T3",
+   "arm_id": "T10",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_AcceptTime",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, GitHub Copilot versus Human (baseline) on Hours to accept, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "OpenAI Codex 18,004 0.014 82.6%",
+   "page": 10,
+   "estimand_id": "E_T3_Codex_Merged",
+   "task_id": "T3",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_MergedShare",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, OpenAI Codex versus Human (baseline) on Merged share, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Cursor 1,005 0.64 65.2%",
+   "page": 10,
+   "estimand_id": "E_T3_Cursor_Merged",
+   "task_id": "T3",
+   "arm_id": "T7",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_MergedShare",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, Cursor versus Human (baseline) on Merged share, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Claude Code 271 1.47 59.0%",
+   "page": 10,
+   "estimand_id": "E_T3_Claude_Merged",
+   "task_id": "T3",
+   "arm_id": "T8",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_MergedShare",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, Claude Code versus Human (baseline) on Merged share, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Devin 2,595 2.27 53.8%",
+   "page": 10,
+   "estimand_id": "E_T3_Devin_Merged",
+   "task_id": "T3",
+   "arm_id": "T9",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_MergedShare",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, Devin versus Human (baseline) on Merged share, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "GitHub Copilot 2,139 17.65 43.0%",
+   "page": 10,
+   "estimand_id": "E_T3_Copilot_Merged",
+   "task_id": "T3",
+   "arm_id": "T10",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_MergedShare",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, GitHub Copilot versus Human (baseline) on Merged share, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "OpenAI Codex 18,004 0.014 82.6% 2,989 1.65 13.7%",
+   "page": 10,
+   "estimand_id": "E_T3_Codex_Reject",
+   "task_id": "T3",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_RejectTime",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, OpenAI Codex versus Human (baseline) on Hours to reject, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Cursor 1,005 0.64 65.2% 342 5.80 22.2%",
+   "page": 10,
+   "estimand_id": "E_T3_Cursor_Reject",
+   "task_id": "T3",
+   "arm_id": "T7",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_RejectTime",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, Cursor versus Human (baseline) on Hours to reject, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Claude Code 271 1.47 59.0% 109 8.26 23.8%",
+   "page": 10,
+   "estimand_id": "E_T3_Claude_Reject",
+   "task_id": "T3",
+   "arm_id": "T8",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_RejectTime",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, Claude Code versus Human (baseline) on Hours to reject, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Devin 2,595 2.27 53.8% 2,078 94.04 43.0%",
+   "page": 10,
+   "estimand_id": "E_T3_Devin_Reject",
+   "task_id": "T3",
+   "arm_id": "T9",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_RejectTime",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, Devin versus Human (baseline) on Hours to reject, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "GitHub Copilot 2,139 17.65 43.0% 1,752 7.33 35.2%",
+   "page": 10,
+   "estimand_id": "E_T3_Copilot_Reject",
+   "task_id": "T3",
+   "arm_id": "T10",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_RejectTime",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, GitHub Copilot versus Human (baseline) on Hours to reject, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "OpenAI Codex 18,004 0.014 82.6% 2,989 1.65 13.7%",
+   "page": 10,
+   "estimand_id": "E_T3_Codex_Unmerged",
+   "task_id": "T3",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_UnmergedShare",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, OpenAI Codex versus Human (baseline) on Closed-unmerged share, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Cursor 1,005 0.64 65.2% 342 5.80 22.2%",
+   "page": 10,
+   "estimand_id": "E_T3_Cursor_Unmerged",
+   "task_id": "T3",
+   "arm_id": "T7",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_UnmergedShare",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, Cursor versus Human (baseline) on Closed-unmerged share, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Claude Code 271 1.47 59.0% 109 8.26 23.8%",
+   "page": 10,
+   "estimand_id": "E_T3_Claude_Unmerged",
+   "task_id": "T3",
+   "arm_id": "T8",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_UnmergedShare",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, Claude Code versus Human (baseline) on Closed-unmerged share, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Devin 2,595 2.27 53.8% 2,078 94.04 43.0%",
+   "page": 10,
+   "estimand_id": "E_T3_Devin_Unmerged",
+   "task_id": "T3",
+   "arm_id": "T9",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_UnmergedShare",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, Devin versus Human (baseline) on Closed-unmerged share, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "GitHub Copilot 2,139 17.65 43.0% 1,752 7.33 35.2%",
+   "page": 10,
+   "estimand_id": "E_T3_Copilot_Unmerged",
+   "task_id": "T3",
+   "arm_id": "T10",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_UnmergedShare",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, GitHub Copilot versus Human (baseline) on Closed-unmerged share, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "OpenAI Codex 18,004 0.014 82.6% 2,989 1.65 13.7% −0.72 large",
+   "page": 10,
+   "estimand_id": "E_T3_Codex_Delta",
+   "task_id": "T3",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_AcceptTimeVsHuman",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, OpenAI Codex versus Human (baseline) on Accept time vs human, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Cursor 1,005 0.64 65.2% 342 5.80 22.2% −0.28 small",
+   "page": 10,
+   "estimand_id": "E_T3_Cursor_Delta",
+   "task_id": "T3",
+   "arm_id": "T7",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_AcceptTimeVsHuman",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, Cursor versus Human (baseline) on Accept time vs human, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Claude Code 271 1.47 59.0% 109 8.26 23.8% −0.13 negligible",
+   "page": 10,
+   "estimand_id": "E_T3_Claude_Delta",
+   "task_id": "T3",
+   "arm_id": "T8",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_AcceptTimeVsHuman",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, Claude Code versus Human (baseline) on Accept time vs human, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Devin 2,595 2.27 53.8% 2,078 94.04 43.0% −0.06 negligible",
+   "page": 10,
+   "estimand_id": "E_T3_Devin_Delta",
+   "task_id": "T3",
+   "arm_id": "T9",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_AcceptTimeVsHuman",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, Devin versus Human (baseline) on Accept time vs human, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "GitHub Copilot 2,139 17.65 43.0% 1,752 7.33 35.2% +0.25 small",
+   "page": 10,
+   "estimand_id": "E_T3_Copilot_Delta",
+   "task_id": "T3",
+   "arm_id": "T10",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_AcceptTimeVsHuman",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In AIDev agentic pull requests, GitHub Copilot versus Human (baseline) on Accept time vs human, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "OpenAI Codex 66.8 12.8 15.0 5.4 18.2",
+   "page": 10,
+   "estimand_id": "E_T3_Codex_NoExplicitReview",
+   "task_id": "T3",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_NoExplicitReview",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, OpenAI Codex versus Human (baseline) on No explicit review, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Claude Code 53.5 23.8 12.9 9.9 33.7",
+   "page": 10,
+   "estimand_id": "E_T3_Claude_NoExplicitReview",
+   "task_id": "T3",
+   "arm_id": "T8",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_NoExplicitReview",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, Claude Code versus Human (baseline) on No explicit review, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Devin 58.3 33.2 6.1 2.5 35.7",
+   "page": 10,
+   "estimand_id": "E_T3_Devin_NoExplicitReview",
+   "task_id": "T3",
+   "arm_id": "T9",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_NoExplicitReview",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, Devin versus Human (baseline) on No explicit review, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Cursor 42.4 32.6 18.1 6.9 39.5",
+   "page": 11,
+   "estimand_id": "E_T3_Cursor_NoExplicitReview",
+   "task_id": "T3",
+   "arm_id": "T7",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_NoExplicitReview",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, Cursor versus Human (baseline) on No explicit review, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "GitHub Copilot 44.0 15.7 2.9 37.4 53.1",
+   "page": 11,
+   "estimand_id": "E_T3_Copilot_NoExplicitReview",
+   "task_id": "T3",
+   "arm_id": "T10",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_NoExplicitReview",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, GitHub Copilot versus Human (baseline) on No explicit review, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "All agents 58.2 21.8 9.1 11.0 32.8",
+   "page": 11,
+   "estimand_id": "E_T3_AllAgents_NoExplicitReview",
+   "task_id": "T3",
+   "arm_id": "T11",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_NoExplicitReview",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, All agents versus Human (baseline) on No explicit review, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "OpenAI Codex 66.8 12.8 15.0 5.4 18.2",
+   "page": 10,
+   "estimand_id": "E_T3_Codex_AnyHumanReview",
+   "task_id": "T3",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_AnyHumanReview",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, OpenAI Codex versus Human (baseline) on Any human review, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Claude Code 53.5 23.8 12.9 9.9 33.7",
+   "page": 10,
+   "estimand_id": "E_T3_Claude_AnyHumanReview",
+   "task_id": "T3",
+   "arm_id": "T8",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_AnyHumanReview",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, Claude Code versus Human (baseline) on Any human review, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Devin 58.3 33.2 6.1 2.5 35.7",
+   "page": 10,
+   "estimand_id": "E_T3_Devin_AnyHumanReview",
+   "task_id": "T3",
+   "arm_id": "T9",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_AnyHumanReview",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, Devin versus Human (baseline) on Any human review, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Cursor 42.4 32.6 18.1 6.9 39.5",
+   "page": 11,
+   "estimand_id": "E_T3_Cursor_AnyHumanReview",
+   "task_id": "T3",
+   "arm_id": "T7",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_AnyHumanReview",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, Cursor versus Human (baseline) on Any human review, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "GitHub Copilot 44.0 15.7 2.9 37.4 53.1",
+   "page": 11,
+   "estimand_id": "E_T3_Copilot_AnyHumanReview",
+   "task_id": "T3",
+   "arm_id": "T10",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_AnyHumanReview",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, GitHub Copilot versus Human (baseline) on Any human review, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "All agents 58.2 21.8 9.1 11.0 32.8",
+   "page": 11,
+   "estimand_id": "E_T3_AllAgents_AnyHumanReview",
+   "task_id": "T3",
+   "arm_id": "T11",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_AnyHumanReview",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, All agents versus Human (baseline) on Any human review, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "OpenAI Codex 66.8 12.8 15.0 5.4 18.2",
+   "page": 10,
+   "estimand_id": "E_T3_Codex_HumanOnly",
+   "task_id": "T3",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_HumanOnly",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, OpenAI Codex versus Human (baseline) on Human only, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Claude Code 53.5 23.8 12.9 9.9 33.7",
+   "page": 10,
+   "estimand_id": "E_T3_Claude_HumanOnly",
+   "task_id": "T3",
+   "arm_id": "T8",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_HumanOnly",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, Claude Code versus Human (baseline) on Human only, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Devin 58.3 33.2 6.1 2.5 35.7",
+   "page": 10,
+   "estimand_id": "E_T3_Devin_HumanOnly",
+   "task_id": "T3",
+   "arm_id": "T9",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_HumanOnly",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, Devin versus Human (baseline) on Human only, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Cursor 42.4 32.6 18.1 6.9 39.5",
+   "page": 11,
+   "estimand_id": "E_T3_Cursor_HumanOnly",
+   "task_id": "T3",
+   "arm_id": "T7",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_HumanOnly",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, Cursor versus Human (baseline) on Human only, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "GitHub Copilot 44.0 15.7 2.9 37.4 53.1",
+   "page": 11,
+   "estimand_id": "E_T3_Copilot_HumanOnly",
+   "task_id": "T3",
+   "arm_id": "T10",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_HumanOnly",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, GitHub Copilot versus Human (baseline) on Human only, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "All agents 58.2 21.8 9.1 11.0 32.8",
+   "page": 11,
+   "estimand_id": "E_T3_AllAgents_HumanOnly",
+   "task_id": "T3",
+   "arm_id": "T11",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_HumanOnly",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, All agents versus Human (baseline) on Human only, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "OpenAI Codex 66.8 12.8 15.0 5.4 18.2",
+   "page": 10,
+   "estimand_id": "E_T3_Codex_BotOnly",
+   "task_id": "T3",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_BotOnly",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, OpenAI Codex versus Human (baseline) on Bot only, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Claude Code 53.5 23.8 12.9 9.9 33.7",
+   "page": 10,
+   "estimand_id": "E_T3_Claude_BotOnly",
+   "task_id": "T3",
+   "arm_id": "T8",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_BotOnly",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, Claude Code versus Human (baseline) on Bot only, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Devin 58.3 33.2 6.1 2.5 35.7",
+   "page": 10,
+   "estimand_id": "E_T3_Devin_BotOnly",
+   "task_id": "T3",
+   "arm_id": "T9",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_BotOnly",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, Devin versus Human (baseline) on Bot only, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Cursor 42.4 32.6 18.1 6.9 39.5",
+   "page": 11,
+   "estimand_id": "E_T3_Cursor_BotOnly",
+   "task_id": "T3",
+   "arm_id": "T7",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_BotOnly",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, Cursor versus Human (baseline) on Bot only, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "GitHub Copilot 44.0 15.7 2.9 37.4 53.1",
+   "page": 11,
+   "estimand_id": "E_T3_Copilot_BotOnly",
+   "task_id": "T3",
+   "arm_id": "T10",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_BotOnly",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, GitHub Copilot versus Human (baseline) on Bot only, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "All agents 58.2 21.8 9.1 11.0 32.8",
+   "page": 11,
+   "estimand_id": "E_T3_AllAgents_BotOnly",
+   "task_id": "T3",
+   "arm_id": "T11",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_BotOnly",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, All agents versus Human (baseline) on Bot only, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "OpenAI Codex 66.8 12.8 15.0 5.4 18.2",
+   "page": 10,
+   "estimand_id": "E_T3_Codex_HumanAndBot",
+   "task_id": "T3",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_HumanAndBot",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, OpenAI Codex versus Human (baseline) on Human and bot, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Claude Code 53.5 23.8 12.9 9.9 33.7",
+   "page": 10,
+   "estimand_id": "E_T3_Claude_HumanAndBot",
+   "task_id": "T3",
+   "arm_id": "T8",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_HumanAndBot",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, Claude Code versus Human (baseline) on Human and bot, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Devin 58.3 33.2 6.1 2.5 35.7",
+   "page": 10,
+   "estimand_id": "E_T3_Devin_HumanAndBot",
+   "task_id": "T3",
+   "arm_id": "T9",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_HumanAndBot",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, Devin versus Human (baseline) on Human and bot, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Cursor 42.4 32.6 18.1 6.9 39.5",
+   "page": 11,
+   "estimand_id": "E_T3_Cursor_HumanAndBot",
+   "task_id": "T3",
+   "arm_id": "T7",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_HumanAndBot",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, Cursor versus Human (baseline) on Human and bot, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "GitHub Copilot 44.0 15.7 2.9 37.4 53.1",
+   "page": 11,
+   "estimand_id": "E_T3_Copilot_HumanAndBot",
+   "task_id": "T3",
+   "arm_id": "T10",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_HumanAndBot",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, GitHub Copilot versus Human (baseline) on Human and bot, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "All agents 58.2 21.8 9.1 11.0 32.8",
+   "page": 11,
+   "estimand_id": "E_T3_AllAgents_HumanAndBot",
+   "task_id": "T3",
+   "arm_id": "T11",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_HumanAndBot",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In AIDev agentic pull requests, All agents versus Human (baseline) on Human and bot, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "the merged share fell for all five agents (Claude Code from 77% to 47%, Codex from 87% to 66%)",
+   "page": 11,
+   "estimand_id": "E_T3_Codex_Merged_100to500",
+   "task_id": "T3",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_MergedShare",
+   "subgroup": "repositories with 100 to 500 stars",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In AIDev agentic pull requests, OpenAI Codex versus Human (baseline) on Merged share, for repositories with 100 to 500 stars.",
+   "check": "page"
+  },
+  {
+   "quote": "the merged share fell for all five agents (Claude Code from 77% to 47%, Codex from 87% to 66%)",
+   "page": 11,
+   "estimand_id": "E_T3_Claude_Merged_100to500",
+   "task_id": "T3",
+   "arm_id": "T8",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_MergedShare",
+   "subgroup": "repositories with 100 to 500 stars",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In AIDev agentic pull requests, Claude Code versus Human (baseline) on Merged share, for repositories with 100 to 500 stars.",
+   "check": "page"
+  },
+  {
+   "quote": "the merged share fell for all five agents (Claude Code from 77% to 47%, Codex from 87% to 66%)",
+   "page": 11,
+   "estimand_id": "E_T3_Codex_Merged_500plus",
+   "task_id": "T3",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_MergedShare",
+   "subgroup": "repositories with 500 or more stars",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In AIDev agentic pull requests, OpenAI Codex versus Human (baseline) on Merged share, for repositories with 500 or more stars.",
+   "check": "page"
+  },
+  {
+   "quote": "the merged share fell for all five agents (Claude Code from 77% to 47%, Codex from 87% to 66%)",
+   "page": 11,
+   "estimand_id": "E_T3_Claude_Merged_500plus",
+   "task_id": "T3",
+   "arm_id": "T8",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_MergedShare",
+   "subgroup": "repositories with 500 or more stars",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In AIDev agentic pull requests, Claude Code versus Human (baseline) on Merged share, for repositories with 500 or more stars.",
+   "check": "page"
+  },
+  {
+   "quote": "and the Codex median time to accept rose from about 0.5 minutes to about 20 minutes.",
+   "page": 11,
+   "estimand_id": "E_T3_Codex_Accept_100to500",
+   "task_id": "T3",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_AcceptTime",
+   "subgroup": "repositories with 100 to 500 stars",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In AIDev agentic pull requests, OpenAI Codex versus Human (baseline) on Hours to accept, for repositories with 100 to 500 stars.",
+   "check": "page"
+  },
+  {
+   "quote": "and the Codex median time to accept rose from about 0.5 minutes to about 20 minutes.",
+   "page": 11,
+   "estimand_id": "E_T3_Codex_Accept_500plus",
+   "task_id": "T3",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3_AcceptTime",
+   "subgroup": "repositories with 500 or more stars",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In AIDev agentic pull requests, OpenAI Codex versus Human (baseline) on Hours to accept, for repositories with 500 or more stars.",
+   "check": "page"
+  },
+  {
+   "quote": "0.5 1.0 +5.7% +0.0% −5.8% −15.1%",
+   "page": 6,
+   "estimand_id": "E_T1_METR_L1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_LeadTime",
+   "subgroup": "Baseline ρ₀ = 0.5, Review size s = 1.0",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Simulation experiment, METR (m = 1.19) versus No-AI baseline (simulated) on Simulated lead-time change, for Baseline ρ₀ = 0.5, Review size s = 1.0.",
+   "check": "page"
+  },
+  {
+   "quote": "0.5 1.2 +7.8% +2.8% −2.8% −9.7%",
+   "page": 6,
+   "estimand_id": "E_T1_METR_L2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_LeadTime",
+   "subgroup": "Baseline ρ₀ = 0.5, Review size s = 1.2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Simulation experiment, METR (m = 1.19) versus No-AI baseline (simulated) on Simulated lead-time change, for Baseline ρ₀ = 0.5, Review size s = 1.2.",
+   "check": "page"
+  },
+  {
+   "quote": "0.6 1.0 +4.9% +0.0% −5.4% −12.1%",
+   "page": 6,
+   "estimand_id": "E_T1_METR_L3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_LeadTime",
+   "subgroup": "Baseline ρ₀ = 0.6, Review size s = 1.0",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Simulation experiment, METR (m = 1.19) versus No-AI baseline (simulated) on Simulated lead-time change, for Baseline ρ₀ = 0.6, Review size s = 1.0.",
+   "check": "page"
+  },
+  {
+   "quote": "0.6 1.2 +8.9% +5.2% +2.3% +19.8%†",
+   "page": 6,
+   "estimand_id": "E_T1_METR_L4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_LeadTime",
+   "subgroup": "Baseline ρ₀ = 0.6, Review size s = 1.2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Simulation experiment, METR (m = 1.19) versus No-AI baseline (simulated) on Simulated lead-time change, for Baseline ρ₀ = 0.6, Review size s = 1.2.",
+   "check": "page"
+  },
+  {
+   "quote": "0.7 1.0 +4.6% +0.0% −3.7% +2.4%†",
+   "page": 6,
+   "estimand_id": "E_T1_METR_L5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_LeadTime",
+   "subgroup": "Baseline ρ₀ = 0.7, Review size s = 1.0",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Simulation experiment, METR (m = 1.19) versus No-AI baseline (simulated) on Simulated lead-time change, for Baseline ρ₀ = 0.7, Review size s = 1.0.",
+   "check": "page"
+  },
+  {
+   "quote": "0.7 1.2 +12.1% +11.7% +25.4%† unbounded",
+   "page": 6,
+   "estimand_id": "E_T1_METR_L6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_LeadTime",
+   "subgroup": "Baseline ρ₀ = 0.7, Review size s = 1.2, ungoverned",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 5",
+    "Figure 3"
+   ],
+   "statement": "In Simulation experiment, METR (m = 1.19) versus No-AI baseline (simulated) on Simulated lead-time change, for Baseline ρ₀ = 0.7, Review size s = 1.2, ungoverned.",
+   "check": "page"
+  },
+  {
+   "quote": "0.8 1.0 +2.2% +0.0% +2.1% unbounded",
+   "page": 6,
+   "estimand_id": "E_T1_METR_L7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_LeadTime",
+   "subgroup": "Baseline ρ₀ = 0.8, Review size s = 1.0",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Simulation experiment, METR (m = 1.19) versus No-AI baseline (simulated) on Simulated lead-time change, for Baseline ρ₀ = 0.8, Review size s = 1.0.",
+   "check": "page"
+  },
+  {
+   "quote": "0.8 1.2 +21.3% +41.7%† unbounded unbounded",
+   "page": 6,
+   "estimand_id": "E_T1_METR_L8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_LeadTime",
+   "subgroup": "Baseline ρ₀ = 0.8, Review size s = 1.2, ungoverned",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 5",
+    "Figure 3"
+   ],
+   "statement": "In Simulation experiment, METR (m = 1.19) versus No-AI baseline (simulated) on Simulated lead-time change, for Baseline ρ₀ = 0.8, Review size s = 1.2, ungoverned.",
+   "check": "page"
+  },
+  {
+   "quote": "0.7 METR (m = 1.19) +11.6% / −8% +10.5% / −10% +3.4% / −7%",
+   "page": 7,
+   "estimand_id": "E_T1_METR_L9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_LeadTime",
+   "subgroup": "Baseline ρ₀ = 0.7, Review size s = 1.2, Pull gate (6)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure 3"
+   ],
+   "statement": "In Simulation experiment, METR (m = 1.19) versus No-AI baseline (simulated) on Simulated lead-time change, for Baseline ρ₀ = 0.7, Review size s = 1.2, Pull gate (6).",
+   "check": "page"
+  },
+  {
+   "quote": "0.7 METR (m = 1.19) +11.6% / −8% +10.5% / −10% +3.4% / −7%",
+   "page": 7,
+   "estimand_id": "E_T1_METR_L10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_LeadTime",
+   "subgroup": "Baseline ρ₀ = 0.7, Review size s = 1.2, +1 reviewer",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure 3"
+   ],
+   "statement": "In Simulation experiment, METR (m = 1.19) versus No-AI baseline (simulated) on Simulated lead-time change, for Baseline ρ₀ = 0.7, Review size s = 1.2, +1 reviewer.",
+   "check": "page"
+  },
+  {
+   "quote": "0.8 METR (m = 1.19) +21.3% / −8% +9.2% / −13% −1.4% / −7%",
+   "page": 7,
+   "estimand_id": "E_T1_METR_L11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_LeadTime",
+   "subgroup": "Baseline ρ₀ = 0.8, Review size s = 1.2, Pull gate (6)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure 3"
+   ],
+   "statement": "In Simulation experiment, METR (m = 1.19) versus No-AI baseline (simulated) on Simulated lead-time change, for Baseline ρ₀ = 0.8, Review size s = 1.2, Pull gate (6).",
+   "check": "page"
+  },
+  {
+   "quote": "0.8 METR (m = 1.19) +21.3% / −8% +9.2% / −13% −1.4% / −7%",
+   "page": 7,
+   "estimand_id": "E_T1_METR_L12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_LeadTime",
+   "subgroup": "Baseline ρ₀ = 0.8, Review size s = 1.2, +1 reviewer",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5",
+    "Figure 3"
+   ],
+   "statement": "In Simulation experiment, METR (m = 1.19) versus No-AI baseline (simulated) on Simulated lead-time change, for Baseline ρ₀ = 0.8, Review size s = 1.2, +1 reviewer.",
+   "check": "page"
+  },
+  {
+   "quote": "0.7 1.2 +12.1% +11.7% +25.4%† unbounded",
+   "page": 6,
+   "estimand_id": "E_T1_METR_T1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_Throughput",
+   "subgroup": "Baseline ρ₀ = 0.7, Review size s = 1.2, ungoverned",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Simulation experiment, METR (m = 1.19) versus No-AI baseline (simulated) on Throughput change, for Baseline ρ₀ = 0.7, Review size s = 1.2, ungoverned.",
+   "check": "page"
+  },
+  {
+   "quote": "0.7 METR (m = 1.19) +11.6% / −8% +10.5% / −10% +3.4% / −7%",
+   "page": 7,
+   "estimand_id": "E_T1_METR_T2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_Throughput",
+   "subgroup": "Baseline ρ₀ = 0.7, Review size s = 1.2, Pull gate (6)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Simulation experiment, METR (m = 1.19) versus No-AI baseline (simulated) on Throughput change, for Baseline ρ₀ = 0.7, Review size s = 1.2, Pull gate (6).",
+   "check": "page"
+  },
+  {
+   "quote": "0.7 METR (m = 1.19) +11.6% / −8% +10.5% / −10% +3.4% / −7%",
+   "page": 7,
+   "estimand_id": "E_T1_METR_T3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_Throughput",
+   "subgroup": "Baseline ρ₀ = 0.7, Review size s = 1.2, +1 reviewer",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Simulation experiment, METR (m = 1.19) versus No-AI baseline (simulated) on Throughput change, for Baseline ρ₀ = 0.7, Review size s = 1.2, +1 reviewer.",
+   "check": "page"
+  },
+  {
+   "quote": "0.8 1.2 +21.3% +41.7%† unbounded unbounded",
+   "page": 6,
+   "estimand_id": "E_T1_METR_T4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_Throughput",
+   "subgroup": "Baseline ρ₀ = 0.8, Review size s = 1.2, ungoverned",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Simulation experiment, METR (m = 1.19) versus No-AI baseline (simulated) on Throughput change, for Baseline ρ₀ = 0.8, Review size s = 1.2, ungoverned.",
+   "check": "page"
+  },
+  {
+   "quote": "0.8 METR (m = 1.19) +21.3% / −8% +9.2% / −13% −1.4% / −7%",
+   "page": 7,
+   "estimand_id": "E_T1_METR_T5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_Throughput",
+   "subgroup": "Baseline ρ₀ = 0.8, Review size s = 1.2, Pull gate (6)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Simulation experiment, METR (m = 1.19) versus No-AI baseline (simulated) on Throughput change, for Baseline ρ₀ = 0.8, Review size s = 1.2, Pull gate (6).",
+   "check": "page"
+  },
+  {
+   "quote": "0.8 METR (m = 1.19) +21.3% / −8% +9.2% / −13% −1.4% / −7%",
+   "page": 7,
+   "estimand_id": "E_T1_METR_T6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_Throughput",
+   "subgroup": "Baseline ρ₀ = 0.8, Review size s = 1.2, +1 reviewer",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Simulation experiment, METR (m = 1.19) versus No-AI baseline (simulated) on Throughput change, for Baseline ρ₀ = 0.8, Review size s = 1.2, +1 reviewer.",
+   "check": "page"
+  },
+  {
+   "quote": "20% −11.2% −4.2% +3.8%",
+   "page": 4,
+   "estimand_id": "E_T4_METR_20",
+   "task_id": "T4",
+   "arm_id": "T12",
+   "vs_arm_id": "C4",
+   "outcome_id": "O4_LeadTime",
+   "subgroup": "p = 20%",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Analytical schedule model, METR (m = 1.19) versus No-AI baseline (analytical) on Net lead-time change, for p = 20%.",
+   "check": "page"
+  },
+  {
+   "quote": "30% −16.7% −6.3% +5.7%",
+   "page": 4,
+   "estimand_id": "E_T4_METR_30",
+   "task_id": "T4",
+   "arm_id": "T12",
+   "vs_arm_id": "C4",
+   "outcome_id": "O4_LeadTime",
+   "subgroup": "p = 30%",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Analytical schedule model, METR (m = 1.19) versus No-AI baseline (analytical) on Net lead-time change, for p = 30%.",
+   "check": "page"
+  },
+  {
+   "quote": "40% −22.3% −8.4% +7.6%",
+   "page": 4,
+   "estimand_id": "E_T4_METR_40",
+   "task_id": "T4",
+   "arm_id": "T12",
+   "vs_arm_id": "C4",
+   "outcome_id": "O4_LeadTime",
+   "subgroup": "p = 40%",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Analytical schedule model, METR (m = 1.19) versus No-AI baseline (analytical) on Net lead-time change, for p = 40%.",
+   "check": "page"
+  },
+  {
+   "quote": "20% −11.2% −4.2% +3.8%",
+   "page": 4,
+   "estimand_id": "E_T4_Google_20",
+   "task_id": "T4",
+   "arm_id": "T13",
+   "vs_arm_id": "C4",
+   "outcome_id": "O4_LeadTime",
+   "subgroup": "p = 20%",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Analytical schedule model, Google (m = 0.79) versus No-AI baseline (analytical) on Net lead-time change, for p = 20%.",
+   "check": "page"
+  },
+  {
+   "quote": "30% −16.7% −6.3% +5.7%",
+   "page": 4,
+   "estimand_id": "E_T4_Google_30",
+   "task_id": "T4",
+   "arm_id": "T13",
+   "vs_arm_id": "C4",
+   "outcome_id": "O4_LeadTime",
+   "subgroup": "p = 30%",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Analytical schedule model, Google (m = 0.79) versus No-AI baseline (analytical) on Net lead-time change, for p = 30%.",
+   "check": "page"
+  },
+  {
+   "quote": "40% −22.3% −8.4% +7.6%",
+   "page": 4,
+   "estimand_id": "E_T4_Google_40",
+   "task_id": "T4",
+   "arm_id": "T13",
+   "vs_arm_id": "C4",
+   "outcome_id": "O4_LeadTime",
+   "subgroup": "p = 40%",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Analytical schedule model, Google (m = 0.79) versus No-AI baseline (analytical) on Net lead-time change, for p = 40%.",
+   "check": "page"
+  },
+  {
+   "quote": "20% −11.2% −4.2% +3.8%",
+   "page": 4,
+   "estimand_id": "E_T4_Peng_20",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C4",
+   "outcome_id": "O4_LeadTime",
+   "subgroup": "p = 20%",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Analytical schedule model, Peng (m = 0.442) versus No-AI baseline (analytical) on Net lead-time change, for p = 20%.",
+   "check": "page"
+  },
+  {
+   "quote": "30% −16.7% −6.3% +5.7%",
+   "page": 4,
+   "estimand_id": "E_T4_Peng_30",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C4",
+   "outcome_id": "O4_LeadTime",
+   "subgroup": "p = 30%",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Analytical schedule model, Peng (m = 0.442) versus No-AI baseline (analytical) on Net lead-time change, for p = 30%.",
+   "check": "page"
+  },
+  {
+   "quote": "40% −22.3% −8.4% +7.6%",
+   "page": 4,
+   "estimand_id": "E_T4_Peng_40",
+   "task_id": "T4",
+   "arm_id": "T14",
+   "vs_arm_id": "C4",
+   "outcome_id": "O4_LeadTime",
+   "subgroup": "p = 40%",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Analytical schedule model, Peng (m = 0.442) versus No-AI baseline (analytical) on Net lead-time change, for p = 40%.",
+   "check": "page"
+  },
+  {
+   "quote": "+25% 0.75 3.0 2.0×",
+   "page": 4,
+   "estimand_id": "E_T4_Vol25_WF",
+   "task_id": "T4",
+   "arm_id": "T15",
+   "vs_arm_id": "C4",
+   "outcome_id": "O4_WaitFactor",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "scenario_contrast",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Analytical schedule model, +25% volume versus No-AI baseline (analytical) on Relative wait factor, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "+25% 0.75 3.0 2.0×",
+   "page": 4,
+   "estimand_id": "E_T4_Vol25_WC",
+   "task_id": "T4",
+   "arm_id": "T15",
+   "vs_arm_id": "C4",
+   "outcome_id": "O4_WaitChange",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "scenario_contrast",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Analytical schedule model, +25% volume versus No-AI baseline (analytical) on Wait vs baseline, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "+50% 0.90 9.0 6.0×",
+   "page": 4,
+   "estimand_id": "E_T4_Vol50_WF",
+   "task_id": "T4",
+   "arm_id": "T16",
+   "vs_arm_id": "C4",
+   "outcome_id": "O4_WaitFactor",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "scenario_contrast",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Analytical schedule model, +50% volume versus No-AI baseline (analytical) on Relative wait factor, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "+50% 0.90 9.0 6.0×",
+   "page": 4,
+   "estimand_id": "E_T4_Vol50_WC",
+   "task_id": "T4",
+   "arm_id": "T16",
+   "vs_arm_id": "C4",
+   "outcome_id": "O4_WaitChange",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "scenario_contrast",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Analytical schedule model, +50% volume versus No-AI baseline (analytical) on Wait vs baseline, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "+66% ≈ 1.00 unbounded queue grows without limit",
+   "page": 4,
+   "estimand_id": "E_T4_Vol66_WF",
+   "task_id": "T4",
+   "arm_id": "T17",
+   "vs_arm_id": "C4",
+   "outcome_id": "O4_WaitFactor",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "scenario_contrast",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Analytical schedule model, +66% volume versus No-AI baseline (analytical) on Relative wait factor, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "+66% ≈ 1.00 unbounded queue grows without limit",
+   "page": 4,
+   "estimand_id": "E_T4_Vol66_WC",
+   "task_id": "T4",
+   "arm_id": "T17",
+   "vs_arm_id": "C4",
+   "outcome_id": "O4_WaitChange",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "scenario_contrast",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Analytical schedule model, +66% volume versus No-AI baseline (analytical) on Wait vs baseline, for full sample.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "rails/rails 656 62 12.7 46.8 17 28",
+   "page": 8,
+   "label": "rails/rails",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Pull requests from the rails/rails repository.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "PrestaShop/PrestaShop 1,361 59 68.0 337.1 56 138",
+   "page": 8,
+   "label": "PrestaShop/PrestaShop",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Pull requests from the PrestaShop/PrestaShop repository.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "moby/moby 1,454 29 20.2 90.6 41 229",
+   "page": 8,
+   "label": "moby/moby",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Pull requests from the moby/moby repository.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "microsoft/vscode 1,022 13 1.9 19.9 35 154",
+   "page": 8,
+   "label": "microsoft/vscode",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Pull requests from the microsoft/vscode repository.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "symfony/symfony 593 12 18.9 12.4 42 28",
+   "page": 8,
+   "label": "symfony/symfony",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Pull requests from the symfony/symfony repository.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "opencv/opencv 682 8 22.4 32.4 15 19",
+   "page": 8,
+   "label": "opencv/opencv",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Pull requests from the opencv/opencv repository.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "containerd/containerd 1,449 5 37.9 132.7 26 175",
+   "page": 8,
+   "label": "containerd/containerd",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Pull requests from the containerd/containerd repository.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "doctrine/orm 420 2 60.9 225.6 54 77",
+   "page": 8,
+   "label": "doctrine/orm",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Pull requests from the doctrine/orm repository.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "laravel/framework 9 1 0.1 906.0 6 413",
+   "page": 8,
+   "label": "laravel/framework",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Pull requests from the laravel/framework repository.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Random-effects meta-analysis, six repositories",
+   "page": 9,
+   "label": "six repositories",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Pooled meta-analysis subset of the six repositories with at least eight AI pull requests.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Lead time ≤ 90 days only (sensitivity)",
+   "page": 9,
+   "label": "Lead time ≤ 90 days only",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Sensitivity check subset restricted to branches merged within 90 days.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Between repositories with 100 to 500 stars and those with 500 or more, the merged share fell for all five agents",
+   "page": 11,
+   "label": "repositories with 100 to 500 stars",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Pull requests opened in repositories having between 100 and 500 GitHub stars.",
+   "ordered_by": "stars",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "and the Codex median time to accept rose from about 0.5 minutes to about 20 minutes.",
+   "page": 11,
+   "label": "repositories with 500 or more stars",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "Pull requests opened in repositories having 500 or more GitHub stars.",
+   "ordered_by": "stars",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "0.5 1.0 +5.7% +0.0% −5.8% −15.1%",
+   "page": 6,
+   "label": "Baseline ρ₀ = 0.5, Review size s = 1.0",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Simulation condition with baseline review utilization 0.5 and review size multiplier 1.0.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "0.5 1.2 +7.8% +2.8% −2.8% −9.7%",
+   "page": 6,
+   "label": "Baseline ρ₀ = 0.5, Review size s = 1.2",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Simulation condition with baseline review utilization 0.5 and review size multiplier 1.2.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "0.6 1.0 +4.9% +0.0% −5.4% −12.1%",
+   "page": 6,
+   "label": "Baseline ρ₀ = 0.6, Review size s = 1.0",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Simulation condition with baseline review utilization 0.6 and review size multiplier 1.0.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "0.6 1.2 +8.9% +5.2% +2.3% +19.8%†",
+   "page": 6,
+   "label": "Baseline ρ₀ = 0.6, Review size s = 1.2",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Simulation condition with baseline review utilization 0.6 and review size multiplier 1.2.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "0.7 1.0 +4.6% +0.0% −3.7% +2.4%†",
+   "page": 6,
+   "label": "Baseline ρ₀ = 0.7, Review size s = 1.0",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Simulation condition with baseline review utilization 0.7 and review size multiplier 1.0.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "0.7 1.2 +12.1% +11.7% +25.4%† unbounded",
+   "page": 6,
+   "label": "Baseline ρ₀ = 0.7, Review size s = 1.2, ungoverned",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Simulation condition with baseline review utilization 0.7 and review size multiplier 1.2, without governance controls.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "0.8 1.0 +2.2% +0.0% +2.1% unbounded",
+   "page": 6,
+   "label": "Baseline ρ₀ = 0.8, Review size s = 1.0",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Simulation condition with baseline review utilization 0.8 and review size multiplier 1.0.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "0.8 1.2 +21.3% +41.7%† unbounded unbounded",
+   "page": 6,
+   "label": "Baseline ρ₀ = 0.8, Review size s = 1.2, ungoverned",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Simulation condition with baseline review utilization 0.8 and review size multiplier 1.2, without governance controls.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "0.7 METR (m = 1.19) +11.6% / −8% +10.5% / −10% +3.4% / −7%",
+   "page": 7,
+   "label": "Baseline ρ₀ = 0.7, Review size s = 1.2, Pull gate (6)",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Simulation condition with baseline utilization 0.7, size multiplier 1.2, implementing a pull gate control.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "0.7 No coding effect +12.3% / +0% +6.6% / −5% −1.9% / −0%",
+   "page": 7,
+   "label": "Baseline ρ₀ = 0.7, Review size s = 1.2, +1 reviewer",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Simulation condition with baseline utilization 0.7, size multiplier 1.2, adding an extra reviewer.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "0.8 METR (m = 1.19) +21.3% / −8% +9.2% / −13% −1.4% / −7%",
+   "page": 7,
+   "label": "Baseline ρ₀ = 0.8, Review size s = 1.2, Pull gate (6)",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Simulation condition with baseline utilization 0.8, size multiplier 1.2, implementing a pull gate control.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "0.8 No coding effect +46.4% / −0% +6.5% / −9% −5.5% / +0%",
+   "page": 7,
+   "label": "Baseline ρ₀ = 0.8, Review size s = 1.2, +1 reviewer",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Simulation condition with baseline utilization 0.8, size multiplier 1.2, adding an extra reviewer.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "20% −11.2% −4.2% +3.8%",
+   "page": 4,
+   "label": "p = 20%",
+   "task_ids": [
+    "T4"
+   ],
+   "definition": "Analytical scenario assuming coding comprises 20% of the project lead time.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "30% −16.7% −6.3% +5.7%",
+   "page": 4,
+   "label": "p = 30%",
+   "task_ids": [
+    "T4"
+   ],
+   "definition": "Analytical scenario assuming coding comprises 30% of the project lead time.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "40% −22.3% −8.4% +7.6%",
+   "page": 4,
+   "label": "p = 40%",
+   "task_ids": [
+    "T4"
+   ],
+   "definition": "Analytical scenario assuming coding comprises 40% of the project lead time.",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

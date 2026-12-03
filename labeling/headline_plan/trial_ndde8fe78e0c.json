@@ -1,0 +1,3044 @@
+{
+ "record_id": "ndde8fe78e0c",
+ "title": "Decoding the agility of artificial intelligence-assisted human design teams",
+ "at": "2026-12-03 16:19",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 42604,
+  "output_tokens": 3212,
+  "thinking_tokens": 12070
+ },
+ "cost": 0.268592,
+ "tasks": [
+  {
+   "quote": "In the experiment, every team mimics a new company specializing in package and food delivery using drones. The company must maximize proﬁt by designing and operating a drone ﬂeet to succeed.",
+   "page": 6,
+   "task_id": "T1",
+   "name": "Drone design and operations planning",
+   "description": "Teams of six participants mimic a delivery company by designing drones, generating operation plans, and selecting markets to maximize profit within a budget.",
+   "sample": "264 participants forming 44 teams of 6 members each (mostly undergraduate and graduate engineering students)",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Data is obtained from 44 teams, resulting in 11 teams per condition.",
+   "page": 11,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Human-only teams",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Participants complete the task without access to the assistive AI agents.",
+   "sample": "Human-only teams",
+   "n": 132,
+   "n_quote": "Data is obtained from 44 teams, resulting in 11 teams per condition.",
+   "n_page": 11,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Two assistive AI agents are also incorporated in HyForm: a design agent, which aids designers in creating drones, and an operations agent, which aids operations planners in building and operating drone ﬂeets.",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI-assisted human teams",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Participants have access to a design AI agent to assist in creating drones and an operations AI agent to assist in building and operating drone fleets.",
+   "sample": "AI-assisted human teams",
+   "n": 132,
+   "n_quote": "Data is obtained from 44 teams, resulting in 11 teams per condition.",
+   "n_page": 11,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Therefore, the team-level performance is evaluated through each team’s highest proﬁt.",
+   "page": 12,
+   "outcome_id": "O1",
+   "measure": "Highest team profit",
+   "unit": "USD",
+   "direction": "up",
+   "how_measured": "The highest profit achieved by the team's operations plan over the course of the experiment, tracked by the platform.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "profit",
+   "check": "page"
+  },
+  {
+   "quote": "we use the rate of change of team performance over time as a proxy of team agility with respect to evolving changes.",
+   "page": 15,
+   "outcome_id": "O2",
+   "measure": "Rate of change of team profit",
+   "unit": "USD per time",
+   "direction": "up",
+   "how_measured": "The slope of the fitting line for team profit over time.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "slope",
+   "check": "page"
+  },
+  {
+   "quote": "The average drone quality of each team measures team performance in the design discipline.",
+   "page": 13,
+   "outcome_id": "O3",
+   "measure": "Average drone quality",
+   "unit": "index",
+   "direction": "up",
+   "how_measured": "A utility function calculated based on drone range, velocity, payload, and cost, normalized across designs.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We measure the quality of an operations plan as the proﬁt made by the plan.",
+   "page": 13,
+   "outcome_id": "O4",
+   "measure": "Operations plan profit",
+   "unit": "USD",
+   "direction": "up",
+   "how_measured": "The calculated profit of an operations plan based on delivered package and food masses minus costs.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "profit",
+   "check": "page"
+  },
+  {
+   "quote": "we only measure the discipline-level performance for the design and operations disciplines.",
+   "page": 12,
+   "outcome_id": "O5",
+   "measure": "Number of drone designs",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "The count of valid drone designs produced by the design discipline.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "although the AI-assisted human teams and the human-only teams achieve a similar number of drone designs and operations plans",
+   "page": 16,
+   "outcome_id": "O6",
+   "measure": "Number of operations plans",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "The count of operations plans generated by the operations discipline.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "every communication sent through each channel, and each generated solution is tracked by HyForm for later analysis.",
+   "page": 6,
+   "outcome_id": "O7",
+   "measure": "Communication count",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "The volume of textual messages sent through the platform's communication channels.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "communication volume",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "During the experiment, every action performed through each module, every communication sent through each channel... is tracked by HyForm",
+   "page": 6,
+   "outcome_id": "O8",
+   "measure": "Action count",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "The volume of actions performed by users in the platform's modules.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "action volume",
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "These change ratios are computed as the ratios of action or communication counts after and before the structural reconﬁgurations",
+   "page": 15,
+   "outcome_id": "O9",
+   "measure": "Action change ratio",
+   "unit": "ratio",
+   "direction": "down",
+   "how_measured": "The ratio of action counts after the structural reconfiguration to before it.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "agility",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "These ratios are derived by dividing the action/communication count after a reconﬁguration by that before the reconﬁguration.",
+   "page": 17,
+   "outcome_id": "O10",
+   "measure": "Communication change ratio",
+   "unit": "ratio",
+   "direction": "down",
+   "how_measured": "The ratio of communication counts after the structural reconfiguration to before it.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "agility",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "they also evolve their operations plans more eﬃciently, indicated through the steeper ( p < 0.001) slope of the ﬁtting line for plan proﬁt.",
+   "page": 19,
+   "outcome_id": "O11",
+   "measure": "Operations plan profit slope",
+   "unit": "slope",
+   "direction": "up",
+   "how_measured": "The slope of the linear regression fitting line for operations plan profit over time.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "slope",
+   "check": "page"
+  },
+  {
+   "quote": "the AI-assisted teams obtain more eﬀective drones over the experiment, indicated by the higher intercept (p < 0.001) of the ﬁtting line for drone quality",
+   "page": 19,
+   "outcome_id": "O12",
+   "measure": "Drone quality intercept",
+   "unit": "index",
+   "direction": "up",
+   "how_measured": "The intercept of the linear regression fitting line for drone quality over time.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "There is a negative correlation between the action count and communication count for the human-only teams",
+   "page": 19,
+   "outcome_id": "O13",
+   "measure": "Correlation between action and communication counts",
+   "unit": "correlation coefficient",
+   "direction": "neutral",
+   "how_measured": "The statistical correlation between action count and communication count.",
+   "finding_type": "performance_dispersion",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Figure 10 shows the percentage of team activities within each hidden state in 10-min periods.",
+   "page": 19,
+   "outcome_id": "O14",
+   "measure": "Percentage of team activities",
+   "unit": "percentage",
+   "direction": "neutral",
+   "how_measured": "The percentage of design actions and communications corresponding to specific hidden states inferred by a Hidden Markov Model.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "activity allocation",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Latent Semantic Analysis (LSA) ( Landauer et al., 1998 ) is utilized to compare the content of the team communications across the diﬀerent communication channels.",
+   "page": 14,
+   "outcome_id": "O15",
+   "measure": "Semantic distance",
+   "unit": "distance",
+   "direction": "down",
+   "how_measured": "The cosine distance between document vectors of team communications computed via Latent Semantic Analysis.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "communication cohesion",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Team communications containing the corresponding keywords are identiﬁed as team coordination directly relevant to problem solving",
+   "page": 20,
+   "outcome_id": "O16",
+   "measure": "Problem-solving team coordination",
+   "unit": "frequency",
+   "direction": "up",
+   "how_measured": "The occurrence of specific keywords indicating problem-solving relevance in team chat messages.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "communication content",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the AI-assisted human teams design more complex and often better-performing drones by adding components at distant locations.",
+   "page": 21,
+   "outcome_id": "O17",
+   "measure": "Drone design space exploration",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "The aggregate spatial configurations of components (e.g., airfoils) applied in the drone designs.",
+   "finding_type": "output_diversity",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the AI-assisted human teams search more of the operations design space by serving more customers than the human-only teams.",
+   "page": 23,
+   "outcome_id": "O18",
+   "measure": "Operations design space exploration",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "The number and location distance of customers served by operations plans.",
+   "finding_type": "output_diversity",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "not_found"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "However, the AI-assisted human teams improve their proﬁts more rapidly over the experiment, as indicated by the steeper ( p < 0.001) slope of the ﬁtting line for team proﬁt.",
+   "page": 16,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Rate of change of team profit.",
+   "check": "page"
+  },
+  {
+   "quote": "With the AI assistance, the AI-assisted human teams achieve signiﬁcantly higher ﬁnal performance than the human-only teams on average",
+   "page": 16,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Highest team profit.",
+   "check": "page"
+  },
+  {
+   "quote": "Signiﬁcant performance improvements are also observed at the discipline level in terms of drone quality (p < 0.001, Figure 6 C)",
+   "page": 16,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Average drone quality.",
+   "check": "page"
+  },
+  {
+   "quote": "Signiﬁcant performance improvements are also observed at the discipline level in terms of drone quality (p < 0.001, Figure 6 C) and plan proﬁt (p < 0.001, Figure 6 D)",
+   "page": 16,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Operations plan profit.",
+   "check": "page"
+  },
+  {
+   "quote": "although the AI-assisted human teams and the human-only teams achieve a similar number of drone designs",
+   "page": 16,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Number of drone designs.",
+   "check": "page"
+  },
+  {
+   "quote": "although the AI-assisted human teams and the human-only teams achieve a similar number of drone designs and operations plans (p > 0.05, Figure 6E,F).",
+   "page": 16,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Number of operations plans.",
+   "check": "page"
+  },
+  {
+   "quote": "When teams face the restricting reconﬁguration, the AI assistance enables the operations planners to increase their communication count ( p ¼ 0.005, Figure 7A)",
+   "page": 16,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "operations planners during restricting reconfiguration",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Communication count, for operations planners during restricting reconfiguration.",
+   "check": "page"
+  },
+  {
+   "quote": "When teams face the restricting reconﬁguration, the AI assistance enables the operations planners to increase their communication count ( p ¼ 0.005, Figure 7A) with a similar action count (Figure 7B)",
+   "page": 16,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "operations planners during restricting reconfiguration",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Action count, for operations planners during restricting reconfiguration.",
+   "check": "page"
+  },
+  {
+   "quote": "When teams face the opening reconﬁguration, the AI assistance allows the drone designers to increase their communication count ( p ¼ 0.029, Figure 7 C)",
+   "page": 16,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "drone designers during opening reconfiguration",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Communication count, for drone designers during opening reconfiguration.",
+   "check": "page"
+  },
+  {
+   "quote": "When teams face the opening reconﬁguration, the AI assistance allows the drone designers to increase their communication count ( p ¼ 0.029, Figure 7 C) in response to increased information sources while performing an unaﬀected number of actions ( Figure 7 D).",
+   "page": 16,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "drone designers during opening reconfiguration",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Action count, for drone designers during opening reconfiguration.",
+   "check": "page"
+  },
+  {
+   "quote": "The AI-assisted human teams see no signiﬁcant diﬀerences in change ratios, whereas the human-only teams exhibit signiﬁcant diﬀerences in both action and communication change ratios",
+   "page": 17,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "restricting reconfiguration",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Action change ratio, for restricting reconfiguration.",
+   "check": "page"
+  },
+  {
+   "quote": "The AI-assisted human teams see no signiﬁcant diﬀerences in change ratios, whereas the human-only teams exhibit signiﬁcant diﬀerences in both action and communication change ratios between the opening and restricting reconﬁgurations.",
+   "page": 17,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "opening reconfiguration",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Action change ratio, for opening reconfiguration.",
+   "check": "page"
+  },
+  {
+   "quote": "The AI-assisted human teams see no signiﬁcant diﬀerences in change ratios, whereas the human-only teams exhibit signiﬁcant diﬀerences in both action and communication change ratios",
+   "page": 17,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "restricting reconfiguration",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Communication change ratio, for restricting reconfiguration.",
+   "check": "page"
+  },
+  {
+   "quote": "The AI-assisted human teams see no signiﬁcant diﬀerences in change ratios, whereas the human-only teams exhibit signiﬁcant diﬀerences in both action and communication change ratios between the opening and restricting reconﬁgurations.",
+   "page": 17,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "opening reconfiguration",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Communication change ratio, for opening reconfiguration.",
+   "check": "page"
+  },
+  {
+   "quote": "the AI-assisted teams obtain more eﬀective drones over the experiment, indicated by the higher intercept (p < 0.001) of the ﬁtting line for drone quality",
+   "page": 19,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Drone quality intercept.",
+   "check": "page"
+  },
+  {
+   "quote": "they also evolve their operations plans more eﬃciently, indicated through the steeper ( p < 0.001) slope of the ﬁtting line for plan proﬁt.",
+   "page": 19,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Operations plan profit slope.",
+   "check": "page"
+  },
+  {
+   "quote": "the comparison of the action count and the communication count ( Figure 8 C,D) shows that the designers in the AI-assisted human teams perform fewer actions ( p ¼ 0.031, Figure 8D) compared to the human-only teams on average.",
+   "page": 19,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "drone designers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Action count, for drone designers.",
+   "check": "page"
+  },
+  {
+   "quote": "the comparison of the action count and the communication count ( Figure 8 C,D) shows that the designers in the AI-assisted human teams perform fewer actions",
+   "page": 19,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "drone designers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Communication count, for drone designers.",
+   "check": "page"
+  },
+  {
+   "quote": "There is a negative correlation between the action count and communication count for the human-only teams ( p ¼ 0.002, Figure 8 E), while such correlation is not signiﬁcant for the AI-assisted human teams ( p > 0.05).",
+   "page": 19,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Correlation between action and communication counts.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 10: Comparison in the percentage of design activities within each hidden state between the human-only and AI-assisted human teams.",
+   "page": 22,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "information handling state",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Percentage of team activities, for information handling state.",
+   "check": "page"
+  },
+  {
+   "quote": "The diﬀerences between the human-only and AI-assisted teams with p-values < 0.1 are shown in the plots",
+   "page": 22,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "drone parameter design state",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Percentage of team activities, for drone parameter design state.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparison in the percentage of design activities within each hidden state between the human-only and AI-assisted human teams.",
+   "page": 22,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "path planning state",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Percentage of team activities, for path planning state.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparison in the percentage of design activities within each hidden state between the human-only and AI-assisted human teams. The diﬀerences between the human-only and AI-assisted teams with p-values < 0.1 are shown in the plots",
+   "page": 22,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "drone configuration design state",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Percentage of team activities, for drone configuration design state.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 10: Comparison in the percentage of design activities within each hidden state between the human-only and AI-assisted human teams. The diﬀerences between the human-only and AI-assisted teams with p-values < 0.1 are shown in the plots",
+   "page": 22,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "scenario generation state",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 10"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Percentage of team activities, for scenario generation state.",
+   "check": "page"
+  },
+  {
+   "quote": "The semantic distance matrices ( Figure 11 ) illustrate that the distance value in each cell of the matrix for the AI-assisted human teams is smaller (i.e., higher cohesion) than its corresponding value for the human-only teams",
+   "page": 19,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 11"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Semantic distance.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 12 suggests that the AI assistance enables more information sharing and assimilation directly related to problem solving for the AI-assisted teams",
+   "page": 20,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 12"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Problem-solving team coordination.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 13A shows that the human-only teams concentrate on minor modiﬁcations... In contrast, the AI-assisted human teams design more complex and often better-performing drones by adding components at distant locations.",
+   "page": 21,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 13"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Drone design space exploration.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Together, Figure 14 A,B show that the AI-assisted human teams search more of the operations design space by serving more customers than the human-only teams.",
+   "page": 22,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 14"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Operations design space exploration.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "The AI-assisted human teams see no signiﬁcant diﬀerences in change ratios, whereas the human-only teams exhibit signiﬁcant diﬀerences in both action and communication change ratios between the opening and restricting reconﬁgurations.",
+   "page": 17,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "restricting vs opening reconfiguration",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Action change ratio, for restricting vs opening reconfiguration.",
+   "check": "page"
+  },
+  {
+   "quote": "The AI-assisted human teams see no signiﬁcant diﬀerences in change ratios, whereas the human-only teams exhibit signiﬁcant diﬀerences in both action and communication change ratios between the opening and restricting reconﬁgurations.",
+   "page": 17,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "restricting vs opening reconfiguration",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Drone design and operations planning, AI-assisted human teams versus Human-only teams on Communication change ratio, for restricting vs opening reconfiguration.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Main text states this result when discussing team agility on rate of change of team profit.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 16
+   },
+   "specification": "Comparison of fitting line slopes between conditions",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "p < 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "However, the AI-assisted human teams improve their proﬁts more rapidly over the experiment, as indicated by the steeper ( p < 0.001) slope of the ﬁtting line for team proﬁt.",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_2",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Main text result for final performance (highest team profit).",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 16
+   },
+   "specification": "Comparison of final outcomes between conditions",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "p < 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "With the AI assistance, the AI-assisted human teams achieve signiﬁcantly higher ﬁnal performance than the human-only teams on average (p < 0.001, Figure 6 B).",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_3",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Main text result for drone quality.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 16
+   },
+   "specification": "Comparison of final outcomes between conditions",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "p < 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Signiﬁcant performance improvements are also observed at the discipline level in terms of drone quality (p < 0.001, Figure 6 C) and plan proﬁt (p < 0.001, Figure 6 D), although the AI-assisted human teams and the human-only teams achieve a similar number of drone designs and operations plans (p > 0.05, Figure 6E,F).",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_4",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Main text result for operations plan profit.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 16
+   },
+   "specification": "Comparison of final outcomes between conditions",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "p < 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Signiﬁcant performance improvements are also observed at the discipline level in terms of drone quality (p < 0.001, Figure 6 C) and plan proﬁt (p < 0.001, Figure 6 D), although the AI-assisted human teams and the human-only teams achieve a similar number of drone designs and operations plans (p > 0.05, Figure 6E,F).",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_5",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Main text result for number of drone designs.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 16
+   },
+   "specification": "Comparison of final outcomes between conditions",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "p > 0.05",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Signiﬁcant performance improvements are also observed at the discipline level in terms of drone quality (p < 0.001, Figure 6 C) and plan proﬁt (p < 0.001, Figure 6 D), although the AI-assisted human teams and the human-only teams achieve a similar number of drone designs and operations plans (p > 0.05, Figure 6E,F).",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_6",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Main text result for number of operations plans.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 16
+   },
+   "specification": "Comparison of final outcomes between conditions",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "p > 0.05",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Signiﬁcant performance improvements are also observed at the discipline level in terms of drone quality (p < 0.001, Figure 6 C) and plan proﬁt (p < 0.001, Figure 6 D), although the AI-assisted human teams and the human-only teams achieve a similar number of drone designs and operations plans (p > 0.05, Figure 6E,F).",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_7",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Main text result for communication count among operations planners during restricting reconfiguration.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 16
+   },
+   "specification": "Comparison of counts between conditions",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.005,
+   "p_reported": "p = 0.005",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "When teams face the restricting reconﬁguration, the AI assistance enables the operations planners to increase their communication count",
+   "placement_page": 16,
+   "quote": "When teams face the restricting reconﬁguration, the AI assistance enables the operations planners to increase their communication count ( p = 0.005, Figure 7A) with a similar action count (Figure 7B) in response to an improved need for passing information between the design and business disciplines.",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "est_8",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Main text result for communication count among drone designers during opening reconfiguration.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 16
+   },
+   "specification": "Comparison of counts between conditions",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.029,
+   "p_reported": "p = 0.029",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "When teams face the opening reconﬁguration, the AI assistance allows the drone designers to increase their communication count",
+   "placement_page": 16,
+   "quote": "When teams face the opening reconﬁguration, the AI assistance allows the drone designers to increase their communication count ( p = 0.029, Figure 7 C) in response to increased information sources while performing an unaﬀected number of actions ( Figure 7 D).",
+   "page": 16,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "est_9",
+   "estimand_id": "E15",
+   "role": "main",
+   "why_role": "Main text result for drone quality intercept.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 19
+   },
+   "specification": "Comparison of fitting line intercepts between conditions",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "p < 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "As illustrated by the regressions shown in Figure 8A,B, the AI-assisted teams obtain more eﬀective drones over the experiment, indicated by the higher intercept (p < 0.001) of the ﬁtting line for drone quality; they also evolve their operations plans more eﬃciently, indicated through the steeper ( p < 0.001) slope of the ﬁtting line for plan proﬁt.",
+   "page": 19,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_10",
+   "estimand_id": "E16",
+   "role": "main",
+   "why_role": "Main text result for operations plan profit slope.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 19
+   },
+   "specification": "Comparison of fitting line slopes between conditions",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "p < 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "As illustrated by the regressions shown in Figure 8A,B, the AI-assisted teams obtain more eﬀective drones over the experiment, indicated by the higher intercept (p < 0.001) of the ﬁtting line for drone quality; they also evolve their operations plans more eﬃciently, indicated through the steeper ( p < 0.001) slope of the ﬁtting line for plan proﬁt.",
+   "page": 19,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_11",
+   "estimand_id": "E17",
+   "role": "main",
+   "why_role": "Main text result for action count among drone designers.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 19
+   },
+   "specification": "Comparison of counts between conditions",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.031,
+   "p_reported": "p = 0.031",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "the designers in the AI-assisted human teams perform fewer actions",
+   "placement_page": 19,
+   "quote": "Meanwhile, the comparison of the action count and the communication count ( Figure 8 C,D) shows that the designers in the AI-assisted human teams perform fewer actions ( p = 0.031, Figure 8D) compared to the human-only teams on average.",
+   "page": 19,
+   "text_quote": null,
+   "text_page": null,
+   "check": "near_page",
+   "placement_check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O2",
+    "O1",
+    "O3",
+    "O4",
+    "O12",
+    "O11"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E15",
+    "E16"
+   ],
+   "estimates": [
+    "est_1",
+    "est_2",
+    "est_3",
+    "est_4",
+    "est_9",
+    "est_10"
+   ],
+   "attributes": {
+    "level": "team",
+    "unit_size": "6",
+    "level_quote": "On this basis, we determined that a team size of 6 (2 in design, 3 in operations, and 1 in business) is needed to accomplish the design task in the given time while also allowing for an exploration of team structural reconﬁgurations ( Figure 4 A,B).",
+    "level_page": 8,
+    "level_check": "page",
+    "study_unit_of_analysis": "team",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Human-only teams",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "undergraduate and graduate students in the engineering schools",
+      "n_arm": 132
+     },
+     {
+      "arm_id": "T1",
+      "label": "AI-assisted human teams",
+      "is_reference": false,
+      "ai_model": "generative design algorithm using character-based long short-term memory recurrent neural networks",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "undergraduate and graduate students in the engineering schools",
+      "n_arm": 132
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O5",
+    "O6"
+   ],
+   "estimands": [
+    "E5",
+    "E6"
+   ],
+   "estimates": [
+    "est_5",
+    "est_6"
+   ],
+   "attributes": {
+    "level": "team",
+    "unit_size": "6",
+    "level_quote": "On this basis, we determined that a team size of 6 (2 in design, 3 in operations, and 1 in business) is needed to accomplish the design task in the given time while also allowing for an exploration of team structural reconﬁgurations ( Figure 4 A,B).",
+    "level_page": 8,
+    "level_check": "page",
+    "study_unit_of_analysis": "team",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Human-only teams",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "undergraduate and graduate students in the engineering schools",
+      "n_arm": 132
+     },
+     {
+      "arm_id": "T1",
+      "label": "AI-assisted human teams",
+      "is_reference": false,
+      "ai_model": "generative design algorithm using character-based long short-term memory recurrent neural networks",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "undergraduate and graduate students in the engineering schools",
+      "n_arm": 132
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T1",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O7",
+    "O8",
+    "O9",
+    "O10",
+    "O14",
+    "O15",
+    "O16"
+   ],
+   "estimands": [
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E17",
+    "E18",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E29",
+    "E30"
+   ],
+   "estimates": [
+    "est_7",
+    "est_8",
+    "est_11"
+   ],
+   "attributes": {
+    "level": "team",
+    "unit_size": "6",
+    "level_quote": "On this basis, we determined that a team size of 6 (2 in design, 3 in operations, and 1 in business) is needed to accomplish the design task in the given time while also allowing for an exploration of team structural reconﬁgurations ( Figure 4 A,B).",
+    "level_page": 8,
+    "level_check": "page",
+    "study_unit_of_analysis": "team",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Human-only teams",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "undergraduate and graduate students in the engineering schools",
+      "n_arm": 132
+     },
+     {
+      "arm_id": "T1",
+      "label": "AI-assisted human teams",
+      "is_reference": false,
+      "ai_model": "generative design algorithm using character-based long short-term memory recurrent neural networks",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "undergraduate and graduate students in the engineering schools",
+      "n_arm": 132
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T1",
+   "category": "performance_dispersion",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O13"
+   ],
+   "estimands": [
+    "E19"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "team",
+    "unit_size": "6",
+    "level_quote": "On this basis, we determined that a team size of 6 (2 in design, 3 in operations, and 1 in business) is needed to accomplish the design task in the given time while also allowing for an exploration of team structural reconﬁgurations ( Figure 4 A,B).",
+    "level_page": 8,
+    "level_check": "page",
+    "study_unit_of_analysis": "team",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Human-only teams",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "undergraduate and graduate students in the engineering schools",
+      "n_arm": 132
+     },
+     {
+      "arm_id": "T1",
+      "label": "AI-assisted human teams",
+      "is_reference": false,
+      "ai_model": "generative design algorithm using character-based long short-term memory recurrent neural networks",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "undergraduate and graduate students in the engineering schools",
+      "n_arm": 132
+     }
+    ]
+   }
+  },
+  {
+   "id": "U5",
+   "task": "T1",
+   "category": "output_diversity",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O17",
+    "O18"
+   ],
+   "estimands": [
+    "E27",
+    "E28"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "team",
+    "unit_size": "6",
+    "level_quote": "On this basis, we determined that a team size of 6 (2 in design, 3 in operations, and 1 in business) is needed to accomplish the design task in the given time while also allowing for an exploration of team structural reconﬁgurations ( Figure 4 A,B).",
+    "level_page": 8,
+    "level_check": "page",
+    "study_unit_of_analysis": "team",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Human-only teams",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "undergraduate and graduate students in the engineering schools",
+      "n_arm": 132
+     },
+     {
+      "arm_id": "T1",
+      "label": "AI-assisted human teams",
+      "is_reference": false,
+      "ai_model": "generative design algorithm using character-based long short-term memory recurrent neural networks",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "undergraduate and graduate students in the engineering schools",
+      "n_arm": 132
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P14",
+    "page": 4,
+    "text": "Accordingly, this paper models AI-assisted human teams through an experimental framework that models a complex design problem subject to evolving and abrupt changes, with the ultimate goal of answering the research question: if, how, and why does AI aﬀect design team agility? The experimental design study models a complex, open-ended drone design and operations problem. Teams are asked to maximize their proﬁt by developing and operating a drone ﬂeet within a given expense budget to deliver parcels routed to multiple locations of a target market. The content of the problem itself is not critical to the study; what is critical is that it is a complex problem requiring highly coupled decisions, across three very diﬀerent disciplines.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 116
+   },
+   {
+    "chunk": "P15",
+    "page": 4,
+    "text": "Among them, the design discipline is responsible for conﬁguring, rescaling, and evaluating drones in terms of their range, velocity, payload, and cost. The operations discipline focuses on building drone ﬂeets with currentlydesigned drones, generating operations plans for those ﬂeets, and assessing them for proﬁt. The business discipline works to determine the target market and select the ﬁnal operations plan. In this way, the characteristics of the platform models evolving changes in interdisciplinary teams; team members in the three disciplines need to coordinate and work together in order to communicate the changes and evolution of their assigned sub-tasks and the overall problem.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P16",
+    "page": 4,
+    "text": "A novel open-source, online design research platform called Hy- Form 1 is introduced to implement the experiment and assist and record teams’ design processes ( Song et al., 2020 ) (see Figure 1 and Appendix 1 “Experimental platform”). In HyForm, text-based communication channels are available, enabling this information exchange amongst team members within and across disciplines. Additionally, reconﬁguration of communication channels, resulting in team structure changes, can be done in real-time. Team structural reconﬁgurations are done midway through the experiment to produce an abrupt change. Thus, the HyForm platform models both evolving and abrupt changes in complex problem solving, allowing for the study of team agility.",
+    "found": true,
+    "informs": [
+     "resources_context"
+    ],
+    "words": 106
+   },
+   {
+    "chunk": "P17",
+    "page": 4,
+    "text": "Two assistive AI agents are also incorporated in HyForm: a design agent, which aids designers in creating drones, and an operations agent, which aids operations planners in building and operating drone ﬂeets. Teams’ access to the assistive AI agents is 4",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 41
+   },
+   {
+    "chunk": "P18",
+    "page": 5,
+    "text": "Figure 1 User interfaces of the three modules in HyForm. The drone designers and the operations planners can run the Design or Operations agents by clicking the corresponding buttons in the interfaces. The presence of these buttons is the only diﬀerence between the AI-assisted and non-AI versions of the platform 5",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 51
+   },
+   {
+    "chunk": "P21",
+    "page": 6,
+    "text": "The design process and outcomes of teams under distinct experimental conditions are compared. 1.1 Problem setting A human subject experiment is run online with participants logging into the HyForm platform remotely. In the experiment, every team mimics a new company specializing in package and food delivery using drones. The company must maximize proﬁt by designing and operating a drone ﬂeet to succeed. The company can choose to provide a delivery service to any customers in a given area (as shown in Figure 2A). The houses represent customer locations, with a food area covering all food demands and other areas representing the package demands.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P22",
+    "page": 6,
+    "text": "The number on top of each house represents the food and package demands in the unit of pounds. As indicated in the ﬁgure, the rectangular building indicates the location of the company’s warehouse, where drones pick up new packages from and must return to. Each package order must be delivered within 24 h, and each food order must be delivered within 4e6 h from the start of the day. The company has an initial budget of $15,000. According to the problem settings in HyForm, this budget allows the company to build and operate a ﬂeet of a reasonable number of drones.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P23",
+    "page": 6,
+    "text": "The company receives $100 in proﬁt per pound of package orders delivered and $200 in proﬁt per pound of food orders delivered. Before the 6",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 25
+   },
+   {
+    "chunk": "P24",
+    "page": 7,
+    "text": "experiment, each team member is assigned a speciﬁc role and discipline, accounting for drone design, operations planning, or business management. Throughout the experiment, each participant has access to a corresponding HyForm module (see more details of HyForm in Appendix 1 ) to complete the responsibility of their roles. Team members can communicate information and share their design outcomes through the deployed communication channels and databases. The experiment takes approximately 1 h and 20 min, and a diagram of the time allocation is provided in Figure 2B. The experiment is broken into two equal periods of 20 min.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P25",
+    "page": 7,
+    "text": "Before each experiment session, participants have a training session to learn the problem information and the responsibility of their roles, and to go through the tutorial of the HyForm module they will use (the tutorial is accessible throughout the experiment). Team members can communicate through a text-only chat tool during the experiment, through which the communication channels are constrained based on the team structure being used. A description of the current team structure is provided to the participants before each session. The design problem is inherently complex and achieving innovative solutions with high quality is diﬃcult.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 96
+   },
+   {
+    "chunk": "P26",
+    "page": 7,
+    "text": "As introduced above, each distributed team consists of the three disciplines: (1) the design discipline focuses on conﬁguring drones, where a basic drone design is provided to users as a starting point (Figure 3 A); (2) the operations discipline is responsible for operations Figure 2 Experimental design 7",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 48
+   },
+   {
+    "chunk": "P27",
+    "page": 8,
+    "text": "planning; (3) the business discipline works on market targeting and business management. These three disciplines are tightly coupled; the decisions made by one discipline directly inﬂuence the requirements of the others. Moreover, each discipline is privy to unique task information (e.g., the target market can be seen by the business and operations discipline, but not by the design discipline) and incrementally develop their own understanding of the coupled subproblems. As such, eﬀective coordination is necessary to relay information, such as changing design constraints and goals, resulting in evolving changes for each discipline.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P29",
+    "page": 8,
+    "text": "On this basis, we determined that a team size of 6 (2 in design, 3 in operations, and 1 in business) is needed to accomplish the design task in the given time while also allowing for an exploration of team structural reconﬁgurations ( Figure 4 A,B). Figure 3 Complex design problem 8",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 52
+   },
+   {
+    "chunk": "P30",
+    "page": 9,
+    "text": "Among all disciplines, the business discipline focuses on more cognitivelychallenging tasks, such as strategic planning, which relies on extensive assimilation and synthesis of the output from the other disciplines. In contrast, the design and the operations disciplines work on more technically challenging subproblems. Accordingly, a design agent and an operations agent are incorporated and made accessible to each drone designer and operations planner, respectively, whereas no business agent is developed and instead that task remains a human meta-activity. The responsibilities of each role are described in Appendix 2 “Role responsibilities”.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P33",
+    "page": 10,
+    "text": "button to invoke the design agent, the agent searches the solution space near the latest drone generated by the designer and returns a few drone options, each of which aims to optimize one of the four quality metrics (range, payload, velocity, and cost). The presentation of the design is explicit and complete, unlike in the Zhang, et al. (2021) work, where the AI output needed to be interpreted from a multi-hued color map. The designers can either select one drone from the options to work on or ignore them all to go back to their own designs.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P34",
+    "page": 10,
+    "text": "The operations agent is based on a linear programming algorithm. The algorithm aims to ﬁnd the optimal ﬂying paths by maximizing the proﬁt function within the solution space deﬁned by the linear equations that indicate the various constraints, such as the available market, delivery time, and the carrying payload and ﬂying range of the drone ﬂeet. Explicit delivery paths are articulated. A participant can invoke their operations agent by clicking a button in their task interface. After the operations agent returns an operations plan, the planner can make further changes to it for budget control or other reasons.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P35",
+    "page": 10,
+    "text": "The participant decides when and how often to run the agents. The AI agents in this study are considered assistants for human users for two reasons. Firstly, human users need to make crucial decisions before invoking the assistive agents so that the agents can provide idiosyncratic responses to each user. For example, a drone designer needs to specify a valid drone, which the design agent refers to as a starting point to search the surrounding solution space and returns optimized drone designs. An operations planner also needs to deﬁne a drone ﬂeet (i.e., a group of promising drones selected from all available drones) as input to the operations agent.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 109
+   },
+   {
+    "chunk": "P36",
+    "page": 10,
+    "text": "Secondly, according to the recorded data, many of the submitted solutions are not directly generated by the assistive AI agents. That means the team members are still actively engaged in generating their own solutions or modifying the AI returned solutions to fulﬁll their team-speciﬁc design requirements. 1.3 Participants Participants complete the experiment online. The experiment is approved by the Carnegie Mellon University Institutional Review Board (IRB). The recruitment of participants for the experiment uses a registration link distributed to undergraduate and graduate students in the engineering schools at 18 universities in the United States.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P38",
+    "page": 11,
+    "text": "working (1 team). Therefore, we obtain high-quality data for 44 teams (i.e., 264 participants) successfully. The data collected from the individual drone designers is explored in another study ( Song et al., 2022 ) and not included in this paper. An analysis of participant demographics shows that among the 264 participants, 29.2% identify as female, 68.9% identify as male, and 1.9% prefer not to say. Participant age ranges from 18 to 48, with 81.2% being 24 years old or below. In terms of design experience, 85.2% and 79.6% of the participants report limited experience with drone design and drone operations, respectively; 66.7% of the participants report moderate or more experience with computer-aided design.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 113
+   },
+   {
+    "chunk": "P39",
+    "page": 11,
+    "text": "Informed consent is obtained from all participants prior to participating in any aspect of the study. Each participant receives a payment of $20 after completing the experiment. 1.4 Experimental conditions During the experiment, half of the teams are given access to the AI assistance, whereas the other half are not. They are referred to as AI-assisted human teams and human-only teams, respectively. Two distinct team structures are employed with diﬀerent communication channel conﬁgurations: an open structure where all team members can communicate directly with each other, and a restrictive structure where only particular members can communicate with one another through explicit channels ( Figure 4A,B, respectively).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 106
+   },
+   {
+    "chunk": "P40",
+    "page": 11,
+    "text": "These two team structures resonate with the ﬂat and hierarchical organization structures in practice, respectively. As described in Figure 2B, the experiment comprises two 20-min sessions to solve the problem. Each team undergoes a structural reconﬁguration (i.e., a shifting of team structure from one to the other) during the transition between sessions to create an abrupt change. The transition from the open team structure to the restrictive team structure is referred to as a restricting reconﬁguration (the degree of communication reduces), while the transition from the restrictive structure to the open structure is called an opening reconﬁguration (the degree of communication increases).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 102
+   },
+   {
+    "chunk": "P41",
+    "page": 11,
+    "text": "During these reconﬁgurations, team members maintain their assigned discipline. Figure 5 presents the four team conditions, following a 2 /C2 2 fullfactorial experimental design. Data is obtained from 44 teams, resulting in 11 teams per condition. This study focuses on the inﬂuence of AI assistance on team agility in evolving and abrupt team structure changes. The participants go through a training process prior to the start of the experiment, which equips them with a common skill basis to take on a speciﬁc role and contextualizes the team settings. The training process for AI-assisted team members only diﬀers from that of the human-only team members by including an introduction to the corresponding assistive AI agents.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 114
+   },
+   {
+    "chunk": "P42",
+    "page": 11,
+    "text": "The participants have suﬃcient time to review and assimilate the information, preventing performance bias in favor of either team. Moreover, an experimenter is available for assistance in case that the 11",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 31
+   },
+   {
+    "chunk": "P43",
+    "page": 12,
+    "text": "participants run into any questions about the training documents or technical issues with the interfaces during the entire experiment. Note that the experimenter only answers questions related to HyForm or problem settings and does not take the initiative to intervene with teams or provide any design or problem-solving insights. All members are randomly assigned to either AIassisted human teams or human-only teams. These two groups of participants exhibit no diﬀerence in their demographics, experience, and educational background according to the assessment of data from a pre-study questionnaire. Given these measures, the comparison between conditions across a 2 /C2 2 experimental design allows for the comparison in team agility.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 108
+   },
+   {
+    "chunk": "P44",
+    "page": 12,
+    "text": "2 Evaluation of team performance and design process 2.1 Team performance The performance of a team is measured at two levels: the team level and the discipline level. The team-level performance should reﬂect solution quality achieved by the team as a whole. According to the problem setting, the highest proﬁt made by a team is a uniform measure that assesses the ability of the coupled disciplines, respectively focusing on drone design, operations planning, and market targeting, to solve the complex problem together. Therefore, the team-level performance is evaluated through each team’s highest proﬁt.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P45",
+    "page": 12,
+    "text": "At the discipline level, both the number and quality of solutions are considered to assess team performance. Since it is diﬃcult to assess the quality of market targeting for the business discipline without considering how the target is fulﬁlled through design and operations, we only measure the discipline-level performance for the design and operations disciplines. Speciﬁcally, the quality of a drone design is calculated according to its performance metrics. In HyForm, the performance of a valid drone is evaluated via four metrics: cost, range, payload, and velocity. Herein, a valid drone is one that can generate a balanced thrust enabling the drone to stay stable in the Figure 5 Scheme of experimental conditions.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 113
+   },
+   {
+    "chunk": "P47",
+    "page": 13,
+    "text": "air and move forward. In order to make more proﬁt (i.e., deliver more parcels with given time and budget constraints), drone designers need to decrease drone cost but increase drone ﬂying range, velocity, and payload and balance these three metrics according to their target market properly. In general, drone designers aim to increase drone ﬂying ranges, payloads, and velocities but decrease costs as much as possible. A utility function reﬂecting such design objectives is built to calculate the overall drone quality. We give the same weight to these four metrics.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P48",
+    "page": 13,
+    "text": "Equation (1) shows the function: Quality 0 ¼ Range$Velocity$Payload Cost : ð1Þ Then, it is normalized by Equation (2): Quality ¼ Quality0 /C0 minðQuality0Þ maxðQuality0Þ/C0 minðQuality0Þ: ð2Þ The average drone quality of each team measures team performance in the design discipline. This metric provides one way to measure the overall drone quality, and other metrics can be considered when users want to emphasize diﬀerent aspects of drones. We measure the quality of an operations plan as the proﬁt made by the plan. In HyForm, the plan proﬁt is calculated according to the weight of packages and food delivered by an operations plan, as shown by Equation (3): Profit ¼ $100,Mass of package þ $200,Mass of food: ð3Þ Herein, $100 and $200 are the proﬁt made by a company for delivering 1 pound of package orders and food orders, respectively.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 139
+   },
+   {
+    "chunk": "P101",
+    "page": 27,
+    "text": "Experimental platform HyForm is a collaborative design research platform providing a design environment that integrates assistive AI agents and humans (in combined, AIassisted human teams) toward the design and operations of a drone delivery system. The platform allows experimenters to model and support diﬀerent team structures and design strategies while merging AI capabilities into human design teams. Participants use three modules to solve the problem: the business 27",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 68
+   },
+   {
+    "chunk": "P102",
+    "page": 28,
+    "text": "module, the design module, and the operations module. The user interfaces of the three modules are presented in Figure 1 AeC, respectively. The business module permits business managers to deﬁne the target market for their teams by selecting a group of customers from a list of 56 unique customer locations to deliver packages and/or food. The business manager is also responsible for adapting the target market according to the development of team capabilities. Once updated, the selected target market can be sent to the operations planners. This module also allows business managers to compare all the operations plans submitted by the operations planners and select the best plan as the ﬁnal solution for their teams.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 115
+   },
+   {
+    "chunk": "P103",
+    "page": 28,
+    "text": "The design module permits drone designers to assemble and evaluate drones. Designers can assemble drones using a group of pre-deﬁned components, including battery, clockwise (CW) motor and rotor pair, counterclockwise (CCW) motor and rotor pair, airfoil, node, and rod connector. Multiple size options are available for the four main components: battery with 65 diﬀerent size options, airfoil with 100 diﬀerent size options, and CW and CCW motor and rotor pairs each with 50 diﬀerent size options. In total, there are 265 unique components designers can use to build a drone.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P104",
+    "page": 28,
+    "text": "While building a drone, participants can explore a design space represented by a 169-node (13 /C2 13) two-dimensional grid by deploying diﬀerent components at diﬀerent positions. A drone example is illustrated in Figure 1 B. At the beginning of the experiment, the design module provides participants with a basic drone design consisting of three components, one battery, two CW motor and rotor pairs, and two CCW motor and rotor pairs, as shown in Figure 3A. Participants can add components to the basic drone, remove components from a current design, or change component sizes to generate new drones.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P105",
+    "page": 28,
+    "text": "The generated drones can be evaluated in terms of four utility metrics, namely, range, capacity, velocity, and cost. An extra button in the AI-assisted version allows designers to invoke the design agent, as shown in Figure 1B. The created drones can be submitted to the operations planners in this module. The operations module enables users to build drone ﬂeets and create and evaluate drone delivery routes to maximize package and food delivery proﬁt. Based on the target market deﬁned by the business manager, the operations planners ﬁrst need to select a group of promising drones from all available drones created by the drone designers to build a drone ﬂeet.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 109
+   },
+   {
+    "chunk": "P106",
+    "page": 28,
+    "text": "On this basis, the ﬂying route of each drone in the ﬂeet can be generated by linking a set of customer locations in a speciﬁc sequence. A warning is given when the route goes beyond the ﬂying range or payload of the given drone. The ﬂying routes of all drones in a ﬂeet constitute an operations plan, which can be evaluated in terms of delivery proﬁt, operating cost, and drone cost, etc. Likewise, an extra button in the AI-assisted version allows operations planners to invoke the 28",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 87
+   },
+   {
+    "chunk": "P107",
+    "page": 29,
+    "text": "operations agent, as shown in Figure 1 C. The constructed operations plans can be submitted to the business manager in this module. Role responsibilities In this experiment, each team is randomly assigned a starting structure, either the open structure or the restrictive structure . The two team structures are determined to allow for signiﬁcant changes in team communication and problem solving within the 6-member team. In each structure, there are 6 team members consisting of ﬁve unique roles, including a Business Manager, an Operations Manager, two Operations Specialists, a Design Manager (who is also a Design Specialist when the teams are in the restrictive structure), and a Design Specialist.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 109
+   },
+   {
+    "chunk": "P108",
+    "page": 29,
+    "text": "In this experiment, each role has access to a corresponding HyForm module according to their responsibility: 1) The Business Manager (Bm) is responsible for handling the company budget, maintaining communication channels with the team members, selecting the potential customers from the market, and approving or rejecting the operations plans provided by the Operations Team. 2) The Operations Manager (Om) is responsible for managing the operations team, maintaining communication channels with the Business Manager and the Design Manager, developing the drones’ delivery routes, evaluating delivery routes and schedules, and submitting operations plans to the Business Manager.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P109",
+    "page": 29,
+    "text": "3) The Operations Specialist (Os) is responsible for developing operations plans by generating delivery routes with designed drones to deliver parcels and providing operations plans to the Business Manager. 4) The Design Manager (Dm) is responsible for managing the Design Team, communicating the design requirements and design results to the Operations Manager and the Business Manager, informing the design requirements to the Design Specialist, designing drones, and submitting completed drone designs to the Operations Team. 5) The Design Specialist (Ds) is responsible for designing drones, informing the drones’ status and capabilities to the Design Manager, and submitting completed drone designs to the Operations Team.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 104
+   },
+   {
+    "chunk": "P110",
+    "page": 29,
+    "text": "Both the managers and specialists in the design and operations disciplines have equal access to the shared databases for submitting and loading designs. However, the managers take on extra responsibility for managing their sub-teams and maintaining communication with the managers of the other disciplines. Accordingly, the managers would have a more comprehensive knowledge of team design progress; this enables them to engage in more meaningful cognitive and coordinating responsibilities, such as task allocation between subteam members, sub-team goal setting, and strategic planning at a higher level, ensuring eﬀective collaboration.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 89
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 4,
+    "text": "A novel open-source, online design research platform called Hy- Form 1 is introduced to implement the experiment and assist and record teams’ design processes ( Song et al., 2020 ) (see Figure 1 and Appendix 1 “Experimental platform”).",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3",
+     "U4",
+     "U5"
+    ],
+    "may_hold": "details on the experimental platform"
+   },
+   {
+    "id": "X2",
+    "page": 7,
+    "text": "Throughout the experiment, each participant has access to a corresponding HyForm module (see more details of HyForm in Appendix 1 ) to complete the responsibility of their roles.",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3",
+     "U4",
+     "U5"
+    ],
+    "may_hold": "more details of the HyForm module"
+   },
+   {
+    "id": "X3",
+    "page": 9,
+    "text": "The responsibilities of each role are described in Appendix 2 “Role responsibilities”.",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3",
+     "U4",
+     "U5"
+    ],
+    "may_hold": "descriptions of role responsibilities"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   16,
+   26
+  ],
+  "text": "Although necessary for complex problem solving, such as engineering design, team agility is often diﬃcult to achieve in practice. The evolution of Artiﬁcial Intelligence (AI) aﬀords unique opportunities for supporting team problem solving. While integrating assistive AI agents into human teams has at times improved team performance, it is still unclear if, how, and why AI aﬀects team agility. A large-scale human experiment answers these questions, revealing that, with appropriately interfaced AIs, AI-assisted human teams enjoy improved coordination and communications, leading to better performance and adaptations to team disruptions, while devoting more eﬀort to information handling and exploring the solution space more broadly. In sum, working with AI enables human team members to think more and act less."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Although necessary for complex problem solving, such as engineering design, team agility is often diﬃcult to achieve in practice.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "The evolution of Artiﬁcial Intelligence (AI) aﬀords unique opportunities for supporting team problem solving.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "While integrating assistive AI agents into human teams has at times improved team performance, it is still unclear if, how, and why AI aﬀects team agility.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "A large-scale human experiment answers these questions, revealing that, with appropriately interfaced AIs, AI-assisted human teams enjoy improved coordination and communications, leading to better performance and adaptations to team disruptions, while devoting more eﬀort to information handling and exploring the solution space more broadly.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I60",
+     "page": 6,
+     "text": "By simulating the complex design process via HyForm, this paper shows that incorporating assistive AI agents into human teams improves team agility in evolving and abrupt changes, and explains the improvement in team agility through a comprehensive analysis on team design process."
+    }
+   ],
+   "intro_has_number": false,
+   "note": "The sentence describes both the method (a large-scale human experiment) and multiple results; I60 restates the overall finding regarding agility to abrupt and evolving changes.",
+   "estimate_ids": [
+    "est_1",
+    "est_2",
+    "est_3",
+    "est_4",
+    "est_7",
+    "est_8"
+   ],
+   "coverage": "partial",
+   "why": "The record provides estimates for improved performance, adaptations to disruptions, and communications, but lacks estimates for team coordination, effort devoted to information handling, and solution space exploration.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "In sum, working with AI enables human team members to think more and act less.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "c1",
+   "sentence_id": "A4",
+   "statement": "Coordination, communications, and effort devoted to information handling are improved with AI-assisted human teams.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I60"
+   ],
+   "conclusion_ids": [
+    "D14",
+    "D15",
+    "D16",
+    "D21",
+    "D66"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I60",
+     "page": 6,
+     "text": "By simulating the complex design process via HyForm, this paper shows that incorporating assistive AI agents into human teams improves team agility in evolving and abrupt changes, and explains the improvement in team agility through a comprehensive analysis on team design process."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D14",
+     "page": 24,
+     "text": "2) The AI-assisted human teams have higher quality communication."
+    },
+    {
+     "id": "D15",
+     "page": 24,
+     "text": "In the experiment, the AI-assisted human teams devote more eﬀort to information handling."
+    },
+    {
+     "id": "D16",
+     "page": 24,
+     "text": "The communication between team members in the AIassisted human teams is also more cohesive than the human-only teams."
+    },
+    {
+     "id": "D21",
+     "page": 25,
+     "text": "problem-related coordination compared to the human-only teams."
+    },
+    {
+     "id": "D66",
+     "page": 27,
+     "text": "The agile design teams become more thoughtful and perform more impactful actions, allowing for more cohesive communication between the team members."
+    }
+   ],
+   "numbers_in_restatements": [
+    "2"
+   ]
+  },
+  {
+   "id": "c2",
+   "sentence_id": "A4",
+   "statement": "Performance and adaptations to team disruptions are better with AI-assisted human teams.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I14",
+    "I60"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D9",
+    "D65",
+    "D67"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I14",
+     "page": 2,
+     "text": "It turns out that the assistive AI agents in this work are easy to use and interpret, which lessens the burden of the human designer and, as will be seen in the results, has a profound eﬀect on problem solving."
+    },
+    {
+     "id": "I60",
+     "page": 6,
+     "text": "By simulating the complex design process via HyForm, this paper shows that incorporating assistive AI agents into human teams improves team agility in evolving and abrupt changes, and explains the improvement in team agility through a comprehensive analysis on team design process."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 23,
+     "text": "Through a human subject experiment, the results ﬁrst answer if and how: the AI assistance aﬀects team agility; in fact, the AI-assisted human teams exhibit signiﬁcantly greater agility than human-only teams when dealing with both evolving and abrupt changes."
+    },
+    {
+     "id": "D3",
+     "page": 23,
+     "text": "Speciﬁcally, the AI-assisted human teams embody eﬀective interdisciplinary collaboration, improving the quality of solutions in response to the evolving changes."
+    },
+    {
+     "id": "D4",
+     "page": 23,
+     "text": "In responding to abrupt changes, AI-assisted human teams are less sensitive to diﬀerent types of structural changes at the team level."
+    },
+    {
+     "id": "D5",
+     "page": 23,
+     "text": "Furthermore, the AI-assisted human teams experience more beneﬁcial adaptions at the discipline level, regardless of which type of reconﬁguration they are faced with."
+    },
+    {
+     "id": "D9",
+     "page": 23,
+     "text": "The AI-assisted human teams submit similar numbers of drone designs and delivery plans as the human-only teams, but the average qualities of the drones and the operations plans are signiﬁcantly higher."
+    },
+    {
+     "id": "D65",
+     "page": 27,
+     "text": "In this work, besides the teams performing better when partnered with assistive AI agents that communicate with humans in an eﬀective way, the AI assistance boosts team agility with respect to both evolving and abrupt changes."
+    },
+    {
+     "id": "D67",
+     "page": 27,
+     "text": "In turn, this leads to a broader exploration of the design space, ultimately resulting in higher performance at the team and individual levels."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "c3",
+   "sentence_id": "A4",
+   "statement": "Exploration of the solution space is broader with AI-assisted human teams.",
+   "unit_id": "U5",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I60"
+   ],
+   "conclusion_ids": [
+    "D24",
+    "D27",
+    "D30",
+    "D67"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I60",
+     "page": 6,
+     "text": "By simulating the complex design process via HyForm, this paper shows that incorporating assistive AI agents into human teams improves team agility in evolving and abrupt changes, and explains the improvement in team agility through a comprehensive analysis on team design process."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D24",
+     "page": 25,
+     "text": "3) With the assistance of the AI agents, the AI-assisted human teams can explore the solution space more broadly."
+    },
+    {
+     "id": "D27",
+     "page": 25,
+     "text": "In contrast, the design agent helps participants in the AI-assisted human teams overcome such design ﬁxation and explore more broadly in the drone design space."
+    },
+    {
+     "id": "D30",
+     "page": 25,
+     "text": "This broader exploration in both drone and operations design spaces equips the AI-assisted human teams with a more extensive set of alternative solutions when the teams face changes during the design process."
+    },
+    {
+     "id": "D67",
+     "page": 27,
+     "text": "In turn, this leads to a broader exploration of the design space, ultimately resulting in higher performance at the team and individual levels."
+    }
+   ],
+   "numbers_in_restatements": [
+    "3"
+   ]
+  },
+  {
+   "id": "dlaim-1",
+   "sentence_id": "D9",
+   "statement": "The AI-assisted human teams submit similar numbers of drone designs and delivery plans as the human-only teams",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 23,
+   "text": "4 Discussion This paper investigates if, how, and why integrating assistive AI agents into human design teams aﬀects team agility."
+  },
+  {
+   "id": "D2",
+   "page": 23,
+   "text": "Through a human subject experiment, the results ﬁrst answer if and how: the AI assistance aﬀects team agility; in fact, the AI-assisted human teams exhibit signiﬁcantly greater agility than human-only teams when dealing with both evolving and abrupt changes."
+  },
+  {
+   "id": "D3",
+   "page": 23,
+   "text": "Speciﬁcally, the AI-assisted human teams embody eﬀective interdisciplinary collaboration, improving the quality of solutions in response to the evolving changes."
+  },
+  {
+   "id": "D4",
+   "page": 23,
+   "text": "In responding to abrupt changes, AI-assisted human teams are less sensitive to diﬀerent types of structural changes at the team level."
+  },
+  {
+   "id": "D5",
+   "page": 23,
+   "text": "Furthermore, the AI-assisted human teams experience more beneﬁcial adaptions at the discipline level, regardless of which type of reconﬁguration they are faced with."
+  },
+  {
+   "id": "D6",
+   "page": 23,
+   "text": "In-depth analyses into the design process of the teams help understand why the AI-assisted human teams exhibit this improved agility."
+  },
+  {
+   "id": "D7",
+   "page": 23,
+   "text": "The results reveal three factors: 1) The integration of the assistive AI agents enables human team members to think more but act less."
+  },
+  {
+   "id": "D8",
+   "page": 23,
+   "text": "The AI-assisted human teams perform fewer actions than the human-only teams in the experiment."
+  },
+  {
+   "id": "D9",
+   "page": 23,
+   "text": "The AI-assisted human teams submit similar numbers of drone designs and delivery plans as the human-only teams, but the average qualities of the drones and the operations plans are signiﬁcantly higher."
+  },
+  {
+   "id": "D10",
+   "page": 23,
+   "text": "These results show that the AI assistance helps human designers reallocate their eﬀort from timeintensive design activities to high-value cognitive activities, such as Figure 12 Evolution of team coordination directly relevant to problem solving over time."
+  },
+  {
+   "id": "D11",
+   "page": 23,
+   "text": "The diﬀerences between the human-only and AI-assisted teams with p-values < 0.1 are shown in the plots Decoding the agility of AI 23"
+  },
+  {
+   "id": "D12",
+   "page": 24,
+   "text": "decision making and coordinating with their teammates about how to solve the problem."
+  },
+  {
+   "id": "D13",
+   "page": 24,
+   "text": "These ﬁndings are in line with previous studies on agility that focused on human-only teams, showing that improved individual competence and ﬂexibility in problem solving are beneﬁcial for increased team agility ( Fliedner & Vokurka, 1997 ; Yusuf et al., 1999 ; Vickery et al., 2010)."
+  },
+  {
+   "id": "D14",
+   "page": 24,
+   "text": "2) The AI-assisted human teams have higher quality communication."
+  },
+  {
+   "id": "D15",
+   "page": 24,
+   "text": "In the experiment, the AI-assisted human teams devote more eﬀort to information handling."
+  },
+  {
+   "id": "D16",
+   "page": 24,
+   "text": "The communication between team members in the AIassisted human teams is also more cohesive than the human-only teams."
+  },
+  {
+   "id": "D17",
+   "page": 24,
+   "text": "Meanwhile, the AI-assisted human teams conduct more intensive Figure 14 The aggregate network layouts of the operations plans of the human-only and AI-assisted human teams Figure 13 Drone design space exploration of the human-only and AI-assisted human teams."
+  },
+  {
+   "id": "D18",
+   "page": 24,
+   "text": "The solid black lines indicate the conﬁguration of the basic drone."
+  },
+  {
+   "id": "D19",
+   "page": 24,
+   "text": "The size (i.e., diameter or width) of the shape indicates the total number of drone designs that deploy a component at that position."
+  },
+  {
+   "id": "D20",
+   "page": 24,
+   "text": "At a same position, the blue shape and the yellow shape respectively stand for the drones designed by the human-only teams and the AI-assisted teams Design Studies Vol 79 No.  C March 2022 24"
+  },
+  {
+   "id": "D21",
+   "page": 25,
+   "text": "problem-related coordination compared to the human-only teams."
+  },
+  {
+   "id": "D22",
+   "page": 25,
+   "text": "These results indicate that high-quality communication between disciplines may be a critical factor in determining the performance of AI-assisted human teams."
+  },
+  {
+   "id": "D23",
+   "page": 25,
+   "text": "Further, this aligns with literature showing that better information and knowledge management across disciplines within teams boosts team performance and agility in complex problem solving ( den Otter & Emmitt, 2008 ; Senescu et al., 2013 )."
+  },
+  {
+   "id": "D24",
+   "page": 25,
+   "text": "3) With the assistance of the AI agents, the AI-assisted human teams can explore the solution space more broadly."
+  },
+  {
+   "id": "D25",
+   "page": 25,
+   "text": "In general, an important factor that may hinder the ability of human-only teams to adapt to changing environments and lead to ineﬃciencies in problem solving is cognitive ﬁxation ( Jansson & Smith, 1991 ; Moss et al., 2007 ; Sio et al., 2015 )."
+  },
+  {
+   "id": "D26",
+   "page": 25,
+   "text": "The drone design space exploration analysis indicates that the human-only teams ﬁxate on the basic drone design provided to them at the beginning of the experiment."
+  },
+  {
+   "id": "D27",
+   "page": 25,
+   "text": "In contrast, the design agent helps participants in the AI-assisted human teams overcome such design ﬁxation and explore more broadly in the drone design space."
+  },
+  {
+   "id": "D28",
+   "page": 25,
+   "text": "Further, a lack of exploration is also found in operations planning in human-only teams."
+  },
+  {
+   "id": "D29",
+   "page": 25,
+   "text": "The operations agent assists the AI-assisted human teams in the time-consuming operations planning task, enabling participants in these teams to invest more eﬀort towards delivering the food parcels with a higher proﬁt rate and combining parcels from distinct areas into single operations plans."
+  },
+  {
+   "id": "D30",
+   "page": 25,
+   "text": "This broader exploration in both drone and operations design spaces equips the AI-assisted human teams with a more extensive set of alternative solutions when the teams face changes during the design process."
+  },
+  {
+   "id": "D31",
+   "page": 25,
+   "text": "While this work is presented in the context of a drone design and operations problem, the resulting insights shed light on complex problem solving more generally."
+  },
+  {
+   "id": "D32",
+   "page": 25,
+   "text": "Complex problems occur frequently in domains that are subject to evolving and abrupt changes, such as planning, strategy, and design."
+  },
+  {
+   "id": "D33",
+   "page": 25,
+   "text": "For such problems, AI-assisted human teams may prove to be an eﬀective and eﬃcient means of achieving innovative outcomes."
+  },
+  {
+   "id": "D34",
+   "page": 25,
+   "text": "In such teams, the AI assistance leads to more intricate solution alternatives, while human team members can coordinate and steer team eﬀorts."
+  },
+  {
+   "id": "D35",
+   "page": 25,
+   "text": "Ultimately this boosts team agility, resulting in more nimble and eﬀective complex problem solving in dynamic environments."
+  },
+  {
+   "id": "D36",
+   "page": 25,
+   "text": "The ﬁndings show that the design and operations agents studied in this paper are beneﬁcial."
+  },
+  {
+   "id": "D37",
+   "page": 25,
+   "text": "However, although this may appear obvious or even unfair to the human-only teams, assistive AI agents are not always beneﬁcial in design tasks which require creative search and insight, characteristic of many problems in the design domain."
+  },
+  {
+   "id": "D38",
+   "page": 25,
+   "text": "As reported in the Zhang, Raina, et al. (2021) study, an assistive AI agent, which on its own can generate highperformance solutions to a design problem, boosts the initial performance of low-performing teams when it is used as an assistant."
+  },
+  {
+   "id": "D39",
+   "page": 25,
+   "text": "However, those teams Decoding the agility of AI 25"
+  },
+  {
+   "id": "D40",
+   "page": 26,
+   "text": "then fail to perform as well as the equivalent human-only teams after that initial burst; the assistive AI agent also always hurts the performance of high-performing teams."
+  },
+  {
+   "id": "D41",
+   "page": 26,
+   "text": "Therefore, assistive AI agents with distinct characteristics may result in varying eﬀectiveness."
+  },
+  {
+   "id": "D42",
+   "page": 26,
+   "text": "Future research might provide an a priori assessment of if, how, and why a speciﬁc assistive AI agent is helpful in a given problem context."
+  },
+  {
+   "id": "D43",
+   "page": 26,
+   "text": "In the work of Zhang, Raina, et al. (2021) , the interpretation of the AI output is cognitively and visually challenging, which likely led to less eﬀective use of the technology by the design participants."
+  },
+  {
+   "id": "D44",
+   "page": 26,
+   "text": "It is not the case in the present work, where the AI agents provide clear suggestion articulation to the human participants."
+  },
+  {
+   "id": "D45",
+   "page": 26,
+   "text": "The ﬁndings from this paper help explain why the AI-assisted teams perform better and, more precisely, how adaptable the teams are to shocks or changes in the design process."
+  },
+  {
+   "id": "D46",
+   "page": 26,
+   "text": "The understanding can inform future assistive AI agent development."
+  },
+  {
+   "id": "D47",
+   "page": 26,
+   "text": "While the ﬁndings reported in this paper are promising, this study is subject to a few limitations: 1) Control groups that do not experience structural changes are not included in the experimental design."
+  },
+  {
+   "id": "D48",
+   "page": 26,
+   "text": "Future studies will include such control groups to investigate how the structural changes aﬀect the impact of AI."
+  },
+  {
+   "id": "D49",
+   "page": 26,
+   "text": "2) To better understand the eﬀectiveness of AI versus other types of assistance, we need to design and conduct experiments that explore how an assistive AI agent compares to a human expert as an aid to the team."
+  },
+  {
+   "id": "D50",
+   "page": 26,
+   "text": "3) In this study, the complex design process is modeled through a drone design and operations experiment with a short time frame, so the ﬁndings presented in this paper still need to be veriﬁed in solving problems under broader and longer timeframe contexts."
+  },
+  {
+   "id": "D51",
+   "page": 26,
+   "text": "Further, team members in the current study are anonymous to each other, while future work might study how known team members impact the ﬁndings."
+  },
+  {
+   "id": "D52",
+   "page": 26,
+   "text": "4) This study investigates two dimensions of team changes, while teams also face other changes in practice, such as external market changes, which can be investigated with respect to AI assistance in the future."
+  },
+  {
+   "id": "D53",
+   "page": 26,
+   "text": "5) Feedback from participants on their experience in working with AI, which might impact their performance, is not collected during the experiment."
+  },
+  {
+   "id": "D54",
+   "page": 26,
+   "text": "Future studies will collect this information."
+  },
+  {
+   "id": "D55",
+   "page": 26,
+   "text": "6) Since participants in this experiment are novice designers, the ﬁndings may not apply to experienced designers with rich domain-speciﬁc expertise."
+  },
+  {
+   "id": "D56",
+   "page": 26,
+   "text": "7) Based on the current analyses of team performance, it is diﬃcult to diﬀerentiate the direct contributions of the AI agents from the eﬀect of symbiotic collaborations between the AI agents and the human designers."
+  },
+  {
+   "id": "D57",
+   "page": 26,
+   "text": "This is an area of future work."
+  },
+  {
+   "id": "D58",
+   "page": 26,
+   "text": "Despite these limitations, the settings of this study retain the typical characteristics of complex design problems and AI-assisted human teams."
+  },
+  {
+   "id": "D59",
+   "page": 26,
+   "text": "More Design Studies Vol 79 No.  C March 2022 26"
+  },
+  {
+   "id": "D60",
+   "page": 27,
+   "text": "generally, this study provides insights into fundamental changes in the design process caused by integrating eﬀective assistive AI agents into human teams as assistants and the corresponding inﬂuences on team performance."
+  },
+  {
+   "id": "D61",
+   "page": 27,
+   "text": "5 Conclusions The rise of AI aﬀords unique opportunities to support team problem solving and design, yet it has been still unclear if, how, and why AI aﬀects team agility."
+  },
+  {
+   "id": "D62",
+   "page": 27,
+   "text": "The current work studies the inﬂuence of assistive AI agents on the agility of design teams through a large-scale, 2 /C2 2, human subject experiment (opening versus restricting team structure reconﬁgurations and AI-assisted versus human-only team composition)."
+  },
+  {
+   "id": "D63",
+   "page": 27,
+   "text": "During the experiment, teams experience both evolving requirement changes and abrupt structural changes, enabling the investigation of team agility in response to those changes."
+  },
+  {
+   "id": "D64",
+   "page": 27,
+   "text": "This work provides a counterpoint to prior research that highlights conditions where AI becomes detrimental to team problem solving."
+  },
+  {
+   "id": "D65",
+   "page": 27,
+   "text": "In this work, besides the teams performing better when partnered with assistive AI agents that communicate with humans in an eﬀective way, the AI assistance boosts team agility with respect to both evolving and abrupt changes."
+  },
+  {
+   "id": "D66",
+   "page": 27,
+   "text": "The agile design teams become more thoughtful and perform more impactful actions, allowing for more cohesive communication between the team members."
+  },
+  {
+   "id": "D67",
+   "page": 27,
+   "text": "In turn, this leads to a broader exploration of the design space, ultimately resulting in higher performance at the team and individual levels."
+  }
+ ],
+ "uncovered_units": [
+  "U2",
+  "U4"
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "c1/D14",
+   "number": "2",
+   "unit_id": "U3",
+   "from": "D14",
+   "statement": "2) The AI-assisted human teams have higher quality communication."
+  },
+  {
+   "claim_id": "c3/D24",
+   "number": "3",
+   "unit_id": "U5",
+   "from": "D24",
+   "statement": "3) With the assistance of the AI agents, the AI-assisted human teams can explore the solution space more broadly."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "c1/D14",
+   "number": "2",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 2 is just the index of an item in a list.",
+   "unit_id": "U3",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c3/D24",
+   "number": "3",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 3 is just the index of an item in a list.",
+   "unit_id": "U5",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "c2"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_1",
+    "est_2",
+    "est_3",
+    "est_4",
+    "est_9",
+    "est_10"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit",
+   "aggregate": [
+    "O3: Average drone quality — A utility function calculated based on drone range, velocity, payload, and cost, normalized across designs."
+   ]
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "dlaim-1"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_5",
+    "est_6"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "c1"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "est_7",
+    "est_8",
+    "est_11"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U4",
+   "claims": [],
+   "numeric_claims": [],
+   "branch": "no claim in the abstract or the discussion → results lead",
+   "main": [],
+   "chain": null,
+   "note": "no headline claim anywhere; the specification the results section leads with"
+  },
+  {
+   "unit": "U5",
+   "claims": [
+    "c3"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [],
+   "chain": null,
+   "note": "the restatements carry no number about this unit",
+   "aggregate": [
+    "O17: Drone design space exploration — The aggregate spatial configurations of components (e.g., airfoils) applied in the drone designs."
+   ]
+  }
+ ]
+}

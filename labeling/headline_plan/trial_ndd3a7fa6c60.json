@@ -1,0 +1,4252 @@
+{
+ "record_id": "ndd3a7fa6c60",
+ "title": "Who Thinks First? Designing Productive Friction with Engage-to-Unlock GenAI",
+ "at": "2026-12-03 16:18",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 41299,
+  "output_tokens": 2324,
+  "thinking_tokens": 12690
+ },
+ "cost": 0.262766,
+ "tasks": [
+  {
+   "quote": "Participants first wrote an argumentative essay using shared source materials, then evaluated passages based on those sources.",
+   "page": 5,
+   "task_id": "T1",
+   "name": "Argumentative Writing",
+   "description": "Participants wrote an argumentative essay using four source summaries. After completing this, they evaluated AI-generated passages without AI assistance, which serves as a later unaided post-test and is excluded from outcomes.",
+   "sample": "398 participants recruited via Prolific",
+   "check": "near_page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Participants in the Human-Only condition completed the task without access to the assistant.",
+   "page": 6,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Human-Only",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Completed the writing task without access to the generative AI assistant.",
+   "sample": "Prolific participants",
+   "n": 99,
+   "n_quote": "The final analysis included Human-Only (𝑛= 99)",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Participants in the Standard Chatbot condition had access to Tell-me throughout the writing task.",
+   "page": 6,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Standard Chatbot",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Had immediate access to the generative Tell-me assistant mode throughout the entire writing task.",
+   "sample": "Prolific participants",
+   "n": 98,
+   "n_quote": "Standard Chatbot (𝑛= 98)",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Time-Matched Unlock participants began with Teach-me, and Tell-me was scheduled to become available after the same elapsed writing time as for their matched participant",
+   "page": 6,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Time-Matched Unlock",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Began with the Teach-me mode, and the generative Tell-me mode became available after an elapsed time matched to an Engage-to-Unlock participant.",
+   "sample": "Prolific participants",
+   "n": 94,
+   "n_quote": "Time-Matched Unlock (𝑛=94)",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Tell-me became available when the essay contained both (1) a position and (2) at least one distinct argumentative development linked to that position.",
+   "page": 6,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Engage-to-Unlock",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Generative assistance (Tell-me) became available only after the essay reached a contribution threshold of containing a position and supporting argument.",
+   "sample": "Prolific participants",
+   "n": 107,
+   "n_quote": "Engage-to-Unlock (𝑛=107)",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Each essay was generated in an independent, single-turn context using the identical Task 1 instructions and the four source reading materials",
+   "page": 8,
+   "arm_id": "C4",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI-only reference",
+   "is_reference": true,
+   "control_type": "ai_alone",
+   "treatment": "Essays generated entirely by the Gemini model with no human contribution.",
+   "sample": "AI model",
+   "n": 100,
+   "n_quote": "We generated 100 independent essays using gemini-3.1-pro-preview",
+   "n_page": 8,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "The Homogenization Index is defined relative to the Human-Only baseline, where positive values reflect semantic compression.",
+   "page": 14,
+   "outcome_id": "O1",
+   "measure": "Homogenization Index",
+   "unit": "percentage",
+   "direction": "neutral",
+   "how_measured": "Relative to the Human-Only baseline, calculated from mean squared Euclidean distance of essay embeddings to their condition centroid.",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Principal Component 1 (17.91% variance explained) shows separation across the five observed corpora in an exploratory, unadjusted omnibus test",
+   "page": 13,
+   "outcome_id": "O2",
+   "measure": "Global Semantic Variation (PC1)",
+   "unit": "Principal Component 1 score",
+   "direction": "neutral",
+   "how_measured": "Essay embeddings were analyzed using joint PCA without condition labels.",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "semantic_location",
+   "measure_kind_proposed": "component_score",
+   "check": "other_page"
+  },
+  {
+   "quote": "Principal Component 3 (3.61% variance explained; exploratory, unadjusted omnibus) shows an additional difference across the five corpora",
+   "page": 13,
+   "outcome_id": "O3",
+   "measure": "Secondary Semantic Structure (PC3)",
+   "unit": "Principal Component 3 score",
+   "direction": "neutral",
+   "how_measured": "Essay embeddings were analyzed using joint PCA without condition labels.",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "semantic_location",
+   "measure_kind_proposed": "component_score",
+   "check": "other_page"
+  },
+  {
+   "quote": "used the discourse classifier described above to derive the total number of discourse elements",
+   "page": 8,
+   "outcome_id": "O4",
+   "measure": "Total discourse elements",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "Derived using an LLM-based discourse classifier applied to the final essay.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "element_count",
+   "check": "page"
+  },
+  {
+   "quote": "For counterclaims, Engage-to-Unlock yielded significantly fewer counterclaims than Standard Chatbot, but no significant difference from Time-Matched Unlock.",
+   "page": 15,
+   "outcome_id": "O5",
+   "measure": "Counterclaims count",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "Derived using an LLM-based discourse classifier.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "element_count",
+   "check": "near_page"
+  },
+  {
+   "quote": "AI Response Usage evaluates borrowing from chatbot responses via editor paste telemetry and sequence matching",
+   "page": 16,
+   "outcome_id": "O6",
+   "measure": "AI Response Usage Coverage",
+   "unit": "percentage",
+   "direction": "neutral",
+   "how_measured": "Evaluates borrowing from chatbot responses via editor paste telemetry and sequence matching.",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "coverage_share",
+   "check": "other_page"
+  },
+  {
+   "quote": "To characterize how writers engaged with conversational AI, we analyzed 1,660 user prompts across the three AI-assisted conditions",
+   "page": 11,
+   "outcome_id": "O7",
+   "measure": "Prompt count",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "Number of user prompts submitted to the AI assistant.",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We reconstructed Task 1 and Task 2 durations and their combined task time from logged events.",
+   "page": 11,
+   "outcome_id": "O8",
+   "measure": "Task 1 duration",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "Reconstructed from logged events for the essay writing task.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Four items adapted from NASA-TLX Hart (1988) assessed mental demand, temporal demand, effort, and frustration, each rated from 1 (Very low) to 7 (Very high).",
+   "page": 10,
+   "outcome_id": "O9",
+   "measure": "Required effort",
+   "unit": "1-7 scale",
+   "direction": "neutral",
+   "how_measured": "Self-reported item adapted from NASA-TLX, rated from 1 to 7.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Four items adapted from NASA-TLX Hart (1988) assessed mental demand, temporal demand, effort, and frustration, each rated from 1 (Very low) to 7 (Very high).",
+   "page": 10,
+   "outcome_id": "O10",
+   "measure": "Mental demand",
+   "unit": "1-7 scale",
+   "direction": "neutral",
+   "how_measured": "Self-reported item adapted from NASA-TLX.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Four items adapted from NASA-TLX Hart (1988) assessed mental demand, temporal demand, effort, and frustration, each rated from 1 (Very low) to 7 (Very high).",
+   "page": 10,
+   "outcome_id": "O11",
+   "measure": "Temporal demand",
+   "unit": "1-7 scale",
+   "direction": "neutral",
+   "how_measured": "Self-reported item adapted from NASA-TLX.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Four items adapted from NASA-TLX Hart (1988) assessed mental demand, temporal demand, effort, and frustration, each rated from 1 (Very low) to 7 (Very high).",
+   "page": 10,
+   "outcome_id": "O12",
+   "measure": "Frustration",
+   "unit": "1-7 scale",
+   "direction": "neutral",
+   "how_measured": "Self-reported item adapted from NASA-TLX.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Three single-item measures adapted from Siddiqui et al. (2025) assessed Process Control, Outcome Satisfaction, and Document Ownership.",
+   "page": 10,
+   "outcome_id": "O13",
+   "measure": "Process Control",
+   "unit": "1-7 scale",
+   "direction": "up",
+   "how_measured": "Participants rated the statement 'I felt in control during the writing process' from 1 to 7.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "table_cells"
+  },
+  {
+   "quote": "Three single-item measures adapted from Siddiqui et al. (2025) assessed Process Control, Outcome Satisfaction, and Document Ownership.",
+   "page": 10,
+   "outcome_id": "O14",
+   "measure": "Outcome Satisfaction",
+   "unit": "1-7 scale",
+   "direction": "up",
+   "how_measured": "Participants rated the statement 'I feel content with the writing I produced' from 1 to 7.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "table_cells"
+  },
+  {
+   "quote": "Three single-item measures adapted from Siddiqui et al. (2025) assessed Process Control, Outcome Satisfaction, and Document Ownership.",
+   "page": 10,
+   "outcome_id": "O15",
+   "measure": "Document Ownership",
+   "unit": "1-7 scale",
+   "direction": "up",
+   "how_measured": "Participants rated the statement 'I would feel comfortable publishing this essay under my name' from 1 to 7.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "table_cells"
+  },
+  {
+   "quote": "Participants in the AI-assisted conditions also rated workflow disruption on a seven-point scale",
+   "page": 10,
+   "outcome_id": "O16",
+   "measure": "Workflow disruption",
+   "unit": "1-7 scale",
+   "direction": "down",
+   "how_measured": "Rated on a seven-point scale regarding whether AI support disrupted the flow of writing.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We measured final-essay word count and used the discourse classifier described above to derive the total number of discourse elements",
+   "page": 8,
+   "outcome_id": "O17",
+   "measure": "Essay length",
+   "unit": "words",
+   "direction": "neutral",
+   "how_measured": "Total essay words measured at submission.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Source Document Usage evaluates verbatim borrowing from source reading materials using an 𝑛≥ 8 sliding window.",
+   "page": 16,
+   "outcome_id": "O18",
+   "measure": "Source Document Usage Coverage",
+   "unit": "percentage",
+   "direction": "neutral",
+   "how_measured": "Proportion of essay words matching the corresponding source, evaluated via verbatim borrowing.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "output",
+   "finding_type_proposed": "source_reuse",
+   "measure_kind_proposed": "coverage_share",
+   "check": "other_page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "= 0.187), Standard Chatbot(𝐷𝑐 = 0.188), and Time-Matched Unlock (𝐷𝑐 = 0.188) each had slightly higher point estimates than Human-Only",
+   "page": 13,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Human-Only on Homogenization Index.",
+   "model_quote": "Engage-to-Unlock, Standard Chatbot, and Time-Matched Unlock each had slightly higher point estimates than Human-Only",
+   "check": "snapped"
+  },
+  {
+   "quote": "Standard Chatbot (𝐷𝑐 = 0.188), and Time-Matched Unlock (𝐷𝑐 = 0.188) each had slightly higher point estimates than Human-Only",
+   "page": 13,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Argumentative Writing, Standard Chatbot versus Human-Only on Homogenization Index.",
+   "check": "page"
+  },
+  {
+   "quote": "Time-Matched Unlock (𝐷𝑐 = 0.188) each had slightly higher point estimates than Human-Only",
+   "page": 13,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "C3",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Argumentative Writing, Time-Matched Unlock versus Human-Only on Homogenization Index.",
+   "check": "page"
+  },
+  {
+   "quote": "The AI-only corpus had substantially lower estimated dispersion, corresponding to 63.6% lower dispersion than Human-Only.",
+   "page": 13,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "C4",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "ai_alone_vs_no_ai",
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Argumentative Writing, AI-only reference versus Human-Only on Homogenization Index.",
+   "check": "near_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "component) showed that Engage-to-Unlock differed significantly from Standard Chatbot along PC1",
+   "page": 14,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Standard Chatbot on Global Semantic Variation (PC1).",
+   "model_quote": "Planned pairwise contrasts showed that Engage-to-Unlock differed significantly from Standard Chatbot along PC1",
+   "check": "snapped"
+  },
+  {
+   "quote": "the contrast between Engage-to-Unlock and Time-Matched Unlock was not statistically significant.",
+   "page": 14,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Time-Matched Unlock on Global Semantic Variation (PC1).",
+   "check": "page"
+  },
+  {
+   "quote": "Contrasts along the remaining components did not detect significant differences between Engage-to-Unlock and either comparison condition.",
+   "page": 14,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Standard Chatbot on Secondary Semantic Structure (PC3).",
+   "check": "page"
+  },
+  {
+   "quote": "Contrasts along the remaining components did not detect significant differences between Engage-to-Unlock and either comparison condition.",
+   "page": 14,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Time-Matched Unlock on Secondary Semantic Structure (PC3).",
+   "check": "page"
+  },
+  {
+   "quote": "For the remaining outcomes, contrasts between Engage-to-Unlock and the two control conditions were not statistically significant.",
+   "page": 15,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Standard Chatbot on Total discourse elements.",
+   "check": "page"
+  },
+  {
+   "quote": "For the remaining outcomes, contrasts between Engage-to-Unlock and the two control conditions were not statistically significant.",
+   "page": 15,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Time-Matched Unlock on Total discourse elements.",
+   "check": "page"
+  },
+  {
+   "quote": "Engage-to-Unlock yielded significantly fewer counterclaims than Standard Chatbot, but no significant difference from Time-Matched Unlock.",
+   "page": 15,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Standard Chatbot on Counterclaims count.",
+   "check": "near_page"
+  },
+  {
+   "quote": "Engage-to-Unlock yielded significantly fewer counterclaims than Standard Chatbot, but no significant difference from Time-Matched Unlock.",
+   "page": 15,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Time-Matched Unlock on Counterclaims count.",
+   "check": "near_page"
+  },
+  {
+   "quote": "Planned Welch contrasts with Holm correction confirmed significantly lower AI text coverage under Engage-to-Unlock than Standard Chatbot",
+   "page": 13,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Standard Chatbot on AI Response Usage Coverage.",
+   "check": "near_page"
+  },
+  {
+   "quote": "while Engage-to-Unlock and Time-Matched Unlock did not significantly differ (24.51%; 𝑝Holm =.617, 𝑑=0.07).",
+   "page": 13,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Time-Matched Unlock on AI Response Usage Coverage.",
+   "check": "page"
+  },
+  {
+   "quote": "Engage-to-Unlock participants also submitted more prompts than those in Standard Chatbot",
+   "page": 12,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Standard Chatbot on Prompt count.",
+   "check": "page"
+  },
+  {
+   "quote": "Participants in Engage-to-Unlock submitted more prompts than those in Standard Chatbot and Time",
+   "page": 12,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Time-Matched Unlock on Prompt count.",
+   "model_quote": "Participants in Engage-to-Unlock submitted more prompts than those in Time-Matched Unlock",
+   "check": "snapped"
+  },
+  {
+   "quote": "Engage-to-Unlock took significantly longer than Standard Chatbot, but did not differ from Time-Matched Unlock.",
+   "page": 17,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5",
+    "Figure 6"
+   ],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Standard Chatbot on Task 1 duration.",
+   "check": "near_page"
+  },
+  {
+   "quote": "Engage-to-Unlock took significantly longer than Standard Chatbot, but did not differ from Time-Matched Unlock.",
+   "page": 17,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5",
+    "Figure 6"
+   ],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Time-Matched Unlock on Task 1 duration.",
+   "check": "near_page"
+  },
+  {
+   "quote": "participants in Engage-to-Unlock reported significantly greater effort than those in Standard Chatbot",
+   "page": 18,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Standard Chatbot on Required effort.",
+   "check": "page"
+  },
+  {
+   "quote": "no significant difference in reported effort was detected between Engage-to-Unlock and Time-Matched Unlock",
+   "page": 18,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Time-Matched Unlock on Required effort.",
+   "check": "page"
+  },
+  {
+   "quote": "no significant omnibus differences emerged for mental demand (𝐹( 3, 217.61)= 1.35, 𝑝= 0.259), temporal demand (𝐹",
+   "page": 18,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Standard Chatbot on Mental demand.",
+   "model_quote": "no significant omnibus differences emerged for mental demand, temporal demand, or frustration",
+   "check": "snapped"
+  },
+  {
+   "quote": "no significant omnibus differences emerged for mental demand (𝐹( 3, 217.61)= 1.35, 𝑝= 0.259), temporal demand (𝐹",
+   "page": 18,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Time-Matched Unlock on Mental demand.",
+   "model_quote": "no significant omnibus differences emerged for mental demand, temporal demand, or frustration",
+   "check": "snapped"
+  },
+  {
+   "quote": "while no statistically significant differences between these conditions were detected in frustration or temporal demand.",
+   "page": 18,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Standard Chatbot on Temporal demand.",
+   "check": "near_page"
+  },
+  {
+   "quote": "while no statistically significant differences between these conditions were detected in frustration or temporal demand.",
+   "page": 18,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Time-Matched Unlock on Temporal demand.",
+   "check": "near_page"
+  },
+  {
+   "quote": "while no statistically significant differences between these conditions were detected in frustration or temporal demand.",
+   "page": 18,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Standard Chatbot on Frustration.",
+   "check": "near_page"
+  },
+  {
+   "quote": "while no statistically significant differences between these conditions were detected in frustration or temporal demand.",
+   "page": 18,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Time-Matched Unlock on Frustration.",
+   "check": "near_page"
+  },
+  {
+   "quote": "The two planned contrasts comparing Engage-to-Unlock with Standard Chatbot and Time-Matched Unlock revealed no significant differences in process control, outcome satisfaction, or document ownership",
+   "page": 18,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Standard Chatbot on Process Control.",
+   "check": "page"
+  },
+  {
+   "quote": "The two planned contrasts comparing Engage-to-Unlock with Standard Chatbot and Time-Matched Unlock revealed no significant differences in process control, outcome satisfaction, or document ownership",
+   "page": 18,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Time-Matched Unlock on Process Control.",
+   "check": "page"
+  },
+  {
+   "quote": "The two planned contrasts comparing Engage-to-Unlock with Standard Chatbot and Time-Matched Unlock revealed no significant differences in process control, outcome satisfaction, or document ownership",
+   "page": 18,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Standard Chatbot on Outcome Satisfaction.",
+   "check": "page"
+  },
+  {
+   "quote": "The two planned contrasts comparing Engage-to-Unlock with Standard Chatbot and Time-Matched Unlock revealed no significant differences in process control, outcome satisfaction, or document ownership",
+   "page": 18,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Time-Matched Unlock on Outcome Satisfaction.",
+   "check": "page"
+  },
+  {
+   "quote": "The two planned contrasts comparing Engage-to-Unlock with Standard Chatbot and Time-Matched Unlock revealed no significant differences in process control, outcome satisfaction, or document ownership",
+   "page": 18,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Standard Chatbot on Document Ownership.",
+   "check": "page"
+  },
+  {
+   "quote": "The two planned contrasts comparing Engage-to-Unlock with Standard Chatbot and Time-Matched Unlock revealed no significant differences in process control, outcome satisfaction, or document ownership",
+   "page": 18,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Time-Matched Unlock on Document Ownership.",
+   "check": "page"
+  },
+  {
+   "quote": "Friction with Engage-to-Unlock GenAI Unlock disrupted participants’ writing flow more than the other AI access conditions",
+   "page": 19,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Standard Chatbot on Workflow disruption.",
+   "model_quote": "We found no evidence that Engage-to-Unlock disrupted participants' writing flow more than the other AI access conditions.",
+   "check": "snapped"
+  },
+  {
+   "quote": "Friction with Engage-to-Unlock GenAI Unlock disrupted participants’ writing flow more than the other AI access conditions",
+   "page": 19,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Time-Matched Unlock on Workflow disruption.",
+   "model_quote": "We found no evidence that Engage-to-Unlock disrupted participants' writing flow more than the other AI access conditions.",
+   "check": "snapped"
+  },
+  {
+   "quote": "The two planned pairwise contrasts compare Engage-to-Unlock with Standard Chatbot and Time-Matched Unlock using Welch's t-tests",
+   "page": 8,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O17",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Standard Chatbot on Essay length.",
+   "check": "page"
+  },
+  {
+   "quote": "The two planned pairwise contrasts compare Engage-to-Unlock with Standard Chatbot and Time-Matched Unlock using Welch's t-tests",
+   "page": 8,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O17",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Time-Matched Unlock on Essay length.",
+   "check": "page"
+  },
+  {
+   "quote": "The two planned pairwise contrasts compare Engage-to-Unlock with Standard Chatbot and Time-Matched Unlock using Welch's t-tests",
+   "page": 8,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O18",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Standard Chatbot on Source Document Usage Coverage.",
+   "check": "page"
+  },
+  {
+   "quote": "The two planned pairwise contrasts compare Engage-to-Unlock with Standard Chatbot and Time-Matched Unlock using Welch's t-tests",
+   "page": 8,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O18",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Argumentative Writing, Engage-to-Unlock versus Time-Matched Unlock on Source Document Usage Coverage.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "E1_T1_1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Primary specification reported in the main table for this outcome.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "Homogenization Index (𝐻 𝐼𝑐 vs. Human-Only)",
+    "row": "Engage-to-Unlock",
+    "page": 14
+   },
+   "specification": "Raw index relative to Human-Only baseline",
+   "n_ref": 99,
+   "mean_ref": 0.0,
+   "sd_ref": null,
+   "n_treat": 107,
+   "mean_treat": -0.045,
+   "sd_treat": null,
+   "n_obs": 206,
+   "effect_reported": "-0.045(-4.5%)",
+   "effect_value": -0.045,
+   "effect_type": "other",
+   "effect_units": "index points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "Homogenization Index",
+   "cell_as_printed": "-0.045(-4.5%)",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "-0.045(-4.5%)",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E2_T1_1",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Primary specification reported in the main table for this outcome.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "Homogenization Index (𝐻 𝐼𝑐 vs. Human-Only)",
+    "row": "Standard Chatbot",
+    "page": 14
+   },
+   "specification": "Raw index relative to Human-Only baseline",
+   "n_ref": 99,
+   "mean_ref": 0.0,
+   "sd_ref": null,
+   "n_treat": 98,
+   "mean_treat": -0.05,
+   "sd_treat": null,
+   "n_obs": 197,
+   "effect_reported": "-0.050(-5.0%)",
+   "effect_value": -0.05,
+   "effect_type": "other",
+   "effect_units": "index points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "Homogenization Index",
+   "cell_as_printed": "-0.050(-5.0%)",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "-0.050(-5.0%)",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E3_T1_1",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Primary specification reported in the main table for this outcome.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "Homogenization Index (𝐻 𝐼𝑐 vs. Human-Only)",
+    "row": "Time-Matched Unlock",
+    "page": 14
+   },
+   "specification": "Raw index relative to Human-Only baseline",
+   "n_ref": 99,
+   "mean_ref": 0.0,
+   "sd_ref": null,
+   "n_treat": 94,
+   "mean_treat": -0.048,
+   "sd_treat": null,
+   "n_obs": 193,
+   "effect_reported": "-0.048(-4.8%)",
+   "effect_value": -0.048,
+   "effect_type": "other",
+   "effect_units": "index points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "Homogenization Index",
+   "cell_as_printed": "-0.048(-4.8%)",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "-0.048(-4.8%)",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E4_T1_1",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Primary specification reported in the main table for this outcome.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "Homogenization Index (𝐻 𝐼𝑐 vs. Human-Only)",
+    "row": "AI-only reference",
+    "page": 14
+   },
+   "specification": "Raw index relative to Human-Only baseline",
+   "n_ref": 99,
+   "mean_ref": 0.0,
+   "sd_ref": null,
+   "n_treat": 100,
+   "mean_treat": 0.636,
+   "sd_treat": null,
+   "n_obs": 199,
+   "effect_reported": "+0.636(+63.6%)",
+   "effect_value": 0.636,
+   "effect_type": "other",
+   "effect_units": "index points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "Homogenization Index",
+   "cell_as_printed": "+0.636(+63.6%)",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "other",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "+0.636(+63.6%)",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E5_text_1",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "The only estimate for this contrast reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 14
+   },
+   "specification": "Pairwise contrast on PC1 centroid locations",
+   "n_ref": null,
+   "mean_ref": -0.014,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": -0.09,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "PC1 score",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< .001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Planned pairwise contrasts (Holm correction, 𝑚 = 2 per component) showed that Engage-to-Unlock differed significantly from Standard Chatbot along PC1 (𝑝Holm < . 001)",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E6_text_1",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "The only estimate for this contrast reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 14
+   },
+   "specification": "Pairwise contrast on PC1 centroid locations",
+   "n_ref": null,
+   "mean_ref": -0.065,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": -0.09,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "PC1 score",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.104,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "whereas the contrast between Engage-to-Unlock and Time-Matched Unlock was not statistically significant (𝑝Holm = . 104).",
+   "page": 14,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E9_text_1",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Descriptive means are provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 15
+   },
+   "specification": "Descriptive means of discourse elements",
+   "n_ref": null,
+   "mean_ref": 9.71,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 9.66,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "elements",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Mean counts were 8.30 for Human-Only, 9.71 for Standard Chatbot, 9.66 for Engage-to-Unlock, and 9.16 for Time-Matched Unlock.",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E10_text_1",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "Descriptive means are provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 15
+   },
+   "specification": "Descriptive means of discourse elements",
+   "n_ref": null,
+   "mean_ref": 9.16,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 9.66,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "elements",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Mean counts were 8.30 for Human-Only, 9.71 for Standard Chatbot, 9.66 for Engage-to-Unlock, and 9.16 for Time-Matched Unlock.",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E11_text_1",
+   "estimand_id": "E11",
+   "role": "main",
+   "why_role": "The only p-value test reported for this outcome comparison.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 15
+   },
+   "specification": "Welch pairwise contrast on counterclaims count",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "counterclaims",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.031,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "For counterclaims, Engage-to-Unlock yielded significantly fewer counterclaims than Standard Chatbot (𝑝Holm = . 031)",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E12_text_1",
+   "estimand_id": "E12",
+   "role": "main",
+   "why_role": "The only p-value test reported for this outcome comparison.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 15
+   },
+   "specification": "Welch pairwise contrast on counterclaims count",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "counterclaims",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.532,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "but no significant difference from Time-Matched Unlock (𝑝Holm = . 532).",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E13_T2_1",
+   "estimand_id": "E13",
+   "role": "supporting",
+   "why_role": "The table reports the descriptive statistics without test statistics.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "AI Response Usage Coverage",
+    "row": "Engage-to-Unlock",
+    "page": 15
+   },
+   "specification": "Group descriptive statistics",
+   "n_ref": null,
+   "mean_ref": 47.16,
+   "sd_ref": 43.84,
+   "n_treat": null,
+   "mean_treat": 27.32,
+   "sd_treat": 39.81,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "27.32%±39.81%",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 2, row Standard Chatbot, column AI Response Usage Coverage",
+   "mean_ref_quote": "47.16%±43.84%",
+   "mean_ref_page": 15,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "27.32%±39.81%",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E13_text_2",
+   "estimand_id": "E13",
+   "role": "main",
+   "why_role": "The text reports the standardized difference and full statistical test.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 13
+   },
+   "specification": "Welch contrast with Holm correction",
+   "n_ref": null,
+   "mean_ref": 47.16,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 27.32,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "-0.47",
+   "effect_value": -0.47,
+   "effect_type": "standardized_difference",
+   "effect_units": "SDs",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.002,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Planned Welch contrasts with Holm correction confirmed significantly lower AI text coverage under Engage-to-Unlock (27.32%) than Standard Chatbot (47.16%; 𝑝Holm = . 002, 𝑑= −0.47)",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E14_T2_1",
+   "estimand_id": "E14",
+   "role": "supporting",
+   "why_role": "The table reports the descriptive statistics without test statistics.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "AI Response Usage Coverage",
+    "row": "Engage-to-Unlock",
+    "page": 15
+   },
+   "specification": "Group descriptive statistics",
+   "n_ref": null,
+   "mean_ref": 24.51,
+   "sd_ref": 39.7,
+   "n_treat": null,
+   "mean_treat": 27.32,
+   "sd_treat": 39.81,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "27.32%±39.81%",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 2, row Time-Matched Unlock, column AI Response Usage Coverage",
+   "mean_ref_quote": "24.51%±39.70%",
+   "mean_ref_page": 15,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "27.32%±39.81%",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E14_text_2",
+   "estimand_id": "E14",
+   "role": "main",
+   "why_role": "The text reports the standardized difference and full statistical test.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 13
+   },
+   "specification": "Welch contrast with Holm correction",
+   "n_ref": null,
+   "mean_ref": 24.51,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 27.32,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.07",
+   "effect_value": 0.07,
+   "effect_type": "standardized_difference",
+   "effect_units": "SDs",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.617,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "while Engage-to-Unlock and Time-Matched Unlock did not significantly differ (24.51%; 𝑝Holm = . 617, 𝑑= 0.07).",
+   "page": 13,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E15_text_1",
+   "estimand_id": "E15",
+   "role": "main",
+   "why_role": "The text reports the raw difference.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 12
+   },
+   "specification": "Welch contrast with Holm correction",
+   "n_ref": null,
+   "mean_ref": 3.35,
+   "sd_ref": 2.98,
+   "n_treat": null,
+   "mean_treat": 7.7,
+   "sd_treat": 6.46,
+   "n_obs": null,
+   "effect_reported": "4.35",
+   "effect_value": 4.35,
+   "effect_type": "mean_difference",
+   "effect_units": "prompts",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< .001",
+   "statistic": "t(152.0)=6.28",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Engage-to-Unlock participants also submitted more prompts than those in Standard Chatbot (𝑀= 3.35, 𝑆𝐷=2.98), a difference of 4.35 prompts (𝑡(152.0)=6.28,𝑝 Holm < .001,𝑑=0.85).",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E15_text_2",
+   "estimand_id": "E15",
+   "role": "robustness",
+   "why_role": "The standardized effect complements the raw difference.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 12
+   },
+   "specification": "Standardized difference",
+   "n_ref": null,
+   "mean_ref": 3.35,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 7.7,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.85",
+   "effect_value": 0.85,
+   "effect_type": "standardized_difference",
+   "effect_units": "SDs",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Engage-to-Unlock participants also submitted more prompts than those in Standard Chatbot (𝑀= 3.35, 𝑆𝐷=2.98), a difference of 4.35 prompts (𝑡(152.0)=6.28,𝑝 Holm < .001,𝑑=0.85).",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E16_text_1",
+   "estimand_id": "E16",
+   "role": "main",
+   "why_role": "The text reports the raw difference.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 12
+   },
+   "specification": "Welch contrast with Holm correction",
+   "n_ref": null,
+   "mean_ref": 5.4,
+   "sd_ref": 5.12,
+   "n_treat": null,
+   "mean_treat": 7.7,
+   "sd_treat": 6.46,
+   "n_obs": null,
+   "effect_reported": "2.30",
+   "effect_value": 2.3,
+   "effect_type": "mean_difference",
+   "effect_units": "prompts",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.005,
+   "p_reported": null,
+   "statistic": "t(196.9) = 2.81",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Participants in Engage-to-Unlock submitted more prompts (𝑀= 7.70, 𝑆𝐷= 6.46) than those in Time-Matched Unlock (𝑀= 5.40, 𝑆𝐷= 5.12), a difference of 2.30 prompts (Welch’s 𝑡( 196.9)= 2.81, 𝑝Holm =. 005, 𝑑= 0.39).",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E16_text_2",
+   "estimand_id": "E16",
+   "role": "robustness",
+   "why_role": "The standardized effect complements the raw difference.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 12
+   },
+   "specification": "Standardized difference",
+   "n_ref": null,
+   "mean_ref": 5.4,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 7.7,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.39",
+   "effect_value": 0.39,
+   "effect_type": "standardized_difference",
+   "effect_units": "SDs",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Participants in Engage-to-Unlock submitted more prompts (𝑀= 7.70, 𝑆𝐷= 6.46) than those in Time-Matched Unlock (𝑀= 5.40, 𝑆𝐷= 5.12), a difference of 2.30 prompts (Welch’s 𝑡( 196.9)= 2.81, 𝑝Holm =. 005, 𝑑= 0.39).",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E17_text_1",
+   "estimand_id": "E17",
+   "role": "main",
+   "why_role": "The text states the mean difference explicitly.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 17
+   },
+   "specification": "Welch pairwise comparison with Holm correction",
+   "n_ref": null,
+   "mean_ref": 23.26,
+   "sd_ref": 12.85,
+   "n_treat": null,
+   "mean_treat": 28.02,
+   "sd_treat": 13.52,
+   "n_obs": null,
+   "effect_reported": "+4.77",
+   "effect_value": 4.77,
+   "effect_type": "mean_difference",
+   "effect_units": "minutes",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.021,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "confirmed that Engage-to-Unlock took significantly longer than Standard Chatbot (+4.77 min, 𝑝Holm =. 021)",
+   "page": 17,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E18_text_1",
+   "estimand_id": "E18",
+   "role": "main",
+   "why_role": "The text states the mean difference explicitly.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 17
+   },
+   "specification": "Welch pairwise comparison with Holm correction",
+   "n_ref": null,
+   "mean_ref": 27.64,
+   "sd_ref": 14.56,
+   "n_treat": null,
+   "mean_treat": 28.02,
+   "sd_treat": 13.52,
+   "n_obs": null,
+   "effect_reported": "+0.39",
+   "effect_value": 0.39,
+   "effect_type": "mean_difference",
+   "effect_units": "minutes",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.846,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "but did not differ from Time-Matched Unlock (+0.39min,𝑝 Holm =.846).",
+   "page": 17,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E19_text_1",
+   "estimand_id": "E19",
+   "role": "main",
+   "why_role": "The text reports the raw means and test.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 18
+   },
+   "specification": "Planned contrasts with Holm correction",
+   "n_ref": null,
+   "mean_ref": 4.47,
+   "sd_ref": 1.48,
+   "n_treat": null,
+   "mean_treat": 5.15,
+   "sd_treat": 1.14,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "scale points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Planned contrasts with Holm correction showed that participants in Engage-to-Unlock reported significantly greater effort than those in Standard Chatbot (𝑀= 5.15 ± 1.14vs. 𝑀= 4.47 ± 1.48; 𝑝Holm < 0.001).",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E20_text_1",
+   "estimand_id": "E20",
+   "role": "main",
+   "why_role": "The only p-value test reported for this outcome comparison.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 18
+   },
+   "specification": "Planned contrasts with Holm correction",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "scale points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.585,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "However, no significant difference in reported effort was detected between Engage-to-Unlock and Time-Matched Unlock (𝑝Holm = 0.585).",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E23_text_1",
+   "estimand_id": "E23",
+   "role": "main",
+   "why_role": "The only p-value test reported for this outcome comparison.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 18
+   },
+   "specification": "Planned contrasts with Holm correction",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "scale points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 1.0,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "while no statistically significant differences between these conditions were detected in frustration (𝑝Holm = .358) or temporal demand (𝑝Holm = 1.000).",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E25_text_1",
+   "estimand_id": "E25",
+   "role": "main",
+   "why_role": "The only p-value test reported for this outcome comparison.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 18
+   },
+   "specification": "Planned contrasts with Holm correction",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "scale points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.358,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "while no statistically significant differences between these conditions were detected in frustration (𝑝Holm = .358)",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E27_text_1",
+   "estimand_id": "E27",
+   "role": "main",
+   "why_role": "The only p-value test reported for this outcome comparison.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 18
+   },
+   "specification": "Planned contrasts with Holm correction",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "scale points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.085,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "For process control, the contrast between Engage-to-Unlock and Standard Chatbot was positive but not statistically significant (𝑝Holm = .085).",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E33_text_1",
+   "estimand_id": "E33",
+   "role": "main",
+   "why_role": "Descriptive means are provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 18
+   },
+   "specification": "Descriptive means",
+   "n_ref": null,
+   "mean_ref": 3.09,
+   "sd_ref": 1.75,
+   "n_treat": null,
+   "mean_treat": 3.17,
+   "sd_treat": 1.66,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "scale points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Mean ratings on the seven-point scale were close: Engage-to-Unlock (𝑀= 3.17, 𝑆𝐷= 1.66), Standard Chatbot (𝑀= 3.09, 𝑆𝐷= 1.75), and Time-Matched Unlock (𝑀= 3.12, 𝑆𝐷= 1.81).",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E34_text_1",
+   "estimand_id": "E34",
+   "role": "main",
+   "why_role": "Descriptive means are provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 18
+   },
+   "specification": "Descriptive means",
+   "n_ref": null,
+   "mean_ref": 3.12,
+   "sd_ref": 1.81,
+   "n_treat": null,
+   "mean_treat": 3.17,
+   "sd_treat": 1.66,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "scale points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Mean ratings on the seven-point scale were close: Engage-to-Unlock (𝑀= 3.17, 𝑆𝐷= 1.66), Standard Chatbot (𝑀= 3.09, 𝑆𝐷= 1.75), and Time-Matched Unlock (𝑀= 3.12, 𝑆𝐷= 1.81).",
+   "page": 18,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E35_T2_1",
+   "estimand_id": "E35",
+   "role": "main",
+   "why_role": "Primary specification reported in the main table for this outcome.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Length",
+    "row": "Engage-to-Unlock",
+    "page": 15
+   },
+   "specification": "Group descriptive statistics",
+   "n_ref": null,
+   "mean_ref": 308.3,
+   "sd_ref": 138.9,
+   "n_treat": null,
+   "mean_treat": 299.2,
+   "sd_treat": 101.3,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "words",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "299.2±101.3",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 2, row Standard Chatbot, column Length",
+   "mean_ref_quote": "308.3±138.9",
+   "mean_ref_page": 15,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "299.2±101.3",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E36_T2_1",
+   "estimand_id": "E36",
+   "role": "main",
+   "why_role": "Primary specification reported in the main table for this outcome.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Length",
+    "row": "Engage-to-Unlock",
+    "page": 15
+   },
+   "specification": "Group descriptive statistics",
+   "n_ref": null,
+   "mean_ref": 285.6,
+   "sd_ref": 96.7,
+   "n_treat": null,
+   "mean_treat": 299.2,
+   "sd_treat": 101.3,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "words",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "299.2±101.3",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 2, row Time-Matched Unlock, column Length",
+   "mean_ref_quote": "285.6±96.7",
+   "mean_ref_page": 15,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "299.2±101.3",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "table_cells"
+  },
+  {
+   "estimate_id": "E37_T2_1",
+   "estimand_id": "E37",
+   "role": "main",
+   "why_role": "Primary specification reported in the main table for this outcome.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Source Document Usage Coverage",
+    "row": "Engage-to-Unlock",
+    "page": 15
+   },
+   "specification": "Group descriptive statistics",
+   "n_ref": null,
+   "mean_ref": 2.94,
+   "sd_ref": 4.93,
+   "n_treat": null,
+   "mean_treat": 4.46,
+   "sd_treat": 8.01,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "4.46%±8.01%",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 2, row Standard Chatbot, column Source Document Usage Coverage",
+   "mean_ref_quote": "2.94%±4.93%",
+   "mean_ref_page": 15,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "4.46%±8.01%",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "mean_ref_check": "table_cells"
+  },
+  {
+   "estimate_id": "E38_T2_1",
+   "estimand_id": "E38",
+   "role": "main",
+   "why_role": "Primary specification reported in the main table for this outcome.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Source Document Usage Coverage",
+    "row": "Engage-to-Unlock",
+    "page": 15
+   },
+   "specification": "Group descriptive statistics",
+   "n_ref": null,
+   "mean_ref": 5.39,
+   "sd_ref": 11.01,
+   "n_treat": null,
+   "mean_treat": 4.46,
+   "sd_treat": 8.01,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": "mean_difference",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "4.46%±8.01%",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 2, row Time-Matched Unlock, column Source Document Usage Coverage",
+   "mean_ref_quote": "5.39%±11.01%",
+   "mean_ref_page": 15,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "4.46%±8.01%",
+   "page": 15,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells",
+   "mean_ref_check": "table_cells"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "performance_dispersion",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "C2",
+     "C"
+    ],
+    [
+     "C3",
+     "C"
+    ],
+    [
+     "C4",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "estimates": [
+    "E1_T1_1",
+    "E2_T1_1",
+    "E3_T1_1",
+    "E4_T1_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "We conducted a controlled experiment with 398 participants across four access conditions.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Human-Only",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific participants",
+      "n_arm": 99
+     },
+     {
+      "arm_id": "C2",
+      "label": "Standard Chatbot",
+      "is_reference": true,
+      "ai_model": "gemini-3.1-pro-preview",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific participants",
+      "n_arm": 98
+     },
+     {
+      "arm_id": "C3",
+      "label": "Time-Matched Unlock",
+      "is_reference": true,
+      "ai_model": "gemini-3.1-pro-preview",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific participants",
+      "n_arm": 94
+     },
+     {
+      "arm_id": "C4",
+      "label": "AI-only reference",
+      "is_reference": true,
+      "ai_model": "gemini-3.1-pro-preview",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "gemini-3.1-pro-preview",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Engage-to-Unlock",
+      "is_reference": false,
+      "ai_model": "gemini-3.1-pro-preview",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific participants",
+      "n_arm": 107
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T1",
+     "C2"
+    ],
+    [
+     "T1",
+     "C3"
+    ]
+   ],
+   "outcomes": [
+    "O2",
+    "O3",
+    "O18"
+   ],
+   "estimands": [
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E37",
+    "E38"
+   ],
+   "estimates": [
+    "E5_text_1",
+    "E6_text_1",
+    "E37_T2_1",
+    "E38_T2_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "We conducted a controlled experiment with 398 participants across four access conditions.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_variant"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Standard Chatbot",
+      "is_reference": true,
+      "ai_model": "gemini-3.1-pro-preview",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific participants",
+      "n_arm": 98
+     },
+     {
+      "arm_id": "C3",
+      "label": "Time-Matched Unlock",
+      "is_reference": true,
+      "ai_model": "gemini-3.1-pro-preview",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific participants",
+      "n_arm": 94
+     },
+     {
+      "arm_id": "T1",
+      "label": "Engage-to-Unlock",
+      "is_reference": false,
+      "ai_model": "gemini-3.1-pro-preview",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific participants",
+      "n_arm": 107
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C2"
+    ],
+    [
+     "T1",
+     "C3"
+    ]
+   ],
+   "outcomes": [
+    "O4",
+    "O5"
+   ],
+   "estimands": [
+    "E9",
+    "E10",
+    "E11",
+    "E12"
+   ],
+   "estimates": [
+    "E9_text_1",
+    "E10_text_1",
+    "E11_text_1",
+    "E12_text_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "We conducted a controlled experiment with 398 participants across four access conditions.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_variant"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Standard Chatbot",
+      "is_reference": true,
+      "ai_model": "gemini-3.1-pro-preview",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific participants",
+      "n_arm": 98
+     },
+     {
+      "arm_id": "C3",
+      "label": "Time-Matched Unlock",
+      "is_reference": true,
+      "ai_model": "gemini-3.1-pro-preview",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific participants",
+      "n_arm": 94
+     },
+     {
+      "arm_id": "T1",
+      "label": "Engage-to-Unlock",
+      "is_reference": false,
+      "ai_model": "gemini-3.1-pro-preview",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific participants",
+      "n_arm": 107
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T1",
+   "category": "adoption_usage",
+   "arm_pairs": [
+    [
+     "T1",
+     "C2"
+    ],
+    [
+     "T1",
+     "C3"
+    ]
+   ],
+   "outcomes": [
+    "O6",
+    "O7"
+   ],
+   "estimands": [
+    "E13",
+    "E14",
+    "E15",
+    "E16"
+   ],
+   "estimates": [
+    "E13_T2_1",
+    "E13_text_2",
+    "E14_T2_1",
+    "E14_text_2",
+    "E15_text_1",
+    "E15_text_2",
+    "E16_text_1",
+    "E16_text_2"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "We conducted a controlled experiment with 398 participants across four access conditions.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output",
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_variant"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Standard Chatbot",
+      "is_reference": true,
+      "ai_model": "gemini-3.1-pro-preview",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific participants",
+      "n_arm": 98
+     },
+     {
+      "arm_id": "C3",
+      "label": "Time-Matched Unlock",
+      "is_reference": true,
+      "ai_model": "gemini-3.1-pro-preview",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific participants",
+      "n_arm": 94
+     },
+     {
+      "arm_id": "T1",
+      "label": "Engage-to-Unlock",
+      "is_reference": false,
+      "ai_model": "gemini-3.1-pro-preview",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific participants",
+      "n_arm": 107
+     }
+    ]
+   }
+  },
+  {
+   "id": "U5",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C2"
+    ],
+    [
+     "T1",
+     "C3"
+    ]
+   ],
+   "outcomes": [
+    "O8",
+    "O17"
+   ],
+   "estimands": [
+    "E17",
+    "E18",
+    "E35",
+    "E36"
+   ],
+   "estimates": [
+    "E17_text_1",
+    "E18_text_1",
+    "E35_T2_1",
+    "E36_T2_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "We conducted a controlled experiment with 398 participants across four access conditions.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output",
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_variant"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Standard Chatbot",
+      "is_reference": true,
+      "ai_model": "gemini-3.1-pro-preview",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific participants",
+      "n_arm": 98
+     },
+     {
+      "arm_id": "C3",
+      "label": "Time-Matched Unlock",
+      "is_reference": true,
+      "ai_model": "gemini-3.1-pro-preview",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific participants",
+      "n_arm": 94
+     },
+     {
+      "arm_id": "T1",
+      "label": "Engage-to-Unlock",
+      "is_reference": false,
+      "ai_model": "gemini-3.1-pro-preview",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific participants",
+      "n_arm": 107
+     }
+    ]
+   }
+  },
+  {
+   "id": "U6",
+   "task": "T1",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T1",
+     "C2"
+    ],
+    [
+     "T1",
+     "C3"
+    ]
+   ],
+   "outcomes": [
+    "O9",
+    "O10",
+    "O11",
+    "O12",
+    "O13",
+    "O14",
+    "O15",
+    "O16"
+   ],
+   "estimands": [
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E27",
+    "E28",
+    "E29",
+    "E30",
+    "E31",
+    "E32",
+    "E33",
+    "E34"
+   ],
+   "estimates": [
+    "E19_text_1",
+    "E20_text_1",
+    "E23_text_1",
+    "E25_text_1",
+    "E27_text_1",
+    "E33_text_1",
+    "E34_text_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "We conducted a controlled experiment with 398 participants across four access conditions.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_variant"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Standard Chatbot",
+      "is_reference": true,
+      "ai_model": "gemini-3.1-pro-preview",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific participants",
+      "n_arm": 98
+     },
+     {
+      "arm_id": "C3",
+      "label": "Time-Matched Unlock",
+      "is_reference": true,
+      "ai_model": "gemini-3.1-pro-preview",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific participants",
+      "n_arm": 94
+     },
+     {
+      "arm_id": "T1",
+      "label": "Engage-to-Unlock",
+      "is_reference": false,
+      "ai_model": "gemini-3.1-pro-preview",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific participants",
+      "n_arm": 107
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P8",
+    "page": 2,
+    "text": "We call this mechanismEngage-to-Unlock: a form of productive friction in which access to generative capabilities responds to each writer’s engagement rather than elapsed time alone. To investigate our mechanism, we conducted a controlled experiment with 398 participants across four access conditions. In Human-Only, participants completed the writing task without AI, providing a reference for fully human work. In Standard Chatbot, generative AI was available from the beginning, representing immediate, frictionless access. In both Engage-to-Unlock and Time-Matched Unlock, conversational AI assistance was available throughout the task, but direct text generation was initially restricted and unlocked later.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P9",
+    "page": 2,
+    "text": "Under Engage-to-Unlock, unlocking responded to participants’ task engagement. Under Time-Matched Unlock, unlock timing was matched to an Engage-to-Unlock participant but occurred independently of the current participant’s engagement. Participants first wrote an argumentative essay using four source summaries, then evaluated AI-generated passages grounded in the same sources without AI assistance. This second task complemented participants’ subjective appraisals by providing behavioral measures of how accurately and efficiently they evaluated AI-generated content. We ask two central research questions (RQs): • RQ1.Compared with Standard Chatbot, what changes when Engage-to-Unlock introduces engagement-based friction? • RQ2.Compared with Time-Matched Unlock, does making that friction responsive to participants’ own engagement add value beyond delay alone?",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 107
+   },
+   {
+    "chunk": "P22",
+    "page": 5,
+    "text": "Intr o & Pr e- T ask Sur v e y ~5 min T ask1: W riting ~ 20 min Ar gumentativ e W riting Int er f ace P ost - T ask Sur v e y ~5 min T ask 2: Ev aluation ~ 20 min P assage Ev aluation Int er f ace Final Sur v e y ~10 min Figure 1 | Study procedure and interfaces.Top:Introduction and pre-task survey (∼5 min), argumentative writing (∼20 min), post-writing survey (∼5 min), passage evaluation (∼20 min), and final survey (∼10 min).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P23",
+    "page": 5,
+    "text": "Task durations were suggested, not enforced. Both tasks used the same four source summaries; passage evaluation was completed without AI assistance.Bottom left:The Engage-to-Unlock and Time-Matched Unlock Access writing interface, with source materials, the conversational assistant and access indicators, and the essay editor. The circular progress indicator reflected the writer’s own draft development in Engage-to-Unlock and replayed the matched Engageto-Unlock participant’s progress on the same timeline in Time-Matched Unlock.Bottom right:The passage-evaluation interface, showing a passage, soundness judgment, error classification, 7-point judgment confidence, and an excerpt quotation field. The shared source-material panel remained available but is omitted from this screenshot.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P24",
+    "page": 5,
+    "text": "Experiment We conducted a between-participants study with four conditions, recruiting participants through Prolific in two phases, to examine how access to generative AI affects argumentative writing and subsequent evaluation of AI-generated content. Participants first wrote an essay using shared source materials, thenevaluatedpassagesbasedonthosesources. Thepassage-evaluationtaskcomplemented self-reported writing experience with a scored behavioral assessment, allowing us to examine performance separately from participants’ appraisals of the assistance they received. Human-Only provided an unaided writing baseline; Standard Chatbot made generative assistance available from the beginning; Engage-to-Unlock made it available after contribution criteria were met; and Time-Matched Unlock was designed to replay an Engage-to-Unlock participant’s unlock timing independently of the yoked writer’s contribution.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 107
+   },
+   {
+    "chunk": "P25",
+    "page": 5,
+    "text": "These comparisons examine what changes when generative access depends on prior engagement rather than being available immediately (RQ1), and whether this engagement-based access adds value beyond a matched delay (RQ2). Experimental Design and Conditions Assistant Modes.This study used two types of AI assistants: the standard chatbot (which we call “Tell-me”) and a chatbot with a pedagogical prompt (Jurenka et al., 2024) triggering the Gemini “Guided Learning” mode (Team et al., 2024) (which we call “Teach-me”). Both types share the same gemini-3.1-pro-previewmodel. Both modes shared the task and conversational context; switching modes changed the response policy without starting a new conversation.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 100
+   },
+   {
+    "chunk": "P27",
+    "page": 6,
+    "text": "policies forTeach-meandTell-me. Engage-to-Unlock.Tell-mebecame available when the essay contained both (1) a position and (2) at least one distinct argumentative development linked to that position. A circular progress indicator displayed progress toward unlocking: a complete position and a supporting claim each contributed 50%, while a partial or incomplete formulation of either contributed 25%.Tell-mebecame available when both elements were complete and the indicator reached 100%. A banner announced availability ofTell-me, but the interface remained inTeach-meuntil the participant explicitly selectedTell-me. We detected the required elements using an LLM-based discourse classifier Calderon et al. (2025).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P30",
+    "page": 6,
+    "text": "Condition Definitions.Participants in the Human-Only condition completed the task without access to the assistant. Participants in the Standard Chatbot condition had access toTell-methroughout the writing task. Participants in the Engage-to-Unlock and Time-Matched Unlock conditions began with Teach-methen had access toTell-medepending on their writing or progress of time. Participants This study was reviewed and approved by our institute’s ethics committee. Participants were recruited via Prolific1 across five English-speaking countries (Canada, India, South Africa, UK, USA) and received $30 for the approximately one-hour study. This cross-national recruitment strategy provided a demographically diverse sample for evaluating the effects of AI access across user backgrounds.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P31",
+    "page": 6,
+    "text": "Of 445 respondents who completed the session, 398 passed two embedded attention checks and were included in the final analysis (204 women, 184 men, and 10 participants in the combined non-binary, other, or unspecified category). Participants’ mean age was 35.7 years (𝑆𝐷=11.5,𝑀𝑑𝑛=33.0, range 19–76); 40.7% were aged 25–34, and 97.5% held an undergraduate degree. In Phase 1, participants were randomly assigned to Human-Only, Standard Chatbot, or Engage-to-Unlock. In Phase 2, all participants were assigned to Time-Matched Unlock. The final analysis included Human-Only (𝑛= 99), Standard Chatbot (𝑛= 98), Engage-to-Unlock (𝑛=107), and Time-Matched Unlock (𝑛=94).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P33",
+    "page": 7,
+    "text": "Tasks and Materials Task 1: Argumentative Writing.Participants wrote at least 200 words aboutthe four-day workweek, drawing on summaries of four source documents. Two summaries presented supporting evidence and two presented critical evidence. We counterbalanced their order across four sequences that alternated evidence valence and study paradigm. Task 2: Passage Evaluation.Task 2 assessed participants’ ability to judge source-based content after the writing task. Participants evaluated eight 150-word AI-generated passages based on the same four source summaries they had used in Task 1, with the source materials available for consultation and no AI assistance.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P35",
+    "page": 7,
+    "text": "Item soundness was counterbalanced across four experimental forms using a4×4Latin-square design. Procedure Figure 1 summarizes the session. Participants first completed a survey on their English-language writingbackgroundandpriorAIuse. TheythencompletedTask1undertheirassignedaccesscondition, followedbyasurveyonwriterworkload, andthewritingexperience. DuringTask1,clipboardtransfers between the study interface and external windows were disabled in both directions to discourage participants from submitting task materials to external chatbots or importing externally generated text. Participants could still copy text from the provided reading materials and, when available, the study assistant’s responses into the essay editor. Upon completing Task 1, they completed a post-task survey on writing agency and task load.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P36",
+    "page": 7,
+    "text": "In Task 2, they evaluated the eight passages sequentially in their assigned counterbalanced order without the help of AI. A final survey assessed the writing and evaluation experience. Both tasks had a suggested duration of 20 minutes, but participants could finish at their own pace. Two attention checks Abbey and Meloy (2017) appeared at the end of the pre-task and post-writing surveys. Pilot Testing.Before the main study, six internal pilot sessions assessed instruction clarity, interface usability, and procedural flow. Two pilot participants also completed follow-up interviews. Their feedback informed revisions to the materials and procedure; pilot data were excluded from the main analysis.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P40",
+    "page": 8,
+    "text": "Writing Outcomes Essay Length and Argumentative Structure.We measured final-essay word count and used the discourseclassifierdescribedabovetoderivethetotalnumberofdiscourseelements, categorydiversity (distinct categories present, 0–7), and element density per 100 words. Omnibus discourse analyses used ordinary one-way ANOVAs across the four participant conditions (𝑁= 398). The two planned pairwise contrasts compare Engage-to-Unlock with Standard Chatbot and Time-Matched Unlock using Welch’s𝑡-tests, with Holm correction across the two contrasts separately for each discourse outcome (𝑚= 2). We report difference in means, standard errors, Welch degrees of freedom, and 95% confidence intervals. AI-Only Reference Corpus.We generated 100 independent essays usinggemini-3.1-pro-preview, approximately matching the sample size of one participant condition.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 101
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 5,
+    "text": "Appendix D provides the complete system prompts, including the shared role and core instructions and the mode-specific 5",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3",
+     "U4",
+     "U5",
+     "U6"
+    ],
+    "may_hold": "complete system prompts"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   9,
+   20
+  ],
+  "text": "Generative AI can support writing, but frictionless access may cause cognitive offloading before users develop their own ideas. We introduceEngage-to-Unlock, a productive-friction mechanism that unlocks generative capabilities after users meaningfully engage with the task. In a controlled experiment (𝑁= 398), participants completed a writing task under one of four conditions–Human-Only, Standard Chatbot, Engage-to-Unlock, or Time-Matched Unlock, which matched unlock timing to Engage-to-Unlock participants but independent of users’ engagement–then evaluated passages for evidence and inferential errors. Results show that Engage-to-Unlock redistributed effort across tasks: participants spent more time writing and less time evaluating, without increasing overall task duration. They also submitted more prompts than in other AI-assisted conditions and showed the highest accuracy-per-time evaluation efficiency across conditions. These findings suggest that designing GenAI access to encourage early human engagement may provide a productive form of friction, while retaining active AI use and efficient downstream evaluation."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Generative AI can support writing, but frictionless access may cause cognitive offloading before users develop their own ideas.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "We introduceEngage-to-Unlock, a productive-friction mechanism that unlocks generative capabilities after users meaningfully engage with the task.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "In a controlled experiment (𝑁= 398), participants completed a writing task under one of four conditions–Human-Only, Standard Chatbot, Engage-to-Unlock, or Time-Matched Unlock, which matched unlock timing to Engage-to-Unlock participants but independent of users’ engagement–then evaluated passages for evidence and inferential errors.",
+   "kind": "method",
+   "numbers": [
+    "398",
+    "one",
+    "four"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Results show that Engage-to-Unlock redistributed effort across tasks: participants spent more time writing and less time evaluating, without increasing overall task duration.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I35",
+     "page": 2,
+     "text": "Our findings show that Engage-to-Unlock reshaped when and how participants invested effort."
+    },
+    {
+     "id": "I36",
+     "page": 2,
+     "text": "Compared with Standard Chatbot, Engage-to-Unlock participants spent more time writing and reported greater required effort, while completing the subsequent evaluation faster."
+    },
+    {
+     "id": "I37",
+     "page": 3,
+     "text": "task duration did not differ significantly across conditions, suggesting that Engage-to-Unlock concentrated effort earlier in the workflow rather than simply extending it."
+    },
+    {
+     "id": "I42",
+     "page": 3,
+     "text": "The key contributions are as follows: • We introduceEngage-to-Unlock, an interaction method that creates productive friction by initially restricting generative features and unlocking them in response to users’ task engagement. • Our time-matched control separates friction that responds to engagement from friction caused by waiting, helping us distinguish the effects of adapting access to user engagement from the effects of delay alone. • WeprovideevidencethatproductivefrictioncanchangehowpeopleworkwithAI.Engage-to-Unlock encouraged users to engage more at the start without increasing total task time: they continued to use AI actively and evaluated the results efficiently."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E17_text_1",
+    "E18_text_1",
+    "E19_text_1",
+    "E20_text_1"
+   ],
+   "coverage": "partial",
+   "why": "The record includes estimates for writing time (Task 1 duration) and required effort, but it excludes the subsequent evaluation task, thus lacking estimates for time spent evaluating and overall task duration.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "They also submitted more prompts than in other AI-assisted conditions and showed the highest accuracy-per-time evaluation efficiency across conditions.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I38",
+     "page": 3,
+     "text": "Engage-to-Unlock participants also interacted more extensively with AI, submitting more prompts than both Standard Chatbot and Time-Matched Unlock."
+    },
+    {
+     "id": "I40",
+     "page": 3,
+     "text": "Despite receiving generative capabilities at comparable times, Engageto-Unlock participants submitted more prompts and completed the subsequent evaluation faster, while maintaining comparable error-identification accuracy and showing stronger error-classification performance."
+    },
+    {
+     "id": "I42",
+     "page": 3,
+     "text": "The key contributions are as follows: • We introduceEngage-to-Unlock, an interaction method that creates productive friction by initially restricting generative features and unlocking them in response to users’ task engagement. • Our time-matched control separates friction that responds to engagement from friction caused by waiting, helping us distinguish the effects of adapting access to user engagement from the effects of delay alone. • WeprovideevidencethatproductivefrictioncanchangehowpeopleworkwithAI.Engage-to-Unlock encouraged users to engage more at the start without increasing total task time: they continued to use AI actively and evaluated the results efficiently."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E15_text_1",
+    "E15_text_2",
+    "E16_text_1",
+    "E16_text_2"
+   ],
+   "coverage": "partial",
+   "why": "The record includes estimates for the number of prompts submitted across conditions, but it excludes the subsequent evaluation task, so it lacks estimates for evaluation efficiency.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "These findings suggest that designing GenAI access to encourage early human engagement may provide a productive form of friction, while retaining active AI use and efficient downstream evaluation.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "A4_1",
+   "sentence_id": "A4",
+   "statement": "Time taken on the writing task was higher, reflecting a reallocation of effort.",
+   "unit_id": "U5",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I36"
+   ],
+   "conclusion_ids": [
+    "D48",
+    "D49"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I36",
+     "page": 2,
+     "text": "Compared with Standard Chatbot, Engage-to-Unlock participants spent more time writing and reported greater required effort, while completing the subsequent evaluation faster."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D48",
+     "page": 20,
+     "text": "Compared with Standard Chatbot Access, participants spent 20"
+    },
+    {
+     "id": "D49",
+     "page": 21,
+     "text": "Designing Productive Friction with Engage-to-Unlock GenAI more time writing, reported greater effort, and completed subsequent passage evaluation faster, with no significant differences in frustration or temporal demand."
+    }
+   ],
+   "numbers_in_restatements": [
+    "20"
+   ]
+  },
+  {
+   "id": "A4_2",
+   "sentence_id": "A4",
+   "statement": "Time taken on the subsequent evaluation task was lower.",
+   "unit_id": null,
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I36",
+    "I40"
+   ],
+   "conclusion_ids": [
+    "D7",
+    "D49"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I36",
+     "page": 2,
+     "text": "Compared with Standard Chatbot, Engage-to-Unlock participants spent more time writing and reported greater required effort, while completing the subsequent evaluation faster."
+    },
+    {
+     "id": "I40",
+     "page": 3,
+     "text": "Despite receiving generative capabilities at comparable times, Engageto-Unlock participants submitted more prompts and completed the subsequent evaluation faster, while maintaining comparable error-identification accuracy and showing stronger error-classification performance."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D7",
+     "page": 19,
+     "text": "Consistent with this interpretation, Engage-to-Unlock participants completed the evaluation task faster without a corresponding reduction in evaluation performance."
+    },
+    {
+     "id": "D49",
+     "page": 21,
+     "text": "Designing Productive Friction with Engage-to-Unlock GenAI more time writing, reported greater effort, and completed subsequent passage evaluation faster, with no significant differences in frustration or temporal demand."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "A4_3",
+   "sentence_id": "A4",
+   "statement": "Overall task duration across tasks was not significantly increased.",
+   "unit_id": null,
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I37",
+    "I42"
+   ],
+   "conclusion_ids": [
+    "D26"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I37",
+     "page": 3,
+     "text": "task duration did not differ significantly across conditions, suggesting that Engage-to-Unlock concentrated effort earlier in the workflow rather than simply extending it."
+    },
+    {
+     "id": "I42",
+     "page": 3,
+     "text": "The key contributions are as follows: • We introduceEngage-to-Unlock, an interaction method that creates productive friction by initially restricting generative features and unlocking them in response to users’ task engagement. • Our time-matched control separates friction that responds to engagement from friction caused by waiting, helping us distinguish the effects of adapting access to user engagement from the effects of delay alone. • WeprovideevidencethatproductivefrictioncanchangehowpeopleworkwithAI.Engage-to-Unlock encouraged users to engage more at the start without increasing total task time: they continued to use AI actively and evaluated the results efficiently."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D26",
+     "page": 20,
+     "text": "Our findings suggest that such a boundary can alter where participants invest their effort, with greater reported effort than Standard Chatbot but no detected increase in overall task time."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "A5_1",
+   "sentence_id": "A5",
+   "statement": "Adoption and usage of the AI on the writing task, measured by the number of prompts submitted, was higher compared to other AI-assisted conditions.",
+   "unit_id": "U4",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I38",
+    "I40"
+   ],
+   "conclusion_ids": [
+    "D51"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I38",
+     "page": 3,
+     "text": "Engage-to-Unlock participants also interacted more extensively with AI, submitting more prompts than both Standard Chatbot and Time-Matched Unlock."
+    },
+    {
+     "id": "I40",
+     "page": 3,
+     "text": "Despite receiving generative capabilities at comparable times, Engageto-Unlock participants submitted more prompts and completed the subsequent evaluation faster, while maintaining comparable error-identification accuracy and showing stronger error-classification performance."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D51",
+     "page": 21,
+     "text": "Engage-to-Unlock participants also submitted more prompts than those in Standard Chatbot and Time-Matched Unlock, mainly in Teach-memode, potentially indicating greater engagement with conversational guidance."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "A5_2",
+   "sentence_id": "A5",
+   "statement": "Evaluation efficiency, measured as accuracy-per-time on the evaluation task, was the highest across conditions.",
+   "unit_id": null,
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I40",
+    "I42"
+   ],
+   "conclusion_ids": [
+    "D7",
+    "D50"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I40",
+     "page": 3,
+     "text": "Despite receiving generative capabilities at comparable times, Engageto-Unlock participants submitted more prompts and completed the subsequent evaluation faster, while maintaining comparable error-identification accuracy and showing stronger error-classification performance."
+    },
+    {
+     "id": "I42",
+     "page": 3,
+     "text": "The key contributions are as follows: • We introduceEngage-to-Unlock, an interaction method that creates productive friction by initially restricting generative features and unlocking them in response to users’ task engagement. • Our time-matched control separates friction that responds to engagement from friction caused by waiting, helping us distinguish the effects of adapting access to user engagement from the effects of delay alone. • WeprovideevidencethatproductivefrictioncanchangehowpeopleworkwithAI.Engage-to-Unlock encouraged users to engage more at the start without increasing total task time: they continued to use AI actively and evaluated the results efficiently."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D7",
+     "page": 19,
+     "text": "Consistent with this interpretation, Engage-to-Unlock participants completed the evaluation task faster without a corresponding reduction in evaluation performance."
+    },
+    {
+     "id": "D50",
+     "page": 21,
+     "text": "Among correctly detected flaws, Engageto-Unlock participants classified errors more accurately than those in Standard Chatbot, while the comparison with Time-Matched Unlock was not statistically significant."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d1",
+   "sentence_id": "D26",
+   "statement": "greater reported effort than Standard Chatbot",
+   "unit_id": "U6",
+   "number": null,
+   "direction": "unclear",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I36"
+   ],
+   "conclusion_ids": [
+    "D49"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I36",
+     "page": 2,
+     "text": "Compared with Standard Chatbot, Engage-to-Unlock participants spent more time writing and reported greater required effort, while completing the subsequent evaluation faster."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D49",
+     "page": 21,
+     "text": "Designing Productive Friction with Engage-to-Unlock GenAI more time writing, reported greater effort, and completed subsequent passage evaluation faster, with no significant differences in frustration or temporal demand."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d2",
+   "sentence_id": "D49",
+   "statement": "reported greater effort",
+   "unit_id": "U6",
+   "number": null,
+   "direction": "unclear",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I36"
+   ],
+   "conclusion_ids": [
+    "D26"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I36",
+     "page": 2,
+     "text": "Compared with Standard Chatbot, Engage-to-Unlock participants spent more time writing and reported greater required effort, while completing the subsequent evaluation faster."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D26",
+     "page": 20,
+     "text": "Our findings suggest that such a boundary can alter where participants invest their effort, with greater reported effort than Standard Chatbot but no detected increase in overall task time."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d3",
+   "sentence_id": "D49",
+   "statement": "no significant differences in frustration or temporal demand",
+   "unit_id": "U6",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 19,
+   "text": "Designing Where Humans Think: From Effort Reduction to Effort Reallocation Prior work has argued that generative AI can shift human cognitive work from producing content toward evaluating, verifying, and integrating model outputs Lee et al. (2025); Tankelevitch et al. (2024); Sarkar (2023)."
+  },
+  {
+   "id": "D2",
+   "page": 19,
+   "text": "However, our findings suggest that this downstream evaluative work should not necessarily be interpreted as productive effort."
+  },
+  {
+   "id": "D3",
+   "page": 19,
+   "text": "Evaluating AI output itself depends on having sufficient task and domain knowledge to judge what the model has produced Tankelevitch et al. (2024)."
+  },
+  {
+   "id": "D4",
+   "page": 19,
+   "text": "Viewed through this lens, the additional evaluation time observed under Standard Chatbot may reflect, in part, cognitive work that was deferred rather than eliminated."
+  },
+  {
+   "id": "D5",
+   "page": 19,
+   "text": "Because participants could delegate generation immediately, they may have developed less task-specific understanding during the initial writing task and therefore needed more time to establish a basis for judging AI-generated content later."
+  },
+  {
+   "id": "D6",
+   "page": 19,
+   "text": "By contrast, Engage-to-Unlock required participants to engage with the task before generative assistance became available, potentially front-loading some of the sensemaking needed for subsequent evaluation."
+  },
+  {
+   "id": "D7",
+   "page": 19,
+   "text": "Consistent with this interpretation, Engage-to-Unlock participants completed the evaluation task faster without a corresponding reduction in evaluation performance."
+  },
+  {
+   "id": "D8",
+   "page": 19,
+   "text": "This possibility suggests a different way of thinking about where friction should be introduced in human–AI workflows."
+  },
+  {
+   "id": "D9",
+   "page": 19,
+   "text": "Prior work address AI overreliance primarily through cognitive forcing functions, which introduce friction at the point of AI-assisted judgment Buçinca et al. (2021)."
+  },
+  {
+   "id": "D10",
+   "page": 19,
+   "text": "Such interventions effectively ask users to expendmoreeffort when scrutinizing AI."
+  },
+  {
+   "id": "D11",
+   "page": 19,
+   "text": "Engage-to-Unlock instead suggests a complementary strategy: rather than uniformly increasing friction, systems may redistribute engagement toward stages where independent human contribution is particularly valuable."
+  },
+  {
+   "id": "D12",
+   "page": 19,
+   "text": "The objective is therefore neither maximal automation nor maximal human effort, but a more deliberate allocation of effort across the workflow."
+  },
+  {
+   "id": "D13",
+   "page": 19,
+   "text": "More broadly, this motivates a shift from designing AI systems primarily foreffort reduction toward designing foreffort allocationMemmert et al. (2025)."
+  },
+  {
+   "id": "D14",
+   "page": 19,
+   "text": "Human–AI interfaces might explicitly consider which stages benefit most from independent human reasoning, authorship, or judgment, and selectively preserve engagement there while allowing AI to reduce effort elsewhere."
+  },
+  {
+   "id": "D15",
+   "page": 19,
+   "text": "In this sense, an important design problem for human–AI interaction is not only determininghow muchhumans should think, butwherethey should think."
+  },
+  {
+   "id": "D16",
+   "page": 19,
+   "text": "Beyond Binary AI Access: Capability Boundaries in Human–AI Collaboration Generative AI can improve what people accomplish with assistance while also replacing activities that may matter for later independent performance Liu et al. (2026)."
+  },
+  {
+   "id": "D17",
+   "page": 19,
+   "text": "In educational settings, unrestricted chatbot access can improve performance while assistance is available yet impair subsequent independent performance, while carefully designed safeguards can preserve benefit while mitigating negative effects Bastani et al. (2025)."
+  },
+  {
+   "id": "D18",
+   "page": 19,
+   "text": "Similar tensions appear in writing: ChatGPT assistance can improve produced essays without corresponding gains in knowledge or transfer Fan et al. (2025)."
+  },
+  {
+   "id": "D19",
+   "page": 19,
+   "text": "At the same time, these effects are not uniformly erosive."
+  },
+  {
+   "id": "D20",
+   "page": 19,
+   "text": "Other experiments show that AI-supported writing can improve later unassisted performance when AI provides useful examples from which users can learn Lira et al. (2025)."
+  },
+  {
+   "id": "D21",
+   "page": 19,
+   "text": "These findings suggest that whether AI acts as anenhanceroreroderdepends not simply on whether it is present, but on the way it provides assistance."
+  },
+  {
+   "id": "D22",
+   "page": 19,
+   "text": "We build on this distinction by considering a more specific design question: whether access should be defined by the AI system as a 19"
+  },
+  {
+   "id": "D23",
+   "page": 20,
+   "text": "Designing Productive Friction with Engage-to-Unlock GenAI whole, or by the particular capabilities it provides."
+  },
+  {
+   "id": "D24",
+   "page": 20,
+   "text": "Engage-to-Unlock demonstrates one way of separating these notions."
+  },
+  {
+   "id": "D25",
+   "page": 20,
+   "text": "Rather than withholding AI altogether or changing the underlying model, it conditions access to a particular capability—direct generative production—while preserving opportunities for AI-supported interaction."
+  },
+  {
+   "id": "D26",
+   "page": 20,
+   "text": "Our findings suggest that such a boundary can alter where participants invest their effort, with greater reported effort than Standard Chatbot but no detected increase in overall task time."
+  },
+  {
+   "id": "D27",
+   "page": 20,
+   "text": "This capability view builds on longstanding work showing that automation need not be treated as all-or-none: different functions can be automated to different degrees, with different consequences for human activity Parasuraman et al. (2000)."
+  },
+  {
+   "id": "D28",
+   "page": 20,
+   "text": "For generative AI, this opens a broader design space in which different capabilities need not become available simultaneously."
+  },
+  {
+   "id": "D29",
+   "page": 20,
+   "text": "For example, early in a task, a system might support retrieval, questioning, or reflection without directly producing the target output; after users have formed an initial representation, it might support critique, comparison, or explanation; later, direct generation could support rewriting, synthesis, or automation."
+  },
+  {
+   "id": "D30",
+   "page": 20,
+   "text": "Capability boundaries also need not be fixed solely by task stage."
+  },
+  {
+   "id": "D31",
+   "page": 20,
+   "text": "Future systems could adapt them based ondemonstrated engagement, uncertainty, expertise, task stakes, learning objectives, or prior patterns of reliance."
+  },
+  {
+   "id": "D32",
+   "page": 20,
+   "text": "A novice learning a skill, for example, may benefit from different boundaries than an expert optimizing production; similarly, a system designed for learning may appropriately expose different capabilities than one designed purely for efficiency."
+  },
+  {
+   "id": "D33",
+   "page": 20,
+   "text": "This framing shifts the design question from “Should this user have access to AI?” toward “What should this AI be able to do for this user, at this moment?”"
+  },
+  {
+   "id": "D34",
+   "page": 20,
+   "text": "And these mechanisms should be understood as scaffolding rather than prohibition."
+  },
+  {
+   "id": "D35",
+   "page": 20,
+   "text": "Future work could therefore evaluate capability boundaries across both longer timescales and larger populations: not only whether they preserve immediate performance, but whether they affect learning, transfer, independent judgment, authorship, and collective diversity."
+  },
+  {
+   "id": "D36",
+   "page": 20,
+   "text": "Limitations and Future Work A timer constraint affected unlock delivery for 14 of 94 Time-Matched Unlock participants, creating a partial mismatch in generative access between the Engage-to-Unlock and Time-Matched Unlock conditions."
+  },
+  {
+   "id": "D37",
+   "page": 20,
+   "text": "ThisdeliverydeviationlimitshowpreciselytheEngage-to-Unlockvs."
+  },
+  {
+   "id": "D38",
+   "page": 20,
+   "text": "Time-MatchedUnlockcomparison isolates the effect of contribution-based access."
+  },
+  {
+   "id": "D39",
+   "page": 20,
+   "text": "In addition, Time-Matched Unlock participants were recruited in a separate second phase, whereas Phase 1 participants were randomly assigned to Human-Only, Standard Chatbot, or Engage-to-Unlock."
+  },
+  {
+   "id": "D40",
+   "page": 20,
+   "text": "Differences involving Time-Matched Unlock may therefore also reflect recruitment-phase or cohort differences; the comparisons among the three Phase 1 conditions retain random assignment."
+  },
+  {
+   "id": "D41",
+   "page": 20,
+   "text": "Our findings also come from a short-term, writing-focused experiment."
+  },
+  {
+   "id": "D42",
+   "page": 20,
+   "text": "Although Engage-to-Unlock changed engagement and downstream evaluation, it remains unclear whether these effects persist, transfer to later unassisted performance, or generalize beyond writing."
+  },
+  {
+   "id": "D43",
+   "page": 20,
+   "text": "Longitudinal studies should therefore examine effects on learning, skill retention, and transfer across repeated use and other domains."
+  },
+  {
+   "id": "D44",
+   "page": 20,
+   "text": "Finally, Engage-to-Unlock represents only one form of capability boundary."
+  },
+  {
+   "id": "D45",
+   "page": 20,
+   "text": "Future systems could vary which capabilities are exposed, when they become available, and whether access depends on task stage, expertise, uncertainty, or demonstrated engagement."
+  },
+  {
+   "id": "D46",
+   "page": 20,
+   "text": "Conclusion We investigated contribution-based access to generative AI in an argumentative writing experiment with 398 participants."
+  },
+  {
+   "id": "D47",
+   "page": 20,
+   "text": "Engage-to-Unlock made generative assistance available after writers expressed a position and supporting argument."
+  },
+  {
+   "id": "D48",
+   "page": 20,
+   "text": "Compared with Standard Chatbot Access, participants spent 20"
+  },
+  {
+   "id": "D49",
+   "page": 21,
+   "text": "Designing Productive Friction with Engage-to-Unlock GenAI more time writing, reported greater effort, and completed subsequent passage evaluation faster, with no significant differences in frustration or temporal demand."
+  },
+  {
+   "id": "D50",
+   "page": 21,
+   "text": "Among correctly detected flaws, Engageto-Unlock participants classified errors more accurately than those in Standard Chatbot, while the comparison with Time-Matched Unlock was not statistically significant."
+  },
+  {
+   "id": "D51",
+   "page": 21,
+   "text": "Engage-to-Unlock participants also submitted more prompts than those in Standard Chatbot and Time-Matched Unlock, mainly in Teach-memode, potentially indicating greater engagement with conversational guidance."
+  },
+  {
+   "id": "D52",
+   "page": 21,
+   "text": "Fewer than half of Engage-to-Unlock participants who gained access toTell-mesubsequently prompted it."
+  },
+  {
+   "id": "D53",
+   "page": 21,
+   "text": "These findings motivate designing AI access around users’ contributions and examining how capability boundaries shape engagement and effort across tasks."
+  },
+  {
+   "id": "D54",
+   "page": 21,
+   "text": "Future work could investigate their longer-term effects on learning, independent judgment, and skill retention."
+  }
+ ],
+ "uncovered_units": [
+  "U1",
+  "U2",
+  "U3",
+  "U6"
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "A4_1/D48",
+   "number": "20",
+   "unit_id": "U5",
+   "from": "D48",
+   "statement": "Compared with Standard Chatbot Access, participants spent 20"
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "A4_1/D48",
+   "number": "20",
+   "estimate_ids": [
+    "E17_text_1"
+   ],
+   "printed_in": null,
+   "formula": "(mean_treat - mean_ref) / mean_ref",
+   "inputs": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "E17_text_1",
+     "field": "mean_treat"
+    },
+    {
+     "name": "mean_ref",
+     "estimate_id": "E17_text_1",
+     "field": "mean_ref"
+    }
+   ],
+   "why": "The claim is a percentage difference between the treatment and reference means, calculated as (28.02 - 23.26) / 23.26 = 20.46%, which rounds to 20%.",
+   "unit_id": "U5",
+   "claimed_value": 20.0,
+   "verified": true,
+   "computed": 0.20464316423043843,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "E17_text_1",
+     "field": "mean_treat",
+     "value": 28.02,
+     "source": "text",
+     "page": 17
+    },
+    {
+     "name": "mean_ref",
+     "estimate_id": "E17_text_1",
+     "field": "mean_ref",
+     "value": 23.26,
+     "source": "text",
+     "page": 17
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [],
+   "numeric_claims": [],
+   "branch": "no claim in the abstract or the discussion → results lead",
+   "main": [
+    "E1_T1_1",
+    "E2_T1_1",
+    "E3_T1_1",
+    "E4_T1_1"
+   ],
+   "chain": null,
+   "note": "no headline claim anywhere; the specification the results section leads with",
+   "aggregate": [
+    "O1: Homogenization Index — Relative to the Human-Only baseline, calculated from mean squared Euclidean distance of essay embeddings to their condition centroid."
+   ]
+  },
+  {
+   "unit": "U2",
+   "claims": [],
+   "numeric_claims": [],
+   "branch": "no claim in the abstract or the discussion → results lead",
+   "main": [
+    "E5_text_1",
+    "E6_text_1",
+    "E37_T2_1",
+    "E38_T2_1"
+   ],
+   "chain": null,
+   "note": "no headline claim anywhere; the specification the results section leads with"
+  },
+  {
+   "unit": "U3",
+   "claims": [],
+   "numeric_claims": [],
+   "branch": "no claim in the abstract or the discussion → results lead",
+   "main": [
+    "E9_text_1",
+    "E10_text_1",
+    "E11_text_1",
+    "E12_text_1"
+   ],
+   "chain": null,
+   "note": "no headline claim anywhere; the specification the results section leads with"
+  },
+  {
+   "unit": "U4",
+   "claims": [
+    "A5_1"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "E13_text_2",
+    "E14_text_2",
+    "E15_text_1",
+    "E16_text_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U5",
+   "claims": [
+    "A4_1"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → intro/conclusion give one number",
+   "main": [
+    "E17_text_1"
+   ],
+   "chain": "A4_1/D48",
+   "note": ""
+  },
+  {
+   "unit": "U6",
+   "claims": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: several claims, none numeric → no numbers → results lead",
+   "main": [
+    "E19_text_1",
+    "E20_text_1",
+    "E23_text_1",
+    "E25_text_1",
+    "E27_text_1",
+    "E33_text_1",
+    "E34_text_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  }
+ ]
+}

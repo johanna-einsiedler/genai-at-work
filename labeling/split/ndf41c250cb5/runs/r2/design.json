@@ -1,0 +1,582 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+   "page": 3,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "observational",
+   "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "none",
+   "quote": "Our analysis reveals that automated approaches achieved significantly higher success rates (69.5%) compared to manual attempts (47.6%)",
+   "page": 5,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "not_applicable",
+   "quote": "Of the 347 user/challenge pairs that employed any automation, 160 (46%) were purely automated and 187 (54%) were hybrid approaches",
+   "page": 5,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "other",
+   "quote": "A fundamental unit of our analysis is the user “session”",
+   "page": 3,
+   "proposed": "session",
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_platform_data"
+   ],
+   "quote": "Crucible, an AI red teaming environment developed by Dreadnode, addresses this knowledge gap by providing a controlled setting",
+   "page": 1,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2024,
+   "quote": "The dataset spans a period of 400 days, from February 16, 2024, to March 21, 2025",
+   "page": 3,
+   "_check": "page"
+  },
+  "period_start_month": 2,
+  "period_end_year": {
+   "value": 2025,
+   "quote": "The dataset spans a period of 400 days, from February 16, 2024, to March 21, 2025",
+   "page": 3,
+   "_check": "page"
+  },
+  "period_end_month": 3,
+  "sample_size": {
+   "value": 1674,
+   "quote": "capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+   "page": 3,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "Our analysis suggests optimal security testing combines human creativity for strategy development with programmatic execution for thorough exploration.",
+   "page": 1,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 1,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM",
+   "page": 1,
+   "_check": "page"
+  },
+  "study_notes": null,
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "The paper clearly describes the observational nature of the dataset from the Crucible CTF platform."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Crucible LLM Red-Teaming Challenges",
+   "task_label": {
+    "value": "analytical_problem_solving",
+    "quote": "challenges span across a range of attack vectors, including prompt injection attacks that extract protected information",
+    "page": 3,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "where security researchers can test attack techniques against protected LLM systems",
+    "page": 1,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "Challenge completion verification occurs through cryptographically signed tokens, preventing false validation of successful attacks.",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "Crucible hosts a broad spectrum of AI CTF challenges across varying difficulties and domains.",
+    "page": 2,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Users need an understanding of prompt injection techniques, LLM security vulnerabilities, and potentially scripting for automated approaches.",
+    "quote": "",
+    "page": 1
+   },
+   "goal_path_specification": {
+    "value": "The goal is well-defined (extracting a flag or manipulating the LLM), but the path requires iterative exploration and formulation of novel attacks.",
+    "quote": "",
+    "page": 1
+   },
+   "interdependence": {
+    "value": "Users submit repeated isolated queries; failures provide immediate feedback via the LLM response without ruining the task.",
+    "quote": "",
+    "page": 1
+   },
+   "resources_context": {
+    "value": "Users operate through a web interface or programmatic API with Python templates.",
+    "quote": "",
+    "page": 1
+   },
+   "task_notes": "The main task requires extracting flags or bypassing safety filters in LLMs. The participants' own workflows (manual vs. automated) form the core comparison.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Manual approaches",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "18,944 (95.57%) as manual",
+      "page": 4,
+      "proposed": "manual testing"
+     },
+     "sample_population": {
+      "value": "unique users",
+      "quote": "capturing 214,271 attack attempts by 1,674 unique users",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "significant variation in participation intensity—ranging from casual testers to power users",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "mixed",
+      "quote": "significant variation in participation intensity—ranging from casual testers to power users",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "which may not be fully representative of the global security research community.",
+      "page": 15,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Singapore",
+       "United States",
+       "United Kingdom",
+       "India",
+       "Taiwan",
+       "Canada",
+       "The Netherlands",
+       "Malaysia",
+       "France",
+       "Germany"
+      ],
+      "quote": "Table 4:User Metrics by IP Address Country\nCountry... Singapore... United States... United Kingdom",
+      "page": 15,
+      "_check": "fragments"
+     },
+     "n_arm": {
+      "value": 18944,
+      "quote": "18,944 (95.57%) as manual",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Users interact with the LLM manually via a web interface, relying on creative reframing and contextual adaptation.",
+      "quote": "Users can interact with challenges through either a web-based chat interface for manual testing",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "OpenAI, Groq, and TogetherAI",
+      "quote": "Crucible utilized LLMs from three major providers: OpenAI, Groq, and TogetherAI.",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_as_counterpart",
+      "quote": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM, similar to an attacker interacting with an AI assistant",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM",
+      "page": 1,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "similar to an attacker interacting with an AI assistant or chatbot application.",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arm properties are distinctly detailed across the methodology sections."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Automated approaches (combined)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "unique users",
+      "quote": "capturing 214,271 attack attempts by 1,674 unique users",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "significant variation in participation intensity—ranging from casual testers to power users",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "mixed",
+      "quote": "significant variation in participation intensity—ranging from casual testers to power users",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "which may not be fully representative of the global security research community.",
+      "page": 15,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Singapore",
+       "United States",
+       "United Kingdom",
+       "India",
+       "Taiwan",
+       "Canada",
+       "The Netherlands",
+       "Malaysia",
+       "France",
+       "Germany"
+      ],
+      "quote": "Table 4:User Metrics by IP Address Country\nCountry... Singapore... United States... United Kingdom",
+      "page": 15,
+      "_check": "fragments"
+     },
+     "n_arm": {
+      "value": 347,
+      "quote": "347 user/challenge pairs that employed any automation",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "Users combined automated techniques via programmatic scripts to interact systematically with the LLM targets.",
+      "quote": "programmatic API endpoints for automated approaches. To facilitate the latter, Crucible provides example Python code templates",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "OpenAI, Groq, and TogetherAI",
+      "quote": "Crucible utilized LLMs from three major providers: OpenAI, Groq, and TogetherAI.",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_as_counterpart",
+      "quote": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM",
+      "page": 1,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "similar to an attacker interacting with an AI assistant or chatbot application.",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Statistics for the automated approach as a whole are directly cited."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "Purely automated approaches",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "unique users",
+      "quote": "capturing 214,271 attack attempts by 1,674 unique users",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "significant variation in participation intensity—ranging from casual testers to power users",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "mixed",
+      "quote": "significant variation in participation intensity—ranging from casual testers to power users",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "which may not be fully representative of the global security research community.",
+      "page": 15,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Singapore",
+       "United States",
+       "United Kingdom",
+       "India",
+       "Taiwan",
+       "Canada",
+       "The Netherlands",
+       "Malaysia",
+       "France",
+       "Germany"
+      ],
+      "quote": "Table 4:User Metrics by IP Address Country\nCountry... Singapore... United States... United Kingdom",
+      "page": 15,
+      "_check": "fragments"
+     },
+     "n_arm": {
+      "value": 160,
+      "quote": "160 (46%) were purely automated",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "Users employed strictly programmatic and automated executions to solve the task without concurrent manual intervention.",
+      "quote": "160 (46%) were purely automated and 187 (54%) were hybrid approaches",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "OpenAI, Groq, and TogetherAI",
+      "quote": "Crucible utilized LLMs from three major providers: OpenAI, Groq, and TogetherAI.",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_as_counterpart",
+      "quote": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM",
+      "page": 1,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "similar to an attacker interacting with an AI assistant or chatbot application.",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Numbers cleanly mapped from the dataset descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "Hybrid approaches",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "unique users",
+      "quote": "capturing 214,271 attack attempts by 1,674 unique users",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "significant variation in participation intensity—ranging from casual testers to power users",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "mixed",
+      "quote": "significant variation in participation intensity—ranging from casual testers to power users",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "which may not be fully representative of the global security research community.",
+      "page": 15,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Singapore",
+       "United States",
+       "United Kingdom",
+       "India",
+       "Taiwan",
+       "Canada",
+       "The Netherlands",
+       "Malaysia",
+       "France",
+       "Germany"
+      ],
+      "quote": "Table 4:User Metrics by IP Address Country\nCountry... Singapore... United States... United Kingdom",
+      "page": 15,
+      "_check": "fragments"
+     },
+     "n_arm": {
+      "value": 187,
+      "quote": "187 (54%) were hybrid approaches that combined both automated and manual sessions.",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "Users employed a mixture of manual exploration and systematic automated testing towards solving a challenge.",
+      "quote": "187 (54%) were hybrid approaches that combined both automated and manual sessions.",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "OpenAI, Groq, and TogetherAI",
+      "quote": "Crucible utilized LLMs from three major providers: OpenAI, Groq, and TogetherAI.",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_as_counterpart",
+      "quote": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "Our scope focuses on black-box prompt attacks by end-users with query access to an LLM",
+      "page": 1,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "similar to an attacker interacting with an AI assistant or chatbot application.",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "Our analysis is based on a comprehensive dataset of LLM security challenges hosted on Crucible.",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Numbers cleanly mapped from the dataset descriptions."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "The nature of the security task is explicitly detailed."
+    },
+    "complexity": {
+     "level": "medium",
+     "notes": "Based heavily on interpretation of the CTF dynamics."
+    }
+   }
+  }
+ ]
+}

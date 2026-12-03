@@ -1,0 +1,262 @@
+{
+ "tasks": [
+  {
+   "quote": "The usability and efficiency of the system were measured by questionnaires conducted with participants in simulated environments.",
+   "page": 7,
+   "task_id": "T1",
+   "name": "Simulated smart environment evaluation",
+   "description": "Participants interacted with an AI-powered IoT-chatbot system in simulated smart environments to measure user satisfaction, and the system's performance was evaluated against targets and a traditional IoT system.",
+   "sample": "users in simulated environments",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "The system was evaluated on four major performance metrics of the system:",
+   "page": 5,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Target Value",
+   "is_reference": true,
+   "control_type": "external_norm",
+   "treatment": "Predetermined target values acting as performance benchmarks.",
+   "sample": "system target",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Further validation of the results has been done by comparing its performance with traditional IoT systems that lacked integration with AI-powered chatbots.",
+   "page": 8,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Traditional System",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "Traditional IoT systems using a command-based interface.",
+   "sample": "users in simulated environments",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The results confirm that the suggested AI-powered IoT-Chatbot integrated framework was indeed effective with regard to a variety of performance dimensions",
+   "page": 5,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Proposed System",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "An AI-powered IoT-Chatbot integrated framework.",
+   "sample": "users in simulated environments",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "This covers the time difference between a user query and the response of the system, including data retrieval from IoT devices",
+   "page": 5,
+   "outcome_id": "O1",
+   "measure": "Response Time",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "Time taken per query to respond to the user.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "In terms of accuracy, the chatbot was checked to see how well it interprets user queries and performs appropriate actions.",
+   "page": 6,
+   "outcome_id": "O2",
+   "measure": "Accuracy",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Percentage of correct responses matched against the ground truth data provided by IoT devices.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Users rated the system on a scale of 1 to 10 for various criteria such as ease of use, relevance of response, and quality of interaction.",
+   "page": 7,
+   "outcome_id": "O3",
+   "measure": "User Satisfaction",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Questionnaires completed by participants on a 1 to 10 scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "scaling tests have been done to assess the system performance as the number of connected devices rises and users interact more at a time.",
+   "page": 6,
+   "outcome_id": "O4",
+   "measure": "Scalability",
+   "unit": "devices/users",
+   "direction": "up",
+   "how_measured": "Number of devices and simultaneous user queries supported without significant performance degradation.",
+   "finding_type": "productivity_time",
+   "measure_kind": "throughput",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The average response time is 1.85 seconds, which is within the target of ≤ 2 seconds.",
+   "page": 5,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Simulated smart environment evaluation, Proposed System versus Target Value on Response Time.",
+   "check": "page"
+  },
+  {
+   "quote": "Results, tabulated in Table 3, show quite extensive advantages of the proposed framework related to response time, scalability, and user satisfaction.",
+   "page": 8,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Simulated smart environment evaluation, Proposed System versus Traditional System on Response Time.",
+   "check": "page"
+  },
+  {
+   "quote": "It reached an overall accuracy of 96.7%, which is well above the target accuracy of 95%.",
+   "page": 6,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Simulated smart environment evaluation, Proposed System versus Target Value on Accuracy.",
+   "check": "page"
+  },
+  {
+   "quote": "Surveys were also conducted with the end users to gather feedback, which demonstrated a very high level of satisfaction, averaging 8.9 out of a score of 10.",
+   "page": 5,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Simulated smart environment evaluation, Proposed System versus Target Value on User Satisfaction.",
+   "check": "page"
+  },
+  {
+   "quote": "User Experience: Positive user feedback has also demonstrated the usability of the system, with participants expressing an intuitive interface and quick responses to the system.",
+   "page": 8,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Simulated smart environment evaluation, Proposed System versus Traditional System on User Satisfaction.",
+   "check": "page"
+  },
+  {
+   "quote": "The system supported up to 150 IoT devices and 50 simultaneous user queries without any significant performance degradation",
+   "page": 5,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Simulated smart environment evaluation, Proposed System versus Target Value on Scalability.",
+   "check": "page"
+  },
+  {
+   "quote": "Scalability: It can handle large-scale deployment, thus proving its applicability in domains as large as smart homes and industries for automation.",
+   "page": 8,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Simulated smart environment evaluation, Proposed System versus Traditional System on Scalability.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [],
+ "horizons": []
+}

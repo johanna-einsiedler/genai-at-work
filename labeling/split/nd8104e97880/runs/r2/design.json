@@ -1,0 +1,597 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "Validated through RCTs (N=100) and longitudinal studies (N =235), our solution demonstrates 52.9% defect reduction",
+   "page": 1,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "lab_rct",
+   "quote": "Participants were randomly assigned to either the experimental group (n=50) using scaffolded TDD or the control group (n =50)",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "random_assignment",
+   "quote": "Participants were randomly assigned to either the experimental group (n=50) using scaffolded TDD or the control group (n =50)",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "across_person",
+   "quote": "Participants were randomly assigned to either the experimental group (n=50) using scaffolded TDD or the control group (n =50)",
+   "page": 2,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "100 computer science undergraduates were recruited",
+   "page": 1,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "experimental_data"
+   ],
+   "quote": "Two complementary studies evaluated the scaffolded TDD framework across distinct educational contexts",
+   "page": 1,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2021,
+   "quote": "comprising a control cohort (2021, n =115) following traditional methodology",
+   "page": 2,
+   "_check": "page"
+  },
+  "period_start_month": null,
+  "period_end_year": {
+   "value": 2023,
+   "quote": "intervention cohorts (2022–2023, n=120) utilizing scaffolded TDD",
+   "page": 2,
+   "_check": "page"
+  },
+  "period_end_month": null,
+  "sample_size": {
+   "value": 235,
+   "quote": "The longitudinal cohort study recruited 235 students across three consecutive academic years",
+   "page": 2,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "yes",
+   "quote": "Assessments employed final exams containing 70% identical core questions and 30% rotated items",
+   "page": 2,
+   "_check": "page"
+  },
+  "focus_topic": {
+   "value": "other",
+   "quote": "bridging the critical theory-practice divide in computing education",
+   "page": 1,
+   "proposed": "education",
+   "_check": "near_page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 1,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "students demonstrate strong theoretical comprehension (>80% exam pass rates), multi-institutional studies confirm >60% fail to implement correct solutions",
+   "page": 1,
+   "_check": "page"
+  },
+  "study_notes": "The paper includes two studies: a Stanford lab RCT (T1) and a Chengdu longitudinal cohort study (T2). The experimental intervention tests a scaffolded TDD framework. While Section 4.1 discusses AI augmentation, the actual evaluated treatment in the RCT and cohort study does not explicitly involve a generative AI model as the tool being used by students.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Clear descriptions of both the RCT and longitudinal cohort study designs are provided."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Data structures programming",
+   "task_label": {
+    "value": "programming",
+    "quote": "The 14-week intervention focused on linked lists and binary trees",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "100 computer science undergraduates were recruited",
+    "page": 1,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "Metrics encompassed defect density... test coverage... and first-run success rate",
+    "page": 2,
+    "_check": "fragments"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "controlled variables included IDE usage (VS Code with identical extensions)",
+    "page": 2,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Participants needed prerequisite knowledge of computer science (stratified by GPA in prerequisite courses) to implement linked lists and binary trees.",
+    "quote": "stratification based on prerequisite course performance (GPA quartiles)",
+    "page": 1,
+    "_check": "near_page"
+   },
+   "goal_path_specification": {
+    "value": "The task required implementing data structure algorithms to pass predefined test scenarios (e.g., merging two ordered linked lists), with specific input-output relationships defined by the tests.",
+    "quote": "requires merging two increasingly ordered linked lists into a single ordered list that reuses the original storage space without additional allocation",
+    "page": 2,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "The implementation and debugging phases are tightly coupled, as students must write code and verify it against test cases, requiring iterative correction based on validation feedback.",
+    "quote": "The CI pipeline enforces three phases: Red Phase: Designed test failures validate scaffold integrity",
+    "page": 4,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Students used standardized lab machines with VS Code (identical extensions), restricted to official documentation, and utilized JUnit 5.8.2 or Pytest 7.1.2 frameworks.",
+    "quote": "controlled variables included IDE usage (VS Code with identical extensions), hardware specifications (standardized lab machines), and external resource access (restricted to official documentation)",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_notes": "T1 represents the Stanford RCT.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "control group",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "control group (n =50) following traditional ”implement-then-test” workflows",
+      "page": 2,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "computer science undergraduates",
+      "quote": "100 computer science undergraduates were recruited",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "100 computer science undergraduates were recruited",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "100 computer science undergraduates were recruited",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "100 computer science undergraduates were recruited",
+      "page": 1,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "Randomized Controlled Trial (Stanford RCT).",
+      "page": 1,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 50,
+      "quote": "control group (n =50)",
+      "page": 2
+     },
+     "arm_description": {
+      "value": "following traditional ”implement-then-test” workflows",
+      "quote": "following traditional ”implement-then-test” workflows",
+      "page": 2
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 2,
+      "proposed": null
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described control arm."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "experimental group",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 2,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "computer science undergraduates",
+      "quote": "100 computer science undergraduates were recruited",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "100 computer science undergraduates were recruited",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "100 computer science undergraduates were recruited",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "100 computer science undergraduates were recruited",
+      "page": 1,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "Randomized Controlled Trial (Stanford RCT).",
+      "page": 1,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 50,
+      "quote": "experimental group (n=50)",
+      "page": 2
+     },
+     "arm_description": {
+      "value": "utilized pre-configured test scaffolds (JUnit 5.8.2 for Java, Pytest 7.1.2 for Python) with embedded validation patterns",
+      "quote": "utilized pre-configured test scaffolds (JUnit 5.8.2 for Java, Pytest 7.1.2 for Python) with embedded validation patterns",
+      "page": 2
+     },
+     "arm_notes": "The intervention does not explicitly test a generative AI tool, it tests a TDD framework.",
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 2,
+      "proposed": null
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment clearly described, no generative AI components explicitly part of the RCT."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "The programming task is well defined."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Complexity is clearly mapped to the data structures tasks described."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "Data structures course implementation",
+   "task_label": {
+    "value": "programming",
+    "quote": "course content maintained an identical core syllabus (linked lists/binary trees/graphs)",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "Data Structures courses constitute a fundamental pillar of computer science education",
+    "page": 1,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "Conceptual understanding was measured by normalized exam scores... Test quality was evaluated via rubric-based assessment",
+    "page": 2,
+    "_check": "fragments"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "IDE monitoring with restricted web access during lab sessions",
+    "page": 2,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Students needed foundational programming knowledge to participate in the data structures course covering linked lists, binary trees, and graphs.",
+    "quote": "course content maintained an identical core syllabus (linked lists/binary trees/graphs)",
+    "page": 2,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Students were required to complete data structure assignments and final exams, with their code evaluated for correctness, debugging time, and test quality.",
+    "quote": "Conceptual understanding was measured by normalized exam scores adjusted for difficulty variance; (3) Test quality was evaluated via rubric-based assessment",
+    "page": 2,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "The coding assignments involved implementing algorithms where students received visual feedback and had to pass defined test phases (Red, Green, Refactor).",
+    "quote": "The CI pipeline enforces three phases: Red Phase: Designed test failures validate scaffold integrity",
+    "page": 4,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Students used IDEs monitored with restricted web access, a custom VS Code extension for tracking debugging time, and engaged with course content via LMS platforms (Canvas/Moodle/Chaoxing).",
+    "quote": "IDE monitoring with restricted web access during lab sessions, and version control analysis for commit history anomaly detection.",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_notes": "T2 is a longitudinal cohort study.",
+   "arms": [
+    {
+     "arm_id": "C2",
+     "arm_label": "control cohort (2021)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "control cohort (2021, n =115) following traditional methodology",
+      "page": 2,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "students",
+      "quote": "The longitudinal cohort study recruited 235 students",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "The longitudinal cohort study recruited 235 students",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "The longitudinal cohort study recruited 235 students",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "The longitudinal cohort study recruited 235 students",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "Longitudinal Cohort Study (Chengdu 2021-2023).",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 115,
+      "quote": "control cohort (2021, n =115)",
+      "page": 2
+     },
+     "arm_description": {
+      "value": "following traditional methodology",
+      "quote": "following traditional methodology",
+      "page": 2
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 2,
+      "proposed": null
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described historical control group."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "intervention cohorts (2022-2023)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 2,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "students",
+      "quote": "The longitudinal cohort study recruited 235 students",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "The longitudinal cohort study recruited 235 students",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "The longitudinal cohort study recruited 235 students",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "The longitudinal cohort study recruited 235 students",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "Longitudinal Cohort Study (Chengdu 2021-2023).",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 120,
+      "quote": "intervention cohorts (2022–2023, n=120)",
+      "page": 2
+     },
+     "arm_description": {
+      "value": "utilizing scaffolded TDD",
+      "quote": "utilizing scaffolded TDD",
+      "page": 2
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 2,
+      "proposed": null
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Intervention clearly described."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task correctly identifies the longitudinal course curriculum."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Complexity is clear for the data structures class."
+    }
+   }
+  }
+ ]
+}

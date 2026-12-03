@@ -1,0 +1,672 @@
+{
+ "record_id": "nd11ab73f4f6",
+ "title": "Understanding the Role of Explanation Modality in AI-assisted Decision-making",
+ "status": "done",
+ "at": "2026-12-03 15:59",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 9541,
+  "output_tokens": 1625,
+  "thinking_tokens": 6674
+ },
+ "cost": 0.11867,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   16,
+   61
+  ],
+  "text": " Advances in artificial intelligence and machine learning have led to a steep rise in the adoption of AI to augment or support human decision-making across domains. There has been an increasing body of work addressing the benefits of model interpretability and explanations to help end-users or other stakeholders decipher the inner workings of the so-called \"black box AI systems\". Yet, little is currently understood about the role of modalities through which explanations can be communicated (e.g., text, visualizations, or audio) to inform, augment, and shape human decision-making. In our work, we address this research gap through the lens of a credibility assessment system. Considering the deluge of information available through various channels, people constantly make decisions while considering the perceived credibility of the information they consume. However, with an increasing information overload, assessing the credibility of the information we encounter is a non-trivial task. To help users in this task, automated credibility assessment systems have been devised as decision support systems in various contexts (e.g., assessing the credibility of news or social media posts). However, for these systems to be effective in supporting users, they need to be trusted and understood. Explanations have been shown to play an essential role in informing users’ reliance on decision support systems. In this paper, we investigate the influence of explanation modalities on an AI-assisted credibility assessment task. We use a between-subjects experiment ( N = 375), spanning six different explanation modalities, to evaluate the role of explanation modality on the accuracy of AI-assisted decision outcomes, the perceived system trust among users, and system usability. Our results indicate that explanations play a significant role in shaping users’ reliance on the decision support system and, thereby, the accuracy of decisions made. We found that users performed with higher accuracy while assessing the credibility of statements in the presence of explanations. We also found that users had a significantly harder time agreeing on statement credibility without explanations. With explanations present, text and audio explanations were more effective than graphic explanations. Additionally, we found that ∗Work partially performed while at Delft University of Technology, the Netherlands. This work is licensed under a Creative Commons Attribution International 4.0 License. UMAP ’22, July 4–7, 2022, Barcelona, Spain © 2022 Copyright held by the owner/author(s). ACM ISBN 978-1-4503-9207-5/22/07. https://doi.org/10.1145/3503252.3531311 combining graphical with text and/or audio explanations were significantly effective. Such combinations of modalities led to a higher user performance than using graphical explanations alone."
+ },
+ "intro": {
+  "lines": [
+   62,
+   156
+  ],
+  "pages": [
+   1,
+   2
+  ],
+  "how": "heading: 2 BACKGROUND AND RELATED WORK",
+  "chars": 5591
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Advances in artificial intelligence and machine learning have led to a steep rise in the adoption of AI to augment or support human decision-making across domains.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "There has been an increasing body of work addressing the benefits of model interpretability and explanations to help end-users or other stakeholders decipher the inner workings of the so-called \"black box AI systems\".",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "Yet, little is currently understood about the role of modalities through which explanations can be communicated (e.g., text, visualizations, or audio) to inform, augment, and shape human decision-making.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "In our work, we address this research gap through the lens of a credibility assessment system.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "Considering the deluge of information available through various channels, people constantly make decisions while considering the perceived credibility of the information they consume.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "However, with an increasing information overload, assessing the credibility of the information we encounter is a non-trivial task.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "To help users in this task, automated credibility assessment systems have been devised as decision support systems in various contexts (e.g., assessing the credibility of news or social media posts).",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "However, for these systems to be effective in supporting users, they need to be trusted and understood.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "Explanations have been shown to play an essential role in informing users’ reliance on decision support systems.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A10",
+   "page": 1,
+   "text": "In this paper, we investigate the influence of explanation modalities on an AI-assisted credibility assessment task.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A11",
+   "page": 1,
+   "text": "We use a between-subjects experiment ( N = 375), spanning six different explanation modalities, to evaluate the role of explanation modality on the accuracy of AI-assisted decision outcomes, the perceived system trust among users, and system usability.",
+   "kind": "method",
+   "numbers": [
+    "375",
+    "six"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A12",
+   "page": 1,
+   "text": "Our results indicate that explanations play a significant role in shaping users’ reliance on the decision support system and, thereby, the accuracy of decisions made.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I30",
+     "page": 2,
+     "text": "We found that users, when being presented with explanations, had a higher degree of agreement and performed with a higher accuracy on the credibility assessment tasks."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_acc_text",
+    "est_acc_audio",
+    "est_acc_graphic",
+    "est_acc_g_a",
+    "est_acc_g_t"
+   ],
+   "coverage": "partial",
+   "why": "the record supports higher accuracy with explanations but lacks any outcome or estimates for users' reliance on the system or degree of agreement",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A13",
+   "page": 1,
+   "text": "We found that users performed with higher accuracy while assessing the credibility of statements in the presence of explanations.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I30",
+     "page": 2,
+     "text": "We found that users, when being presented with explanations, had a higher degree of agreement and performed with a higher accuracy on the credibility assessment tasks."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_acc_text",
+    "est_acc_audio",
+    "est_acc_graphic",
+    "est_acc_g_a",
+    "est_acc_g_t"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A14",
+   "page": 1,
+   "text": "We also found that users had a significantly harder time agreeing on statement credibility without explanations.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I30",
+     "page": 2,
+     "text": "We found that users, when being presented with explanations, had a higher degree of agreement and performed with a higher accuracy on the credibility assessment tasks."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "the record lacks an outcome and estimates for users agreeing on statement credibility",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A15",
+   "page": 1,
+   "text": "With explanations present, text and audio explanations were more effective than graphic explanations.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I31",
+     "page": 2,
+     "text": "From the provided explanation types, text and audio explanations significantly outperformed graphic explanations."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_acc_text",
+    "est_acc_audio",
+    "est_acc_graphic",
+    "est_cred_audio_vs_graphic_oc"
+   ],
+   "coverage": "partial",
+   "why": "the record shows higher means for text and audio over graphic on accuracy and a direct significant comparison between audio and graphic on credibility, but lacks a direct comparison between text and graphic",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A16",
+   "page": 1,
+   "text": "Additionally, we found that ∗Work partially performed while at Delft University of Technology, the Netherlands.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "Parsing error: sentence mixes part of a result sentence with a footnote.",
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A17",
+   "page": 1,
+   "text": "This work is licensed under a Creative Commons Attribution International 4.0 License.",
+   "kind": "other",
+   "numbers": [
+    "4.0"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A18",
+   "page": 1,
+   "text": "UMAP ’22, July 4–7, 2022, Barcelona, Spain © 2022 Copyright held by the owner/author(s).",
+   "kind": "other",
+   "numbers": [
+    "22",
+    "4",
+    "7",
+    "2022",
+    "2022"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A19",
+   "page": 1,
+   "text": "ACM ISBN 978-1-4503-9207-5/22/07. https://doi.org/10.1145/3503252.3531311 combining graphical with text and/or audio explanations were significantly effective.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I32",
+     "page": 2,
+     "text": "Additionally, we found that combining graphic with text and/or audio explanations has a significant positive effect on user performance."
+    }
+   ],
+   "intro_has_number": false,
+   "note": "Parsing error: sentence mixes publication metadata with a finding.",
+   "estimate_ids": [
+    "est_acc_g_a",
+    "est_acc_g_t",
+    "est_cred_g_a_oc",
+    "est_cred_g_t_oc",
+    "est_cred_g_a_c",
+    "est_cred_g_t_c"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A20",
+   "page": 1,
+   "text": "Such combinations of modalities led to a higher user performance than using graphical explanations alone.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I32",
+     "page": 2,
+     "text": "Additionally, we found that combining graphic with text and/or audio explanations has a significant positive effect on user performance."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_acc_g_a",
+    "est_acc_g_t",
+    "est_acc_graphic"
+   ],
+   "coverage": "partial",
+   "why": "the record shows higher accuracy means for the combinations than for graphic alone, but lacks a direct statistical comparison between them",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "CCS CONCEPTS • Human-centered computing → Empirical studies in HCI ; User studies ; Graphical user interfaces ; • Information systems → Decision support systems."
+  },
+  {
+   "id": "I2",
+   "page": 1,
+   "text": "ACM Reference Format: Vincent Robbemond, Oana Inel, and Ujwal Gadiraju."
+  },
+  {
+   "id": "I3",
+   "page": 1,
+   "text": "Understanding the Role of Explanation Modality in AI-assisted Decision-making."
+  },
+  {
+   "id": "I4",
+   "page": 1,
+   "text": "In Proceedings of the 30th ACM Conference on User Modeling, Adaptation and Personalization (UMAP ’22), July 4–7, 2022, Barcelona, Spain."
+  },
+  {
+   "id": "I5",
+   "page": 1,
+   "text": "ACM, New York, NY, USA, 11 pages. https://doi.org/10.1145/3503252.3531311 1 INTRODUCTION Over the last decade, we have witnessed a surge in the adoption of AI-assisted decision-making across several domains [9, 18, 62], including critical domains like medical diagnoses [46], judicial sentencing [5], and hiring [66]."
+  },
+  {
+   "id": "I6",
+   "page": 1,
+   "text": "More recently, spurred by the interdisciplinary interest across research communities to help humans rely appropriately on AI systems [23, 28], researchers in the field of explainable AI (XAI) have proposed different methods to use explanations and aid the interpretability of complex decision-support systems [39, 40, 42]."
+  },
+  {
+   "id": "I7",
+   "page": 1,
+   "text": "Concomitant with this growth in the adoption of AI systems is the constant need for people to make decisions based on the deluge of information we are exposed to [41]."
+  },
+  {
+   "id": "I8",
+   "page": 1,
+   "text": "The Web provides a plethora of information and continues to grow in size."
+  },
+  {
+   "id": "I9",
+   "page": 1,
+   "text": "Unfortunately, aside from a large amount of valuable information, the Web is also a source of false information."
+  },
+  {
+   "id": "I10",
+   "page": 1,
+   "text": "The rapid increase in fake news has become a widespread problem globally [37], and the diffusion of misinformation online has been shown to harm people’s decisionmaking [68]."
+  },
+  {
+   "id": "I11",
+   "page": 1,
+   "text": "To make good decisions, we need to be able to assess or reflect on the credibility of the information we consume online."
+  },
+  {
+   "id": "I12",
+   "page": 1,
+   "text": "Fact checking websites like Snopes1 and Politifact2 aim to provide reliable sources on the web, decreasing the fact-checking workload for individuals."
+  },
+  {
+   "id": "I13",
+   "page": 1,
+   "text": "Journalism deals with this at a professional level, producing and distributing information based on facts, albeit not devoid of biases [44]."
+  },
+  {
+   "id": "I14",
+   "page": 1,
+   "text": "Considering the ever-increasing stream of information produced on the internet, the task of finding and filtering information and assessing its credibility is challenging [33]."
+  },
+  {
+   "id": "I15",
+   "page": 1,
+   "text": "Scaling the credibility assessments is even harder, given the growth rate of misleading and false information being produced online [69]."
+  },
+  {
+   "id": "I16",
+   "page": 1,
+   "text": "To this end, tools have been developed to (partly) automate this 1https://www.snopes.com/ 2https://www.politifact.com/ 223"
+  },
+  {
+   "id": "I17",
+   "page": 2,
+   "text": "Crowdsourcing has also helped address scalability issues regarding expert fact-checking."
+  },
+  {
+   "id": "I18",
+   "page": 2,
+   "text": "Recent works have demonstrated that adequately aggregated non-expert crowd worker assessments correlate well with expert assessments [35, 53]."
+  },
+  {
+   "id": "I19",
+   "page": 2,
+   "text": "To make automated credibility assessments comprehensible for end-users and stakeholders, prior work proposed using explanations alongside such assessments [ 50–52]."
+  },
+  {
+   "id": "I20",
+   "page": 2,
+   "text": "Yet, little is currently understood about the role of explanation modalities ( e.g., text, visualizations, or audio), to inform, augment, and shape human decision-making."
+  },
+  {
+   "id": "I21",
+   "page": 2,
+   "text": "Addressing this research gap, in this paper, we investigate the influence of explanation modality on AI-assisted decision-making through the lens of an automated credibility assessment system."
+  },
+  {
+   "id": "I22",
+   "page": 2,
+   "text": "This system assesses the credibility of statements (i.e., or claims) made online and subsequently explains this assessment in different modalities."
+  },
+  {
+   "id": "I23",
+   "page": 2,
+   "text": "We explore different explanation modalities’ effectiveness and users’ trust in the automated credibility assessment system."
+  },
+  {
+   "id": "I24",
+   "page": 2,
+   "text": "We set out to answer the following research questions: RQ1: How do different explanation modalities corresponding to a credibility assessment system influence the perceived credibility of statements?"
+  },
+  {
+   "id": "I25",
+   "page": 2,
+   "text": "RQ2: How do different explanation modalities corresponding to a credibility assessment system influence the perceived trust and user engagement with the system?"
+  },
+  {
+   "id": "I26",
+   "page": 2,
+   "text": "To answer our research questions, we designed and deployed a between-subjects user study ( N = 375) with six conditions — a control condition in which users rate the credibility of a statement without AI-assisted support and five conditions in which users rate the credibility of a statement with AI-assisted support."
+  },
+  {
+   "id": "I27",
+   "page": 2,
+   "text": "More precisely, while performing the assessments in the latter cases, users were assisted by a credibility assessment system that included explanations in different modalities."
+  },
+  {
+   "id": "I28",
+   "page": 2,
+   "text": "Users were asked to label a statement on a scale from ‘1: Not Credible’ to ‘100: Credible’."
+  },
+  {
+   "id": "I29",
+   "page": 2,
+   "text": "Additionally, we gathered information on the participants’ affinity for interacting with technology, trust in, and usability of the credibility assessment system."
+  },
+  {
+   "id": "I30",
+   "page": 2,
+   "text": "We found that users, when being presented with explanations, had a higher degree of agreement and performed with a higher accuracy on the credibility assessment tasks."
+  },
+  {
+   "id": "I31",
+   "page": 2,
+   "text": "From the provided explanation types, text and audio explanations significantly outperformed graphic explanations."
+  },
+  {
+   "id": "I32",
+   "page": 2,
+   "text": "Additionally, we found that combining graphic with text and/or audio explanations has a significant positive effect on user performance."
+  },
+  {
+   "id": "I33",
+   "page": 2,
+   "text": "To promote open science, we publicly share all our data and code.3 Our findings have important implications for the broader XAI community and inform the design of explanations for future decision support systems."
+  }
+ ],
+ "estimates_claimed": {
+  "est_acc_text": [
+   "A12",
+   "A13",
+   "A15"
+  ],
+  "est_acc_audio": [
+   "A12",
+   "A13",
+   "A15"
+  ],
+  "est_acc_graphic": [
+   "A12",
+   "A13",
+   "A15",
+   "A20"
+  ],
+  "est_acc_g_a": [
+   "A12",
+   "A13",
+   "A19",
+   "A20"
+  ],
+  "est_acc_g_t": [
+   "A12",
+   "A13",
+   "A19",
+   "A20"
+  ],
+  "est_cred_audio_vs_graphic_oc": [
+   "A15"
+  ],
+  "est_cred_g_a_oc": [
+   "A19"
+  ],
+  "est_cred_g_t_oc": [
+   "A19"
+  ],
+  "est_cred_g_a_c": [
+   "A19"
+  ],
+  "est_cred_g_t_c": [
+   "A19"
+  ]
+ },
+ "main_unclaimed": [
+  "est_cred_text_oc",
+  "est_cred_audio_oc",
+  "est_cred_g_t_onc",
+  "est_cred_text_onc",
+  "est_cred_text_c",
+  "est_cred_audio_c",
+  "est_cred_audio_sc"
+ ],
+ "counts": {
+  "sentences": 20,
+  "results": 6,
+  "with_number": 0,
+  "without_number": 6,
+  "intro_gives_number": 0,
+  "restated": 6,
+  "exact": 0,
+  "consistent": 2,
+  "partial": 3,
+  "none": 1,
+  "numbers_stated": 0,
+  "numbers_found": 0
+ }
+}

@@ -1,0 +1,854 @@
+{
+ "tasks": [
+  {
+   "quote": "While conversational tones and virtual avatars improved service quality and trust (β = 0.42, p<.001) for simple activities like balance queries",
+   "page": 13,
+   "task_id": "T1",
+   "name": "Transactional tasks in experiments",
+   "description": "Simple, routine activities like balance queries in a lab/online experiment.",
+   "sample": "Lab/online experiment participants",
+   "check": "page"
+  },
+  {
+   "quote": "In complaint resolution scenarios, anthropomorphic interfaces without true empathy increased unhappiness (η² = 0.18, p<.01), reinforcing Phase 1 concerns about perceived inauthenticity.",
+   "page": 13,
+   "task_id": "T2",
+   "name": "Relational/Complex tasks in experiments",
+   "description": "Emotionally intelligence-intensive scenarios like complaint resolution in a lab/online experiment.",
+   "sample": "Lab/online experiment participants",
+   "check": "page"
+  },
+  {
+   "quote": "This phase uses longitudinal operational data from partner organizations before and after AI installation.",
+   "page": 11,
+   "task_id": "T3",
+   "name": "Overall operational service tasks",
+   "description": "Pooled over Task 2a and Task 2b. Overall operational service tasks.",
+   "sample": "6 partner organizations",
+   "check": "page"
+  },
+  {
+   "quote": "AI speeds up high-volume transactional services like bank loan processing from days to hours and retail first-contact resolution by 14%",
+   "page": 15,
+   "task_id": "T4",
+   "name": "Routine service tasks",
+   "description": "Routine, high-volume transactional service interactions.",
+   "sample": "6 partner organizations",
+   "check": "page"
+  },
+  {
+   "quote": "The decrease in First-Contact Resolution (FCR) for contextual difficulties (-15%), highly correlated with greater escalations (r =.78, p<.05), highlights AI's shortcomings in handling ambiguity.",
+   "page": 13,
+   "task_id": "T5",
+   "name": "Contextual/Complex service tasks",
+   "description": "Complex or ambiguous service interactions requiring contextual understanding.",
+   "sample": "6 partner organizations",
+   "check": "page"
+  },
+  {
+   "quote": "In social media sentiment analysis, non-native English speakers had considerably lower satisfaction scores (0.8 SD lower, p<.001), suggesting language or cultural biases in interaction design or NLP models.",
+   "page": 13,
+   "task_id": "T6",
+   "name": "Social Media Sentiment Analysis",
+   "description": "Sentiment analysis of social media discourse regarding AI service experiences.",
+   "sample": "Social media users",
+   "check": "page"
+  },
+  {
+   "quote": "Transaction log audits revealed greater escalation rates for lower-income ZIP codes (χ²(3) = 12.7, p<.01), suggesting algorithmic biases in problem-solving logic or resource allocation.",
+   "page": 13,
+   "task_id": "T7",
+   "name": "Transaction Log Audit",
+   "description": "Audit of transaction logs to assess escalation rates across different demographic segments.",
+   "sample": "Customers of service organizations",
+   "check": "page"
+  },
+  {
+   "quote": "A large-scale cross-sectional survey of a representative customer sample will supplement the experiments' causal clarity.",
+   "page": 10,
+   "task_id": "T8",
+   "name": "Customer Survey",
+   "description": "Cross-sectional survey assessing customer perceptions and trust regarding AI service interactions.",
+   "sample": "1,247 survey respondents",
+   "check": "page"
+  },
+  {
+   "quote": "voice-based hotel booking systems failed non-native English speakers three times the industry average.",
+   "page": 15,
+   "task_id": "T9",
+   "name": "Voice-based hotel booking",
+   "description": "Voice-based hotel booking systems handling customer requests.",
+   "sample": "Non-native English speakers",
+   "check": "page"
+  },
+  {
+   "quote": "none of the case study businesses had performed comprehensive",
+   "page": 13,
+   "task_id": "T10",
+   "name": "Case Study Document Review",
+   "description": "Review of organizational documents regarding AI implementation.",
+   "sample": "6 partner organizations",
+   "model_quote": "none of the case study businesses had performed comprehensive AIAs before implementation.",
+   "check": "snapped"
+  },
+  {
+   "quote": "outcome state (success vs. failure) will be controlled in lab and online experiments.",
+   "page": 10,
+   "task_id": "T11",
+   "name": "AI outcome state experiments",
+   "description": "Lab and online experiments controlling the outcome state (success vs. failure) of AI service interactions to assess causal attributions.",
+   "sample": "Lab/online experiment participants",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Agent type (AI vs. human), AI design features (anthropomorphism, personalization, explanation transparency)... will be controlled in lab and online experiments.",
+   "page": 10,
+   "arm_id": "C",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "label": "Low Anthropomorphism AI",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "AI agent with low anthropomorphism",
+   "sample": "Lab/online experiment participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "conversational tones and virtual avatars improved service quality and trust (β = 0.42, p<.001)",
+   "page": 13,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "label": "High Anthropomorphism AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI agent with high anthropomorphism (conversational tones and virtual avatars)",
+   "sample": "Lab/online experiment participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Pre-AI Mean | Post-AI Mean | Change (%)",
+   "page": 13,
+   "arm_id": "C2",
+   "task_ids": [
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "label": "Pre-AI",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Service delivery before AI installation",
+   "sample": "6 partner organizations",
+   "n": 6,
+   "n_quote": "Table 8: Operational Trade-offs Post-AI Implementation, Phase 3, n=6 Orgs",
+   "n_page": 13,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Table 8: Operational Trade-offs Post-AI Implementation, Phase 3, n=6 Orgs",
+   "page": 13,
+   "arm_id": "T2",
+   "task_ids": [
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "label": "Post-AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Service delivery after AI installation",
+   "sample": "6 partner organizations",
+   "n": 6,
+   "n_quote": "Table 8: Operational Trade-offs Post-AI Implementation, Phase 3, n=6 Orgs",
+   "n_page": 13,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Algorithmic Bias | Social Media Sentiment | Non-native speakers: ↓ Satisfaction (0.8 SD) p < .001",
+   "page": 14,
+   "arm_id": "C3",
+   "task_ids": [
+    "T6"
+   ],
+   "label": "Native English speakers",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "Native English speakers using AI (implicit reference)",
+   "sample": "Social media users",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "suggesting language or cultural biases in interaction design or NLP models.",
+   "page": 13,
+   "arm_id": "T3",
+   "task_ids": [
+    "T6"
+   ],
+   "label": "Non-native English speakers",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Non-native English speakers using AI",
+   "sample": "Social media users",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Transaction Log Audit | Lower-income ZIPs: ↑ Escalation Rates | χ² (3) = 12.7, p < .01",
+   "page": 14,
+   "arm_id": "C4",
+   "task_ids": [
+    "T7"
+   ],
+   "label": "Higher-income ZIP codes",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "Higher-income ZIP codes (implicit reference)",
+   "sample": "Customers of service organizations",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "suggesting algorithmic biases in problem-solving logic or resource allocation.",
+   "page": 13,
+   "arm_id": "T4",
+   "task_ids": [
+    "T7"
+   ],
+   "label": "Lower-income ZIP codes",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Lower-income ZIP codes",
+   "sample": "Customers of service organizations",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Risk Domain | Evidence Source | Key Finding | Significance | Practical Implication",
+   "page": 14,
+   "arm_id": "C5",
+   "task_ids": [
+    "T8"
+   ],
+   "label": "Descriptive baseline",
+   "is_reference": true,
+   "control_type": "none",
+   "treatment": "Implicit baseline for descriptive statistics",
+   "sample": "1,247 survey respondents",
+   "n": 1247,
+   "n_quote": "Customer Survey (n=1,247)",
+   "n_page": 14,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Despite organizational promises, 61% of surveyed customers distrusted AI handling sensitive data like medical information or financial details.",
+   "page": 13,
+   "arm_id": "T5",
+   "task_ids": [
+    "T8"
+   ],
+   "label": "AI handling sensitive data",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI handling sensitive data",
+   "sample": "1,247 survey respondents",
+   "n": 1247,
+   "n_quote": "Customer Survey (n=1,247)",
+   "n_page": 14,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "voice-based hotel booking systems failed non-native English speakers three times the industry average.",
+   "page": 15,
+   "arm_id": "C6",
+   "task_ids": [
+    "T9"
+   ],
+   "label": "Industry average",
+   "is_reference": true,
+   "control_type": "external_norm",
+   "treatment": "Industry average failure rate",
+   "sample": "Industry average",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "voice-based hotel booking systems failed non-native English speakers three times the industry average.",
+   "page": 15,
+   "arm_id": "T6",
+   "task_ids": [
+    "T9"
+   ],
+   "label": "Voice-based AI system",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Voice-based hotel booking AI",
+   "sample": "Non-native English speakers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Governance Deficit | Case Study Doc Review (n=6) | 0 organizations performed pre-deployment Algorithmic Impact Assessments",
+   "page": 14,
+   "arm_id": "C7",
+   "task_ids": [
+    "T10"
+   ],
+   "label": "Baseline",
+   "is_reference": true,
+   "control_type": "none",
+   "treatment": "Implicit baseline for descriptive statistics",
+   "sample": "6 partner organizations",
+   "n": 6,
+   "n_quote": "Case Study Doc Review (n=6)",
+   "n_page": 14,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "This lack of proactive ethical risk assessment exposes the industry to biases and possible consequences",
+   "page": 14,
+   "arm_id": "T7",
+   "task_ids": [
+    "T10"
+   ],
+   "label": "Organizational AI implementation",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Organizational AI implementation",
+   "sample": "6 partner organizations",
+   "n": 6,
+   "n_quote": "Case Study Doc Review (n=6)",
+   "n_page": 14,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "AI triumphs were generally attributed to algorithmic skill rather than organizational effort.",
+   "page": 13,
+   "arm_id": "C8",
+   "task_ids": [
+    "T11"
+   ],
+   "label": "AI Success",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "AI success scenario",
+   "sample": "Lab/online experiment participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "When AI systems failed, such as delivering false loan information, 82% of respondents blamed the business",
+   "page": 13,
+   "arm_id": "T8",
+   "task_ids": [
+    "T11"
+   ],
+   "label": "AI Failure",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI failure scenario",
+   "sample": "Lab/online experiment participants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Table 7: Shows how anthropomorphic design affects service perceptions. ... Satisfaction Impact (β/η²)",
+   "page": 13,
+   "outcome_id": "O_Sat",
+   "measure": "Satisfaction Impact",
+   "unit": "β/η²",
+   "direction": "up",
+   "how_measured": "Self-reported satisfaction",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "recipient",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "Table 7: Shows how anthropomorphic design affects service perceptions. ... Trust Impact (β/η²)",
+   "page": 13,
+   "outcome_id": "O_Trust",
+   "measure": "Trust Impact",
+   "unit": "β/η²",
+   "direction": "up",
+   "how_measured": "Self-reported trust",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "recipient",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "Average Response Time 8.5 hours 5.35 hours -37% t(5) = 8.24, p < .001",
+   "page": 13,
+   "outcome_id": "O_Resp",
+   "measure": "Average Response Time",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "Time to respond to interactions",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Cost per Interaction $12.30 $8.73 -29% t(5) = 6.91, p < .001",
+   "page": 13,
+   "outcome_id": "O_Cost",
+   "measure": "Cost per Interaction",
+   "unit": "$",
+   "direction": "down",
+   "how_measured": "Cost calculated per customer interaction",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": "cost_per_interaction",
+   "measure_kind_proposed": "cost",
+   "check": "page"
+  },
+  {
+   "quote": "Senior Agent Cognitive Load (1-10) 6.2 8.7 +40% t(5) = 5.12, p < .01",
+   "page": 13,
+   "outcome_id": "O_Cog",
+   "measure": "Senior Agent Cognitive Load",
+   "unit": "1-10 scale",
+   "direction": "down",
+   "how_measured": "Self-reported or assessed cognitive load for senior agents",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "First Contact Resolution (FCR) rates, cost-per-interaction, inquiry volume handling capacity",
+   "page": 11,
+   "outcome_id": "O_FCR",
+   "measure": "First Contact Resolution",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Share of tasks resolved on first contact",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "non-native English speakers had considerably lower satisfaction scores (0.8 SD lower, p<.001)",
+   "page": 13,
+   "outcome_id": "O_Sat_Score",
+   "measure": "Satisfaction scores",
+   "unit": "Standard Deviations (SD)",
+   "direction": "up",
+   "how_measured": "Sentiment analysis",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "recipient",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Transaction log audits revealed greater escalation rates for lower-income ZIP codes",
+   "page": 13,
+   "outcome_id": "O_Escalation",
+   "measure": "Escalation Rates",
+   "unit": "%",
+   "direction": "down",
+   "how_measured": "Transaction logs",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Privacy Distrust | Customer Survey (n=1,247) | 61% distrust AI with sensitive data",
+   "page": 14,
+   "outcome_id": "O_Distrust",
+   "measure": "Distrust AI with sensitive data",
+   "unit": "%",
+   "direction": "down",
+   "how_measured": "Customer Survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "recipient",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "voice-based hotel booking systems failed non-native English speakers three times the industry average.",
+   "page": 15,
+   "outcome_id": "O_Fail",
+   "measure": "Failure rate",
+   "unit": "ratio",
+   "direction": "down",
+   "how_measured": "System logs/audit",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Governance Deficit | Case Study Doc Review (n=6) | 0 organizations performed pre-deployment Algorithmic Impact Assessments",
+   "page": 14,
+   "outcome_id": "O_AIA",
+   "measure": "Performed pre-deployment Algorithmic Impact Assessments",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Document review",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "When AI systems failed, such as delivering false loan information, 82% of respondents blamed the business",
+   "page": 13,
+   "outcome_id": "O_Blame",
+   "measure": "Blamed the business",
+   "unit": "%",
+   "direction": "neutral",
+   "how_measured": "Causal attributions reported by participants",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "recipient",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Transactional (e.g., Balance Check) | High | +0.42 (β) | +0.38 (β) | p < .001",
+   "page": 13,
+   "estimand_id": "Est_Sat_1a",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Sat",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Task_1a, T1 versus C1 on Satisfaction Impact.",
+   "check": "page"
+  },
+  {
+   "quote": "Transactional (e.g., Balance Check) | High | +0.42 (β) | +0.38 (β) | p < .001",
+   "page": 13,
+   "estimand_id": "Est_Trust_1a",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Trust",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Task_1a, T1 versus C1 on Trust Impact.",
+   "check": "page"
+  },
+  {
+   "quote": "Relational/Complex (e.g., Complaint) | High | -0.25 (β) / η² = 0.18 | -0.30 (β) / η² = 0.15 | p < .01",
+   "page": 13,
+   "estimand_id": "Est_Sat_1b",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Sat",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Task_1b, T1 versus C1 on Satisfaction Impact.",
+   "check": "page"
+  },
+  {
+   "quote": "Relational/Complex (e.g., Complaint) | High | -0.25 (β) / η² = 0.18 | -0.30 (β) / η² = 0.15 | p < .01",
+   "page": 13,
+   "estimand_id": "Est_Trust_1b",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Trust",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Task_1b, T1 versus C1 on Trust Impact.",
+   "check": "page"
+  },
+  {
+   "quote": "Time-series analysis showed 37% and 29% response time and cost reductions.",
+   "page": 13,
+   "estimand_id": "Est_Resp",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Resp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Task_2, T2 versus C2 on Average Response Time.",
+   "check": "page"
+  },
+  {
+   "quote": "Time-series analysis showed 37% and 29% response time and cost reductions.",
+   "page": 13,
+   "estimand_id": "Est_Cost",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Cost",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Task_2, T2 versus C2 on Cost per Interaction.",
+   "check": "page"
+  },
+  {
+   "quote": "senior agents had a 40% cognitive load when AI systems escalated difficult issues.",
+   "page": 13,
+   "estimand_id": "Est_Cog",
+   "task_id": "T3",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Cog",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Task_2, T2 versus C2 on Senior Agent Cognitive Load.",
+   "check": "page"
+  },
+  {
+   "quote": "retail first-contact resolution by 14%, but these benefits come with concerns.",
+   "page": 15,
+   "estimand_id": "Est_FCR_R",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_FCR",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Task_2a, T2 versus C2 on First Contact Resolution.",
+   "check": "page"
+  },
+  {
+   "quote": "The decrease in First-Contact Resolution (FCR) for contextual difficulties (-15%)",
+   "page": 13,
+   "estimand_id": "Est_FCR_C",
+   "task_id": "T5",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_FCR",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Task_2b, T2 versus C2 on First Contact Resolution.",
+   "check": "page"
+  },
+  {
+   "quote": "Algorithmic Bias | Social Media Sentiment | Non-native speakers: ↓ Satisfaction (0.8 SD) p < .001",
+   "page": 14,
+   "estimand_id": "Est_Sat_3",
+   "task_id": "T6",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_Sat_Score",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Task_3, T3 versus C3 on Satisfaction scores.",
+   "check": "page"
+  },
+  {
+   "quote": "Lower-income ZIPs: ↑ Escalation Rates χ² (3) = 12.7, p < .01",
+   "page": 14,
+   "estimand_id": "Est_Esc_4",
+   "task_id": "T7",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_Escalation",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Task_4, T4 versus C4 on Escalation Rates.",
+   "check": "page"
+  },
+  {
+   "quote": "Privacy Distrust | Customer Survey (n=1,247) | 61% distrust AI with sensitive data",
+   "page": 14,
+   "estimand_id": "Est_Distrust_5",
+   "task_id": "T8",
+   "arm_id": "T5",
+   "vs_arm_id": "C5",
+   "outcome_id": "O_Distrust",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Task_5, T5 versus C5 on Distrust AI with sensitive data.",
+   "check": "page"
+  },
+  {
+   "quote": "voice-based hotel booking systems failed non-native English speakers three times the industry average.",
+   "page": 15,
+   "estimand_id": "Est_Fail_6",
+   "task_id": "T9",
+   "arm_id": "T6",
+   "vs_arm_id": "C6",
+   "outcome_id": "O_Fail",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Task_6, T6 versus C6 on Failure rate.",
+   "check": "page"
+  },
+  {
+   "quote": "Governance Deficit | Case Study Doc Review (n=6) | 0 organizations performed pre-deployment Algorithmic Impact Assessments",
+   "page": 14,
+   "estimand_id": "Est_AIA_7",
+   "task_id": "T10",
+   "arm_id": "T7",
+   "vs_arm_id": "C7",
+   "outcome_id": "O_AIA",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Task_7, T7 versus C7 on Performed pre-deployment Algorithmic Impact Assessments.",
+   "check": "page"
+  },
+  {
+   "quote": "When AI systems failed, such as delivering false loan information, 82% of respondents blamed the business... AI triumphs were generally attributed to algorithmic skill",
+   "page": 13,
+   "estimand_id": "Est_Blame_8",
+   "task_id": "T11",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "O_Blame",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Task_8, T8 versus C8 on Blamed the business.",
+   "check": "fragments"
+  }
+ ],
+ "subgroups": [],
+ "horizons": []
+}

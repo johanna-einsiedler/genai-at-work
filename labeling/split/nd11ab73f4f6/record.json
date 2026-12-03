@@ -1,0 +1,3641 @@
+{
+ "record_id": "nd11ab73f4f6",
+ "title": "Understanding the Role of Explanation Modality in AI-assisted Decision-making",
+ "status": "done",
+ "mode": "split",
+ "model": "gemini-3.1-pro-preview",
+ "prompt_hash": "db533ee319",
+ "run": null,
+ "schema_hash": "2a02427da9",
+ "extracted_at": "2026-12-03 05:28",
+ "rescored": false,
+ "abstract_withheld": true,
+ "n_tasks": 1,
+ "n_arms": 6,
+ "n_results": 23,
+ "quotes_total": 131,
+ "quotes_failed": 0,
+ "issues_fail": 3,
+ "issues_warn": 16,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 5,
+  "referenced": 5,
+  "ratio": 1.0
+ },
+ "unmatched_reasons": {
+  "not_estimated": 35,
+  "text_without_number": 9
+ },
+ "usage": {
+  "input_tokens": 107619,
+  "output_tokens": 33479,
+  "thinking_tokens": 40942
+ },
+ "record": {
+  "study": {
+   "scale": {
+    "value": "micro",
+    "quote": "users rate the credibility of a statement",
+    "page": 2,
+    "_check": "page"
+   },
+   "research_design": {
+    "value": "online_rct",
+    "quote": "we designed and deployed a between-subjects user study ( N = 375) with six conditions",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "identification_strategy": {
+    "value": "random_assignment",
+    "quote": "Participants were assigned an explanation modality at random",
+    "page": 6,
+    "proposed": null,
+    "_check": "page"
+   },
+   "experimental_design": {
+    "value": "across_person",
+    "quote": "we designed and deployed a between-subjects user study ( N = 375) with six conditions",
+    "page": 2,
+    "_check": "page"
+   },
+   "unit_of_analysis": {
+    "value": "individual",
+    "quote": "users rate the credibility of a statement",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "data_source": {
+    "value": [
+     "experimental_data"
+    ],
+    "quote": "we designed and deployed a between-subjects user study ( N = 375) with six conditions",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "period_start_year": {
+    "value": null,
+    "quote": "",
+    "page": 0
+   },
+   "period_start_month": null,
+   "period_end_year": {
+    "value": null,
+    "quote": "",
+    "page": 0
+   },
+   "period_end_month": null,
+   "sample_size": {
+    "value": 375,
+    "quote": "In total, 418 people participated in our study, and 375 were approved",
+    "page": 6,
+    "_check": "page"
+   },
+   "preregistered": {
+    "value": "not_stated",
+    "quote": "",
+    "page": 0
+   },
+   "preregistration_id": {
+    "value": null,
+    "quote": "",
+    "page": 0
+   },
+   "also_reported_in": {
+    "value": null,
+    "quote": "",
+    "page": 0
+   },
+   "incentivized": {
+    "value": "no",
+    "quote": "",
+    "page": 0,
+    "settled_by": "r2"
+   },
+   "focus_topic": {
+    "value": "substitute_complement",
+    "quote": "we investigate the influence of explanation modality on AI-assisted decision-making.",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "focus_topic_secondary": {
+    "value": [],
+    "quote": "",
+    "page": 0,
+    "proposed": null
+   },
+   "focus_dimension": {
+    "value": [
+     "supply"
+    ],
+    "quote": "we investigate the influence of explanation modality on AI-assisted decision-making.",
+    "page": 2,
+    "_check": "page"
+   },
+   "study_notes": "The focus topic is classified as substitute_complement because the study evaluates how explanations affect the accuracy of humans making decisions assisted by AI (human-AI collaboration).",
+   "confidence": {
+    "design": {
+     "level": "high",
+     "notes": "Design and sample sizes clearly stated."
+    }
+   },
+   "_runs": {
+    "found": 1,
+    "of": 3,
+    "alt": {
+     "incentivized": [
+      [
+       "not_stated",
+       1
+      ]
+     ],
+     "focus_topic": [
+      [
+       "substitute_complement",
+       1
+      ],
+      [
+       "productivity",
+       1
+      ],
+      [
+       "other",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "tasks": [
+   {
+    "task_id": "T1",
+    "task_name": "assessing the credibility of statements",
+    "task_label": {
+     "value": "evaluating_classifying",
+     "quote": "users rate the credibility of a statement",
+     "page": 2,
+     "proposed": null,
+     "_check": "page",
+     "source": "task card"
+    },
+    "soc_major_group": {
+     "value": "not_applicable",
+     "quote": "users rate the credibility of a statement",
+     "page": 2,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "closed",
+     "quote": "accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements",
+     "page": 6,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "users rate the credibility of a statement",
+     "page": 2,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "Participants read short text statements and determined their credibility. No specific domain knowledge was required, as participants were crowd workers completing the task based on provided explanations and general comprehension.",
+     "quote": "we curated 40 statements (i.e., claims)",
+     "page": 4,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "Participants rated credibility on a slider scale from 1 to 100 for each statement. The goal state is determinate.",
+     "quote": "rate the credibility of the statement by setting a slider (with steps of 1) to a value between 1 (not credible) and 100 (credible).",
+     "page": 5,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "Participants assessed statements independently.",
+     "quote": "A single statement was presented at a time",
+     "page": 5,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "The task was self-contained with the statement and the provided AI explanation. No external resources were needed.",
+     "quote": "rate the credibility of a statement with AI-assisted support",
+     "page": 2,
+     "_check": "page"
+    },
+    "task_notes": null,
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Task correctly identified"
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Complexity described based on task design."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "O_acc",
+      "outcome_name": "Accuracy of credibility assessment",
+      "how_measured": "Whether the user's credibility rating matched the statement's true credibility bin.",
+      "outcome_unit": "Percentage",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "pass_rate",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O_cred",
+      "outcome_name": "Perceived credibility",
+      "how_measured": "Users rated the credibility of each statement on a slider.",
+      "outcome_unit": "Scale from 1 to 100",
+      "outcome_direction": "neutral",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "rating",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O_tia_tot",
+      "outcome_name": "Total Trust in Automation (TiA) score",
+      "how_measured": "Trust in Automation (TiA) questionnaire.",
+      "outcome_unit": "Likert scale from 1 to 5",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O_tia_trust",
+      "outcome_name": "Trust score component of the TiA questionnaire",
+      "how_measured": "Trust score component of the TIA questionnaire.",
+      "outcome_unit": "Likert scale from 1 to 5",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O_ues_tot",
+      "outcome_name": "Total User Engagement score",
+      "how_measured": "User Engagement Scale (UES) questionnaire.",
+      "outcome_unit": "Likert scale from 1 to 5",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O_ues_usability",
+      "outcome_name": "Perceived usability component of the UES",
+      "how_measured": "Perceived usability component of the UES questionnaire.",
+      "outcome_unit": "Likert scale from 1 to 5",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "arm_label": "Control",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_concurrent",
+       "quote": "a control condition in which users rate the credibility of a statement without AI-assisted support",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "participants on the Prolific platform",
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "crowdworkers_online_panel",
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 80,
+       "quote": "c: control ( N = 80).",
+       "page": 7,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Rating the credibility of a statement without AI-assisted support (no explanation provided).",
+       "quote": "a control condition in which users rate the credibility of a statement without AI-assisted support",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "a control condition in which users rate the credibility of a statement without AI-assisted support",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 0
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Arm clearly described in text and figure."
+       }
+      },
+      "_runs": {
+       "found": 3,
+       "of": 3,
+       "alt": {}
+      }
+     },
+     {
+      "arm_id": "T1",
+      "arm_label": "Text explanation",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "The text explanation is based on the template shown in Section 3.1.",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "participants on the Prolific platform",
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "crowdworkers_online_panel",
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 62,
+       "quote": "t: text (N = 62)",
+       "page": 7,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "AI-assisted support with a text explanation.",
+       "quote": "The text explanation is based on the template shown in Section 3.1.",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "CredEye and DeClarE credibility assessment systems",
+       "quote": "CredEye [51] and DeClarE [52] credibility assessment systems",
+       "page": 4,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_advice",
+       "quote": "users were assisted by a credibility assessment system that included explanations in different modalities.",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "required",
+       "quote": "users in this condition received",
+       "page": 4,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "users were assisted by a credibility assessment system that included explanations in different modalities.",
+       "page": 2,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "Participants were assigned an explanation modality at random",
+       "page": 6,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Arm clearly described in text and figure."
+       }
+      },
+      "_runs": {
+       "found": 3,
+       "of": 3,
+       "alt": {}
+      }
+     },
+     {
+      "arm_id": "T2",
+      "arm_label": "Audio explanation",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "The audio explanation is generated by first generating the text explanation for that statement the exact same way as for the text explanation described above, and then using the Mozilla TTS tool",
+       "page": 4,
+       "proposed": null,
+       "_check": "near_page"
+      },
+      "sample_population": {
+       "value": "participants on the Prolific platform",
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "crowdworkers_online_panel",
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 58,
+       "quote": "a: audio (N = 58)",
+       "page": 7,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "AI-assisted support with an audio explanation.",
+       "quote": "The audio explanation is generated by first generating the text explanation for that statement the exact same way as for the text explanation described above, and then using the Mozilla TTS tool",
+       "page": 4,
+       "_check": "near_page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "CredEye and DeClarE credibility assessment systems",
+       "quote": "CredEye [51] and DeClarE [52] credibility assessment systems",
+       "page": 4,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_advice",
+       "quote": "users were assisted by a credibility assessment system that included explanations in different modalities.",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "required",
+       "quote": "users in this condition received",
+       "page": 4,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "users were assisted by a credibility assessment system that included explanations in different modalities.",
+       "page": 2,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "Participants were assigned an explanation modality at random",
+       "page": 6,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Arm clearly described in text and figure."
+       }
+      },
+      "_runs": {
+       "found": 3,
+       "of": 3,
+       "alt": {}
+      }
+     },
+     {
+      "arm_id": "T3",
+      "arm_label": "Graphic explanation",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "The graphical explanation is generated by using the same credibility assessment parameters (shown in Section 3.1) of the statement to generate graphs with the ChartJS library.",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "participants on the Prolific platform",
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "crowdworkers_online_panel",
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 57,
+       "quote": "g: graphic (N = 57)",
+       "page": 7,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "AI-assisted support with a graphical explanation.",
+       "quote": "The graphical explanation is generated by using the same credibility assessment parameters (shown in Section 3.1) of the statement to generate graphs with the ChartJS library.",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "CredEye and DeClarE credibility assessment systems",
+       "quote": "CredEye [51] and DeClarE [52] credibility assessment systems",
+       "page": 4,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_advice",
+       "quote": "users were assisted by a credibility assessment system that included explanations in different modalities.",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "required",
+       "quote": "shown to the participants in this condition",
+       "page": 4,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "users were assisted by a credibility assessment system that included explanations in different modalities.",
+       "page": 2,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "Participants were assigned an explanation modality at random",
+       "page": 6,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Arm clearly described in text and figure."
+       }
+      },
+      "_runs": {
+       "found": 3,
+       "of": 3,
+       "alt": {}
+      }
+     },
+     {
+      "arm_id": "T4",
+      "arm_label": "Graphic+Audio explanation",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "The graphical+audio condition consists of the exact contents of the audio and graphic explanations and was created by combining the audio and graphic components described above.",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "participants on the Prolific platform",
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "crowdworkers_online_panel",
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 57,
+       "quote": "g+a: graphic+audio (N = 57)",
+       "page": 7,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "AI-assisted support with a graphic and audio explanation.",
+       "quote": "The graphical+audio condition consists of the exact contents of the audio and graphic explanations and was created by combining the audio and graphic components described above.",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "CredEye and DeClarE credibility assessment systems",
+       "quote": "CredEye [51] and DeClarE [52] credibility assessment systems",
+       "page": 4,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_advice",
+       "quote": "users were assisted by a credibility assessment system that included explanations in different modalities.",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "required",
+       "quote": "users were assisted by a credibility assessment system that included explanations in different modalities.",
+       "page": 2,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "users were assisted by a credibility assessment system that included explanations in different modalities.",
+       "page": 2,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "Participants were assigned an explanation modality at random",
+       "page": 6,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Arm clearly described in text and figure."
+       }
+      },
+      "_runs": {
+       "found": 3,
+       "of": 3,
+       "alt": {}
+      }
+     },
+     {
+      "arm_id": "T5",
+      "arm_label": "Graphic+Text explanation",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "The text+graphical condition consists of the exact contents of the text and graphic explanations and was created by combining the text and graphic components described above.",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "participants on the Prolific platform",
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "crowdworkers_online_panel",
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "novice",
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "participants on the Prolific platform",
+       "page": 6,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 61,
+       "quote": "g+t: graphic+text ( N = 61)",
+       "page": 7,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "AI-assisted support with a graphic and text explanation.",
+       "quote": "The text+graphical condition consists of the exact contents of the text and graphic explanations and was created by combining the text and graphic components described above.",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "CredEye and DeClarE credibility assessment systems",
+       "quote": "CredEye [51] and DeClarE [52] credibility assessment systems",
+       "page": 4,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_advice",
+       "quote": "users were assisted by a credibility assessment system that included explanations in different modalities.",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "required",
+       "quote": "users were assisted by a credibility assessment system that included explanations in different modalities.",
+       "page": 2,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "users were assisted by a credibility assessment system that included explanations in different modalities.",
+       "page": 2,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "Participants were assigned an explanation modality at random",
+       "page": 6,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Arm clearly described in text and figure."
+       }
+      },
+      "_runs": {
+       "found": 3,
+       "of": 3,
+       "alt": {}
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Accuracy of credibility assessment",
+      "measure_unit": "Percentage",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, col p −value, row t vs. c",
+      "outcome": "O_acc",
+      "estimate": "est_acc_text",
+      "estimand_id": "E_acc_text",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 34.1,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from text",
+      "stats_quote": "Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+      "stats_page": 6,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_acc_text",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Accuracy of credibility assessment",
+      "measure_unit": "Percentage",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, col p −value, row t vs. c",
+      "outcome": "O_acc",
+      "estimate": "est_acc_text",
+      "estimand_id": "E_acc_text",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 47.2,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.002,
+      "p_reported": "0.002",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Chi-square test of independence — Main result for accuracy.",
+      "stats_quote": "t vs. c | 9.49 | 0.002 | Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+      "stats_page": 6,
+      "effect_quote": "t vs. c | 9.49 | 0.002 | Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+      "effect_page": 6,
+      "estimate_id": "est_acc_text",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "t vs. c | 9.49 | 0.002",
+        6
+       ],
+       [
+        "Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+        6
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Accuracy of credibility assessment",
+      "measure_unit": "Percentage",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, col p −value, row a vs. c",
+      "outcome": "O_acc",
+      "estimate": "est_acc_audio",
+      "estimand_id": "E_acc_audio",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 55.6,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 7.15e-07,
+      "p_reported": "7.15e−07",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Chi-square test of independence — Main result for accuracy.",
+      "stats_quote": "a vs. c | 24.57 | 7.15e−07 | Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+      "stats_page": 6,
+      "effect_quote": "a vs. c | 24.57 | 7.15e−07 | Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+      "effect_page": 6,
+      "estimate_id": "est_acc_audio",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "a vs. c | 24.57 | 7.15e−07",
+        6
+       ],
+       [
+        "Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+        6
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Accuracy of credibility assessment",
+      "measure_unit": "Percentage",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, col p −value, row g vs. c",
+      "outcome": "O_acc",
+      "estimate": "est_acc_graphic",
+      "estimand_id": "E_acc_graphic",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "T3",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 38.6,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.32,
+      "p_reported": "0.32",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Chi-square test of independence — Main result for accuracy.",
+      "stats_quote": "g vs. c | 0.99 | 0.32 | Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+      "stats_page": 6,
+      "effect_quote": "g vs. c | 0.99 | 0.32 | Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+      "effect_page": 6,
+      "estimate_id": "est_acc_graphic",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "g vs. c | 0.99 | 0.32",
+        6
+       ],
+       [
+        "Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+        6
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Accuracy of credibility assessment",
+      "measure_unit": "Percentage",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, col p −value, row g+a vs. c",
+      "outcome": "O_acc",
+      "estimate": "est_acc_g_a",
+      "estimand_id": "E_acc_g_a",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "T4",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 55.3,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 1.2e-06,
+      "p_reported": "1.20e−06",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Chi-square test of independence — Main result for accuracy.",
+      "stats_quote": "g+a vs. c | 23.57 | 1.20e−06 | Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+      "stats_page": 6,
+      "effect_quote": "g+a vs. c | 23.57 | 1.20e−06 | Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+      "effect_page": 6,
+      "estimate_id": "est_acc_g_a",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "g+a vs. c | 23.57 | 1.20e−06",
+        6
+       ],
+       [
+        "Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+        6
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Accuracy of credibility assessment",
+      "measure_unit": "Percentage",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 1, col p −value, row g+t vs. c",
+      "outcome": "O_acc",
+      "estimate": "est_acc_g_t",
+      "estimand_id": "E_acc_g_t",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 1"
+       }
+      },
+      "arm": "T5",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 49.6,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.0002,
+      "p_reported": "0.0002",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Chi-square test of independence — Main result for accuracy.",
+      "stats_quote": "g+t vs. c | 13.19 | 0.0002 | Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+      "stats_page": 6,
+      "effect_quote": "g+t vs. c | 13.19 | 0.0002 | Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+      "effect_page": 6,
+      "estimate_id": "est_acc_g_t",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "g+t vs. c | 13.19 | 0.0002",
+        6
+       ],
+       [
+        "Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+        6
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Perceived credibility",
+      "measure_unit": "Scale from 1 to 100",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "overall credible statements",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O_cred",
+      "estimate": "est_cred_text_oc",
+      "estimand_id": "E_cred_text_oc",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "a control condition in which users rate the credibility of a statement without AI-assisted support",
+      "stats_page": 2,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_cred_text_oc",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Perceived credibility",
+      "measure_unit": "Scale from 1 to 100",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "overall credible statements",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O_cred",
+      "estimate": "est_cred_text_oc",
+      "estimand_id": "E_cred_text_oc",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.55",
+      "effect_value": 0.55,
+      "effect_type": {
+       "value": "standardized_difference",
+       "proposed": null
+      },
+      "effect_units": "SDs",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "p < 0.0005",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "The results of the Kruskal-Wallis test for the overall credible statements group (separated by condition)...",
+      "_placement_page": 6,
+      "result_notes": "main: Mann-Whitney U post-hoc test — Reported in text as main post-hoc test result for overall credible statements.",
+      "stats_quote": "Post-hoc analysis with the Mann-Whitney U test revealed significant differences with the control group for: audio (p < 0.000001, Cohen’s d 0.68), text (p < 0.0005, Cohen’s d 0.55), graphic+audio (p < 0.0005, Cohen’s d 0.6), and graphic+text (p < 0.005, Cohen’s d 0.51).",
+      "stats_page": 7,
+      "effect_quote": "Post-hoc analysis with the Mann-Whitney U test revealed significant differences with the control group for: audio (p < 0.000001, Cohen’s d 0.68), text (p < 0.0005, Cohen’s d 0.55), graphic+audio (p < 0.0005, Cohen’s d 0.6), and graphic+text (p < 0.005, Cohen’s d 0.51).",
+      "effect_page": 7,
+      "estimate_id": "est_cred_text_oc",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Post-hoc analysis with the Mann-Whitney U test revealed significant differences with the control group for: audio (p < 0.000001, Cohen’s d 0.68), text (p < 0.0005, Cohen’s d 0.55), graphic+audio (p < 0.0005, Cohen’s d 0.6), and graphic+text (p < 0.005, Cohen’s d 0.51).",
+        7
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Perceived credibility",
+      "measure_unit": "Scale from 1 to 100",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "overall credible statements",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O_cred",
+      "estimate": "est_cred_audio_oc",
+      "estimand_id": "E_cred_audio_oc",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.68",
+      "effect_value": 0.68,
+      "effect_type": {
+       "value": "standardized_difference",
+       "proposed": null
+      },
+      "effect_units": "SDs",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "p < 0.000001",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "The results of the Kruskal-Wallis test for the overall credible statements group (separated by condition)...",
+      "_placement_page": 6,
+      "result_notes": "main: Mann-Whitney U post-hoc test — Reported in text as main post-hoc test result for overall credible statements.",
+      "stats_quote": "Post-hoc analysis with the Mann-Whitney U test revealed significant differences with the control group for: audio (p < 0.000001, Cohen’s d 0.68), text (p < 0.0005, Cohen’s d 0.55), graphic+audio (p < 0.0005, Cohen’s d 0.6), and graphic+text (p < 0.005, Cohen’s d 0.51).",
+      "stats_page": 7,
+      "effect_quote": "Post-hoc analysis with the Mann-Whitney U test revealed significant differences with the control group for: audio (p < 0.000001, Cohen’s d 0.68), text (p < 0.0005, Cohen’s d 0.55), graphic+audio (p < 0.0005, Cohen’s d 0.6), and graphic+text (p < 0.005, Cohen’s d 0.51).",
+      "effect_page": 7,
+      "estimate_id": "est_cred_audio_oc",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Post-hoc analysis with the Mann-Whitney U test revealed significant differences with the control group for: audio (p < 0.000001, Cohen’s d 0.68), text (p < 0.0005, Cohen’s d 0.55), graphic+audio (p < 0.0005, Cohen’s d 0.6), and graphic+text (p < 0.005, Cohen’s d 0.51).",
+        7
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Perceived credibility",
+      "measure_unit": "Scale from 1 to 100",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "overall credible statements",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O_cred",
+      "estimate": "est_cred_g_a_oc",
+      "estimand_id": "E_cred_g_a_oc",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T4",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.6",
+      "effect_value": 0.6,
+      "effect_type": {
+       "value": "standardized_difference",
+       "proposed": null
+      },
+      "effect_units": "SDs",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "p < 0.0005",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "The results of the Kruskal-Wallis test for the overall credible statements group (separated by condition)...",
+      "_placement_page": 6,
+      "result_notes": "main: Mann-Whitney U post-hoc test — Reported in text as main post-hoc test result for overall credible statements.",
+      "stats_quote": "Post-hoc analysis with the Mann-Whitney U test revealed significant differences with the control group for: audio (p < 0.000001, Cohen’s d 0.68), text (p < 0.0005, Cohen’s d 0.55), graphic+audio (p < 0.0005, Cohen’s d 0.6), and graphic+text (p < 0.005, Cohen’s d 0.51).",
+      "stats_page": 7,
+      "effect_quote": "Post-hoc analysis with the Mann-Whitney U test revealed significant differences with the control group for: audio (p < 0.000001, Cohen’s d 0.68), text (p < 0.0005, Cohen’s d 0.55), graphic+audio (p < 0.0005, Cohen’s d 0.6), and graphic+text (p < 0.005, Cohen’s d 0.51).",
+      "effect_page": 7,
+      "estimate_id": "est_cred_g_a_oc",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Post-hoc analysis with the Mann-Whitney U test revealed significant differences with the control group for: audio (p < 0.000001, Cohen’s d 0.68), text (p < 0.0005, Cohen’s d 0.55), graphic+audio (p < 0.0005, Cohen’s d 0.6), and graphic+text (p < 0.005, Cohen’s d 0.51).",
+        7
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Perceived credibility",
+      "measure_unit": "Scale from 1 to 100",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "overall credible statements",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O_cred",
+      "estimate": "est_cred_g_t_oc",
+      "estimand_id": "E_cred_g_t_oc",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T5",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.51",
+      "effect_value": 0.51,
+      "effect_type": {
+       "value": "standardized_difference",
+       "proposed": null
+      },
+      "effect_units": "SDs",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "p < 0.005",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "The results of the Kruskal-Wallis test for the overall credible statements group (separated by condition)...",
+      "_placement_page": 6,
+      "result_notes": "main: Mann-Whitney U post-hoc test — Reported in text as main post-hoc test result for overall credible statements.",
+      "stats_quote": "Post-hoc analysis with the Mann-Whitney U test revealed significant differences with the control group for: audio (p < 0.000001, Cohen’s d 0.68), text (p < 0.0005, Cohen’s d 0.55), graphic+audio (p < 0.0005, Cohen’s d 0.6), and graphic+text (p < 0.005, Cohen’s d 0.51).",
+      "stats_page": 7,
+      "effect_quote": "Post-hoc analysis with the Mann-Whitney U test revealed significant differences with the control group for: audio (p < 0.000001, Cohen’s d 0.68), text (p < 0.0005, Cohen’s d 0.55), graphic+audio (p < 0.0005, Cohen’s d 0.6), and graphic+text (p < 0.005, Cohen’s d 0.51).",
+      "effect_page": 7,
+      "estimate_id": "est_cred_g_t_oc",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Post-hoc analysis with the Mann-Whitney U test revealed significant differences with the control group for: audio (p < 0.000001, Cohen’s d 0.68), text (p < 0.0005, Cohen’s d 0.55), graphic+audio (p < 0.0005, Cohen’s d 0.6), and graphic+text (p < 0.005, Cohen’s d 0.51).",
+        7
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Perceived credibility",
+      "measure_unit": "Scale from 1 to 100",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "overall credible statements",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O_cred",
+      "estimate": "est_cred_audio_vs_graphic_oc",
+      "estimand_id": "E_cred_audio_vs_graphic_oc",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T3",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "The graphical explanation is generated by using the same credibility assessment parameters (shown in Section 3.1) of the statement to generate graphs with the ChartJS library.",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_cred_audio_vs_graphic_oc",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Perceived credibility",
+      "measure_unit": "Scale from 1 to 100",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "overall credible statements",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O_cred",
+      "estimate": "est_cred_audio_vs_graphic_oc",
+      "estimand_id": "E_cred_audio_vs_graphic_oc",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "T3",
+      "contrast_type": {
+       "value": "ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.39",
+      "effect_value": 0.39,
+      "effect_type": {
+       "value": "standardized_difference",
+       "proposed": null
+      },
+      "effect_units": "SDs",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "p < 0.05",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "The results of the Kruskal-Wallis test for the overall credible statements group (separated by condition)...",
+      "_placement_page": 6,
+      "result_notes": "main: Mann-Whitney U post-hoc test — Reported in text as main post-hoc result between audio and graphic.",
+      "stats_quote": "In addition, the audio explanations significantly outperformed the graphic explanations (p < 0.05, Cohen’s d 0.39).",
+      "stats_page": 7,
+      "effect_quote": "In addition, the audio explanations significantly outperformed the graphic explanations (p < 0.05, Cohen’s d 0.39).",
+      "effect_page": 7,
+      "estimate_id": "est_cred_audio_vs_graphic_oc",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "In addition, the audio explanations significantly outperformed the graphic explanations (p < 0.05, Cohen’s d 0.39).",
+        7
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Perceived credibility",
+      "measure_unit": "Scale from 1 to 100",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "overall not credible statements",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O_cred",
+      "estimate": "est_cred_g_t_onc",
+      "estimand_id": "E_cred_g_t_onc",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "a control condition in which users rate the credibility of a statement without AI-assisted support",
+      "stats_page": 2,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_cred_g_t_onc",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Perceived credibility",
+      "measure_unit": "Scale from 1 to 100",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "overall not credible statements",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O_cred",
+      "estimate": "est_cred_g_t_onc",
+      "estimand_id": "E_cred_g_t_onc",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T5",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.51",
+      "effect_value": 0.51,
+      "effect_type": {
+       "value": "standardized_difference",
+       "proposed": null
+      },
+      "effect_units": "SDs",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "p < 0.05",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "For the overall not credible statements...",
+      "_placement_page": 7,
+      "result_notes": "main: Mann-Whitney U post-hoc test — Reported in text as main post-hoc test result for overall not credible statements.",
+      "stats_quote": "For the overall not credible statements, only the graphic+text explanations significantly improved credibility assessments compared to the control group ( p < 0.05, Cohen’s d 0.51), a notable result is text explanations (p = 0.55, Cohen’s d 0.49).",
+      "stats_page": 7,
+      "effect_quote": "For the overall not credible statements, only the graphic+text explanations significantly improved credibility assessments compared to the control group ( p < 0.05, Cohen’s d 0.51), a notable result is text explanations (p = 0.55, Cohen’s d 0.49).",
+      "effect_page": 7,
+      "estimate_id": "est_cred_g_t_onc",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "For the overall not credible statements, only the graphic+text explanations significantly improved credibility assessments compared to the control group ( p < 0.05, Cohen’s d 0.51), a notable result is text explanations (p = 0.55, Cohen’s d 0.49).",
+        7
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Perceived credibility",
+      "measure_unit": "Scale from 1 to 100",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "overall not credible statements",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O_cred",
+      "estimate": "est_cred_text_onc",
+      "estimand_id": "E_cred_text_onc",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.49",
+      "effect_value": 0.49,
+      "effect_type": {
+       "value": "standardized_difference",
+       "proposed": null
+      },
+      "effect_units": "SDs",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "p = 0.55",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "For the overall not credible statements...",
+      "_placement_page": 7,
+      "result_notes": "main: Mann-Whitney U post-hoc test — Reported in text as main post-hoc test result for overall not credible statements.",
+      "stats_quote": "For the overall not credible statements, only the graphic+text explanations significantly improved credibility assessments compared to the control group ( p < 0.05, Cohen’s d 0.51), a notable result is text explanations (p = 0.55, Cohen’s d 0.49).",
+      "stats_page": 7,
+      "effect_quote": "For the overall not credible statements, only the graphic+text explanations significantly improved credibility assessments compared to the control group ( p < 0.05, Cohen’s d 0.51), a notable result is text explanations (p = 0.55, Cohen’s d 0.49).",
+      "effect_page": 7,
+      "estimate_id": "est_cred_text_onc",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "For the overall not credible statements, only the graphic+text explanations significantly improved credibility assessments compared to the control group ( p < 0.05, Cohen’s d 0.51), a notable result is text explanations (p = 0.55, Cohen’s d 0.49).",
+        7
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Perceived credibility",
+      "measure_unit": "Scale from 1 to 100",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "credible statements",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Significance, row text > control",
+      "outcome": "O_cred",
+      "estimate": "est_cred_text_c",
+      "estimand_id": "E_cred_text_c",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "a control condition in which users rate the credibility of a statement without AI-assisted support",
+      "stats_page": 2,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_cred_text_c",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Perceived credibility",
+      "measure_unit": "Scale from 1 to 100",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "credible statements",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Significance, row text > control",
+      "outcome": "O_cred",
+      "estimate": "est_cred_text_c",
+      "estimand_id": "E_cred_text_c",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.66",
+      "effect_value": 0.66,
+      "effect_type": {
+       "value": "standardized_difference",
+       "proposed": null
+      },
+      "effect_units": "SDs",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "p < 0.05",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Mann-Whitney U post-hoc test — Main result for credible statements subgroup.",
+      "stats_quote": "Credible | text > control | p < 0.05 | When performing post-hoc analysis with the Mann-Whitney U test, these findings were solidified with a significant difference shown between the control group and the text (p < 0.002, Cohen’s d 0.66), audio (p < 0.005, Cohen’s d 0.71), graphic+text (p < 0.05, Cohen’s d 0.62), and graphic+audio ( p < 0.01, Cohen’s d 0.67) groups.",
+      "stats_page": 6,
+      "effect_quote": "Credible | text > control | p < 0.05 | When performing post-hoc analysis with the Mann-Whitney U test, these findings were solidified with a significant difference shown between the control group and the text (p < 0.002, Cohen’s d 0.66), audio (p < 0.005, Cohen’s d 0.71), graphic+text (p < 0.05, Cohen’s d 0.62), and graphic+audio ( p < 0.01, Cohen’s d 0.67) groups.",
+      "effect_page": 6,
+      "estimate_id": "est_cred_text_c",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Credible | text > control | p < 0.05",
+        6
+       ],
+       [
+        "When performing post-hoc analysis with the Mann-Whitney U test, these findings were solidified with a significant difference shown between the control group and the text (p < 0.002, Cohen’s d 0.66), audio (p < 0.005, Cohen’s d 0.71), graphic+text (p < 0.05, Cohen’s d 0.62), and graphic+audio ( p < 0.01, Cohen’s d 0.67) groups.",
+        7
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Perceived credibility",
+      "measure_unit": "Scale from 1 to 100",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "credible statements",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Significance, row audio > control",
+      "outcome": "O_cred",
+      "estimate": "est_cred_audio_c",
+      "estimand_id": "E_cred_audio_c",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.71",
+      "effect_value": 0.71,
+      "effect_type": {
+       "value": "standardized_difference",
+       "proposed": null
+      },
+      "effect_units": "SDs",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "p < 0.005",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Mann-Whitney U post-hoc test — Main result for credible statements subgroup.",
+      "stats_quote": "audio > control | p < 0.005 | When performing post-hoc analysis with the Mann-Whitney U test, these findings were solidified with a significant difference shown between the control group and the text (p < 0.002, Cohen’s d 0.66), audio (p < 0.005, Cohen’s d 0.71), graphic+text (p < 0.05, Cohen’s d 0.62), and graphic+audio ( p < 0.01, Cohen’s d 0.67) groups.",
+      "stats_page": 6,
+      "effect_quote": "audio > control | p < 0.005 | When performing post-hoc analysis with the Mann-Whitney U test, these findings were solidified with a significant difference shown between the control group and the text (p < 0.002, Cohen’s d 0.66), audio (p < 0.005, Cohen’s d 0.71), graphic+text (p < 0.05, Cohen’s d 0.62), and graphic+audio ( p < 0.01, Cohen’s d 0.67) groups.",
+      "effect_page": 6,
+      "estimate_id": "est_cred_audio_c",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "audio > control | p < 0.005",
+        6
+       ],
+       [
+        "When performing post-hoc analysis with the Mann-Whitney U test, these findings were solidified with a significant difference shown between the control group and the text (p < 0.002, Cohen’s d 0.66), audio (p < 0.005, Cohen’s d 0.71), graphic+text (p < 0.05, Cohen’s d 0.62), and graphic+audio ( p < 0.01, Cohen’s d 0.67) groups.",
+        7
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Perceived credibility",
+      "measure_unit": "Scale from 1 to 100",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "credible statements",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Significance, row g+a > control",
+      "outcome": "O_cred",
+      "estimate": "est_cred_g_a_c",
+      "estimand_id": "E_cred_g_a_c",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T4",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.67",
+      "effect_value": 0.67,
+      "effect_type": {
+       "value": "standardized_difference",
+       "proposed": null
+      },
+      "effect_units": "SDs",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "p < 0.01",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Mann-Whitney U post-hoc test — Main result for credible statements subgroup.",
+      "stats_quote": "g+a > control | p < 0.01 | When performing post-hoc analysis with the Mann-Whitney U test, these findings were solidified with a significant difference shown between the control group and the text (p < 0.002, Cohen’s d 0.66), audio (p < 0.005, Cohen’s d 0.71), graphic+text (p < 0.05, Cohen’s d 0.62), and graphic+audio ( p < 0.01, Cohen’s d 0.67) groups.",
+      "stats_page": 6,
+      "effect_quote": "g+a > control | p < 0.01 | When performing post-hoc analysis with the Mann-Whitney U test, these findings were solidified with a significant difference shown between the control group and the text (p < 0.002, Cohen’s d 0.66), audio (p < 0.005, Cohen’s d 0.71), graphic+text (p < 0.05, Cohen’s d 0.62), and graphic+audio ( p < 0.01, Cohen’s d 0.67) groups.",
+      "effect_page": 6,
+      "estimate_id": "est_cred_g_a_c",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "g+a > control | p < 0.01",
+        6
+       ],
+       [
+        "When performing post-hoc analysis with the Mann-Whitney U test, these findings were solidified with a significant difference shown between the control group and the text (p < 0.002, Cohen’s d 0.66), audio (p < 0.005, Cohen’s d 0.71), graphic+text (p < 0.05, Cohen’s d 0.62), and graphic+audio ( p < 0.01, Cohen’s d 0.67) groups.",
+        7
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Perceived credibility",
+      "measure_unit": "Scale from 1 to 100",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "credible statements",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Significance, row g+t > control",
+      "outcome": "O_cred",
+      "estimate": "est_cred_g_t_c",
+      "estimand_id": "E_cred_g_t_c",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T5",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.62",
+      "effect_value": 0.62,
+      "effect_type": {
+       "value": "standardized_difference",
+       "proposed": null
+      },
+      "effect_units": "SDs",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "p < 0.05",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Mann-Whitney U post-hoc test — Main result for credible statements subgroup.",
+      "stats_quote": "g+t > control | p < 0.05 | When performing post-hoc analysis with the Mann-Whitney U test, these findings were solidified with a significant difference shown between the control group and the text (p < 0.002, Cohen’s d 0.66), audio (p < 0.005, Cohen’s d 0.71), graphic+text (p < 0.05, Cohen’s d 0.62), and graphic+audio ( p < 0.01, Cohen’s d 0.67) groups.",
+      "stats_page": 6,
+      "effect_quote": "g+t > control | p < 0.05 | When performing post-hoc analysis with the Mann-Whitney U test, these findings were solidified with a significant difference shown between the control group and the text (p < 0.002, Cohen’s d 0.66), audio (p < 0.005, Cohen’s d 0.71), graphic+text (p < 0.05, Cohen’s d 0.62), and graphic+audio ( p < 0.01, Cohen’s d 0.67) groups.",
+      "effect_page": 6,
+      "estimate_id": "est_cred_g_t_c",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "g+t > control | p < 0.05",
+        6
+       ],
+       [
+        "When performing post-hoc analysis with the Mann-Whitney U test, these findings were solidified with a significant difference shown between the control group and the text (p < 0.002, Cohen’s d 0.66), audio (p < 0.005, Cohen’s d 0.71), graphic+text (p < 0.05, Cohen’s d 0.62), and graphic+audio ( p < 0.01, Cohen’s d 0.67) groups.",
+        7
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Perceived credibility",
+      "measure_unit": "Scale from 1 to 100",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "somewhat credible statements",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Significance, row Somewhat credible",
+      "outcome": "O_cred",
+      "estimate": "est_cred_audio_sc",
+      "estimand_id": "E_cred_audio_sc",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "a control condition in which users rate the credibility of a statement without AI-assisted support",
+      "stats_page": 2,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_cred_audio_sc",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Perceived credibility",
+      "measure_unit": "Scale from 1 to 100",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "somewhat credible statements",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Significance, row Somewhat credible",
+      "outcome": "O_cred",
+      "estimate": "est_cred_audio_sc",
+      "estimand_id": "E_cred_audio_sc",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.66",
+      "effect_value": 0.66,
+      "effect_type": {
+       "value": "standardized_difference",
+       "proposed": null
+      },
+      "effect_units": "SDs",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "p < 0.001",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Mann-Whitney U post-hoc test — Main result for somewhat credible statements subgroup.",
+      "stats_quote": "Somewhat credible | audio > control | p < 0.001 | Post-hoc analysis with the Mann-Whitney U test revealed that only the audio explanations were significantly different from the control group (p < 0.005, Cohen’s d 0.66).",
+      "stats_page": 8,
+      "effect_quote": "Somewhat credible | audio > control | p < 0.001 | Post-hoc analysis with the Mann-Whitney U test revealed that only the audio explanations were significantly different from the control group (p < 0.005, Cohen’s d 0.66).",
+      "effect_page": 8,
+      "estimate_id": "est_cred_audio_sc",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Somewhat credible | audio > control | p < 0.001",
+        6
+       ],
+       [
+        "Post-hoc analysis with the Mann-Whitney U test revealed that only the audio explanations were significantly different from the control group (p < 0.005, Cohen’s d 0.66).",
+        8
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     }
+    ],
+    "_runs": {
+     "found": 3,
+     "of": 3,
+     "alt": {}
+    },
+    "task_label_d": "evaluating_classifying",
+    "entry_type": {
+     "value": "single_task",
+     "source": "task card",
+     "settled_by": "two runs"
+    },
+    "task_label_components": [],
+    "task_label_runs": {
+     "found": 2,
+     "of": 2,
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 1.0
+    }
+   }
+  ],
+  "_runs": {
+   "found": 2,
+   "of": 2,
+   "alt": {
+    "incentivized": [
+     [
+      "no",
+      1
+     ]
+    ],
+    "focus_topic": [
+     [
+      "productivity",
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "quotes": [
+  {
+   "path": "study.scale",
+   "quote": "users rate the credibility of a statement",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.research_design",
+   "quote": "we designed and deployed a between-subjects user study ( N = 375) with six conditions",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.identification_strategy",
+   "quote": "Participants were assigned an explanation modality at random",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "study.experimental_design",
+   "quote": "we designed and deployed a between-subjects user study ( N = 375) with six conditions",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.unit_of_analysis",
+   "quote": "users rate the credibility of a statement",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.data_source",
+   "quote": "we designed and deployed a between-subjects user study ( N = 375) with six conditions",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.sample_size",
+   "quote": "In total, 418 people participated in our study, and 375 were approved",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic",
+   "quote": "we investigate the influence of explanation modality on AI-assisted decision-making.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_dimension",
+   "quote": "we investigate the influence of explanation modality on AI-assisted decision-making.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_label",
+   "quote": "users rate the credibility of a statement",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].soc_major_group",
+   "quote": "users rate the credibility of a statement",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_structure",
+   "quote": "accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_embodiment",
+   "quote": "users rate the credibility of a statement",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].knowledge_education",
+   "quote": "we curated 40 statements (i.e., claims)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].goal_path_specification",
+   "quote": "rate the credibility of the statement by setting a slider (with steps of 1) to a value between 1 (not credible) and 100 (credible).",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].interdependence",
+   "quote": "A single statement was presented at a time",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].resources_context",
+   "quote": "rate the credibility of a statement with AI-assisted support",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].control_type",
+   "quote": "a control condition in which users rate the credibility of a statement without AI-assisted support",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population_type",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_expertise",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_representativeness",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].countries",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].n_arm",
+   "quote": "c: control ( N = 80).",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].arm_description",
+   "quote": "a control condition in which users rate the credibility of a statement without AI-assisted support",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_role",
+   "quote": "a control condition in which users rate the credibility of a statement without AI-assisted support",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].control_type",
+   "quote": "The text explanation is based on the template shown in Section 3.1.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population_type",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_expertise",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_representativeness",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].countries",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].n_arm",
+   "quote": "t: text (N = 62)",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].arm_description",
+   "quote": "The text explanation is based on the template shown in Section 3.1.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_model",
+   "quote": "CredEye [51] and DeClarE [52] credibility assessment systems",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_role",
+   "quote": "users were assisted by a credibility assessment system that included explanations in different modalities.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_use_required",
+   "quote": "users in this condition received",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].is_agentic",
+   "quote": "users were assisted by a credibility assessment system that included explanations in different modalities.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_measure",
+   "quote": "Participants were assigned an explanation modality at random",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].control_type",
+   "quote": "The audio explanation is generated by first generating the text explanation for that statement the exact same way as for the text explanation described above, and then using the Mozilla TTS tool",
+   "page": 4,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population_type",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_expertise",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_representativeness",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].countries",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].n_arm",
+   "quote": "a: audio (N = 58)",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].arm_description",
+   "quote": "The audio explanation is generated by first generating the text explanation for that statement the exact same way as for the text explanation described above, and then using the Mozilla TTS tool",
+   "page": 4,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_model",
+   "quote": "CredEye [51] and DeClarE [52] credibility assessment systems",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_role",
+   "quote": "users were assisted by a credibility assessment system that included explanations in different modalities.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_use_required",
+   "quote": "users in this condition received",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].is_agentic",
+   "quote": "users were assisted by a credibility assessment system that included explanations in different modalities.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_measure",
+   "quote": "Participants were assigned an explanation modality at random",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].control_type",
+   "quote": "The graphical explanation is generated by using the same credibility assessment parameters (shown in Section 3.1) of the statement to generate graphs with the ChartJS library.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_population",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_population_type",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_expertise",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_representativeness",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].countries",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].n_arm",
+   "quote": "g: graphic (N = 57)",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].arm_description",
+   "quote": "The graphical explanation is generated by using the same credibility assessment parameters (shown in Section 3.1) of the statement to generate graphs with the ChartJS library.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].ai_model",
+   "quote": "CredEye [51] and DeClarE [52] credibility assessment systems",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].ai_role",
+   "quote": "users were assisted by a credibility assessment system that included explanations in different modalities.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].ai_use_required",
+   "quote": "shown to the participants in this condition",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].is_agentic",
+   "quote": "users were assisted by a credibility assessment system that included explanations in different modalities.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].ai_measure",
+   "quote": "Participants were assigned an explanation modality at random",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].control_type",
+   "quote": "The graphical+audio condition consists of the exact contents of the audio and graphic explanations and was created by combining the audio and graphic components described above.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].sample_population",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].sample_population_type",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].sample_expertise",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].sample_representativeness",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].countries",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].n_arm",
+   "quote": "g+a: graphic+audio (N = 57)",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].arm_description",
+   "quote": "The graphical+audio condition consists of the exact contents of the audio and graphic explanations and was created by combining the audio and graphic components described above.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].ai_model",
+   "quote": "CredEye [51] and DeClarE [52] credibility assessment systems",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].ai_role",
+   "quote": "users were assisted by a credibility assessment system that included explanations in different modalities.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].ai_use_required",
+   "quote": "users were assisted by a credibility assessment system that included explanations in different modalities.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].is_agentic",
+   "quote": "users were assisted by a credibility assessment system that included explanations in different modalities.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].ai_measure",
+   "quote": "Participants were assigned an explanation modality at random",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].control_type",
+   "quote": "The text+graphical condition consists of the exact contents of the text and graphic explanations and was created by combining the text and graphic components described above.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].sample_population",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].sample_population_type",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].sample_expertise",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].sample_representativeness",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].countries",
+   "quote": "participants on the Prolific platform",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].n_arm",
+   "quote": "g+t: graphic+text ( N = 61)",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].arm_description",
+   "quote": "The text+graphical condition consists of the exact contents of the text and graphic explanations and was created by combining the text and graphic components described above.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].ai_model",
+   "quote": "CredEye [51] and DeClarE [52] credibility assessment systems",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].ai_role",
+   "quote": "users were assisted by a credibility assessment system that included explanations in different modalities.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].ai_use_required",
+   "quote": "users were assisted by a credibility assessment system that included explanations in different modalities.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].is_agentic",
+   "quote": "users were assisted by a credibility assessment system that included explanations in different modalities.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].ai_measure",
+   "quote": "Participants were assigned an explanation modality at random",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[0].stats",
+   "quote": "Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[1].stats",
+   "quote": "t vs. c | 9.49 | 0.002 | Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[1].effect",
+   "quote": "t vs. c | 9.49 | 0.002 | Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[2].stats",
+   "quote": "a vs. c | 24.57 | 7.15e−07 | Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[2].effect",
+   "quote": "a vs. c | 24.57 | 7.15e−07 | Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[3].stats",
+   "quote": "g vs. c | 0.99 | 0.32 | Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[3].effect",
+   "quote": "g vs. c | 0.99 | 0.32 | Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[4].stats",
+   "quote": "g+a vs. c | 23.57 | 1.20e−06 | Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[4].effect",
+   "quote": "g+a vs. c | 23.57 | 1.20e−06 | Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[5].stats",
+   "quote": "g+t vs. c | 13.19 | 0.0002 | Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[5].effect",
+   "quote": "g+t vs. c | 13.19 | 0.0002 | Looking at the accuracy of decisions made by users on assessing the statement credibility, the percentages of correctly labeled statements for each modality were found to be: text 47.2%; audio 55.6%; graphic 38.6%; graphic+text 49.6%; graphic+audio 55.3%; control 34.1%.",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[6].stats",
+   "quote": "a control condition in which users rate the credibility of a statement without AI-assisted support",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[7].stats",
+   "quote": "Post-hoc analysis with the Mann-Whitney U test revealed significant differences with the control group for: audio (p < 0.000001, Cohen’s d 0.68), text (p < 0.0005, Cohen’s d 0.55), graphic+audio (p < 0.0005, Cohen’s d 0.6), and graphic+text (p < 0.005, Cohen’s d 0.51).",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[7].effect",
+   "quote": "Post-hoc analysis with the Mann-Whitney U test revealed significant differences with the control group for: audio (p < 0.000001, Cohen’s d 0.68), text (p < 0.0005, Cohen’s d 0.55), graphic+audio (p < 0.0005, Cohen’s d 0.6), and graphic+text (p < 0.005, Cohen’s d 0.51).",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[8].stats",
+   "quote": "Post-hoc analysis with the Mann-Whitney U test revealed significant differences with the control group for: audio (p < 0.000001, Cohen’s d 0.68), text (p < 0.0005, Cohen’s d 0.55), graphic+audio (p < 0.0005, Cohen’s d 0.6), and graphic+text (p < 0.005, Cohen’s d 0.51).",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[8].effect",
+   "quote": "Post-hoc analysis with the Mann-Whitney U test revealed significant differences with the control group for: audio (p < 0.000001, Cohen’s d 0.68), text (p < 0.0005, Cohen’s d 0.55), graphic+audio (p < 0.0005, Cohen’s d 0.6), and graphic+text (p < 0.005, Cohen’s d 0.51).",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[9].stats",
+   "quote": "Post-hoc analysis with the Mann-Whitney U test revealed significant differences with the control group for: audio (p < 0.000001, Cohen’s d 0.68), text (p < 0.0005, Cohen’s d 0.55), graphic+audio (p < 0.0005, Cohen’s d 0.6), and graphic+text (p < 0.005, Cohen’s d 0.51).",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[9].effect",
+   "quote": "Post-hoc analysis with the Mann-Whitney U test revealed significant differences with the control group for: audio (p < 0.000001, Cohen’s d 0.68), text (p < 0.0005, Cohen’s d 0.55), graphic+audio (p < 0.0005, Cohen’s d 0.6), and graphic+text (p < 0.005, Cohen’s d 0.51).",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[10].stats",
+   "quote": "Post-hoc analysis with the Mann-Whitney U test revealed significant differences with the control group for: audio (p < 0.000001, Cohen’s d 0.68), text (p < 0.0005, Cohen’s d 0.55), graphic+audio (p < 0.0005, Cohen’s d 0.6), and graphic+text (p < 0.005, Cohen’s d 0.51).",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[10].effect",
+   "quote": "Post-hoc analysis with the Mann-Whitney U test revealed significant differences with the control group for: audio (p < 0.000001, Cohen’s d 0.68), text (p < 0.0005, Cohen’s d 0.55), graphic+audio (p < 0.0005, Cohen’s d 0.6), and graphic+text (p < 0.005, Cohen’s d 0.51).",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[11].stats",
+   "quote": "The graphical explanation is generated by using the same credibility assessment parameters (shown in Section 3.1) of the statement to generate graphs with the ChartJS library.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[12].stats",
+   "quote": "In addition, the audio explanations significantly outperformed the graphic explanations (p < 0.05, Cohen’s d 0.39).",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[12].effect",
+   "quote": "In addition, the audio explanations significantly outperformed the graphic explanations (p < 0.05, Cohen’s d 0.39).",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[13].stats",
+   "quote": "a control condition in which users rate the credibility of a statement without AI-assisted support",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[14].stats",
+   "quote": "For the overall not credible statements, only the graphic+text explanations significantly improved credibility assessments compared to the control group ( p < 0.05, Cohen’s d 0.51), a notable result is text explanations (p = 0.55, Cohen’s d 0.49).",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[14].effect",
+   "quote": "For the overall not credible statements, only the graphic+text explanations significantly improved credibility assessments compared to the control group ( p < 0.05, Cohen’s d 0.51), a notable result is text explanations (p = 0.55, Cohen’s d 0.49).",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[15].stats",
+   "quote": "For the overall not credible statements, only the graphic+text explanations significantly improved credibility assessments compared to the control group ( p < 0.05, Cohen’s d 0.51), a notable result is text explanations (p = 0.55, Cohen’s d 0.49).",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[15].effect",
+   "quote": "For the overall not credible statements, only the graphic+text explanations significantly improved credibility assessments compared to the control group ( p < 0.05, Cohen’s d 0.51), a notable result is text explanations (p = 0.55, Cohen’s d 0.49).",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[16].stats",
+   "quote": "a control condition in which users rate the credibility of a statement without AI-assisted support",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[17].stats",
+   "quote": "Credible | text > control | p < 0.05 | When performing post-hoc analysis with the Mann-Whitney U test, these findings were solidified with a significant difference shown between the control group and the text (p < 0.002, Cohen’s d 0.66), audio (p < 0.005, Cohen’s d 0.71), graphic+text (p < 0.05, Cohen’s d 0.62), and graphic+audio ( p < 0.01, Cohen’s d 0.67) groups.",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[17].effect",
+   "quote": "Credible | text > control | p < 0.05 | When performing post-hoc analysis with the Mann-Whitney U test, these findings were solidified with a significant difference shown between the control group and the text (p < 0.002, Cohen’s d 0.66), audio (p < 0.005, Cohen’s d 0.71), graphic+text (p < 0.05, Cohen’s d 0.62), and graphic+audio ( p < 0.01, Cohen’s d 0.67) groups.",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[18].stats",
+   "quote": "audio > control | p < 0.005 | When performing post-hoc analysis with the Mann-Whitney U test, these findings were solidified with a significant difference shown between the control group and the text (p < 0.002, Cohen’s d 0.66), audio (p < 0.005, Cohen’s d 0.71), graphic+text (p < 0.05, Cohen’s d 0.62), and graphic+audio ( p < 0.01, Cohen’s d 0.67) groups.",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[18].effect",
+   "quote": "audio > control | p < 0.005 | When performing post-hoc analysis with the Mann-Whitney U test, these findings were solidified with a significant difference shown between the control group and the text (p < 0.002, Cohen’s d 0.66), audio (p < 0.005, Cohen’s d 0.71), graphic+text (p < 0.05, Cohen’s d 0.62), and graphic+audio ( p < 0.01, Cohen’s d 0.67) groups.",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[19].stats",
+   "quote": "g+a > control | p < 0.01 | When performing post-hoc analysis with the Mann-Whitney U test, these findings were solidified with a significant difference shown between the control group and the text (p < 0.002, Cohen’s d 0.66), audio (p < 0.005, Cohen’s d 0.71), graphic+text (p < 0.05, Cohen’s d 0.62), and graphic+audio ( p < 0.01, Cohen’s d 0.67) groups.",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[19].effect",
+   "quote": "g+a > control | p < 0.01 | When performing post-hoc analysis with the Mann-Whitney U test, these findings were solidified with a significant difference shown between the control group and the text (p < 0.002, Cohen’s d 0.66), audio (p < 0.005, Cohen’s d 0.71), graphic+text (p < 0.05, Cohen’s d 0.62), and graphic+audio ( p < 0.01, Cohen’s d 0.67) groups.",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[20].stats",
+   "quote": "g+t > control | p < 0.05 | When performing post-hoc analysis with the Mann-Whitney U test, these findings were solidified with a significant difference shown between the control group and the text (p < 0.002, Cohen’s d 0.66), audio (p < 0.005, Cohen’s d 0.71), graphic+text (p < 0.05, Cohen’s d 0.62), and graphic+audio ( p < 0.01, Cohen’s d 0.67) groups.",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[20].effect",
+   "quote": "g+t > control | p < 0.05 | When performing post-hoc analysis with the Mann-Whitney U test, these findings were solidified with a significant difference shown between the control group and the text (p < 0.002, Cohen’s d 0.66), audio (p < 0.005, Cohen’s d 0.71), graphic+text (p < 0.05, Cohen’s d 0.62), and graphic+audio ( p < 0.01, Cohen’s d 0.67) groups.",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[21].stats",
+   "quote": "a control condition in which users rate the credibility of a statement without AI-assisted support",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[22].stats",
+   "quote": "Somewhat credible | audio > control | p < 0.001 | Post-hoc analysis with the Mann-Whitney U test revealed that only the audio explanations were significantly different from the control group (p < 0.005, Cohen’s d 0.66).",
+   "page": 8,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[22].effect",
+   "quote": "Somewhat credible | audio > control | p < 0.001 | Post-hoc analysis with the Mann-Whitney U test revealed that only the audio explanations were significantly different from the control group (p < 0.005, Cohen’s d 0.66).",
+   "page": 8,
+   "check": "fragments"
+  }
+ ],
+ "issues": [
+  {
+   "path": "tasks[0].results[4].effect:p_value",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "p_value = 1.2e-06 does not appear in its quote"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_acc_text]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 34.1 is not in the cited row “t vs. c” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_acc_text]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 47.2 is not in the cited row “t vs. c” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_acc_audio]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 34.1 is not in the cited row “a vs. c” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_acc_audio]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 55.6 is not in the cited row “a vs. c” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_acc_graphic]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 34.1 is not in the cited row “g vs. c” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_acc_graphic]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 38.6 is not in the cited row “g vs. c” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_acc_g_a]",
+   "code": "number_not_in_source_row",
+   "message": "p_value = 1.2e-06 is not in the cited row “g+a vs. c” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_acc_g_a]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 34.1 is not in the cited row “g+a vs. c” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_acc_g_a]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 55.3 is not in the cited row “g+a vs. c” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_acc_g_t]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 34.1 is not in the cited row “g+t vs. c” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_acc_g_t]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 49.6 is not in the cited row “g+t vs. c” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_cred_text_c]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': 'Significance', 'row': 'text > control', 'page': 6}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_cred_audio_c]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': 'Significance', 'row': 'audio > control', 'page': 6}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_cred_g_a_c]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': 'Significance', 'row': 'g+a > control', 'page': 6}"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_cred_g_t_c]",
+   "code": "source_row_unresolved",
+   "message": "source row unresolved: {'exhibit': 'Table 2', 'panel': None, 'column': 'Significance', 'row': 'g+t > control', 'page': 6}"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_cred_audio_sc]",
+   "code": "source_cell_mismatch",
+   "message": "effect 0.66 is not printed in the cited cell “p < 0.001” (Table 2, row “Somewhat credible”, column “Significance”)"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 1].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “˜χ2 Statistic” of Table 1 is never cited although the panel is in use"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_cred_text_c]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_cred_audio_c]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_cred_g_a_c]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_cred_g_t_c]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_cred_audio_sc]",
+   "code": "placement_missing",
+   "message": "an estimate for a subgroup or a horizon with no words that place its cell there"
+  },
+  {
+   "severity": "info",
+   "path": "study.incentivized",
+   "code": "runs_settled",
+   "message": "'no' by 2 of 3 readings; also not_stated (1)"
+  },
+  {
+   "severity": "fail",
+   "path": "study.focus_topic",
+   "code": "runs_unsettled",
+   "message": "3 readings, no majority: substitute_complement (1), productivity (1), other (1)"
+  }
+ ],
+ "stability": {
+  "run": "r2",
+  "tasks_primary": 1,
+  "tasks_run": 1,
+  "tasks_matched": 1,
+  "arms_primary": 6,
+  "arms_matched": 6,
+  "outcomes_primary": 6,
+  "outcomes_matched": 6,
+  "estimands_both": 61,
+  "estimands_only_primary": 0,
+  "estimands_only_run": 0,
+  "estimates_primary": 17,
+  "estimates_stable": 17,
+  "estimates_differ": 0,
+  "estimates_missing": 0,
+  "estimates_extra_in_run": 0,
+  "estimates_other_estimand": 0,
+  "share_unstable_estimates": 0.0,
+  "estimands_model_paired": 0,
+  "estimands_run_only_missed": 0,
+  "design_agreement": {
+   "study": [
+    12,
+    14
+   ],
+   "tasks": [
+    4,
+    4
+   ],
+   "arms": [
+    43,
+    48
+   ]
+  },
+  "design_majority": {
+   "runs": [
+    "r2",
+    "r3"
+   ],
+   "agree": 64,
+   "settled": 1,
+   "unsettled": 1
+  }
+ }
+}

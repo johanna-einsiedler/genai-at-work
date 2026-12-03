@@ -1,0 +1,2965 @@
+{
+ "record_id": "nd6d2baae689",
+ "title": "Human Thinking under Plural LLM Assistance: Mathematical Problem Solving and Open-Ended Writing",
+ "at": "2026-12-03 16:11",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 27611,
+  "output_tokens": 1951,
+  "thinking_tokens": 10959
+ },
+ "cost": 0.210142,
+ "tasks": [
+  {
+   "quote": "In the first, participants solve mathematical problems with no AI, an expert assistant, peer-like agents that surface common errors, or both an expert and a peer-like assistant.",
+   "page": 1,
+   "task_id": "T1",
+   "name": "Experiment-1: Math Problem-Solving",
+   "description": "Participants solved two SAT-level math problems (one per topic) in a 5-minute lesson phase, interacting via text chat with AI peer agents, an AI tutor, both, or no AI. Afterward, they completed an unassisted test phase on two isomorphic problems (not listed as an outcome here), followed by a post-study survey.",
+   "sample": "315 Prolific crowdworkers",
+   "check": "page"
+  },
+  {
+   "quote": "In the second experiment, participants write open-ended essays with no AI, a single generalist assistant, or a pair of role-specialized assistants.",
+   "page": 1,
+   "task_id": "T2",
+   "name": "Experiment-2: Co-Writing",
+   "description": "Participants wrote two short open-ended essays (one argumentative, one creative) with a 5-minute limit each, with or without AI assistance. A post-study survey measured perceptions.",
+   "sample": "247 Prolific crowdworkers",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Control: No chat interface or feedback.",
+   "page": 3,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control (Experiment-1)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No chat interface or feedback during the lesson phase.",
+   "sample": "Prolific crowdworkers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Peers Only: A chat window opened with Alice and Charlie.",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Peers Only",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Interacted with two AI peer agents, Alice (arithmetic errors) and Charlie (conceptual errors).",
+   "sample": "Prolific crowdworkers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Tutor Only: A chat window opened with Bob, who provided feedback on the participant’s answer and guided them through the problem with follow-up questions.",
+   "page": 3,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Tutor Only",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Interacted with Bob, a supportive math tutor agent providing feedback and follow-up questions.",
+   "sample": "Prolific crowdworkers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Tutor + Peers: A chat window opened with all three agents.",
+   "page": 3,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Tutor + Peers",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Interacted with all three agents (tutor Bob and peers Alice and Charlie).",
+   "sample": "Prolific crowdworkers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "participants write essays with no AI assistance",
+   "page": 5,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Control (Experiment-2)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Wrote essays with no AI assistance.",
+   "sample": "Prolific crowdworkers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "In the Single condition, participants have access to a single AI writing assistant, randomly assigned to either Claude (Opus 4.6) or ChatGPT (GPT-5.2).",
+   "page": 5,
+   "arm_id": "T4",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Single",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to a single AI writing assistant (either Claude or ChatGPT) providing concise feedback.",
+   "sample": "Prolific crowdworkers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "In the Duo condition, participants have access to both Claude and ChatGPT simultaneously, each assigned a complementary role specialization.",
+   "page": 5,
+   "arm_id": "T5",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Duo",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to both Claude and ChatGPT simultaneously, with complementary role specializations.",
+   "sample": "Prolific crowdworkers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Panels show (left to right) perceived difficulty (1=very easy to 4=very difficult)",
+   "page": 6,
+   "outcome_id": "out1_diff",
+   "measure": "Perceived difficulty",
+   "unit": "1-4 scale",
+   "direction": "down",
+   "how_measured": "Participants rated perceived difficulty of the task on a scale from 1 (very easy) to 4 (very difficult).",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "percent who reported learning something (a little or a lot)",
+   "page": 6,
+   "outcome_id": "out1_learn",
+   "measure": "Reported learning",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "The percent of participants who reported learning something (a little or a lot).",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "percent who believed they answered at least one test question correctly",
+   "page": 6,
+   "outcome_id": "out1_conf",
+   "measure": "Confidence in answering correctly",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "The percent of participants who believed they answered at least one test question correctly.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "percent who reported feeling confused (slightly, moderately, or very)",
+   "page": 6,
+   "outcome_id": "out1_confuse",
+   "measure": "Reported confusion",
+   "unit": "percent",
+   "direction": "down",
+   "how_measured": "The percent of participants who reported feeling confused (slightly, moderately, or very).",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "In conditions where agents were present, participants rated each agent on competence, warmth, helpfulness, and trustworthiness",
+   "page": 5,
+   "outcome_id": "out1_ag_comp",
+   "measure": "Perceived agent competence",
+   "unit": "1-5 Likert",
+   "direction": "up",
+   "how_measured": "Participants rated the agents they interacted with on competence using a 1-5 Likert scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Participants rated agents they interacted with on Competence, Warmth, Helpfulness, and Trustworthiness (1–5 Likert).",
+   "page": 6,
+   "outcome_id": "out1_ag_warm",
+   "measure": "Perceived agent warmth",
+   "unit": "1-5 Likert",
+   "direction": "up",
+   "how_measured": "Participants rated the agents they interacted with on warmth using a 1-5 Likert scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Agent ratings were broadly stable across the Peers-only and Tutor + Peers conditions",
+   "page": 5,
+   "outcome_id": "out1_ag_help",
+   "measure": "Perceived agent helpfulness",
+   "unit": "1-5 Likert",
+   "direction": "up",
+   "how_measured": "Participants rated the agents they interacted with on helpfulness using a 1-5 Likert scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "participants rated each agent on competence, warmth, helpfulness, and trustworthiness (Figure 5).",
+   "page": 5,
+   "outcome_id": "out1_ag_trust",
+   "measure": "Perceived agent trustworthiness",
+   "unit": "1-5 Likert",
+   "direction": "up",
+   "how_measured": "Participants rated the agents they interacted with on trustworthiness using a 1-5 Likert scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "computed as the average of their rubric scores for the creative and argumentative essays (1–5 scale).",
+   "page": 8,
+   "outcome_id": "out2_qual",
+   "measure": "Combined essay quality",
+   "unit": "1-5 scale",
+   "direction": "up",
+   "how_measured": "Average of rubric scores for creative and argumentative essays, annotated by an LLM.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we embed each key point using a sentence transformer (SBERT) and compute the mean pairwise cosine similarity among all key points",
+   "page": 7,
+   "outcome_id": "out2_homog",
+   "measure": "Idea-level homogenization",
+   "unit": "cosine similarity",
+   "direction": "down",
+   "how_measured": "Mean pairwise cosine similarity of extracted key points across essays within each condition.",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page",
+   "finding_type_model": "output_diversity"
+  },
+  {
+   "quote": "Panels show (left to right) independent writing confidence (1–4 scale)",
+   "page": 9,
+   "outcome_id": "out2_conf",
+   "measure": "Independent writing confidence",
+   "unit": "1-4 scale",
+   "direction": "up",
+   "how_measured": "Self-reported writing self-efficacy, meaning confidence in producing high-quality writing independently.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the percent who found the support helpful",
+   "page": 9,
+   "outcome_id": "out2_help",
+   "measure": "Perceived helpfulness of support",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "The percent of participants who found the writing support helpful.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the percent who agreed the support prompted ideas they would not have generated otherwise",
+   "page": 9,
+   "outcome_id": "out2_ideas",
+   "measure": "Prompted new ideas",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "The percent of participants who agreed the support prompted ideas they would not have generated otherwise.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the percent who felt overwhelmed or confused during writing.",
+   "page": 9,
+   "outcome_id": "out2_overwhelm",
+   "measure": "Overwhelmed or confused",
+   "unit": "percent",
+   "direction": "down",
+   "how_measured": "The percent of participants who felt overwhelmed or confused during writing.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Participants rated the agent(s) on competence, warmth, helpfulness, and trustworthiness (1–5 Likert; points show means and error bars show ±SEM).",
+   "page": 9,
+   "outcome_id": "out2_ag_comp",
+   "measure": "Perceived agent competence (Exp 2)",
+   "unit": "1-5 Likert",
+   "direction": "up",
+   "how_measured": "Participants rated the writing support agent(s) on competence.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "One exception is warmth in the Duo condition, where participants reported a modest divergence between agents",
+   "page": 8,
+   "outcome_id": "out2_ag_warm",
+   "measure": "Perceived agent warmth (Exp 2)",
+   "unit": "1-5 Likert",
+   "direction": "up",
+   "how_measured": "Participants rated the writing support agent(s) on warmth.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "otherwise, perceived competence, helpfulness, and trustworthiness track closely across models",
+   "page": 8,
+   "outcome_id": "out2_ag_help",
+   "measure": "Perceived agent helpfulness (Exp 2)",
+   "unit": "1-5 Likert",
+   "direction": "up",
+   "how_measured": "Participants rated the writing support agent(s) on helpfulness.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "perceived support quality may have been driven primarily by the task demands and interaction structure (Single vs. Duo)",
+   "page": 8,
+   "outcome_id": "out2_ag_trust",
+   "measure": "Perceived agent trustworthiness (Exp 2)",
+   "unit": "1-5 Likert",
+   "direction": "up",
+   "how_measured": "Participants rated the writing support agent(s) on trustworthiness.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "participants in the Peers-only condition rated the test as less difficult than those in the Tutor or Control conditions",
+   "page": 5,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out1_diff",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Peers Only versus Control (Experiment-1) on Perceived difficulty",
+   "check": "page"
+  },
+  {
+   "quote": "Panels show (left to right) perceived difficulty (1=very easy to 4=very difficult)",
+   "page": 6,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1_diff",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Tutor Only versus Control (Experiment-1) on Perceived difficulty",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 4: Post-study perceptions in Experiment-1.",
+   "page": 6,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out1_diff",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Tutor + Peers versus Control (Experiment-1) on Perceived difficulty",
+   "check": "page"
+  },
+  {
+   "quote": "participants in the Peers-only condition rated the test as less difficult than those in the Tutor or Control conditions",
+   "page": 5,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "out1_diff",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Peers Only versus Tutor Only on Perceived difficulty",
+   "check": "page"
+  },
+  {
+   "quote": "though even the Peers-only condition (∼70%) substantially exceeded Control (∼43%).",
+   "page": 5,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out1_learn",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Peers Only versus Control (Experiment-1) on Reported learning",
+   "check": "page"
+  },
+  {
+   "quote": "Conditions with a tutor produced the highest rates of participants reporting they learned something",
+   "page": 5,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1_learn",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Tutor Only versus Control (Experiment-1) on Reported learning",
+   "check": "page"
+  },
+  {
+   "quote": "Conditions with a tutor produced the highest rates of participants reporting they learned something (∼83% for Tutor, ∼79% for Tutor + Peers)",
+   "page": 5,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out1_learn",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Tutor + Peers versus Control (Experiment-1) on Reported learning",
+   "check": "page"
+  },
+  {
+   "quote": "Conditions involving agents generally produced higher confidence that participants answered correctly",
+   "page": 5,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out1_conf",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Peers Only versus Control (Experiment-1) on Confidence in answering correctly",
+   "check": "page"
+  },
+  {
+   "quote": "Conditions involving agents generally produced higher confidence that participants answered correctly",
+   "page": 5,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1_conf",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Tutor Only versus Control (Experiment-1) on Confidence in answering correctly",
+   "check": "page"
+  },
+  {
+   "quote": "Conditions involving agents generally produced higher confidence that participants answered correctly",
+   "page": 5,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out1_conf",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Tutor + Peers versus Control (Experiment-1) on Confidence in answering correctly",
+   "check": "page"
+  },
+  {
+   "quote": "and also higher reported confusion.",
+   "page": 5,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out1_confuse",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Peers Only versus Control (Experiment-1) on Reported confusion",
+   "check": "page"
+  },
+  {
+   "quote": "and also higher reported confusion.",
+   "page": 5,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "out1_confuse",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Tutor Only versus Control (Experiment-1) on Reported confusion",
+   "check": "page"
+  },
+  {
+   "quote": "and also higher reported confusion.",
+   "page": 5,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "out1_confuse",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Tutor + Peers versus Control (Experiment-1) on Reported confusion",
+   "check": "page"
+  },
+  {
+   "quote": "Agent ratings were broadly stable across the Peers-only and Tutor + Peers conditions",
+   "page": 5,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "T1",
+   "outcome_id": "out1_ag_comp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Tutor + Peers versus Peers Only on Perceived agent competence",
+   "check": "page"
+  },
+  {
+   "quote": "Agent ratings were broadly stable across the Peers-only and Tutor + Peers conditions",
+   "page": 5,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "T1",
+   "outcome_id": "out1_ag_warm",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Tutor + Peers versus Peers Only on Perceived agent warmth",
+   "check": "page"
+  },
+  {
+   "quote": "Agent ratings were broadly stable across the Peers-only and Tutor + Peers conditions",
+   "page": 5,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "T1",
+   "outcome_id": "out1_ag_help",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Tutor + Peers versus Peers Only on Perceived agent helpfulness",
+   "check": "page"
+  },
+  {
+   "quote": "Agent ratings were broadly stable across the Peers-only and Tutor + Peers conditions",
+   "page": 5,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "T1",
+   "outcome_id": "out1_ag_trust",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Experiment-1: Math Problem-Solving, Tutor + Peers versus Peers Only on Perceived agent trustworthiness",
+   "check": "page"
+  },
+  {
+   "quote": "Both LLM conditions improved essay quality over Control",
+   "page": 7,
+   "estimand_id": "E18",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "out2_qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Single versus Control (Experiment-2) on Combined essay quality",
+   "check": "page"
+  },
+  {
+   "quote": "with no significant difference between Single (either of GPT-5.2 or Claude Opus 4.6) and Duo",
+   "page": 7,
+   "estimand_id": "E19",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "out2_qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Control (Experiment-2) on Combined essay quality",
+   "check": "page"
+  },
+  {
+   "quote": "The Single and Duo conditions did not significantly differ (Single vs. Duo: Δ = 0.098, t(244) = 1.56, p = 0.363).",
+   "page": 8,
+   "estimand_id": "E20",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "out2_qual",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Single on Combined essay quality",
+   "check": "page"
+  },
+  {
+   "quote": "Writing with a single LLM produced significantly higher idea similarity than writing alone",
+   "page": 8,
+   "estimand_id": "E21",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "out2_homog",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Single versus Control (Experiment-2) on Idea-level homogenization",
+   "check": "page"
+  },
+  {
+   "quote": "The Duo condition, however, was virtually indistinguishable from Control (Duo: 0.737 vs. Control: 0.735; p = .950)",
+   "page": 8,
+   "estimand_id": "E22",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "out2_homog",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Control (Experiment-2) on Idea-level homogenization",
+   "check": "page"
+  },
+  {
+   "quote": "marginally less homogenized than Single (Duo vs. Single; p = .065).",
+   "page": 8,
+   "estimand_id": "E23",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "out2_homog",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Single on Idea-level homogenization",
+   "check": "page"
+  },
+  {
+   "quote": "the Single condition reported the lowest confidence",
+   "page": 8,
+   "estimand_id": "E24",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "out2_conf",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Single versus Control (Experiment-2) on Independent writing confidence",
+   "check": "page"
+  },
+  {
+   "quote": "while the Duo condition reported higher confidence than Single (and closer to Control)",
+   "page": 8,
+   "estimand_id": "E25",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "out2_conf",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Control (Experiment-2) on Independent writing confidence",
+   "check": "page"
+  },
+  {
+   "quote": "the Duo condition reported higher confidence than Single (and closer to Control)",
+   "page": 8,
+   "estimand_id": "E26",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "out2_conf",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Single on Independent writing confidence",
+   "check": "page"
+  },
+  {
+   "quote": "Relative to Control, both LLM-supported conditions more often reported that the support was helpful",
+   "page": 8,
+   "estimand_id": "E27",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "out2_help",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Single versus Control (Experiment-2) on Perceived helpfulness of support",
+   "check": "page"
+  },
+  {
+   "quote": "Relative to Control, both LLM-supported conditions more often reported that the support was helpful",
+   "page": 8,
+   "estimand_id": "E28",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "out2_help",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Control (Experiment-2) on Perceived helpfulness of support",
+   "check": "page"
+  },
+  {
+   "quote": "Single agent was found to be more helpful than two agents together.",
+   "page": 8,
+   "estimand_id": "E29",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "T5",
+   "outcome_id": "out2_help",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Single versus Duo on Perceived helpfulness of support",
+   "check": "page"
+  },
+  {
+   "quote": "Relative to Control, both LLM-supported conditions more often reported that the support was helpful and that it surfaced ideas they would not have generated on their own.",
+   "page": 8,
+   "estimand_id": "E30",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "out2_ideas",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Single versus Control (Experiment-2) on Prompted new ideas",
+   "check": "page"
+  },
+  {
+   "quote": "the percent who agreed the support prompted ideas they would not have generated otherwise",
+   "page": 9,
+   "estimand_id": "E31",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "out2_ideas",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Control (Experiment-2) on Prompted new ideas",
+   "check": "page"
+  },
+  {
+   "quote": "These perceived benefits were accompanied by higher reports of feeling overwhelmed or confused during writing",
+   "page": 8,
+   "estimand_id": "E32",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "out2_overwhelm",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Single versus Control (Experiment-2) on Overwhelmed or confused",
+   "check": "page"
+  },
+  {
+   "quote": "the percent who felt overwhelmed or confused during writing.",
+   "page": 9,
+   "estimand_id": "E33",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "out2_overwhelm",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Control (Experiment-2) on Overwhelmed or confused",
+   "check": "page"
+  },
+  {
+   "quote": "most pronounced in the Duo condition, suggesting that adding a second agent can increase cognitive load",
+   "page": 8,
+   "estimand_id": "E34",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "out2_overwhelm",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Single on Overwhelmed or confused",
+   "check": "page"
+  },
+  {
+   "quote": "Ratings are broadly similar across agents within each condition, suggesting that perceived support quality was driven more by the task context and interaction structure",
+   "page": 9,
+   "estimand_id": "E35",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "out2_ag_comp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Single on Perceived agent competence (Exp 2)",
+   "check": "page"
+  },
+  {
+   "quote": "One exception is warmth in the Duo condition, where participants reported a modest divergence between agents",
+   "page": 8,
+   "estimand_id": "E36",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "out2_ag_warm",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Single on Perceived agent warmth (Exp 2)",
+   "check": "page"
+  },
+  {
+   "quote": "otherwise, perceived competence, helpfulness, and trustworthiness track closely across models",
+   "page": 8,
+   "estimand_id": "E37",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "out2_ag_help",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Single on Perceived agent helpfulness (Exp 2)",
+   "check": "page"
+  },
+  {
+   "quote": "perceived support quality may have been driven primarily by the task demands and interaction structure (Single vs. Duo)",
+   "page": 8,
+   "estimand_id": "E38",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "T4",
+   "outcome_id": "out2_ag_trust",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 9"
+   ],
+   "statement": "In Experiment-2: Co-Writing, Duo versus Single on Perceived agent trustworthiness (Exp 2)",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "E5_1",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "The only reported numbers for this estimand.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Per-arm percentages",
+   "n_ref": null,
+   "mean_ref": 43,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 70,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Conditions with a tutor produced the highest rates of participants reporting they learned something (∼83% for Tutor,∼79% for Tutor + Peers), though even the Peers-only condition ( ∼70%) substantially exceeded Control (∼43%).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E6_1",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "The only reported numbers for this estimand.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Per-arm percentages",
+   "n_ref": null,
+   "mean_ref": 43,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 83,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Conditions with a tutor produced the highest rates of participants reporting they learned something (∼83% for Tutor,∼79% for Tutor + Peers), though even the Peers-only condition ( ∼70%) substantially exceeded Control (∼43%).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E7_1",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "The only reported numbers for this estimand.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Per-arm percentages",
+   "n_ref": null,
+   "mean_ref": 43,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 79,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Conditions with a tutor produced the highest rates of participants reporting they learned something (∼83% for Tutor,∼79% for Tutor + Peers), though even the Peers-only condition ( ∼70%) substantially exceeded Control (∼43%).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E18_1",
+   "estimand_id": "E18",
+   "role": "main",
+   "why_role": "Main text result for the primary outcome.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 8
+   },
+   "specification": "Pairwise comparison with Bonferroni correction",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.332",
+   "effect_value": 0.332,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<. 0001",
+   "statistic": "t( 244)= 6.21",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Planned pairwise comparisons with Bonferroni correction showed that both LLM conditions outperformed Control (Control vs. Single: Δ= 0.332, 𝑡( 244)= 6.21, 𝑝<. 0001; Control vs. Duo: Δ= 0.234, 𝑡( 244)= 4.21, 𝑝= 0.0001).",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E19_1",
+   "estimand_id": "E19",
+   "role": "main",
+   "why_role": "Main text result for the primary outcome.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 8
+   },
+   "specification": "Pairwise comparison with Bonferroni correction",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.234",
+   "effect_value": 0.234,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.0001,
+   "p_reported": "0.0001",
+   "statistic": "t( 244)= 4.21",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Planned pairwise comparisons with Bonferroni correction showed that both LLM conditions outperformed Control (Control vs. Single: Δ= 0.332, 𝑡( 244)= 6.21, 𝑝<. 0001; Control vs. Duo: Δ= 0.234, 𝑡( 244)= 4.21, 𝑝= 0.0001).",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E20_1",
+   "estimand_id": "E20",
+   "role": "main",
+   "why_role": "Main text result for the primary outcome.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 8
+   },
+   "specification": "Pairwise comparison",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.098",
+   "effect_value": 0.098,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.363,
+   "p_reported": "0.363",
+   "statistic": "t( 244)= 1.56",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The Single and Duo conditions did not significantly differ (Single vs. Duo: Δ= 0.098, 𝑡( 244)= 1.56, 𝑝=0.363).",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E21_1",
+   "estimand_id": "E21",
+   "role": "main",
+   "why_role": "Main text result for this outcome.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 8
+   },
+   "specification": "Permutation test",
+   "n_ref": null,
+   "mean_ref": 0.735,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.748,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.033,
+   "p_reported": ". 033",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Writing with a single LLM produced significantly higher idea similarity than writing alone (Single: 0.748 vs. Control: 0.735; permutation 𝑝=. 033)",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E22_1",
+   "estimand_id": "E22",
+   "role": "main",
+   "why_role": "Main text result for this outcome.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 8
+   },
+   "specification": "Permutation test",
+   "n_ref": null,
+   "mean_ref": 0.735,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.737,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.95,
+   "p_reported": ". 950",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The Duo condition, however, was virtually indistinguishable from Control (Duo: 0.737 vs. Control: 0.735; 𝑝=. 950)",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E23_1",
+   "estimand_id": "E23",
+   "role": "main",
+   "why_role": "Main text result for this outcome.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 8
+   },
+   "specification": "Permutation test",
+   "n_ref": null,
+   "mean_ref": 0.748,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.737,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.065,
+   "p_reported": ". 065",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "Writing with a single LLM produced significantly higher idea similarity than writing alone (Single: 0.748 vs. Control: 0.735; permutation 𝑝=. 033)",
+   "mean_ref_page": 8,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The Duo condition, however, was virtually indistinguishable from Control (Duo: 0.737 vs. Control: 0.735; 𝑝=. 950) and marginally less homogenized than Single (Duo vs. Single; 𝑝=. 065).",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C"
+    ],
+    [
+     "T3",
+     "C"
+    ],
+    [
+     "T1",
+     "T2"
+    ],
+    [
+     "T3",
+     "T1"
+    ]
+   ],
+   "outcomes": [
+    "out1_diff",
+    "out1_learn",
+    "out1_conf",
+    "out1_confuse",
+    "out1_ag_comp",
+    "out1_ag_warm",
+    "out1_ag_help",
+    "out1_ag_trust"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17"
+   ],
+   "estimates": [
+    "E5_1",
+    "E6_1",
+    "E7_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Finally, participants completed a brief survey on their perceptions of the task difficulty, confidence, how much they felt they learned, and their experience with the agents.",
+    "level_page": 4,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_ai",
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control (Experiment-1)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific crowdworkers",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Peers Only",
+      "is_reference": false,
+      "ai_model": "GPT-5.2",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific crowdworkers",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "Tutor Only",
+      "is_reference": false,
+      "ai_model": "GPT-5.2",
+      "ai_role": "ai_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific crowdworkers",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T3",
+      "label": "Tutor + Peers",
+      "is_reference": false,
+      "ai_model": "GPT-5.2",
+      "ai_role": "ai_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific crowdworkers",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T2",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T4",
+     "C2"
+    ],
+    [
+     "T5",
+     "C2"
+    ],
+    [
+     "T5",
+     "T4"
+    ]
+   ],
+   "outcomes": [
+    "out2_qual"
+   ],
+   "estimands": [
+    "E18",
+    "E19",
+    "E20"
+   ],
+   "estimates": [
+    "E18_1",
+    "E19_1",
+    "E20_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Our primary outcome is the quality of the essays produced during the writing tasks, measured using a rubric informed by prior work and established writing assessment literature.",
+    "level_page": 6,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_ai",
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Control (Experiment-2)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific crowdworkers",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T4",
+      "label": "Single",
+      "is_reference": false,
+      "ai_model": "Claude (Opus 4.6) or ChatGPT (GPT-5.2)",
+      "ai_role": "ai_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific crowdworkers",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T5",
+      "label": "Duo",
+      "is_reference": false,
+      "ai_model": "Claude and ChatGPT",
+      "ai_role": "ai_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific crowdworkers",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T2",
+   "category": "performance_dispersion",
+   "arm_pairs": [
+    [
+     "T4",
+     "C2"
+    ],
+    [
+     "T5",
+     "C2"
+    ],
+    [
+     "T5",
+     "T4"
+    ]
+   ],
+   "outcomes": [
+    "out2_homog"
+   ],
+   "estimands": [
+    "E21",
+    "E22",
+    "E23"
+   ],
+   "estimates": [
+    "E21_1",
+    "E22_1",
+    "E23_1"
+   ],
+   "attributes": {
+    "level": "other",
+    "unit_size": null,
+    "level_quote": "Mean pairwise cosine similarity of extracted key points across essays within each condition (higher = more homogenized).",
+    "level_page": 7,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_ai",
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Control (Experiment-2)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific crowdworkers",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T4",
+      "label": "Single",
+      "is_reference": false,
+      "ai_model": "Claude (Opus 4.6) or ChatGPT (GPT-5.2)",
+      "ai_role": "ai_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific crowdworkers",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T5",
+      "label": "Duo",
+      "is_reference": false,
+      "ai_model": "Claude and ChatGPT",
+      "ai_role": "ai_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific crowdworkers",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T2",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T4",
+     "C2"
+    ],
+    [
+     "T5",
+     "C2"
+    ],
+    [
+     "T5",
+     "T4"
+    ],
+    [
+     "T4",
+     "T5"
+    ]
+   ],
+   "outcomes": [
+    "out2_conf",
+    "out2_help",
+    "out2_ideas",
+    "out2_overwhelm",
+    "out2_ag_comp",
+    "out2_ag_warm",
+    "out2_ag_help",
+    "out2_ag_trust"
+   ],
+   "estimands": [
+    "E24",
+    "E25",
+    "E26",
+    "E27",
+    "E28",
+    "E29",
+    "E30",
+    "E31",
+    "E32",
+    "E33",
+    "E34",
+    "E35",
+    "E36",
+    "E37",
+    "E38"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "After both essays, participants completed a post-experiment survey.",
+    "level_page": 6,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_ai",
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Control (Experiment-2)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific crowdworkers",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T4",
+      "label": "Single",
+      "is_reference": false,
+      "ai_model": "Claude (Opus 4.6) or ChatGPT (GPT-5.2)",
+      "ai_role": "ai_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific crowdworkers",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T5",
+      "label": "Duo",
+      "is_reference": false,
+      "ai_model": "Claude and ChatGPT",
+      "ai_role": "ai_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "Prolific crowdworkers",
+      "n_arm": null
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P14",
+    "page": 2,
+    "text": "At the same time, additional agents can increase distraction or cognitive load. Our writing experiment, therefore, compares no AI, a single generalist assistant, and a pair of role-specialized assistants, measuring writing quality, confidence, and idea-level diversity across writers. 3 Experiment-1: Math Problem-Solving with LLM Tutor and Peers We designed a pre-registered1 controlled experiment to investigate how different configurations/arrangements of LLM agents may affect learners’ math problem-solving (Figure 1). The focus here was on a structured problem-solving domain in which retention and self-confidence were key measures (important components of human thinking).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P15",
+    "page": 2,
+    "text": "3.1 Experimental Design 3.1.1 Design of LLM Agents.All agents were based on GPT-5.2 with distinct system prompts (provided in the Appendix). We designed three agents, each playing a different role in the learning interaction: Bob (Tutor). Bob acts as a supportive math tutor who guides the discussion and provides feedback on the participant’s answers. 1https://aspredicted.org/rq8uz9.pdf",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 55
+   },
+   {
+    "chunk": "P16",
+    "page": 3,
+    "text": "Figure 1: Experimental procedure and conditions for Experiment-1. Participants first go through a random topic-selection step that assigns two topics, each with two possible questions (one designated for the lesson phase and one for the test phase). In the lesson phase, participants answer one question per topic (two lesson questions total) under one of four support conditions: Control(no agents),Peers only(two peer agents answer after the participant),Tutor only(a tutor provides feedback and a follow-up question), orTutor + Peers(peers respond after participant’s answer, then the tutor provides feedback and a follow-up). The lesson sequence repeats twice (once per topic).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P17",
+    "page": 3,
+    "text": "In the test phase, participants answer the remaining question from each topic unassisted (two test questions total). Rather than supplying solutions directly, Bob responds with clarifications, hints, and encouragement (consistent with Socratic tutoring practices shown to promote deeper reasoning [56, 79]). Alice (Arithmetic-Error Peer). Alice has a strong conceptual understanding of the material but frequently makes arithmetic mistakes (mixing up numbers or making calculation errors). She represents a common student profile where the underlying reasoning is sound, but execution falters. Charlie (Conceptual-Error Peer). Charlie computes things accurately but sometimes misunderstands the underlying concepts, applying formulas incorrectly despite doing the math correctly.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P18",
+    "page": 3,
+    "text": "He represents the complementary error profile: procedurally fluent but conceptually fragile. We designed the two peers to reflect the two most common categories of student mistakes in mathematics: conceptual and procedural [68, 78]. Exposing learners to both error types creates opportunities for the kind of diagnostic reasoning and schema conflict that learning-from-errors research predicts should deepen understanding [17, 39]. 3.1.2 Interaction Design.Participants interacted with agents through a free-form text chat interface. The conversation dynamics during the lesson varied by condition: •Control:No chat interface or feedback. • Tutor Only:A chat window opened with Bob, who provided feedback on the participant’s answer and guided them through the problem with follow-up questions. • Peers Only:A chat window opened with Alice and Charlie.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 119
+   },
+   {
+    "chunk": "P19",
+    "page": 3,
+    "text": "One randomly selected peer presented its solution first; the other highlighted the first peer’s error and offered an alternative. The peers also posed questions to each other and to the participant. • Tutor + Peers:A chat window opened with all three agents. Bob provided feedback to all learners, Alice, Charlie, and the participant, and alternated between selecting a peer and the participant to answer follow-up questions. Figure 2 shows example interactions from the experiment. In all agent conditions, participants could intervene in the chat at any time to ask questions or share their reasoning.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P20",
+    "page": 3,
+    "text": "When the tutor was present, Bob responded to participant queries; otherwise, a randomly selected peer responded. Participants were introduced to the agents at the start of the session with brief descriptions of each agent’s strengths and tendencies (e.g.,“Alice sometimes makes arithmetic mistakes but has strong conceptual understanding”), so that learners could calibrate their trust and critically evaluate each agent’s contributions. This simulates the mental models that students naturally form about their peers over time through repeated interaction.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 77
+   },
+   {
+    "chunk": "P21",
+    "page": 4,
+    "text": "Figure 2: Example lesson-phase interactions from Experiment-1. Left: In the Peers Only condition, Alice (arithmetic errors) and Charlie (conceptual errors) discuss a linear equation with the participant, who initially answered incorrectly. The participant works through the disagreement on the scratchpad and arrives at the correct answer. Right: In the Tutor + Peers condition, Alice and Charlie offer conflicting solutions to an averages problem, and the tutor Bob synthesizes their attempts, identifies errors, and guides the participant step-by-step to the correct answer. In both cases, the participant submitted an incorrect answer before the lesson and solved the problem correctly afterward.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 99
+   },
+   {
+    "chunk": "P22",
+    "page": 4,
+    "text": "3.1.3 Problem Domain.We used five SAT-level math problems drawn from prior controlled studies on math teaching with crowdworkers [39, 70], covering probability of independent events, solving linear equations, computing average speed for a round trip, finding a missing value given a group mean, and solving a system of two linear equations. Each problem requires both conceptual understanding and procedural execution, making them well-suited to the peer agents’ complementary error profiles. For each problem, we created an isomorphic variant that shares the same structure and solution strategy but differs in surface values (e.g., a round-trip average speed problem uses 30 and 50 mph in one variant and 40 and 60 mph in the other).",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 113
+   },
+   {
+    "chunk": "P23",
+    "page": 4,
+    "text": "This allows us to use one variant during the lesson and another during the test, thereby controlling for item-specific memorization while preserving conceptual equivalence. 3.1.4 Experimental Procedure.After providing informed consent, participants were introduced to the task and to the agents assigned to their condition (where applicable). Each participant was then assigned two problem categories (sampled from the pool of five) and solved them one at a time in a lesson phase: for each problem, the participant first viewed the question, submitted their own answer, and then entered a 5-minute lesson where they interacted with agents (or moved on directly to the next question in the Control condition) through free-form text chat.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 111
+   },
+   {
+    "chunk": "P24",
+    "page": 4,
+    "text": "After the lesson phase, participants played Tetris for 1 minute as a distractor to create a brief retention interval. They then completed a test phase, solving the isomorphic variants of the same two problem categories without any agent assistance or feedback. Performance on this test is our primary outcome measure, indicating whether participants learned the underlying concepts rather than simply following the agent’s guidance in the moment. Finally, participants completed a brief survey on their perceptions of the task difficulty, confidence, how much they felt they learned, and their experience with the agents.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P25",
+    "page": 4,
+    "text": "3.1.5 Participants.We recruited 614 participants from Prolific, filtering for workers with an approval rating of at least 99% and at least 100 completed tasks on the platform. All participants were based in the United States and reported fluency in English. The task took approximately 14 minutes to complete, and participants were compensated at a rate of $8.17 per hour (Prolific minimum). Following our preregistered exclusion criteria, only 315 participants passed our attention and authenticity checks, a substantial attrition rate that likely reflects the growing prevalence of automated agents on crowdsourcing platforms [80].",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 92
+   }
+  ],
+  "T2": [
+   {
+    "chunk": "P31",
+    "page": 5,
+    "text": "One possible explanation is that arithmetic mistakes are more visibly wrong; a calculation error is immediately verifiable, whereas conceptual errors may be harder to detect and thus less salient to participants. This asymmetry suggests that participants calibrated their trust based on the observability of errors rather than their severity, an important consideration for the design of pedagogical peer agents. Agent ratings were broadly stable across the Peers-only and Tutor + Peers conditions, suggesting that the tutor’s presence did not substantially alter participants’ perceptions of the peers. 4 Experiment-2: Co-Writing with LLM Collaborators We focus on divergent open-ended composition in Experiment- 2.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P32",
+    "page": 5,
+    "text": "Compared to Experiment-1, the nature of the task (subjective vs. objective) and outcome measure (idea diversity vs. retention) cover different aspects of human thinking. This translates to an LLM-mediated context in which participants write essays with no AI assistance, a single LLM, or two architecturally distinct LLMs. Besides quality, this design lets us test a growing concern that reliance on a single model may homogenize outputs, narrowing the diversity of ideas across users [3, 6, 40, 57]. We ask whether a second, differently specialized LLM can preserve ideational diversity while maintaining the quality boosts of AI-assisted writing, using a three-condition between-subjects design2.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 102
+   },
+   {
+    "chunk": "P33",
+    "page": 5,
+    "text": "4.1 Experimental Design 4.1.1 Task.We selected argumentative and creative writing prompts from the New York Times Student Opinion series [45], choosing topics that are sufficiently open to allow diverse responses while remaining accessible regardless of background (e.g.,“In your opinion, what are the most important things students should learn at school?” for argumentative). We pooled 3 prompts for each essay type, with each participant randomly assigned one prompt from each type. Participants spent at least 5 minutes per essay. 4.1.2 Design of LLM Agents.In the Single condition, participants have access to a single AI writing assistant, randomly assigned to either Claude (Opus 4.6) or ChatGPT (GPT-5.2).",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "goal_path_specification",
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 105
+   },
+   {
+    "chunk": "P34",
+    "page": 5,
+    "text": "The agent provides concise feedback (no more than 50 words per message) on the participant’s writing as it develops, offering suggestions rather than solutions. This condition reflects the current status quo for how many students use LLMs for writing support: a single chatbot as a general-purpose assistant. In the Duo condition, participants have access to both Claude and ChatGPT simultaneously, each assigned a complementary role specialization. For creative essays, one agent emphasizes imagination and voice (originality, expressiveness, elaboration) while the other emphasizes craft and structure (narrative coherence, literary quality, pacing).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P35",
+    "page": 5,
+    "text": "For argumentative essays, one agent takes a dialectical approach (counterarguments, persuasiveness, argument clarity) while the other focuses on logic and evidence (reasoning quality, organization, formal tone). Which model receives which role is randomized across participants, allowing us to disentangle the effect of role specialization from model-specific tendencies. When responding after the other agent, each is instructed to acknowledge and build on the previous feedback before pivoting to its own lens, creating a dialogic rather than fragmented feedback experience. This design is motivated by transactive memory theory [83], which predicts that groups perform best when members 2https://aspredicted.org/gq922f.pdf",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 96
+   },
+   {
+    "chunk": "P37",
+    "page": 6,
+    "text": "Panels show conditions in which the corresponding agents were present. specialize, and by writing pedagogy that distinguishes generative response to ideas from evaluative critique of craft [24, 52]. In both LLM conditions, agents respond to participants’ writing, and participants can also initiate discussion or ask questions at any time via free-form text chat. All LLM agents have access to whatever is written in the essay box at each point. 4.1.3 Experimental Procedure.After providing informed consent, participants were introduced to the task and to the AI agents assigned to their condition (where applicable).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P38",
+    "page": 6,
+    "text": "Each participant then completed two writing tasks: an argumentative and a creative essay, with the order randomized across participants. For each task, participants were instructed to write a short essay of approximately 200–300 words in response to a prompt, with a 5-minute time limit. Participants in the Single and Duo conditions could interact with their assigned agents throughout the writing process via free-form text chat. After both essays, participants completed a post-experiment survey. 4.1.4 Measures.Our primary outcome is the quality of the essays produced during the writing tasks, measured using a rubric informed by prior work and established writing assessment literature.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence",
+     "resources_context",
+     "goal_path_specification"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P39",
+    "page": 6,
+    "text": "For creative essays, we assess originality [2, 72], narrative structure and coherence [11, 26], elaboration and richness [71, 76], expressiveness and emotional impact [33], and literary quality and language use [27]. For argumentative essays, we assess argument clarity [5, 77], strength of evidence and reasoning [54, 81], logical structure and organization [37], integration of counterarguments [55], persuasiveness [63], and language and formality [18]. Each dimension is rated on a 1–5 scale, and ratings are summed to produce a composite quality score per essay. Given the scale of the dataset, we use an LLM (GPT-5.2) to annotate essays on these dimensions.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 100
+   },
+   {
+    "chunk": "P41",
+    "page": 7,
+    "text": "Figure 6: Example writing-phase interactions from Experiment 2. Left: In the Single condition, a participant asks ChatGPT for help organizing the benefits of following the news, and receives a categorized list of arguments. Right: In the Duo condition, Claude and ChatGPT provide complementary feedback. Claude suggests structural framing while ChatGPT offers a more reflective, thematic perspective. (a) Combined essay quality. Points show mean combined quality score (average of creative and argumentative essay scores; 1–5 scale). (b) Idea-level homogenization. Mean pairwise cosine similarity of extracted key points across essays within each condition (higher = more homogenized).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P46",
+    "page": 8,
+    "text": "whether the support stimulated ideas they would not have generated on their own, and the cognitive load experienced during writing. 4.1.5 Participants.We recruit 419 participants from Prolific, applying the same eligibility criteria as Experiment-1: at least a 99% approval rating, at least 100 completed tasks, US- or UK-based, and fluent in English. The median completion time is 11 minutes, and participants were paid at a rate of $8.17 per hour (Prolific minimum). Based on our pre-registered exclusion criteria (attention check and a minimum of 40 words in both essays), 247 of the 419 recruited participants produced two usable essays, an attrition rate (∼41%) comparable to Experiment-1 and likely due to the same prevalence of automated respondents on crowdsourcing platforms [ 80].",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 121
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 2,
+    "text": "3.1 Experimental Design 3.1.1 Design of LLM Agents.All agents were based on GPT-5.2 with distinct system prompts (provided in the Appendix).",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "system prompts for agents"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   20,
+   39
+  ],
+  "text": " Large language models are changing not only the kind of assistance people receive, but also how that assistance is organized. Instead of working with a single general-purpose chatbot, people can now receive help from systems arranged as peers, specialists, or multiple agents with distinct roles. However, it remains unclear how these forms of plural LLM assistance affect human performance, confidence, and diversity of thought. We conducted two controlled experiments involving 562 participants to examine the effects of using multiple LLMs on mathematical problem-solving and writing. In a math task, participants worked with no LLM, an expert assistant, peer-like agents that surfaced common errors, or both an expert and a peer-like assistant. The expert-plus-peer condition produced the strongest unassisted post-task performance. In a writing task, participants wrote with no LLM, a single generalist assistant, or a pair of role-specialized assistants. LLM assistance improved essay quality, but the role-specialized pair preserved greater idea diversity than the single assistant. Together, these findings identify the arrangement of LLM assistance as a consequential design variable for human-AI collaboration."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Large language models are changing not only the kind of assistance people receive, but also how that assistance is organized.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "Instead of working with a single general-purpose chatbot, people can now receive help from systems arranged as peers, specialists, or multiple agents with distinct roles.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "However, it remains unclear how these forms of plural LLM assistance affect human performance, confidence, and diversity of thought.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "We conducted two controlled experiments involving 562 participants to examine the effects of using multiple LLMs on mathematical problem-solving and writing.",
+   "kind": "method",
+   "numbers": [
+    "two",
+    "562"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "In a math task, participants worked with no LLM, an expert assistant, peer-like agents that surfaced common errors, or both an expert and a peer-like assistant.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "The expert-plus-peer condition produced the strongest unassisted post-task performance.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I26",
+     "page": 2,
+     "text": "task, the expert-plus-peer arrangement produced the strongest unassisted post-task performance."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record does not extract the outcome for unassisted post-task performance.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "In a writing task, participants wrote with no LLM, a single generalist assistant, or a pair of role-specialized assistants.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "LLM assistance improved essay quality, but the role-specialized pair preserved greater idea diversity than the single assistant.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I27",
+     "page": 2,
+     "text": "In the writing task, AI assistance improved essay quality, but the role-specialized pair preserved greater idea diversity than the single assistant."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E18_1",
+    "E19_1",
+    "E21_1",
+    "E22_1",
+    "E23_1"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "Together, these findings identify the arrangement of LLM assistance as a consequential design variable for human-AI collaboration.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "c1",
+   "sentence_id": "A6",
+   "statement": "unassisted post-task performance on the math problem-solving task: highest in the expert-plus-peer condition",
+   "unit_id": null,
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I17",
+    "I21",
+    "I26"
+   ],
+   "conclusion_ids": [
+    "D3",
+    "D52"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I17",
+     "page": 1,
+     "text": "Specifically, we ask: RQ1: In math problem solving, how do expert-like, peer-like, and combined arrangements of LLM assistance affect confidence and later unassisted performance?"
+    },
+    {
+     "id": "I21",
+     "page": 1,
+     "text": "Participants first work through supported lesson problems and then solve related problems without AI assistance, allowing us to examine whether different arrangements affect later independent performance rather than only in-the-moment support."
+    },
+    {
+     "id": "I26",
+     "page": 2,
+     "text": "task, the expert-plus-peer arrangement produced the strongest unassisted post-task performance."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 8,
+     "text": "In the math task, participants who interacted with both an expert-like assistant and peer-like agents achieved the highest unassisted post-task accuracy."
+    },
+    {
+     "id": "D52",
+     "page": 10,
+     "text": "In math, an expert-plus-peer arrangement produced the strongest unassisted post-task performance."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "c2",
+   "sentence_id": "A8",
+   "statement": "combined essay quality on the co-writing task: higher with LLM assistance",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I18",
+    "I23",
+    "I27"
+   ],
+   "conclusion_ids": [
+    "D7",
+    "D8",
+    "D53"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I18",
+     "page": 1,
+     "text": "RQ2: In open-ended writing, how do single-generalist and rolespecialized plural arrangements of LLM assistance affect confidence, essay quality, and idea diversity across writers?"
+    },
+    {
+     "id": "I23",
+     "page": 1,
+     "text": "This allows us to examine whether plural assistance changes not only writing quality and confidence, but also the diversity of ideas that different writers produce."
+    },
+    {
+     "id": "I27",
+     "page": 2,
+     "text": "In the writing task, AI assistance improved essay quality, but the role-specialized pair preserved greater idea diversity than the single assistant."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D7",
+     "page": 8,
+     "text": "In the writing task, the main benefit of having multiple assistants was greater idea diversity rather than improved essay quality."
+    },
+    {
+     "id": "D8",
+     "page": 8,
+     "text": "Both LLM-supported conditions improved essay quality relative to no AI, and the single and duo conditions did not significantly differ in quality."
+    },
+    {
+     "id": "D53",
+     "page": 10,
+     "text": "In writing, AI assistance improved essay quality, but a role-specialized pair preserved greater idea diversity than a single assistant."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "c3",
+   "sentence_id": "A8",
+   "statement": "performance dispersion (idea diversity) on the co-writing task: greater with the role-specialized pair than with the single assistant",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I18",
+    "I23",
+    "I27"
+   ],
+   "conclusion_ids": [
+    "D7",
+    "D9",
+    "D16",
+    "D53"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I18",
+     "page": 1,
+     "text": "RQ2: In open-ended writing, how do single-generalist and rolespecialized plural arrangements of LLM assistance affect confidence, essay quality, and idea diversity across writers?"
+    },
+    {
+     "id": "I23",
+     "page": 1,
+     "text": "This allows us to examine whether plural assistance changes not only writing quality and confidence, but also the diversity of ideas that different writers produce."
+    },
+    {
+     "id": "I27",
+     "page": 2,
+     "text": "In the writing task, AI assistance improved essay quality, but the role-specialized pair preserved greater idea diversity than the single assistant."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D7",
+     "page": 8,
+     "text": "In the writing task, the main benefit of having multiple assistants was greater idea diversity rather than improved essay quality."
+    },
+    {
+     "id": "D9",
+     "page": 8,
+     "text": "But the single-assistant condition increased idea-level"
+    },
+    {
+     "id": "D16",
+     "page": 9,
+     "text": "Ratings are broadly similar across agents within each condition, suggesting that perceived support quality was driven more by the task context and interaction structure than by the specific model. similarity across participants, while the role-specialized duo remained close to the no-AI baseline."
+    },
+    {
+     "id": "D53",
+     "page": 10,
+     "text": "In writing, AI assistance improved essay quality, but a role-specialized pair preserved greater idea diversity than a single assistant."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d1",
+   "sentence_id": "D16",
+   "statement": "Ratings are broadly similar across agents within each condition, suggesting that perceived support quality was driven more by the task context and interaction structure than by the specific model.",
+   "unit_id": "U4",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 8,
+   "text": "5 Discussion Across two controlled experiments, we find that plural LLM assistance can shape human thinking in ways not captured by simply comparing AI assistance to no assistance or by treating assistance as a single-chatbot interaction."
+  },
+  {
+   "id": "D2",
+   "page": 8,
+   "text": "5.1 Key Implications Plural assistance affected outcomes differently across mathematical problem solving and open-ended writing."
+  },
+  {
+   "id": "D3",
+   "page": 8,
+   "text": "In the math task, participants who interacted with both an expert-like assistant and peer-like agents achieved the highest unassisted post-task accuracy."
+  },
+  {
+   "id": "D4",
+   "page": 8,
+   "text": "This suggests that expert guidance and exposure to peer-like errors may provide complementary forms of support, where one helps clarify the solution path, while the other makes mistakes and alternatives more visible."
+  },
+  {
+   "id": "D5",
+   "page": 8,
+   "text": "However, this should be interpreted cautiously."
+  },
+  {
+   "id": "D6",
+   "page": 8,
+   "text": "The study provides evidence that arrangement matters for later unassisted performance, not that any particular multi-agent structure will reliably outperform a single assistant across contexts."
+  },
+  {
+   "id": "D7",
+   "page": 8,
+   "text": "In the writing task, the main benefit of having multiple assistants was greater idea diversity rather than improved essay quality."
+  },
+  {
+   "id": "D8",
+   "page": 8,
+   "text": "Both LLM-supported conditions improved essay quality relative to no AI, and the single and duo conditions did not significantly differ in quality."
+  },
+  {
+   "id": "D9",
+   "page": 8,
+   "text": "But the single-assistant condition increased idea-level"
+  },
+  {
+   "id": "D10",
+   "page": 9,
+   "text": "Human Thinking under Plural LLM Assistance Working Paper, July 2026, Toronto, Canada Figure 8: Post-study perceptions in Experiment-2 (collaborative writing)."
+  },
+  {
+   "id": "D11",
+   "page": 9,
+   "text": "Panels show (left to right) independent writing confidence (1–4 scale), the percent who found the support helpful, the percent who agreed the support prompted ideas they would not have generated otherwise, and the percent who felt overwhelmed or confused during writing."
+  },
+  {
+   "id": "D12",
+   "page": 9,
+   "text": "Points indicate condition means (Control, Single, Duo); error bars show±1 SEM."
+  },
+  {
+   "id": "D13",
+   "page": 9,
+   "text": "Figure 9: Perceptions of the writing support agents by LLM conditions."
+  },
+  {
+   "id": "D14",
+   "page": 9,
+   "text": "Participants rated the agent(s) on competence, warmth, helpfulness, and trustworthiness (1–5 Likert; points show means and error bars show±SEM)."
+  },
+  {
+   "id": "D15",
+   "page": 9,
+   "text": "In the Single condition, participants interacted with either GPT-5.2 or Claude Opus 4.6; in the Duo condition, both agents were present."
+  },
+  {
+   "id": "D16",
+   "page": 9,
+   "text": "Ratings are broadly similar across agents within each condition, suggesting that perceived support quality was driven more by the task context and interaction structure than by the specific model. similarity across participants, while the role-specialized duo remained close to the no-AI baseline."
+  },
+  {
+   "id": "D17",
+   "page": 9,
+   "text": "This distinction is important for human-AI collaboration, as output quality and population-level diversity can be affected in different ways."
+  },
+  {
+   "id": "D18",
+   "page": 9,
+   "text": "A system that helps each person produce a better artifact may still narrow the range of ideas that people collectively produce."
+  },
+  {
+   "id": "D19",
+   "page": 9,
+   "text": "Our results suggest that this homogenization is not simply an inevitable property of AI assistance, but may depend on how assistance is arranged."
+  },
+  {
+   "id": "D20",
+   "page": 9,
+   "text": "Taken together, these findings suggest a broader design implication for human-AI collaboration."
+  },
+  {
+   "id": "D21",
+   "page": 9,
+   "text": "Plural-assistance interfaces may provide useful data for improving collaborative AI systems."
+  },
+  {
+   "id": "D22",
+   "page": 9,
+   "text": "A single response can be rated for helpfulness or correctness, but a collaborative interaction can reveal richer signals: when users seek a second opinion, when disagreement helps or confuses them, when they defer to an agent, when they integrate multiple suggestions, and whether the interaction improves later independent performance or preserves diversity across users."
+  },
+  {
+   "id": "D23",
+   "page": 9,
+   "text": "These signals could support models optimized not only for producing strong outputs, but for augmenting human thought."
+  },
+  {
+   "id": "D24",
+   "page": 9,
+   "text": "This aligns with emerging calls to treat interaction itself as a central model capability rather than an interface layer added after training [43], and with broader goals of building AI systems that increase user agency and autonomy [1]."
+  },
+  {
+   "id": "D25",
+   "page": 9,
+   "text": "5.2 Limitations & Future Work Several limitations of the present work should inform the interpretation and extension of the findings."
+  },
+  {
+   "id": "D26",
+   "page": 9,
+   "text": "Both experiments recruited crowdworkers from Prolific rather than participants in a natural setting (e.g., students in educational settings)."
+  },
+  {
+   "id": "D27",
+   "page": 9,
+   "text": "This is a common tradeoff in controlled learning research."
+  },
+  {
+   "id": "D28",
+   "page": 9,
+   "text": "Crowdsourced samples enable precise experimental control and rapid iteration, but they introduce a meaningful confound that participants are primarily motivated by compensation rather than"
+  },
+  {
+   "id": "D29",
+   "page": 10,
+   "text": "Working Paper, July 2026, Toronto, Canada Kumar et al. learning, which likely compresses the variance in engagement and effort that would be observed in a real classroom [ 62]."
+  },
+  {
+   "id": "D30",
+   "page": 10,
+   "text": "That we observed learning gains and behavioral differences despite this motivational mismatch is arguably encouraging, but the effect sizes reported here should be treated as conservative lower bounds rather than as predictions for field deployments."
+  },
+  {
+   "id": "D31",
+   "page": 10,
+   "text": "Experiment-1 lost nearly half of the recruited participants to attention and authenticity checks, likely reflecting the growing prevalence of automated bots on crowdsourcing platforms [80], and left us underpowered relative to our preregistered targets."
+  },
+  {
+   "id": "D32",
+   "page": 10,
+   "text": "Future work should account for this explicitly in recruitment design, and field studies with student populations in authentic learning contexts remain an essential next step."
+  },
+  {
+   "id": "D33",
+   "page": 10,
+   "text": "The design space we explore here is also deliberately narrow."
+  },
+  {
+   "id": "D34",
+   "page": 10,
+   "text": "We varied the agent count and role while holding many other factors constant: the number of agents (two peers, one tutor), the instantiated error types (arithmetic vs. conceptual), the role specializations assigned (dialectical vs. evidentiary in writing), and the interaction structure (free-form text chat)."
+  },
+  {
+   "id": "D35",
+   "page": 10,
+   "text": "Each of these dimensions is itself a design variable with a large unexplored range."
+  },
+  {
+   "id": "D36",
+   "page": 10,
+   "text": "Different numbers of agents, role combinations, orchestration structures, and modalities could produce meaningfully different outcomes."
+  },
+  {
+   "id": "D37",
+   "page": 10,
+   "text": "Our experiments are a first step into this space rather than a definitive map."
+  },
+  {
+   "id": "D38",
+   "page": 10,
+   "text": "The tasks were also deliberately time-bounded (five-minute lessons and five-minute writing sessions), which may not reflect the dynamics of longer, more sustained learning interactions."
+  },
+  {
+   "id": "D39",
+   "page": 10,
+   "text": "As LLMs’ context windows expand and agentic workflows become more common in educational settings, the relevant unit of interaction is increasingly a multi-hour project or a semester-long collaboration rather than a single session."
+  },
+  {
+   "id": "D40",
+   "page": 10,
+   "text": "Whether the peer-modeling and diversity benefits we observed persist, accumulate, or attenuate over longer horizons is an open question."
+  },
+  {
+   "id": "D41",
+   "page": 10,
+   "text": "Similarly, our problem domains (SAT-level math problems and NYT writing prompts) were chosen for experimental tractability but may not generalize to the full range of academic tasks students encounter."
+  },
+  {
+   "id": "D42",
+   "page": 10,
+   "text": "Extending this work to open-ended problem-solving, scientific reasoning, or domainspecific writing contexts would strengthen the generalizability of these findings."
+  },
+  {
+   "id": "D43",
+   "page": 10,
+   "text": "We also operationalize human thinking narrowly."
+  },
+  {
+   "id": "D44",
+   "page": 10,
+   "text": "Our two experiments were chosen to span structured problem solving and open-ended composition, but they capture only two realizations of human cognition under LLM assistance."
+  },
+  {
+   "id": "D45",
+   "page": 10,
+   "text": "The math study measures later unassisted performance on isomorphic problems, while the writing study measures assisted output quality, confidence, cognitive load, and idea diversity rather than learning transfer."
+  },
+  {
+   "id": "D46",
+   "page": 10,
+   "text": "Other forms of thinking (including metacognition, reflection, planning, decision-making, debugging, sensemaking, and collaborative deliberation) may respond differently to plural LLM assistance."
+  },
+  {
+   "id": "D47",
+   "page": 10,
+   "text": "Future work should examine whether arrangement effects persist across these settings and over longer interaction horizons."
+  },
+  {
+   "id": "D48",
+   "page": 10,
+   "text": "Finally, the time and scope constraints of this work precluded deeper analysis of the interaction logs themselves, such as the content, sequencing, and quality of exchanges between participants and agents, that likely mediate the learning outcomes we observed."
+  },
+  {
+   "id": "D49",
+   "page": 10,
+   "text": "6 Conclusion LLM assistance is becoming a configurable part of human thinking."
+  },
+  {
+   "id": "D50",
+   "page": 10,
+   "text": "In this paper, we examined one aspect of that configuration: whether assistance is provided by a single assistant or by plural arrangements of agents with different roles."
+  },
+  {
+   "id": "D51",
+   "page": 10,
+   "text": "Across mathematical problem solving and open-ended writing, we find that arrangement matters."
+  },
+  {
+   "id": "D52",
+   "page": 10,
+   "text": "In math, an expert-plus-peer arrangement produced the strongest unassisted post-task performance."
+  },
+  {
+   "id": "D53",
+   "page": 10,
+   "text": "In writing, AI assistance improved essay quality, but a role-specialized pair preserved greater idea diversity than a single assistant."
+  },
+  {
+   "id": "D54",
+   "page": 10,
+   "text": "These findings suggest that the design of human-AI collaboration should attend not only to model capability or response quality, but also to how assistance is organized around the user."
+  }
+ ],
+ "uncovered_units": [
+  "U1",
+  "U4"
+ ],
+ "numeric_claims": [],
+ "chains": [],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [],
+   "numeric_claims": [],
+   "branch": "no claim in the abstract or the discussion → results lead",
+   "main": [
+    "E5_1",
+    "E6_1",
+    "E7_1"
+   ],
+   "chain": null,
+   "note": "no headline claim anywhere; the specification the results section leads with"
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "c2"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "E18_1",
+    "E19_1",
+    "E20_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit",
+   "aggregate": [
+    "out2_qual: Combined essay quality — Average of rubric scores for creative and argumentative essays, annotated by an LLM."
+   ]
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "c3"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "E21_1",
+    "E22_1",
+    "E23_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U4",
+   "claims": [
+    "d1"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+   "main": [],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  }
+ ]
+}

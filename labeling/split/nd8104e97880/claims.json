@@ -1,0 +1,482 @@
+{
+ "record_id": "nd8104e97880",
+ "title": "Teaching Algorithms and Data Structures with a Test-Driven Development Framework",
+ "status": "done",
+ "at": "2026-12-03 16:02",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 5395,
+  "output_tokens": 794,
+  "thinking_tokens": 5365
+ },
+ "cost": 0.084698,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   8,
+   36
+  ],
+  "text": " Data Structures education faces a fundamental challenge in bridging theoretical knowledge with practical implementation, where students’ cognitive overload in testing environments often hinders successful coding outcomes. This study introduces an AI-enhanced, scaffolded Test-Driven Development (AI-TDD) framework that integrates: (1) 12 industry-grade test patterns for cognitive decoupling, (2) a Red-Green-Refactor learning cycle with real-time feedback, and (3) LLM (Large Language Model)-powered dynamic test generation and debugging assistance (DeepDebug integration). In a Stanford RCT (N=100), the framework reduced defect density by 52.9% (p<0.01) and increased test coverage by 15.6%, while longitudinal deployment in Chengdu (N=235 across 3 cohorts) achieved an 89.4% pass rate (22.2% improvement) with 62.5% faster debugging. NASA-TLX measurements confirmed 43% cognitive load reduction. AI augmentation further enhanced performance: LLM-generated tests demonstrated a 3.7 × improvement in creation efficiency, and DeepDebug achieved 92.4% error diagnosis accuracy, cutting average debugging time to 5.2 minutes. The framework not only addresses the industry-academia gap through structured testing scaffolds but also demonstrates the transformative potential of AI in programming education: its adaptive test generation (boundary case coverage +37%) and personalized debugging hints establish a new intelligent pedagogy standard. Implemented via GitHub Classroom with YAML configuration, this solution offers educators a scalable approach to cultivate both algorithmic thinking and professional verification skills, with open-source adoption already impacting 1,200+ students globally. Future work will explore RLbased difficulty adaptation for MOOC-scale deployment."
+ },
+ "intro": {
+  "lines": [
+   37,
+   85
+  ],
+  "pages": [
+   1,
+   1
+  ],
+  "how": "heading: 2 Methodology",
+  "chars": 2732
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Data Structures education faces a fundamental challenge in bridging theoretical knowledge with practical implementation, where students’ cognitive overload in testing environments often hinders successful coding outcomes.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "This study introduces an AI-enhanced, scaffolded Test-Driven Development (AI-TDD) framework that integrates: (1) 12 industry-grade test patterns for cognitive decoupling, (2) a Red-Green-Refactor learning cycle with real-time feedback, and (3) LLM (Large Language Model)-powered dynamic test generation and debugging assistance (DeepDebug integration).",
+   "kind": "method",
+   "numbers": [
+    "1",
+    "12",
+    "2",
+    "3"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "In a Stanford RCT (N=100), the framework reduced defect density by 52.9% (p<0.01) and increased test coverage by 15.6%, while longitudinal deployment in Chengdu (N=235 across 3 cohorts) achieved an 89.4% pass rate (22.2% improvement) with 62.5% faster debugging.",
+   "kind": "result",
+   "numbers": [
+    "52.9%",
+    "15.6%",
+    "89.4%",
+    "22.2%",
+    "62.5%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I14",
+     "page": 1,
+     "text": "Validated through RCTs (N=100) and longitudinal studies (N =235), our solution demonstrates 52.9% defect reduction, 43% cognitive load decrease (NASA-TLX), and the first scalable model for crossinstitutional TDD pedagogy."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "E1_est1",
+    "E2_est1",
+    "E5_est1",
+    "E6_est1"
+   ],
+   "coverage": "exact",
+   "why": null,
+   "number_checks": [
+    {
+     "number": "52.9%",
+     "value": 52.9,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E1_est1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "15.6%",
+     "value": 15.6,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E2_est1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "89.4%",
+     "value": 89.4,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E6_est1",
+     "field": "mean_treat"
+    },
+    {
+     "number": "22.2%",
+     "value": 22.2,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E6_est1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "62.5%",
+     "value": 62.5,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E5_est1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "100",
+     "value": 100.0,
+     "from": "I14",
+     "found": "exact",
+     "in": "E1_est1",
+     "field": "n_obs"
+    },
+    {
+     "number": "235",
+     "value": 235.0,
+     "from": "I14",
+     "found": "exact",
+     "in": "E5_est1",
+     "field": "n_obs"
+    },
+    {
+     "number": "52.9%",
+     "value": 52.9,
+     "from": "I14",
+     "found": "exact",
+     "in": "E1_est1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "43%",
+     "value": 43.0,
+     "from": "I14",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "8/9",
+   "flag": null
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "NASA-TLX measurements confirmed 43% cognitive load reduction.",
+   "kind": "result",
+   "numbers": [
+    "43%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I14",
+     "page": 1,
+     "text": "Validated through RCTs (N=100) and longitudinal studies (N =235), our solution demonstrates 52.9% defect reduction, 43% cognitive load decrease (NASA-TLX), and the first scalable model for crossinstitutional TDD pedagogy."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "E11_est1"
+   ],
+   "coverage": "exact",
+   "why": null,
+   "number_checks": [
+    {
+     "number": "43%",
+     "value": 43.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E11_est1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "100",
+     "value": 100.0,
+     "from": "I14",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "235",
+     "value": 235.0,
+     "from": "I14",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "52.9%",
+     "value": 52.9,
+     "from": "I14",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "43%",
+     "value": 43.0,
+     "from": "I14",
+     "found": "exact",
+     "in": "E11_est1",
+     "field": "effect_reported"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "2/5",
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "AI augmentation further enhanced performance: LLM-generated tests demonstrated a 3.7 × improvement in creation efficiency, and DeepDebug achieved 92.4% error diagnosis accuracy, cutting average debugging time to 5.2 minutes.",
+   "kind": "result",
+   "numbers": [
+    "3.7 ×",
+    "92.4%",
+    "5.2"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks outcomes and estimates for AI augmentation, test creation efficiency, error diagnosis accuracy, and debugging time of 5.2 minutes (the recorded debugging time mean is 6.9 minutes).",
+   "number_checks": [
+    {
+     "number": "3.7",
+     "value": 3.7,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "92.4%",
+     "value": 92.4,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "5.2",
+     "value": 5.2,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/3",
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "The framework not only addresses the industry-academia gap through structured testing scaffolds but also demonstrates the transformative potential of AI in programming education: its adaptive test generation (boundary case coverage +37%) and personalized debugging hints establish a new intelligent pedagogy standard.",
+   "kind": "result",
+   "numbers": [
+    "+37%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "Mixes a finding with its interpretation.",
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks outcomes for boundary case coverage or AI adaptive test generation; the number 37% appears in the record for assignment completion time, not boundary case coverage.",
+   "number_checks": [
+    {
+     "number": "37%",
+     "value": 37.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/1",
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "Implemented via GitHub Classroom with YAML configuration, this solution offers educators a scalable approach to cultivate both algorithmic thinking and professional verification skills, with open-source adoption already impacting 1,200+ students globally.",
+   "kind": "implication",
+   "numbers": [
+    "1,200+"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "Future work will explore RLbased difficulty adaptation for MOOC-scale deployment.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "CCS Concepts • Software and its engineering; • Applied computing; • Education; Keywords Data Structures Education, Test-Driven Development, Cognitive Load, Automated Feedback, Pedagogical Framework ∗Corresponding Author This work is licensed under a Creative Commons Attribution 4.0 International License."
+  },
+  {
+   "id": "I2",
+   "page": 1,
+   "text": "MIDA 2026, Xi’an, China © 2026 Copyright held by the owner/author(s)."
+  },
+  {
+   "id": "I3",
+   "page": 1,
+   "text": "ACM ISBN 979-8-4007-2155-7/2026/04 https://doi.org/10.1145/3801438.3802324 ACM Reference Format: Luoyi Ren."
+  },
+  {
+   "id": "I4",
+   "page": 1,
+   "text": "Teaching Algorithms and Data Structures with a Test- Driven Development Framework."
+  },
+  {
+   "id": "I5",
+   "page": 1,
+   "text": "In 3rd International Conference on Machine Intelligence and Digital Applications (MIDA 2026), April 24–26, 2026, Xi’an, China."
+  },
+  {
+   "id": "I6",
+   "page": 1,
+   "text": "ACM, New York, NY, USA, 8 pages. https://doi.org/10.1145/3801438."
+  },
+  {
+   "id": "I7",
+   "page": 1,
+   "text": "3802324 1 Introduction Data Structures courses constitute a fundamental pillar of computer science education, bridging theoretical knowledge with practical implementation skills [ 1]."
+  },
+  {
+   "id": "I8",
+   "page": 1,
+   "text": "Nevertheless, these courses persistently exhibit a pedagogical paradox: while students demonstrate strong theoretical comprehension (>80% exam pass rates), multiinstitutional studies confirm >60% fail to implement correct solutions when independently configuring test environments [ 2]."
+  },
+  {
+   "id": "I9",
+   "page": 1,
+   "text": "This well-documented ”implementation gap” originates from cognitive overload in simultaneously managing algorithm design and test infrastructure – a dual-task demand exceeding novices’ working memory capacity, as established by Cognitive Load Theory [3]."
+  },
+  {
+   "id": "I10",
+   "page": 1,
+   "text": "Despite industrial success in reducing defects by 40-60% [ 4], the educational adaptation of Test-Driven Development (TDD) reveals critical limitations."
+  },
+  {
+   "id": "I11",
+   "page": 1,
+   "text": "Current research identifies three systemic gaps: (1) Automated grading systems prioritize efficiency over test-design pedagogy [ 5]; (2) Peer-review models lack industrial TDD rigor [6]; (3) Curricula consistently underestimate cognitive demands of test configuration [ 2]."
+  },
+  {
+   "id": "I12",
+   "page": 1,
+   "text": "Most critically, the integration of boundary/functional test patterns – essential for professional verification – remains absent in 85% of curricula [7]."
+  },
+  {
+   "id": "I13",
+   "page": 1,
+   "text": "To address these challenges, this research introduces a scaffolded TDD framework with three innovations: (1) Cognitive decoupling through pre-built test environments; (2) Integration of 12 industrialgrade test patterns; (3) Real-time feedback for iterative debugging."
+  },
+  {
+   "id": "I14",
+   "page": 1,
+   "text": "Validated through RCTs (N=100) and longitudinal studies (N =235), our solution demonstrates 52.9% defect reduction, 43% cognitive load decrease (NASA-TLX), and the first scalable model for crossinstitutional TDD pedagogy."
+  },
+  {
+   "id": "I15",
+   "page": 1,
+   "text": "This work bridges the critical theorypractice divide in computing education while establishing new standards for industry-aligned curriculum design."
+  }
+ ],
+ "estimates_claimed": {
+  "E1_est1": [
+   "A3"
+  ],
+  "E2_est1": [
+   "A3"
+  ],
+  "E5_est1": [
+   "A3"
+  ],
+  "E6_est1": [
+   "A3"
+  ],
+  "E11_est1": [
+   "A4"
+  ]
+ },
+ "main_unclaimed": [
+  "E3_est1",
+  "E4_est1",
+  "E7_est1",
+  "E8_est1",
+  "E9_est1",
+  "E10_est1",
+  "E12_est1",
+  "E13_est1",
+  "E14_est1",
+  "E15_est1"
+ ],
+ "counts": {
+  "sentences": 8,
+  "results": 4,
+  "with_number": 4,
+  "without_number": 0,
+  "intro_gives_number": 0,
+  "restated": 2,
+  "exact": 2,
+  "consistent": 0,
+  "partial": 0,
+  "none": 2,
+  "numbers_stated": 18,
+  "numbers_found": 10
+ }
+}

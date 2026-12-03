@@ -1,0 +1,1237 @@
+{
+ "tasks": [
+  {
+   "quote": "Study 1 engaged 623 subjects (314 females, 305 males, 4 non-binary or others, aged 33±9) from the general public without medical backgrounds, in which participants reviewed clinical images of skin and performed a binary classification task to distinguish melanoma vs. nevus (Fig. 1b).",
+   "page": 3,
+   "task_id": "T1",
+   "name": "General public melanoma vs. nevus classification",
+   "description": "Participants reviewed clinical images of skin and performed a binary classification task to distinguish melanoma vs. nevus.",
+   "sample": "623 lay people",
+   "check": "page"
+  },
+  {
+   "quote": "Study 2 involved 153 PCPs (66 females, 84 males, 3 non-binary or others, aged 34±10, years of practice experience range from 1 to 25 years, average experience 6 years). They performed a more complex open-ended differential diagnosis with free-text entry.",
+   "page": 4,
+   "task_id": "T2",
+   "name": "PCP differential diagnosis",
+   "description": "Primary care physicians performed an open-ended differential diagnosis of skin diseases with free-text entry.",
+   "sample": "153 primary care physicians",
+   "check": "page"
+  },
+  {
+   "quote": "we additionally recruited 320 medical students (171 females, 141 males, 8 non-binary or others, aged 28±9) with less expertise in dermatology to compare to the cohort reported in Study 2",
+   "page": 4,
+   "task_id": "T3",
+   "name": "Medical student differential diagnosis",
+   "description": "Medical students performed the same open-ended differential diagnosis task as Study 2.",
+   "sample": "320 medical students",
+   "check": "page"
+  },
+  {
+   "quote": "To isolate the impact of task difficulty levels, we compared medical students to PCPs and found that students are more easily misled by LLM than PCPs.",
+   "page": 15,
+   "task_id": "T4",
+   "name": "Pooled PCP and Medical Student deference comparison",
+   "description": "Pooled over T2 and T3 to compare deferential behavior between PCPs and medical students.",
+   "sample": "153 PCPs and 320 medical students",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "In the Human-First paradigm, participants made unassisted initial diagnoses and reported their confidence before receiving AI input at Round 1.",
+   "page": 30,
+   "arm_id": "C",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Without AI Assistance",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Participants made unassisted initial diagnoses",
+   "sample": "All participants in the Human-First paradigm (Round 1)",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "four XAI methods (Basic outcomes with model prediction and confidence",
+   "page": 4,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Basic AI",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Basic outcomes with model prediction and confidence",
+   "sample": "Participants assigned to Basic AI condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "GradCAM: highlighting which areas contribute to the model prediction",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "GradCAM",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "GradCAM: highlighting which areas contribute to the model prediction",
+   "sample": "Participants assigned to GradCAM condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "CBIR: presenting similar images with the same label as the prediction",
+   "page": 4,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "CBIR",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "CBIR: presenting similar images with the same label as the prediction",
+   "sample": "Participants assigned to CBIR condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "multimodal LLM: semantic explanations of the reason for the model prediction",
+   "page": 4,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "LLM",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "multimodal LLM: semantic explanations of the reason for the model prediction",
+   "sample": "Participants assigned to LLM condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "participants also made two decision rounds in AI-First: after making the first round of decision with AI",
+   "page": 4,
+   "arm_id": "T4",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "AI Assistance",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Participants made decisions with the help of AI model outcomes and explanations",
+   "sample": "All participants receiving AI assistance",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "AI-First, where users review both images and AI suggestions before making the final decision",
+   "page": 4,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "AI-First",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "AI-First, where users review both images and AI suggestions before making the final decision",
+   "sample": "Participants assigned to AI-First condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Human-First, where users make a decision first before reviewing AI suggestions",
+   "page": 4,
+   "arm_id": "T5",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "Human-First",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Human-First, where users make a decision first before reviewing AI suggestions",
+   "sample": "Participants assigned to Human-First condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "we additionally recruited 320 medical students (171 females, 141 males, 8 non-binary or others, aged 28±9)",
+   "page": 4,
+   "arm_id": "C4",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Medical Students",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "Medical students performing the diagnosis task",
+   "sample": "Medical students",
+   "n": 320,
+   "n_quote": "we additionally recruited 320 medical students",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Study 2 involved 153 PCPs (66 females, 84 males, 3 non-binary or others, aged 34±10, years of practice experience range from 1 to 25 years, average experience 6 years).",
+   "page": 4,
+   "arm_id": "T6",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "PCPs",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Primary care physicians performing the diagnosis task",
+   "sample": "Primary care physicians",
+   "n": 153,
+   "n_quote": "Study 2 involved 153 PCPs",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Responses for Study 1 were evaluated using standard binary outcome measures.",
+   "page": 5,
+   "outcome_id": "O_Acc",
+   "measure": "diagnostic accuracy",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "Responses for Study 1 were evaluated using standard binary outcome measures.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "two authors with medical expertise manually evaluated all text entered in the “Diagnosis” section to determine the top-1 (based on the first entry) and top-3 accuracy",
+   "page": 5,
+   "outcome_id": "O_Top1",
+   "measure": "top-1 accuracy",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "manually evaluated all text entered in the “Diagnosis” section to determine the top-1 (based on the first entry) compared to the ground truth.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "determine the top-1 (based on the first entry) and top-3 accuracy (based on all three entries) compared to the ground truth.",
+   "page": 5,
+   "outcome_id": "O_Top3",
+   "measure": "top-3 accuracy",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "manually evaluated all text entered in the “Diagnosis” section to determine top-3 accuracy (based on all three entries) compared to the ground truth.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Besides decisions, participants also rated their confidence in their decisions at each round.",
+   "page": 5,
+   "outcome_id": "O_Conf",
+   "measure": "diagnosis confidence",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "Besides decisions, participants also rated their confidence in their decisions at each round.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We term participants who only answered correctly when AI was correct, and therefore answered incorrectly when AI was wrong, as “deferential participants”.",
+   "page": 9,
+   "outcome_id": "O_Deference",
+   "measure": "proportion of deferential participants",
+   "unit": "proportion",
+   "direction": "neutral",
+   "how_measured": "calculated proportion of participants who only answered correctly when AI was correct, and therefore answered incorrectly when AI was wrong",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "ai_deference",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "two-sided Fisher r-to-z test comparing the two correlations: z=2.368, p=0.018, EFig. 3d",
+   "page": 10,
+   "outcome_id": "O_Consistency",
+   "measure": "accuracy-confidence consistency",
+   "unit": "correlation coefficient",
+   "direction": "up",
+   "how_measured": "two-side Fisher r-to-z test to compare correlation difference",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "AI improved average accuracy of the nevus vs. melanoma detection task from 69.7±0.8% to 75.8%±0.7%",
+   "page": 6,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2",
+    "STable 7"
+   ],
+   "statement": "In T1, T_AnyAI versus C_NoAI on O_Acc",
+   "check": "page"
+  },
+  {
+   "quote": "the majority of the improvement came from nevus classification",
+   "page": 7,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "Nevus",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2",
+    "STable 8"
+   ],
+   "statement": "In T1, T_AnyAI versus C_NoAI on O_Acc, for Nevus",
+   "check": "page"
+  },
+  {
+   "quote": "STable 9 | Linear Mixed Model Results on Overall Diagnostic Performance in General Public (Target Outcome: Accuracy, Melanoma Group)",
+   "page": 60,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "Melanoma",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2",
+    "STable 9"
+   ],
+   "statement": "In T1, T_AnyAI versus C_NoAI on O_Acc, for Melanoma",
+   "check": "page"
+  },
+  {
+   "quote": "With the help of AI model humans achieved a more balanced diagnosis performance across patient skin tones",
+   "page": 7,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "Light vs. Dark skin",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2",
+    "STable 11"
+   ],
+   "statement": "In T1, T_AnyAI versus C_NoAI on O_Acc, for Light vs. Dark skin",
+   "check": "page"
+  },
+  {
+   "quote": "general public's diagnostic accuracy improved when AI provided correct predictions",
+   "page": 8,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "AI Right",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In T1, T_AnyAI versus C_NoAI on O_Acc, for AI Right",
+   "check": "page"
+  },
+  {
+   "quote": "while incorrect predictions reduced the performance significantly",
+   "page": 8,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "AI Wrong",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In T1, T_AnyAI versus C_NoAI on O_Acc, for AI Wrong",
+   "check": "page"
+  },
+  {
+   "quote": "followed by CBIR (+6.3%, β=0.063, 95%CI=[0.039, 0.087], p<0.001)",
+   "page": 8,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2",
+    "STable 7"
+   ],
+   "statement": "In T1, T_CBIR versus C_Basic on O_Acc",
+   "check": "page"
+  },
+  {
+   "quote": "GradCAM (+5.5%, β=0.054, 95%CI=[0.028, 0.081], p<0.001)",
+   "page": 8,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2",
+    "STable 7"
+   ],
+   "statement": "In T1, T_GradCAM versus C_Basic on O_Acc",
+   "check": "page"
+  },
+  {
+   "quote": "The LLM explanations provided an improvement of +7.7% (β=0.077, 95%CI=[0.053, 0.101], p<0.001)",
+   "page": 8,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2",
+    "STable 7"
+   ],
+   "statement": "In T1, T_LLM versus C_Basic on O_Acc",
+   "check": "page"
+  },
+  {
+   "quote": "Participants also had a modest increase in diagnosis confidence by 1.5% with AI assistance",
+   "page": 7,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Conf",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "EFig. 1",
+    "STable 10"
+   ],
+   "statement": "In T1, T_AnyAI versus C_NoAI on O_Conf",
+   "check": "page"
+  },
+  {
+   "quote": "Correct LLM advice (+13.4%) enhanced performance more than other AI explanations",
+   "page": 8,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Acc",
+   "subgroup": "AI Right",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2",
+    "STable 12"
+   ],
+   "statement": "In T1, T_LLM versus C_Basic on O_Acc, for AI Right",
+   "check": "page"
+  },
+  {
+   "quote": "incorrect LLM advice decreased performance most (-21.1%, basic -14.6%, GradCAM -15.3%, and CBIR -17.0%, Fig. 2f)",
+   "page": 8,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Acc",
+   "subgroup": "AI Wrong",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2",
+    "STable 12"
+   ],
+   "statement": "In T1, T_LLM versus C_Basic on O_Acc, for AI Wrong",
+   "check": "page"
+  },
+  {
+   "quote": "this was more noticeable when explanations were of low quality",
+   "page": 8,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Acc",
+   "subgroup": "AI Right, Low XAI Quality",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "EFig. 2",
+    "STable 14",
+    "STable 15"
+   ],
+   "statement": "In T1, T_LLM versus C_Basic on O_Acc, for AI Right, Low XAI Quality",
+   "check": "page"
+  },
+  {
+   "quote": "When AI predictions were incorrect, LLM explanations negatively impacted the alignment between participants’ confidence and accuracy",
+   "page": 8,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Consistency",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "EFig. 3"
+   ],
+   "statement": "In T1, T_LLM versus C_NoAI on O_Consistency",
+   "check": "page"
+  },
+  {
+   "quote": "deferential participants had significantly lower initial diagnostic accuracy (65.8%) compared to non-deferential participants (72.5%) before receiving AI suggestions",
+   "page": 11,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "Deferential vs Non-deferential",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "STable 28"
+   ],
+   "statement": "In T1, T_AnyAI versus C_NoAI on O_Acc, for Deferential vs Non-deferential",
+   "check": "page"
+  },
+  {
+   "quote": "LLM explanations led to relatively the largest proportion of fully deferential participants in the general public (Fig. 4c)",
+   "page": 12,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Deference",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4",
+    "STable 30"
+   ],
+   "statement": "In T1, T_LLM versus C_Basic on O_Deference",
+   "check": "page"
+  },
+  {
+   "quote": "both the general public and PCPs had significantly better performance in the first round with AI-First (ps<0.001, Fig. 5a & d)",
+   "page": 12,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_Acc",
+   "subgroup": "full sample",
+   "horizon": "Round 1",
+   "contrast_type": "other",
+   "contrast_type_proposed": "decision_order",
+   "exhibits": [
+    "Fig. 5",
+    "STable 32"
+   ],
+   "statement": "In T1, T_HumanFirst versus C_AIFirst on O_Acc, at Round 1",
+   "check": "page"
+  },
+  {
+   "quote": "In the second round, after humans received the same amount of information, there was no difference between Human-First and AI-First in either study",
+   "page": 12,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_Acc",
+   "subgroup": "full sample",
+   "horizon": "Round 2",
+   "contrast_type": "other",
+   "contrast_type_proposed": "decision_order",
+   "exhibits": [
+    "Fig. 5",
+    "STable 32"
+   ],
+   "statement": "In T1, T_HumanFirst versus C_AIFirst on O_Acc, at Round 2",
+   "check": "page"
+  },
+  {
+   "quote": "putting AI suggestions ahead increased the proportion of deferential participants in most cases (Fig. 5c, f).",
+   "page": 13,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_Deference",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "decision_order",
+   "exhibits": [
+    "Fig. 5",
+    "STable 36"
+   ],
+   "statement": "In T1, T_HumanFirst versus C_AIFirst on O_Deference",
+   "check": "near_page"
+  },
+  {
+   "quote": "The performance was significantly improved with AI suggestions, with a +21.5% in top-1 accuracy",
+   "page": 9,
+   "estimand_id": "E20",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Top1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3",
+    "STable 16"
+   ],
+   "statement": "In T2, T_AnyAI versus C_NoAI on O_Top1",
+   "check": "page"
+  },
+  {
+   "quote": "and a +43.5% in top-3 accuracy",
+   "page": 9,
+   "estimand_id": "E21",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Top3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "EFig. 6",
+    "STable 16"
+   ],
+   "statement": "In T2, T_AnyAI versus C_NoAI on O_Top3",
+   "check": "page"
+  },
+  {
+   "quote": "Improvements were significant in all four major diseases (+19.9-25.0%, ps<0.001, Fig. 3a, STab 17-20).",
+   "page": 9,
+   "estimand_id": "E22",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Top1",
+   "subgroup": "Atopic Dermatitis",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3",
+    "STable 17"
+   ],
+   "statement": "In T2, T_AnyAI versus C_NoAI on O_Top1, for Atopic Dermatitis",
+   "check": "page"
+  },
+  {
+   "quote": "Target Outcome: Top-1 Accuracy, Pityriasis Rosea Group",
+   "page": 73,
+   "estimand_id": "E23",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Top1",
+   "subgroup": "Pityriasis Rosea",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3",
+    "STable 18"
+   ],
+   "statement": "In T2, T_AnyAI versus C_NoAI on O_Top1, for Pityriasis Rosea",
+   "check": "page"
+  },
+  {
+   "quote": "Target Outcome: Top-1 Accuracy, Lyme Group",
+   "page": 74,
+   "estimand_id": "E24",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Top1",
+   "subgroup": "Lyme disease",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3",
+    "STable 19"
+   ],
+   "statement": "In T2, T_AnyAI versus C_NoAI on O_Top1, for Lyme disease",
+   "check": "page"
+  },
+  {
+   "quote": "Target Outcome: Top-1 Accuracy, CTCL Group",
+   "page": 76,
+   "estimand_id": "E25",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Top1",
+   "subgroup": "CTCL",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3",
+    "STable 20"
+   ],
+   "statement": "In T2, T_AnyAI versus C_NoAI on O_Top1, for CTCL",
+   "check": "page"
+  },
+  {
+   "quote": "PCPs had disparate performance across skin tones as 4.6% (β=0.046, 95%CI=[0.013, 0.078], p=0.069, Fig. 3c), which was reduced to 2.9%",
+   "page": 9,
+   "estimand_id": "E26",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Top1",
+   "subgroup": "Light vs. Dark skin",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3",
+    "STable 22"
+   ],
+   "statement": "In T2, T_AnyAI versus C_NoAI on O_Top1, for Light vs. Dark skin",
+   "check": "page"
+  },
+  {
+   "quote": "LLM explanations were the least helpful method (+17.7%) and were 8.1% lower than the best improvement from the Basic explanations",
+   "page": 9,
+   "estimand_id": "E27",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Top1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3",
+    "STable 16"
+   ],
+   "statement": "In T2, T_LLM versus C_Basic on O_Top1",
+   "check": "page"
+  },
+  {
+   "quote": "we only observed significant confidence increase when PCPs were assisted by GradCAM (β=0.028, 95%CI=[0.005, 0.051], p=0.019) and LLM explanations",
+   "page": 9,
+   "estimand_id": "E28",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Conf",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "EFig. 1",
+    "STable 21"
+   ],
+   "statement": "In T2, T_LLM versus C_Basic on O_Conf",
+   "check": "page"
+  },
+  {
+   "quote": "incorrect AI predictions had minimal impact on PCPs’ final decisions across all XAI methods (Fig. 3f, EFig. 2d-2f, βs=0-0.021, ps = 0.328-1.000).",
+   "page": 9,
+   "estimand_id": "E29",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Top1",
+   "subgroup": "AI Wrong",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3",
+    "STable 23",
+    "STable 24"
+   ],
+   "statement": "In T2, T_LLM versus C_Basic on O_Top1, for AI Wrong",
+   "check": "page"
+  },
+  {
+   "quote": "LLM explanations did help improve the alignment between PCP participants’ confidence and accuracy (correlation r=0.494, p=0.010, EFig. 3d",
+   "page": 10,
+   "estimand_id": "E30",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Consistency",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "EFig. 3"
+   ],
+   "statement": "In T2, T_LLM versus C_NoAI on O_Consistency",
+   "check": "page"
+  },
+  {
+   "quote": "Deferential PCPs also had a significantly lower performance in the initial round",
+   "page": 11,
+   "estimand_id": "E31",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Top1",
+   "subgroup": "Deferential vs Non-deferential",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4",
+    "STable 29"
+   ],
+   "statement": "In T2, T_AnyAI versus C_NoAI on O_Top1, for Deferential vs Non-deferential",
+   "check": "page"
+  },
+  {
+   "quote": "LLM resulted in relatively the lowest proportion of deferential PCPs",
+   "page": 12,
+   "estimand_id": "E32",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Deference",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4",
+    "STable 31"
+   ],
+   "statement": "In T2, T_LLM versus C_Basic on O_Deference",
+   "check": "page"
+  },
+  {
+   "quote": "PCPs: β=-0.020, 95%CI=[-0.091, 0.050], p=0.572. Linear mixed models on accuracy with human-AI collaboration paradigm",
+   "page": 12,
+   "estimand_id": "E33",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_Top1",
+   "subgroup": "full sample",
+   "horizon": "Round 2",
+   "contrast_type": "other",
+   "contrast_type_proposed": "decision_order",
+   "exhibits": [
+    "Fig. 5",
+    "STable 34"
+   ],
+   "statement": "In T2, T_HumanFirst versus C_AIFirst on O_Top1, at Round 2",
+   "check": "page"
+  },
+  {
+   "quote": "Linear Mixed Model Results on Differential Portion Across Medical Expertise among PCPs and Medical Students",
+   "page": 82,
+   "estimand_id": "E34",
+   "task_id": "T4",
+   "arm_id": "T6",
+   "vs_arm_id": "C4",
+   "outcome_id": "O_Deference",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "STable 25",
+    "EFig. 4"
+   ],
+   "statement": "In T_pooled, T_PCP versus C_MedStudent on O_Deference",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "majority of the improvement came from nevus classification",
+   "page": 7,
+   "label": "Nevus",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Cases where the ground truth is nevus",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Target Outcome: Accuracy, Melanoma Group",
+   "page": 60,
+   "label": "Melanoma",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Cases where the ground truth is melanoma",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Diagnostic accuracy when patients are light-skinned or dark-skinned across two rounds.",
+   "page": 7,
+   "label": "Light vs. Dark skin",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "patients are light-skinned or dark-skinned",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "general public's diagnostic accuracy improved when AI provided correct predictions",
+   "page": 8,
+   "label": "AI Right",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "definition": "when AI provided correct predictions",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "incorrect predictions reduced the performance significantly",
+   "page": 8,
+   "label": "AI Wrong",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "definition": "when AI provided incorrect predictions",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "high (informativeness score ≥ 3 and correctness score ≥ 3)",
+   "page": 5,
+   "label": "High XAI Quality",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "informativeness score ≥ 3 and correctness score ≥ 3",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "low (informativeness score < 3 or correctness score < 3)",
+   "page": 5,
+   "label": "Low XAI Quality",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "informativeness score < 3 or correctness score < 3",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Diagnostic accuracy changes for the general public under high XAI quality, comparing GradCAM, CBIR, and LLM explanations when AI is right",
+   "page": 33,
+   "label": "AI Right, High XAI Quality",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "correct AI predictions with high XAI quality",
+   "ordered_by": null,
+   "position": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "under low XAI quality conditions, highlighting the effects of right AI suggestions",
+   "page": 33,
+   "label": "AI Right, Low XAI Quality",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "correct AI predictions with low XAI quality",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "under high XAI quality, comparing GradCAM, CBIR, and LLM explanations when AI is wrong",
+   "page": 33,
+   "label": "AI Wrong, High XAI Quality",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "incorrect AI predictions with high XAI quality",
+   "ordered_by": null,
+   "position": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "under low XAI quality conditions, highlighting the effects of... wrong suggestions",
+   "page": 33,
+   "label": "AI Wrong, Low XAI Quality",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "incorrect AI predictions with low XAI quality",
+   "ordered_by": null,
+   "position": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "participants who only answered correctly when AI was correct, and therefore answered incorrectly when AI was wrong, as “deferential participants”",
+   "page": 9,
+   "label": "Deferential",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "definition": "participants who only answered correctly when AI was correct, and therefore answered incorrectly when AI was wrong",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Participants who got at least 1 correct outcome even when AI is incorrect are considered as “non-deferential participants”",
+   "page": 11,
+   "label": "Non-deferential",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "definition": "Participants who got at least 1 correct outcome even when AI is incorrect",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Comparison between deferential (fully compliant with AI suggestions) and non-deferential general populations.",
+   "page": 11,
+   "label": "Deferential vs Non-deferential",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "Comparing deferential and non-deferential groups",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Accuracy of PCPs in identifying atopic dermatitis",
+   "page": 10,
+   "label": "Atopic Dermatitis",
+   "task_ids": [
+    "T2",
+    "T3"
+   ],
+   "definition": "diagnosis of atopic dermatitis",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Target Outcome: Top-1 Accuracy, Pityriasis Rosea Group",
+   "page": 73,
+   "label": "Pityriasis Rosea",
+   "task_ids": [
+    "T2",
+    "T3"
+   ],
+   "definition": "diagnosis of pityriasis rosea",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Target Outcome: Top-1 Accuracy, Lyme Group",
+   "page": 74,
+   "label": "Lyme disease",
+   "task_ids": [
+    "T2",
+    "T3"
+   ],
+   "definition": "diagnosis of Lyme disease",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Target Outcome: Top-1 Accuracy, CTCL Group",
+   "page": 76,
+   "label": "CTCL",
+   "task_ids": [
+    "T2",
+    "T3"
+   ],
+   "definition": "diagnosis of cutaneous T-cell lymphoma",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "Rd. 1 (initial, human accuracy without AI assistance)",
+   "page": 7,
+   "label": "Round 1",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "definition": "initial decision",
+   "check": "page"
+  },
+  {
+   "quote": "Rd. 2 (AI-assisted accuracy)",
+   "page": 7,
+   "label": "Round 2",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "definition": "decision after reviewing AI or without AI",
+   "check": "page"
+  }
+ ]
+}

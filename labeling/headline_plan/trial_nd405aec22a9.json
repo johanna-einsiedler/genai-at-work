@@ -1,0 +1,5179 @@
+{
+ "record_id": "nd405aec22a9",
+ "title": "Designing human and generative AI collaboration: Trade-offs in productivity, satisfaction, and creative diversity",
+ "at": "2026-12-03 16:07",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 33035,
+  "output_tokens": 3273,
+  "thinking_tokens": 9803
+ },
+ "cost": 0.222982,
+ "tasks": [
+  {
+   "quote": "285 students participated in a 2-day study, writing 1,000-word stories without AI (day 1) and with AI assistance (day 2).",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Story writing",
+   "description": "Participants wrote a 1,000-word story following a seven-sequence structure, both without AI on day 1 and with assigned AI collaboration models on day 2.",
+   "sample": "285 students",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "On day 1, participants completed an initial survey... They then wrote a 1,000-word story without any AI assistance",
+   "page": 2,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Day 1 (No AI)",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Wrote a 1,000-word story without any AI assistance.",
+   "sample": "285 students",
+   "n": 285,
+   "n_quote": "285 students participated in a 2-day study, writing 1,000-word stories without AI (day 1)",
+   "n_page": 2,
+   "check": "fragments",
+   "n_check": "page"
+  },
+  {
+   "quote": "In Human Confirmation, the AI handles all four tasks (ideation, outlining, drafting, and editing) and humans confirm or reject the output.",
+   "page": 2,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Human Confirmation",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "The AI handles all four tasks (ideation, outlining, drafting, and editing) and humans confirm or reject the output.",
+   "sample": "Random subset of students",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "In Human Creativity, humans perform preproduction (ideation and outlining) without AI assistance, while the AI executes the production phase (drafting and editing) with humans confirming or rejecting AI output",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Human Creativity",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Humans perform preproduction (ideation and outlining) without AI assistance, while the AI executes the production phase (drafting and editing).",
+   "sample": "Random subset of students",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "In Copilot, humans and AI collaborate throughout the entire process from ideation all the way to editing.",
+   "page": 3,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Copilot",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Humans and AI collaborate throughout the entire process from ideation all the way to editing.",
+   "sample": "Random subset of students",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "exit survey that captured the time spent on each writing stage",
+   "page": 2,
+   "outcome_id": "O1",
+   "measure": "Total completion time",
+   "unit": "time",
+   "direction": "down",
+   "how_measured": "Self-reported time in exit survey",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the Human Creativity group invested more time in outlining",
+   "page": 4,
+   "outcome_id": "O2",
+   "measure": "Time spent on outlining stage",
+   "unit": "time",
+   "direction": "down",
+   "how_measured": "Self-reported time in exit survey",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The Copilot group showed smaller day 1-to-day 2 reductions in drafting time",
+   "page": 4,
+   "outcome_id": "O3",
+   "measure": "Time spent on drafting stage",
+   "unit": "time",
+   "direction": "down",
+   "how_measured": "Self-reported time in exit survey",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "required less editing time",
+   "page": 4,
+   "outcome_id": "O4",
+   "measure": "Time spent on editing stage",
+   "unit": "time",
+   "direction": "down",
+   "how_measured": "Self-reported time in exit survey",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "regression of day 2 completion time against day 1 completion time with controls",
+   "page": 4,
+   "outcome_id": "O5",
+   "measure": "Slope of day 2 completion time regressed on day 1 completion time",
+   "unit": "slope",
+   "direction": "neutral",
+   "how_measured": "Regression coefficient of day 2 time on day 1 time",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "evaluated by two internal (fellow participants) and two external raters... using a 1–7 Likert scale for overall quality",
+   "page": 3,
+   "outcome_id": "O6",
+   "measure": "Overall story quality",
+   "unit": "1-7 Likert scale",
+   "direction": "up",
+   "how_measured": "Rated by two internal and two external raters",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  },
+  {
+   "quote": "using a 1–7 Likert scale for overall quality, originality, interestingness, writing quality, and coherence.",
+   "page": 3,
+   "outcome_id": "O7",
+   "measure": "Story originality",
+   "unit": "1-7 Likert scale",
+   "direction": "up",
+   "how_measured": "Rated by two internal and two external raters",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "under Human Confirmation, interestingness fell below the no-AI baseline",
+   "page": 5,
+   "outcome_id": "O8",
+   "measure": "Story interestingness",
+   "unit": "1-7 Likert scale",
+   "direction": "up",
+   "how_measured": "Rated by two internal and two external raters",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "using a 1–7 Likert scale for overall quality, originality, interestingness, writing quality, and coherence.",
+   "page": 3,
+   "outcome_id": "O9",
+   "measure": "Story writing quality",
+   "unit": "1-7 Likert scale",
+   "direction": "up",
+   "how_measured": "Rated by two internal and two external raters",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "and overall quality and coherence also declined but were not statistically significant",
+   "page": 5,
+   "outcome_id": "O10",
+   "measure": "Story coherence",
+   "unit": "1-7 Likert scale",
+   "direction": "up",
+   "how_measured": "Rated by two internal and two external raters",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "regression of day 2 Overall Quality on day 1 Overall Quality",
+   "page": 5,
+   "outcome_id": "O11",
+   "measure": "Slope of day 2 overall quality regressed on day 1 overall quality",
+   "unit": "slope",
+   "direction": "neutral",
+   "how_measured": "Regression coefficient of day 2 quality on day 1 quality",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "They responded to three questions: “How would you rate your overall satisfaction with the writing process?,”",
+   "page": 7,
+   "outcome_id": "O12",
+   "measure": "Overall satisfaction with the writing process",
+   "unit": "1-7 Likert scale",
+   "direction": "up",
+   "how_measured": "Self-reported on a 7-point Likert scale in exit survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "“Did the writing process allow for flexibility to achieve what you wanted?,”",
+   "page": 7,
+   "outcome_id": "O13",
+   "measure": "Perceived flexibility of the writing process",
+   "unit": "1-7 Likert scale",
+   "direction": "up",
+   "how_measured": "Self-reported on a 7-point Likert scale in exit survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "“Do you feel confident that you will be able to achieve your writing goals with this process?”",
+   "page": 7,
+   "outcome_id": "O14",
+   "measure": "Perceived effectiveness of the writing process",
+   "unit": "1-7 Likert scale",
+   "direction": "up",
+   "how_measured": "Self-reported on a 7-point Likert scale in exit survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Their satisfaction with AI support was assessed through the question: “How satisfied were you with the AI-human collaboration experience",
+   "page": 7,
+   "outcome_id": "O15",
+   "measure": "Satisfaction with AI support",
+   "unit": "1-7 Likert scale",
+   "direction": "up",
+   "how_measured": "Self-reported in day 2 exit survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "They rated the effectiveness of AI assistance by answering: “How satisfied are you with the AI’s help in your writing",
+   "page": 7,
+   "outcome_id": "O16",
+   "measure": "Perceived effectiveness of AI assistance",
+   "unit": "1-7 Likert scale",
+   "direction": "up",
+   "how_measured": "Self-reported in day 2 exit survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "participants quantified AI’s contribution by answering: “Please specify ChatGPT’s contribution to generating the story, using a scale from 0 to 100%",
+   "page": 7,
+   "outcome_id": "O17",
+   "measure": "Perceived AI contribution to the story",
+   "unit": "Percentage (0-100%)",
+   "direction": "neutral",
+   "how_measured": "Self-reported in day 2 exit survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "number of genres incorporated in each story rose with the amount of creative work assigned to AI",
+   "page": 5,
+   "outcome_id": "O18",
+   "measure": "Number of genres incorporated per story",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "GPT-4o classification into nine literary genres",
+   "finding_type": "output_diversity",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "genre_count",
+   "check": "page"
+  },
+  {
+   "quote": "Genre similarity was calculated using cosine similarity between each story’s genre vector",
+   "page": 5,
+   "outcome_id": "O19",
+   "measure": "Genre similarity within group",
+   "unit": "cosine similarity",
+   "direction": "neutral",
+   "how_measured": "Cosine similarity between story genre vector and group average",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page",
+   "finding_type_model": "output_diversity"
+  },
+  {
+   "quote": "These were calculated using cosine similarity between each story’s embedding and the average embedding PNAS Nexus, 2026, Volume 5, Issue",
+   "page": 5,
+   "outcome_id": "O20",
+   "measure": "Semantic story similarity within group",
+   "unit": "cosine similarity",
+   "direction": "neutral",
+   "how_measured": "Cosine similarity of OpenAI text embeddings within group",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "model_quote": "These were calculated using cosine similarity between each story’s embedding and the average embedding of other stories in its group",
+   "check": "snapped",
+   "finding_type_model": "output_diversity"
+  },
+  {
+   "quote": "Participants in Human Confirmation expressed less pride in the final story than participants in Human Creativity and Copilot combined",
+   "page": 9,
+   "outcome_id": "O21",
+   "measure": "Expressed pride in the final story",
+   "unit": "binary or frequency",
+   "direction": "up",
+   "how_measured": "Structured coding analysis of post-study reflection essays by a large language model",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "and a weaker sense of partnership with AI",
+   "page": 9,
+   "outcome_id": "O22",
+   "measure": "Sense of partnership with AI",
+   "unit": "binary or frequency",
+   "direction": "up",
+   "how_measured": "Structured coding analysis of post-study reflection essays by a large language model",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Additionally, participants indicated whether they would use the same process again (binary Yes/No)",
+   "page": 7,
+   "outcome_id": "O23",
+   "measure": "Intent to reuse the writing process",
+   "unit": "Binary (Yes/No)",
+   "direction": "up",
+   "how_measured": "Self-reported in exit survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Total completion time was 36.2% lower on day 2 than on day 1",
+   "page": 4,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Story writing, Human Confirmation versus Day 1 (No AI) on Total completion time.",
+   "check": "page"
+  },
+  {
+   "quote": "Total completion time was 36.2% lower on day 2 than on day 1",
+   "page": 4,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Story writing, Human Creativity versus Day 1 (No AI) on Total completion time.",
+   "check": "page"
+  },
+  {
+   "quote": "Total completion time was 36.2% lower on day 2 than on day 1",
+   "page": 4,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Story writing, Copilot versus Day 1 (No AI) on Total completion time.",
+   "check": "page"
+  },
+  {
+   "quote": "total completion times were similar across the three day 2 designs",
+   "page": 4,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Story writing, Human Creativity versus Human Confirmation on Total completion time, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "total completion times were similar across the three day 2 designs",
+   "page": 4,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Story writing, Copilot versus Human Confirmation on Total completion time, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "while the Human Creativity group invested more time in outlining",
+   "page": 4,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Story writing, Human Creativity versus Human Confirmation on Time spent on outlining stage, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "time allocation across writing stages differed by model",
+   "page": 4,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Story writing, Copilot versus Human Confirmation on Time spent on outlining stage, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "while the Human Creativity group invested more time in outlining but showed a larger reduction in drafting time.",
+   "page": 4,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Story writing, Human Creativity versus Human Confirmation on Time spent on drafting stage, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "The Copilot group showed smaller day 1-to-day 2 reductions in drafting time",
+   "page": 4,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Story writing, Copilot versus Human Confirmation on Time spent on drafting stage, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "time allocation across writing stages differed by model",
+   "page": 4,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Story writing, Human Creativity versus Human Confirmation on Time spent on editing stage, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "The Copilot group showed smaller day 1-to-day 2 reductions in drafting time but required less editing time",
+   "page": 4,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Story writing, Copilot versus Human Confirmation on Time spent on editing stage, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "The relationship between day 1 and day 2 completion times varied significantly across collaboration models.",
+   "page": 4,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Story writing, Human Creativity versus Human Confirmation on Slope of day 2 completion time regressed on day 1 completion time, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "The relationship between day 1 and day 2 completion times varied significantly across collaboration models.",
+   "page": 4,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Story writing, Copilot versus Human Confirmation on Slope of day 2 completion time regressed on day 1 completion time, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "and overall quality and coherence also declined but were not statistically significant",
+   "page": 5,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Story writing, Human Confirmation versus Day 1 (No AI) on Overall story quality.",
+   "check": "page"
+  },
+  {
+   "quote": "Human Creativity and Copilot showed no such declines",
+   "page": 5,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Story writing, Human Creativity versus Day 1 (No AI) on Overall story quality.",
+   "check": "page"
+  },
+  {
+   "quote": "Human Creativity and Copilot showed no such declines",
+   "page": 5,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Story writing, Copilot versus Day 1 (No AI) on Overall story quality.",
+   "check": "page"
+  },
+  {
+   "quote": "The corresponding contrast with Human Creativity was smaller",
+   "page": 5,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Story writing, Human Creativity versus Human Confirmation on Overall story quality, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "change in overall quality was lower under Human Confirmation than under Copilot",
+   "page": 5,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Story writing, Copilot versus Human Confirmation on Overall story quality, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "under Human Confirmation, interestingness fell below the no-AI baseline",
+   "page": 5,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Story writing, Human Confirmation versus Day 1 (No AI) on Story interestingness.",
+   "check": "page"
+  },
+  {
+   "quote": "Human Creativity and Copilot showed no such declines",
+   "page": 5,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Story writing, Human Creativity versus Day 1 (No AI) on Story interestingness.",
+   "check": "page"
+  },
+  {
+   "quote": "Human Creativity and Copilot showed no such declines",
+   "page": 5,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Story writing, Copilot versus Day 1 (No AI) on Story interestingness.",
+   "check": "page"
+  },
+  {
+   "quote": "The lower overall quality under Human Confirmation stems primarily from reduced interestingness and coherence",
+   "page": 5,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Story writing, Human Creativity versus Human Confirmation on Story interestingness, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "The lower overall quality under Human Confirmation stems primarily from reduced interestingness and coherence",
+   "page": 5,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Story writing, Copilot versus Human Confirmation on Story interestingness, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "and overall quality and coherence also declined but were not statistically significant",
+   "page": 5,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Story writing, Human Confirmation versus Day 1 (No AI) on Story coherence.",
+   "check": "page"
+  },
+  {
+   "quote": "Human Creativity and Copilot showed no such declines",
+   "page": 5,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Story writing, Human Creativity versus Day 1 (No AI) on Story coherence.",
+   "check": "page"
+  },
+  {
+   "quote": "Human Creativity and Copilot showed no such declines",
+   "page": 5,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Story writing, Copilot versus Day 1 (No AI) on Story coherence.",
+   "check": "page"
+  },
+  {
+   "quote": "The lower overall quality under Human Confirmation stems primarily from reduced interestingness and coherence",
+   "page": 5,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Story writing, Human Creativity versus Human Confirmation on Story coherence, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "The lower overall quality under Human Confirmation stems primarily from reduced interestingness and coherence",
+   "page": 5,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Story writing, Copilot versus Human Confirmation on Story coherence, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "writers with stronger day 1 (no-AI) performance were less effective under Human Confirmation than under Human Creativity or Copilot",
+   "page": 5,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Story writing, Human Creativity versus Human Confirmation on Slope of day 2 overall quality regressed on day 1 overall quality, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "writers with stronger day 1 (no-AI) performance were less effective under Human Confirmation than under Human Creativity or Copilot",
+   "page": 5,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Story writing, Copilot versus Human Confirmation on Slope of day 2 overall quality regressed on day 1 overall quality, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean values and 95% CIs of overall story quality on day 2 (with AI) across collaboration groups, categorized by low, average, and high DAT scores.",
+   "page": 6,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "Low DAT score",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Story writing, Human Creativity versus Human Confirmation on Overall story quality, for Low DAT score, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean values and 95% CIs of overall story quality on day 2 (with AI) across collaboration groups, categorized by low, average, and high DAT scores.",
+   "page": 6,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "Low DAT score",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Story writing, Copilot versus Human Confirmation on Overall story quality, for Low DAT score, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Writers in the Average and High DAT groups produced higher-quality stories under Human Creativity and Copilot than under Human Confirmation.",
+   "page": 5,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "Average DAT score",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Story writing, Human Creativity versus Human Confirmation on Overall story quality, for Average DAT score, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Writers in the Average and High DAT groups produced higher-quality stories under Human Creativity and Copilot than under Human Confirmation.",
+   "page": 5,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "Average DAT score",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Story writing, Copilot versus Human Confirmation on Overall story quality, for Average DAT score, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Writers in the Average and High DAT groups produced higher-quality stories under Human Creativity and Copilot than under Human Confirmation.",
+   "page": 5,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "High DAT score",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Story writing, Human Creativity versus Human Confirmation on Overall story quality, for High DAT score, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Writers in the Average and High DAT groups produced higher-quality stories under Human Creativity and Copilot than under Human Confirmation.",
+   "page": 5,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "High DAT score",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Story writing, Copilot versus Human Confirmation on Overall story quality, for High DAT score, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "The Human Creativity and Copilot groups reported higher levels of satisfaction, perceived flexibility, and effectiveness on day 2 compared to the Human Confirmation group.",
+   "page": 5,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Story writing, Human Creativity versus Human Confirmation on Overall satisfaction with the writing process, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "The Human Creativity and Copilot groups reported higher levels of satisfaction, perceived flexibility, and effectiveness on day 2 compared to the Human Confirmation group.",
+   "page": 5,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Story writing, Copilot versus Human Confirmation on Overall satisfaction with the writing process, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Overall process satisfaction did not improve under Human Confirmation",
+   "page": 5,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Story writing, Human Confirmation versus Day 1 (No AI) on Overall satisfaction with the writing process.",
+   "check": "page"
+  },
+  {
+   "quote": "whereas Human Creativity and Copilot improved on several other process items",
+   "page": 5,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Story writing, Human Creativity versus Day 1 (No AI) on Overall satisfaction with the writing process.",
+   "check": "page"
+  },
+  {
+   "quote": "whereas Human Creativity and Copilot improved on several other process items",
+   "page": 5,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Story writing, Copilot versus Day 1 (No AI) on Overall satisfaction with the writing process.",
+   "check": "page"
+  },
+  {
+   "quote": "Under Human Confirmation it fell... no comparable decline under Human Creativity or Copilot.",
+   "page": 5,
+   "estimand_id": "E42",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Story writing, Human Confirmation versus Day 1 (No AI) on Perceived flexibility of the writing process.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Under Human Confirmation it fell... no comparable decline under Human Creativity or Copilot.",
+   "page": 5,
+   "estimand_id": "E43",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Story writing, Human Creativity versus Day 1 (No AI) on Perceived flexibility of the writing process.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Under Human Confirmation it fell... no comparable decline under Human Creativity or Copilot.",
+   "page": 5,
+   "estimand_id": "E44",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Story writing, Copilot versus Day 1 (No AI) on Perceived flexibility of the writing process.",
+   "check": "fragments"
+  },
+  {
+   "quote": "The Human Creativity and Copilot groups reported higher levels of satisfaction, perceived flexibility, and effectiveness on day 2 compared to the Human Confirmation group.",
+   "page": 5,
+   "estimand_id": "E45",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Story writing, Human Creativity versus Human Confirmation on Perceived flexibility of the writing process, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "The Human Creativity and Copilot groups reported higher levels of satisfaction, perceived flexibility, and effectiveness on day 2 compared to the Human Confirmation group.",
+   "page": 5,
+   "estimand_id": "E46",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Story writing, Copilot versus Human Confirmation on Perceived flexibility of the writing process, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "The Human Creativity and Copilot groups reported higher levels of satisfaction, perceived flexibility, and effectiveness on day 2 compared to the Human Confirmation group.",
+   "page": 5,
+   "estimand_id": "E47",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Story writing, Human Creativity versus Human Confirmation on Perceived effectiveness of the writing process, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "The Human Creativity and Copilot groups reported higher levels of satisfaction, perceived flexibility, and effectiveness on day 2 compared to the Human Confirmation group.",
+   "page": 5,
+   "estimand_id": "E48",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Story writing, Copilot versus Human Confirmation on Perceived effectiveness of the writing process, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "but reported lower ratings for both AI effectiveness and satisfaction with AI assistance",
+   "page": 5,
+   "estimand_id": "E49",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Story writing, Human Creativity versus Human Confirmation on Satisfaction with AI support, at Day 2.",
+   "check": "near_page"
+  },
+  {
+   "quote": "but reported lower ratings for both AI effectiveness and satisfaction with AI assistance",
+   "page": 5,
+   "estimand_id": "E50",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Story writing, Copilot versus Human Confirmation on Satisfaction with AI support, at Day 2.",
+   "check": "near_page"
+  },
+  {
+   "quote": "but reported lower ratings for both AI effectiveness and satisfaction with AI assistance",
+   "page": 5,
+   "estimand_id": "E51",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O16",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Story writing, Human Creativity versus Human Confirmation on Perceived effectiveness of AI assistance, at Day 2.",
+   "check": "near_page"
+  },
+  {
+   "quote": "but reported lower ratings for both AI effectiveness and satisfaction with AI assistance",
+   "page": 5,
+   "estimand_id": "E52",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O16",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Story writing, Copilot versus Human Confirmation on Perceived effectiveness of AI assistance, at Day 2.",
+   "check": "near_page"
+  },
+  {
+   "quote": "Human Confirmation group acknowledged greater AI contribution... but reported lower ratings for both AI effectiveness and satisfaction with AI assistance",
+   "page": 5,
+   "estimand_id": "E53",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O17",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Story writing, Human Creativity versus Human Confirmation on Perceived AI contribution to the story, at Day 2.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Human Confirmation group acknowledged greater AI contribution... but reported lower ratings for both AI effectiveness and satisfaction with AI assistance",
+   "page": 5,
+   "estimand_id": "E54",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O17",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Story writing, Copilot versus Human Confirmation on Perceived AI contribution to the story, at Day 2.",
+   "check": "fragments"
+  },
+  {
+   "quote": "The Human Confirmation group showed the highest average number of genres per story ... followed by Copilot ... Human Creativity ... and writing without AI",
+   "page": 5,
+   "estimand_id": "E55",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Story writing, Human Confirmation versus Day 1 (No AI) on Number of genres incorporated per story.",
+   "check": "fragments"
+  },
+  {
+   "quote": "The Human Confirmation group showed the highest average number of genres per story ... followed by Copilot ... Human Creativity ... and writing without AI",
+   "page": 5,
+   "estimand_id": "E56",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Story writing, Human Creativity versus Day 1 (No AI) on Number of genres incorporated per story.",
+   "check": "fragments"
+  },
+  {
+   "quote": "The Human Confirmation group showed the highest average number of genres per story ... followed by Copilot ... Human Creativity ... and writing without AI",
+   "page": 5,
+   "estimand_id": "E57",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Story writing, Copilot versus Day 1 (No AI) on Number of genres incorporated per story.",
+   "check": "fragments"
+  },
+  {
+   "quote": "The Human Confirmation group showed the highest average number of genres per story ... followed by Copilot ... Human Creativity ... and writing without AI",
+   "page": 5,
+   "estimand_id": "E58",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O18",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Story writing, Human Creativity versus Human Confirmation on Number of genres incorporated per story, at Day 2.",
+   "check": "fragments"
+  },
+  {
+   "quote": "The Human Confirmation group showed the highest average number of genres per story ... followed by Copilot ... Human Creativity ... and writing without AI",
+   "page": 5,
+   "estimand_id": "E59",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O18",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Story writing, Copilot versus Human Confirmation on Number of genres incorporated per story, at Day 2.",
+   "check": "fragments"
+  },
+  {
+   "quote": "The Human Confirmation group demonstrated significantly higher genre similarity ... compared to writing without AI",
+   "page": 5,
+   "estimand_id": "E60",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O19",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Story writing, Human Confirmation versus Day 1 (No AI) on Genre similarity within group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "In contrast, other conditions which continued to involve human participation in ideation and outlining showed no statistically significant increases in genre similarity compared to writing without AI",
+   "page": 5,
+   "estimand_id": "E61",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O19",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Story writing, Human Creativity versus Day 1 (No AI) on Genre similarity within group.",
+   "check": "page"
+  },
+  {
+   "quote": "In contrast, other conditions which continued to involve human participation in ideation and outlining showed no statistically significant increases in genre similarity compared to writing without AI",
+   "page": 5,
+   "estimand_id": "E62",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O19",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Story writing, Copilot versus Day 1 (No AI) on Genre similarity within group.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 4 B demonstrates that when humans were excluded from preproduction, genre similarity increased within groups.",
+   "page": 5,
+   "estimand_id": "E63",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O19",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Story writing, Human Creativity versus Human Confirmation on Genre similarity within group, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 4 B demonstrates that when humans were excluded from preproduction, genre similarity increased within groups.",
+   "page": 5,
+   "estimand_id": "E64",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O19",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Story writing, Copilot versus Human Confirmation on Genre similarity within group, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "All AI-assisted conditions showed higher similarity than the day 1 stories",
+   "page": 7,
+   "estimand_id": "E65",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O20",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Story writing, Human Confirmation versus Day 1 (No AI) on Semantic story similarity within group.",
+   "check": "page"
+  },
+  {
+   "quote": "All AI-assisted conditions showed higher similarity than the day 1 stories",
+   "page": 7,
+   "estimand_id": "E66",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O20",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Story writing, Human Creativity versus Day 1 (No AI) on Semantic story similarity within group.",
+   "check": "page"
+  },
+  {
+   "quote": "All AI-assisted conditions showed higher similarity than the day 1 stories",
+   "page": 7,
+   "estimand_id": "E67",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O20",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Story writing, Copilot versus Day 1 (No AI) on Semantic story similarity within group.",
+   "check": "page"
+  },
+  {
+   "quote": "and among the randomized day 2 designs similarity was highest where AI led ideation.",
+   "page": 7,
+   "estimand_id": "E68",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O20",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Story writing, Human Creativity versus Human Confirmation on Semantic story similarity within group, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "and among the randomized day 2 designs similarity was highest where AI led ideation.",
+   "page": 7,
+   "estimand_id": "E69",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O20",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Story writing, Copilot versus Human Confirmation on Semantic story similarity within group, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Participants in Human Confirmation expressed less pride in the final story than participants in Human Creativity and Copilot combined",
+   "page": 9,
+   "estimand_id": "E70",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O21",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Story writing, Human Creativity versus Human Confirmation on Expressed pride in the final story, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Participants in Human Confirmation expressed less pride in the final story than participants in Human Creativity and Copilot combined",
+   "page": 9,
+   "estimand_id": "E71",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O21",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Story writing, Copilot versus Human Confirmation on Expressed pride in the final story, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "and a weaker sense of partnership with AI",
+   "page": 9,
+   "estimand_id": "E72",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O22",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Story writing, Human Creativity versus Human Confirmation on Sense of partnership with AI, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "and a weaker sense of partnership with AI",
+   "page": 9,
+   "estimand_id": "E73",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O22",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Story writing, Copilot versus Human Confirmation on Sense of partnership with AI, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Human Creativity and Copilot did not differ on these dimensions (P = 0.28 for pride; P = 0.11 for partnership).",
+   "page": 9,
+   "estimand_id": "E74",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O21",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Story writing, Human Creativity versus Copilot on Expressed pride in the final story, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Human Creativity and Copilot did not differ on these dimensions (P = 0.28 for pride; P = 0.11 for partnership).",
+   "page": 9,
+   "estimand_id": "E75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O22",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Story writing, Human Creativity versus Copilot on Sense of partnership with AI, at Day 2.",
+   "check": "page"
+  },
+  {
+   "quote": "The day 1-to-day 2 differences for Human Creativity and Copilot were not statistically distinguishable from one another.",
+   "page": 5,
+   "estimand_id": "E76",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "Day 2",
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Story writing, Human Creativity versus Copilot on Overall story quality, at Day 2.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "E12_1",
+   "estimand_id": "E12",
+   "role": "main",
+   "why_role": "Only estimate provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "Regression of day 2 time on day 1 time",
+   "n_ref": null,
+   "mean_ref": 0.32,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.0,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "The Human Confirmation model demonstrated an intermediate effect A B Figure 1Completion",
+   "mean_ref_page": 4,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The Human Creativity model, however, eliminated these productivity differ- ences (b = 0, P = 0 .956)",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "model_mean_ref_quote": "The Human Confirmation model demonstrated an intermediate effect ( b = 0.32 , P < 0.05 )",
+   "mean_ref_check": "snapped"
+  },
+  {
+   "estimate_id": "E13_1",
+   "estimand_id": "E13",
+   "role": "main",
+   "why_role": "Only estimate provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "Regression of day 2 time on day 1 time",
+   "n_ref": null,
+   "mean_ref": 0.32,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.7,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "The Human Confirmation model demonstrated an intermediate effect A B Figure 1Completion",
+   "mean_ref_page": 4,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "In the Copilot model, while the productivity gap modestly nar- rowed, the relative differences in completion times among par- ticipants remained significant (b = 0 .70, P < 0.001).",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "model_mean_ref_quote": "The Human Confirmation model demonstrated an intermediate effect ( b = 0.32 , P < 0.05 )",
+   "mean_ref_check": "snapped"
+  },
+  {
+   "estimate_id": "E17_1",
+   "estimand_id": "E17",
+   "role": "main",
+   "why_role": "Only estimate provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Participant-fixed-effects difference-in-differences model",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": -0.271,
+   "effect_type": "difference_in_differences",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.079,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The cor - responding contrast with Human Creativity was smaller ( b = −0.271 , P = 0.079 ), not statistically significant at the 0.05 level.",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E18_1",
+   "estimand_id": "E18",
+   "role": "main",
+   "why_role": "Only estimate provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Participant-fixed-effects difference-in-differences model",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": -0.43,
+   "effect_type": "difference_in_differences",
+   "effect_units": "points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.007,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "However, a participant-fixed- effects difference-in-differences model showed that the day 1-to- day 2 change in overall quality was lower under Human Confirmation than under Copilot ( b = −0.43 , P = 0.007 ).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E19_1",
+   "estimand_id": "E19",
+   "role": "main",
+   "why_role": "Raw difference is preferred as main.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Within-person paired test",
+   "n_ref": null,
+   "mean_ref": 4.96,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 4.72,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.046,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Within-person paired tests show the same pattern in absolute terms: under Human Confirmation, interestingness fell below the no-AI base - line (4.96 to 4.72; paired-t P = 0.046 , d = −0.22 )",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E19_2",
+   "estimand_id": "E19",
+   "role": "supporting",
+   "why_role": "Standardized difference reported alongside raw values.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Within-person paired test",
+   "n_ref": null,
+   "mean_ref": 4.96,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 4.72,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": -0.22,
+   "effect_type": "standardized_difference",
+   "effect_units": "SDs",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.046,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Within-person paired tests show the same pattern in absolute terms: under Human Confirmation, interestingness fell below the no-AI base - line (4.96 to 4.72; paired-t P = 0.046 , d = −0.22 )",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E42_1",
+   "estimand_id": "E42",
+   "role": "main",
+   "why_role": "Raw difference is preferred as main.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Within-person paired test",
+   "n_ref": null,
+   "mean_ref": 5.1,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 4.31,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.002,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Under Human Confirmation it fell from 5.10 to 4.31 (paired-t P = 0.002 , d = −0.39 ), with no comparable decline under Human Creativity or Copilot.",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E42_2",
+   "estimand_id": "E42",
+   "role": "supporting",
+   "why_role": "Standardized difference reported alongside raw values.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Within-person paired test",
+   "n_ref": null,
+   "mean_ref": 5.1,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 4.31,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": -0.39,
+   "effect_type": "standardized_difference",
+   "effect_units": "SDs",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.002,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Under Human Confirmation it fell from 5.10 to 4.31 (paired-t P = 0.002 , d = −0.39 ), with no comparable decline under Human Creativity or Copilot.",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E55_1",
+   "estimand_id": "E55",
+   "role": "main",
+   "why_role": "Only estimate provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Sample means",
+   "n_ref": null,
+   "mean_ref": 3.45,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 4.07,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The Human Confirmation group showed the highest average number of genres per story (mean = 4.07, 95% CI = [3.90, 4.23]), followed by Copilot (mean = 3.76, 95% CI = [3.60, 3.92]), Human Creativity (mean = 3.55, 95% CI = [3.40, 3.69]), and writing without AI (mean = 3.45, 95% CI = [3.36, 3.53]).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E56_1",
+   "estimand_id": "E56",
+   "role": "main",
+   "why_role": "Only estimate provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Sample means",
+   "n_ref": null,
+   "mean_ref": 3.45,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 3.55,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The Human Confirmation group showed the highest average number of genres per story (mean = 4.07, 95% CI = [3.90, 4.23]), followed by Copilot (mean = 3.76, 95% CI = [3.60, 3.92]), Human Creativity (mean = 3.55, 95% CI = [3.40, 3.69]), and writing without AI (mean = 3.45, 95% CI = [3.36, 3.53]).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E57_1",
+   "estimand_id": "E57",
+   "role": "main",
+   "why_role": "Only estimate provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Sample means",
+   "n_ref": null,
+   "mean_ref": 3.45,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 3.76,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The Human Confirmation group showed the highest average number of genres per story (mean = 4.07, 95% CI = [3.90, 4.23]), followed by Copilot (mean = 3.76, 95% CI = [3.60, 3.92]), Human Creativity (mean = 3.55, 95% CI = [3.40, 3.69]), and writing without AI (mean = 3.45, 95% CI = [3.36, 3.53]).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E58_1",
+   "estimand_id": "E58",
+   "role": "main",
+   "why_role": "Only estimate provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Sample means",
+   "n_ref": null,
+   "mean_ref": 4.07,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 3.55,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The Human Confirmation group showed the highest average number of genres per story (mean = 4.07, 95% CI = [3.90, 4.23]), followed by Copilot (mean = 3.76, 95% CI = [3.60, 3.92]), Human Creativity (mean = 3.55, 95% CI = [3.40, 3.69]), and writing without AI (mean = 3.45, 95% CI = [3.36, 3.53]).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E59_1",
+   "estimand_id": "E59",
+   "role": "main",
+   "why_role": "Only estimate provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Sample means",
+   "n_ref": null,
+   "mean_ref": 4.07,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 3.76,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The Human Confirmation group showed the highest average number of genres per story (mean = 4.07, 95% CI = [3.90, 4.23]), followed by Copilot (mean = 3.76, 95% CI = [3.60, 3.92]), Human Creativity (mean = 3.55, 95% CI = [3.40, 3.69]), and writing without AI (mean = 3.45, 95% CI = [3.36, 3.53]).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E60_1",
+   "estimand_id": "E60",
+   "role": "main",
+   "why_role": "Only estimate provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Sample means",
+   "n_ref": null,
+   "mean_ref": 0.532,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.592,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The Human Confirmation group demonstrated significantly higher genre similarity (mean = 0.592, 95% CI = [0.585, 0.598]) compared to writing without AI (mean = 0.532, 95% CI = [0.530, 0.534]).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E61_1",
+   "estimand_id": "E61",
+   "role": "main",
+   "why_role": "Only estimate provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Sample means",
+   "n_ref": null,
+   "mean_ref": 0.532,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.533,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "The Human Confirmation group demonstrated significantly higher genre similarity (mean = 0.592, 95% CI = [0.585, 0.598]) compared to writing without AI (mean = 0.532, 95% CI = [0.530, 0.534]).",
+   "mean_ref_page": 5,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "In contrast, other condi - tions which continued to involve human participation in ideation and outlining showed no statistically significant increases in genre similarity compared to writing without AI (Human Creativity: mean = 0.533, 95% CI = [0.526, 0.539]; Copilot: mean = 0.527, 95% CI = [0.521, 0.534]).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E62_1",
+   "estimand_id": "E62",
+   "role": "main",
+   "why_role": "Only estimate provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Sample means",
+   "n_ref": null,
+   "mean_ref": 0.532,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.527,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "The Human Confirmation group demonstrated significantly higher genre similarity (mean = 0.592, 95% CI = [0.585, 0.598]) compared to writing without AI (mean = 0.532, 95% CI = [0.530, 0.534]).",
+   "mean_ref_page": 5,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "In contrast, other condi - tions which continued to involve human participation in ideation and outlining showed no statistically significant increases in genre similarity compared to writing without AI (Human Creativity: mean = 0.533, 95% CI = [0.526, 0.539]; Copilot: mean = 0.527, 95% CI = [0.521, 0.534]).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E63_1",
+   "estimand_id": "E63",
+   "role": "main",
+   "why_role": "Only estimate provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Sample means",
+   "n_ref": null,
+   "mean_ref": 0.592,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.533,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "The Human Confirmation group demonstrated significantly higher genre similarity (mean = 0.592, 95% CI = [0.585, 0.598]) compared to writing without AI (mean = 0.532, 95% CI = [0.530, 0.534]).",
+   "mean_ref_page": 5,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "In contrast, other condi - tions which continued to involve human participation in ideation and outlining showed no statistically significant increases in genre similarity compared to writing without AI (Human Creativity: mean = 0.533, 95% CI = [0.526, 0.539]; Copilot: mean = 0.527, 95% CI = [0.521, 0.534]).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E64_1",
+   "estimand_id": "E64",
+   "role": "main",
+   "why_role": "Only estimate provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Sample means",
+   "n_ref": null,
+   "mean_ref": 0.592,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.527,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "The Human Confirmation group demonstrated significantly higher genre similarity (mean = 0.592, 95% CI = [0.585, 0.598]) compared to writing without AI (mean = 0.532, 95% CI = [0.530, 0.534]).",
+   "mean_ref_page": 5,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "In contrast, other condi - tions which continued to involve human participation in ideation and outlining showed no statistically significant increases in genre similarity compared to writing without AI (Human Creativity: mean = 0.533, 95% CI = [0.526, 0.539]; Copilot: mean = 0.527, 95% CI = [0.521, 0.534]).",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E65_1",
+   "estimand_id": "E65",
+   "role": "main",
+   "why_role": "Only estimate provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Sample means",
+   "n_ref": null,
+   "mean_ref": 0.647,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.779,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The Human Confirmation group, where AI had the greatest role, showed the highest similarity (mean = 0.779, 95% CI = [0.767, 0.790]), followed by Copilot (mean = 0.743, 95% CI = [0.731, 0.755]), Human Creativity (mean = 0.710, 95% CI = [0.700, 0.720]), and writing without AI (mean = 0.647, 95% CI = [0.642, 0.653]).",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E66_1",
+   "estimand_id": "E66",
+   "role": "main",
+   "why_role": "Only estimate provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Sample means",
+   "n_ref": null,
+   "mean_ref": 0.647,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.71,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The Human Confirmation group, where AI had the greatest role, showed the highest similarity (mean = 0.779, 95% CI = [0.767, 0.790]), followed by Copilot (mean = 0.743, 95% CI = [0.731, 0.755]), Human Creativity (mean = 0.710, 95% CI = [0.700, 0.720]), and writing without AI (mean = 0.647, 95% CI = [0.642, 0.653]).",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E67_1",
+   "estimand_id": "E67",
+   "role": "main",
+   "why_role": "Only estimate provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Sample means",
+   "n_ref": null,
+   "mean_ref": 0.647,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.743,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The Human Confirmation group, where AI had the greatest role, showed the highest similarity (mean = 0.779, 95% CI = [0.767, 0.790]), followed by Copilot (mean = 0.743, 95% CI = [0.731, 0.755]), Human Creativity (mean = 0.710, 95% CI = [0.700, 0.720]), and writing without AI (mean = 0.647, 95% CI = [0.642, 0.653]).",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E68_1",
+   "estimand_id": "E68",
+   "role": "main",
+   "why_role": "Only estimate provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Sample means",
+   "n_ref": null,
+   "mean_ref": 0.779,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.71,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The Human Confirmation group, where AI had the greatest role, showed the highest similarity (mean = 0.779, 95% CI = [0.767, 0.790]), followed by Copilot (mean = 0.743, 95% CI = [0.731, 0.755]), Human Creativity (mean = 0.710, 95% CI = [0.700, 0.720]), and writing without AI (mean = 0.647, 95% CI = [0.642, 0.653]).",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E69_1",
+   "estimand_id": "E69",
+   "role": "main",
+   "why_role": "Only estimate provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Sample means",
+   "n_ref": null,
+   "mean_ref": 0.779,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 0.743,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The Human Confirmation group, where AI had the greatest role, showed the highest similarity (mean = 0.779, 95% CI = [0.767, 0.790]), followed by Copilot (mean = 0.743, 95% CI = [0.731, 0.755]), Human Creativity (mean = 0.710, 95% CI = [0.700, 0.720]), and writing without AI (mean = 0.647, 95% CI = [0.642, 0.653]).",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E74_1",
+   "estimand_id": "E74",
+   "role": "main",
+   "why_role": "Only estimate provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Test of difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.28,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Human Creativity and Copilot did not differ on these dimensions ( P = 0.28 for pride; P = 0.11 for partnership).",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E75_1",
+   "estimand_id": "E75",
+   "role": "main",
+   "why_role": "Only estimate provided in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Test of difference",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.11,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Human Creativity and Copilot did not differ on these dimensions ( P = 0.28 for pride; P = 0.11 for partnership).",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "C2",
+     "C"
+    ],
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C"
+    ],
+    [
+     "T1",
+     "C2"
+    ],
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "285 students participated in a 2-day study, writing 1,000-word stories without AI (day 1) and with AI assist ance (day 2).",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_variant",
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Day 1 (No AI)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "students",
+      "n_arm": 285
+     },
+     {
+      "arm_id": "C2",
+      "label": "Human Confirmation",
+      "is_reference": true,
+      "ai_model": "ChatGPT 3.5",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "students",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Human Creativity",
+      "is_reference": false,
+      "ai_model": "ChatGPT 3.5",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "students",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "Copilot",
+      "is_reference": false,
+      "ai_model": "ChatGPT 3.5",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "students",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "performance_dispersion",
+   "arm_pairs": [
+    [
+     "T1",
+     "C2"
+    ],
+    [
+     "T2",
+     "C2"
+    ],
+    [
+     "C2",
+     "C"
+    ],
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O5",
+    "O11",
+    "O19",
+    "O20"
+   ],
+   "estimands": [
+    "E12",
+    "E13",
+    "E29",
+    "E30",
+    "E60",
+    "E61",
+    "E62",
+    "E63",
+    "E64",
+    "E65",
+    "E66",
+    "E67",
+    "E68",
+    "E69"
+   ],
+   "estimates": [
+    "E12_1",
+    "E13_1",
+    "E60_1",
+    "E61_1",
+    "E62_1",
+    "E63_1",
+    "E64_1",
+    "E65_1",
+    "E66_1",
+    "E67_1",
+    "E68_1",
+    "E69_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "285 students participated in a 2-day study, writing 1,000-word stories without AI (day 1) and with AI assist ance (day 2).",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output",
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_variant",
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Day 1 (No AI)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "students",
+      "n_arm": 285
+     },
+     {
+      "arm_id": "C2",
+      "label": "Human Confirmation",
+      "is_reference": true,
+      "ai_model": "ChatGPT 3.5",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "students",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Human Creativity",
+      "is_reference": false,
+      "ai_model": "ChatGPT 3.5",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "students",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "Copilot",
+      "is_reference": false,
+      "ai_model": "ChatGPT 3.5",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "students",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "C2",
+     "C"
+    ],
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C"
+    ],
+    [
+     "T1",
+     "C2"
+    ],
+    [
+     "T2",
+     "C2"
+    ],
+    [
+     "T1",
+     "T2"
+    ]
+   ],
+   "outcomes": [
+    "O6",
+    "O8",
+    "O10"
+   ],
+   "estimands": [
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E27",
+    "E28",
+    "E31",
+    "E32",
+    "E33",
+    "E34",
+    "E35",
+    "E36",
+    "E76"
+   ],
+   "estimates": [
+    "E17_1",
+    "E18_1",
+    "E19_1",
+    "E19_2"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "285 students participated in a 2-day study, writing 1,000-word stories without AI (day 1) and with AI assist ance (day 2).",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_variant",
+     "ai_vs_ai",
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Day 1 (No AI)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "students",
+      "n_arm": 285
+     },
+     {
+      "arm_id": "C2",
+      "label": "Human Confirmation",
+      "is_reference": true,
+      "ai_model": "ChatGPT 3.5",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "students",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Human Creativity",
+      "is_reference": false,
+      "ai_model": "ChatGPT 3.5",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "students",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "Copilot",
+      "is_reference": false,
+      "ai_model": "ChatGPT 3.5",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "students",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T1",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T1",
+     "C2"
+    ],
+    [
+     "T2",
+     "C2"
+    ],
+    [
+     "C2",
+     "C"
+    ],
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C"
+    ],
+    [
+     "T1",
+     "T2"
+    ]
+   ],
+   "outcomes": [
+    "O12",
+    "O13",
+    "O14",
+    "O15",
+    "O16",
+    "O17",
+    "O21",
+    "O22"
+   ],
+   "estimands": [
+    "E37",
+    "E38",
+    "E39",
+    "E40",
+    "E41",
+    "E42",
+    "E43",
+    "E44",
+    "E45",
+    "E46",
+    "E47",
+    "E48",
+    "E49",
+    "E50",
+    "E51",
+    "E52",
+    "E53",
+    "E54",
+    "E70",
+    "E71",
+    "E72",
+    "E73",
+    "E74",
+    "E75"
+   ],
+   "estimates": [
+    "E42_1",
+    "E42_2",
+    "E74_1",
+    "E75_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "285 students participated in a 2-day study, writing 1,000-word stories without AI (day 1) and with AI assist ance (day 2).",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_variant",
+     "ai_vs_ai",
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Day 1 (No AI)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "students",
+      "n_arm": 285
+     },
+     {
+      "arm_id": "C2",
+      "label": "Human Confirmation",
+      "is_reference": true,
+      "ai_model": "ChatGPT 3.5",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "students",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Human Creativity",
+      "is_reference": false,
+      "ai_model": "ChatGPT 3.5",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "students",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "Copilot",
+      "is_reference": false,
+      "ai_model": "ChatGPT 3.5",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "students",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U5",
+   "task": "T1",
+   "category": "output_diversity",
+   "arm_pairs": [
+    [
+     "C2",
+     "C"
+    ],
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C"
+    ],
+    [
+     "T1",
+     "C2"
+    ],
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O18"
+   ],
+   "estimands": [
+    "E55",
+    "E56",
+    "E57",
+    "E58",
+    "E59"
+   ],
+   "estimates": [
+    "E55_1",
+    "E56_1",
+    "E57_1",
+    "E58_1",
+    "E59_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "285 students participated in a 2-day study, writing 1,000-word stories without AI (day 1) and with AI assist ance (day 2).",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_variant",
+     "pre_vs_post"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Day 1 (No AI)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "students",
+      "n_arm": 285
+     },
+     {
+      "arm_id": "C2",
+      "label": "Human Confirmation",
+      "is_reference": true,
+      "ai_model": "ChatGPT 3.5",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "students",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Human Creativity",
+      "is_reference": false,
+      "ai_model": "ChatGPT 3.5",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "students",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "Copilot",
+      "is_reference": false,
+      "ai_model": "ChatGPT 3.5",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "novice",
+      "sample_population": "students",
+      "n_arm": null
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P9",
+    "page": 2,
+    "text": "Table S13 maps the collaboration designs onto the preproduction/production framework. To study these designs, we conducted an experiment with 285 participants who were asked to complete two 1,000-word writing tasks: one without AI and one with AI under a randomly assigned collaboration model. We evaluated submitted stories using hu man raters and surveys, examining four key outcomes: task effi ciency, story quality, user satisfaction, and creative diversity. This multidimensional approach allows us to assess how differ ent collaboration designs create trade-offs across metrics. Theoretical background and experimental design Creativity is commonly defined as the production of work that is both novel and valuable ( 15 , 16 ).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 108
+   },
+   {
+    "chunk": "P12",
+    "page": 2,
+    "text": "Building on this framework, we conducted an IRB-approved classroom experiment to examine the effects of different AI col laboration models during preproduction and production phases of creative writing. 285 students participated in a 2-day study, writing 1,000-word stories without AI (day 1) and with AI assist ance (day 2). We study a single-session, single-artifact writing task because its preproduction and production stages could be separated and timed within one session, making it easier to ma nipulate where in the process humans retained creative control. The study protocol was approved by the University of Georgia Human Research Protection Program (IRB ID: PROJECT00008677).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P13",
+    "page": 2,
+    "text": "Before the study, students received a con sent letter describing the study procedures, the voluntary nature of participation, their right to decline or withdraw at any time without penalty, and the anonymization of all research records; students indicated their decision to participate to the instructor, and informed consent was obtained from all participants. All par ticipants received the same bonus credit regardless of condition, and students who chose not to participate could complete an al ternative task for the same credit. On day 1, participants completed an initial survey assessing participant heterogeneity with regard to their English profi ciency, creative writing skills and experience, and a Divergent Association Task (DAT) test to measure their verbal creativity ( 26 ).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 119
+   },
+   {
+    "chunk": "P14",
+    "page": 2,
+    "text": "They then wrote a 1,000-word story without any AI assist ance during a session that lasted 105 minutes, following a seven- sequence structure commonly used in fiction writing [ Supporting Information (SI) Section B.2.4 ]. Upon completion, they filled out an exit survey that captured the time spent on each writing stage, their writing experience (the flexibility and effectiveness of the process), and their satisfaction with and willingness to reuse the process ( SI Section B.3.3 ). On day 2, participants wrote a new 1,000-word story during a 105-min session using ChatGPT 3.5, following their assigned col laboration model.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "resources_context",
+     "interdependence"
+    ],
+    "words": 99
+   },
+   {
+    "chunk": "P15",
+    "page": 2,
+    "text": "Participants were randomly assigned to one of three AI collaboration models. In Human Confirmation, the AI handles all four tasks (ideation, outlining, drafting, and editing) and humans confirm or reject the output. In Human Creativity,",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 35
+   },
+   {
+    "chunk": "P16",
+    "page": 3,
+    "text": "humans perform preproduction (ideation and outlining) without AI assistance, while the AI executes the production phase (draft ing and editing) with humans confirming or rejecting AI output as in the Human Confirmation design. In Copilot, humans and AI collaborate throughout the entire process from ideation all the way to editing. Detailed instructions for each group are provided in SI Section B.2 and Table S13 summarizes how each design al locates preproduction and production tasks between humans and AI. Each design is implemented in a deliberately strict form. Participants in Human Confirmation, for example, were in structed not to offer additional ideas at any stage of the process.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 107
+   },
+   {
+    "chunk": "P17",
+    "page": 3,
+    "text": "The strictness is intended to isolate where human creative con trol sits within the workflow. While other potential designs could theoretically be explored, we selected these three because they capture theoretically distinct allocations of human creative con trol that appear in prior research ( 5 , 9 , 12 , 25 ). Our objective is not to reproduce the full complexity of naturally occurring work flows, but to isolate the consequences of shifting creative control across stages of the process. After receiving training in prompt engineering techniques to address AI-skill disparities, participants completed the task and an exit survey identical to day 1, with additional questions about AI effectiveness, collabor ation satisfaction, and AI’s contribution ( SI Section B.3.4 ).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 120
+   },
+   {
+    "chunk": "P18",
+    "page": 3,
+    "text": "Participants also submitted a 2-page reflection on their collabor ation experience along with their full ChatGPT interaction history ( SI Sections A.1 and C.1 ). The study focused on four main outcomes: completion time, story quality, user satisfaction, and content diversity. Story qual ity was evaluated by two internal (fellow participants) and two external raters (recruited from the University) using a 1–7 Likert scale for overall quality, originality, interestingness, writ ing quality, and coherence. Completion time and user satisfac tion were measured through exit surveys ( SI Sections B.3.3 and B.3.4 ).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 92
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 2,
+    "text": "They then wrote a 1,000-word story without any AI assist ance during a session that lasted 105 minutes, following a seven- sequence structure commonly used in fiction writing [ Supporting Information (SI) Section B.2.4 ].",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3",
+     "U4",
+     "U5"
+    ],
+    "may_hold": "a seven-sequence structure for fiction writing"
+   },
+   {
+    "id": "X2",
+    "page": 3,
+    "text": "We supplement these analyses with descriptive within-person comparisons from day 1 to day 2.",
+    "unit_ids": [],
+    "may_hold": "within-person comparisons"
+   },
+   {
+    "id": "X3",
+    "page": 3,
+    "text": "The Supporting Information includes a full description of our experiment design, relevant in struction materials and survey questionnaires, definitions of vari ables, and additional texts, figures, and tables validating and extending our main results.",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3",
+     "U4",
+     "U5"
+    ],
+    "may_hold": "experiment design, instruction materials, survey questionnaires, variable definitions, and additional results"
+   },
+   {
+    "id": "X4",
+    "page": 11,
+    "text": "Supplementary Material Supplementary material is available at PNAS Nexus online.",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3",
+     "U4",
+     "U5"
+    ],
+    "may_hold": "supplementary material online"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   16,
+   30
+  ],
+  "text": " Rapid advances in generative AI have raised hopes for major productivity gains but recent research has also raised concerns  about declining worker satisfaction and reduced creative diversity. While prior research has documented each of these  effects individually, it remains unclear how collaboration design shapes the costs that accompany AI-enabled  productivity gains. We address this question through a human-subjects experiment on a 1,000-word creative writing  task, comparing three human–AI collaboration designs. Completion time was similar across the three designs but  quality, satisfaction, and diversity differed across them. The Human Confirmation design, in which AI led ideation,  outlining, drafting, and editing while humans primarily confirmed or rejected output, showed the clearest downsides:  lower quality and satisfaction, and lower aggregate genre and semantic diversity. By contrast, designs that preserved  human involvement in preproduction or throughout the writing process avoided the clearest quality and satisfaction  losses without requiring longer overall completion times. Preserving active human involvement in preproduction was  also associated with lower aggregate similarity in content than Human Confirmation. These findings show that  collaboration design substantially reshapes trade-offs between efficiency, quality, satisfaction, and diversity, suggesting  that the central challenge is not whether to adopt AI, but how to allocate creative control between humans and AI. That  choice shapes not only the output of creative work but the experience of creative agency."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Rapid advances in generative AI have raised hopes for major productivity gains but recent research has also raised concerns about declining worker satisfaction and reduced creative diversity.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "While prior research has documented each of these effects individually, it remains unclear how collaboration design shapes the costs that accompany AI-enabled productivity gains.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "We address this question through a human-subjects experiment on a 1,000-word creative writing task, comparing three human–AI collaboration designs.",
+   "kind": "method",
+   "numbers": [
+    "1,000-word",
+    "three"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Completion time was similar across the three designs but quality, satisfaction, and diversity differed across them.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "The introduction does not explicitly restate that completion time was similar.",
+   "estimate_ids": [
+    "E17_1",
+    "E18_1",
+    "E63_1",
+    "E64_1",
+    "E68_1",
+    "E69_1"
+   ],
+   "coverage": "partial",
+   "why": "The record provides estimates showing differences in quality and diversity across the designs, but lacks estimates comparing completion times and satisfaction.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "The Human Confirmation design, in which AI led ideation, outlining, drafting, and editing while humans primarily confirmed or rejected output, showed the clearest downsides: lower quality and satisfaction, and lower aggregate genre and semantic diversity.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I5",
+     "page": 1,
+     "text": "When AI leads and humans mainly prompt and approve, satisfaction is lower than under the other collaboration designs, and some quality di mensions are lower."
+    }
+   ],
+   "intro_has_number": false,
+   "note": "The introduction restates the lower satisfaction and quality, but omits the reduction in genre and semantic diversity.",
+   "estimate_ids": [
+    "E17_1",
+    "E18_1",
+    "E19_1",
+    "E19_2",
+    "E60_1",
+    "E63_1",
+    "E64_1",
+    "E65_1",
+    "E68_1",
+    "E69_1"
+   ],
+   "coverage": "partial",
+   "why": "The record contains estimates demonstrating the downsides in quality and aggregate diversity for Human Confirmation, but lacks estimates comparing its satisfaction levels directly to the other collaboration designs.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "By contrast, designs that preserved human involvement in preproduction or throughout the writing process avoided the clearest quality and satisfaction losses without requiring longer overall completion times.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "The introduction discusses configuring trade-offs generally but does not restate this specific finding.",
+   "estimate_ids": [
+    "E17_1",
+    "E18_1"
+   ],
+   "coverage": "partial",
+   "why": "The record includes estimates showing these designs avoided the quality losses seen under Human Confirmation, but lacks estimates to support the claims about avoiding satisfaction losses and not requiring longer completion times.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "Preserving active human involvement in preproduction was also associated with lower aggregate similarity in content than Human Confirmation.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "The introduction does not explicitly restate the finding on content similarity.",
+   "estimate_ids": [
+    "E63_1",
+    "E64_1",
+    "E68_1",
+    "E69_1"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "These findings show that collaboration design substantially reshapes trade-offs between efficiency, quality, satisfaction, and diversity, suggesting that the central challenge is not whether to adopt AI, but how to allocate creative control between humans and AI.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "That choice shapes not only the output of creative work but the experience of creative agency.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "c1",
+   "sentence_id": "A4",
+   "statement": "Completion time for the story writing task was similar across the three collaboration designs.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I4"
+   ],
+   "conclusion_ids": [
+    "D1",
+    "D5"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I4",
+     "page": 1,
+     "text": "When humans guide early creative decisions and AI supports execution, organizations can configure the trade-offs among efficiency, quality, satisfaction, and creative diversity."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D1",
+     "page": 9,
+     "text": "Discussion Our study shows that how tasks are divided between humans and AI changes the trade-offs among efficiency, quality, satisfac tion, and diversity."
+    },
+    {
+     "id": "D5",
+     "page": 9,
+     "text": "By systematically comparing three collaboration models across multiple objectives, we find that each produces a distinct configuration of trade-offs."
+    }
+   ],
+   "numbers_in_restatements": [
+    "three"
+   ]
+  },
+  {
+   "id": "c2",
+   "sentence_id": "A4",
+   "statement": "Output quality on the story writing task differed across the three collaboration designs.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "mixed",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I3",
+    "I4"
+   ],
+   "conclusion_ids": [
+    "D1",
+    "D5"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I3",
+     "page": 1,
+     "text": "Comparing collaboration models experimentally, we show that how work is allocated between humans and AI can reshape trade-offs."
+    },
+    {
+     "id": "I4",
+     "page": 1,
+     "text": "When humans guide early creative decisions and AI supports execution, organizations can configure the trade-offs among efficiency, quality, satisfaction, and creative diversity."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D1",
+     "page": 9,
+     "text": "Discussion Our study shows that how tasks are divided between humans and AI changes the trade-offs among efficiency, quality, satisfac tion, and diversity."
+    },
+    {
+     "id": "D5",
+     "page": 9,
+     "text": "By systematically comparing three collaboration models across multiple objectives, we find that each produces a distinct configuration of trade-offs."
+    }
+   ],
+   "numbers_in_restatements": [
+    "three"
+   ]
+  },
+  {
+   "id": "c3",
+   "sentence_id": "A4",
+   "statement": "Satisfaction with the writing process differed across the three collaboration designs.",
+   "unit_id": "U4",
+   "number": null,
+   "direction": "mixed",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I3",
+    "I4"
+   ],
+   "conclusion_ids": [
+    "D1",
+    "D5"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I3",
+     "page": 1,
+     "text": "Comparing collaboration models experimentally, we show that how work is allocated between humans and AI can reshape trade-offs."
+    },
+    {
+     "id": "I4",
+     "page": 1,
+     "text": "When humans guide early creative decisions and AI supports execution, organizations can configure the trade-offs among efficiency, quality, satisfaction, and creative diversity."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D1",
+     "page": 9,
+     "text": "Discussion Our study shows that how tasks are divided between humans and AI changes the trade-offs among efficiency, quality, satisfac tion, and diversity."
+    },
+    {
+     "id": "D5",
+     "page": 9,
+     "text": "By systematically comparing three collaboration models across multiple objectives, we find that each produces a distinct configuration of trade-offs."
+    }
+   ],
+   "numbers_in_restatements": [
+    "three"
+   ]
+  },
+  {
+   "id": "c4",
+   "sentence_id": "A4",
+   "statement": "Output diversity on the story writing task differed across the three collaboration designs.",
+   "unit_id": "U5",
+   "number": null,
+   "direction": "mixed",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I3",
+    "I4"
+   ],
+   "conclusion_ids": [
+    "D1",
+    "D5"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I3",
+     "page": 1,
+     "text": "Comparing collaboration models experimentally, we show that how work is allocated between humans and AI can reshape trade-offs."
+    },
+    {
+     "id": "I4",
+     "page": 1,
+     "text": "When humans guide early creative decisions and AI supports execution, organizations can configure the trade-offs among efficiency, quality, satisfaction, and creative diversity."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D1",
+     "page": 9,
+     "text": "Discussion Our study shows that how tasks are divided between humans and AI changes the trade-offs among efficiency, quality, satisfac tion, and diversity."
+    },
+    {
+     "id": "D5",
+     "page": 9,
+     "text": "By systematically comparing three collaboration models across multiple objectives, we find that each produces a distinct configuration of trade-offs."
+    }
+   ],
+   "numbers_in_restatements": [
+    "three"
+   ]
+  },
+  {
+   "id": "c5",
+   "sentence_id": "A5",
+   "statement": "The Human Confirmation design resulted in lower story quality compared to other designs.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I5"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D9"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I5",
+     "page": 1,
+     "text": "When AI leads and humans mainly prompt and approve, satisfaction is lower than under the other collaboration designs, and some quality di mensions are lower."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 9,
+     "text": "The Human Confirmation results are best read as a cautionary case about what can happen when a work flow substantially reduces the human role to prompting and ap proval."
+    },
+    {
+     "id": "D9",
+     "page": 9,
+     "text": "Human Confirmation, where AI drives ideation and production while humans review and accept outputs, achieves efficiency at the expense of the very dimensions that make creative work meaningful: interestingness, ownership, and variety."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "c6",
+   "sentence_id": "A5",
+   "statement": "The Human Confirmation design resulted in lower user satisfaction with the writing process.",
+   "unit_id": "U4",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I5"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D9",
+    "D15"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I5",
+     "page": 1,
+     "text": "When AI leads and humans mainly prompt and approve, satisfaction is lower than under the other collaboration designs, and some quality di mensions are lower."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 9,
+     "text": "The Human Confirmation results are best read as a cautionary case about what can happen when a work flow substantially reduces the human role to prompting and ap proval."
+    },
+    {
+     "id": "D9",
+     "page": 9,
+     "text": "Human Confirmation, where AI drives ideation and production while humans review and accept outputs, achieves efficiency at the expense of the very dimensions that make creative work meaningful: interestingness, ownership, and variety."
+    },
+    {
+     "id": "D15",
+     "page": 9,
+     "text": "Human Creativity pre serves somewhat greater aggregate diversity, and both show higher writer satisfaction than Human Confirmation."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "c7",
+   "sentence_id": "A5",
+   "statement": "The Human Confirmation design yielded lower aggregate genre and semantic diversity, indicating greater similarity and worse dispersion.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I15"
+   ],
+   "conclusion_ids": [
+    "D9",
+    "D25"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I15",
+     "page": 1,
+     "text": "Recent studies raise concerns that generative AI reduces the diversity of creative outputs (7–9 ), risks undermining worker satisfaction (10), and may disadvantage highly skilled individuals whose expertise is displaced by automated systems (11)."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D9",
+     "page": 9,
+     "text": "Human Confirmation, where AI drives ideation and production while humans review and accept outputs, achieves efficiency at the expense of the very dimensions that make creative work meaningful: interestingness, ownership, and variety."
+    },
+    {
+     "id": "D25",
+     "page": 10,
+     "text": "Where AI led idea tion, individual stories incorporated the most genres, yet collective outputs converged most strongly around similar patterns and gen res."
+    }
+   ],
+   "numbers_in_restatements": [
+    "10",
+    "11",
+    "7",
+    "9"
+   ]
+  },
+  {
+   "id": "c8",
+   "sentence_id": "A6",
+   "statement": "Designs preserving human involvement in preproduction or throughout the process avoided the clearest quality losses seen in the Human Confirmation design.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I4"
+   ],
+   "conclusion_ids": [
+    "D11",
+    "D13"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I4",
+     "page": 1,
+     "text": "When humans guide early creative decisions and AI supports execution, organizations can configure the trade-offs among efficiency, quality, satisfaction, and creative diversity."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D11",
+     "page": 9,
+     "text": "Human Creativity and Copilot both preserve meaningful human creative control."
+    },
+    {
+     "id": "D13",
+     "page": 9,
+     "text": "Both avoid the clearest of these costs while retaining the productivity gains."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "c9",
+   "sentence_id": "A6",
+   "statement": "Designs preserving human involvement in preproduction or throughout the process avoided the clearest satisfaction losses associated with the Human Confirmation design.",
+   "unit_id": "U4",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I4"
+   ],
+   "conclusion_ids": [
+    "D11",
+    "D13",
+    "D15",
+    "D34"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I4",
+     "page": 1,
+     "text": "When humans guide early creative decisions and AI supports execution, organizations can configure the trade-offs among efficiency, quality, satisfaction, and creative diversity."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D11",
+     "page": 9,
+     "text": "Human Creativity and Copilot both preserve meaningful human creative control."
+    },
+    {
+     "id": "D13",
+     "page": 9,
+     "text": "Both avoid the clearest of these costs while retaining the productivity gains."
+    },
+    {
+     "id": "D15",
+     "page": 9,
+     "text": "Human Creativity pre serves somewhat greater aggregate diversity, and both show higher writer satisfaction than Human Confirmation."
+    },
+    {
+     "id": "D34",
+     "page": 10,
+     "text": "Satisfaction, by contrast, appears to depend more broadly on pre serving meaningful human creative participation in the workflow (during preproduction in Human Creativity and throughout the process in Copilot)."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "c10",
+   "sentence_id": "A6",
+   "statement": "Designs preserving human involvement did not require longer overall completion times.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I4"
+   ],
+   "conclusion_ids": [
+    "D13"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I4",
+     "page": 1,
+     "text": "When humans guide early creative decisions and AI supports execution, organizations can configure the trade-offs among efficiency, quality, satisfaction, and creative diversity."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D13",
+     "page": 9,
+     "text": "Both avoid the clearest of these costs while retaining the productivity gains."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "c11",
+   "sentence_id": "A7",
+   "statement": "Preserving active human involvement in preproduction was associated with lower aggregate similarity in content, reflecting better performance dispersion.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I4"
+   ],
+   "conclusion_ids": [
+    "D15",
+    "D26"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I4",
+     "page": 1,
+     "text": "When humans guide early creative decisions and AI supports execution, organizations can configure the trade-offs among efficiency, quality, satisfaction, and creative diversity."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D15",
+     "page": 9,
+     "text": "Human Creativity pre serves somewhat greater aggregate diversity, and both show higher writer satisfaction than Human Confirmation."
+    },
+    {
+     "id": "D26",
+     "page": 10,
+     "text": "Compared with Human Confirmation, Human Creativity and Copilot had lower within-condition genre and semantic similarity."
+    }
+   ],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 9,
+   "text": "Discussion Our study shows that how tasks are divided between humans and AI changes the trade-offs among efficiency, quality, satisfac tion, and diversity."
+  },
+  {
+   "id": "D2",
+   "page": 9,
+   "text": "The Human Confirmation results are best read as a cautionary case about what can happen when a work flow substantially reduces the human role to prompting and ap proval."
+  },
+  {
+   "id": "D3",
+   "page": 9,
+   "text": "Whether similar costs arise in less constrained and more iterative real-world workflows remains an empirical question."
+  },
+  {
+   "id": "D4",
+   "page": 9,
+   "text": "More generally, this insight reframes AI integration from a ques tion of adoption (“should we use AI?”) to one of design (“how should we use it?”)."
+  },
+  {
+   "id": "D5",
+   "page": 9,
+   "text": "By systematically comparing three collaboration models across multiple objectives, we find that each produces a distinct configuration of trade-offs."
+  },
+  {
+   "id": "D6",
+   "page": 9,
+   "text": "Organizations rarely optimize a single outcome in isolation."
+  },
+  {
+   "id": "D7",
+   "page": 9,
+   "text": "Instead, they simultaneously care about productivity, quality, employee satisfaction, learning, and cre ative diversity."
+  },
+  {
+   "id": "D8",
+   "page": 9,
+   "text": "Because these objectives are often in tension, identifying the trade-offs can enable better collaboration design."
+  },
+  {
+   "id": "D9",
+   "page": 9,
+   "text": "Human Confirmation, where AI drives ideation and production while humans review and accept outputs, achieves efficiency at the expense of the very dimensions that make creative work meaningful: interestingness, ownership, and variety."
+  },
+  {
+   "id": "D10",
+   "page": 9,
+   "text": "The same design issue can arise beyond creative writing, including soft ware development tools that generate code for developers to se lect, approve, or revise."
+  },
+  {
+   "id": "D11",
+   "page": 9,
+   "text": "Human Creativity and Copilot both preserve meaningful human creative control."
+  },
+  {
+   "id": "D12",
+   "page": 9,
+   "text": "Human Creativity concentrates it in ideation and outlining, while Copilot distrib utes it throughout the process."
+  },
+  {
+   "id": "D13",
+   "page": 9,
+   "text": "Both avoid the clearest of these costs while retaining the productivity gains."
+  },
+  {
+   "id": "D14",
+   "page": 9,
+   "text": "They differ mainly in where the remaining trade-offs fall."
+  },
+  {
+   "id": "D15",
+   "page": 9,
+   "text": "Human Creativity pre serves somewhat greater aggregate diversity, and both show higher writer satisfaction than Human Confirmation."
+  },
+  {
+   "id": "D16",
+   "page": 9,
+   "text": "The dissat isfaction articulated by participants in the Human Confirmation group evokes the IKEA effect ( 30 ), wherein individuals ascribe greater value to artifacts they have actively shaped."
+  },
+  {
+   "id": "D17",
+   "page": 9,
+   "text": "Our evidence also suggests that preserving meaningful creative control and ef fort matters; however, the stage at which that control or effort is most consequential is likely to depend on the nature of the task."
+  },
+  {
+   "id": "D18",
+   "page": 9,
+   "text": "Although the IKEA effect emphasizes effort, our results are con sistent with ownership and satisfaction depending on whether PNAS Nexus, 2026, Volume 5, Issue 11 9"
+  },
+  {
+   "id": "D19",
+   "page": 10,
+   "text": "writers meaningfully contributed toward the creative output."
+  },
+  {
+   "id": "D20",
+   "page": 10,
+   "text": "This also aligns with research on algorithm aversion showing that control over algorithmic outputs significantly increases user acceptance and satisfaction ( 31 )."
+  },
+  {
+   "id": "D21",
+   "page": 10,
+   "text": "Importantly, whereas quality and efficiency outcomes are likely to shift with advances in AI capability, the satisfaction differences documented here likely reflect a more fundamental aspect of human psychology, namely the desire to exercise agency, judgment, and creative ownership."
+  },
+  {
+   "id": "D22",
+   "page": 10,
+   "text": "This may make them more durable across future gen erations of AI systems."
+  },
+  {
+   "id": "D23",
+   "page": 10,
+   "text": "The homogenization documented in the diversity results is consistent with an anchoring effect ( 11 , 32 ), whereby writers who may have previously approached the cre ative task very differently now anchor their approach around AI’s standardized suggestions, and with isomorphism ( 33 ), wherein the widespread adoption of identical AI tools fosters uni formity across organizational outputs—a concern echoed in Whittaker et al.’s ( 34 ) critique of algorithmic homogenization."
+  },
+  {
+   "id": "D24",
+   "page": 10,
+   "text": "Our results highlight that collaboration design can mitigate the homogenization observed in AI-assisted writing."
+  },
+  {
+   "id": "D25",
+   "page": 10,
+   "text": "Where AI led idea tion, individual stories incorporated the most genres, yet collective outputs converged most strongly around similar patterns and gen res."
+  },
+  {
+   "id": "D26",
+   "page": 10,
+   "text": "Compared with Human Confirmation, Human Creativity and Copilot had lower within-condition genre and semantic similarity."
+  },
+  {
+   "id": "D27",
+   "page": 10,
+   "text": "Taken together, these results reveal that collaboration design affects the trade-offs associated with AI integration."
+  },
+  {
+   "id": "D28",
+   "page": 10,
+   "text": "This extends recent work on generative AI in creative problem-solving ( 35 ) by showing how specific design choices shape trade-off configura tions."
+  },
+  {
+   "id": "D29",
+   "page": 10,
+   "text": "Designs that retain human agency in early creative phases harness AI’s strengths without displacing human agency, satis faction, or the diversity of collective work."
+  },
+  {
+   "id": "D30",
+   "page": 10,
+   "text": "This perspective extends existing theories of socio-technical sys tems ( 36 ), which argue that the success of technology implemen tation depends not just on the tools themselves but also on the people and processes surrounding them."
+  },
+  {
+   "id": "D31",
+   "page": 10,
+   "text": "These theories further hold that technology both enables and constrains human action depending on how it is embedded in social practices."
+  },
+  {
+   "id": "D32",
+   "page": 10,
+   "text": "Similarly, our study emphasizes design granularity, i.e. not merely choosing between “human-in-the-loop” and “full automation,” but carefully designing the human–AI collaboration."
+  },
+  {
+   "id": "D33",
+   "page": 10,
+   "text": "In this task, the preproduc tion phase appears especially consequential for aggregate diver sity, because it determines many initial creative choices."
+  },
+  {
+   "id": "D34",
+   "page": 10,
+   "text": "Satisfaction, by contrast, appears to depend more broadly on pre serving meaningful human creative participation in the workflow (during preproduction in Human Creativity and throughout the process in Copilot)."
+  },
+  {
+   "id": "D35",
+   "page": 10,
+   "text": "Meanwhile, the production phase, character ized by time-consuming implementation and refinement, benefits considerably from AI support."
+  },
+  {
+   "id": "D36",
+   "page": 10,
+   "text": "Our findings also underscore the importance of adapting col laboration design to differences in baseline performance."
+  },
+  {
+   "id": "D37",
+   "page": 10,
+   "text": "Across all three designs, writers with lower baseline performance showed the largest gains relative to their own day 1 stories, whereas writers with stronger day 1 quality or higher DAT scores produced their best day 2 stories under the designs that let them lead the early creative tasks."
+  },
+  {
+   "id": "D38",
+   "page": 10,
+   "text": "Similar patterns emerge in analytic al tasks, where LLMs match expert performance on structured ex traction but human judgment remains essential for synthesis and interpretation ( 37 )."
+  },
+  {
+   "id": "D39",
+   "page": 10,
+   "text": "These patterns suggest that future work should examine whether collaboration design can be tailored by allocating greater creative control to the stronger baseline performers while still offering AI-driven support to the rest."
+  },
+  {
+   "id": "D40",
+   "page": 10,
+   "text": "These findings on how collaboration design relates to measured baseline performance and creativity are consistent with the task- technology fit framework ( 38 ), which asserts that technological interventions are most effective when they address specific defi ciencies or unmet needs within a user’s repertoire."
+  },
+  {
+   "id": "D41",
+   "page": 10,
+   "text": "These two findings are also reminiscent of the expertise reversal effect ( 39 ), which indicates that technological assistance that benefits novices can be ineffective, or at times detrimental, for experts."
+  },
+  {
+   "id": "D42",
+   "page": 10,
+   "text": "Faraj et al.’s ( 40 ) call for flexible, contingency-based frameworks finds theoretical support here, as our results highlight the value of tailoring collaboration design to the measured baseline per formance among writers."
+  },
+  {
+   "id": "D43",
+   "page": 10,
+   "text": "For the academic community, our find ings suggest the need for an agenda for developing more granular theories of AI integration that reflect differences in base line performance and measured creativity; for managers, it sug gests the potential value of deploying AI flexibly, giving writers with weaker baseline performance more support while preserv ing sufficient flexibility and autonomy for stronger baseline per formers to maximize their creative potential."
+  },
+  {
+   "id": "D44",
+   "page": 10,
+   "text": "Limitations We note several important limitations of our study."
+  },
+  {
+   "id": "D45",
+   "page": 10,
+   "text": "First, our findings focus on creative writing with AI, and caution should be exercised when generalizing to other domains such as AI use in innovation, software development or research."
+  },
+  {
+   "id": "D46",
+   "page": 10,
+   "text": "Second, while we used ChatGPT 3.5 (the leading language model at the time), newer models may yield different results in terms of time savings, output quality, writer satisfaction, and content di versity."
+  },
+  {
+   "id": "D47",
+   "page": 10,
+   "text": "Third, the study did not counterbalance the order of the two writing tasks, because all participants wrote without AI on day 1 and with AI on day 2."
+  },
+  {
+   "id": "D48",
+   "page": 10,
+   "text": "Within-subject changes from day 1 to day 2 may therefore also reflect practice, fatigue, or novelty, and we rely on the randomized day 2 comparisons and the difference-in-differences estimates as the most credible evidence on differences among collaboration designs."
+  },
+  {
+   "id": "D49",
+   "page": 10,
+   "text": "Fourth, our study was limited to 1,000-word creative writing tasks due to experi mental constraints; more complex projects like writing a novel may require longer timeframes or different collaboration models."
+  },
+  {
+   "id": "D50",
+   "page": 10,
+   "text": "Finally, while the Human Confirmation design showed limita tions in our creative setting, it may be better suited for routine, repetitive tasks that neither provide personal satisfaction nor re quire nuanced understanding beyond AI’s capabilities."
+  },
+  {
+   "id": "D51",
+   "page": 10,
+   "text": "Despite these limitations, we expect our main conclusion that collaboration design can help organizations configure the trade- offs among the competing goals of productivity, quality, satisfac tion, and content diversity to extend to other creative work with distinct preproduction and production phases."
+  },
+  {
+   "id": "D52",
+   "page": 10,
+   "text": "For instance, in new product development, teams first engage in a design phase where they ideate and design new products, followed by a pro duction phase involving prototyping, refining, and manufactur ing."
+  },
+  {
+   "id": "D53",
+   "page": 10,
+   "text": "Similarly, in advertising, there is a preproduction phase focused on conceptualizing campaigns, crafting messages, and designing visuals, which is then followed by a production phase where advertisements are produced and disseminated."
+  },
+  {
+   "id": "D54",
+   "page": 10,
+   "text": "Separating preproduction from production as we do in our study is most useful when the main creative directions are shaped early but may be less relevant when later work substantially shapes the creative direction."
+  },
+  {
+   "id": "D55",
+   "page": 10,
+   "text": "Direct testing is nonetheless needed 10 PNAS Nexus, 2026, Volume 5, Issue 11"
+  },
+  {
+   "id": "D56",
+   "page": 11,
+   "text": "before extending these empirical claims beyond a single-session 1,000-word creative writing task."
+  },
+  {
+   "id": "D57",
+   "page": 11,
+   "text": "Finally, while newer LLM mod els may offer greater productivity gains, we focus on the relative impacts of collaboration designs, which are less likely to be af fected by ongoing model improvements."
+  },
+  {
+   "id": "D58",
+   "page": 11,
+   "text": "Future work can extend our analysis to consider a wide range of creative tasks with a comparison of different vintages of AI models."
+  },
+  {
+   "id": "D59",
+   "page": 11,
+   "text": "Implications The literature on work design has extensively explored collabor ation within human teams."
+  },
+  {
+   "id": "D60",
+   "page": 11,
+   "text": "However, the design of Generative AI and human collaboration remains underexplored due to its nas cency."
+  },
+  {
+   "id": "D61",
+   "page": 11,
+   "text": "Given the anticipated scale and scope of Generative AI’s impact across various industries and jobs, studying the design of AI-human collaboration is critical and timely."
+  },
+  {
+   "id": "D62",
+   "page": 11,
+   "text": "For workflows in which preproduction and production can be separated, our policy recommendations for managers emphasize that while multiple collaboration designs can yield time savings, passive human participation in early creative tasks can negative ly affect both worker satisfaction and work quality."
+  },
+  {
+   "id": "D63",
+   "page": 11,
+   "text": "This insight underscores the need for designs that judiciously allocate tasks according to the comparative strengths of humans and AI as well as human preferences."
+  },
+  {
+   "id": "D64",
+   "page": 11,
+   "text": "Such an approach ensures that AI’s computational efficiency complements, rather than overrides, human capacity for creative and emotive expression."
+  },
+  {
+   "id": "D65",
+   "page": 11,
+   "text": "Additionally, collaboration design must consider differences in baseline performance, as writers with stronger baseline perform ance may experience greater adverse effects when excluded from creative responsibilities."
+  },
+  {
+   "id": "D66",
+   "page": 11,
+   "text": "To preserve high levels of creative diver sity, organizations should retain significant human involvement or intentionally train and prompt AI systems differently to gener ate more diverse outputs."
+  },
+  {
+   "id": "D67",
+   "page": 11,
+   "text": "The preferred collaboration design will likely vary across organizational contexts."
+  },
+  {
+   "id": "D68",
+   "page": 11,
+   "text": "For example, organiza tions that depend on a broad range of ideas and perspectives may place greater weight on preserving diversity, whereas organ izations performing more standardized work may prioritize effi ciency."
+  },
+  {
+   "id": "D69",
+   "page": 11,
+   "text": "Educational settings may value learning and satisfaction, while media organizations may prioritize quality and speed."
+  },
+  {
+   "id": "D70",
+   "page": 11,
+   "text": "Our results suggest that collaboration design should be selected with these differing objectives in mind."
+  },
+  {
+   "id": "D71",
+   "page": 11,
+   "text": "Moreover, our reflective feedback from participants indicates that AI can enhance human creativity in two distinct ways: as a collaborative partner in creative exploration and as a productiv ity enhancer that frees humans to focus on more creative sub tasks."
+  },
+  {
+   "id": "D72",
+   "page": 11,
+   "text": "Specifically, 78.5% of participants emphasized idea generation and creativity support, while 58.5% highlighted AI’s ability to streamline routine tasks like drafting, thereby freeing up time for more complex, creative thinking."
+  },
+  {
+   "id": "D73",
+   "page": 11,
+   "text": "Importantly, our re sults showed that humans should maintain significant creative roles for these enhancements to be achieved."
+  },
+  {
+   "id": "D74",
+   "page": 11,
+   "text": "One of our main recommendations for managers is to flexibly adapt the hu man–AI collaboration model to the baseline performance of the people using AI systems."
+  }
+ ],
+ "uncovered_units": [],
+ "numeric_claims": [
+  {
+   "claim_id": "c1/D5",
+   "number": "three",
+   "unit_id": "U1",
+   "from": "D5",
+   "statement": "By systematically comparing three collaboration models across multiple objectives, we find that each produces a distinct configuration of trade-offs."
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "three",
+   "unit_id": "U3",
+   "from": "D5",
+   "statement": "By systematically comparing three collaboration models across multiple objectives, we find that each produces a distinct configuration of trade-offs."
+  },
+  {
+   "claim_id": "c3/D5",
+   "number": "three",
+   "unit_id": "U4",
+   "from": "D5",
+   "statement": "By systematically comparing three collaboration models across multiple objectives, we find that each produces a distinct configuration of trade-offs."
+  },
+  {
+   "claim_id": "c4/D5",
+   "number": "three",
+   "unit_id": "U5",
+   "from": "D5",
+   "statement": "By systematically comparing three collaboration models across multiple objectives, we find that each produces a distinct configuration of trade-offs."
+  },
+  {
+   "claim_id": "c7/I15",
+   "number": "7",
+   "unit_id": "U2",
+   "from": "I15",
+   "statement": "Recent studies raise concerns that generative AI reduces the diversity of creative outputs (7–9 ), risks undermining worker satisfaction (10), and may disadvantage highly skilled individuals whose expertise is displaced by automated systems (11)."
+  },
+  {
+   "claim_id": "c7/I15#2",
+   "number": "9",
+   "unit_id": "U2",
+   "from": "I15",
+   "statement": "Recent studies raise concerns that generative AI reduces the diversity of creative outputs (7–9 ), risks undermining worker satisfaction (10), and may disadvantage highly skilled individuals whose expertise is displaced by automated systems (11)."
+  },
+  {
+   "claim_id": "c7/I15#3",
+   "number": "10",
+   "unit_id": "U2",
+   "from": "I15",
+   "statement": "Recent studies raise concerns that generative AI reduces the diversity of creative outputs (7–9 ), risks undermining worker satisfaction (10), and may disadvantage highly skilled individuals whose expertise is displaced by automated systems (11)."
+  },
+  {
+   "claim_id": "c7/I15#4",
+   "number": "11",
+   "unit_id": "U2",
+   "from": "I15",
+   "statement": "Recent studies raise concerns that generative AI reduces the diversity of creative outputs (7–9 ), risks undermining worker satisfaction (10), and may disadvantage highly skilled individuals whose expertise is displaced by automated systems (11)."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "c1/D5",
+   "number": "three",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number is a count of the collaboration models (experimental arms) evaluated in the study, not a derived statistical estimate.",
+   "unit_id": "U1",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c2/D5",
+   "number": "three",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number is a count of the collaboration models (experimental arms) evaluated in the study, not a derived statistical estimate.",
+   "unit_id": "U3",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c3/D5",
+   "number": "three",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number is a count of the collaboration models (experimental arms) evaluated in the study, not a derived statistical estimate.",
+   "unit_id": "U4",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c4/D5",
+   "number": "three",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number is a count of the collaboration models (experimental arms) evaluated in the study, not a derived statistical estimate.",
+   "unit_id": "U5",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c7/I15",
+   "number": "7",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number refers to a citation in the bibliography, not a statistical estimate.",
+   "unit_id": "U2",
+   "claimed_value": 7.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c7/I15#2",
+   "number": "9",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number refers to a citation in the bibliography, not a statistical estimate.",
+   "unit_id": "U2",
+   "claimed_value": 9.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c7/I15#3",
+   "number": "10",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number refers to a citation in the bibliography, not a statistical estimate.",
+   "unit_id": "U2",
+   "claimed_value": 10.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c7/I15#4",
+   "number": "11",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number refers to a citation in the bibliography, not a statistical estimate.",
+   "unit_id": "U2",
+   "claimed_value": 11.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "c1",
+    "c10"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "c7",
+    "c11"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [
+    "E12_1",
+    "E13_1",
+    "E60_1",
+    "E61_1",
+    "E62_1",
+    "E63_1",
+    "E64_1",
+    "E65_1",
+    "E66_1",
+    "E67_1",
+    "E68_1",
+    "E69_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit",
+   "aggregate": [
+    "O19: Genre similarity within group — Cosine similarity between story genre vector and group average"
+   ]
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "c2",
+    "c5",
+    "c8"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [
+    "E17_1",
+    "E18_1",
+    "E19_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U4",
+   "claims": [
+    "c3",
+    "c6",
+    "c9"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [
+    "E42_1",
+    "E74_1",
+    "E75_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U5",
+   "claims": [
+    "c4"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "E55_1",
+    "E56_1",
+    "E57_1",
+    "E58_1",
+    "E59_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  }
+ ]
+}

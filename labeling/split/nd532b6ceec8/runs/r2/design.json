@@ -1,0 +1,610 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "yielding 61,056 treated and 61,056 control developers observed monthly",
+   "page": 4,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "observational",
+   "quote": "We identify agentic coding from the co-author trailer that Claude Code writes into the commit messages it generates—an observed marker of agent use rather than an inferred or self-reported one.",
+   "page": 4,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "matching",
+   "quote": "we employ rolling-entry matching: each treated developer is paired, at the month before first observed use, with a control developer drawn from the same calendar period and matched on pre-treatment activity",
+   "page": 4,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "across_person",
+   "quote": "Candidate control developers are drawn from developers observed at the same calendar time, so treated and control developers in each pair face the same contemporaneous GitHub-wide environment.",
+   "page": 17,
+   "_check": "other_page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "we construct monthly developer-level activity measures",
+   "page": 16,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_platform_data"
+   ],
+   "quote": "From public GitHub event records over this window, we construct monthly developer-level activity measures",
+   "page": 16,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2025,
+   "quote": "observed monthly from January 2025 through March 2026.",
+   "page": 4,
+   "_check": "page"
+  },
+  "period_start_month": 1,
+  "period_end_year": {
+   "value": 2026,
+   "quote": "observed monthly from January 2025 through March 2026.",
+   "page": 4,
+   "_check": "page"
+  },
+  "period_end_month": 3,
+  "sample_size": {
+   "value": 122112,
+   "quote": "yielding 61,056 treated and 61,056 control developers observed monthly",
+   "page": 4,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "First, does agentic coding expand developer activity in public open-source software production, and is any expansion concentrated in exploration (original repositories developers initiate) or exploitation (forks of existing projects)?",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 1,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "First, does agentic coding expand developer activity in public open-source software production, and is any expansion concentrated in exploration (original repositories developers initiate) or exploitation (forks of existing projects)?",
+   "page": 3,
+   "_check": "page"
+  },
+  "study_notes": "Observational study matching developers who used Claude Code with those who did not, based on GitHub activity traces.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Study design clearly stated as matched observational data from GitHub."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Developer GitHub activity",
+   "task_label": {
+    "value": "programming",
+    "quote": "Developers on GitHub engage in a range of observable activities, including pushing code, opening pull requests, creating issues, commenting on discussions, creating repositories, and forking existing projects.",
+    "page": 15,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "open-source software (OSS) development on GitHub",
+    "page": 15,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "Developers on GitHub engage in a range of observable activities, including pushing code, opening pull requests, creating issues, commenting on discussions, creating repositories, and forking existing projects.",
+    "page": 15,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "digital platform for hosting code and coordinating software work",
+    "page": 15,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Software development skills, understanding of git and GitHub, coding.",
+    "quote": "Developers on GitHub engage in a range of observable activities, including pushing code, opening pull requests, creating issues, commenting on discussions, creating repositories, and forking existing projects.",
+    "page": 15,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Self-directed goal setting and project initiation, path discovered by developer.",
+    "quote": "self-initiated construction of new software",
+    "page": 3,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Coordinating files, dependencies, and repository artifacts; maintaining codebases over time.",
+    "quote": "A developer must turn an intention into files that work together, run the relevant tooling, and place the result in a repository",
+    "page": 2,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "GitHub platform, codebases, development tools, package managers.",
+    "quote": "digital platform for hosting code and coordinating software work",
+    "page": 15,
+    "_check": "page"
+   },
+   "task_notes": null,
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Matched Control",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "Candidate control developers are drawn from developers observed at the same calendar time, so treated and control developers in each pair face the same contemporaneous GitHub-wide environment.",
+      "page": 17,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "never-treated GitHub developers",
+      "quote": "Candidate control developers are drawn from developers observed at the same calendar time",
+      "page": 17,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers on GitHub",
+      "page": 15,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "Developers on GitHub engage in a range of observable activities",
+      "page": 15,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "matched developer sample",
+      "page": 43,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "GitHub, a leading digital platform",
+      "page": 15,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 61056,
+      "quote": "yielding 61,056 treated and 61,056 control developers",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Matched control developers who do not have observed usage of AI coding agents.",
+      "quote": "matched control developers",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "matched control developers",
+      "page": 4,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Matched control arm clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Claude Code",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "treated developers",
+      "quote": "yielding 61,056 treated and 61,056 control developers",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers on GitHub",
+      "page": 15,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "Developers on GitHub engage in a range of observable activities",
+      "page": 15,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "matched developer sample",
+      "page": 43,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "GitHub, a leading digital platform",
+      "page": 15,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 61056,
+      "quote": "yielding 61,056 treated and 61,056 control developers",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Treated developers with observed usage of Claude Code on GitHub.",
+      "quote": "identify developers’ Claude Code use through commit-message markers on GitHub.",
+      "page": 16
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Claude Code",
+      "quote": "Claude Code, an agentic coding tool released by Anthropic",
+      "page": 15,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_acts_human_oversees",
+      "quote": "an AI coding agent accepts a goal-level instruction and executes the task end to end: it inspects a repository, plans and writes changes across files, runs and debugs them, and iterates under human oversight",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "identify developers’ Claude Code use through commit-message markers on GitHub.",
+      "page": 16,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": true,
+      "quote": "Claude Code, an agentic coding tool",
+      "page": 15,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "identify developers’ Claude Code use through commit-message markers on GitHub.",
+      "page": 16,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment group properties clearly stated."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Activity measures well described."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Context for developers easily derived."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "Repository Security",
+   "task_label": {
+    "value": "programming",
+    "quote": "evaluates repositories based on observable practices widely recognized in OSS security",
+    "page": 17,
+    "proposed": null,
+    "_check": "other_page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "open-source software (OSS) development on GitHub",
+    "page": 15,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "We then follow the repositories these developers create, estimating their security outcomes",
+    "page": 4,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "digital platform for hosting code and coordinating software work",
+    "page": 15,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Understanding of software security practices, dependency management, vulnerability patching.",
+    "quote": "security practice, such as publishing a security policy or configuring static analysis",
+    "page": 6,
+    "_check": "elsewhere"
+   },
+   "goal_path_specification": {
+    "value": "Deciding how to configure security and manage dependencies over time.",
+    "quote": "ongoing maintenance, such as dependency choices, package updates, and follow-up remediation",
+    "page": 25,
+    "_check": "other_page"
+   },
+   "interdependence": {
+    "value": "Dependencies must be updated and patched continuously.",
+    "quote": "maintenance that keeps an artifact secure is attention-bound and externally triggered: writing a dependency patch is cheap",
+    "page": 13,
+    "model_quote": "maintenance that keeps an artifact secure is attention-bound and externally triggered: writing a dependency patch is cheap, but the binding constraint is noticing",
+    "_check": "snapped"
+   },
+   "resources_context": {
+    "value": "GitHub platform, OpenSSF Scorecard, OSV.dev vulnerability database.",
+    "quote": "OpenSSF Scorecard framework, an automated assessment maintained by the Open",
+    "page": 17,
+    "model_quote": "OpenSSF Scorecard framework, an automated assessment maintained by the Open Source Security Foundation",
+    "_check": "snapped"
+   },
+   "task_notes": null,
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Matched Control",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "Candidate control developers are drawn from developers observed at the same calendar time, so treated and control developers in each pair face the same contemporaneous GitHub-wide environment.",
+      "page": 17,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "repositories created by matched control developers",
+      "quote": "repositories created by matched control developers",
+      "page": 20,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers on GitHub",
+      "page": 15,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "Developers on GitHub engage in a range of observable activities",
+      "page": 15,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "matched developer sample",
+      "page": 43,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "GitHub, a leading digital platform",
+      "page": 15,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 61056,
+      "quote": "yielding 61,056 treated and 61,056 control developers",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Repositories created by matched control developers who do not use AI coding agents.",
+      "quote": "repositories created by matched control developers",
+      "page": 20
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "matched control developers",
+      "page": 4,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Matched control arm clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Claude Code",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "repositories created by matched developers before and after treatment onset",
+      "quote": "repositories created by matched developers before and after treatment onset",
+      "page": 20,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers on GitHub",
+      "page": 15,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "Developers on GitHub engage in a range of observable activities",
+      "page": 15,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "matched developer sample",
+      "page": 43,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "GitHub, a leading digital platform",
+      "page": 15,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 61056,
+      "quote": "yielding 61,056 treated and 61,056 control developers",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Repositories created by treated developers after they begin using Claude Code.",
+      "quote": "after developers begin using AI coding agents, do the repositories they subsequently create differ in measured security properties",
+      "page": 20
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Claude Code",
+      "quote": "Claude Code, an agentic coding tool released by Anthropic",
+      "page": 15,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_acts_human_oversees",
+      "quote": "an AI coding agent accepts a goal-level instruction and executes the task end to end: it inspects a repository, plans and writes changes across files, runs and debugs them, and iterates under human oversight",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "identify developers’ Claude Code use through commit-message markers on GitHub.",
+      "page": 16,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": true,
+      "quote": "Claude Code, an agentic coding tool",
+      "page": 15,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "identify developers’ Claude Code use through commit-message markers on GitHub.",
+      "page": 16,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment arm clear."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Security outcomes well described."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Information easy to extract."
+    }
+   }
+  }
+ ]
+}

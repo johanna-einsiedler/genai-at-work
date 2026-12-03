@@ -1,0 +1,413 @@
+{
+ "record_id": "ndaaa9a1832a",
+ "title": "FaMA: LLM-Empowered Agentic Assistant for Consumer-to-Consumer Marketplace",
+ "status": "done",
+ "at": "2026-12-03 16:04",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 4111,
+  "output_tokens": 569,
+  "thinking_tokens": 2456
+ },
+ "cost": 0.044522,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   28,
+   55
+  ],
+  "text": " The emergence of agentic AI, powered by Large Language Models (LLMs), marks a paradigm shift from reactive generative systems to proactive, goal-oriented autonomous agents capable of sophisticated planning, memory, and tool use. This evolution presents a novel opportunity to address longstanding challenges in complex digital environments. Core tasks on Consumer-to-Consumer (C2C) e-commerce platforms often require users to navigate complex Graphical User Interfaces (GUIs), making the experience time-consuming for both buyers and sellers. This paper introduces a novel approach to simplify these interactions through an LLMpowered agentic assistant. This agent functions as a new, conversational entry point to the marketplace, shifting the primary interaction model from a complex GUI to an intuitive AI agent. By interpreting natural language commands, the agent automates key high-friction workflows. For sellers, this includes simplified updating and renewal of listings, and the ability to send bulk messages. For buyers, the agent facilitates a more efficient product discovery process through conversational search. We present the architecture for Facebook Marketplace Assistant (FaMA), arguing that this agentic, conversational paradigm provides a lightweight and more accessible alternative to traditional app interfaces, allowing users to manage their marketplace activities with greater efficiency. Experiments show FaMA achieves a 98% task success rate on solving complex tasks on the marketplace and enables up to a 2x speedup on interaction time."
+ },
+ "intro": {
+  "lines": [
+   56,
+   133
+  ],
+  "pages": [
+   1,
+   2
+  ],
+  "how": "heading: 2 Related Work",
+  "chars": 4245
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "The emergence of agentic AI, powered by Large Language Models (LLMs), marks a paradigm shift from reactive generative systems to proactive, goal-oriented autonomous agents capable of sophisticated planning, memory, and tool use.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "This evolution presents a novel opportunity to address longstanding challenges in complex digital environments.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "Core tasks on Consumer-to-Consumer (C2C) e-commerce platforms often require users to navigate complex Graphical User Interfaces (GUIs), making the experience time-consuming for both buyers and sellers.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "This paper introduces a novel approach to simplify these interactions through an LLMpowered agentic assistant.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "This agent functions as a new, conversational entry point to the marketplace, shifting the primary interaction model from a complex GUI to an intuitive AI agent.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "By interpreting natural language commands, the agent automates key high-friction workflows.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "For sellers, this includes simplified updating and renewal of listings, and the ability to send bulk messages.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "For buyers, the agent facilitates a more efficient product discovery process through conversational search.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "We present the architecture for Facebook Marketplace Assistant (FaMA), arguing that this agentic, conversational paradigm provides a lightweight and more accessible alternative to traditional app interfaces, allowing users to manage their marketplace activities with greater efficiency.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A10",
+   "page": 1,
+   "text": "Experiments show FaMA achieves a 98% task success rate on solving complex tasks on the marketplace and enables up to a 2x speedup on interaction time.",
+   "kind": "result",
+   "numbers": [
+    "98%",
+    "2x"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I26",
+     "page": 2,
+     "text": "Second, we evaluate the agent’s reliability and reasoning capabilities through an automated framework that shows a 98% task success rate."
+    },
+    {
+     "id": "I27",
+     "page": 2,
+     "text": "We also quantify its real-world efficiency gains through an interaction timing study, which confirms up to a 2x speedup in task completion time."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "E1_text",
+    "E7_tab1"
+   ],
+   "coverage": "exact",
+   "why": "98% task success rate in E1_text and 2x speedup in E7_tab1",
+   "number_checks": [
+    {
+     "number": "98%",
+     "value": 98.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E1_text",
+     "field": "effect_reported"
+    },
+    {
+     "number": "2",
+     "value": 2.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E7_tab1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "98%",
+     "value": 98.0,
+     "from": "I26",
+     "found": "exact",
+     "in": "E1_text",
+     "field": "effect_reported"
+    },
+    {
+     "number": "2",
+     "value": 2.0,
+     "from": "I27",
+     "found": "exact",
+     "in": "E7_tab1",
+     "field": "effect_reported"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "4/4",
+   "flag": null
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "1 Introduction Consumer-to-Consumer (C2C) e-commerce, with platforms like eBay, Etsy, and Facebook Marketplace, has become a ∗Work is done during internship at Meta †corresponding: yueli9@meta.com significant part of the digital economy, connecting tens of millions of individual buyers and sellers."
+  },
+  {
+   "id": "I2",
+   "page": 1,
+   "text": "However, the user experience on these platforms is often defined by a series of manual, repetitive, and time-consuming tasks that are managed through complex GUIs."
+  },
+  {
+   "id": "I3",
+   "page": 1,
+   "text": "This operational friction creates challenges for both sides of the marketplace [14]."
+  },
+  {
+   "id": "I4",
+   "page": 1,
+   "text": "For sellers, the workflow involves a sequence of tedious steps."
+  },
+  {
+   "id": "I5",
+   "page": 1,
+   "text": "Creating a single, well-optimized product listing can be a lengthy process of data entry and description writing."
+  },
+  {
+   "id": "I6",
+   "page": 1,
+   "text": "As their inventory grows, tasks like renewing or relisting items to maintain visibility become a significant time commitment."
+  },
+  {
+   "id": "I7",
+   "page": 1,
+   "text": "Furthermore, managing a high volume of inquiries from potential buyers often requires sending similar responses repeatedly, a task that does not scale well for active sellers."
+  },
+  {
+   "id": "I8",
+   "page": 1,
+   "text": "For buyers, the primary challenge lies in product discovery."
+  },
+  {
+   "id": "I9",
+   "page": 1,
+   "text": "Navigating a vast and unstructured inventory with basic search and filtering tools can be a frustrating experience."
+  },
+  {
+   "id": "I10",
+   "page": 1,
+   "text": "Finding a specific item often requires trying multiple keyword combinations and manually sifting through irrelevant results, making the search process inefficient."
+  },
+  {
+   "id": "I11",
+   "page": 1,
+   "text": "These operational hurdles, inherent to the GUI-based model, limit the efficiency and accessibility of C2C platforms for everyday users."
+  },
+  {
+   "id": "I12",
+   "page": 1,
+   "text": "We propose Facebook Marketplace Assistant (FaMA), an LLM-powered agentic assistant [13] that can serve as a new, conversational entry point to C2C marketplaces, fundamentally simplifying the user experience."
+  },
+  {
+   "id": "I13",
+   "page": 1,
+   "text": "By interacting with an agent through natural language, users can delegate complex tasks and bypass the need to navigate the traditional app interface for most core operations."
+  },
+  {
+   "id": "I14",
+   "page": 1,
+   "text": "This agent is equipped with a specific set of tools designed to automate the most common and repetitive workflows for both buyers and sellers."
+  },
+  {
+   "id": "I15",
+   "page": 1,
+   "text": "For new users, the agent can facilitate a simpler onboarding process, guiding new participants through community 1 arXiv:2509.03890v1 [cs.AI] 4 Sep 2025"
+  },
+  {
+   "id": "I16",
+   "page": 2,
+   "text": "guidelines and helping them create listings via natural language."
+  },
+  {
+   "id": "I17",
+   "page": 2,
+   "text": "For sellers, the agent provides key operations such as listing management and bulk messaging."
+  },
+  {
+   "id": "I18",
+   "page": 2,
+   "text": "A seller can simply provide an image and a brief description, and instruct the agent: \"Create a new listing for this. \" The agent can then use its tools to populate the necessary fields and publish the item."
+  },
+  {
+   "id": "I19",
+   "page": 2,
+   "text": "Similarly, a command like \"Renew all my listings that are expiring this week\" automates the otherwise manual renewal process."
+  },
+  {
+   "id": "I20",
+   "page": 2,
+   "text": "To manage high-volume communications, a seller can issue a command such as \"Reply to all unread messages asking about availability with ’Yes, it’s still available’\", allowing them to respond to multiple buyers at once."
+  },
+  {
+   "id": "I21",
+   "page": 2,
+   "text": "For buyers, the agent simplifies product discovery."
+  },
+  {
+   "id": "I22",
+   "page": 2,
+   "text": "Instead of using rigid filters, a buyer can describe their needs naturally, for example: \"I’m looking for a blue vintage jacket in a medium size. \" The agent interprets this request and uses its search tools to find relevant items, making the discovery process more intuitive and efficient."
+  },
+  {
+   "id": "I23",
+   "page": 2,
+   "text": "This conversational paradigm offers a lightweight and accessible alternative to the traditional app, allowing users to manage their marketplace activities more efficiently."
+  },
+  {
+   "id": "I24",
+   "page": 2,
+   "text": "This paper makes several key contributions to the field of agentic AI for e-commerce."
+  },
+  {
+   "id": "I25",
+   "page": 2,
+   "text": "First, we present the complete architecture of FaMA, a conversational agent built on a LLM, a memory system, and a suite of specialized tools for interacting with the marketplace."
+  },
+  {
+   "id": "I26",
+   "page": 2,
+   "text": "Second, we evaluate the agent’s reliability and reasoning capabilities through an automated framework that shows a 98% task success rate."
+  },
+  {
+   "id": "I27",
+   "page": 2,
+   "text": "We also quantify its real-world efficiency gains through an interaction timing study, which confirms up to a 2x speedup in task completion time."
+  },
+  {
+   "id": "I28",
+   "page": 2,
+   "text": "To the best of our knowledge, this work represents the first comprehensive AI agent for C2C ecommerce that provides a unified conversational entry point to the marketplace platform and automates complex tasks for both sellers and buyers."
+  }
+ ],
+ "estimates_claimed": {
+  "E1_text": [
+   "A10"
+  ],
+  "E7_tab1": [
+   "A10"
+  ]
+ },
+ "main_unclaimed": [
+  "E2_fig3",
+  "E3_text",
+  "E4_fig3",
+  "E6_fig3",
+  "E8_tab1"
+ ],
+ "counts": {
+  "sentences": 10,
+  "results": 1,
+  "with_number": 1,
+  "without_number": 0,
+  "intro_gives_number": 0,
+  "restated": 1,
+  "exact": 1,
+  "consistent": 0,
+  "partial": 0,
+  "none": 0,
+  "numbers_stated": 4,
+  "numbers_found": 4
+ }
+}

@@ -1,0 +1,346 @@
+{
+ "tasks": [
+  {
+   "quote": "All of the subjects conducted three task types (implementation, debugging, and comprehension) in the two conditions or 3,048 task-level observations.",
+   "page": 7,
+   "task_id": "T1",
+   "name": "Programming tasks",
+   "description": "Participants completed three types of programming tasks (code implementation, code debugging, and code understanding) with and without AI assistance.",
+   "sample": "508 students and professional software developers",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Baseline (Non-assisted) condition, where no AI-supported feature is used and participants can only use standard IDE features.",
+   "page": 5,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Non-AI-Assisted",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Baseline (Non-assisted) condition, where no AI-supported feature is used and participants can only use standard IDE features.",
+   "sample": "508 students and professional software developers",
+   "n": 508,
+   "n_quote": "After data scrubbing and the exclusion of partial responders, there were a total number of 508 subject records available for analysis.",
+   "n_page": 7,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In the AI-assisted treatment, users are given access to an AI-based code generation and completion aid that is added-on to a normal IDE.",
+   "page": 5,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI-Assisted",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI-supported condition, supported with an AI-based programming assistant (e.g., GitHub Copilot)",
+   "sample": "508 students and professional software developers",
+   "n": 508,
+   "n_quote": "After data scrubbing and the exclusion of partial responders, there were a total number of 508 subject records available for analysis.",
+   "n_page": 7,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Subjective cognitive load was measured using the NASA Task Load Index (NASA-TLX).",
+   "page": 7,
+   "outcome_id": "O1",
+   "measure": "Subjective cognitive load",
+   "unit": "score",
+   "direction": "down",
+   "how_measured": "NASA-TLX questionnaire",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Subscale analysis showed the largest reductions in: (a). Mental demand (−18.4%) (b). Effort (−22.7%)",
+   "page": 7,
+   "outcome_id": "O2",
+   "measure": "Mental demand subscale",
+   "unit": "score",
+   "direction": "down",
+   "how_measured": "NASA-TLX questionnaire subscale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Subscale analysis showed the largest reductions in: (a). Mental demand (−18.4%) (b). Effort (−22.7%)",
+   "page": 7,
+   "outcome_id": "O3",
+   "measure": "Effort subscale",
+   "unit": "score",
+   "direction": "down",
+   "how_measured": "NASA-TLX questionnaire subscale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Yet, frustration scores tended to rise slightly (+4.1%) in AI-assisted condition, which may imply that more cognitive efforts were needed for code checking and trust reasoning.",
+   "page": 8,
+   "outcome_id": "O4",
+   "measure": "Frustration subscale",
+   "unit": "score",
+   "direction": "down",
+   "how_measured": "NASA-TLX questionnaire subscale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Objective performance indicators like time taken, number of compilation errors and solution correctness are automatically recorded by the experimental platform.",
+   "page": 6,
+   "outcome_id": "O5",
+   "measure": "Task Completion Time",
+   "unit": "mins",
+   "direction": "down",
+   "how_measured": "automatically recorded by the experimental platform",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Objective performance indicators like time taken, number of compilation errors and solution correctness are automatically recorded by the experimental platform.",
+   "page": 6,
+   "outcome_id": "O6",
+   "measure": "Compilation Errors",
+   "unit": "errors",
+   "direction": "down",
+   "how_measured": "automatically recorded by the experimental platform",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Objective performance indicators like time taken, number of compilation errors and solution correctness are automatically recorded by the experimental platform.",
+   "page": 6,
+   "outcome_id": "O7",
+   "measure": "Correct Solutions",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "automatically recorded by the experimental platform",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "An paired-sample t-test showed a significant decrease for perceived cognitive load in the AI condition (t(507) = 21.36, p < 0.001).",
+   "page": 7,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In T1, AI-Assisted versus Non-AI-Assisted on Subjective cognitive load.",
+   "check": "page"
+  },
+  {
+   "quote": "Subscale analysis showed the largest reductions in: (a). Mental demand (−18.4%) (b). Effort (−22.7%)",
+   "page": 7,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, AI-Assisted versus Non-AI-Assisted on Mental demand subscale.",
+   "check": "page"
+  },
+  {
+   "quote": "Subscale analysis showed the largest reductions in: (a). Mental demand (−18.4%) (b). Effort (−22.7%)",
+   "page": 7,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, AI-Assisted versus Non-AI-Assisted on Effort subscale.",
+   "check": "page"
+  },
+  {
+   "quote": "Yet, frustration scores tended to rise slightly (+4.1%) in AI-assisted condition, which may imply that more cognitive efforts were needed for code checking and trust reasoning.",
+   "page": 8,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, AI-Assisted versus Non-AI-Assisted on Frustration subscale.",
+   "check": "page"
+  },
+  {
+   "quote": "AI-assisted programming reduced the task completion time by 23.0% and compilation errors by 31.4%.",
+   "page": 8,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, AI-Assisted versus Non-AI-Assisted on Task Completion Time.",
+   "check": "page"
+  },
+  {
+   "quote": "AI-assisted programming reduced the task completion time by 23.0% and compilation errors by 31.4%.",
+   "page": 8,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, AI-Assisted versus Non-AI-Assisted on Compilation Errors.",
+   "check": "page"
+  },
+  {
+   "quote": "The gains in solution correctness were highly significant (p < 0.001), especially on implement and debug tasks.",
+   "page": 8,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T1, AI-Assisted versus Non-AI-Assisted on Correct Solutions.",
+   "check": "page"
+  },
+  {
+   "quote": "Cognitive load was the most decreased (−27.6%) among students, indicating significant cognitive offloading benefits.",
+   "page": 8,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "students",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, AI-Assisted versus Non-AI-Assisted on Subjective cognitive load, for students.",
+   "check": "page"
+  },
+  {
+   "quote": "There was a more moderate drop for professional developers (−14.3%) and higher verification behaviour, as indicated from log interaction data.",
+   "page": 8,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "professional developers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, AI-Assisted versus Non-AI-Assisted on Subjective cognitive load, for professional developers.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "312 undergraduate and post graduate students in the department of computer science and post graduates",
+   "page": 7,
+   "label": "students",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "undergraduate and post graduate students in the department of computer science",
+   "ordered_by": "experience",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "and 212 working software developers having links with academy or industry-academy collaboratives.",
+   "page": 7,
+   "label": "professional developers",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "working software developers having links with academy or industry-academy collaboratives",
+   "ordered_by": "experience",
+   "position": "high",
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

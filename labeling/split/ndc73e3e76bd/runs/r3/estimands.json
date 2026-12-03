@@ -1,0 +1,1278 @@
+{
+ "tasks": [
+  {
+   "quote": "Each test case involved the identification of defects from game images, with participants required to identify up to two defects per case.",
+   "page": 4,
+   "task_id": "T1",
+   "name": "Game defect identification",
+   "description": "Participants evaluate 40 game screenshots across four experimental conditions to identify up to two defects per screenshot among graphical, UI, consistency, and physics categories.",
+   "sample": "276 human participants",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "No Knowledge, No AI Assistance (Manual): Participants relied solely on observation without any detailed defect information or AI assistance.",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Manual (No Knowledge, No AI)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Participants relied solely on observation without any detailed defect information or AI assistance.",
+   "sample": "276 human participants",
+   "n": 276,
+   "n_quote": "A total of 276 human participants were recruited via an online platform",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Knowledge, No AI Assistance (KA): Participants were provided with detailed explanations of potential defects identified by the AI, along with game design documentation related to the test cases.",
+   "page": 4,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "KA (Knowledge, No AI)",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "Participants were provided with detailed explanations of potential defects identified by the AI, along with game design documentation, but without direct AI assistance during execution.",
+   "sample": "276 human participants",
+   "n": 276,
+   "n_quote": "A total of 276 human participants were recruited via an online platform",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "No Knowledge, With AI Assistance (AIA): Participants used the AI system for defect identification but did not have access to detailed defect information or game design documentation.",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AIA (No Knowledge, With AI)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Participants used the AI system for defect identification but did not have access to detailed defect information or game design documentation.",
+   "sample": "276 human participants",
+   "n": 276,
+   "n_quote": "A total of 276 human participants were recruited via an online platform",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Knowledge, With AI Assistance (KA+AIA): Participants had both the AI system’s assistance and access to detailed explanations of potential defects, as well as game design documentation for the test cases.",
+   "page": 4,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "KA+AIA (Knowledge, With AI)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Participants had both the AI system’s assistance and access to detailed explanations of potential defects, as well as game design documentation.",
+   "sample": "276 human participants",
+   "n": 276,
+   "n_quote": "A total of 276 human participants were recruited via an online platform",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Participants were scored based on their ability to correctly identify defects within each test case. The scoring system was designed to allocate a maximum of 10 points",
+   "page": 4,
+   "outcome_id": "O1",
+   "measure": "Defect detection accuracy",
+   "unit": "Percentage",
+   "direction": "up",
+   "how_measured": "Participants were scored up to 10 points per test case, 5 per correctly identified defect, which was converted to an average percentage accuracy rate.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "To evaluate the impact of AI assistance and knowledge provision on defect detection accuracy, we compared participants’ performance across the four experimental conditions",
+   "page": 6,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In T1, AIA (No Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "To evaluate the impact of AI assistance and knowledge provision on defect detection accuracy, we compared participants’ performance across the four experimental conditions",
+   "page": 6,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus KA (Knowledge, No AI) on Defect detection accuracy, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "To evaluate the impact of AI assistance and knowledge provision on defect detection accuracy, we compared participants’ performance across the four experimental conditions",
+   "page": 6,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "To evaluate the impact of AI assistance and knowledge provision on defect detection accuracy, we compared participants’ performance across the four experimental conditions",
+   "page": 6,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus AIA (No Knowledge, With AI) on Defect detection accuracy, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Participants without prior gaming experience showed a similar boost in accuracy from AI assistance, achieving 61.4% with AI and 45.7% without AI",
+   "page": 7,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Gaming Experience: No",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, AIA (No Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for Gaming Experience: No",
+   "check": "page"
+  },
+  {
+   "quote": "Participants without prior gaming experience showed a similar boost in accuracy from AI assistance, achieving 61.4% with AI and 45.7% without AI",
+   "page": 7,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Gaming Experience: No",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus KA (Knowledge, No AI) on Defect detection accuracy, for Gaming Experience: No",
+   "check": "page"
+  },
+  {
+   "quote": "Participants without prior gaming experience showed a similar boost in accuracy from AI assistance, achieving 61.4% with AI and 45.7% without AI",
+   "page": 7,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Gaming Experience: Yes",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, AIA (No Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for Gaming Experience: Yes",
+   "check": "page"
+  },
+  {
+   "quote": "Participants without prior gaming experience showed a similar boost in accuracy from AI assistance, achieving 61.4% with AI and 45.7% without AI",
+   "page": 7,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Gaming Experience: Yes",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus KA (Knowledge, No AI) on Defect detection accuracy, for Gaming Experience: Yes",
+   "check": "page"
+  },
+  {
+   "quote": "To further assess the value of AI assistance, we analyzed participants’ accuracy in identifying defects under challenging conditions",
+   "page": 7,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Low Visibility (LV)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In T1, AIA (No Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for Low Visibility (LV)",
+   "check": "page"
+  },
+  {
+   "quote": "To further assess the value of AI assistance, we analyzed participants’ accuracy in identifying defects under challenging conditions",
+   "page": 7,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Low Visibility (LV)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus KA (Knowledge, No AI) on Defect detection accuracy, for Low Visibility (LV)",
+   "check": "page"
+  },
+  {
+   "quote": "To further assess the value of AI assistance, we analyzed participants’ accuracy in identifying defects under challenging conditions",
+   "page": 7,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Low Visibility (LV)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for Low Visibility (LV)",
+   "check": "page"
+  },
+  {
+   "quote": "To further assess the value of AI assistance, we analyzed participants’ accuracy in identifying defects under challenging conditions",
+   "page": 7,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1",
+   "subgroup": "Low Visibility (LV)",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus AIA (No Knowledge, With AI) on Defect detection accuracy, for Low Visibility (LV)",
+   "check": "page"
+  },
+  {
+   "quote": "To further assess the value of AI assistance, we analyzed participants’ accuracy in identifying defects under challenging conditions",
+   "page": 7,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Multiple Defects (MD)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In T1, AIA (No Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for Multiple Defects (MD)",
+   "check": "page"
+  },
+  {
+   "quote": "To further assess the value of AI assistance, we analyzed participants’ accuracy in identifying defects under challenging conditions",
+   "page": 7,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Multiple Defects (MD)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus KA (Knowledge, No AI) on Defect detection accuracy, for Multiple Defects (MD)",
+   "check": "page"
+  },
+  {
+   "quote": "To further assess the value of AI assistance, we analyzed participants’ accuracy in identifying defects under challenging conditions",
+   "page": 7,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Multiple Defects (MD)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for Multiple Defects (MD)",
+   "check": "page"
+  },
+  {
+   "quote": "To further assess the value of AI assistance, we analyzed participants’ accuracy in identifying defects under challenging conditions",
+   "page": 7,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1",
+   "subgroup": "Multiple Defects (MD)",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus AIA (No Knowledge, With AI) on Defect detection accuracy, for Multiple Defects (MD)",
+   "check": "page"
+  },
+  {
+   "quote": "To further assess the value of AI assistance, we analyzed participants’ accuracy in identifying defects under challenging conditions",
+   "page": 7,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Subtle Defects (SD)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In T1, AIA (No Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for Subtle Defects (SD)",
+   "check": "page"
+  },
+  {
+   "quote": "To further assess the value of AI assistance, we analyzed participants’ accuracy in identifying defects under challenging conditions",
+   "page": 7,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Subtle Defects (SD)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus KA (Knowledge, No AI) on Defect detection accuracy, for Subtle Defects (SD)",
+   "check": "page"
+  },
+  {
+   "quote": "To further assess the value of AI assistance, we analyzed participants’ accuracy in identifying defects under challenging conditions",
+   "page": 7,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Subtle Defects (SD)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for Subtle Defects (SD)",
+   "check": "page"
+  },
+  {
+   "quote": "To further assess the value of AI assistance, we analyzed participants’ accuracy in identifying defects under challenging conditions",
+   "page": 7,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1",
+   "subgroup": "Subtle Defects (SD)",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus AIA (No Knowledge, With AI) on Defect detection accuracy, for Subtle Defects (SD)",
+   "check": "page"
+  },
+  {
+   "quote": "To further assess the value of AI assistance, we analyzed participants’ accuracy in identifying defects under challenging conditions",
+   "page": 7,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Ambiguous Boundaries (AB)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In T1, AIA (No Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for Ambiguous Boundaries (AB)",
+   "check": "page"
+  },
+  {
+   "quote": "To further assess the value of AI assistance, we analyzed participants’ accuracy in identifying defects under challenging conditions",
+   "page": 7,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Ambiguous Boundaries (AB)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus KA (Knowledge, No AI) on Defect detection accuracy, for Ambiguous Boundaries (AB)",
+   "check": "page"
+  },
+  {
+   "quote": "To further assess the value of AI assistance, we analyzed participants’ accuracy in identifying defects under challenging conditions",
+   "page": 7,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Ambiguous Boundaries (AB)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for Ambiguous Boundaries (AB)",
+   "check": "page"
+  },
+  {
+   "quote": "To further assess the value of AI assistance, we analyzed participants’ accuracy in identifying defects under challenging conditions",
+   "page": 7,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1",
+   "subgroup": "Ambiguous Boundaries (AB)",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus AIA (No Knowledge, With AI) on Defect detection accuracy, for Ambiguous Boundaries (AB)",
+   "check": "page"
+  },
+  {
+   "quote": "To further assess the value of AI assistance, we analyzed participants’ accuracy in identifying defects under challenging conditions",
+   "page": 7,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Other Challenging Conditions (Others)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In T1, AIA (No Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for Other Challenging Conditions (Others)",
+   "check": "page"
+  },
+  {
+   "quote": "To further assess the value of AI assistance, we analyzed participants’ accuracy in identifying defects under challenging conditions",
+   "page": 7,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Other Challenging Conditions (Others)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus KA (Knowledge, No AI) on Defect detection accuracy, for Other Challenging Conditions (Others)",
+   "check": "page"
+  },
+  {
+   "quote": "To further assess the value of AI assistance, we analyzed participants’ accuracy in identifying defects under challenging conditions",
+   "page": 7,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Other Challenging Conditions (Others)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for Other Challenging Conditions (Others)",
+   "check": "page"
+  },
+  {
+   "quote": "To further assess the value of AI assistance, we analyzed participants’ accuracy in identifying defects under challenging conditions",
+   "page": 7,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1",
+   "subgroup": "Other Challenging Conditions (Others)",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table III"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus AIA (No Knowledge, With AI) on Defect detection accuracy, for Other Challenging Conditions (Others)",
+   "check": "page"
+  },
+  {
+   "quote": "We analyzed the impact of AI descriptive errors (DE), judgment errors (JE), cases with correct description but judgment errors (CDJE), and cases with both description and judgment errors",
+   "page": 8,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Descriptive Errors (DE)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, AIA (No Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for Descriptive Errors (DE)",
+   "check": "page"
+  },
+  {
+   "quote": "We analyzed the impact of AI descriptive errors (DE), judgment errors (JE), cases with correct description but judgment errors (CDJE), and cases with both description and judgment errors",
+   "page": 8,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Descriptive Errors (DE)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus KA (Knowledge, No AI) on Defect detection accuracy, for Descriptive Errors (DE)",
+   "check": "page"
+  },
+  {
+   "quote": "We analyzed the impact of AI descriptive errors (DE), judgment errors (JE), cases with correct description but judgment errors (CDJE), and cases with both description and judgment errors",
+   "page": 8,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Descriptive Errors (DE)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for Descriptive Errors (DE)",
+   "check": "page"
+  },
+  {
+   "quote": "We analyzed the impact of AI descriptive errors (DE), judgment errors (JE), cases with correct description but judgment errors (CDJE), and cases with both description and judgment errors",
+   "page": 8,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1",
+   "subgroup": "Descriptive Errors (DE)",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus AIA (No Knowledge, With AI) on Defect detection accuracy, for Descriptive Errors (DE)",
+   "check": "page"
+  },
+  {
+   "quote": "We analyzed the impact of AI descriptive errors (DE), judgment errors (JE), cases with correct description but judgment errors (CDJE), and cases with both description and judgment errors",
+   "page": 8,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Judgment Errors (JE)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, AIA (No Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for Judgment Errors (JE)",
+   "check": "page"
+  },
+  {
+   "quote": "We analyzed the impact of AI descriptive errors (DE), judgment errors (JE), cases with correct description but judgment errors (CDJE), and cases with both description and judgment errors",
+   "page": 8,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Judgment Errors (JE)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus KA (Knowledge, No AI) on Defect detection accuracy, for Judgment Errors (JE)",
+   "check": "page"
+  },
+  {
+   "quote": "We analyzed the impact of AI descriptive errors (DE), judgment errors (JE), cases with correct description but judgment errors (CDJE), and cases with both description and judgment errors",
+   "page": 8,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Judgment Errors (JE)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for Judgment Errors (JE)",
+   "check": "page"
+  },
+  {
+   "quote": "We analyzed the impact of AI descriptive errors (DE), judgment errors (JE), cases with correct description but judgment errors (CDJE), and cases with both description and judgment errors",
+   "page": 8,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1",
+   "subgroup": "Judgment Errors (JE)",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus AIA (No Knowledge, With AI) on Defect detection accuracy, for Judgment Errors (JE)",
+   "check": "page"
+  },
+  {
+   "quote": "We analyzed the impact of AI descriptive errors (DE), judgment errors (JE), cases with correct description but judgment errors (CDJE), and cases with both description and judgment errors",
+   "page": 8,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Correct Description, Judgment Error (CDJE)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, AIA (No Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for Correct Description, Judgment Error (CDJE)",
+   "check": "page"
+  },
+  {
+   "quote": "We analyzed the impact of AI descriptive errors (DE), judgment errors (JE), cases with correct description but judgment errors (CDJE), and cases with both description and judgment errors",
+   "page": 8,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Correct Description, Judgment Error (CDJE)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus KA (Knowledge, No AI) on Defect detection accuracy, for Correct Description, Judgment Error (CDJE)",
+   "check": "page"
+  },
+  {
+   "quote": "We analyzed the impact of AI descriptive errors (DE), judgment errors (JE), cases with correct description but judgment errors (CDJE), and cases with both description and judgment errors",
+   "page": 8,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Correct Description, Judgment Error (CDJE)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for Correct Description, Judgment Error (CDJE)",
+   "check": "page"
+  },
+  {
+   "quote": "We analyzed the impact of AI descriptive errors (DE), judgment errors (JE), cases with correct description but judgment errors (CDJE), and cases with both description and judgment errors",
+   "page": 8,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1",
+   "subgroup": "Correct Description, Judgment Error (CDJE)",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus AIA (No Knowledge, With AI) on Defect detection accuracy, for Correct Description, Judgment Error (CDJE)",
+   "check": "page"
+  },
+  {
+   "quote": "We analyzed the impact of AI descriptive errors (DE), judgment errors (JE), cases with correct description but judgment errors (CDJE), and cases with both description and judgment errors",
+   "page": 8,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Both Description and Judgment Errors (DEJE)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, AIA (No Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for Both Description and Judgment Errors (DEJE)",
+   "check": "page"
+  },
+  {
+   "quote": "We analyzed the impact of AI descriptive errors (DE), judgment errors (JE), cases with correct description but judgment errors (CDJE), and cases with both description and judgment errors",
+   "page": 8,
+   "estimand_id": "E42",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Both Description and Judgment Errors (DEJE)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus KA (Knowledge, No AI) on Defect detection accuracy, for Both Description and Judgment Errors (DEJE)",
+   "check": "page"
+  },
+  {
+   "quote": "We analyzed the impact of AI descriptive errors (DE), judgment errors (JE), cases with correct description but judgment errors (CDJE), and cases with both description and judgment errors",
+   "page": 8,
+   "estimand_id": "E43",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Both Description and Judgment Errors (DEJE)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for Both Description and Judgment Errors (DEJE)",
+   "check": "page"
+  },
+  {
+   "quote": "We analyzed the impact of AI descriptive errors (DE), judgment errors (JE), cases with correct description but judgment errors (CDJE), and cases with both description and judgment errors",
+   "page": 8,
+   "estimand_id": "E44",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1",
+   "subgroup": "Both Description and Judgment Errors (DEJE)",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus AIA (No Knowledge, With AI) on Defect detection accuracy, for Both Description and Judgment Errors (DEJE)",
+   "check": "page"
+  },
+  {
+   "quote": "We analyzed the impact of AI descriptive errors (DE), judgment errors (JE), cases with correct description but judgment errors (CDJE), and cases with both description and judgment errors",
+   "page": 8,
+   "estimand_id": "E45",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Other AI Errors (Others)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, AIA (No Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for Other AI Errors (Others)",
+   "check": "page"
+  },
+  {
+   "quote": "We analyzed the impact of AI descriptive errors (DE), judgment errors (JE), cases with correct description but judgment errors (CDJE), and cases with both description and judgment errors",
+   "page": 8,
+   "estimand_id": "E46",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "Other AI Errors (Others)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus KA (Knowledge, No AI) on Defect detection accuracy, for Other AI Errors (Others)",
+   "check": "page"
+  },
+  {
+   "quote": "We analyzed the impact of AI descriptive errors (DE), judgment errors (JE), cases with correct description but judgment errors (CDJE), and cases with both description and judgment errors",
+   "page": 8,
+   "estimand_id": "E47",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Other AI Errors (Others)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for Other AI Errors (Others)",
+   "check": "page"
+  },
+  {
+   "quote": "We analyzed the impact of AI descriptive errors (DE), judgment errors (JE), cases with correct description but judgment errors (CDJE), and cases with both description and judgment errors",
+   "page": 8,
+   "estimand_id": "E48",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1",
+   "subgroup": "Other AI Errors (Others)",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table IV"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus AIA (No Knowledge, With AI) on Defect detection accuracy, for Other AI Errors (Others)",
+   "check": "page"
+  },
+  {
+   "quote": "We examined how AI hallucinations affected participant accuracy, focusing on false negative detections (FND) and false positive detections (FPD). Table V summarizes the results.",
+   "page": 8,
+   "estimand_id": "E49",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "False Negative Detections (FND)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table V"
+   ],
+   "statement": "In T1, AIA (No Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for False Negative Detections (FND)",
+   "check": "page"
+  },
+  {
+   "quote": "We examined how AI hallucinations affected participant accuracy, focusing on false negative detections (FND) and false positive detections (FPD). Table V summarizes the results.",
+   "page": 8,
+   "estimand_id": "E50",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "False Negative Detections (FND)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table V"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus KA (Knowledge, No AI) on Defect detection accuracy, for False Negative Detections (FND)",
+   "check": "page"
+  },
+  {
+   "quote": "We examined how AI hallucinations affected participant accuracy, focusing on false negative detections (FND) and false positive detections (FPD). Table V summarizes the results.",
+   "page": 8,
+   "estimand_id": "E51",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "False Negative Detections (FND)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table V"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for False Negative Detections (FND)",
+   "check": "page"
+  },
+  {
+   "quote": "We examined how AI hallucinations affected participant accuracy, focusing on false negative detections (FND) and false positive detections (FPD). Table V summarizes the results.",
+   "page": 8,
+   "estimand_id": "E52",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1",
+   "subgroup": "False Negative Detections (FND)",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table V"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus AIA (No Knowledge, With AI) on Defect detection accuracy, for False Negative Detections (FND)",
+   "check": "page"
+  },
+  {
+   "quote": "We examined how AI hallucinations affected participant accuracy, focusing on false negative detections (FND) and false positive detections (FPD). Table V summarizes the results.",
+   "page": 8,
+   "estimand_id": "E53",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "False Positive Detections (FPD)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table V"
+   ],
+   "statement": "In T1, AIA (No Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for False Positive Detections (FPD)",
+   "check": "page"
+  },
+  {
+   "quote": "We examined how AI hallucinations affected participant accuracy, focusing on false negative detections (FND) and false positive detections (FPD). Table V summarizes the results.",
+   "page": 8,
+   "estimand_id": "E54",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "False Positive Detections (FPD)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table V"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus KA (Knowledge, No AI) on Defect detection accuracy, for False Positive Detections (FPD)",
+   "check": "page"
+  },
+  {
+   "quote": "We examined how AI hallucinations affected participant accuracy, focusing on false negative detections (FND) and false positive detections (FPD). Table V summarizes the results.",
+   "page": 8,
+   "estimand_id": "E55",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "False Positive Detections (FPD)",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table V"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus Manual (No Knowledge, No AI) on Defect detection accuracy, for False Positive Detections (FPD)",
+   "check": "page"
+  },
+  {
+   "quote": "We examined how AI hallucinations affected participant accuracy, focusing on false negative detections (FND) and false positive detections (FPD). Table V summarizes the results.",
+   "page": 8,
+   "estimand_id": "E56",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1",
+   "subgroup": "False Positive Detections (FPD)",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table V"
+   ],
+   "statement": "In T1, KA+AIA (Knowledge, With AI) versus AIA (No Knowledge, With AI) on Defect detection accuracy, for False Positive Detections (FPD)",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "Participants without prior gaming experience showed a similar boost in accuracy from AI assistance, achieving 61.4% with AI and 45.7% without AI",
+   "page": 7,
+   "label": "Gaming Experience: No",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Participants without prior gaming experience",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "This suggests that while AI consistently improves accuracy, unfamiliarity with video games may make knowledge provision overwhelming, reducing effectiveness.",
+   "page": 7,
+   "label": "Gaming Experience: Yes",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Participants with prior gaming experience",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Low Visibility (LV): In low-visibility conditions, participants often struggle to identify potential graphical output errors, making defect detection challenging.",
+   "page": 6,
+   "label": "Low Visibility (LV)",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Test cases featuring low-visibility conditions where participants often struggle to identify potential graphical output errors",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Multiple Defects (MD): Many game issues arise from the interplay of multiple defects, and participants may prioritize more apparent defects while overlooking others",
+   "page": 6,
+   "label": "Multiple Defects (MD)",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Test cases containing multiple defects",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Subtle Defects (SD): Subtle defects, such as missing structures indicated only by minimal hints or minor object misbehavior, are often overlooked or mistaken",
+   "page": 6,
+   "label": "Subtle Defects (SD)",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Test cases featuring subtle defects, such as missing structures indicated only by minimal hints or minor object misbehavior",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Ambiguous Boundaries (AB): Different defect types may exhibit similar characteristics. For instance, scene loading errors in object consistency can sometimes resemble texture loss",
+   "page": 6,
+   "label": "Ambiguous Boundaries (AB)",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Test cases with ambiguous defect boundaries where different defect types may exhibit similar characteristics",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "To further assess the value of AI assistance, we analyzed participants’ accuracy in identifying defects under challenging conditions, such as low visibility (LV), multiple defects (MD)",
+   "page": 7,
+   "label": "Other Challenging Conditions (Others)",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Other test cases not classified into the specific challenging categories",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Descriptive Errors (DE): When the AI system inaccurately describes a game screenshot, participants may derive incorrect conclusions during defect analysis.",
+   "page": 6,
+   "label": "Descriptive Errors (DE)",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Test cases where the AI system inaccurately describes a game screenshot",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Judgment Errors (JE): Instances of misclassification in defect type recognition by the AI system may lead participants to rely excessively on the AI’s conclusions",
+   "page": 6,
+   "label": "Judgment Errors (JE)",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Test cases involving misclassification in defect type recognition by the AI system",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Correct Description, Judgment Error (CDJE): If the AI system accurately describes the scene but makes incorrect judgments, participants may trust the AI’s assessment",
+   "page": 6,
+   "label": "Correct Description, Judgment Error (CDJE)",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Test cases where the AI system accurately describes the scene but makes incorrect defect judgments",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Both Description and Judgment Errors (DEJE): When the AI system fails in both description and judgment, participants might correct erroneous judgments upon noticing discrepancies",
+   "page": 6,
+   "label": "Both Description and Judgment Errors (DEJE)",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Test cases where the AI system fails in both description and judgment",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "We analyzed the impact of AI descriptive errors (DE), judgment errors (JE), cases with correct description but judgment errors (CDJE), and cases with both description and judgment errors",
+   "page": 8,
+   "label": "Other AI Errors (Others)",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Other test cases not classified in the specific AI error categories",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "False Negative Detections (FND): In cases where defects were subtle or nuanced, the AI sometimes failed to detect any issues, incorrectly assessing the game visuals as defect-free.",
+   "page": 6,
+   "label": "False Negative Detections (FND)",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Cases where the AI failed to detect actual defects, incorrectly assessing the game visuals as defect-free",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "False Positive Detections (FPD): When game visuals were highly stylized or contained elements that defied conventional design patterns (e.g., special effects or exaggerated color schemes)",
+   "page": 6,
+   "label": "False Positive Detections (FPD)",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Cases where the AI incorrectly identified defects in non-defective visuals",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

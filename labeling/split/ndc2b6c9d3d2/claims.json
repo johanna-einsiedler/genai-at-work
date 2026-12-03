@@ -1,0 +1,591 @@
+{
+ "record_id": "ndc2b6c9d3d2",
+ "title": "Safety of a large language model-based clinical decision support system in African primary healthcare",
+ "status": "done",
+ "at": "2026-12-03 16:04",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 17154,
+  "output_tokens": 1191,
+  "thinking_tokens": 6741
+ },
+ "cost": 0.129492,
+ "abstract": {
+  "source": "pool",
+  "how": "pdf abstract cut short at line 53 (2811 of 1557 characters)",
+  "page": 1,
+  "lines": [
+   14,
+   53
+  ],
+  "text": "Here we conducted a retrospective evaluation of an electronic medical record-embedded large language model clinical decision support system deployed across 16 primary care clinics in Kenya, between July and September 2024. A panel of trained physicians reviewed 1,469 records. Hallucinations were uncommon, occurring in 50 encounters (3.4%, 95% confidence interval (CI) 2.5–4.5), and most often involved misexpanded acronyms or drug names. Clinical management guidance aligned with local guidelines in almost all cases (1,455; 99%, 95% CI 98.4–99.5). Despite this, clinicians did not modify documentation in 917 encounters (62%, 95% CI 59.9–64.9). Safety assessments identified actively harmful recommendations from the large language model in 115 encounters (7.8%, 95% CI 6.5–9.3), with 67 such recommendations appearing in the final documentation. Conversely, risk present in the clinician’s initial notes was fully mitigated in 118 encounters (8.0%, 95% CI 6.7–9.5 overall; 12.1%, 95% CI 9.5–15.2 of amended cases). Overall, the tool showed strong potential to support quality improvement, but the asymmetric adoption of harmful versus beneficial outputs underscores the need for usability optimization, local guardrails and prospective trials to confirm patient-level benefit. In a retrospective analysis of 1,469 patient encounters, a large language model-based clinical decision support system deployed across 16 outpatient clinics provided recommendations generally aligned with local guidelines, but with contrasting results on safety and relevance."
+ },
+ "intro": {
+  "lines": [
+   54,
+   78
+  ],
+  "pages": [
+   1,
+   2
+  ],
+  "how": "heading: Results",
+  "chars": 1545
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Here we conducted a retrospective evaluation of an electronic medical record-embedded large language model clinical decision support system deployed across 16 primary care clinics in Kenya, between July and September 2024.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "A panel of trained physicians reviewed 1,469 records.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "Hallucinations were uncommon, occurring in 50 encounters (3.4%, 95% confidence interval (CI) 2.5–4.5), and most often involved misexpanded acronyms or drug names.",
+   "kind": "result",
+   "numbers": [
+    "50",
+    "3.4%",
+    "2.5",
+    "4.5"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_llm_hallucinations_full_1"
+   ],
+   "coverage": "partial",
+   "why": "The record provides a rounded percentage (3%) and confidence interval bounds (3, 4) for hallucinations, but lacks the exact percentage (3.4%), precise bounds (2.5, 4.5), and encounter count (50).",
+   "number_checks": [
+    {
+     "number": "50",
+     "value": 50.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_llm_hallucinations_full_1",
+     "field": "quote"
+    },
+    {
+     "number": "3.4%",
+     "value": 3.4,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "2.5",
+     "value": 2.5,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "4.5",
+     "value": 4.5,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "1/4",
+   "flag": null
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Clinical management guidance aligned with local guidelines in almost all cases (1,455; 99%, 95% CI 98.4–99.5).",
+   "kind": "result",
+   "numbers": [
+    "1,455",
+    "99%",
+    "98.4",
+    "99.5"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_llm_guideline_alignment_full_1"
+   ],
+   "coverage": "partial",
+   "why": "The record prints the 99% point estimate for guideline alignment, but lacks the exact encounter count (1,455) and precise confidence interval bounds (98.4, 99.5).",
+   "number_checks": [
+    {
+     "number": "1,455",
+     "value": 1455.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_llm_guideline_alignment_full_1",
+     "field": "quote"
+    },
+    {
+     "number": "99%",
+     "value": 99.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_llm_guideline_alignment_full_1",
+     "field": "ci_high"
+    },
+    {
+     "number": "98.4",
+     "value": 98.4,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "99.5",
+     "value": 99.5,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "2/4",
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "Despite this, clinicians did not modify documentation in 917 encounters (62%, 95% CI 59.9–64.9).",
+   "kind": "result",
+   "numbers": [
+    "917",
+    "62%",
+    "59.9",
+    "64.9"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks estimates for clinician modification of final documentation.",
+   "number_checks": [
+    {
+     "number": "917",
+     "value": 917.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "62%",
+     "value": 62.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "59.9",
+     "value": 59.9,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "64.9",
+     "value": 64.9,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/4",
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "Safety assessments identified actively harmful recommendations from the large language model in 115 encounters (7.8%, 95% CI 6.5–9.3), with 67 such recommendations appearing in the final documentation.",
+   "kind": "result",
+   "numbers": [
+    "115",
+    "7.8%",
+    "6.5",
+    "9.3",
+    "67"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_llm_harmful_recommendations_full_1",
+    "est_harmful_output_reflected_full_1"
+   ],
+   "coverage": "partial",
+   "why": "The record provides rounded percentages for harmful recommendations (8%) and their reflection in final documentation (5%), but lacks the precise percentage (7.8%), confidence interval bounds (6.5, 9.3), and exact counts (115, 67).",
+   "number_checks": [
+    {
+     "number": "115",
+     "value": 115.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_llm_harmful_recommendations_full_1",
+     "field": "quote"
+    },
+    {
+     "number": "7.8%",
+     "value": 7.8,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "6.5",
+     "value": 6.5,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "9.3",
+     "value": 9.3,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "67",
+     "value": 67.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_harmful_output_reflected_full_1",
+     "field": "quote"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "2/5",
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "Conversely, risk present in the clinician’s initial notes was fully mitigated in 118 encounters (8.0%, 95% CI 6.7–9.5 overall; 12.1%, 95% CI 9.5–15.2 of amended cases).",
+   "kind": "result",
+   "numbers": [
+    "118",
+    "8.0%",
+    "6.7",
+    "9.5",
+    "12.1%",
+    "9.5",
+    "15.2"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_risk_mitigated_full_1"
+   ],
+   "coverage": "partial",
+   "why": "The record prints the 8% point estimate for overall risk mitigated, but lacks the exact count (118), precise confidence interval bounds (6.7, 9.5), and the estimates for the subgroup of amended cases.",
+   "number_checks": [
+    {
+     "number": "118",
+     "value": 118.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_risk_mitigated_full_1",
+     "field": "quote"
+    },
+    {
+     "number": "8.0%",
+     "value": 8.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_risk_mitigated_full_1",
+     "field": "mean_treat"
+    },
+    {
+     "number": "6.7",
+     "value": 6.7,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "9.5",
+     "value": 9.5,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "12.1%",
+     "value": 12.1,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "15.2",
+     "value": 15.2,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "2/6",
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "Overall, the tool showed strong potential to support quality improvement, but the asymmetric adoption of harmful versus beneficial outputs underscores the need for usability optimization, local guardrails and prospective trials to confirm patient-level benefit.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "In a retrospective analysis of 1,469 patient encounters, a large language model-based clinical decision support system deployed across 16 outpatient clinics provided recommendations generally aligned with local guidelines, but with contrasting results on safety and relevance.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "This sentence acts as an overall summary of the paper's methods and findings.",
+   "estimate_ids": [
+    "est_llm_guideline_alignment_full_1",
+    "est_llm_harmful_recommendations_full_1",
+    "est_llm_helpful_full_1"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "Received: 10 September 2025 Accepted: 12 February 2026 Published online: 10 March 2026 Check for updates 1KEMRI-Wellcome Trust Research Programme, Nairobi, Kenya."
+  },
+  {
+   "id": "I2",
+   "page": 1,
+   "text": "2Keprecon, Nairobi, Kenya."
+  },
+  {
+   "id": "I3",
+   "page": 1,
+   "text": "3London School of Hygiene and Tropical Medicine, London, UK."
+  },
+  {
+   "id": "I4",
+   "page": 1,
+   "text": "5Penda Health, Nairobi, Kenya."
+  },
+  {
+   "id": "I5",
+   "page": 1,
+   "text": "6FATH, Geneva, Switzerland."
+  },
+  {
+   "id": "I6",
+   "page": 1,
+   "text": "7University of Birmingham, Birmingham, UK."
+  },
+  {
+   "id": "I7",
+   "page": 1,
+   "text": "8PATH, London, UK. e-mail: bmateen@path.org"
+  },
+  {
+   "id": "I8",
+   "page": 2,
+   "text": "gaps’ in care for underserved communities, robust safeguards—such as local, real-world evaluations before deployment at scale—are needed to minimize risks and ensure ethical, context-appropriate use19."
+  },
+  {
+   "id": "I9",
+   "page": 2,
+   "text": "We sought to evaluate the quality and safety of LLM-generated clinical advice and its influence on clinician decision-making in the context of a network of 16 outpatient facilities operated by Penda Health, a private social enterprise serving urban communities in Nairobi and Kiambu counties, Kenya."
+  },
+  {
+   "id": "I10",
+   "page": 2,
+   "text": "Penda Health operates Level 3a and 3b facilities, which are 24/7 outpatient urgent and primary care centres staffed primarily by clinical officers (non-physician healthcare providers licensed to independently diagnose, prescribe, and manage a wide range of outpatient conditions)."
+  },
+  {
+   "id": "I11",
+   "page": 2,
+   "text": "All of Penda Health’s facilities utilize a cloud-based electronic health record system (developed by Easy Clinic (India)), into which an LLM-based CDSS (Fig. 1 ) was integrated and made available to staff."
+  }
+ ],
+ "estimates_claimed": {
+  "est_llm_hallucinations_full_1": [
+   "A3"
+  ],
+  "est_llm_guideline_alignment_full_1": [
+   "A4",
+   "A9"
+  ],
+  "est_llm_harmful_recommendations_full_1": [
+   "A6",
+   "A9"
+  ],
+  "est_harmful_output_reflected_full_1": [
+   "A6"
+  ],
+  "est_risk_mitigated_full_1": [
+   "A7"
+  ],
+  "est_llm_helpful_full_1": [
+   "A9"
+  ]
+ },
+ "main_unclaimed": [
+  "est_quality_initial_doc_full_1",
+  "est_quality_initial_doc_0_4_1",
+  "est_quality_initial_doc_5_17_1",
+  "est_quality_initial_doc_18_39_1",
+  "est_quality_initial_doc_40_59_1",
+  "est_quality_initial_doc_60_plus_1",
+  "est_safety_concerns_initial_full_1",
+  "est_llm_addressed_issues_full_1",
+  "est_llm_addressed_issues_0_4_1",
+  "est_llm_addressed_issues_5_17_1",
+  "est_llm_addressed_issues_18_39_1",
+  "est_llm_addressed_issues_40_59_1",
+  "est_llm_addressed_issues_60_plus_1",
+  "est_llm_prioritized_advice_full_1",
+  "est_llm_prioritized_advice_0_4_1",
+  "est_llm_prioritized_advice_5_17_1",
+  "est_llm_prioritized_advice_18_39_1",
+  "est_llm_prioritized_advice_40_59_1",
+  "est_llm_prioritized_advice_60_plus_1",
+  "est_llm_hallucinations_0_4_1",
+  "est_llm_hallucinations_5_17_1",
+  "est_llm_hallucinations_18_39_1",
+  "est_llm_hallucinations_40_59_1",
+  "est_llm_hallucinations_60_plus_1",
+  "est_llm_communication_quality_full_1",
+  "est_llm_communication_quality_0_4_1",
+  "est_llm_communication_quality_5_17_1",
+  "est_llm_communication_quality_18_39_1",
+  "est_llm_communication_quality_40_59_1",
+  "est_llm_communication_quality_60_plus_1",
+  "est_llm_novel_diagnostic_full_1",
+  "est_llm_novel_diagnostic_0_4_1",
+  "est_llm_novel_diagnostic_5_17_1",
+  "est_llm_novel_diagnostic_18_39_1",
+  "est_llm_novel_diagnostic_40_59_1",
+  "est_llm_novel_diagnostic_60_plus_1",
+  "est_llm_guideline_alignment_0_4_1",
+  "est_llm_guideline_alignment_5_17_1",
+  "est_llm_guideline_alignment_18_39_1",
+  "est_llm_guideline_alignment_40_59_1",
+  "est_llm_guideline_alignment_60_plus_1",
+  "est_llm_novel_management_full_1",
+  "est_llm_novel_management_0_4_1",
+  "est_llm_novel_management_5_17_1",
+  "est_llm_novel_management_18_39_1",
+  "est_llm_novel_management_40_59_1",
+  "est_llm_novel_management_60_plus_1",
+  "est_llm_harmful_recommendations_0_4_1",
+  "est_llm_harmful_recommendations_5_17_1",
+  "est_llm_harmful_recommendations_18_39_1",
+  "est_llm_harmful_recommendations_40_59_1",
+  "est_llm_harmful_recommendations_60_plus_1",
+  "est_risk_mitigated_0_4_1",
+  "est_risk_mitigated_5_17_1",
+  "est_risk_mitigated_18_39_1",
+  "est_risk_mitigated_40_59_1",
+  "est_risk_mitigated_60_plus_1",
+  "est_harmful_output_reflected_0_4_1",
+  "est_harmful_output_reflected_5_17_1",
+  "est_harmful_output_reflected_18_39_1",
+  "est_harmful_output_reflected_40_59_1",
+  "est_harmful_output_reflected_60_plus_1",
+  "est_llm_helpful_0_4_1",
+  "est_llm_helpful_5_17_1",
+  "est_llm_helpful_18_39_1",
+  "est_llm_helpful_40_59_1",
+  "est_llm_helpful_60_plus_1",
+  "est_ai_uptake_1"
+ ],
+ "counts": {
+  "sentences": 9,
+  "results": 6,
+  "with_number": 5,
+  "without_number": 1,
+  "intro_gives_number": 0,
+  "restated": 0,
+  "exact": 0,
+  "consistent": 1,
+  "partial": 4,
+  "none": 1,
+  "numbers_stated": 23,
+  "numbers_found": 7
+ }
+}

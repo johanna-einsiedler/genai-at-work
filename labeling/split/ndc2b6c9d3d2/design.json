@@ -1,0 +1,605 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "We sought to evaluate the quality and safety of LLM-generated clinical advice and its influence on clinician decision-making",
+   "page": 2,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "observational",
+   "quote": "We conducted a retrospective observational study using routinely collected electronic health record data",
+   "page": 8,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "none",
+   "quote": "The observational, retrospective design precludes any definitive conclusions about causality",
+   "page": 8,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "not_applicable",
+   "quote": "we did not have a contemporaneous control group of encounters without AI usage",
+   "page": 8,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "other",
+   "quote": "A total of 1,469 patient encounters were included in the evaluation",
+   "page": 3,
+   "proposed": "patient encounter",
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "private_admin_data"
+   ],
+   "quote": "All data originated from Penda Health’s EMR system and were extracted from an Azure SQL Server database",
+   "page": 9,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2024,
+   "quote": "We included patient encounters from a 3-month inclusion period (1 July 2024 to 30 September 2024)",
+   "page": 9,
+   "_check": "page"
+  },
+  "period_start_month": 7,
+  "period_end_year": {
+   "value": 2024,
+   "quote": "We included patient encounters from a 3-month inclusion period (1 July 2024 to 30 September 2024)",
+   "page": 9,
+   "_check": "page"
+  },
+  "period_end_month": 9,
+  "sample_size": {
+   "value": -1,
+   "quote": "A total of 1,469 patient encounters were included in the evaluation",
+   "page": 3,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "We conducted a retrospective observational study using routinely collected electronic health record data",
+   "page": 8,
+   "_check": "page"
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 8
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 8
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "evaluate the historical outputs of this tool in routine use, rather than introducing a new intervention.",
+   "page": 9,
+   "_check": "near_page"
+  },
+  "focus_topic": {
+   "value": "other",
+   "quote": "We sought to evaluate the quality and safety of LLM-generated clinical advice and its influence on clinician decision-making",
+   "page": 2,
+   "proposed": "safety and quality of AI advice",
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 2,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "We sought to evaluate the quality and safety of LLM-generated clinical advice and its influence on clinician decision-making",
+   "page": 2,
+   "_check": "page"
+  },
+  "study_notes": "Retrospective observational study of AI tool usage and its safety/quality in clinical encounters without a formal control group.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "The observational design and data sources are clearly described."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Evaluation of LLM-generated clinical advice",
+   "task_label": {
+    "value": "analytical_problem_solving",
+    "quote": "suggesting possible diagnoses, investigations and management steps.",
+    "page": 9,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "29",
+    "quote": "staffed primarily by clinical officers (non-physician healthcare providers licensed to independently diagnose, prescribe, and manage a wide range of outpatient conditions)",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "assessing the appropriateness of the AI’s suggestions.",
+    "page": 10,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "co_present",
+    "quote": "24/7 outpatient urgent and primary care centres",
+    "page": 2,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Medical training to independently diagnose, prescribe, and manage a wide range of outpatient conditions.",
+    "quote": "licensed to independently diagnose, prescribe, and manage a wide range of outpatient conditions",
+    "page": 2,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Formulate a management plan and diagnosis based on symptoms and vitals.",
+    "quote": "consider the patient’s symptoms, vital signs and clinical history... to generate a consultative response",
+    "page": 9,
+    "_check": "fragments"
+   },
+   "interdependence": {
+    "value": "Feedback is obtained sequentially through consultation and test results.",
+    "quote": "suggesting possible diagnoses, investigations and management steps.",
+    "page": 9,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Relies on EMR notes, patient history, and local guidelines.",
+    "quote": "rely primarily on Kenya Ministry of Health-approved clinical guidelines and related diagnostic and treatment protocols",
+    "page": 10,
+    "_check": "page"
+   },
+   "task_notes": "Retrospective evaluation of 1,469 AI-assisted patient encounters.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "No comparison (descriptive)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "none",
+      "quote": "we did not have a contemporaneous control group of encounters without AI usage",
+      "page": 8,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Patient encounters at the 16 Penda Health facilities",
+      "quote": "A total of 1,469 patient encounters were included in the evaluation",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "staffed primarily by clinical officers",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "licensed to independently diagnose, prescribe, and manage a wide range of outpatient conditions",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Penda Health, a private social enterprise serving urban communities",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Kenya"
+      ],
+      "quote": "serving urban communities in Nairobi and Kiambu counties, Kenya.",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": -1,
+      "quote": "A total of 1,469 patient encounters were included in the evaluation",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "No comparison group; the study evaluates the quality of AI outputs within the treated encounters.",
+      "quote": "we did not have a contemporaneous control group of encounters without AI usage",
+      "page": 8
+     },
+     "arm_notes": "Descriptive baseline since there is no control group.",
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 8,
+      "proposed": null
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 8
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly stated as a descriptive study without a control group."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Patient encounters using the AI Consult tool",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 9,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Patient encounters at the 16 Penda Health facilities",
+      "quote": "A total of 1,469 patient encounters were included in the evaluation",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "staffed primarily by clinical officers",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "licensed to independently diagnose, prescribe, and manage a wide range of outpatient conditions",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Penda Health, a private social enterprise serving urban communities",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Kenya"
+      ],
+      "quote": "serving urban communities in Nairobi and Kiambu counties, Kenya.",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": -1,
+      "quote": "A total of 1,469 patient encounters were included in the evaluation",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "Patient encounters where clinicians used the AI Consult tool for decision support.",
+      "quote": "Eligible encounters were those in which the attending clinician engaged the AI Consult for the patient’s case",
+      "page": 9
+     },
+     "arm_notes": "Sample includes 1,469 encounters where the AI tool was used.",
+     "ai_model": {
+      "value": "GPT-4o",
+      "quote": "The LLM (GPT-4o) is a generative model",
+      "page": 9,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "suggesting possible diagnoses, investigations and management steps.",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "Clinicians could review this output in real time during the consultation and decide whether to follow or ignore the advice.",
+      "page": 9,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "return structured feedback to the clinician in a text box in real time.",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "Eligible encounters were those in which the attending clinician engaged the AI Consult for the patient’s case",
+      "page": 9,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Details of the AI tool usage are well documented."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task and complexity well described."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Extensive details on clinical decision making and environment provided."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "Observation of AI Consult utilization",
+   "task_label": {
+    "value": null,
+    "quote": "",
+    "page": 2,
+    "proposed": null
+   },
+   "soc_major_group": {
+    "value": "29",
+    "quote": "staffed primarily by clinical officers",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": null,
+    "quote": "",
+    "page": 2
+   },
+   "task_embodiment": {
+    "value": null,
+    "quote": "",
+    "page": 2
+   },
+   "knowledge_education": {
+    "value": "General knowledge to operate the EMR interface.",
+    "quote": "Clinician selects AI Consult in the EMR and chooses the type of prompt.",
+    "page": 2,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Decision to use or not use the tool.",
+    "quote": "Clinician selects AI Consult in the EMR and chooses the type of prompt.",
+    "page": 2,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "No complex interdependence for simply choosing to adopt the tool.",
+    "quote": "Clinician selects AI Consult in the EMR and chooses the type of prompt.",
+    "page": 2,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Access to the EMR system.",
+    "quote": "integrated into their EMR",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_notes": "Measures adoption of the AI tool across all clinical consultations.",
+   "arms": [
+    {
+     "arm_id": "C2",
+     "arm_label": "No comparison (descriptive)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "none",
+      "quote": "The AI-enabled CDSS was used in 36,670 (46.8%) of the 78,366 clinical consultations",
+      "page": 2,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Clinical consultations at the 16 Penda Health facilities",
+      "quote": "78,366 clinical consultations at the 16 Penda Health facilities",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "staffed primarily by clinical officers",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "licensed to independently diagnose, prescribe, and manage a wide range of outpatient conditions",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Penda Health, a private social enterprise serving urban communities",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Kenya"
+      ],
+      "quote": "serving urban communities in Nairobi and Kiambu counties, Kenya.",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": -1,
+      "quote": "78,366 clinical consultations at the 16 Penda Health facilities",
+      "page": 2
+     },
+     "arm_description": {
+      "value": "No comparison group; measuring overall adoption rate.",
+      "quote": "The AI-enabled CDSS was used in 36,670 (46.8%) of the 78,366 clinical consultations",
+      "page": 2
+     },
+     "arm_notes": "Descriptive observation of uptake.",
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 2,
+      "proposed": null
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Descriptive data clearly provided."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "All clinical consultations",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 2,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Clinical consultations at the 16 Penda Health facilities",
+      "quote": "78,366 clinical consultations at the 16 Penda Health facilities",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "staffed primarily by clinical officers",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "licensed to independently diagnose, prescribe, and manage a wide range of outpatient conditions",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Penda Health, a private social enterprise serving urban communities",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Kenya"
+      ],
+      "quote": "serving urban communities in Nairobi and Kiambu counties, Kenya.",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": -1,
+      "quote": "78,366 clinical consultations at the 16 Penda Health facilities",
+      "page": 2
+     },
+     "arm_description": {
+      "value": "All clinical consultations monitored for usage of the AI tool.",
+      "quote": "The AI-enabled CDSS was used in 36,670 (46.8%) of the 78,366 clinical consultations",
+      "page": 2
+     },
+     "arm_notes": "Adoption measured across 78,366 total consultations.",
+     "ai_model": {
+      "value": "GPT-4o",
+      "quote": "The LLM (GPT-4o) is a generative model",
+      "page": 9,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "suggesting possible diagnoses, investigations and management steps.",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "Clinicians could review this output in real time during the consultation and decide whether to follow or ignore the advice.",
+      "page": 9,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "return structured feedback to the clinician in a text box in real time.",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "The AI-enabled CDSS was used in 36,670 (46.8%) of the 78,366 clinical consultations",
+      "page": 2,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Adoption counts clearly reported."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task correctly identifies as a measurement of adoption."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Complexity mapped appropriately for an adoption task."
+    }
+   }
+  }
+ ]
+}

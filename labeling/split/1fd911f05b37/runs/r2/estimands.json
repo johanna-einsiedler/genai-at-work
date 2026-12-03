@@ -1,0 +1,416 @@
+{
+ "tasks": [
+  {
+   "quote": "These platforms allow developers to solve algorithmic challenges and build public portfolios that record granular behavioral traces, including submission counts, problem-solving success, and task difficulty.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "HackerRank algorithm submissions",
+   "description": "Users solve algorithmic challenges and build public portfolios on HackerRank over a 27-week period centered around ChatGPT's public release. Estimates include placebo tests prior to AI access, which are excluded here.",
+   "sample": "HackerRank users",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "The control group comprises users from geo-blocked regions (e.g., China and Russia) based on OpenAI's access list",
+   "page": 5,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Geo-blocked users",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No access to ChatGPT",
+   "sample": "Users from geo-blocked regions (e.g., China and Russia)",
+   "n": 12400,
+   "n_quote": "to select 20,000 treated users to match with all 12,400 control users.",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "while the treated group consists of users from GAI-accessible regions.",
+   "page": 5,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "GAI-accessible users",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Access to ChatGPT",
+   "sample": "Users from GAI-accessible regions",
+   "n": 20000,
+   "n_quote": "to select 20,000 treated users to match with all 12,400 control users.",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Weekly Submissions, the total number of accepted submissions for user i in week t",
+   "page": 5,
+   "outcome_id": "O1",
+   "measure": "Weekly Submissions",
+   "unit": "Count",
+   "direction": "up",
+   "how_measured": "the total number of accepted submissions for user i in week t",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Weekly Avg. Difficulty, the average difficulty of challenges submitted (standardized to [0, 1])",
+   "page": 5,
+   "outcome_id": "O2",
+   "measure": "Weekly Avg. Difficulty",
+   "unit": "Standardized score [0, 1]",
+   "direction": "up",
+   "how_measured": "the average difficulty of challenges submitted (standardized to [0, 1])",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "task_complexity",
+   "measure_kind_proposed": "task_difficulty",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "while overall practice intensity remains statistically unchanged (ATT Estimate = -0.00587, p = 0.647).",
+   "page": 6,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Submissions.",
+   "check": "page"
+  },
+  {
+   "quote": "Following the GAI shock, we observe a significant increase in average task difficulty (ATT Estimate = 0.00046, p < 0.001)",
+   "page": 6,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Avg. Difficulty.",
+   "check": "page"
+  },
+  {
+   "quote": "The aggregate patterns mask significant structural shifts across user groups (Table 2).",
+   "page": 6,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Low-skill",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Submissions, for Low-skill.",
+   "check": "page"
+  },
+  {
+   "quote": "Conversely, high-skill users exhibited a significant reduction in practice intensity (ATT Estimate = -0.22447, p = 0.020)",
+   "page": 6,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "High-skill",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Submissions, for High-skill.",
+   "check": "page"
+  },
+  {
+   "quote": "the escalation in difficulty is primarily driven by low-skill users (ATT Estimate = 0.00081, p < 0.001).",
+   "page": 6,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Low-skill",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Avg. Difficulty, for Low-skill.",
+   "check": "page"
+  },
+  {
+   "quote": "High-skill Weekly Avg. Difficulty -0.00074 0.610",
+   "page": 7,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "High-skill",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Avg. Difficulty, for High-skill.",
+   "check": "page"
+  },
+  {
+   "quote": "while newcomers showed no significant change.",
+   "page": 6,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Newcomers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Submissions, for Newcomers.",
+   "check": "page"
+  },
+  {
+   "quote": "Regarding Platform Tenure, incumbents (established users) significantly reduced their submission volume (ATT Estimate = -0.08038, p < 0.001)",
+   "page": 6,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Incumbents",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Submissions, for Incumbents.",
+   "check": "page"
+  },
+  {
+   "quote": "Newcomers Weekly Avg. Difficulty 0.00017 0.406",
+   "page": 7,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Newcomers",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Avg. Difficulty, for Newcomers.",
+   "check": "page"
+  },
+  {
+   "quote": "Incumbents Weekly Avg. Difficulty 0.00028 0.533",
+   "page": 7,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Incumbents",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Avg. Difficulty, for Incumbents.",
+   "check": "page"
+  },
+  {
+   "quote": "The signal-insulated group (those with alternative signaling capital) showed no statistically significant change in behavior.",
+   "page": 7,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "With alternative signaling",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Submissions, for With alternative signaling.",
+   "check": "page"
+  },
+  {
+   "quote": "In contrast, the signal-vulnerable group exhibited a marginal contraction in submissions alongside a significant increase in difficulty.",
+   "page": 7,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Without alternative signaling",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Submissions, for Without alternative signaling.",
+   "check": "page"
+  },
+  {
+   "quote": "With alternative signaling Weekly Avg. Difficulty 0.00153 0.185",
+   "page": 7,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "With alternative signaling",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Avg. Difficulty, for With alternative signaling.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Without alternative signaling Weekly Avg. Difficulty 0.00032* 0.090",
+   "page": 7,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Without alternative signaling",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In HackerRank algorithm submissions, GAI-accessible users versus Geo-blocked users on Weekly Avg. Difficulty, for Without alternative signaling.",
+   "check": "table_cells"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "we define Skill Tier as a dummy for the top 25% of users based on pre-shock cumulative difficulty",
+   "page": 5,
+   "label": "Low-skill",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "users not in the top 25% based on pre-shock cumulative difficulty",
+   "ordered_by": "pre-shock cumulative difficulty",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "we define Skill Tier as a dummy for the top 25% of users based on pre-shock cumulative difficulty",
+   "page": 5,
+   "label": "High-skill",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "the top 25% of users based on pre-shock cumulative difficulty",
+   "ordered_by": "pre-shock cumulative difficulty",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "User Platform Tenure to distinguish Incumbents (registered before Jan 1, 2022) from Newcomers.",
+   "page": 5,
+   "label": "Newcomers",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "users registered on or after Jan 1, 2022",
+   "ordered_by": "platform tenure",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "User Platform Tenure to distinguish Incumbents (registered before Jan 1, 2022) from Newcomers.",
+   "page": 5,
+   "label": "Incumbents",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "registered before Jan 1, 2022",
+   "ordered_by": "platform tenure",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "while those with > 3 fields are considered \"signal-insulated.\"",
+   "page": 5,
+   "label": "With alternative signaling",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "> 3 fields of actively entered professional fields",
+   "ordered_by": "profile completeness",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "Users with <= 3 fields are classified as \"signal-vulnerable\" (lacking external endorsements)",
+   "page": 5,
+   "label": "Without alternative signaling",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "<= 3 fields of actively entered professional fields",
+   "ordered_by": "profile completeness",
+   "position": "low",
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

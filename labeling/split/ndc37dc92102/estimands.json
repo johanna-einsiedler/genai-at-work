@@ -1,0 +1,1106 @@
+{
+ "tasks": [
+  {
+   "quote": "conceptualizing a footwear idea for niche markets and delineating every step involved, from prototype description to market segmentation to entering the market.",
+   "page": 12,
+   "task_id": "T1",
+   "name": "Inside the Frontier Experiment",
+   "description": "Participants were tasked with conceptualizing a footwear idea for niche markets and delineating every step involved",
+   "sample": "385 consultants",
+   "check": "page"
+  },
+  {
+   "quote": "The focus transitioned from the examination of the company’s distribution channels to brand analysis, as subjects had to analyze the company’s brand performance.",
+   "page": 17,
+   "task_id": "T2",
+   "name": "Outside the Frontier Experiment",
+   "description": "Participants engaged in business problem-solving tasks using quantitative data and interviews to analyze brand performance and provide recommendations.",
+   "sample": "373 consultants",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "The first group (a control condition) proceeded without AI support",
+   "page": 11,
+   "arm_id": "C",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "label": "Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "proceeded without AI support",
+   "sample": "consultants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "the second (“GPT Only”) had the assistance of an AI tool based on GPT-4",
+   "page": 11,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "label": "GPT Only",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "had the assistance of an AI tool based on GPT-4",
+   "sample": "consultants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "the third (“GPT + Overview”) not only utilized the same AI tool but also benefited from supplementary prompt engineering overview",
+   "page": 11,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "label": "GPT + Overview",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "utilized the same AI tool but also benefited from supplementary prompt engineering overview",
+   "sample": "consultants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "We merged our AI treatments and used all our pre-registered quality variables as dependent variables.",
+   "page": 14,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "label": "Combined AI Treatment",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "merged our AI treatments",
+   "sample": "consultants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Initially, participants undertook a task without the aid of AI, establishing a baseline for performance and enabling within-subject analyses.",
+   "page": 11,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "label": "Assessment Task",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "undertook a task without the aid of AI, establishing a baseline for performance",
+   "sample": "consultants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "yellow for the additional \"GPT No Human\" condition produced with a simulation in 100 independent ChatGPT sessions responding to the experimental task’s instructions as a prompt.",
+   "page": 36,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "GPT No Human",
+   "is_reference": true,
+   "control_type": "ai_alone",
+   "treatment": "produced with a simulation in 100 independent ChatGPT sessions responding to the experimental task’s instructions as a prompt.",
+   "sample": "ChatGPT sessions",
+   "n": 100,
+   "n_quote": "produced with a simulation in 100 independent ChatGPT sessions",
+   "n_page": 36,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Each response was evaluated by two human graders. We then calculated the mean grade assigned by humans to each question.",
+   "page": 13,
+   "outcome_id": "O_Quality_Human",
+   "measure": "Quality",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "evaluated by two human graders",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "As an additional assessment, we also utilized GPT-4, to independently score the subjects’ responses.",
+   "page": 13,
+   "outcome_id": "O_Quality_GPT",
+   "measure": "Quality (GPT)",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "independently score the subjects’ responses",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "each representing the estimated treatment effect for a specific question as evaluated by human graders",
+   "page": 33,
+   "outcome_id": "O_Quality_Individual_Human",
+   "measure": "Quality of individual question",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "estimated treatment effect for a specific question as evaluated by human graders",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "each representing the estimated treatment effect for a specific question as evaluated by GPT",
+   "page": 34,
+   "outcome_id": "O_Quality_Individual_GPT",
+   "measure": "Quality of individual question (GPT)",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "estimated treatment effect for a specific question as evaluated by GPT",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "percentage of task completion by subjects, which is the dependent variable in this analysis.",
+   "page": 15,
+   "outcome_id": "O_Percent_Compl",
+   "measure": "Percent Compl.",
+   "unit": "percentage",
+   "direction": "up",
+   "how_measured": "percentage of task completion by subjects",
+   "finding_type": "productivity_time",
+   "measure_kind": "completion_share",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we nevertheless tracked the amount of time that they took to reach this last question, having completed the first 17 questions.",
+   "page": 16,
+   "outcome_id": "O_Timing_Inside",
+   "measure": "Timing",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "amount of time that they took to reach this last question",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "By employing Google’s Universal Sentence Encoder (USE), we semantically analyzed the ideas presented by subjects",
+   "page": 16,
+   "outcome_id": "O_Semantic_Similarity",
+   "measure": "Average Within-Subject Semantic Similarity",
+   "unit": "similarity score",
+   "direction": "neutral",
+   "how_measured": "semantically analyzed the ideas presented by subjects",
+   "finding_type": "output_diversity",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We utilize Restricted Damerau-Levenshtein distance (RDL) which essentially measures the smallest amount of character edits",
+   "page": 49,
+   "outcome_id": "O_Retainment",
+   "measure": "Average Subject Answer Retainment",
+   "unit": "score",
+   "direction": "neutral",
+   "how_measured": "measure the smallest amount of character edits",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "represented as a binary variable, where a value of ’1’ indicates that subjects provided the accurate recommendation, and ’0’ signifies otherwise.",
+   "page": 18,
+   "outcome_id": "O_Correctness",
+   "measure": "Correctness",
+   "unit": "binary",
+   "direction": "up",
+   "how_measured": "binary variable, where a value of ’1’ indicates that subjects provided the accurate recommendation",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The dependent variable here is \"Timing,\" representing the duration subjects spent on the task calculated in seconds.",
+   "page": 18,
+   "outcome_id": "O_Timing_Outside",
+   "measure": "Timing",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "duration subjects spent on the task calculated in seconds",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "These were scored (on a 1-10 scale) by two different sets of human graders",
+   "page": 19,
+   "outcome_id": "O_Recommendation_Quality",
+   "measure": "Recommendation Quality",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "scored (on a 1-10 scale) by two different sets of human graders",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "GPT Only led to a 1.56, or 38% increase.",
+   "page": 14,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Quality_Human",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 2"
+   ],
+   "statement": "In T_inside, T_GPT versus C_control on O_Quality_Human.",
+   "check": "page"
+  },
+  {
+   "quote": "GPT + Overview leads to a 1.75 increase in scores over the control mean of 4.1",
+   "page": 14,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Quality_Human",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 2"
+   ],
+   "statement": "In T_inside, T_GPT_Overview versus C_control on O_Quality_Human.",
+   "check": "page"
+  },
+  {
+   "quote": "tests whether the effects of receiving GPT + Overview were equivalent to those of being assigned to GPT Only",
+   "page": 14,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Quality_Human",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In T_inside, T_GPT_Overview versus T_GPT on O_Quality_Human.",
+   "check": "page"
+  },
+  {
+   "quote": "Column 4 uses GPT scores as the dependent variable, and shows coefficients of... 1.21 for the GPT Only treatment",
+   "page": 14,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Quality_GPT",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In T_inside, T_GPT versus C_control on O_Quality_GPT.",
+   "check": "fragments"
+  },
+  {
+   "quote": "1.34 for the GPT + Overview treatment",
+   "page": 14,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Quality_GPT",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In T_inside, T_GPT_Overview versus C_control on O_Quality_GPT.",
+   "check": "page"
+  },
+  {
+   "quote": "displays p-values from an F-test comparing the effects of receiving the GPT + Overview treatment versus the GPT Only treatment.",
+   "page": 38,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Quality_GPT",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In T_inside, T_GPT_Overview versus T_GPT on O_Quality_GPT.",
+   "check": "page"
+  },
+  {
+   "quote": "The mean effect size when comparing subjects using AI with a control with no GPT-4 access is 1.69",
+   "page": 14,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Quality_Individual_Human",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In T_inside, T_AI_Combined versus C_control on O_Quality_Individual_Human.",
+   "check": "page"
+  },
+  {
+   "quote": "and 1.36 (20.2%) when using GPT-4 evaluations.",
+   "page": 14,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Quality_Individual_GPT",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In T_inside, T_AI_Combined versus C_control on O_Quality_Individual_GPT.",
+   "check": "page"
+  },
+  {
+   "quote": "Across Columns 1, 2, and 3, both treatments — GPT + Overview and GPT Only — demonstrate a positive effect on task completion.",
+   "page": 15,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Percent_Compl",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T_inside, T_GPT versus C_control on O_Percent_Compl.",
+   "check": "page"
+  },
+  {
+   "quote": "The control group completed on average 82% of their tasks, while the GPT + Overview condition completed about 93%",
+   "page": 15,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Percent_Compl",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T_inside, T_GPT_Overview versus C_control on O_Percent_Compl.",
+   "check": "page"
+  },
+  {
+   "quote": "When directly comparing the two AI treatments at the bottom of the table, the difference in their impacts is not statistically significant.",
+   "page": 15,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Percent_Compl",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In T_inside, T_GPT_Overview versus T_GPT on O_Percent_Compl.",
+   "check": "page"
+  },
+  {
+   "quote": "while the GPT Only treatment reduces time spent on the first 17 questions by 1388 seconds",
+   "page": 16,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Timing_Inside",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T_inside, T_GPT versus C_control on O_Timing_Inside.",
+   "check": "page"
+  },
+  {
+   "quote": "The GPT + Overview treatment makes subjects faster by 1129 seconds",
+   "page": 16,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Timing_Inside",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T_inside, T_GPT_Overview versus C_control on O_Timing_Inside.",
+   "check": "page"
+  },
+  {
+   "quote": "The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + Overview treatment versus the GPT Only treatment.",
+   "page": 40,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Timing_Inside",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In T_inside, T_GPT_Overview versus T_GPT on O_Timing_Inside.",
+   "check": "page"
+  },
+  {
+   "quote": "the top-half-skill performers also receive a significant boost, although not as much",
+   "page": 15,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Quality_Human",
+   "subgroup": "Top-half-skill performers",
+   "horizon": "experimental task",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In T_inside, T_AI_Combined versus C_prior on O_Quality_Human, for Top-half-skill performers, at experimental task.",
+   "check": "page"
+  },
+  {
+   "quote": "the bottom-half-skill performers exhibited the most substantial surge in performance, 43%",
+   "page": 15,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Quality_Human",
+   "subgroup": "Bottom-half-skill performers",
+   "horizon": "experimental task",
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In T_inside, T_AI_Combined versus C_prior on O_Quality_Human, for Bottom-half-skill performers, at experimental task.",
+   "check": "page"
+  },
+  {
+   "quote": "we see the bottom-half-skill performers exhibited the most substantial surge in performance, 43%, compared to the top-half-skill subjects, 17%",
+   "page": 15,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Quality_Human",
+   "subgroup": "Bottom-half-skill performers vs Top-half-skill performers",
+   "horizon": "experimental task",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In T_inside, T_AI_Combined versus C_prior on O_Quality_Human, for Bottom-half-skill performers vs Top-half-skill performers, at experimental task.",
+   "check": "page"
+  },
+  {
+   "quote": "while subjects using AI produce ideas of higher quality... there is a marked reduction in the variability of these ideas compared to those not using AI.",
+   "page": 16,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Semantic_Similarity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T_inside, T_GPT versus C_control on O_Semantic_Similarity.",
+   "check": "fragments"
+  },
+  {
+   "quote": "Figure 6 shows the distribution of similarity across experimental groups.",
+   "page": 16,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Semantic_Similarity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T_inside, T_GPT_Overview versus C_control on O_Semantic_Similarity.",
+   "check": "page"
+  },
+  {
+   "quote": "the variation across responses produced by ChatGPT is smaller than what human subjects would produce on their own",
+   "page": 53,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "C",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_Semantic_Similarity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "human_ai_vs_ai",
+   "contrast_type_proposed": "human_vs_ai_alone",
+   "exhibits": [
+    "Figure 1 (p. 53)"
+   ],
+   "statement": "In T_inside, C_control versus T_Sim on O_Semantic_Similarity.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "the GPT Only group has the highest degree of between semantic similarity, measured across each of the simulated subjects.",
+   "page": 53,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_Semantic_Similarity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "human_ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1 (p. 53)"
+   ],
+   "statement": "In T_inside, T_GPT versus T_Sim on O_Semantic_Similarity.",
+   "check": "page"
+  },
+  {
+   "quote": "This figure displays the distribution of Average Within-Subject Semantic Similarity by experimental condition.",
+   "page": 32,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "O_Semantic_Similarity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "human_ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1 (p. 53)",
+    "Figure 6"
+   ],
+   "statement": "In T_inside, T_GPT_Overview versus T_Sim on O_Semantic_Similarity.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "those subjectswhoreceivetrainingaremorepronetoretaininglargeamountsof ChatGPTresponsesintheir answers.",
+   "page": 50,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Retainment",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2 (p. 50)"
+   ],
+   "statement": "In T_inside, T_GPT_Overview versus T_GPT on O_Retainment.",
+   "check": "page"
+  },
+  {
+   "quote": "Both AI treatments— GPT + Overview and GPT Only — show a significant negative impact",
+   "page": 18,
+   "estimand_id": "E24",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Correctness",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 7"
+   ],
+   "statement": "In T_outside, T_GPT versus C_control on O_Correctness.",
+   "check": "page"
+  },
+  {
+   "quote": "with the GPT + Overview group experiencing a more pronounced decrease (24 percentage points",
+   "page": 18,
+   "estimand_id": "E25",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Correctness",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 7"
+   ],
+   "statement": "In T_outside, T_GPT_Overview versus C_control on O_Correctness.",
+   "check": "page"
+  },
+  {
+   "quote": "When directly comparing the two treatments, the difference in their impacts is statistically significant at the 10% threshold",
+   "page": 18,
+   "estimand_id": "E26",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Correctness",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T_outside, T_GPT_Overview versus T_GPT on O_Correctness.",
+   "check": "page"
+  },
+  {
+   "quote": "average decrease of 19 percentage points when combining the AI treatment conditions and comparing them to the control condition",
+   "page": 18,
+   "estimand_id": "E27",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Correctness",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In T_outside, T_AI_Combined versus C_control on O_Correctness.",
+   "check": "page"
+  },
+  {
+   "quote": "and more than 6 minutes for GPT Only",
+   "page": 18,
+   "estimand_id": "E28",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Timing_Outside",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T_outside, T_GPT versus C_control on O_Timing_Outside.",
+   "check": "page"
+  },
+  {
+   "quote": "more than 11 minutes for GPT + Overview",
+   "page": 18,
+   "estimand_id": "E29",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Timing_Outside",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T_outside, T_GPT_Overview versus C_control on O_Timing_Outside.",
+   "check": "page"
+  },
+  {
+   "quote": "we find that GPT + Overview shows a more substantial decrease in time, and one that is statistically significant, compared to the GPT Only group.",
+   "page": 18,
+   "estimand_id": "E30",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Timing_Outside",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T_outside, T_GPT_Overview versus T_GPT on O_Timing_Outside.",
+   "check": "page"
+  },
+  {
+   "quote": "while GPT Only increases the score by 1.05",
+   "page": 19,
+   "estimand_id": "E31",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Recommendation_Quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T_outside, T_GPT versus C_control on O_Recommendation_Quality.",
+   "check": "page"
+  },
+  {
+   "quote": "the treatment GPT + Overview leads to a 1.47 greater score",
+   "page": 19,
+   "estimand_id": "E32",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Recommendation_Quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T_outside, T_GPT_Overview versus C_control on O_Recommendation_Quality.",
+   "check": "page"
+  },
+  {
+   "quote": "The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + Overview treatment versus the GPT Only treatment.",
+   "page": 43,
+   "estimand_id": "E33",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Recommendation_Quality",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T_outside, T_GPT_Overview versus T_GPT on O_Recommendation_Quality.",
+   "check": "page"
+  },
+  {
+   "quote": "Column 3 reports the same regression in column 2 only for the subset of participants whose answers were incorrect",
+   "page": 19,
+   "estimand_id": "E34",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Recommendation_Quality",
+   "subgroup": "incorrect response",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Figure 8"
+   ],
+   "statement": "In T_outside, T_GPT versus C_control on O_Recommendation_Quality, for incorrect response.",
+   "check": "page"
+  },
+  {
+   "quote": "In both instances, the effects of using AI are positive.",
+   "page": 19,
+   "estimand_id": "E35",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Recommendation_Quality",
+   "subgroup": "incorrect response",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Figure 8"
+   ],
+   "statement": "In T_outside, T_GPT_Overview versus C_control on O_Recommendation_Quality, for incorrect response.",
+   "check": "page"
+  },
+  {
+   "quote": "Column 3 takes into account only subjects who provided an incorrect response to the experimental task.",
+   "page": 43,
+   "estimand_id": "E36",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Recommendation_Quality",
+   "subgroup": "incorrect response",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T_outside, T_GPT_Overview versus T_GPT on O_Recommendation_Quality, for incorrect response.",
+   "check": "page"
+  },
+  {
+   "quote": "while column 4 does the same for the subject of participants whose answers were correct.",
+   "page": 19,
+   "estimand_id": "E37",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Recommendation_Quality",
+   "subgroup": "correct response",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Figure 8"
+   ],
+   "statement": "In T_outside, T_GPT versus C_control on O_Recommendation_Quality, for correct response.",
+   "check": "page"
+  },
+  {
+   "quote": "Column 4 takes into account only those who provided a correct response.",
+   "page": 43,
+   "estimand_id": "E38",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Recommendation_Quality",
+   "subgroup": "correct response",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6",
+    "Figure 8"
+   ],
+   "statement": "In T_outside, T_GPT_Overview versus C_control on O_Recommendation_Quality, for correct response.",
+   "check": "page"
+  },
+  {
+   "quote": "The bottom of the table displays p-values from an F-test comparing the effects of receiving the GPT + Overview treatment",
+   "page": 43,
+   "estimand_id": "E39",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Recommendation_Quality",
+   "subgroup": "correct response",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T_outside, T_GPT_Overview versus T_GPT on O_Recommendation_Quality, for correct response.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "bottom-half-skill performers (those in the bottom 50%)",
+   "page": 15,
+   "label": "Bottom-half-skill performers",
+   "task_ids": [
+    "T_inside"
+   ],
+   "definition": "those in the bottom 50% on the assessment task",
+   "ordered_by": "skill",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "top-half-skill performers (those ranking in the top 50% on the assessment task)",
+   "page": 15,
+   "label": "Top-half-skill performers",
+   "task_ids": [
+    "T_inside"
+   ],
+   "definition": "those ranking in the top 50% on the assessment task",
+   "ordered_by": "skill",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "segmenting subjects exposed to one of the two AI conditions into two distinct categories — top-half-skill performers ... and bottom-half-skill performers",
+   "page": 15,
+   "label": "Bottom-half-skill performers vs Top-half-skill performers",
+   "task_ids": [
+    "T_inside"
+   ],
+   "definition": "those in the bottom 50% vs those ranking in the top 50% on the assessment task",
+   "ordered_by": "skill",
+   "position": "low",
+   "check": "fragments"
+  },
+  {
+   "quote": "subset of participants whose answers were incorrect",
+   "page": 19,
+   "label": "incorrect response",
+   "task_ids": [
+    "T_outside"
+   ],
+   "definition": "subjects who provided an incorrect response to the experimental task",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "subject of participants whose answers were correct",
+   "page": 19,
+   "label": "correct response",
+   "task_ids": [
+    "T_outside"
+   ],
+   "definition": "those who provided a correct response",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "the assessment task duration was set for 30 minutes",
+   "page": 11,
+   "label": "assessment task",
+   "task_ids": [
+    "T_inside"
+   ],
+   "definition": "duration was set for 30 minutes, establishing a baseline",
+   "check": "page"
+  },
+  {
+   "quote": "the subsequent one was allotted 90 minutes",
+   "page": 11,
+   "label": "experimental task",
+   "task_ids": [
+    "T_inside"
+   ],
+   "definition": "the subsequent task allotted 90 minutes",
+   "check": "page"
+  }
+ ]
+}

@@ -1,0 +1,440 @@
+{
+ "tasks": [
+  {
+   "quote": "Drawing on a stratified survey of 412 auditors registered with the Institute of Chartered Accountants of Nigeria (ICAN)",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Survey on GenAI adoption and audit quality",
+   "description": "A cross-sectional survey of auditors assessing GenAI adoption intensity, professional scepticism, and audit quality, including moderation and mediation analyses.",
+   "sample": "412 auditors registered with ICAN",
+   "check": "page"
+  },
+  {
+   "quote": "all respondents completed a realistic audit scenario (evaluation of a client’s revenue-recognition position) with a GenAI assistant whose recommendation varied randomly",
+   "page": 5,
+   "task_id": "T2",
+   "name": "Scenario-based experiment",
+   "description": "A realistic audit scenario where auditors evaluated a client's revenue-recognition position with a GenAI assistant providing either a correct or a flawed recommendation, under varying accountability frames.",
+   "sample": "412 auditors registered with ICAN",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "GenAI adoption intensity is a composite index (0–10) of tool inventory, usage frequency, and task coverage across the audit cycle.",
+   "page": 5,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Lower GenAI adoption",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "Lower scores on the GenAI adoption intensity index (0–10)",
+   "sample": "412 auditors",
+   "n": 412,
+   "n_quote": "412 usable responses remained",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "adoption is real but uneven: international-network firms deploy global platforms while many mid-tier and small firms remain spreadsheet-based.",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Higher GenAI adoption",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Higher scores on the GenAI adoption intensity index (0–10)",
+   "sample": "412 auditors",
+   "n": 412,
+   "n_quote": "412 usable responses remained",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "exposed to the flawed-recommendation condition failed to detect the hallucinated standards citation or the unverified management assertion when GenAI use was framed as team-level and no personal sign-off was required",
+   "page": 8,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Team-level accountability (Flawed recommendation)",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "GenAI assistant with a plausible but flawed recommendation, framed as team-level use with no personal sign-off required.",
+   "sample": "Auditors assigned to the flawed recommendation and team-level accountability condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "versus 34 per cent in the individual-accountability condition",
+   "page": 8,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Individual accountability (Flawed recommendation)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "GenAI assistant with a plausible but flawed recommendation, in an individual-accountability condition.",
+   "sample": "Auditors assigned to the flawed recommendation and individual accountability condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "a behavioural checklist adapted from Hurtt (2010) and Hurtt et al. (2013) – probing of evidence, requests for corroboration, suspension of judgment",
+   "page": 5,
+   "outcome_id": "O1",
+   "measure": "Professional scepticism",
+   "unit": "1-7 scale",
+   "direction": "up",
+   "how_measured": "Rated by the respondent on a behavioural checklist measuring probing of evidence, requests for corroboration, and suspension of judgment.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "proxied by a composite in the DeFond and Zhang (2014) tradition: restatement avoidance, going-concern assessment accuracy, modified-opinion timeliness",
+   "page": 5,
+   "outcome_id": "O2",
+   "measure": "Audit quality proxy",
+   "unit": "1-10 scale",
+   "direction": "up",
+   "how_measured": "Composite index proxying audit quality based on restatement avoidance, going-concern assessment accuracy, and modified-opinion timeliness.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "failed to detect the hallucinated standards citation or the unverified management assertion",
+   "page": 8,
+   "outcome_id": "O3",
+   "measure": "Failure to detect flawed recommendation",
+   "unit": "percentage",
+   "direction": "down",
+   "how_measured": "The share of respondents who failed to detect the hallucinated standards citation or the unverified management assertion in the embedded scenario.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "GenAI adoption is positively and significantly associated with the professional scepticism exercised",
+   "page": 6,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Survey on GenAI adoption and audit quality, Higher GenAI adoption versus Lower GenAI adoption on Professional scepticism, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Simple slopes show adoption’s effect on scepticism more than tripling from low literacy (−1 SD: b = 0.091)",
+   "page": 7,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "-1 SD GenAI literacy",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Survey on GenAI adoption and audit quality, Higher GenAI adoption versus Lower GenAI adoption on Professional scepticism, for -1 SD GenAI literacy.",
+   "check": "page"
+  },
+  {
+   "quote": "to high literacy (+1 SD: b = 0.290).",
+   "page": 7,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "+1 SD GenAI literacy",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Survey on GenAI adoption and audit quality, Higher GenAI adoption versus Lower GenAI adoption on Professional scepticism, for +1 SD GenAI literacy.",
+   "check": "page"
+  },
+  {
+   "quote": "H1 is supported: the adoption × literacy interaction is positive and significant",
+   "page": 7,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "+1 SD vs -1 SD GenAI literacy",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 1"
+   ],
+   "statement": "In Survey on GenAI adoption and audit quality, Higher GenAI adoption versus Lower GenAI adoption on Professional scepticism, for +1 SD vs -1 SD GenAI literacy.",
+   "check": "page"
+  },
+  {
+   "quote": "H2 is supported (b = 0.057, p = .004): grounded, traceable deployments support critical assessment while opaque outputs suppress it.",
+   "page": 7,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "high vs low explainability",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Survey on GenAI adoption and audit quality, Higher GenAI adoption versus Lower GenAI adoption on Professional scepticism, for high vs low explainability.",
+   "check": "page"
+  },
+  {
+   "quote": "routine-task deployment amplifies scepticism (b = 0.071, p = .003)",
+   "page": 7,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "high vs low low-judgment task usage",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 1"
+   ],
+   "statement": "In Survey on GenAI adoption and audit quality, Higher GenAI adoption versus Lower GenAI adoption on Professional scepticism, for high vs low low-judgment task usage.",
+   "check": "page"
+  },
+  {
+   "quote": "whereas high-judgment delegation erodes it (b = −0.050, p = .003)",
+   "page": 7,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "high vs low high-judgment delegation",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 1"
+   ],
+   "statement": "In Survey on GenAI adoption and audit quality, Higher GenAI adoption versus Lower GenAI adoption on Professional scepticism, for high vs low high-judgment delegation.",
+   "check": "page"
+  },
+  {
+   "quote": "H4 is supported (b = 0.044, p = .033): individual, documented accountability attenuates automation bias.",
+   "page": 7,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "high vs low individual accountability",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Survey on GenAI adoption and audit quality, Higher GenAI adoption versus Lower GenAI adoption on Professional scepticism, for high vs low individual accountability.",
+   "check": "page"
+  },
+  {
+   "quote": "H5 is supported (b = 0.052, p = .012): an ISQM 1-aligned quality management culture amplifies the augmentation pathway.",
+   "page": 7,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "high vs low QM culture",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Survey on GenAI adoption and audit quality, Higher GenAI adoption versus Lower GenAI adoption on Professional scepticism, for high vs low QM culture.",
+   "check": "page"
+  },
+  {
+   "quote": "The direct path from adoption to audit quality shrinks from b = 0.133 (p < .001) to b = 0.045",
+   "page": 7,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Survey on GenAI adoption and audit quality, Higher GenAI adoption versus Lower GenAI adoption on Audit quality proxy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "71 per cent of respondents exposed to the flawed-recommendation condition failed to detect the hallucinated standards citation or the unverified management assertion when GenAI use was framed as team-level and no personal sign-off was required, versus 34 per cent in the individual-accountability condition",
+   "page": 8,
+   "estimand_id": "E11",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Scenario-based experiment, Individual accountability (Flawed recommendation) versus Team-level accountability (Flawed recommendation) on Failure to detect flawed recommendation, for full sample.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "Simple slopes show adoption’s effect on scepticism more than tripling from low literacy (−1 SD: b = 0.091)",
+   "page": 7,
+   "label": "-1 SD GenAI literacy",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Auditors scoring one standard deviation below the mean on the GenAI literacy scale.",
+   "ordered_by": "GenAI literacy",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "to high literacy (+1 SD: b = 0.290).",
+   "page": 7,
+   "label": "+1 SD GenAI literacy",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Auditors scoring one standard deviation above the mean on the GenAI literacy scale.",
+   "ordered_by": "GenAI literacy",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "H1 is supported: the adoption × literacy interaction is positive and significant",
+   "page": 7,
+   "label": "+1 SD vs -1 SD GenAI literacy",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The difference in effect between auditors with high (+1 SD) and low (-1 SD) GenAI literacy.",
+   "ordered_by": "GenAI literacy",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "H2 is supported (b = 0.057, p = .004): grounded, traceable deployments support critical assessment while opaque outputs suppress it.",
+   "page": 7,
+   "label": "high vs low explainability",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The difference in effect depending on the explainability and traceability of GenAI outputs.",
+   "ordered_by": "explainability",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "routine-task deployment amplifies scepticism (b = 0.071, p = .003)",
+   "page": 7,
+   "label": "high vs low low-judgment task usage",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The difference in effect depending on the level of GenAI usage for low-judgment, routine tasks.",
+   "ordered_by": "low-judgment task usage",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "whereas high-judgment delegation erodes it (b = −0.050, p = .003)",
+   "page": 7,
+   "label": "high vs low high-judgment delegation",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The difference in effect depending on the degree to which high-judgment tasks are delegated to GenAI.",
+   "ordered_by": "high-judgment delegation",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "H4 is supported (b = 0.044, p = .033): individual, documented accountability attenuates automation bias.",
+   "page": 7,
+   "label": "high vs low individual accountability",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The difference in effect between high and low levels of individual, documented accountability.",
+   "ordered_by": "individual accountability",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "H5 is supported (b = 0.052, p = .012): an ISQM 1-aligned quality management culture amplifies the augmentation pathway.",
+   "page": 7,
+   "label": "high vs low QM culture",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The difference in effect between high and low alignment with an ISQM 1-aligned quality management culture.",
+   "ordered_by": "quality management culture",
+   "position": "high",
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

@@ -1,0 +1,868 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "we estimate within-person changes in the association between a Productivity Index... and a Social Connectivity Index",
+   "page": 2,
+   "_check": "fragments"
+  },
+  "research_design": {
+   "value": "observational",
+   "quote": "Following recent methodological guidance for large-sample observational research (Lakens, 2017)",
+   "page": 11,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "difference_in_differences",
+   "quote": "The primary specification takes the form of a two-way fixed effects model with an interaction term capturing the change in the PI–SCI relationship after AI tool availability",
+   "page": 11,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "we compare each developer with their own past behavior, asking whether the same individual shows a weaker productivity–infrastructure link",
+   "page": 11,
+   "_check": "near_page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "we compare each developer with their own past behavior",
+   "page": 11,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_platform_data",
+    "worker_household_survey"
+   ],
+   "quote": "Using roughly 38,000 freelance developers observed quarterly on GitHub from 2019 to 2025",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2019,
+   "quote": "observed quarterly on GitHub from 2019 to 2025",
+   "page": 2,
+   "_check": "page"
+  },
+  "period_start_month": null,
+  "period_end_year": {
+   "value": 2025,
+   "quote": "observed quarterly on GitHub from 2019 to 2025",
+   "page": 2,
+   "_check": "page"
+  },
+  "period_end_month": null,
+  "sample_size": {
+   "value": 38000,
+   "quote": "Using roughly 38,000 freelance developers observed quarterly on GitHub from 2019 to 2025",
+   "page": 2,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "The open empirical question is whether the relationship between output and public exchange is itself shifting as AI tools diffuse across a working population.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 2,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "If the diffusion of AI assistance is accompanied by a looser link between output and public infrastructure participation, this is the population in which the pattern should be most visible.",
+   "page": 3,
+   "_check": "page"
+  },
+  "study_notes": null,
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Study design attributes clearly documented in the text."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "software development and public platform engagement",
+   "task_label": {
+    "value": "programming",
+    "quote": "The Productivity Index (PI) is a composite of four components... commit count, merged pull requests, code volume (insertions plus deletions), and number of distinct repositories contributed to.",
+    "page": 9,
+    "proposed": null,
+    "_check": "fragments"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "The Productivity Index (PI) is a composite of four components, each log-transformed as ln(x + 1) before within-person standardization: commit count, merged pull requests, code volume (insertions plus deletions), and number of distinct repositories contributed to.",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "PI_merged, retains only merged pull requests, a measure that requires human review and is therefore more resistant to inflation by AI-generated code.",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "GitHub provides a public-facing, platform-mediated layer of knowledge infrastructure.",
+    "page": 4,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Requires proficiency in software development, programming languages, and GitHub workflows.",
+    "quote": "GitHub provides a public-facing, platform-mediated layer of knowledge infrastructure.",
+    "page": 4,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Developers work on various projects, issues, and pull requests, requiring them to infer paths to solve bugs or implement features.",
+    "quote": "GitHub provides a public-facing, platform-mediated layer of knowledge infrastructure.",
+    "page": 4,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Complex problem-solving unfolds across people, artifacts, records, and organized practices.",
+    "quote": "issues document bugs, feature requests, and unresolved design questions.",
+    "page": 4,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Platform tools, documentation, open-source repositories.",
+    "quote": "Public repositories carry code, issue threads, pull-request reviews, comments, mentions, cross-references, and traces of collaboration across projects.",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_notes": "Analyzes observational GitHub activity (productivity and social connectivity) of freelance developers pre and post AI general availability.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Pre-AI baseline",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "All within-person standardization uses each developer’s pre-2022-Q2 mean and standard deviation as the reference baseline.",
+      "page": 9,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "freelance developers observed quarterly on GitHub",
+      "quote": "freelance developers observed quarterly on GitHub from 2019 to 2025",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "freelance developers observed quarterly on GitHub from 2019 to 2025",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "freelance developers observed quarterly on GitHub from 2019 to 2025",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "freelance developers... are a critical case, not as a proxy for all knowledge workers.",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "picking freelance developers out of GitHub’s population",
+      "page": 7,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 38000,
+      "quote": "Using roughly 38,000 freelance developers observed quarterly on GitHub from 2019 to 2025",
+      "page": 2
+     },
+     "arm_description": {
+      "value": "Pre-AI baseline period before Copilot's general availability in Q2 2022.",
+      "quote": "All within-person standardization uses each developer’s pre-2022-Q2 mean and standard deviation as the reference baseline.",
+      "page": 9
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "All within-person standardization uses each developer’s pre-2022-Q2 mean and standard deviation as the reference baseline.",
+      "page": 9,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "All within-person standardization uses each developer’s pre-2022-Q2 mean and standard deviation as the reference baseline.",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "All within-person standardization uses each developer’s pre-2022-Q2 mean and standard deviation as the reference baseline.",
+      "page": 9,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "All within-person standardization uses each developer’s pre-2022-Q2 mean and standard deviation as the reference baseline.",
+      "page": 9,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "All within-person standardization uses each developer’s pre-2022-Q2 mean and standard deviation as the reference baseline.",
+      "page": 9,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Information well-described in text."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Post-AI availability",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "Post_t is a binary indicator equal to one from 2022-Q2 onward",
+      "page": 11,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "freelance developers observed quarterly on GitHub",
+      "quote": "freelance developers observed quarterly on GitHub from 2019 to 2025",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "freelance developers observed quarterly on GitHub from 2019 to 2025",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "freelance developers observed quarterly on GitHub from 2019 to 2025",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "freelance developers... are a critical case, not as a proxy for all knowledge workers.",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "picking freelance developers out of GitHub’s population",
+      "page": 7,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 38000,
+      "quote": "Using roughly 38,000 freelance developers observed quarterly on GitHub from 2019 to 2025",
+      "page": 2
+     },
+     "arm_description": {
+      "value": "Post-AI availability period starting from Copilot's general availability.",
+      "quote": "Post_t is a binary indicator equal to one from 2022-Q2 onward",
+      "page": 11
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "generative AI coding tools",
+      "quote": "mass availability of generative AI coding tools",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "they suggested code completions or answered queries in a conversational interface, but every commit remained a human-initiated action.",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "voluntary adoption setting",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "tools... operated as assistive technologies: they suggested code completions or answered queries in a conversational interface, but every commit remained a human-initiated action.",
+      "page": 9,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "Post_t is a binary indicator equal to one from 2022-Q2 onward",
+      "page": 11,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment arm attributes explicit."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task well defined in the context."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Software work context is fully elaborated in text."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "software development with self-reported AI adoption",
+   "task_label": {
+    "value": "programming",
+    "quote": "The Productivity Index (PI) is a composite of four components... commit count, merged pull requests, code volume (insertions plus deletions), and number of distinct repositories contributed to.",
+    "page": 9,
+    "proposed": null,
+    "_check": "fragments"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "The Productivity Index (PI) is a composite of four components, each log-transformed as ln(x + 1) before within-person standardization: commit count, merged pull requests, code volume (insertions plus deletions), and number of distinct repositories contributed to.",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "PI_merged, retains only merged pull requests, a measure that requires human review",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "GitHub provides a public-facing, platform-mediated layer of knowledge infrastructure.",
+    "page": 4,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Requires proficiency in software development, programming languages, and GitHub workflows.",
+    "quote": "GitHub provides a public-facing, platform-mediated layer of knowledge infrastructure.",
+    "page": 4,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Developers work on various projects, issues, and pull requests, requiring them to infer paths to solve bugs or implement features.",
+    "quote": "GitHub provides a public-facing, platform-mediated layer of knowledge infrastructure.",
+    "page": 4,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Complex problem-solving unfolds across people, artifacts, records, and organized practices.",
+    "quote": "issues document bugs, feature requests, and unresolved design questions.",
+    "page": 4,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Platform tools, documentation, open-source repositories.",
+    "quote": "Public repositories carry code, issue threads, pull-request reviews, comments, mentions, cross-references, and traces of collaboration across projects.",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_notes": "Survey subsample linking GitHub trace data to self-reported AI adoption quarters.",
+   "arms": [
+    {
+     "arm_id": "C2",
+     "arm_label": "Pre-adoption baseline",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "Layer 2 (individual-level adoption evidence) replaces the common Post_t with individual Post_individual,it",
+      "page": 12,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "survey respondents",
+      "quote": "In the survey subsample, individual AI adoption timing is aligned with the population pattern",
+      "page": 17,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "In the survey subsample, individual AI adoption timing is aligned with the population pattern",
+      "page": 17,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "In the survey subsample, individual AI adoption timing is aligned with the population pattern",
+      "page": 17,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "representative_sample",
+      "quote": "We draw a stratified random sample from the identified panel",
+      "page": 12,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "valid GitHub usernames that matched the panel",
+      "page": 17,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 237,
+      "quote": "in a survey-linked subsample of 237 developers",
+      "page": 2
+     },
+     "arm_description": {
+      "value": "Pre-adoption behavior relative to individual's self-reported AI adoption quarter.",
+      "quote": "Layer 2 (individual-level adoption evidence) replaces the common Post_t with individual Post_individual,it",
+      "page": 12
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "Layer 2 (individual-level adoption evidence) replaces the common Post_t with individual Post_individual,it",
+      "page": 12,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "Layer 2 (individual-level adoption evidence) replaces the common Post_t with individual Post_individual,it",
+      "page": 12,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "Layer 2 (individual-level adoption evidence) replaces the common Post_t with individual Post_individual,it",
+      "page": 12,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "Layer 2 (individual-level adoption evidence) replaces the common Post_t with individual Post_individual,it",
+      "page": 12,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "Layer 2 (individual-level adoption evidence) replaces the common Post_t with individual Post_individual,it",
+      "page": 12,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions for survey respondents."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "Post-adoption",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "Post_individual,it: Binary: 1 if >= developer i’s self-reported AI adoption quarter",
+      "page": 10,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "survey respondents",
+      "quote": "In the survey subsample, individual AI adoption timing is aligned with the population pattern",
+      "page": 17,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "In the survey subsample, individual AI adoption timing is aligned with the population pattern",
+      "page": 17,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "In the survey subsample, individual AI adoption timing is aligned with the population pattern",
+      "page": 17,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "representative_sample",
+      "quote": "We draw a stratified random sample from the identified panel",
+      "page": 12,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "valid GitHub usernames that matched the panel",
+      "page": 17,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 237,
+      "quote": "in a survey-linked subsample of 237 developers",
+      "page": 2
+     },
+     "arm_description": {
+      "value": "Post-adoption behavior based on individual's self-reported AI adoption quarter.",
+      "quote": "Post_individual,it: Binary: 1 if >= developer i’s self-reported AI adoption quarter",
+      "page": 10
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "AI coding tools",
+      "quote": "self-reported AI adoption quarter",
+      "page": 12,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "they suggested code completions or answered queries in a conversational interface, but every commit remained a human-initiated action.",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "whose GitHub interactions and AI adoption are both voluntary and publicly observable.",
+      "page": 7,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "tools... operated as assistive technologies: they suggested code completions or answered queries in a conversational interface, but every commit remained a human-initiated action.",
+      "page": 9,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "it Survey subsample Binary: 1 if ≥ developer i’s self-reported AI adoption quarter",
+      "page": 10,
+      "model_quote": "Post_individual,it: Binary: 1 if >= developer i’s self-reported AI adoption quarter",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment arm distinctively tracked by self-reported adoption timing."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Well aligned with T1."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Equivalent to T1."
+    }
+   }
+  },
+  {
+   "task_id": "T3",
+   "task_name": "software development by organizationally embedded developers",
+   "task_label": {
+    "value": "programming",
+    "quote": "The Productivity Index (PI) is a composite of four components... commit count, merged pull requests, code volume (insertions plus deletions), and number of distinct repositories contributed to.",
+    "page": 9,
+    "proposed": null,
+    "_check": "fragments"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "The Productivity Index (PI) is a composite of four components, each log-transformed as ln(x + 1) before within-person standardization: commit count, merged pull requests, code volume (insertions plus deletions), and number of distinct repositories contributed to.",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "PI_merged, retains only merged pull requests, a measure that requires human review",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "GitHub provides a public-facing, platform-mediated layer of knowledge infrastructure.",
+    "page": 4,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Requires proficiency in software development, programming languages, and GitHub workflows.",
+    "quote": "GitHub provides a public-facing, platform-mediated layer of knowledge infrastructure.",
+    "page": 4,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Developers work on various projects, issues, and pull requests, requiring them to infer paths to solve bugs or implement features.",
+    "quote": "GitHub provides a public-facing, platform-mediated layer of knowledge infrastructure.",
+    "page": 4,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Complex problem-solving unfolds across people, artifacts, records, and organized practices.",
+    "quote": "issues document bugs, feature requests, and unresolved design questions.",
+    "page": 4,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Platform tools, documentation, open-source repositories.",
+    "quote": "Public repositories carry code, issue threads, pull-request reviews, comments, mentions, cross-references, and traces of collaboration across projects.",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_notes": "A supplementary employee comparison to contrast with freelance developers.",
+   "arms": [
+    {
+     "arm_id": "C3",
+     "arm_label": "Employee Pre-AI baseline",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "A supplementary employee comparison yields β2 = −0.072",
+      "page": 22,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "organizationally embedded developers",
+      "quote": "A supplementary employee comparison yields β2 = −0.072 (SE = 0.006)... comparing the productivity-infrastructure decoupling among organizationally embedded developers",
+      "page": 22,
+      "_check": "table_cells"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "organizationally embedded developers",
+      "page": 22,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "organizationally embedded developers",
+      "page": 22,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "A supplementary employee comparison",
+      "page": 22,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "A supplementary employee comparison",
+      "page": 22,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "A supplementary employee comparison yields β2 = −0.072",
+      "page": 22
+     },
+     "arm_description": {
+      "value": "Pre-AI baseline for organizationally embedded developers.",
+      "quote": "A supplementary employee comparison yields β2 = −0.072",
+      "page": 22
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "A supplementary employee comparison yields β2 = −0.072",
+      "page": 22,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "A supplementary employee comparison yields β2 = −0.072",
+      "page": 22,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "A supplementary employee comparison yields β2 = −0.072",
+      "page": 22,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "A supplementary employee comparison yields β2 = −0.072",
+      "page": 22,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "A supplementary employee comparison yields β2 = −0.072",
+      "page": 22,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Exact arm size is not provided, only a supplementary estimation exists."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "Employee Post-AI availability",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "A supplementary employee comparison yields β2 = −0.072",
+      "page": 22,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "organizationally embedded developers",
+      "quote": "A supplementary employee comparison yields β2 = −0.072",
+      "page": 22,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "organizationally embedded developers",
+      "page": 22,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "organizationally embedded developers",
+      "page": 22,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "A supplementary employee comparison",
+      "page": 22,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "A supplementary employee comparison",
+      "page": 22,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "A supplementary employee comparison yields β2 = −0.072",
+      "page": 22
+     },
+     "arm_description": {
+      "value": "Post-AI availability for organizationally embedded developers.",
+      "quote": "A supplementary employee comparison yields β2 = −0.072",
+      "page": 22
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "generative AI coding tools",
+      "quote": "mass availability of generative AI coding tools",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "they suggested code completions or answered queries in a conversational interface, but every commit remained a human-initiated action.",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "Team assignments, managerial oversight, formal review rules, and shared repositories likely buffer the decoupling.",
+      "page": 22,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "tools... operated as assistive technologies: they suggested code completions or answered queries in a conversational interface, but every commit remained a human-initiated action.",
+      "page": 9,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "Post_t is a binary indicator equal to one from 2022-Q2 onward",
+      "page": 11,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Exact n count not clearly indicated in the supplementary summary."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "medium",
+     "notes": "T3 uses derived/supplementary data."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Equivalent to T1."
+    }
+   }
+  }
+ ]
+}

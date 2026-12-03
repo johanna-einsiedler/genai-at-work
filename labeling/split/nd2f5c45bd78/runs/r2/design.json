@@ -1,0 +1,3815 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "we study genAI use at a fine-grained level... at the level of individuals whom we can track over longer periods of time",
+   "page": 3,
+   "_check": "fragments"
+  },
+  "research_design": {
+   "value": "observational",
+   "quote": "leverage this novel source of micro-data to study how quickly the use of genAI in coding diffuses",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "regression_adjustment",
+   "quote": "we rely on regression models with user and quarter-of-year fixed effects",
+   "page": 7,
+   "proposed": "two-way fixed effects",
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "comparing the same programmer before and after adopting genAI",
+   "page": 9,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "at the level of individuals whom we can track over longer periods of time",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_platform_data"
+   ],
+   "quote": "30 million software developer contributions, also known as commits, to open-source Python projects on GitHub",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2019,
+   "quote": "from the beginning of 2019",
+   "page": 5,
+   "_check": "page"
+  },
+  "period_start_month": null,
+  "period_end_year": {
+   "value": 2024,
+   "quote": "to the end of 2024",
+   "page": 5,
+   "_check": "page"
+  },
+  "period_end_month": null,
+  "sample_size": {
+   "value": 100097,
+   "quote": "AI usage rates of 100,097 users",
+   "page": 28,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "incentivized": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "how does genAI impact the outputs individuals produce",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [
+    "inequality"
+   ],
+   "quote": "barriers to adoption will have significant consequences for inequality within and across countries",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "how genAI has diffused and how this has affected the quantity and nature of code that programmers produce",
+   "page": 9,
+   "_check": "page"
+  },
+  "study_notes": "The paper estimates AI use through a classifier applied to GitHub commits and estimates productivity effects of this usage over time.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Research design and identification strategy clearly stated in the text."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "GitHub Commits Panel Analysis",
+   "task_label": {
+    "value": "programming",
+    "quote": "contributions... to open-source Python projects on GitHub",
+    "page": 3,
+    "proposed": null,
+    "_check": "fragments"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "software development",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "quantity and nature of code that programmers produce",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "open-source Python projects on GitHub",
+    "page": 3,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Proficiency in Python programming and software engineering principles.",
+    "quote": "Python projects",
+    "page": 3,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Users independently decide on the features, bug fixes, or improvements to implement in Python open-source projects.",
+    "quote": "open-source Python projects",
+    "page": 3,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Code contributions must integrate correctly with existing project codebases and libraries.",
+    "quote": "navigate complex dependencies across scripts",
+    "page": 7,
+    "_check": "near_page"
+   },
+   "resources_context": {
+    "value": "Access to GitHub repositories, existing codebase, issue trackers, and third-party software libraries.",
+    "quote": "combinations of software libraries into their code",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_notes": null,
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "0% genAI usage",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "moving from 0 to 29% genAI usage",
+      "page": 7,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "100k US GitHub users",
+      "quote": "100k US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 100097,
+      "quote": "100,097 users",
+      "page": 28
+     },
+     "arm_description": {
+      "value": "Baseline coding activity without AI use.",
+      "quote": "moving from 0",
+      "page": 7
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "moving from 0",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Higher genAI usage rate",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "100k US GitHub users",
+      "quote": "100k US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Users exhibiting higher generative AI usage rates in their coding activities.",
+      "quote": "to 29% genAI usage",
+      "page": 7
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "C2",
+     "arm_label": "AI Use 1st Quintile",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "lowest quintile serves as reference category",
+      "page": 39,
+      "proposed": "1st quintile of AI use"
+     },
+     "sample_population": {
+      "value": "100k US GitHub users",
+      "quote": "100k US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Lowest quintile of AI use.",
+      "quote": "lowest quintile serves as reference category",
+      "page": 39
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Derived from categorical robustness checks."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "AI Use 2nd Quintile",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "100k US GitHub users",
+      "quote": "100k US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "2nd quintile of AI use.",
+      "quote": "AI Use 2nd Quint",
+      "page": 39
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Derived from categorical robustness checks."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "AI Use 3rd Quintile",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "100k US GitHub users",
+      "quote": "100k US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "3rd quintile of AI use.",
+      "quote": "AI Use 3rd Quint",
+      "page": 39
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Derived from categorical robustness checks."
+      }
+     }
+    },
+    {
+     "arm_id": "T4",
+     "arm_label": "AI Use 4th Quintile",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "100k US GitHub users",
+      "quote": "100k US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "4th quintile of AI use.",
+      "quote": "AI Use 4th Quint",
+      "page": 39
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Derived from categorical robustness checks."
+      }
+     }
+    },
+    {
+     "arm_id": "T5",
+     "arm_label": "AI Use 5th Quintile",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "100k US GitHub users",
+      "quote": "100k US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "5th quintile of AI use.",
+      "quote": "AI Use 5th Quint",
+      "page": 39
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Derived from categorical robustness checks."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Standard programming task defined."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Standard software development environment."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "Placebo GitHub Commits Panel Analysis",
+   "task_label": {
+    "value": "programming",
+    "quote": "contributions... to open-source Python projects on GitHub",
+    "page": 3,
+    "proposed": null,
+    "_check": "fragments"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "software development",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "quantity and nature of code that programmers produce",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "open-source Python projects on GitHub",
+    "page": 3,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Proficiency in Python programming and software engineering principles.",
+    "quote": "Python projects",
+    "page": 3,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Users independently decide on the features, bug fixes, or improvements to implement in Python open-source projects.",
+    "quote": "open-source Python projects",
+    "page": 3,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Code contributions must integrate correctly with existing project codebases and libraries.",
+    "quote": "navigate complex dependencies across scripts",
+    "page": 7,
+    "_check": "near_page"
+   },
+   "resources_context": {
+    "value": "Access to GitHub repositories, existing codebase, issue trackers, and third-party software libraries.",
+    "quote": "combinations of software libraries into their code",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_notes": "Placebo test using data prior to AI release.",
+   "arms": [
+    {
+     "arm_id": "C3",
+     "arm_label": "Zero true AI use",
+     "is_baseline": true,
+     "control_type": {
+      "value": "none",
+      "quote": "Subsetting our dataset to pre-2022 activity where we expect no AI use",
+      "page": 32,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "users with activity on GitHub before 2022",
+      "quote": "pre-2022 activity",
+      "page": 32,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "User activity in the pre-2022 period where true AI use is zero.",
+      "quote": "Subsetting our dataset to pre-2022 activity where we expect no AI use",
+      "page": 32
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "expect no AI use",
+      "page": 32,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "T6",
+     "arm_label": "Falsely detected higher AI use pre-2022",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "users with activity on GitHub before 2022",
+      "quote": "pre-2022 activity",
+      "page": 32,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Falsely detected AI use in the pre-2022 period.",
+      "quote": "(erroneously) detected AI usage",
+      "page": 31
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Standard programming task."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Standard programming requirements."
+    }
+   }
+  },
+  {
+   "task_id": "T3",
+   "task_name": "AI Adoption Rate by User Demographics",
+   "task_label": {
+    "value": null,
+    "quote": "",
+    "page": 0,
+    "proposed": null
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "software development",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "quantity and nature of code that programmers produce",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "open-source Python projects on GitHub",
+    "page": 3,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Proficiency in Python programming and software engineering principles.",
+    "quote": "Python projects",
+    "page": 3,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Users independently decide on the features, bug fixes, or improvements to implement in Python open-source projects.",
+    "quote": "open-source Python projects",
+    "page": 3,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Code contributions must integrate correctly with existing project codebases and libraries.",
+    "quote": "navigate complex dependencies across scripts",
+    "page": 7,
+    "_check": "near_page"
+   },
+   "resources_context": {
+    "value": "Access to GitHub repositories, existing codebase, issue trackers, and third-party software libraries.",
+    "quote": "combinations of software libraries into their code",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_notes": "Estimates adoption rate.",
+   "arms": [
+    {
+     "arm_id": "C4",
+     "arm_label": "Less than 2 years of experience",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "experience dummies",
+      "page": 33,
+      "proposed": "Less than 2 years of experience"
+     },
+     "sample_population": {
+      "value": "US-based developers active in 2024",
+      "quote": "US-based developers active in 2024",
+      "page": 34,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Programmers with less than 2 years of experience on GitHub.",
+      "quote": "experience dummies",
+      "page": 33
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "T7",
+     "arm_label": "2 years of experience",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US-based developers active in 2024",
+      "quote": "US-based developers active in 2024",
+      "page": 34,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Users with 2 years of experience.",
+      "quote": "Exp 2",
+      "page": 34
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "T8",
+     "arm_label": "4 years of experience",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US-based developers active in 2024",
+      "quote": "US-based developers active in 2024",
+      "page": 34,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Users with 4 years of experience.",
+      "quote": "Exp 4",
+      "page": 34
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "T9",
+     "arm_label": "6 years of experience",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US-based developers active in 2024",
+      "quote": "US-based developers active in 2024",
+      "page": 34,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Users with 6 years of experience.",
+      "quote": "Exp 6",
+      "page": 34
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "T10",
+     "arm_label": "8 years of experience",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US-based developers active in 2024",
+      "quote": "US-based developers active in 2024",
+      "page": 34,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Users with 8 years of experience.",
+      "quote": "Exp 8",
+      "page": 34
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "T11",
+     "arm_label": "10 years of experience",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US-based developers active in 2024",
+      "quote": "US-based developers active in 2024",
+      "page": 34,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Users with 10 years of experience.",
+      "quote": "Exp 10",
+      "page": 34
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "T12",
+     "arm_label": "12 years of experience",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US-based developers active in 2024",
+      "quote": "US-based developers active in 2024",
+      "page": 34,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Users with 12 years of experience.",
+      "quote": "Exp 12",
+      "page": 34
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "T13",
+     "arm_label": "14 years of experience",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US-based developers active in 2024",
+      "quote": "US-based developers active in 2024",
+      "page": 34,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Users with 14 years of experience.",
+      "quote": "Exp 14",
+      "page": 34
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "C5",
+     "arm_label": "Female users",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "Intercept (Female)",
+      "page": 35,
+      "proposed": "Female users"
+     },
+     "sample_population": {
+      "value": "US-based developers active in 2024",
+      "quote": "US-based developers active in 2024",
+      "page": 34,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 983,
+      "quote": "983",
+      "page": 34
+     },
+     "arm_description": {
+      "value": "Female users inferred from GitHub display names.",
+      "quote": "Intercept (Female)",
+      "page": 35
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "T14",
+     "arm_label": "Male users",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US-based developers active in 2024",
+      "quote": "US-based developers active in 2024",
+      "page": 34,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 9531,
+      "quote": "9,531",
+      "page": 34
+     },
+     "arm_description": {
+      "value": "Male users inferred from GitHub display names.",
+      "quote": "Male",
+      "page": 35
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "T15",
+     "arm_label": "Unknown gender users",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US-based developers active in 2024",
+      "quote": "US-based developers active in 2024",
+      "page": 34,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 18809,
+      "quote": "18,809",
+      "page": 34
+     },
+     "arm_description": {
+      "value": "Unknown gender users inferred from GitHub display names.",
+      "quote": "Unknown",
+      "page": 35
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "C6",
+     "arm_label": "Female users (less strict)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "less strict gender identification method",
+      "page": 36,
+      "proposed": "Female users (less strict)"
+     },
+     "sample_population": {
+      "value": "US-based developers active in 2024",
+      "quote": "US-based developers active in 2024",
+      "page": 36,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Female users using a less strict gender identification method.",
+      "quote": "less strict gender identification method",
+      "page": 36
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "T16",
+     "arm_label": "Male users (less strict)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US-based developers active in 2024",
+      "quote": "US-based developers active in 2024",
+      "page": 36,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Male users using a less strict gender identification method.",
+      "quote": "Male",
+      "page": 36
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "T17",
+     "arm_label": "Unknown gender users (less strict)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US-based developers active in 2024",
+      "quote": "US-based developers active in 2024",
+      "page": 36,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Unknown gender users using a less strict gender identification method.",
+      "quote": "Unknown",
+      "page": 36
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Clearly non-task adoption study."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Based on code task context."
+    }
+   }
+  },
+  {
+   "task_id": "T4",
+   "task_name": "Cross-country comparison of AI adoption",
+   "task_label": {
+    "value": null,
+    "quote": "",
+    "page": 0,
+    "proposed": null
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "software development",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "quantity and nature of code that programmers produce",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "open-source Python projects on GitHub",
+    "page": 3,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Proficiency in Python programming and software engineering principles.",
+    "quote": "Python projects",
+    "page": 3,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Users independently decide on the features, bug fixes, or improvements to implement in Python open-source projects.",
+    "quote": "open-source Python projects",
+    "page": 3,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Code contributions must integrate correctly with existing project codebases and libraries.",
+    "quote": "navigate complex dependencies across scripts",
+    "page": 7,
+    "_check": "near_page"
+   },
+   "resources_context": {
+    "value": "Access to GitHub repositories, existing codebase, issue trackers, and third-party software libraries.",
+    "quote": "combinations of software libraries into their code",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_notes": "Cross-country comparison.",
+   "arms": [
+    {
+     "arm_id": "C7",
+     "arm_label": "GitHub users in the United States",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "proposed": "United States"
+     },
+     "sample_population": {
+      "value": "full population of US-based users",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "GitHub users in the United States.",
+      "quote": "full population of US-based users",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear description."
+      }
+     }
+    },
+    {
+     "arm_id": "T18",
+     "arm_label": "GitHub users in China",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "random sample of 2,000 programmers per year",
+      "quote": "random sample of 2,000 programmers per year",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "random sample of 2,000 programmers per year",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "China",
+      "page": 3,
+      "_check": "empty"
+     },
+     "n_arm": {
+      "value": 2000,
+      "quote": "2,000",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "GitHub users in China.",
+      "quote": "China",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "T19",
+     "arm_label": "GitHub users in France",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "random sample of 2,000 programmers per year",
+      "quote": "random sample of 2,000 programmers per year",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "random sample of 2,000 programmers per year",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "France"
+      ],
+      "quote": "France",
+      "page": 3,
+      "_check": "empty"
+     },
+     "n_arm": {
+      "value": 2000,
+      "quote": "2,000",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "GitHub users in France.",
+      "quote": "France",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "T20",
+     "arm_label": "GitHub users in Germany",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "random sample of 2,000 programmers per year",
+      "quote": "random sample of 2,000 programmers per year",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "random sample of 2,000 programmers per year",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Germany"
+      ],
+      "quote": "Germany",
+      "page": 3,
+      "_check": "empty"
+     },
+     "n_arm": {
+      "value": 2000,
+      "quote": "2,000",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "GitHub users in Germany.",
+      "quote": "Germany",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "T21",
+     "arm_label": "GitHub users in India",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "random sample of 2,000 programmers per year",
+      "quote": "random sample of 2,000 programmers per year",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "random sample of 2,000 programmers per year",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "India"
+      ],
+      "quote": "India",
+      "page": 3,
+      "_check": "empty"
+     },
+     "n_arm": {
+      "value": 2000,
+      "quote": "2,000",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "GitHub users in India.",
+      "quote": "India",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "T22",
+     "arm_label": "GitHub users in Russia",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "random sample of 2,000 programmers per year",
+      "quote": "random sample of 2,000 programmers per year",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "software developer contributions",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "programmers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "random sample of 2,000 programmers per year",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Russia"
+      ],
+      "quote": "Russia",
+      "page": 3,
+      "_check": "empty"
+     },
+     "n_arm": {
+      "value": 2000,
+      "quote": "2,000",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "GitHub users in Russia.",
+      "quote": "Russia",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "individuals... adoption",
+      "page": 3,
+      "_check": "fragments"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI coding assistants",
+      "page": 11,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "intensity with which the technology is used in real-world work activities",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Clearly non-task adoption study."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Based on code task context."
+    }
+   }
+  },
+  {
+   "task_id": "T5",
+   "task_name": "Classifier Performance on Recent LLMs",
+   "task_label": {
+    "value": null,
+    "quote": "",
+    "page": 0,
+    "proposed": null
+   },
+   "soc_major_group": {
+    "value": "not_applicable",
+    "quote": "Synthetic functions",
+    "page": 4,
+    "_check": "elsewhere"
+   },
+   "task_structure": {
+    "value": "not_applicable",
+    "quote": "Synthetic functions",
+    "page": 4,
+    "_check": "elsewhere"
+   },
+   "task_embodiment": {
+    "value": "not_applicable",
+    "quote": "Synthetic functions",
+    "page": 4,
+    "_check": "elsewhere"
+   },
+   "knowledge_education": {
+    "value": "No human solvers were involved; functions were synthetically generated.",
+    "quote": "Synthetic functions",
+    "page": 4,
+    "_check": "elsewhere"
+   },
+   "goal_path_specification": {
+    "value": "No human solvers were involved; functions were synthetically generated.",
+    "quote": "Synthetic functions",
+    "page": 4,
+    "_check": "elsewhere"
+   },
+   "interdependence": {
+    "value": "No human solvers were involved; functions were synthetically generated.",
+    "quote": "Synthetic functions",
+    "page": 4,
+    "_check": "elsewhere"
+   },
+   "resources_context": {
+    "value": "No human solvers were involved; functions were synthetically generated.",
+    "quote": "Synthetic functions",
+    "page": 4,
+    "_check": "elsewhere"
+   },
+   "task_notes": "AI output evaluation benchmark.",
+   "arms": [
+    {
+     "arm_id": "C8",
+     "arm_label": "Before training (DeepSeek-V3)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "Before Training",
+      "page": 26,
+      "proposed": "Before training"
+     },
+     "sample_population": {
+      "value": "Synthetic functions generated by DeepSeek-V3",
+      "quote": "500 examples of DeepSeek-",
+      "page": 26,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "Synthetic functions",
+      "page": 4,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Synthetic functions",
+      "page": 4,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "not_applicable",
+      "quote": "Synthetic functions",
+      "page": 4,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "United States",
+      "page": 6,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Evaluation of the classifier on DeepSeek-V3 functions before retraining.",
+      "quote": "Before Training",
+      "page": 26
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DeepSeek-V3",
+      "quote": "DeepSeek-V3",
+      "page": 26,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "generated by DeepSeek",
+      "page": 26,
+      "proposed": null,
+      "_check": "not_found"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "we reproduce the procedure",
+      "page": 24,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Synthetic functions",
+      "page": 4,
+      "_check": "elsewhere"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "generate an additional",
+      "page": 24,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "T23",
+     "arm_label": "After training (DeepSeek-V3)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Synthetic functions generated by DeepSeek-V3",
+      "quote": "500 examples of DeepSeek-",
+      "page": 26,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "Synthetic functions",
+      "page": 4,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Synthetic functions",
+      "page": 4,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "not_applicable",
+      "quote": "Synthetic functions",
+      "page": 4,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "United States",
+      "page": 6,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Evaluation of the classifier on DeepSeek-V3 functions after retraining.",
+      "quote": "After Training",
+      "page": 26
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DeepSeek-V3",
+      "quote": "DeepSeek-V3",
+      "page": 26,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "generated by DeepSeek",
+      "page": 26,
+      "proposed": null,
+      "_check": "not_found"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "we reproduce the procedure",
+      "page": 24,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Synthetic functions",
+      "page": 4,
+      "_check": "elsewhere"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "generate an additional",
+      "page": 24,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "C9",
+     "arm_label": "Before training (Claude-Sonnet-4)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "Before Training",
+      "page": 26,
+      "proposed": "Before training"
+     },
+     "sample_population": {
+      "value": "Synthetic functions generated by Claude-Sonnet-4",
+      "quote": "Claude-Sonnet-4",
+      "page": 26,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "Synthetic functions",
+      "page": 4,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Synthetic functions",
+      "page": 4,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "not_applicable",
+      "quote": "Synthetic functions",
+      "page": 4,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "United States",
+      "page": 6,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Evaluation of the classifier on Claude-Sonnet-4 functions before retraining.",
+      "quote": "Before Training",
+      "page": 26
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Claude-Sonnet-4",
+      "quote": "Claude-Sonnet-4",
+      "page": 26,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "generated by Claude",
+      "page": 26,
+      "proposed": null,
+      "_check": "not_found"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "we reproduce the procedure",
+      "page": 24,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Synthetic functions",
+      "page": 4,
+      "_check": "elsewhere"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "generate an additional",
+      "page": 24,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "T24",
+     "arm_label": "After training (Claude-Sonnet-4)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Synthetic functions generated by Claude-Sonnet-4",
+      "quote": "Claude-Sonnet-4",
+      "page": 26,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "Synthetic functions",
+      "page": 4,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Synthetic functions",
+      "page": 4,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "not_applicable",
+      "quote": "Synthetic functions",
+      "page": 4,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "United States",
+      "page": 6,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Evaluation of the classifier on Claude-Sonnet-4 functions after retraining.",
+      "quote": "After Training",
+      "page": 26
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Claude-Sonnet-4",
+      "quote": "Claude-Sonnet-4",
+      "page": 26,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "generated by Claude",
+      "page": 26,
+      "proposed": null,
+      "_check": "not_found"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "we reproduce the procedure",
+      "page": 24,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Synthetic functions",
+      "page": 4,
+      "_check": "elsewhere"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "generate an additional",
+      "page": 24,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "C10",
+     "arm_label": "Before training (o3)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "Before Training",
+      "page": 26,
+      "proposed": "Before training"
+     },
+     "sample_population": {
+      "value": "Synthetic functions generated by o3",
+      "quote": "o3",
+      "page": 26,
+      "_check": "table_cells"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "Synthetic functions",
+      "page": 4,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Synthetic functions",
+      "page": 4,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "not_applicable",
+      "quote": "Synthetic functions",
+      "page": 4,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "United States",
+      "page": 6,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Evaluation of the classifier on o3 functions before retraining.",
+      "quote": "Before Training",
+      "page": 26
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "o3",
+      "quote": "o3",
+      "page": 26,
+      "_check": "table_cells"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "generated by o3",
+      "page": 25,
+      "proposed": null,
+      "_check": "table_cells"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "we reproduce the procedure",
+      "page": 24,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Synthetic functions",
+      "page": 4,
+      "_check": "elsewhere"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "generate an additional",
+      "page": 24,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "T25",
+     "arm_label": "After training (o3)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Synthetic functions generated by o3",
+      "quote": "o3",
+      "page": 26,
+      "_check": "table_cells"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "Synthetic functions",
+      "page": 4,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Synthetic functions",
+      "page": 4,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "not_applicable",
+      "quote": "Synthetic functions",
+      "page": 4,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "United States",
+      "page": 6,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Evaluation of the classifier on o3 functions after retraining.",
+      "quote": "After Training",
+      "page": 26
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "o3",
+      "quote": "o3",
+      "page": 26,
+      "_check": "table_cells"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "generated by o3",
+      "page": 25,
+      "proposed": null,
+      "_check": "table_cells"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "we reproduce the procedure",
+      "page": 24,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Synthetic functions",
+      "page": 4,
+      "_check": "elsewhere"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "generate an additional",
+      "page": 24,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "C11",
+     "arm_label": "Before training (GPT-4.1)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "Before Training",
+      "page": 26,
+      "proposed": "Before training"
+     },
+     "sample_population": {
+      "value": "Synthetic functions generated by GPT-4.1",
+      "quote": "GPT-4.1",
+      "page": 26,
+      "_check": "table_cells"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "Synthetic functions",
+      "page": 4,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Synthetic functions",
+      "page": 4,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "not_applicable",
+      "quote": "Synthetic functions",
+      "page": 4,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "United States",
+      "page": 6,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Evaluation of the classifier on GPT-4.1 functions before retraining.",
+      "quote": "Before Training",
+      "page": 26
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-4.1",
+      "quote": "GPT-4.1",
+      "page": 26,
+      "_check": "table_cells"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "generated by GPT",
+      "page": 25,
+      "proposed": null,
+      "_check": "not_found"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "we reproduce the procedure",
+      "page": 24,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Synthetic functions",
+      "page": 4,
+      "_check": "elsewhere"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "generate an additional",
+      "page": 24,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    },
+    {
+     "arm_id": "T26",
+     "arm_label": "After training (GPT-4.1)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Synthetic functions generated by GPT-4.1",
+      "quote": "GPT-4.1",
+      "page": 26,
+      "_check": "table_cells"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "Synthetic functions",
+      "page": 4,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Synthetic functions",
+      "page": 4,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "not_applicable",
+      "quote": "Synthetic functions",
+      "page": 4,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "United States",
+      "page": 6,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Evaluation of the classifier on GPT-4.1 functions after retraining.",
+      "quote": "After Training",
+      "page": 26
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-4.1",
+      "quote": "GPT-4.1",
+      "page": 26,
+      "_check": "table_cells"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "generated by GPT",
+      "page": 25,
+      "proposed": null,
+      "_check": "not_found"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "we reproduce the procedure",
+      "page": 24,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Synthetic functions",
+      "page": 4,
+      "_check": "elsewhere"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "generate an additional",
+      "page": 24,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Clearly an AI benchmark task."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Not a human task."
+    }
+   }
+  }
+ ]
+}

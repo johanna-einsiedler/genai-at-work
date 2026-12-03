@@ -1,0 +1,464 @@
+{
+ "record_id": "nd87ce55a91d",
+ "title": "Research on a Mental Health Service System Based on an Improved RAG Algorithm",
+ "status": "done",
+ "at": "2026-12-03 16:04",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 4574,
+  "output_tokens": 598,
+  "thinking_tokens": 3020
+ },
+ "cost": 0.052564,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   47,
+   66
+  ],
+  "text": "—Mental health service systems face significant challenges, including high costs,  limited accessibility, and a  scarcity of expert resources. This paper presents an AI -driven  dual-layer service system optimized by the Retrieval - Augmented Generation (RAG) algorithm. By incorporating a  hybrid retrieval and dynamic r e-ranking mechanism, the  system addresses issues such as knowledge hallucination, low  recall rates, and inaccurate intervention suggestions commonly  encountered in general large language models for psychological  counseling. The system deploys AI digital ag ents (first-line) in  collaboration with human experts (second-line) to provide 24/7  mental health support. Experimental results show that the  optimized RAG system achieves a Top-5 knowledge recall  accuracy of 99.35%. After deployment, the system serves over  30,000 users monthly, increases expert efficiency by over 200%,  and reduces service costs by 80%. This paper comprehensively  discusses the system architecture, RAG optimization process,  and real -world deployment evaluation, providing a reusable  paradigm for the engineering implementation of mental health  services. "
+ },
+ "intro": {
+  "lines": [
+   67,
+   180
+  ],
+  "pages": [
+   1,
+   2
+  ],
+  "how": "heading: DESIGN",
+  "chars": 6110
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "—Mental health service systems face significant challenges, including high costs, limited accessibility, and a scarcity of expert resources.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "This paper presents an AI -driven dual-layer service system optimized by the Retrieval - Augmented Generation (RAG) algorithm.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "By incorporating a hybrid retrieval and dynamic r e-ranking mechanism, the system addresses issues such as knowledge hallucination, low recall rates, and inaccurate intervention suggestions commonly encountered in general large language models for psychological counseling.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "The system deploys AI digital ag ents (first-line) in collaboration with human experts (second-line) to provide 24/7 mental health support.",
+   "kind": "method",
+   "numbers": [
+    "24/7"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "Experimental results show that the optimized RAG system achieves a Top-5 knowledge recall accuracy of 99.35%.",
+   "kind": "result",
+   "numbers": [
+    "Top-5",
+    "99.35%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E4_1"
+   ],
+   "coverage": "exact",
+   "why": "99.35 for mean_treat in E4_1",
+   "number_checks": [
+    {
+     "number": "5",
+     "value": 5.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "99.35%",
+     "value": 99.35,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E4_1",
+     "field": "mean_treat"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "1/2",
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "After deployment, the system serves over 30,000 users monthly, increases expert efficiency by over 200%, and reduces service costs by 80%.",
+   "kind": "result",
+   "numbers": [
+    "30,000",
+    "200%",
+    "80%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I20",
+     "page": 2,
+     "text": "Target pricing ≤20% of tr aditional counseling; our operations show >80% cost reduction."
+    },
+    {
+     "id": "I24",
+     "page": 2,
+     "text": "Our system serves >30,000 users monthly, evidencing robust capacity and headroom for growth."
+    }
+   ],
+   "intro_has_number": true,
+   "note": "The introduction restates the findings on users and cost reduction but does not mention the 200% increase in expert efficiency.",
+   "estimate_ids": [
+    "E7_1",
+    "E8_1",
+    "E10_1"
+   ],
+   "coverage": "exact",
+   "why": "200% for effect_value in E7_1, 80% for effect_value in E8_1, and 30000 for mean_treat in E10_1",
+   "number_checks": [
+    {
+     "number": "30,000",
+     "value": 30000.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E10_1",
+     "field": "mean_treat"
+    },
+    {
+     "number": "200%",
+     "value": 200.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E7_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "80%",
+     "value": 80.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E8_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "20%",
+     "value": 20.0,
+     "from": "I20",
+     "found": "exact",
+     "in": "E7_1",
+     "field": "mean_ref"
+    },
+    {
+     "number": "80%",
+     "value": 80.0,
+     "from": "I20",
+     "found": "exact",
+     "in": "E8_1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "30,000",
+     "value": 30000.0,
+     "from": "I24",
+     "found": "exact",
+     "in": "E10_1",
+     "field": "mean_treat"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "6/6",
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "This paper comprehensively discusses the system architecture, RAG optimization process, and real -world deployment evaluation, providing a reusable paradigm for the engineering implementation of mental health services.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "Keywords—Mental health system, large language models, retrieval-augmented generation, dual-layer service architecture, human-AI collaboration I. INTRODUCTION Mental health issues have become a sig nificant global public health challenge."
+  },
+  {
+   "id": "I2",
+   "page": 1,
+   "text": "In China alone, there are approximately 95 million individuals suffering from depression, with over 280,000 suicides annually [1]."
+  },
+  {
+   "id": "I3",
+   "page": 1,
+   "text": "This vast service gap highlights the structural issues in the existing mental health system, including a shortage of professional psychiatrists, high service costs, and delayed responses [1][2]."
+  },
+  {
+   "id": "I4",
+   "page": 1,
+   "text": "The imbalance between supply and demand is driving the exploration of technology -driven solutions to improve the accessibility and efficiency of mental health services [3 ][4]."
+  },
+  {
+   "id": "I5",
+   "page": 1,
+   "text": "In this context, artificial intelligence (AI), with its scalability, low marginal costs, and 24/7 availability, is seen as a crucial solution to complement traditional mental health services by providing basic emotional support and personalized interactions that reduce barriers to seeking help and waiting times."
+  },
+  {
+   "id": "I6",
+   "page": 1,
+   "text": "Early AI interventions, such as Woebot [5], have shown promise in reducing depression symptoms through emotional support and CBT exercises [3 ][6]."
+  },
+  {
+   "id": "I7",
+   "page": 1,
+   "text": "However, these syste ms are limited by predefined dialogue flows, making them less effective in handling complex, nuanced psychological issues or high-risk crisis interventions [7][8]."
+  },
+  {
+   "id": "I8",
+   "page": 1,
+   "text": "Recent advancements in large language models (LLMs) offer greater flexibility and empathy in responses, suggesting the need for more advanced AI architectures to better simulate human -like counseling."
+  },
+  {
+   "id": "I9",
+   "page": 1,
+   "text": "To overcome these challenges, both academia and industry are shifting focus towards next -generation dialogue systems based on Retrieval- Augmented Generation (RAG)."
+  },
+  {
+   "id": "I10",
+   "page": 1,
+   "text": "By integrating large language models (LLMs) with external, reliable knowledge bases, RAG can generate responses that are both natural and evidence -based, significantly reducing the risk of \"hallucinations\" or inappropriate advice."
+  },
+  {
+   "id": "I11",
+   "page": 1,
+   "text": "This approach has shown great potential in various mental health applications, such as the PsyRA system for general psychological support [7], MOMCare for postpartum depression [9], and the WeCare system for early depression detection via social media data [4]."
+  },
+  {
+   "id": "I12",
+   "page": 1,
+   "text": "Th ese studies demonstrate RAG's key role in enhancing the safety, accuracy, and professionalism of automated mental health support."
+  },
+  {
+   "id": "I13",
+   "page": 1,
+   "text": "This paper proposes a systematic RAG -oriented optimization framework to build a scalable, low -cost, and high-precision dual-layer AI mental health system."
+  },
+  {
+   "id": "I14",
+   "page": 1,
+   "text": "Aligned with LLM -based screening tools such as HopeBot, the system employs standardized procedures (e.g., PHQ -9) for large-scale preliminary assessment, while enabling seamless transition from automated screening to instant, em pathetic, and knowledge -enhanced responses."
+  },
+  {
+   "id": "I15",
+   "page": 1,
+   "text": "The paper details the 967 2025 IEEE 3rd International Conference on Electrical, Automation and Computer Engineering (ICEACE) 979-8-3315-6736-1/25/$31.00 ©2025 IEEE December 26-28, 2025 Changchun, China 2025 IEEE 3rd International Conference on Electrical, Automation and Computer Engineering (ICEACE) | 979-8-3315-6736-1/25/$31.00 ©2025 IEEE | DOI: 10.1109/ICEACE67491.2025.11439659"
+  },
+  {
+   "id": "I16",
+   "page": 2,
+   "text": "architecture, optimization algorithms, and quantitative evaluation, offering an engineering- validated solution for next-generation intelligent mental health services to bridge the service gap."
+  },
+  {
+   "id": "I17",
+   "page": 2,
+   "text": "FOUNDATIONS AND TECHNICAL ROADMAP A. Problem Definition To build a reliable AI -driven mental health service, the design must satisfy four engineering constraints that define our objectives: 1) High Availability."
+  },
+  {
+   "id": "I18",
+   "page": 2,
+   "text": "Provide 24/7 service with instant responses, especially during late- night crisis periods; LLMbased tools already show clinical promise for continuous availability [10]."
+  },
+  {
+   "id": "I19",
+   "page": 2,
+   "text": "This requires high stability and self-healing."
+  },
+  {
+   "id": "I20",
+   "page": 2,
+   "text": "Target pricing ≤20% of tr aditional counseling; our operations show >80% cost reduction."
+  },
+  {
+   "id": "I21",
+   "page": 2,
+   "text": "Prior work confirms AI tools can materially ease long -term financial burden, particularly in resource -limited settings [11]."
+  },
+  {
+   "id": "I22",
+   "page": 2,
+   "text": "Two requirements: crisis detection accuracy >95% (e.g., CA+ enhances safety in crisis scenarios [12]); and zero hallucination, enforced by grounding outputs in audited, authoritative knowledge bases."
+  },
+  {
+   "id": "I23",
+   "page": 2,
+   "text": "Support tens of thousands of concurrent users; multi-layer RAG chatbots (e.g., Healio) dem onstrate strong concurrency in deployment [13]."
+  },
+  {
+   "id": "I24",
+   "page": 2,
+   "text": "Our system serves >30,000 users monthly, evidencing robust capacity and headroom for growth."
+  },
+  {
+   "id": "I25",
+   "page": 2,
+   "text": "B. Technology Taxonomy To meet the above objectives, we analyze current AI dialogue approaches for mental health along three lines: 1) Rule-Driven Systems."
+  },
+  {
+   "id": "I26",
+   "page": 2,
+   "text": "Early systems (e.g., Woebot) rely on preset decision trees and scripts [5]."
+  },
+  {
+   "id": "I27",
+   "page": 2,
+   "text": "Pros: controllable behavior and high safety."
+  },
+  {
+   "id": "I28",
+   "page": 2,
+   "text": "Cons: rigid interaction, poor generalization beyond scripts, low personalization; overall accuracy typically <60%, yielding suboptimal user experience."
+  },
+  {
+   "id": "I29",
+   "page": 2,
+   "text": "General models (e.g., GPT-4) offer strong NLU/NLG and fluent dialogue, but direct use in mental health carries substantial hallucination and ethical risk."
+  },
+  {
+   "id": "I30",
+   "page": 2,
+   "text": "Filienko (2025) shows that in scenarios like suicide intervention, generic LLMs may misjudge severity and produce unsafe responses [14]."
+  },
+  {
+   "id": "I31",
+   "page": 2,
+   "text": "3) Retrieval-Augmented Generation (RAG)."
+  },
+  {
+   "id": "I32",
+   "page": 2,
+   "text": "Coupling LLMs with external knowledge bases anchors outputs, balancing fluency and accuracy; this is our core approach."
+  },
+  {
+   "id": "I33",
+   "page": 2,
+   "text": "However, baseline RAG on counseling corpora often yields Top-k recall accuracy <70%."
+  },
+  {
+   "id": "I34",
+   "page": 2,
+   "text": "Thus, the challenge is not deploying RAG per se, but systematically raising recall to clinically usable levels."
+  },
+  {
+   "id": "I35",
+   "page": 2,
+   "text": "Fig. 1 provides a comparative summary of these three approaches, illustrating the balanced advantages of our improved RAG system."
+  },
+  {
+   "id": "I36",
+   "page": 2,
+   "text": "Advantage Radar Chart III."
+  },
+  {
+   "id": "I37",
+   "page": 2,
+   "text": "FUNDAMENTAL ALGORITHMS: RAG AND ITS IMPROVED"
+  }
+ ],
+ "estimates_claimed": {
+  "E4_1": [
+   "A5"
+  ],
+  "E7_1": [
+   "A6"
+  ],
+  "E8_1": [
+   "A6"
+  ],
+  "E10_1": [
+   "A6"
+  ]
+ },
+ "main_unclaimed": [
+  "E1_1",
+  "E3_1",
+  "E6_1",
+  "E9_1"
+ ],
+ "counts": {
+  "sentences": 7,
+  "results": 2,
+  "with_number": 2,
+  "without_number": 0,
+  "intro_gives_number": 0,
+  "restated": 1,
+  "exact": 2,
+  "consistent": 0,
+  "partial": 0,
+  "none": 0,
+  "numbers_stated": 8,
+  "numbers_found": 7
+ }
+}

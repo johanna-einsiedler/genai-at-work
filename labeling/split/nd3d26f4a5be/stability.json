@@ -1,0 +1,795 @@
+{
+ "run": "r2",
+ "metrics": {
+  "tasks_primary": 2,
+  "tasks_run": 2,
+  "tasks_matched": 2,
+  "arms_primary": 6,
+  "arms_matched": 6,
+  "outcomes_primary": 9,
+  "outcomes_matched": 9,
+  "estimands_both": 54,
+  "estimands_only_primary": 0,
+  "estimands_only_run": 0,
+  "estimates_primary": 58,
+  "estimates_stable": 58,
+  "estimates_differ": 0,
+  "estimates_missing": 0,
+  "estimates_extra_in_run": 0,
+  "estimates_other_estimand": 0,
+  "design_agreement": {
+   "study": [
+    11,
+    14
+   ],
+   "tasks": [
+    8,
+    8
+   ],
+   "arms": [
+    42,
+    48
+   ]
+  },
+  "share_unstable_estimates": 0.0,
+  "estimands_model_paired": 0,
+  "estimands_run_only_missed": 0,
+  "design_majority": {
+   "agree": 61,
+   "settled": 9
+  }
+ },
+ "alignment": {
+  "tid_map": {
+   "T1": "T1",
+   "T2": "T2"
+  },
+  "aid_map": {
+   "C": "C",
+   "C2": "C2",
+   "C3": "C3",
+   "C4": "C4",
+   "T1": "T1",
+   "T2": "T2"
+  },
+  "oid_map": {
+   "O_perceived_creativity": "O_perceived_creativity",
+   "O_psychological_ownership": "O_psychological_ownership",
+   "O_perceived_agency": "O_perceived_agency",
+   "O_creative_flow": "O_creative_flow",
+   "O_aesthetic_evaluation": "O_aesthetic_evaluation",
+   "O_emotional_resonance": "O_emotional_resonance",
+   "O_external_creativity": "O_external_creativity",
+   "O_system_gen_count": "O_system_gen_count",
+   "O_prompt_style_edit_count": "O_prompt_style_edit_count"
+  },
+  "estimands": {
+   "E_S1_O2_H": "E_S1_O2_H",
+   "E_S2_O1_ML": "E_S2_O1_ML",
+   "E_S2_O4_LH": "E_S2_O4_LH",
+   "E_S1_O3_H": "E_S1_O3_H",
+   "E_S1_O6_C": "E_S1_O6_C",
+   "E_S1_O4_H": "E_S1_O4_H",
+   "E_S2_O5_LH": "E_S2_O5_LH",
+   "E_S1_O1_AH": "E_S1_O1_AH",
+   "E_S2_O7_ML": "E_S2_O7_ML",
+   "E_S2_O9_ML": "E_S2_O9_ML",
+   "E_S2_O1_MH": "E_S2_O1_MH",
+   "E_S1_O5_H": "E_S1_O5_H",
+   "E_S1_O7_AH": "E_S1_O7_AH",
+   "E_S2_O6_LH": "E_S2_O6_LH",
+   "E_S2_O8_ML": "E_S2_O8_ML",
+   "E_S1_O1_C": "E_S1_O1_C",
+   "E_S1_O9_AH": "E_S1_O9_AH",
+   "E_S2_O7_MH": "E_S2_O7_MH",
+   "E_S1_O6_H": "E_S1_O6_H",
+   "E_S1_O8_AH": "E_S1_O8_AH",
+   "E_S1_O7_C": "E_S1_O7_C",
+   "E_S2_O9_MH": "E_S2_O9_MH",
+   "E_S1_O9_C": "E_S1_O9_C",
+   "E_S2_O1_LH": "E_S2_O1_LH",
+   "E_S2_O8_MH": "E_S2_O8_MH",
+   "E_S1_O8_C": "E_S1_O8_C",
+   "E_S1_O1_H": "E_S1_O1_H",
+   "E_S2_O3_ML": "E_S2_O3_ML",
+   "E_S2_O2_ML": "E_S2_O2_ML",
+   "E_S2_O7_LH": "E_S2_O7_LH",
+   "E_S2_O4_ML": "E_S2_O4_ML",
+   "E_S1_O3_AH": "E_S1_O3_AH",
+   "E_S2_O8_LH": "E_S2_O8_LH",
+   "E_S2_O9_LH": "E_S2_O9_LH",
+   "E_S1_O2_AH": "E_S1_O2_AH",
+   "E_S1_O7_H": "E_S1_O7_H",
+   "E_S2_O3_LH": "E_S2_O3_LH",
+   "E_S2_O5_ML": "E_S2_O5_ML",
+   "E_S2_O6_MH": "E_S2_O6_MH",
+   "E_S2_O3_MH": "E_S2_O3_MH",
+   "E_S1_O4_AH": "E_S1_O4_AH",
+   "E_S1_O9_H": "E_S1_O9_H",
+   "E_S1_O8_H": "E_S1_O8_H",
+   "E_S2_O2_MH": "E_S2_O2_MH",
+   "E_S1_O3_C": "E_S1_O3_C",
+   "E_S2_O4_MH": "E_S2_O4_MH",
+   "E_S1_O2_C": "E_S1_O2_C",
+   "E_S1_O5_AH": "E_S1_O5_AH",
+   "E_S2_O6_ML": "E_S2_O6_ML",
+   "E_S1_O4_C": "E_S1_O4_C",
+   "E_S1_O6_AH": "E_S1_O6_AH",
+   "E_S2_O5_MH": "E_S2_O5_MH",
+   "E_S2_O2_LH": "E_S2_O2_LH",
+   "E_S1_O5_C": "E_S1_O5_C"
+  },
+  "estimands_only_primary": [],
+  "estimands_only_run": []
+ },
+ "estimates": {
+  "E_S1_O1_C_T12M1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O1_C_T12M1",
+   "other_estimand": false
+  },
+  "E_S1_O1_C_T12M2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O1_C_T12M2",
+   "other_estimand": false
+  },
+  "E_S1_O1_C_T12M3": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O1_C_T12M3",
+   "other_estimand": false
+  },
+  "E_S1_O1_C_T10": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O1_C_T10",
+   "other_estimand": false
+  },
+  "E_S1_O1_C_T9": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O1_C_T9",
+   "other_estimand": false
+  },
+  "E_S1_O1_H_T9": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O1_H_T9",
+   "other_estimand": false
+  },
+  "E_S1_O1_AH_T9": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O1_AH_T9",
+   "other_estimand": false
+  },
+  "E_S1_O2_C_T9": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O2_C_T9",
+   "other_estimand": false
+  },
+  "E_S1_O2_H_T9": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O2_H_T9",
+   "other_estimand": false
+  },
+  "E_S1_O2_AH_T9": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O2_AH_T9",
+   "other_estimand": false
+  },
+  "E_S1_O3_C_T9": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O3_C_T9",
+   "other_estimand": false
+  },
+  "E_S1_O3_H_T9": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O3_H_T9",
+   "other_estimand": false
+  },
+  "E_S1_O3_AH_T9": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O3_AH_T9",
+   "other_estimand": false
+  },
+  "E_S1_O4_C_T9": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O4_C_T9",
+   "other_estimand": false
+  },
+  "E_S1_O4_H_T9": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O4_H_T9",
+   "other_estimand": false
+  },
+  "E_S1_O4_AH_T9": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O4_AH_T9",
+   "other_estimand": false
+  },
+  "E_S1_O5_C_T9": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O5_C_T9",
+   "other_estimand": false
+  },
+  "E_S1_O5_H_T9": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O5_H_T9",
+   "other_estimand": false
+  },
+  "E_S1_O5_AH_T9": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O5_AH_T9",
+   "other_estimand": false
+  },
+  "E_S1_O6_C_T9": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O6_C_T9",
+   "other_estimand": false
+  },
+  "E_S1_O6_H_T9": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O6_H_T9",
+   "other_estimand": false
+  },
+  "E_S1_O6_AH_T9": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O6_AH_T9",
+   "other_estimand": false
+  },
+  "E_S1_O7_C_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O7_C_text",
+   "other_estimand": false
+  },
+  "E_S1_O7_H_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O7_H_text",
+   "other_estimand": false
+  },
+  "E_S1_O7_AH_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O7_AH_text",
+   "other_estimand": false
+  },
+  "E_S1_O8_C_T6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O8_C_T6",
+   "other_estimand": false
+  },
+  "E_S1_O8_H_T6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O8_H_T6",
+   "other_estimand": false
+  },
+  "E_S1_O8_AH_T6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O8_AH_T6",
+   "other_estimand": false
+  },
+  "E_S1_O9_C_T6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O9_C_T6",
+   "other_estimand": false
+  },
+  "E_S1_O9_H_T6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O9_H_T6",
+   "other_estimand": false
+  },
+  "E_S1_O9_AH_T6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S1_O9_AH_T6",
+   "other_estimand": false
+  },
+  "E_S2_O1_ML_T11": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O1_ML_T11",
+   "other_estimand": false
+  },
+  "E_S2_O1_MH_T11": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O1_MH_T11",
+   "other_estimand": false
+  },
+  "E_S2_O1_LH_T11": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O1_LH_T11",
+   "other_estimand": false
+  },
+  "E_S2_O2_ML_T11": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O2_ML_T11",
+   "other_estimand": false
+  },
+  "E_S2_O2_MH_T11": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O2_MH_T11",
+   "other_estimand": false
+  },
+  "E_S2_O2_LH_T11": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O2_LH_T11",
+   "other_estimand": false
+  },
+  "E_S2_O3_ML_T11": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O3_ML_T11",
+   "other_estimand": false
+  },
+  "E_S2_O3_MH_T11": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O3_MH_T11",
+   "other_estimand": false
+  },
+  "E_S2_O3_LH_T11": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O3_LH_T11",
+   "other_estimand": false
+  },
+  "E_S2_O4_ML_T11": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O4_ML_T11",
+   "other_estimand": false
+  },
+  "E_S2_O4_MH_T11": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O4_MH_T11",
+   "other_estimand": false
+  },
+  "E_S2_O4_LH_T11": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O4_LH_T11",
+   "other_estimand": false
+  },
+  "E_S2_O5_ML_T11": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O5_ML_T11",
+   "other_estimand": false
+  },
+  "E_S2_O5_MH_T11": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O5_MH_T11",
+   "other_estimand": false
+  },
+  "E_S2_O5_LH_T11": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O5_LH_T11",
+   "other_estimand": false
+  },
+  "E_S2_O6_ML_T11": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O6_ML_T11",
+   "other_estimand": false
+  },
+  "E_S2_O6_MH_T11": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O6_MH_T11",
+   "other_estimand": false
+  },
+  "E_S2_O6_LH_T11": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O6_LH_T11",
+   "other_estimand": false
+  },
+  "E_S2_O7_ML_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O7_ML_text",
+   "other_estimand": false
+  },
+  "E_S2_O7_MH_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O7_MH_text",
+   "other_estimand": false
+  },
+  "E_S2_O7_LH_text": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O7_LH_text",
+   "other_estimand": false
+  },
+  "E_S2_O8_ML_T6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O8_ML_T6",
+   "other_estimand": false
+  },
+  "E_S2_O8_MH_T6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O8_MH_T6",
+   "other_estimand": false
+  },
+  "E_S2_O8_LH_T6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O8_LH_T6",
+   "other_estimand": false
+  },
+  "E_S2_O9_ML_T6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O9_ML_T6",
+   "other_estimand": false
+  },
+  "E_S2_O9_MH_T6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O9_MH_T6",
+   "other_estimand": false
+  },
+  "E_S2_O9_LH_T6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "E_S2_O9_LH_T6",
+   "other_estimand": false
+  }
+ },
+ "design": {
+  "study": {
+   "scale": [
+    "micro",
+    "micro"
+   ],
+   "research_design": [
+    "online_rct",
+    "online_rct"
+   ],
+   "identification_strategy": [
+    "random_assignment",
+    "random_assignment"
+   ],
+   "experimental_design": [
+    "across_person",
+    "across_person"
+   ],
+   "unit_of_analysis": [
+    "individual",
+    "individual"
+   ],
+   "data_source": [
+    [
+     "experimental_data"
+    ],
+    [
+     "experimental_data"
+    ]
+   ],
+   "period_start_year": [
+    null,
+    2026
+   ],
+   "period_end_year": [
+    null,
+    2026
+   ],
+   "sample_size": [
+    300,
+    300
+   ],
+   "preregistered": [
+    "not_stated",
+    "not_stated"
+   ],
+   "incentivized": [
+    "yes",
+    "no"
+   ],
+   "focus_topic": [
+    "other",
+    "other"
+   ],
+   "focus_topic_secondary": [
+    [],
+    []
+   ],
+   "focus_dimension": [
+    [
+     "supply"
+    ],
+    [
+     "supply"
+    ]
+   ]
+  },
+  "tasks": {
+   "T1": {
+    "task_label": [
+     "thinking_creatively",
+     "thinking_creatively"
+    ],
+    "soc_major_group": [
+     "27",
+     "27"
+    ],
+    "task_structure": [
+     "open_ended",
+     "open_ended"
+    ],
+    "task_embodiment": [
+     "remote",
+     "remote"
+    ]
+   },
+   "T2": {
+    "task_label": [
+     "thinking_creatively",
+     "thinking_creatively"
+    ],
+    "soc_major_group": [
+     "27",
+     "27"
+    ],
+    "task_structure": [
+     "open_ended",
+     "open_ended"
+    ],
+    "task_embodiment": [
+     "remote",
+     "remote"
+    ]
+   }
+  },
+  "arms": {
+   "T1/C": {
+    "control_type": [
+     "no_ai_concurrent",
+     "no_ai_concurrent"
+    ],
+    "sample_population_type": [
+     "general_population",
+     "crowdworkers_online_panel"
+    ],
+    "sample_expertise": [
+     "novice",
+     "novice"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T1/C2": {
+    "control_type": [
+     "other_ai",
+     "other_ai"
+    ],
+    "sample_population_type": [
+     "general_population",
+     "crowdworkers_online_panel"
+    ],
+    "sample_expertise": [
+     "novice",
+     "novice"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "Stable Diffusion XL 1.0",
+     "Stable Diffusion XL 1.0"
+    ],
+    "ai_role": [
+     "human_review",
+     "human_review"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T1/T1": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "general_population",
+     "crowdworkers_online_panel"
+    ],
+    "sample_expertise": [
+     "novice",
+     "novice"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "Stable Diffusion XL 1.0",
+     "Stable Diffusion XL 1.0"
+    ],
+    "ai_role": [
+     "open_ended_assistance",
+     "open_ended_assistance"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T2/C3": {
+    "control_type": [
+     "other_ai",
+     "other_ai"
+    ],
+    "sample_population_type": [
+     "general_population",
+     "crowdworkers_online_panel"
+    ],
+    "sample_expertise": [
+     "novice",
+     "novice"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "Stable Diffusion XL 1.0",
+     "Stable Diffusion XL 1.0"
+    ],
+    "ai_role": [
+     "ai_advice",
+     "ai_advice"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T2/C4": {
+    "control_type": [
+     "other_ai",
+     "other_ai"
+    ],
+    "sample_population_type": [
+     "general_population",
+     "crowdworkers_online_panel"
+    ],
+    "sample_expertise": [
+     "novice",
+     "novice"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "Stable Diffusion XL 1.0",
+     "Stable Diffusion XL 1.0"
+    ],
+    "ai_role": [
+     "human_review",
+     "human_review"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T2/T2": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "general_population",
+     "crowdworkers_online_panel"
+    ],
+    "sample_expertise": [
+     "novice",
+     "novice"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "Stable Diffusion XL 1.0",
+     "Stable Diffusion XL 1.0"
+    ],
+    "ai_role": [
+     "open_ended_assistance",
+     "open_ended_assistance"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   }
+  }
+ },
+ "runs": [
+  "r2",
+  "r3"
+ ],
+ "design_majority": {
+  "agree": 61,
+  "settled": 9
+ }
+}

@@ -1,0 +1,369 @@
+{
+ "study": {
+  "scale": {
+   "value": "meso",
+   "quote": "meaningful ecosystem-level effects: a 20% increase in commit output",
+   "page": 4,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "natural_experiment",
+   "quote": "We exploit variation in Copilot’s code suggestion quality across programming languages as a natural experiment.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "difference_in_differences",
+   "quote": "we employ a difference-in-differences (DiD) design to evaluate AI’s causal impact",
+   "page": 1,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "not_applicable",
+   "quote": "We examine two primary outcomes at the language-month level",
+   "page": 2,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "other",
+   "quote": "We examine two primary outcomes at the language-month level",
+   "page": 2,
+   "proposed": "language-month",
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_platform_data"
+   ],
+   "quote": "We collected data from GHArchive, a comprehensive record of all public GitHub events.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2019,
+   "quote": "Our dataset covers the period from January 2019 to December 2023",
+   "page": 2,
+   "_check": "page"
+  },
+  "period_start_month": 1,
+  "period_end_year": {
+   "value": 2023,
+   "quote": "Our dataset covers the period from January 2019 to December 2023",
+   "page": 2,
+   "_check": "page"
+  },
+  "period_end_month": 12,
+  "sample_size": {
+   "value": 54539,
+   "quote": "identifying 54,539 unique contributors and their account creation dates.",
+   "page": 2,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "focus_topic": {
+   "value": "entry_level",
+   "quote": "whether these tools actually facilitate newcomer entry into OSS communities, rather than merely making experienced developers more productive, remains an open empirical question.",
+   "page": 1,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [
+    "productivity"
+   ],
+   "quote": "evaluate AI’s causal impact on open-source productivity and newcomer entry.",
+   "page": 1,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "evaluate AI’s causal impact on open-source productivity and newcomer entry.",
+   "page": 1,
+   "_check": "page"
+  },
+  "study_notes": "The study uses observational platform data to analyze the impact of Copilot's availability on open-source output and new contributor entry.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "The research design, data source, and analytical strategies are stated very explicitly."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Open-source development on GitHub",
+   "task_label": {
+    "value": "programming",
+    "quote": "Commits represent the fundamental unit of code contribution in Git-based workflows, capturing both new feature development and maintenance work.",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "Commits represent the fundamental unit of code contribution in Git-based workflows, capturing both new feature development and maintenance work.",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "Commits represent the fundamental unit of code contribution in Git-based workflows, capturing both new feature development and maintenance work.",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "We collected data from GHArchive, a comprehensive record of all public GitHub events.",
+    "page": 2,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Domain: software engineering and programming. Level: varies, but contributing to OSS requires knowledge of programming languages, version control, and specific project architectures. No scaffolding provided by researchers, as this is naturally occurring open-source work.",
+    "quote": "understanding project architecture, navigating social norms, and surviving code review",
+    "page": 2,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Goals are defined by the contributors or repository maintainers (e.g., issues, feature requests). The path is discovered by the developer writing the code. There are many valid approaches to solving a software issue, and getting lost or committing to a wrong route is possible.",
+    "quote": "finding a suitable task, setting up the development environment, understanding project architecture",
+    "page": 2,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Writing code for an existing open-source repository involves interdependent parts. Errors in code can propagate, though testing and code review provide feedback. Feedback from maintainers can be slow (e.g., waiting for pull request reviews).",
+    "quote": "understanding project architecture, navigating social norms, and surviving code review.",
+    "page": 2,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Contributors must understand the project architecture, navigate the codebase, set up local development environments, and understand social norms of the repository.",
+    "quote": "finding a suitable task, setting up the development environment, understanding project architecture, navigating social norms",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_notes": "The task consists of contributors making commits to public repositories.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Control languages",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "our control group is {C, C++, Rust, Julia, Haskell}.",
+      "page": 2,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Repositories and contributors using control languages",
+      "quote": "our control group is {C, C++, Rust, Julia, Haskell}.",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "identifying 54,539 unique contributors and their account creation dates.",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "mixed",
+      "quote": "We define a newcomer as a contributor whose GitHub account was created less than 24 months before Copilot’s launch, and a veteran as one whose account is 24 or more months old",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "We collected data from GHArchive, a comprehensive record of all public GitHub events.",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We collected data from GHArchive, a comprehensive record of all public GitHub events.",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "arm_description": {
+      "value": "Repositories and contributors using less-supported languages that receive lower-quality Copilot suggestions.",
+      "quote": "languages with sparser or more complex codebases (Rust, Haskell, Julia).",
+      "page": 2
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "variation in Copilot’s code suggestion quality across programming languages",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "By providing real-time code suggestions, auto-completing boilerplate, and translating natural language to code",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "access to tools does not automatically translate into effective use",
+      "page": 2,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "By providing real-time code suggestions, auto-completing boilerplate, and translating natural language to code",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "exposure",
+      "quote": "The availability of high-quality AI coding assistance increases developer productivity",
+      "page": 2,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Arm clearly constructed from languages with sparser training data."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Treated languages",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 2,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Repositories and contributors using treated languages",
+      "quote": "our treated group is {Python, JavaScript, TypeScript, Go, Ruby}",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "identifying 54,539 unique contributors and their account creation dates.",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "mixed",
+      "quote": "We define a newcomer as a contributor whose GitHub account was created less than 24 months before Copilot’s launch, and a veteran as one whose account is 24 or more months old",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "We collected data from GHArchive, a comprehensive record of all public GitHub events.",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We collected data from GHArchive, a comprehensive record of all public GitHub events.",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 2
+     },
+     "arm_description": {
+      "value": "Repositories and contributors using languages with abundant training data and better Copilot support.",
+      "quote": "Languages with more abundant training data (Python, JavaScript, TypeScript) receive substantially higher-quality suggestions",
+      "page": 2
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "variation in Copilot’s code suggestion quality across programming languages",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "By providing real-time code suggestions, auto-completing boilerplate, and translating natural language to code",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "access to tools does not automatically translate into effective use",
+      "page": 2,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "By providing real-time code suggestions, auto-completing boilerplate, and translating natural language to code",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "exposure",
+      "quote": "The availability of high-quality AI coding assistance increases developer productivity",
+      "page": 2,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment arm clearly defined based on strong Copilot support."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Open-source contribution based on GitHub events."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Classic OSS parameters evaluated accurately."
+    }
+   }
+  }
+ ]
+}

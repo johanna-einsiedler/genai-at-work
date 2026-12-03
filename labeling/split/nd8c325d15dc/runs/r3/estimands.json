@@ -1,0 +1,736 @@
+{
+ "tasks": [
+  {
+   "quote": "All ED clinician-authored notes with valid timestamps during the study period were eligible for inclusion.",
+   "page": 3,
+   "task_id": "T1",
+   "name": "ED clinical documentation and patient experience",
+   "description": "Clinicians documented emergency department encounters, and their documentation efficiency, timeliness, and patient experience were measured.",
+   "sample": "ED attending physicians and advanced practice providers",
+   "check": "page"
+  },
+  {
+   "quote": "Pre- and postimplementation clinician surveys included the 3-item short form of the NASA-TLX, assessing mental demand, temporal demand, and effort.",
+   "page": 4,
+   "task_id": "T2",
+   "name": "NASA-TLX cognitive burden assessment",
+   "description": "Clinicians completed the NASA-TLX survey to assess their perceived cognitive burden before and after implementation of the ambient AI tool.",
+   "sample": "Active ED clinicians",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Clinicians who did not adopt the AI system documented using the same updated clinical note template with conventional manual entry.",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Usual documentation (control)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "conventional manual entry without ambient AI",
+   "sample": "ED clinicians",
+   "n": 163,
+   "n_quote": "Control arm = clinicians who authored notes exclusively without ambient AI ( N = 163)",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The intervention was an ambient scribe documentation system (Abridge AI Inc.) that generates context-aware notes integrated into Epic",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Ambient AI documentation",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "ambient scribe documentation system generating context-aware notes",
+   "sample": "ED clinicians",
+   "n": 166,
+   "n_quote": "Intervention arm = clinicians who used the ambient AI scribe for ≥1 note during the study period ( N = 166)",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Each additional minute of recorded ambient audio was associated with higher odds of a top-box rating",
+   "page": 8,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Additional minute of ambient audio recording",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "each additional minute of recorded ambient audio",
+   "sample": "ED encounters with ambient recording",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Clinician workload surveys were administered 2 weeks of preimplementation and 8 weeks of postimplementation.",
+   "page": 4,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Preimplementation survey (control)",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "usual clinical workflow before ambient AI rollout",
+   "sample": "ED clinicians",
+   "n": 25,
+   "n_quote": "25 (7.6%) responded preimplementation and 15 (4.6%) postimplementation.",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "All 15 postimplementation respondents were active users of the ambient AI documentation tool.",
+   "page": 8,
+   "arm_id": "T3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Postimplementation survey",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "active use of ambient AI documentation tool",
+   "sample": "ED clinicians",
+   "n": 15,
+   "n_quote": "25 (7.6%) responded preimplementation and 15 (4.6%) postimplementation.",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "We defined “top-box” as the proportion of respondents selecting the highest response category",
+   "page": 4,
+   "outcome_id": "O1",
+   "measure": "probability of top-box rating for 'Doctors took the time to listen'",
+   "unit": "probability",
+   "direction": "up",
+   "how_measured": "proportion of respondents selecting the highest response category (score = 5) on the Press Ganey survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "recipient",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The two items analyzed, “Doctors took the time to listen ” and “Likelihood to recommend,” are individual survey questions",
+   "page": 4,
+   "outcome_id": "O2",
+   "measure": "probability of top-box rating for 'Likelihood to recommend the ED clinician'",
+   "unit": "probability",
+   "direction": "up",
+   "how_measured": "proportion of respondents selecting the highest response category (score = 5) on the Press Ganey survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "recipient",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the odds of meeting on-time completion benchmarks ( ≤24 h for admitted patients, ≤72 h for discharged patients).",
+   "page": 4,
+   "outcome_id": "O3",
+   "measure": "completion within 24 h",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "percent of notes completed within 24 hours of disposition",
+   "finding_type": "productivity_time",
+   "measure_kind": "completion_share",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Among ED discharges, AI use increased the odds of note completion within 72 h by 56%",
+   "page": 8,
+   "outcome_id": "O4",
+   "measure": "completion within 72 h",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "percent of notes completed within 72 hours of disposition",
+   "finding_type": "productivity_time",
+   "measure_kind": "completion_share",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "disposition-to-completion time, the elapsed hours from patient disposition to note finalization",
+   "page": 4,
+   "outcome_id": "O5",
+   "measure": "disposition-to-note completion time",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "the elapsed hours from patient disposition to note finalization",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "cumulative seconds the clinician spent with the note open in active editing mode within the EHR",
+   "page": 4,
+   "outcome_id": "O6",
+   "measure": "active editing time",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "cumulative seconds the clinician spent with the note open in active editing mode within the EHR",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Process and efficiency measures were captured from EHR metadata, including manually typed characters and time spent editing.",
+   "page": 4,
+   "outcome_id": "O7",
+   "measure": "characters manually typed per note",
+   "unit": "characters",
+   "direction": "down",
+   "how_measured": "captured from EHR metadata, including manually typed characters",
+   "finding_type": "productivity_time",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "character count",
+   "check": "page"
+  },
+  {
+   "quote": "The predicted probability of copied-forward content was 9.4% for AI-assisted notes compared with 18.3% for conventional notes",
+   "page": 8,
+   "outcome_id": "O8",
+   "measure": "copied-forward content",
+   "unit": "probability",
+   "direction": "down",
+   "how_measured": "predicted probability of copied-forward characters from prior documentation sources",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "copy-forward text rate",
+   "check": "page"
+  },
+  {
+   "quote": "The total perceived cognitive burden score, as measured by the NASA-TLX, decreased by 40.2 points postimplementation",
+   "page": 8,
+   "outcome_id": "O9",
+   "measure": "NASA-TLX total perceived cognitive burden",
+   "unit": "points",
+   "direction": "down",
+   "how_measured": "3-item short form of the NASA-TLX linearly rescaled to 0 to 100",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Substantial reductions were observed across all three subscales: temporal demand decreased by 44.4 points, effort by 39.3 points",
+   "page": 8,
+   "outcome_id": "O10",
+   "measure": "NASA-TLX effort",
+   "unit": "points",
+   "direction": "down",
+   "how_measured": "NASA-TLX effort subscale linearly rescaled to 0 to 100",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "temporal demand decreased by 44.4 points, effort by 39.3 points, and mental demand by 37.1 Fig. 2 The",
+   "page": 8,
+   "outcome_id": "O11",
+   "measure": "NASA-TLX temporal demand",
+   "unit": "points",
+   "direction": "down",
+   "how_measured": "NASA-TLX temporal demand subscale linearly rescaled to 0 to 100",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "model_quote": "temporal demand decreased by 44.4 points, effort by 39.3 points, and mental demand by 37.1 points",
+   "check": "snapped"
+  },
+  {
+   "quote": "Pre- and postimplementation clinician surveys included the 3-item short form of the NASA-TLX, assessing mental demand, temporal demand, and effort.",
+   "page": 4,
+   "outcome_id": "O12",
+   "measure": "NASA-TLX mental demand",
+   "unit": "points",
+   "direction": "down",
+   "how_measured": "NASA-TLX mental demand subscale linearly rescaled to 0 to 100",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "AI-assisted encounters had a significantly higher adjusted (for confounders in Table 3 ) probability of a top-box rating",
+   "page": 7,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In ED clinical documentation and patient experience, Ambient AI documentation versus Usual documentation (control) on probability of top-box rating for 'Doctors took the time to listen'.",
+   "check": "page"
+  },
+  {
+   "quote": "the adjusted top-box probability was 77.6% (95% CI: 74.0 –81.1) for AI-assisted encounters versus 75.0%",
+   "page": 8,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In ED clinical documentation and patient experience, Ambient AI documentation versus Usual documentation (control) on probability of top-box rating for 'Likelihood to recommend the ED clinician'.",
+   "check": "page"
+  },
+  {
+   "quote": "Each additional minute of recorded ambient audio was associated with higher odds of a top-box rating for both “Likelihood to Recommend”",
+   "page": 8,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In ED clinical documentation and patient experience, Additional minute of ambient audio recording versus Ambient AI documentation on probability of top-box rating for 'Likelihood to recommend the ED clinician'.",
+   "check": "page"
+  },
+  {
+   "quote": "Each additional minute of recorded ambient audio was associated with higher odds of a top-box rating for both “Likelihood to Recommend”",
+   "page": 8,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "dose",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In ED clinical documentation and patient experience, Additional minute of ambient audio recording versus Ambient AI documentation on probability of top-box rating for 'Doctors took the time to listen'.",
+   "check": "page"
+  },
+  {
+   "quote": "Among ED clinical notes, AI use increased the odds of note completion within 24 h by 20%",
+   "page": 8,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "admitted/observation encounters",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In ED clinical documentation and patient experience, Ambient AI documentation versus Usual documentation (control) on completion within 24 h, for admitted/observation encounters.",
+   "check": "page"
+  },
+  {
+   "quote": "Among ED discharges, AI use increased the odds of note completion within 72 h by 56%",
+   "page": 8,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "discharged encounters",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In ED clinical documentation and patient experience, Ambient AI documentation versus Usual documentation (control) on completion within 72 h, for discharged encounters.",
+   "check": "page"
+  },
+  {
+   "quote": "AI use increased the odds of note completion within 24 h by 20% (OR: 1.20; 95% CI: 1.08 –1.34), and notes were completed 3.4 h earlier",
+   "page": 8,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "admitted/observation encounters",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In ED clinical documentation and patient experience, Ambient AI documentation versus Usual documentation (control) on disposition-to-note completion time, for admitted/observation encounters.",
+   "check": "page"
+  },
+  {
+   "quote": "Among ED discharges, AI use increased the odds of note completion within 72 h by 56% (OR: 1.56; 95% CI: 1.34 –1.67), and notes were completed 6.0 h earlier",
+   "page": 8,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "discharged encounters",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In ED clinical documentation and patient experience, Ambient AI documentation versus Usual documentation (control) on disposition-to-note completion time, for discharged encounters.",
+   "check": "page"
+  },
+  {
+   "quote": "clinicians manually typed 722 fewer characters per AI-assisted note and spent 22 fewer seconds in active editing per note",
+   "page": 8,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In ED clinical documentation and patient experience, Ambient AI documentation versus Usual documentation (control) on characters manually typed per note.",
+   "check": "page"
+  },
+  {
+   "quote": "Compared with usual documentation, clinicians manually typed 722 fewer characters per AI-assisted note and spent 22 fewer seconds in active editing per note in unadjusted note-level comparisons.",
+   "page": 8,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In ED clinical documentation and patient experience, Ambient AI documentation versus Usual documentation (control) on active editing time.",
+   "check": "page"
+  },
+  {
+   "quote": "The predicted probability of copied-forward content was 9.4% for AI-assisted notes compared with 18.3% for conventional notes",
+   "page": 8,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In ED clinical documentation and patient experience, Ambient AI documentation versus Usual documentation (control) on copied-forward content.",
+   "check": "page"
+  },
+  {
+   "quote": "In the within-clinician paired analysis among 164 Mixed-Use clinicians, active editing time did not differ significantly between AI-assisted and conventional notes",
+   "page": 8,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "Mixed-Use clinicians",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In ED clinical documentation and patient experience, Ambient AI documentation versus Usual documentation (control) on active editing time, for Mixed-Use clinicians.",
+   "check": "page"
+  },
+  {
+   "quote": "Among 116 Mixed-Use clinicians with both AI and non-AI notes, AI-assisted notes had higher odds of completion within 72 h",
+   "page": 9,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Mixed-Use clinicians",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In ED clinical documentation and patient experience, Ambient AI documentation versus Usual documentation (control) on completion within 72 h, for Mixed-Use clinicians.",
+   "check": "page"
+  },
+  {
+   "quote": "PG top-box Listening scores were also higher for AI-assisted encounters among the same clinicians",
+   "page": 9,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Mixed-Use clinicians",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In ED clinical documentation and patient experience, Ambient AI documentation versus Usual documentation (control) on probability of top-box rating for 'Doctors took the time to listen', for Mixed-Use clinicians.",
+   "check": "not_found"
+  },
+  {
+   "quote": "In the preintervention pilot phase (April–June 2024), two to three clinicians using the AI system completed notes substantially faster than the 248 control clinicians",
+   "page": 9,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "preintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In ED clinical documentation and patient experience, Ambient AI documentation versus Usual documentation (control) on disposition-to-note completion time, at preintervention.",
+   "check": "page"
+  },
+  {
+   "quote": "Following the enterprise rollout beginning March 2025, 166 AI-using clinicians continued to complete notes more quickly than 179 nonusers",
+   "page": 9,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": "postintervention",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In ED clinical documentation and patient experience, Ambient AI documentation versus Usual documentation (control) on disposition-to-note completion time, at postintervention.",
+   "check": "page"
+  },
+  {
+   "quote": "The DiD estimator was +5.06 h ( p = 0.337), indicating that the pilot cohort’s early advantage attenuated but that the result was not statistically significant.",
+   "page": 9,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In ED clinical documentation and patient experience, Ambient AI documentation versus Usual documentation (control) on disposition-to-note completion time.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The total perceived cognitive burden score, as measured by the NASA-TLX, decreased by 40.2 points postimplementation",
+   "page": 8,
+   "estimand_id": "E19",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In NASA-TLX cognitive burden assessment, Postimplementation survey versus Preimplementation survey (control) on NASA-TLX total perceived cognitive burden.",
+   "check": "page"
+  },
+  {
+   "quote": "Substantial reductions were observed across all three subscales: temporal demand decreased by 44.4 points, effort by 39.3 points, and mental demand by 37.1 Fig. 2 The",
+   "page": 8,
+   "estimand_id": "E20",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In NASA-TLX cognitive burden assessment, Postimplementation survey versus Preimplementation survey (control) on NASA-TLX effort.",
+   "model_quote": "Substantial reductions were observed across all three subscales: temporal demand decreased by 44.4 points, effort by 39.3 points, and mental demand by 37.1 points",
+   "check": "snapped"
+  },
+  {
+   "quote": "Substantial reductions were observed across all three subscales: temporal demand decreased by 44.4 points, effort by 39.3 points, and mental demand by 37.1 Fig. 2 The",
+   "page": 8,
+   "estimand_id": "E21",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In NASA-TLX cognitive burden assessment, Postimplementation survey versus Preimplementation survey (control) on NASA-TLX temporal demand.",
+   "model_quote": "Substantial reductions were observed across all three subscales: temporal demand decreased by 44.4 points, effort by 39.3 points, and mental demand by 37.1 points",
+   "check": "snapped"
+  },
+  {
+   "quote": "Substantial reductions were observed across all three subscales: temporal demand decreased by 44.4 points, effort by 39.3 points, and mental demand by 37.1 Fig. 2 The",
+   "page": 8,
+   "estimand_id": "E22",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In NASA-TLX cognitive burden assessment, Postimplementation survey versus Preimplementation survey (control) on NASA-TLX mental demand.",
+   "model_quote": "Substantial reductions were observed across all three subscales: temporal demand decreased by 44.4 points, effort by 39.3 points, and mental demand by 37.1 points",
+   "check": "snapped"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "the time required for clinicians to complete documentation for patients who were admitted/observed or discharged.",
+   "page": 9,
+   "label": "admitted/observation encounters",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "patients who were admitted or observed",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "the odds of meeting on-time completion benchmarks ( ≤24 h for admitted patients, ≤72 h for discharged patients).",
+   "page": 5,
+   "label": "discharged encounters",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "patients who were discharged",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Among 116 Mixed-Use clinicians with both AI and non-AI notes, AI-assisted notes had higher odds of completion within 72 h",
+   "page": 9,
+   "label": "Mixed-Use clinicians",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "clinicians who generated both AI and non-AI notes",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "In the preintervention pilot phase (April–June 2024), two to three clinicians using the AI system completed notes substantially faster",
+   "page": 9,
+   "label": "preintervention",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "pilot phase from April to June 2024",
+   "check": "page"
+  },
+  {
+   "quote": "Following the enterprise rollout beginning March 2025, 166 AI-using clinicians continued to complete notes more quickly than 179 nonusers",
+   "page": 9,
+   "label": "postintervention",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "enterprise rollout beginning March 2025",
+   "check": "page"
+  }
+ ]
+}

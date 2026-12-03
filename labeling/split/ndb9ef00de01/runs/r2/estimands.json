@@ -1,0 +1,2217 @@
+{
+ "tasks": [
+  {
+   "quote": "In this task, participants were required to create domain models using the ES technique based on a given case study: a Library Management System",
+   "page": 4,
+   "task_id": "T1",
+   "name": "Event Storming Domain Modeling",
+   "description": "Participants created domain models using the Event Storming technique based on a given requirement document for a Library Management System.",
+   "sample": "240 postgraduate students (60 teams)",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Condition 1: Manual ES: Serving as the baseline of human capability, this phase is used for comprehensive comparison with subsequent task results.",
+   "page": 5,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Manual ES",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Participants must complete domain modeling manually using the ES workshop approach, without the aid of any AI tools.",
+   "sample": "60 teams",
+   "n": 60,
+   "n_quote": "A total of 240 postgraduate participants were randomly assigned to 60 teams, and each team completed the three conditions sequentially: manual ES, LLM-assisted ES with basic prompts, and LLM-assisted ES with optimized prompts.",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Condition 2: LLM-based ES with basic prompts: As a baseline for LLM capabilities, this phase aims to fairly compare the initial performance of different LLMs.",
+   "page": 5,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "LLM-based ES with basic prompts",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "With specified LLMs, the experimental groups used a standardized basic prompt to generate domain models.",
+   "sample": "60 teams",
+   "n": 60,
+   "n_quote": "A total of 240 postgraduate participants were randomly assigned to 60 teams, and each team completed the three conditions sequentially: manual ES, LLM-assisted ES with basic prompts, and LLM-assisted ES with optimized prompts.",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Condition 3: LLM-based ES with optimized prompts: Evaluating the potential of human-AI collaboration and comparing the sensitivity of different LLMs to advanced prompting strategies.",
+   "page": 5,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "LLM-based ES with optimized prompts",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Each experimental group is provided with an optimization goal and tasked with independently refining the prompts to steer their designated LLM to generate an output as close as possible to the goal.",
+   "sample": "60 teams",
+   "n": 60,
+   "n_quote": "A total of 240 postgraduate participants were randomly assigned to 60 teams, and each team completed the three conditions sequentially: manual ES, LLM-assisted ES with basic prompts, and LLM-assisted ES with optimized prompts.",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The resulting models were qualitatively evaluated along these three quality dimensions.",
+   "page": 2,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Descriptive baseline",
+   "is_reference": true,
+   "control_type": "none",
+   "treatment": "No comparison condition",
+   "sample": "Full sample",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Accuracy (Acc) reflects the correctness of the elements included in the experimental model, such as domain events",
+   "page": 5,
+   "outcome_id": "O_Acc",
+   "measure": "Accuracy",
+   "unit": "ratio",
+   "direction": "up",
+   "how_measured": "Evaluated against a reference model using the formula TP / (TP + FP + FN)",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "accuracy score",
+   "check": "page"
+  },
+  {
+   "quote": "Completeness (Comp) evaluates the extent to which the expected elements are covered in the experimental model.",
+   "page": 5,
+   "outcome_id": "O_Comp",
+   "measure": "Completeness",
+   "unit": "ratio",
+   "direction": "up",
+   "how_measured": "Evaluated against a reference model by dividing the sum of matched elements by the total expected elements",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "completeness score",
+   "check": "page"
+  },
+  {
+   "quote": "Consistency (Cons) evaluates the overall structural similarity between the experimental model and the reference model, using the Graph Edit Distance (GED) method.",
+   "page": 6,
+   "outcome_id": "O_Cons",
+   "measure": "Consistency",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Calculated as 1 minus the Graph Edit Distance divided by the Max Possible Changes",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "consistency score",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "We found that the models based on manual ES and those generated by LLMs with basic prompts showed statistically significant differences in Accuracy",
+   "page": 7,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE III"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Manual ES on Accuracy.",
+   "check": "page"
+  },
+  {
+   "quote": "For the Completeness, however, we found no statistically significant difference between the two conditions",
+   "page": 7,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Comp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE III"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Manual ES on Completeness.",
+   "check": "page"
+  },
+  {
+   "quote": "showed statistically significant differences in Accuracy (Wilcoxon Signed-Rank test, p = 0.0179) and Consistency (Paired t-test, p = 0.0001).",
+   "page": 7,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Cons",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE III"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Manual ES on Consistency.",
+   "check": "page"
+  },
+  {
+   "quote": "The ES models generated by LLMs using optimized prompts showed statistically significant improvements in Accuracy (p < 0.0001) and Completeness (p < 0.0001).",
+   "page": 8,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE III"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Accuracy.",
+   "check": "page"
+  },
+  {
+   "quote": "The ES models generated by LLMs using optimized prompts showed statistically significant improvements in Accuracy (p < 0.0001) and Completeness (p < 0.0001).",
+   "page": 8,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Comp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE III"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Completeness.",
+   "check": "page"
+  },
+  {
+   "quote": "Notably, no significant change was observed in the Consistency (p = 0.6089).",
+   "page": 8,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Cons",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE III"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Consistency.",
+   "check": "page"
+  },
+  {
+   "quote": "The LLM-generated models under the optimized prompts condition were found to be significantly superior to the manually created models across all three quality dimensions",
+   "page": 8,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE III"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Manual ES on Accuracy.",
+   "check": "page"
+  },
+  {
+   "quote": "The LLM-generated models under the optimized prompts condition were found to be significantly superior to the manually created models across all three quality dimensions",
+   "page": 8,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Comp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE III"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Manual ES on Completeness.",
+   "check": "page"
+  },
+  {
+   "quote": "The LLM-generated models under the optimized prompts condition were found to be significantly superior to the manually created models across all three quality dimensions",
+   "page": 8,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Cons",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE III"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Manual ES on Consistency.",
+   "check": "page"
+  },
+  {
+   "quote": "Fig. 3: Violin plots for Accuracy metric — Distributions of Accuracy metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM1 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Manual ES on Accuracy, for LLM1 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 3: Violin plots for Accuracy metric — Distributions of Accuracy metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM2 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Manual ES on Accuracy, for LLM2 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 3: Violin plots for Accuracy metric — Distributions of Accuracy metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM3 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Manual ES on Accuracy, for LLM3 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 3: Violin plots for Accuracy metric — Distributions of Accuracy metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM4 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Manual ES on Accuracy, for LLM4 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 3: Violin plots for Accuracy metric — Distributions of Accuracy metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM5 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Manual ES on Accuracy, for LLM5 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 3: Violin plots for Accuracy metric — Distributions of Accuracy metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM6 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Manual ES on Accuracy, for LLM6 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 3: Violin plots for Accuracy metric — Distributions of Accuracy metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM1 group",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Accuracy, for LLM1 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 3: Violin plots for Accuracy metric — Distributions of Accuracy metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM2 group",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Accuracy, for LLM2 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 3: Violin plots for Accuracy metric — Distributions of Accuracy metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM3 group",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Accuracy, for LLM3 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 3: Violin plots for Accuracy metric — Distributions of Accuracy metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM4 group",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Accuracy, for LLM4 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 3: Violin plots for Accuracy metric — Distributions of Accuracy metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM5 group",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Accuracy, for LLM5 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 3: Violin plots for Accuracy metric — Distributions of Accuracy metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM6 group",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Accuracy, for LLM6 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 3: Violin plots for Accuracy metric — Distributions of Accuracy metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM1 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Manual ES on Accuracy, for LLM1 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 3: Violin plots for Accuracy metric — Distributions of Accuracy metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM2 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Manual ES on Accuracy, for LLM2 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 3: Violin plots for Accuracy metric — Distributions of Accuracy metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM3 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Manual ES on Accuracy, for LLM3 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 3: Violin plots for Accuracy metric — Distributions of Accuracy metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM4 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Manual ES on Accuracy, for LLM4 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 3: Violin plots for Accuracy metric — Distributions of Accuracy metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM5 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Manual ES on Accuracy, for LLM5 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 3: Violin plots for Accuracy metric — Distributions of Accuracy metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM6 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Manual ES on Accuracy, for LLM6 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 4: Violin plots for Completeness metric — Distributions of Completeness metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM1 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Manual ES on Completeness, for LLM1 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 4: Violin plots for Completeness metric — Distributions of Completeness metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM2 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Manual ES on Completeness, for LLM2 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 4: Violin plots for Completeness metric — Distributions of Completeness metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM3 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Manual ES on Completeness, for LLM3 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 4: Violin plots for Completeness metric — Distributions of Completeness metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM4 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Manual ES on Completeness, for LLM4 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 4: Violin plots for Completeness metric — Distributions of Completeness metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM5 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Manual ES on Completeness, for LLM5 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 4: Violin plots for Completeness metric — Distributions of Completeness metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM6 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Manual ES on Completeness, for LLM6 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 4: Violin plots for Completeness metric — Distributions of Completeness metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM1 group",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Completeness, for LLM1 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 4: Violin plots for Completeness metric — Distributions of Completeness metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM2 group",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Completeness, for LLM2 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 4: Violin plots for Completeness metric — Distributions of Completeness metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM3 group",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Completeness, for LLM3 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 4: Violin plots for Completeness metric — Distributions of Completeness metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM4 group",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Completeness, for LLM4 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 4: Violin plots for Completeness metric — Distributions of Completeness metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM5 group",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Completeness, for LLM5 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 4: Violin plots for Completeness metric — Distributions of Completeness metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM6 group",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Completeness, for LLM6 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 4: Violin plots for Completeness metric — Distributions of Completeness metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM1 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Manual ES on Completeness, for LLM1 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 4: Violin plots for Completeness metric — Distributions of Completeness metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM2 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Manual ES on Completeness, for LLM2 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 4: Violin plots for Completeness metric — Distributions of Completeness metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E42",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM3 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Manual ES on Completeness, for LLM3 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 4: Violin plots for Completeness metric — Distributions of Completeness metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E43",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM4 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Manual ES on Completeness, for LLM4 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 4: Violin plots for Completeness metric — Distributions of Completeness metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E44",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM5 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Manual ES on Completeness, for LLM5 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 4: Violin plots for Completeness metric — Distributions of Completeness metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E45",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM6 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Manual ES on Completeness, for LLM6 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 5: Violin plots for Consistency metric — Distributions of Consistency metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E46",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM1 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Manual ES on Consistency, for LLM1 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 5: Violin plots for Consistency metric — Distributions of Consistency metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E47",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM2 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Manual ES on Consistency, for LLM2 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 5: Violin plots for Consistency metric — Distributions of Consistency metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E48",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM3 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Manual ES on Consistency, for LLM3 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 5: Violin plots for Consistency metric — Distributions of Consistency metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E49",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM4 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Manual ES on Consistency, for LLM4 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 5: Violin plots for Consistency metric — Distributions of Consistency metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E50",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM5 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Manual ES on Consistency, for LLM5 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 5: Violin plots for Consistency metric — Distributions of Consistency metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E51",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM6 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Manual ES on Consistency, for LLM6 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 5: Violin plots for Consistency metric — Distributions of Consistency metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E52",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM1 group",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Consistency, for LLM1 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 5: Violin plots for Consistency metric — Distributions of Consistency metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E53",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM2 group",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Consistency, for LLM2 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 5: Violin plots for Consistency metric — Distributions of Consistency metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E54",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM3 group",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Consistency, for LLM3 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 5: Violin plots for Consistency metric — Distributions of Consistency metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E55",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM4 group",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Consistency, for LLM4 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 5: Violin plots for Consistency metric — Distributions of Consistency metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E56",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM5 group",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Consistency, for LLM5 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 5: Violin plots for Consistency metric — Distributions of Consistency metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E57",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM6 group",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Consistency, for LLM6 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 5: Violin plots for Consistency metric — Distributions of Consistency metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E58",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM1 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Manual ES on Consistency, for LLM1 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 5: Violin plots for Consistency metric — Distributions of Consistency metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E59",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM2 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Manual ES on Consistency, for LLM2 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 5: Violin plots for Consistency metric — Distributions of Consistency metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E60",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM3 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Manual ES on Consistency, for LLM3 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 5: Violin plots for Consistency metric — Distributions of Consistency metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E61",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM4 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Manual ES on Consistency, for LLM4 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 5: Violin plots for Consistency metric — Distributions of Consistency metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E62",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM5 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Manual ES on Consistency, for LLM5 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Fig. 5: Violin plots for Consistency metric — Distributions of Consistency metric across different experimental conditions.",
+   "page": 7,
+   "estimand_id": "E63",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM6 group",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Manual ES on Consistency, for LLM6 group.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "For the Accuracy, the data from all six LLM groups met the assumptions of normality ... showed no statistically significant difference among the different LLMs",
+   "page": 7,
+   "estimand_id": "E64",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM2 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE IV"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Descriptive baseline on Accuracy, for LLM2 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Accuracy, the data from all six LLM groups met the assumptions of normality ... showed no statistically significant difference among the different LLMs",
+   "page": 7,
+   "estimand_id": "E65",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM3 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE IV"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Descriptive baseline on Accuracy, for LLM3 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Accuracy, the data from all six LLM groups met the assumptions of normality ... showed no statistically significant difference among the different LLMs",
+   "page": 7,
+   "estimand_id": "E66",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM4 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE IV"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Descriptive baseline on Accuracy, for LLM4 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Accuracy, the data from all six LLM groups met the assumptions of normality ... showed no statistically significant difference among the different LLMs",
+   "page": 7,
+   "estimand_id": "E67",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM5 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE IV"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Descriptive baseline on Accuracy, for LLM5 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Accuracy, the data from all six LLM groups met the assumptions of normality ... showed no statistically significant difference among the different LLMs",
+   "page": 7,
+   "estimand_id": "E68",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM6 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE IV"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Descriptive baseline on Accuracy, for LLM6 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Completeness, three of the six LLM groups ... indicated no statistically significant differences across the LLM groups.",
+   "page": 7,
+   "estimand_id": "E69",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM2 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE IV"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Descriptive baseline on Completeness, for LLM2 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Completeness, three of the six LLM groups ... indicated no statistically significant differences across the LLM groups.",
+   "page": 7,
+   "estimand_id": "E70",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM3 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE IV"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Descriptive baseline on Completeness, for LLM3 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Completeness, three of the six LLM groups ... indicated no statistically significant differences across the LLM groups.",
+   "page": 7,
+   "estimand_id": "E71",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM4 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE IV"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Descriptive baseline on Completeness, for LLM4 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Completeness, three of the six LLM groups ... indicated no statistically significant differences across the LLM groups.",
+   "page": 7,
+   "estimand_id": "E72",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM5 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE IV"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Descriptive baseline on Completeness, for LLM5 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Completeness, three of the six LLM groups ... indicated no statistically significant differences across the LLM groups.",
+   "page": 7,
+   "estimand_id": "E73",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM6 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE IV"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Descriptive baseline on Completeness, for LLM6 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Consistency, although all groups met the normality assumption ... indicated that there were no statistically significant differences among the different LLMs.",
+   "page": 7,
+   "estimand_id": "E74",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM2 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE IV"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Descriptive baseline on Consistency, for LLM2 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Consistency, although all groups met the normality assumption ... indicated that there were no statistically significant differences among the different LLMs.",
+   "page": 7,
+   "estimand_id": "E75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM3 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE IV"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Descriptive baseline on Consistency, for LLM3 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Consistency, although all groups met the normality assumption ... indicated that there were no statistically significant differences among the different LLMs.",
+   "page": 7,
+   "estimand_id": "E76",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM4 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE IV"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Descriptive baseline on Consistency, for LLM4 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Consistency, although all groups met the normality assumption ... indicated that there were no statistically significant differences among the different LLMs.",
+   "page": 7,
+   "estimand_id": "E77",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM5 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE IV"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Descriptive baseline on Consistency, for LLM5 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Consistency, although all groups met the normality assumption ... indicated that there were no statistically significant differences among the different LLMs.",
+   "page": 7,
+   "estimand_id": "E78",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM6 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE IV"
+   ],
+   "statement": "In Task1, LLM-based ES with basic prompts versus Descriptive baseline on Consistency, for LLM6 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Accuracy, one of the six LLM groups (LLM3) violated the normality assumption ... indicate no statistically significant differences across the LLM groups.",
+   "page": 8,
+   "estimand_id": "E79",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM2 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE V"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Descriptive baseline on Accuracy, for LLM2 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Accuracy, one of the six LLM groups (LLM3) violated the normality assumption ... indicate no statistically significant differences across the LLM groups.",
+   "page": 8,
+   "estimand_id": "E80",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM3 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE V"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Descriptive baseline on Accuracy, for LLM3 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Accuracy, one of the six LLM groups (LLM3) violated the normality assumption ... indicate no statistically significant differences across the LLM groups.",
+   "page": 8,
+   "estimand_id": "E81",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM4 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE V"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Descriptive baseline on Accuracy, for LLM4 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Accuracy, one of the six LLM groups (LLM3) violated the normality assumption ... indicate no statistically significant differences across the LLM groups.",
+   "page": 8,
+   "estimand_id": "E82",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM5 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE V"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Descriptive baseline on Accuracy, for LLM5 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Accuracy, one of the six LLM groups (LLM3) violated the normality assumption ... indicate no statistically significant differences across the LLM groups.",
+   "page": 8,
+   "estimand_id": "E83",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM6 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE V"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Descriptive baseline on Accuracy, for LLM6 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Completeness, two of the six LLM groups ... indicate that there were no statistically significant differences among the different LLMs.",
+   "page": 8,
+   "estimand_id": "E84",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM2 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE V"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Descriptive baseline on Completeness, for LLM2 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Completeness, two of the six LLM groups ... indicate that there were no statistically significant differences among the different LLMs.",
+   "page": 8,
+   "estimand_id": "E85",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM3 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE V"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Descriptive baseline on Completeness, for LLM3 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Completeness, two of the six LLM groups ... indicate that there were no statistically significant differences among the different LLMs.",
+   "page": 8,
+   "estimand_id": "E86",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM4 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE V"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Descriptive baseline on Completeness, for LLM4 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Completeness, two of the six LLM groups ... indicate that there were no statistically significant differences among the different LLMs.",
+   "page": 8,
+   "estimand_id": "E87",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM5 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE V"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Descriptive baseline on Completeness, for LLM5 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Completeness, two of the six LLM groups ... indicate that there were no statistically significant differences among the different LLMs.",
+   "page": 8,
+   "estimand_id": "E88",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM6 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE V"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Descriptive baseline on Completeness, for LLM6 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Consistency, the data from all six LLM groups met the assumptions of normality ... showed no statistically significant difference among the different LLMs",
+   "page": 8,
+   "estimand_id": "E89",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM2 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE V"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Descriptive baseline on Consistency, for LLM2 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Consistency, the data from all six LLM groups met the assumptions of normality ... showed no statistically significant difference among the different LLMs",
+   "page": 8,
+   "estimand_id": "E90",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM3 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE V"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Descriptive baseline on Consistency, for LLM3 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Consistency, the data from all six LLM groups met the assumptions of normality ... showed no statistically significant difference among the different LLMs",
+   "page": 8,
+   "estimand_id": "E91",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM4 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE V"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Descriptive baseline on Consistency, for LLM4 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Consistency, the data from all six LLM groups met the assumptions of normality ... showed no statistically significant difference among the different LLMs",
+   "page": 8,
+   "estimand_id": "E92",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM5 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE V"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Descriptive baseline on Consistency, for LLM5 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the Consistency, the data from all six LLM groups met the assumptions of normality ... showed no statistically significant difference among the different LLMs",
+   "page": 8,
+   "estimand_id": "E93",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM6 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE V"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus Descriptive baseline on Consistency, for LLM6 group vs LLM1 group.",
+   "check": "fragments"
+  },
+  {
+   "quote": "As shown in TABLE VI, the results indicate that there are no statistically significant differences in the average improvement across the three metrics among the different LLM groups.",
+   "page": 9,
+   "estimand_id": "E94",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM2 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE VI"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Accuracy, for LLM2 group vs LLM1 group.",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in TABLE VI, the results indicate that there are no statistically significant differences in the average improvement across the three metrics among the different LLM groups.",
+   "page": 9,
+   "estimand_id": "E95",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM3 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE VI"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Accuracy, for LLM3 group vs LLM1 group.",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in TABLE VI, the results indicate that there are no statistically significant differences in the average improvement across the three metrics among the different LLM groups.",
+   "page": 9,
+   "estimand_id": "E96",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM4 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE VI"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Accuracy, for LLM4 group vs LLM1 group.",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in TABLE VI, the results indicate that there are no statistically significant differences in the average improvement across the three metrics among the different LLM groups.",
+   "page": 9,
+   "estimand_id": "E97",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM5 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE VI"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Accuracy, for LLM5 group vs LLM1 group.",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in TABLE VI, the results indicate that there are no statistically significant differences in the average improvement across the three metrics among the different LLM groups.",
+   "page": 9,
+   "estimand_id": "E98",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Acc",
+   "subgroup": "LLM6 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE VI"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Accuracy, for LLM6 group vs LLM1 group.",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in TABLE VI, the results indicate that there are no statistically significant differences in the average improvement across the three metrics among the different LLM groups.",
+   "page": 9,
+   "estimand_id": "E99",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM2 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE VI"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Completeness, for LLM2 group vs LLM1 group.",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in TABLE VI, the results indicate that there are no statistically significant differences in the average improvement across the three metrics among the different LLM groups.",
+   "page": 9,
+   "estimand_id": "E100",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM3 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE VI"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Completeness, for LLM3 group vs LLM1 group.",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in TABLE VI, the results indicate that there are no statistically significant differences in the average improvement across the three metrics among the different LLM groups.",
+   "page": 9,
+   "estimand_id": "E101",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM4 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE VI"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Completeness, for LLM4 group vs LLM1 group.",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in TABLE VI, the results indicate that there are no statistically significant differences in the average improvement across the three metrics among the different LLM groups.",
+   "page": 9,
+   "estimand_id": "E102",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM5 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE VI"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Completeness, for LLM5 group vs LLM1 group.",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in TABLE VI, the results indicate that there are no statistically significant differences in the average improvement across the three metrics among the different LLM groups.",
+   "page": 9,
+   "estimand_id": "E103",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Comp",
+   "subgroup": "LLM6 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE VI"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Completeness, for LLM6 group vs LLM1 group.",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in TABLE VI, the results indicate that there are no statistically significant differences in the average improvement across the three metrics among the different LLM groups.",
+   "page": 9,
+   "estimand_id": "E104",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM2 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE VI"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Consistency, for LLM2 group vs LLM1 group.",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in TABLE VI, the results indicate that there are no statistically significant differences in the average improvement across the three metrics among the different LLM groups.",
+   "page": 9,
+   "estimand_id": "E105",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM3 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE VI"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Consistency, for LLM3 group vs LLM1 group.",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in TABLE VI, the results indicate that there are no statistically significant differences in the average improvement across the three metrics among the different LLM groups.",
+   "page": 9,
+   "estimand_id": "E106",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM4 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE VI"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Consistency, for LLM4 group vs LLM1 group.",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in TABLE VI, the results indicate that there are no statistically significant differences in the average improvement across the three metrics among the different LLM groups.",
+   "page": 9,
+   "estimand_id": "E107",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM5 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE VI"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Consistency, for LLM5 group vs LLM1 group.",
+   "check": "page"
+  },
+  {
+   "quote": "As shown in TABLE VI, the results indicate that there are no statistically significant differences in the average improvement across the three metrics among the different LLM groups.",
+   "page": 9,
+   "estimand_id": "E108",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O_Cons",
+   "subgroup": "LLM6 group vs LLM1 group",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "TABLE VI"
+   ],
+   "statement": "In Task1, LLM-based ES with optimized prompts versus LLM-based ES with basic prompts on Consistency, for LLM6 group vs LLM1 group.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "LLM1 GPT-4o OpenAI Closed-Source",
+   "page": 4,
+   "label": "LLM1 group",
+   "task_ids": [
+    "Task1"
+   ],
+   "definition": "Teams assigned to use LLM1 GPT-4o",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "LLM2 o4-mini OpenAI Closed-Source",
+   "page": 4,
+   "label": "LLM2 group",
+   "task_ids": [
+    "Task1"
+   ],
+   "definition": "Teams assigned to use LLM2 o4-mini",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "LLM3 DeepSeek-V3 DeepSeek Open-Source",
+   "page": 4,
+   "label": "LLM3 group",
+   "task_ids": [
+    "Task1"
+   ],
+   "definition": "Teams assigned to use LLM3 DeepSeek-V3",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "LLM4 DeepSeek-R1 DeepSeek Open-Source",
+   "page": 4,
+   "label": "LLM4 group",
+   "task_ids": [
+    "Task1"
+   ],
+   "definition": "Teams assigned to use LLM4 DeepSeek-R1",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "LLM5 Qwen3-235B-A22B Alibaba Open-Source",
+   "page": 4,
+   "label": "LLM5 group",
+   "task_ids": [
+    "Task1"
+   ],
+   "definition": "Teams assigned to use LLM5 Qwen3-235B-A22B",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "LLM6 Qwen3-32B Alibaba Open-Source",
+   "page": 4,
+   "label": "LLM6 group",
+   "task_ids": [
+    "Task1"
+   ],
+   "definition": "Teams assigned to use LLM6 Qwen3-32B",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "this study employs one-way ANOVA [53] to examine the data from the LLM-based modeling with basic prompts, comparing the model quality generated by six different LLMs.",
+   "page": 6,
+   "label": "LLM2 group vs LLM1 group",
+   "task_ids": [
+    "Task1"
+   ],
+   "definition": "Difference between LLM2 group and LLM1 group",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "this study employs one-way ANOVA [53] to examine the data from the LLM-based modeling with basic prompts, comparing the model quality generated by six different LLMs.",
+   "page": 6,
+   "label": "LLM3 group vs LLM1 group",
+   "task_ids": [
+    "Task1"
+   ],
+   "definition": "Difference between LLM3 group and LLM1 group",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "this study employs one-way ANOVA [53] to examine the data from the LLM-based modeling with basic prompts, comparing the model quality generated by six different LLMs.",
+   "page": 6,
+   "label": "LLM4 group vs LLM1 group",
+   "task_ids": [
+    "Task1"
+   ],
+   "definition": "Difference between LLM4 group and LLM1 group",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "this study employs one-way ANOVA [53] to examine the data from the LLM-based modeling with basic prompts, comparing the model quality generated by six different LLMs.",
+   "page": 6,
+   "label": "LLM5 group vs LLM1 group",
+   "task_ids": [
+    "Task1"
+   ],
+   "definition": "Difference between LLM5 group and LLM1 group",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "this study employs one-way ANOVA [53] to examine the data from the LLM-based modeling with basic prompts, comparing the model quality generated by six different LLMs.",
+   "page": 6,
+   "label": "LLM6 group vs LLM1 group",
+   "task_ids": [
+    "Task1"
+   ],
+   "definition": "Difference between LLM6 group and LLM1 group",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

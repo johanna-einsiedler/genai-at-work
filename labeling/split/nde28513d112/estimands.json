@@ -1,0 +1,1392 @@
+{
+ "tasks": [
+  {
+   "quote": "The three legal complaint documents covered (in order presented) topics of employment discrimination on the basis of race",
+   "page": 33,
+   "task_id": "T1",
+   "name": "Reading Document 1 (Employment Discrimination)",
+   "description": "reading the first legal complaint document about employment discrimination and answering objective and subjective questions",
+   "sample": "law students",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "fraud by one partner in a limited liability company (LLC) perpetrated against the other partners",
+   "page": 33,
+   "task_id": "T2",
+   "name": "Reading Document 2 (Fraud in LLC)",
+   "description": "reading the second legal complaint document about fraud in an LLC and answering objective and subjective questions",
+   "sample": "law students",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "recovery of attorney’s fees for a previously litigated violation of the Fair Credit Reporting Act (FCRA).",
+   "page": 33,
+   "task_id": "T3",
+   "name": "Reading Document 3 (FCRA)",
+   "description": "reading the third legal complaint document about the Fair Credit Reporting Act and answering objective and subjective questions",
+   "sample": "law students",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "three consecutive self-contained tasks of reading a legal complaint and answering some questions",
+   "page": 13,
+   "task_id": "T4",
+   "name": "Reading Three Legal Complaints",
+   "description": "pooled over T1, T2, T3: reading three consecutive legal complaint documents and answering questions",
+   "sample": "law students",
+   "check": "other_page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "four experimental treatments: No AI, Full AI, Summary Only, and Highlighting Only.",
+   "page": 14,
+   "arm_id": "C",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "No AI",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No AI assistance provided during the task",
+   "sample": "law students",
+   "n": 206,
+   "n_quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students (N = 206).",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "AI-generated text highlighting within a legal complaint document",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Highlighting Only",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI-generated text highlighting based on word importance",
+   "sample": "law students",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "an AI-generated one-sentence summary of the document.",
+   "page": 2,
+   "arm_id": "T2",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Summary Only",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "An AI-generated one-sentence summary of the complaint",
+   "sample": "law students",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "includes both AI-generated highlighting (shading of text in left window) and AI-generated summary",
+   "page": 13,
+   "arm_id": "T3",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Full AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Both the AI-generated highlighting and the AI-generated one-sentence summary",
+   "sample": "law students",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "We recorded the time that participants began and ended each individual document’s task",
+   "page": 16,
+   "outcome_id": "time",
+   "measure": "Task completion time",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "recorded timestamps of when participants began and ended each task",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We developed textual questions with clear correct or incorrect answers to gauge participants’ effectiveness",
+   "page": 16,
+   "outcome_id": "accuracy",
+   "measure": "Accuracy on textual questions",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "performance on multiple-choice questions with objective correct answers",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The last two questions on each task consisted of a Likert scale rating of the quality of the legal complaint",
+   "page": 23,
+   "outcome_id": "quality_rating",
+   "measure": "Numerical quality rating",
+   "unit": "1-5 scale",
+   "direction": "neutral",
+   "how_measured": "a subjective Likert scale assessing if the plaintiff should prevail on the merits",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": "professional_judgment",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Character count represents the number of alpha-numeric characters in a response.",
+   "page": 23,
+   "outcome_id": "char_count",
+   "measure": "Character count",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "counting the number of characters in the participant's freeform text explanation",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "effort",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "To calculate sentence complexity, we computed the Flesch–Kincaid grade level score",
+   "page": 19,
+   "outcome_id": "complexity",
+   "measure": "Complexity score",
+   "unit": "grade level",
+   "direction": "up",
+   "how_measured": "automatic calculation of the Flesch-Kincaid grade level of the written response",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "To calculate extractiveness of the text sample, we computed the ROUGE-1 score of the freeform text",
+   "page": 19,
+   "outcome_id": "extractiveness",
+   "measure": "Extractiveness score",
+   "unit": "score",
+   "direction": "down",
+   "how_measured": "calculation of the ROUGE-1 score comparing the freeform response to the original document",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "effort_proxy",
+   "measure_kind_proposed": "overlap_score",
+   "check": "page"
+  },
+  {
+   "quote": "We measure whether participants read to the end of a document before giving an assessment",
+   "page": 24,
+   "outcome_id": "scroll",
+   "measure": "Scrolling until end of document",
+   "unit": "binary",
+   "direction": "up",
+   "how_measured": "binary tracking of whether the participant's scrolling reached the end of the text",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "professional_responsibility",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Participants were asked to rate, on a 5-point Likert scale, how strongly they agreed that “I performed well on the tasks in this experiment.”",
+   "page": 26,
+   "outcome_id": "subjective_perf",
+   "measure": "Self-reported performance",
+   "unit": "1-5 scale",
+   "direction": "up",
+   "how_measured": "self-reported rating in the exit survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "This difference between Highlighting Only and No AI was significant",
+   "page": 20,
+   "estimand_id": "est_1",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 3",
+    "Figure A1"
+   ],
+   "statement": "In TP, T_High versus C on time, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The difference between the time to completion in the No AI and Summary Only treatments was not statistically significant",
+   "page": 20,
+   "estimand_id": "est_2",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 3",
+    "Figure A1"
+   ],
+   "statement": "In TP, T_Sum versus C on time, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "All pairwise comparisons are reported in Table 2.",
+   "page": 20,
+   "estimand_id": "est_3",
+   "task_id": "T4",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 3",
+    "Figure A1"
+   ],
+   "statement": "In TP, T_Full versus C on time, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "All pairwise comparisons are reported in Table 2.",
+   "page": 20,
+   "estimand_id": "est_4",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In TP, T_High versus T_Sum on time, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "as was the difference between Highlighting Only and Full AI",
+   "page": 20,
+   "estimand_id": "est_5",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "T3",
+   "outcome_id": "time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In TP, T_High versus T_Full on time, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "All pairwise comparisons are reported in Table 2.",
+   "page": 20,
+   "estimand_id": "est_6",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "T3",
+   "outcome_id": "time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In TP, T_Sum versus T_Full on time, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The mean accuracy in responding to the textual questions was strikingly similar (and high) across treatment groups",
+   "page": 22,
+   "estimand_id": "est_7",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "accuracy",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4",
+    "Figure A2"
+   ],
+   "statement": "In TP, T_High versus C on accuracy, for full sample.",
+   "check": "near_page"
+  },
+  {
+   "quote": "The mean accuracy in responding to the textual questions was strikingly similar (and high) across treatment groups",
+   "page": 22,
+   "estimand_id": "est_8",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "accuracy",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4",
+    "Figure A2"
+   ],
+   "statement": "In TP, T_Sum versus C on accuracy, for full sample.",
+   "check": "near_page"
+  },
+  {
+   "quote": "The mean accuracy in responding to the textual questions was strikingly similar (and high) across treatment groups",
+   "page": 22,
+   "estimand_id": "est_9",
+   "task_id": "T4",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "accuracy",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4",
+    "Figure A2"
+   ],
+   "statement": "In TP, T_Full versus C on accuracy, for full sample.",
+   "check": "near_page"
+  },
+  {
+   "quote": "In all pairwise comparisons, the distributions were not statistically different",
+   "page": 22,
+   "estimand_id": "est_10",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "T2",
+   "outcome_id": "accuracy",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In TP, T_High versus T_Sum on accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "In all pairwise comparisons, the distributions were not statistically different",
+   "page": 22,
+   "estimand_id": "est_11",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "T3",
+   "outcome_id": "accuracy",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In TP, T_High versus T_Full on accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "In all pairwise comparisons, the distributions were not statistically different",
+   "page": 22,
+   "estimand_id": "est_12",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "T3",
+   "outcome_id": "accuracy",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In TP, T_Sum versus T_Full on accuracy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean task completion time for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_13",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "self-reported performance: 1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A4"
+   ],
+   "statement": "In TP, T_High versus C on time, for self-reported performance: 1.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean task completion time for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_14",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "self-reported performance: 1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A4"
+   ],
+   "statement": "In TP, T_Sum versus C on time, for self-reported performance: 1.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean task completion time for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_15",
+   "task_id": "T4",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "self-reported performance: 1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A4"
+   ],
+   "statement": "In TP, T_Full versus C on time, for self-reported performance: 1.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean task completion time for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_16",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "self-reported performance: 2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A4"
+   ],
+   "statement": "In TP, T_High versus C on time, for self-reported performance: 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean task completion time for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_17",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "self-reported performance: 2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A4"
+   ],
+   "statement": "In TP, T_Sum versus C on time, for self-reported performance: 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean task completion time for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_18",
+   "task_id": "T4",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "self-reported performance: 2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A4"
+   ],
+   "statement": "In TP, T_Full versus C on time, for self-reported performance: 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean task completion time for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_19",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "self-reported performance: 3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A4"
+   ],
+   "statement": "In TP, T_High versus C on time, for self-reported performance: 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean task completion time for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_20",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "self-reported performance: 3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A4"
+   ],
+   "statement": "In TP, T_Sum versus C on time, for self-reported performance: 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean task completion time for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_21",
+   "task_id": "T4",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "self-reported performance: 3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A4"
+   ],
+   "statement": "In TP, T_Full versus C on time, for self-reported performance: 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean task completion time for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_22",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "self-reported performance: 4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A4"
+   ],
+   "statement": "In TP, T_High versus C on time, for self-reported performance: 4.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean task completion time for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_23",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "self-reported performance: 4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A4"
+   ],
+   "statement": "In TP, T_Sum versus C on time, for self-reported performance: 4.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean task completion time for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_24",
+   "task_id": "T4",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "self-reported performance: 4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A4"
+   ],
+   "statement": "In TP, T_Full versus C on time, for self-reported performance: 4.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean task completion time for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_25",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "self-reported performance: 5",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A4"
+   ],
+   "statement": "In TP, T_High versus C on time, for self-reported performance: 5.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean task completion time for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_26",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "self-reported performance: 5",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A4"
+   ],
+   "statement": "In TP, T_Sum versus C on time, for self-reported performance: 5.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean task completion time for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_27",
+   "task_id": "T4",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "time",
+   "subgroup": "self-reported performance: 5",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A4"
+   ],
+   "statement": "In TP, T_Full versus C on time, for self-reported performance: 5.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean accuracy for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_28",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "accuracy",
+   "subgroup": "self-reported performance: 1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A3"
+   ],
+   "statement": "In TP, T_High versus C on accuracy, for self-reported performance: 1.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean accuracy for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_29",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "accuracy",
+   "subgroup": "self-reported performance: 1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A3"
+   ],
+   "statement": "In TP, T_Sum versus C on accuracy, for self-reported performance: 1.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean accuracy for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_30",
+   "task_id": "T4",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "accuracy",
+   "subgroup": "self-reported performance: 1",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A3"
+   ],
+   "statement": "In TP, T_Full versus C on accuracy, for self-reported performance: 1.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean accuracy for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_31",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "accuracy",
+   "subgroup": "self-reported performance: 2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A3"
+   ],
+   "statement": "In TP, T_High versus C on accuracy, for self-reported performance: 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean accuracy for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_32",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "accuracy",
+   "subgroup": "self-reported performance: 2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A3"
+   ],
+   "statement": "In TP, T_Sum versus C on accuracy, for self-reported performance: 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean accuracy for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_33",
+   "task_id": "T4",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "accuracy",
+   "subgroup": "self-reported performance: 2",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A3"
+   ],
+   "statement": "In TP, T_Full versus C on accuracy, for self-reported performance: 2.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean accuracy for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_34",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "accuracy",
+   "subgroup": "self-reported performance: 3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A3"
+   ],
+   "statement": "In TP, T_High versus C on accuracy, for self-reported performance: 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean accuracy for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_35",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "accuracy",
+   "subgroup": "self-reported performance: 3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A3"
+   ],
+   "statement": "In TP, T_Sum versus C on accuracy, for self-reported performance: 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean accuracy for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_36",
+   "task_id": "T4",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "accuracy",
+   "subgroup": "self-reported performance: 3",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A3"
+   ],
+   "statement": "In TP, T_Full versus C on accuracy, for self-reported performance: 3.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean accuracy for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_37",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "accuracy",
+   "subgroup": "self-reported performance: 4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A3"
+   ],
+   "statement": "In TP, T_High versus C on accuracy, for self-reported performance: 4.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean accuracy for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_38",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "accuracy",
+   "subgroup": "self-reported performance: 4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A3"
+   ],
+   "statement": "In TP, T_Sum versus C on accuracy, for self-reported performance: 4.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean accuracy for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_39",
+   "task_id": "T4",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "accuracy",
+   "subgroup": "self-reported performance: 4",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A3"
+   ],
+   "statement": "In TP, T_Full versus C on accuracy, for self-reported performance: 4.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean accuracy for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_40",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "accuracy",
+   "subgroup": "self-reported performance: 5",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A3"
+   ],
+   "statement": "In TP, T_High versus C on accuracy, for self-reported performance: 5.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean accuracy for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_41",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "accuracy",
+   "subgroup": "self-reported performance: 5",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A3"
+   ],
+   "statement": "In TP, T_Sum versus C on accuracy, for self-reported performance: 5.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean accuracy for each experimental treatment for each value of self-reported performance",
+   "page": 37,
+   "estimand_id": "est_42",
+   "task_id": "T4",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "accuracy",
+   "subgroup": "self-reported performance: 5",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A3"
+   ],
+   "statement": "In TP, T_Full versus C on accuracy, for self-reported performance: 5.",
+   "check": "page"
+  },
+  {
+   "quote": "The regression analyses for professional judgment and responsibility ratings uniformly show no effect of the experimental manipulations.",
+   "page": 24,
+   "estimand_id": "est_43",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "quality_rating",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table A1"
+   ],
+   "statement": "In TP, T_High versus C on quality_rating, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The regression analyses for professional judgment and responsibility ratings uniformly show no effect of the experimental manipulations.",
+   "page": 24,
+   "estimand_id": "est_44",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "quality_rating",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table A1"
+   ],
+   "statement": "In TP, T_Sum versus C on quality_rating, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The regression analyses for professional judgment and responsibility ratings uniformly show no effect of the experimental manipulations.",
+   "page": 24,
+   "estimand_id": "est_45",
+   "task_id": "T4",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "quality_rating",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table A1"
+   ],
+   "statement": "In TP, T_Full versus C on quality_rating, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Key to our results we find that participants invested the same amount of effort across treatments, as measured by the character count proxy.",
+   "page": 23,
+   "estimand_id": "est_46",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "char_count",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In TP, T_High versus C on char_count, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Key to our results we find that participants invested the same amount of effort across treatments, as measured by the character count proxy.",
+   "page": 23,
+   "estimand_id": "est_47",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "char_count",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In TP, T_Sum versus C on char_count, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Key to our results we find that participants invested the same amount of effort across treatments, as measured by the character count proxy.",
+   "page": 23,
+   "estimand_id": "est_48",
+   "task_id": "T4",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "char_count",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In TP, T_Full versus C on char_count, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Similar results obtain with respect to the sentence complexity ratings and extractiveness ratings.",
+   "page": 23,
+   "estimand_id": "est_49",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "complexity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In TP, T_High versus C on complexity, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Similar results obtain with respect to the sentence complexity ratings and extractiveness ratings.",
+   "page": 23,
+   "estimand_id": "est_50",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "complexity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In TP, T_Sum versus C on complexity, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Similar results obtain with respect to the sentence complexity ratings and extractiveness ratings.",
+   "page": 23,
+   "estimand_id": "est_51",
+   "task_id": "T4",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "complexity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In TP, T_Full versus C on complexity, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Similar results obtain with respect to the sentence complexity ratings and extractiveness ratings.",
+   "page": 23,
+   "estimand_id": "est_52",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "extractiveness",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In TP, T_High versus C on extractiveness, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Similar results obtain with respect to the sentence complexity ratings and extractiveness ratings.",
+   "page": 23,
+   "estimand_id": "est_53",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "extractiveness",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In TP, T_Sum versus C on extractiveness, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Similar results obtain with respect to the sentence complexity ratings and extractiveness ratings.",
+   "page": 23,
+   "estimand_id": "est_54",
+   "task_id": "T4",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "extractiveness",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In TP, T_Full versus C on extractiveness, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Applying logistic regression analysis, we find no treatment effects on this measure of procedural quality as shown in Table 4.",
+   "page": 24,
+   "estimand_id": "est_55",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "scroll",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In TP, T_High versus C on scroll, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Applying logistic regression analysis, we find no treatment effects on this measure of procedural quality as shown in Table 4.",
+   "page": 24,
+   "estimand_id": "est_56",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "scroll",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In TP, T_Sum versus C on scroll, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Applying logistic regression analysis, we find no treatment effects on this measure of procedural quality as shown in Table 4.",
+   "page": 24,
+   "estimand_id": "est_57",
+   "task_id": "T4",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "scroll",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In TP, T_Full versus C on scroll, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "In the subjective performance assessments, there was no statistically significant difference in the mean rating among the four treatment groups",
+   "page": 26,
+   "estimand_id": "est_58",
+   "task_id": "T4",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "subjective_perf",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A5"
+   ],
+   "statement": "In TP, T_High versus C on subjective_perf, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "In the subjective performance assessments, there was no statistically significant difference in the mean rating among the four treatment groups",
+   "page": 26,
+   "estimand_id": "est_59",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "subjective_perf",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A5"
+   ],
+   "statement": "In TP, T_Sum versus C on subjective_perf, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "In the subjective performance assessments, there was no statistically significant difference in the mean rating among the four treatment groups",
+   "page": 26,
+   "estimand_id": "est_60",
+   "task_id": "T4",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "subjective_perf",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure A5"
+   ],
+   "statement": "In TP, T_Full versus C on subjective_perf, for full sample.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "Participants were asked to rate, on a 5-point Likert scale, how strongly they agreed that “I performed well on the tasks in this experiment.”",
+   "page": 26,
+   "label": "self-reported performance: 1",
+   "task_ids": [
+    "TP"
+   ],
+   "definition": "self-reported performance rating of 1 on a 5-point scale",
+   "ordered_by": "self-reported performance",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "Participants were asked to rate, on a 5-point Likert scale, how strongly they agreed that “I performed well on the tasks in this experiment.”",
+   "page": 26,
+   "label": "self-reported performance: 2",
+   "task_ids": [
+    "TP"
+   ],
+   "definition": "self-reported performance rating of 2 on a 5-point scale",
+   "ordered_by": "self-reported performance",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "Participants were asked to rate, on a 5-point Likert scale, how strongly they agreed that “I performed well on the tasks in this experiment.”",
+   "page": 26,
+   "label": "self-reported performance: 3",
+   "task_ids": [
+    "TP"
+   ],
+   "definition": "self-reported performance rating of 3 on a 5-point scale",
+   "ordered_by": "self-reported performance",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "Participants were asked to rate, on a 5-point Likert scale, how strongly they agreed that “I performed well on the tasks in this experiment.”",
+   "page": 26,
+   "label": "self-reported performance: 4",
+   "task_ids": [
+    "TP"
+   ],
+   "definition": "self-reported performance rating of 4 on a 5-point scale",
+   "ordered_by": "self-reported performance",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "Participants were asked to rate, on a 5-point Likert scale, how strongly they agreed that “I performed well on the tasks in this experiment.”",
+   "page": 26,
+   "label": "self-reported performance: 5",
+   "task_ids": [
+    "TP"
+   ],
+   "definition": "self-reported performance rating of 5 on a 5-point scale",
+   "ordered_by": "self-reported performance",
+   "position": "high",
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

@@ -1,0 +1,1023 @@
+{
+ "tasks": [
+  {
+   "quote": "We compare our system to three baselines: a traditional graphics toolchain (manual painting with brush presets), a vanilla Stable Diffusion model with default configuration, and a heavier diffusion model similar to SDXL.",
+   "page": 5,
+   "task_id": "T1",
+   "name": "System Benchmarking",
+   "description": "Benchmarking the proposed AI system against baseline models for latency, style match, and quality.",
+   "sample": "System components and generated images",
+   "check": "page"
+  },
+  {
+   "quote": "For the professional cohort (n = 86), participants completed two sessions... produce concept sketches for three briefs (character design, environment, and UI mock-up)",
+   "page": 5,
+   "task_id": "T2",
+   "name": "User Study: Professionals",
+   "description": "Professional creators producing concept sketches for character design, environment, and UI mock-up.",
+   "sample": "86 professional creators (illustrators, concept artists, and game artists)",
+   "check": "fragments"
+  },
+  {
+   "quote": "For the general-user cohort (n = 152), tasks were shorter and focused on poster-like compositions and app icons.",
+   "page": 5,
+   "task_id": "T3",
+   "name": "User Study: General Users and Students",
+   "description": "General users and students completing simpler tasks such as poster mock-ups and icon designs.",
+   "sample": "152 participants with basic digital literacy but no formal art training",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 aggregates key outcomes across both cohorts.",
+   "page": 5,
+   "task_id": "T4",
+   "name": "User Study (Pooled)",
+   "description": "Pooled over T2 and T3: Evaluation of the system across professional and general users on time, iterations, satisfaction, and learning.",
+   "sample": "238 participants (86 professionals and 152 general users)",
+   "check": "page"
+  },
+  {
+   "quote": "To disentangle the effects of individual components, we conducted an ablation study with three configurations",
+   "page": 6,
+   "task_id": "T5",
+   "name": "Ablation Study",
+   "description": "Ablation study evaluating style match, latency, and satisfaction on a subset of tasks to test the effects of multi-scale fusion and cross-attention refinement.",
+   "sample": "System variants and a subset of tasks",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "a traditional graphics toolchain (manual painting with brush presets)",
+   "page": 5,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Traditional toolchain",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "manual painting with brush presets",
+   "sample": "System components",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "a vanilla Stable Diffusion model with default configuration",
+   "page": 5,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Stable Diffusion baseline",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "a vanilla Stable Diffusion model with default configuration",
+   "sample": "System components",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "a heavier diffusion model similar to SDXL",
+   "page": 5,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "SDXL-like heavy model",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "a heavier diffusion model similar to SDXL",
+   "sample": "System components",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Figure 3: Style-transfer match accuracy for SANet-like baseline, attention-enhanced model, and the proposed system, evaluated on 15 curated artistic styles.",
+   "page": 5,
+   "arm_id": "C4",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "SANet-like baseline",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "SANet-like baseline style transfer network",
+   "sample": "System components",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Figure 3: Style-transfer match accuracy for SANet-like baseline, attention-enhanced model, and the proposed system, evaluated on 15 curated artistic styles.",
+   "page": 5,
+   "arm_id": "C5",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Attention-enhanced model",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "attention-enhanced model style transfer network",
+   "sample": "System components",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "...and our integrated system.",
+   "page": 5,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Proposed system",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "the proposed system integrated into one pipeline",
+   "sample": "System components",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "In the baseline session, they used their usual tools to produce concept sketches for three briefs",
+   "page": 5,
+   "arm_id": "C6",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Baseline Tools",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "usual tools",
+   "sample": "86 professional creators",
+   "n": 86,
+   "n_quote": "For the professional cohort (n = 86), participants completed two sessions.",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In the AI-assisted session, held at least one week later to reduce carry-over effects, they used the proposed system integrated into their toolchain",
+   "page": 5,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Proposed System",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "the proposed system integrated into their toolchain",
+   "sample": "86 professional creators",
+   "n": 86,
+   "n_quote": "For the professional cohort (n = 86), participants completed two sessions.",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Each participant first performed two tasks with a simple design tool and clipart library",
+   "page": 5,
+   "arm_id": "C7",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Simple design tool and clipart library",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "simple design tool and clipart library",
+   "sample": "152 general users and students",
+   "n": 152,
+   "n_quote": "For the general-user cohort (n = 152), tasks were shorter and focused on poster-like compositions and app icons.",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "then two tasks with the AI assistant.",
+   "page": 5,
+   "arm_id": "T3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "AI assistant",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "the AI assistant",
+   "sample": "152 general users and students",
+   "n": 152,
+   "n_quote": "For the general-user cohort (n = 152), tasks were shorter and focused on poster-like compositions and app icons.",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Baseline Tools (Mean ± SD)",
+   "page": 6,
+   "arm_id": "C8",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Baseline Tools",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "baseline tools (usual tools or simple design tool)",
+   "sample": "238 participants",
+   "n": 238,
+   "n_quote": "Table 4: Summary of User Study Outcomes (N = 238)",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Proposed System (Mean ± SD)",
+   "page": 6,
+   "arm_id": "T4",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Proposed System",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "the proposed system",
+   "sample": "238 participants",
+   "n": 238,
+   "n_quote": "Table 4: Summary of User Study Outcomes (N = 238)",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "system without multi-scale feature fusion",
+   "page": 6,
+   "arm_id": "C9",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "System without multi-scale feature fusion",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "system without multi-scale feature fusion",
+   "sample": "System variants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "system without cross-attention refinement.",
+   "page": 6,
+   "arm_id": "C10",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "System without cross-attention refinement",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "system without cross-attention refinement",
+   "sample": "System variants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "full system;",
+   "page": 6,
+   "arm_id": "T5",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Full system",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "full system",
+   "sample": "System variants",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Metrics include average generation time for 1024×1024 images, style-transfer match, and subjective image quality ratings.",
+   "page": 5,
+   "outcome_id": "O1_1",
+   "measure": "Avg. Time per 1024 × 1024",
+   "unit": "s",
+   "direction": "down",
+   "how_measured": "average generation time for 1024x1024 images",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Style match is measured by fine-tuning a classifier on style labels and by computing perceptual distances between generated images and style exemplars",
+   "page": 5,
+   "outcome_id": "O1_2",
+   "measure": "Style Match",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "fine-tuning a classifier on style labels and computing perceptual distances",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Mean quality ratings are collected from a subset of professional participants who rate batches of anonymized outputs on composition, detail, and style coherence.",
+   "page": 5,
+   "outcome_id": "O1_3",
+   "measure": "Mean Quality",
+   "unit": "scale 1-5",
+   "direction": "up",
+   "how_measured": "mean quality ratings collected from professional participants on composition, detail, and style coherence",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "total time to reach a self-declared “usable draft”;",
+   "page": 5,
+   "outcome_id": "O2_1",
+   "measure": "Time to usable draft",
+   "unit": "min",
+   "direction": "down",
+   "how_measured": "total time to reach a self-declared usable draft",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "number of iterations (images generated or major revisions);",
+   "page": 5,
+   "outcome_id": "O2_2",
+   "measure": "Number of iterations",
+   "unit": "count",
+   "direction": "neutral",
+   "how_measured": "images generated or major revisions",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": "effort",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "subjective ratings of satisfaction, perceived control over style, and perceived learning (for the teaching case).",
+   "page": 5,
+   "outcome_id": "O2_3",
+   "measure": "Satisfaction",
+   "unit": "0-100",
+   "direction": "up",
+   "how_measured": "subjective ratings of satisfaction",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Perceived control over style (1–5)",
+   "page": 6,
+   "outcome_id": "O2_4",
+   "measure": "Perceived control over style",
+   "unit": "1-5",
+   "direction": "up",
+   "how_measured": "subjective ratings of perceived control over style",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Perceived learning (students only)",
+   "page": 6,
+   "outcome_id": "O2_5",
+   "measure": "Perceived learning",
+   "unit": "1-5",
+   "direction": "up",
+   "how_measured": "subjective ratings of perceived learning",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We measured style match, latency, and satisfaction on a subset of tasks.",
+   "page": 6,
+   "outcome_id": "O5_1",
+   "measure": "Style match",
+   "unit": "metric",
+   "direction": "up",
+   "how_measured": "measured on a subset of tasks for ablation",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Results are summarized in Figure 5.",
+   "page": 6,
+   "outcome_id": "O5_2",
+   "measure": "Latency",
+   "unit": "s",
+   "direction": "down",
+   "how_measured": "measured on a subset of tasks for ablation",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The ablation confirms that the architectural refinements contribute meaningfully to both objective and subjective metrics, rather than being cosmetic additions.",
+   "page": 6,
+   "outcome_id": "O5_3",
+   "measure": "Satisfaction",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "measured on a subset of tasks for ablation",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "We compare our system to three baselines: a traditional graphics toolchain (manual painting with brush presets), a vanilla Stable Diffusion model with default configuration...",
+   "page": 5,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "ai_vs_non_ai_baseline",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In System Benchmarking, Proposed system versus Traditional toolchain on Avg. Time per 1024 × 1024.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 summarizes the system-level metrics.",
+   "page": 5,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In System Benchmarking, Proposed system versus Stable Diffusion baseline on Avg. Time per 1024 × 1024.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 2 visualizes the latency comparison as a bar chart, making clear that the acceleration layer cuts average inference time roughly in half...",
+   "page": 5,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O1_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In System Benchmarking, Proposed system versus SDXL-like heavy model on Avg. Time per 1024 × 1024.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3: Quantitative Performance of Generation and Style Transfer",
+   "page": 5,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In System Benchmarking, Proposed system versus Stable Diffusion baseline on Style Match.",
+   "check": "page"
+  },
+  {
+   "quote": "These results indicate that the enhanced architecture not only improves throughput but also provides more reliable style control.",
+   "page": 5,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O1_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In System Benchmarking, Proposed system versus SDXL-like heavy model on Style Match.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 3 plots style match accuracy across three model configurations: a baseline style transfer network, a stronger attention-based variant, and our integrated system.",
+   "page": 5,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C4",
+   "outcome_id": "O1_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In System Benchmarking, Proposed system versus SANet-like baseline on Style Match.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 3: Style-transfer match accuracy for SANet-like baseline, attention-enhanced model, and the proposed system, evaluated on 15 curated artistic styles.",
+   "page": 5,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C5",
+   "outcome_id": "O1_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In System Benchmarking, Proposed system versus Attention-enhanced model on Style Match.",
+   "check": "page"
+  },
+  {
+   "quote": "Mean quality ratings are collected from a subset of professional participants who rate batches of anonymized outputs on composition, detail, and style coherence.",
+   "page": 5,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "ai_vs_non_ai_baseline",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In System Benchmarking, Proposed system versus Traditional toolchain on Mean Quality.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3: Quantitative Performance of Generation and Style Transfer columns: Method | Avg. Time per 1024 ×1024 (s) | Style Match (%) | Mean Quality (1–5)",
+   "page": 5,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In System Benchmarking, Proposed system versus Stable Diffusion baseline on Mean Quality.",
+   "check": "near_page"
+  },
+  {
+   "quote": "Table 3: Quantitative Performance of Generation and Style Transfer rows: Traditional toolchain; Stable Diffusion baseline; SDXL-like heavy model; Proposed system (ours)",
+   "page": 5,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C3",
+   "outcome_id": "O1_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In System Benchmarking, Proposed system versus SDXL-like heavy model on Mean Quality.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Figure 4 presents a side-by-side bar chart comparing efficiency gains and satisfaction between professional and general users.",
+   "page": 6,
+   "estimand_id": "E11",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C6",
+   "outcome_id": "O2_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In User Study: Professionals, Proposed System versus Baseline Tools on Time to usable draft.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 4: User study outcomes for professional creators (n = 86) and general users (n = 152).",
+   "page": 6,
+   "estimand_id": "E12",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C6",
+   "outcome_id": "O2_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In User Study: Professionals, Proposed System versus Baseline Tools on Satisfaction.",
+   "check": "page"
+  },
+  {
+   "quote": "For the professional cohort (n = 86), participants completed two sessions.",
+   "page": 5,
+   "estimand_id": "E13",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C6",
+   "outcome_id": "O2_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In User Study: Professionals, Proposed System versus Baseline Tools on Number of iterations.",
+   "check": "page"
+  },
+  {
+   "quote": "In the baseline session, they used their usual tools to produce concept sketches for three briefs (character design, environment, and UI mock-up), each with a 40-minute time limit.",
+   "page": 5,
+   "estimand_id": "E14",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C6",
+   "outcome_id": "O2_4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In User Study: Professionals, Proposed System versus Baseline Tools on Perceived control over style.",
+   "check": "page"
+  },
+  {
+   "quote": "For the general-user cohort (n = 152), tasks were shorter and focused on poster-like compositions and app icons.",
+   "page": 5,
+   "estimand_id": "E15",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C7",
+   "outcome_id": "O2_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In User Study: General Users and Students, AI assistant versus Simple design tool and clipart library on Time to usable draft.",
+   "check": "page"
+  },
+  {
+   "quote": "Each participant first performed two tasks with a simple design tool and clipart library, then two tasks with the AI assistant.",
+   "page": 5,
+   "estimand_id": "E16",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C7",
+   "outcome_id": "O2_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In User Study: General Users and Students, AI assistant versus Simple design tool and clipart library on Satisfaction.",
+   "check": "page"
+  },
+  {
+   "quote": "In both cohorts, we measured: total time to reach a self-declared “usable draft”; number of iterations (images generated or major revisions);",
+   "page": 5,
+   "estimand_id": "E17",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C7",
+   "outcome_id": "O2_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In User Study: General Users and Students, AI assistant versus Simple design tool and clipart library on Number of iterations.",
+   "check": "page"
+  },
+  {
+   "quote": "...and subjective ratings of satisfaction, perceived control over style, and perceived learning (for the teaching case).",
+   "page": 5,
+   "estimand_id": "E18",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C7",
+   "outcome_id": "O2_4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In User Study: General Users and Students, AI assistant versus Simple design tool and clipart library on Perceived control over style.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4 aggregates key outcomes across both cohorts.",
+   "page": 5,
+   "estimand_id": "E19",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C8",
+   "outcome_id": "O2_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In User Study (Pooled), Proposed System versus Baseline Tools on Time to usable draft.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Summary of User Study Outcomes (N = 238)",
+   "page": 6,
+   "estimand_id": "E20",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C8",
+   "outcome_id": "O2_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In User Study (Pooled), Proposed System versus Baseline Tools on Number of iterations.",
+   "check": "page"
+  },
+  {
+   "quote": "Users achieved usable drafts in roughly two-thirds of the time required with their prior tools, while reporting higher satisfaction and perceived control over style.",
+   "page": 6,
+   "estimand_id": "E21",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C8",
+   "outcome_id": "O2_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In User Study (Pooled), Proposed System versus Baseline Tools on Satisfaction.",
+   "check": "page"
+  },
+  {
+   "quote": "Third, users perceive greater control over style and report higher satisfaction, especially when the interface exposes clear, interpretable controls and keeps manual editing in the loop.",
+   "page": 6,
+   "estimand_id": "E22",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C8",
+   "outcome_id": "O2_4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In User Study (Pooled), Proposed System versus Baseline Tools on Perceived control over style.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Summary of User Study Outcomes (N = 238) rows: Time to usable draft (min); Number of iterations; Satisfaction (0–100); Perceived control over style (1–5); Perceived learning (students only)",
+   "page": 6,
+   "estimand_id": "E23",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C8",
+   "outcome_id": "O2_5",
+   "subgroup": "students only",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In User Study (Pooled), Proposed System versus Baseline Tools on Perceived learning, for students only.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "To disentangle the effects of individual components, we conducted an ablation study with three configurations: 1. full system;",
+   "page": 6,
+   "estimand_id": "E24",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C9",
+   "outcome_id": "O5_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Ablation Study, Full system versus System without multi-scale feature fusion on Style match.",
+   "check": "page"
+  },
+  {
+   "quote": "...2. system without multi-scale feature fusion; and 3. system without cross-attention refinement.",
+   "page": 6,
+   "estimand_id": "E25",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C10",
+   "outcome_id": "O5_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Ablation Study, Full system versus System without cross-attention refinement on Style match.",
+   "check": "page"
+  },
+  {
+   "quote": "We measured style match, latency, and satisfaction on a subset of tasks.",
+   "page": 6,
+   "estimand_id": "E26",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C9",
+   "outcome_id": "O5_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Ablation Study, Full system versus System without multi-scale feature fusion on Latency.",
+   "check": "page"
+  },
+  {
+   "quote": "Results are summarized in Figure 5.",
+   "page": 6,
+   "estimand_id": "E27",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C10",
+   "outcome_id": "O5_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Ablation Study, Full system versus System without cross-attention refinement on Latency.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 5: Ablation study of multi-scale fusion and cross-attention refinement.",
+   "page": 6,
+   "estimand_id": "E28",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C9",
+   "outcome_id": "O5_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Ablation Study, Full system versus System without multi-scale feature fusion on Satisfaction.",
+   "check": "page"
+  },
+  {
+   "quote": "The ablation confirms that the architectural refinements contribute meaningfully to both objective and subjective metrics, rather than being cosmetic additions.",
+   "page": 6,
+   "estimand_id": "E29",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C10",
+   "outcome_id": "O5_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Ablation Study, Full system versus System without cross-attention refinement on Satisfaction.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "Perceived learning (students only)",
+   "page": 6,
+   "label": "students only",
+   "task_ids": [
+    "T4"
+   ],
+   "definition": "students only",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}
