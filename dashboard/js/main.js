@@ -72,6 +72,7 @@ async function main() {
     group: `<circle cx="12" cy="8.2" r="2.6"/><path d="M7.2 19c0-2.9 2.1-4.8 4.8-4.8s4.8 1.9 4.8 4.8"/><circle cx="5.3" cy="10" r="1.9"/><path d="M2 17.8c0-2 1.2-3.5 3.1-3.8"/><circle cx="18.7" cy="10" r="1.9"/><path d="M22 17.8c0-2-1.2-3.5-3.1-3.8"/>`,
     chat: `<path d="M5 5.5h14a1 1 0 0 1 1 1v8.5a1 1 0 0 1-1 1h-7l-4 3.5V16H5a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1z"/><path d="M8 9.5h8M8 12.5h5"/>`,
     tool: `<path d="M14.6 6.4a4 4 0 0 0-5.2 5.2L4 17l3 3 5.4-5.4a4 4 0 0 0 5.2-5.2l-2.5 2.5-2.4-.6-.6-2.4z"/>`,
+    none: `<path d="M7 7l10 10M17 7L7 17"/>`,                             // no comparison: a box with a cross
   };
   const icon = (k) => `<span class="cmp-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${ICON[k] || ""}</svg></span>`;
   // the comparison as one labelled row of choices right under the figure's paragraph (the user, 26 Nov 2026, in place of the grey box with
@@ -80,9 +81,9 @@ async function main() {
   const paintSplit = () => {
     const sp = state.split && SPLITS[state.split];
     splitBox.innerHTML = `<span class="ctllab">Compare two groups</span><div class="cmp-opts" role="radiogroup" aria-label="compare two groups">`
-      + `<button type="button" class="cmp-opt none${sp ? "" : " on"}" data-split="" role="radio" aria-checked="${!sp}">no comparison</button>`
+      + `<button type="button" class="cmp-opt none${sp ? "" : " on"}" data-split="" role="radio" aria-checked="${!sp}" aria-label="no comparison" title="no comparison">${icon("none")}</button>`
       + Object.entries(SPLITS).map(([f, x]) => `<button type="button" class="cmp-opt pair${state.split === f ? " on" : ""}" data-split="${esc(f)}" role="radio" aria-checked="${state.split === f}" aria-label="${esc(x.a[0])} against ${esc(x.b[0])}">`
-        + `<span class="cmp-side a">${icon(x.a[2])}<span class="cmp-name">${esc(x.a[0])}</span></span><span class="vs" aria-hidden="true">vs</span><span class="cmp-side b">${icon(x.b[2])}<span class="cmp-name">${esc(x.b[0])}</span></span></button>`).join("")
+        + `<span class="cmp-icons">${icon(x.a[2])}<span class="vs" aria-hidden="true">vs</span>${icon(x.b[2])}</span><span class="cmp-names"><span class="cmp-name">${esc(x.a[0])}</span><span class="cmp-name">${esc(x.b[0])}</span></span></button>`).join("")
       + `</div>`
       + (sp ? `<p class="cmp-key"><i class="sw dark"></i>${esc(sp.a[0])} in the dark shade, <i class="sw light"></i>${esc(sp.b[0])} in the light one; arms in neither group leave the figure.</p>`
         : `<p class="cmp-key muted">Split the figure by who did the work, what the AI did or how the study was run: each count is then drawn for both groups.</p>`);
@@ -92,7 +93,7 @@ async function main() {
   const splitNow = () => {
     const f = state.split, sp = f && SPLITS[f];
     if (!sp) return null;
-    return { field: f, label: sp.label, a: { label: sp.a[0] }, b: { label: sp.b[0] },
+    return { field: f, label: sp.label, a: { label: sp.a[0], icon: ICON[sp.a[2]] }, b: { label: sp.b[0], icon: ICON[sp.b[2]] },
       of: (d) => { const v = FIELDS[f].of(d); return sp.a[1](v) ? "a" : sp.b[1](v) ? "b" : null; } };
   };
   const facet = (root, v, draw) => {

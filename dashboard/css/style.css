@@ -21,6 +21,7 @@
   --green-deep: #9fd0c0;
   --grey: #d6d6d6;
   --grey-deep: #bdbdbd;
+  --grey-dark: #a3a3a3;        /* the first group's "no clear effect" beside the second group's --grey */
   --cream: #f4e5c8;
   --rose: #edbdc9;
   --periwinkle: #c4cae3;
@@ -814,18 +815,21 @@ p.note .seg.try { margin: 4px 4px 0 0; }
 /* the comparison of two groups as pairs of small drawings (a trial, the user, 3 Dec 2026): the two groups side by side, each under its
    drawing; chosen, the first group's tile takes the dark shade of the figure and the second the light one */
 .cmp-opts { align-items: stretch; }
-.cmp-opt.pair { align-items: flex-start; gap: 4px; padding: 8px 8px 6px; border-radius: 10px; }
-.cmp-opt.none { align-items: center; }
-.cmp-side { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 76px; }
+.cmp-opt.pair { flex-direction: column; align-items: center; gap: 5px; padding: 8px 6px 6px; border-radius: 10px; }
+.cmp-opt.none { align-items: flex-start; padding: 8px; border-radius: 10px; }
+.cmp-icons { display: flex; align-items: center; gap: 6px; }
+.cmp-names { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6px; width: 132px; }
 .cmp-ico { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); }
 .cmp-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; color: var(--ink); }
 .cmp-name { font-size: 11.5px; line-height: 1.2; text-align: center; color: var(--text-secondary); text-wrap: balance; }
-.cmp-opt.pair .vs { margin-top: 11px; font-size: 11.5px; }
-.cmp-opt.pair.on .cmp-ico { border-color: var(--stroke); }
-.cmp-opt.pair.on .cmp-side.a .cmp-ico { background: var(--c1d); }
-.cmp-opt.pair.on .cmp-side.b .cmp-ico { background: var(--blue); }
+.cmp-opt.pair .vs { font-size: 11.5px; }
+.cmp-opt.on .cmp-ico { border-color: var(--stroke); }
+.cmp-opt.pair.on .cmp-icons .cmp-ico:first-child { background: var(--c1d); }
+.cmp-opt.pair.on .cmp-icons .cmp-ico:last-child { background: var(--blue); }
 .cmp-opt.pair.on .cmp-name { color: var(--ink); }
-@media (max-width: 640px) { .cmp-side { width: 64px; } .cmp-opt.pair { padding: 7px 5px 5px; } }
+@media (max-width: 640px) { .cmp-names { width: 118px; } }
+/* the group's drawing inside its part of a bar, with a comparison on */
+.fig .seg-icons { fill: none; stroke: var(--ink); color: var(--ink); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 
 /* the studies of a pinned cell of the tasks chart, each a link to its page; the passages fold under them */
 .ml-studies ul { margin: 4px 0 6px; padding-left: 18px; }

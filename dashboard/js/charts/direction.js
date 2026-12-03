@@ -13,7 +13,7 @@ export const countModeNow = () => countMode;
 // the three directions, drawn outward from zero; `one` the colour without a split, `a`/`b` the dark and light shade of the two groups of a split
 export const DIR = {
   improved: { label: "Better (p < 0.05)", short: "better", one: "var(--c1d)", a: "var(--c1d)", b: "var(--blue)" },
-  null: { label: "No clear effect (p ≥ 0.05 / CI spans 0)", study: "No clear or mixed effect", short: "no clear effect", one: "var(--grey)", a: "var(--grey-deep)", b: "var(--null)" },
+  null: { label: "No clear effect (p ≥ 0.05 / CI spans 0)", study: "No clear or mixed effect", short: "no clear effect", one: "var(--grey)", a: "var(--grey-dark)", b: "var(--grey)" },      // two plain greys: the lilac grey of the second group read as the light pink (the user, 3 Dec 2026)
   worse: { label: "Worse (p < 0.05)", short: "worse", one: "var(--c5d)", a: "var(--c5d)", b: "var(--pink)" },
 };
 
@@ -57,6 +57,13 @@ export function drawDiverging(body, sectors, o) {
     .attr("x", (s) => x(s.x0)).attr("width", (s) => Math.max(1, x(s.x1) - x(s.x0))).attr("y", (s) => top + s.i * rowH + 9).attr("height", rowH - 18).attr("rx", 2)
     .attr("fill", (s) => (s.grp ? DIR[s.dir][s.grp] : DIR[s.dir].one));
   if (o.tips && o.describe) o.tips.mark(rects, (s) => o.describe(s));
+  // with a comparison on, each part of a bar carries its group's small drawing, where the part is wide enough (the user, 3 Dec 2026)
+  if (o.split) {
+    const ICO = 14;
+    svg.append("g").attr("class", "seg-icons").selectAll("g").data(segs.filter((s) => s.grp && o.split[s.grp].icon && x(s.x1) - x(s.x0) >= ICO + 6)).join("g")
+      .attr("transform", (s) => `translate(${(x(s.x0) + x(s.x1)) / 2 - ICO / 2},${top + s.i * rowH + 9 + (rowH - 18 - ICO) / 2}) scale(${ICO / 24})`)
+      .html((s) => o.split[s.grp].icon);
+  }
   svg.append("line").attr("class", "zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", top - 4).attr("y2", H - bottom).style("pointer-events", "none");
   svg.append("g").selectAll("text").data(geo.filter((g) => g.w)).join("text").attr("class", "axistitle").attr("text-anchor", "end")
     .attr("x", (g) => x(-g.c / 2 - g.w) - 4).attr("y", (g) => top + g.i * rowH + rowH / 2 + 4).text((g) => g.w);
@@ -165,7 +172,7 @@ export function drawDirection(root, model, opts) {
   drawDiverging(body, secs, {
     title: `${kindLabel} direction by task type`, split, tips, unit,
     label: (k) => taskName(k),
-    sub: (k, rs, w) => { const ns = nStudies(rs), st = w < 190 ? `${ns} st.` : `${ns} stud${ns === 1 ? "y" : "ies"}`; return byStudy && !split ? st : `${st} · ${rs.length} ${byStudy ? "entries" : w < 190 ? "est." : `estimate${rs.length === 1 ? "" : "s"}`}`; },
+    sub: (k, rs, w) => { const ns = nStudies(rs), st = w < 190 ? `${ns} st.` : `${ns} stud${ns === 1 ? "y" : "ies"}`; return byStudy && !split ? st : `${st} · ${rs.length} ${byStudy ? (rs.length === 1 ? "entry" : "entries") : w < 190 ? "est." : `estimate${rs.length === 1 ? "" : "s"}`}`; },
     onLabel: (k) => { if (k === OTHER_TASK) { tasksExpanded = true; again(); } },
     describe: (s) => {
       const papers = [...new Set(s.items.map((d) => d.study))];
