@@ -64,11 +64,17 @@ export function drawMatrix(root, full, opts) {
         tasks_by_ai_role: Object.fromEntries(roles.map((r) => [r, (cells.get(`${t}|${r}`) || { nt: 0 }).nt]).filter(([, n]) => n)), rids: [...new Set(cs.flatMap((c) => [...c.rids]))] }; }),
       by_ai_role: roles.map((r) => ({ ai_role: r, label: labelOf(tables.arms, "ai_role", r), tasks: roleTotal(r), studies: m.studiesOfRole(r) })),
     } });
-  } else {
-    // under a filter or a year the paragraph says what is shown; it is not registered as the figure's statement of record
+  }
+  // the line under the heading says what is shown (it is not the figure's statement of record). The chart holds a task only when
+  // a study reports a main estimate for it on its whole sample, so it shows fewer studies and tasks than the page's first line
+  // counts: the line says how many are not here and why (the user's question, 3 Dec 2026)
+  {
+    const everyRow = model.rows.filter((d) => d.role !== "reference");
+    const outS = new Set(everyRow.map((d) => d.study)).size - m.studies, outT = new Set(everyRow.map((d) => `${d.rec.id}|${d.task}`)).size - m.taskCount;
     const p = document.createElement("p"); p.className = "findings";
     p.innerHTML = `Shown: <b>${m.studies} ${m.studies === 1 ? "study" : "studies"}</b> with main estimates for ${m.taskCount} ${m.taskCount === 1 ? "task" : "tasks"}`
-      + (matrixYear != null ? `, published in ${matrixYear}` : "") + (filtered ? `, under the filter chosen above` : "") + ".";
+      + (matrixYear != null ? `, published in ${matrixYear}` : "") + (filtered ? `, under the filter chosen above` : "") + "."
+      + (outS > 0 || outT > 0 ? ` Not in this chart: ${[outS > 0 ? `${outS} ${outS === 1 ? "study" : "studies"}` : "", outT > 0 ? `${outT} ${outT === 1 ? "task" : "tasks"}` : ""].filter(Boolean).join(" and ")} with no main estimate on the whole sample (the estimates are for subgroups, or are not the paper's main specification).` : "");
     (root.querySelector("h3") || root.firstChild).after(p);
   }
 
