@@ -53,9 +53,25 @@ function howto(d) {
 }
 export function tidyAbout(scope = document) {
   scope.querySelectorAll("details.about").forEach((d) => { const c = d.parentElement; if (c && c.lastElementChild !== d) c.appendChild(d); });
+  // the list of studies a figure does not show stands right above the card's "How to read this figure"
+  scope.querySelectorAll("details.notshown").forEach((d) => { const c = d.parentElement, a = c && c.querySelector(":scope > details.about"); if (a && a.previousElementSibling !== d) a.before(d); });
   // a section's explanation (<template class="howto" data-card="…">) opens the fold of the figure it names, where the section's
   // lead used to stand under the heading; the section overview took that place (the user, 26 Nov 2026). Put back after a redraw.
   scope.querySelectorAll("details.about").forEach(howto);
+}
+
+// The studies a figure does not show, each under the reason, folded below the figure like its explanation (the user, 3 Dec 2026).
+// groups: [{ reason, studies: [name | { name, rid }] }]; a study with an id links to its page. An empty group is left out.
+export function notShown(root, groups, total) {
+  const old = root.querySelector(":scope > details.notshown"); if (old) old.remove();
+  const gs = groups.map((g) => ({ ...g, studies: [...new Map((g.studies || []).map((x) => (typeof x === "string" ? { name: x } : x)).filter((x) => x.name).map((x) => [x.name, x])).values()].sort((a, b) => a.name.localeCompare(b.name)) })).filter((g) => g.studies.length);
+  if (!gs.length) return null;
+  const n = new Set(gs.flatMap((g) => g.studies.map((x) => x.name))).size;
+  const d = document.createElement("details"); d.className = "notshown";
+  d.innerHTML = `<summary>Studies not in this figure, and why (${n}${total ? ` of ${total}` : ""})</summary>`
+    + gs.map((g) => `<p><b>${esc(g.reason)}</b> (${g.studies.length}): ${g.studies.map((x) => (x.rid ? `<a href="papers/${esc(x.rid)}.html">${esc(x.name)}</a>` : esc(x.name))).join("; ")}.</p>`).join("");
+  root.appendChild(d);
+  return d;
 }
 
 // what a figure shows, in one paragraph under its title, computed from the rows it draws, so it follows the filters

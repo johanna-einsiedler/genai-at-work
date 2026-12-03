@@ -1,7 +1,7 @@
 // corpus.js — the section "The corpus": the tasks by the role the AI played (a matrix of circles) and the studies by who did the
 // work, by their expertise and by research design (bars; a click on a bar filters the section). The numbers are computed in
 // ../calc/corpus.js.
-import { acronyms, svgIn, widthOf, block, legend, describeCount, summarizeList, findings, andList, lc, ridOf } from "./shared.js";
+import { acronyms, svgIn, widthOf, block, legend, describeCount, summarizeList, findings, andList, lc, ridOf, notShown } from "./shared.js";
 import { valueOf, taskRoleCells, mergeTasks, studiesBy, OTHER_BAR } from "../calc/corpus.js";
 import { tailRank } from "../calc/common.js";
 
@@ -188,6 +188,20 @@ export function drawMatrix(root, full, opts) {
   legend(body, [{ label: "tasks with a main estimate (area)", colour: "color-mix(in srgb, var(--c4d) 30%, white)", round: true },
     { label: "of them in peer-reviewed studies", colour: "var(--c4)", round: true }]);
   years();
+  // the studies of the view that the chart does not show, by reason (the user, 3 Dec 2026)
+  {
+    const rid = ridOf(model), inChart = new Set(vals.flatMap((c) => [...c.papers])), by = d3.group(model.rows.filter((d) => d.role !== "reference" && !inChart.has(d.study)), (d) => d.study);
+    const g = { none: [], sub: [], arm: [] };
+    for (const [st, rs] of by) {
+      const mains = rs.filter((d) => d.role === "main"), it = { name: st, rid: rid(rs[0]) };
+      (!mains.length ? g.none : mains.every((d) => d.subgroupRow) ? g.sub : g.arm).push(it);
+    }
+    notShown(root, [
+      { reason: "Every main estimate is for a part of the sample (a subgroup), none for the whole", studies: g.sub },
+      { reason: "No estimate is marked as the paper's main specification", studies: g.none },
+      { reason: "The main estimates name no AI arm, so they have no AI role", studies: g.arm },
+    ], new Set(model.rows.filter((d) => d.role !== "reference").map((d) => d.study)).size);
+  }
 }
 
 // the timeline under the chart (the user, 3 Dec 2026): one bar a year of publication with its number of studies, and under the

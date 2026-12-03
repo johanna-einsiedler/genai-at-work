@@ -1,9 +1,9 @@
 // direction.js — the figure "Number of studies (or estimates) finding a positive or negative effect": one diverging bar per task
 // type for one kind of outcome, significantly worse to the left of zero, significantly better to the right, no clear effect
 // across it. The numbers are computed in ../calc/direction.js; this file draws them and writes the paragraph.
-import { svgIn, widthOf, block, legend, countLine, pctText, describeCount, summarizeList, esc, findings, lc, ridOf, estId, round1, unitLabels } from "./shared.js";
-import { directionFigure, groupSummary } from "../calc/direction.js";
-import { directionOf, nStudies, tailRank as tail } from "../calc/common.js";
+import { svgIn, widthOf, block, legend, countLine, pctText, describeCount, summarizeList, esc, findings, lc, ridOf, estId, round1, unitLabels, notShown } from "./shared.js";
+import { directionFigure, groupSummary, directionRows } from "../calc/direction.js";
+import { directionOf, nStudies, kindOf, isTested, tailRank as tail } from "../calc/common.js";
 
 const d3 = window.d3;
 let tasksExpanded = false;
@@ -206,4 +206,27 @@ export function drawDirection(root, model, opts) {
     + rows.map((d) => `<tr><td>${esc(d.study)}</td><td>${esc(d.taskName)}</td><td>${esc(labelOf(tables.entries, "task_label", d.taskLabel || "other"))}</td><td>${esc(d.measure)}${d.horizon ? ` · ${esc(d.horizon)}` : ""}</td><td>${esc(LABEL[directionOf(d)] || "")}</td>${split ? `<td>${esc(split[split.of(d)] ? split[split.of(d)].label : "")}</td>` : ""}<td class="n">${esc(d.effReported || "")}</td><td class="n">${esc(d.p || "")}</td></tr>`).join("")
     + "</tbody></table></div>";
   body.appendChild(det);
+
+  // the studies this figure does not show, each under the first reason that applies (the user, 3 Dec 2026). `opts.full` is the
+  // whole release: the figure itself gets only the comparisons of an AI arm with a no-AI reference on outcomes with a better side
+  {
+    const full = opts.full || model, rid = ridOf(full), page = new Map();
+    for (const d of full.rows) if (d.role !== "reference" && !page.has(d.study)) page.set(d.study, rid(d));
+    const names = (rs) => new Set(rs.map((d) => d.study)), item = (st) => ({ name: st, rid: page.get(st) });
+    const every = names(full.rows.filter((d) => d.role !== "reference")), shown = names(tested.flatMap((u) => u._items || [u]));
+    const ofKind = (m) => m.rows.filter((d) => d.role !== "reference" && kindOf(d) === kind);
+    const headline = directionRows(model, [kind], state.mode);              // the headline estimates with an effect to sign, before a split
+    const left = [...every].filter((st) => !shown.has(st)), taken = new Set();
+    const take = (set) => { const out = left.filter((st) => !taken.has(st) && set.has(st)); out.forEach((st) => taken.add(st)); return out.map(item); };
+    const what = isTime ? "time saved" : kindLabel.toLowerCase();
+    const groups = [
+      { reason: "Give the effect as a number, with no test: no p-value, standard error or interval in the record", studies: take(names(headline.filter((d) => !isTested(d) && (!split || split.of(d))))) },
+      ...(split ? [{ reason: `In neither group of the comparison (${split.a.label}, ${split.b.label})`, studies: take(names(headline)) }] : []),
+      { reason: `Report ${what} only for a part of the sample or in a supporting analysis, so no headline estimate`, studies: take(names(ofKind(model).filter((d) => directionOf(d) != null))) },
+      { reason: `Report ${what} without an effect that can be signed for an AI arm against its reference`, studies: take(names(ofKind(model))) },
+      { reason: `Report ${what} only in comparisons that are not AI against no AI (one AI against another, more against less use), or only on a measure with no better side`, studies: take(names(ofKind(full))) },
+      { reason: `Do not report ${what}`, studies: take(every) },
+    ];
+    notShown(root, groups, every.size);
+  }
 }
