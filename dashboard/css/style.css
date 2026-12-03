@@ -951,3 +951,30 @@ details.notshown p b { color: var(--ink); font-weight: 600; }
 .pf-title { color: var(--ink); }
 .pf-banner { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 0; }
 .pf-banner[hidden] { display: none; }
+/* "Find studies" filters (js/paper-filter.js) */
+.pf-group { margin: 0 0 14px; }
+.pf-label { font: 600 13px var(--sans); color: var(--ink); margin: 0 0 6px; }
+.pf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 4px 24px; }
+.pf-boxes { display: flex; flex-direction: column; gap: 2px; }
+.pf-opt { display: flex; gap: 6px; align-items: baseline; font-size: 13.5px; line-height: 1.35; cursor: pointer; color: var(--ink); }
+.pf-opt input { flex: none; }
+.pf-opt.pf-zero { color: var(--muted); }
+.pf-n { font-size: 12px; color: var(--muted); }
+.seg .pf-n { margin-left: 2px; }
+.pf-dd { position: relative; }
+.pf-dd > summary { list-style: none; cursor: pointer; font: 13.5px var(--sans); padding: 5px 30px 5px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); position: relative; }
+.pf-dd > summary::-webkit-details-marker { display: none; }
+.pf-dd > summary::after { content: "▾"; position: absolute; right: 11px; color: var(--muted); }
+.pf-dd[open] > summary { border-color: var(--stroke); }
+.pf-dd-body { position: absolute; z-index: 20; left: 0; right: 0; margin-top: 4px; max-height: 280px; overflow-y: auto; background: var(--paper); border: 1px solid var(--stroke); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 3px; }
+.pf-result { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 4px; }
+.pf-result .controls { margin: 0; }
+.pf-count { font-size: 14px; color: var(--ink); }
+.pf-matches { margin-top: 12px; }
+.pf-matches > summary { cursor: pointer; font-size: 14px; color: var(--ink); margin-bottom: 8px; }
+.pf-matches .pf-search { margin: 0 0 8px; }
+/* the labour-market studies' cards on the Database page (js/papers-t3.js) */
+.t3-db-findings { margin-top: 8px; font-size: 13px; }
+.t3-db-findings > summary { cursor: pointer; color: var(--muted); }
+.t3-db-findings ul { margin: 6px 0 0; padding-left: 18px; }
+.t3-db-findings li { margin: 0 0 4px; line-height: 1.4; }

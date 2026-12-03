@@ -41,21 +41,8 @@ export async function loadAll(opts = {}) {
   const droppedTitles = new Set(Object.values(dropped).map((x) => x.title).filter(Boolean));
   if (droppedTitles.size) for (const t of Object.values(tables)) if (t && t.rows) t.rows = t.rows.filter((r) => !droppedTitles.has(r.get("_title")));
   if (studies) studies.same_trial = (exclusions && exclusions.same_trial) || {};
-  // the reader's choice of papers (opts.papers: a Set of study ids, js/paper-filter.js): the papers on offer are listed first,
-  // then every table keeps only the chosen ones, as with the exclusions, so that every figure is drawn from the same subset
-  const titleOf = (rid) => (studies && studies.studies && studies.studies[rid] ? studies.studies[rid].title || "" : "");
-  const onOffer = new Set(((tables.entries && tables.entries.rows) || []).map((r) => r.get("_title")).filter(Boolean));
-  const ridByTitle = new Map(Object.keys((studies && studies.studies) || {}).map((k) => [titleOf(k), k]));
-  const allPapers = [...onOffer].filter((t) => ridByTitle.has(t)).map((t) => {
-    const s = studies.studies[ridByTitle.get(t)], au = s.authors || [];
-    const who = au.length ? `${String(au[0]).split(",")[0].trim()}${au.length > 1 ? " et al." : ""}` : "";
-    return { id: ridByTitle.get(t), title: t, meta: [who, s.date ? String(s.date).slice(0, 4) : ""].filter(Boolean).join(", ") };
-  });
-  const chosen = opts.papers ? new Set([...opts.papers].map(titleOf).filter(Boolean)) : null;
-  if (chosen && chosen.size) for (const t of Object.values(tables)) if (t && t.rows) t.rows = t.rows.filter((r) => chosen.has(r.get("_title")));
   const model = buildModel(release, tables, studies, { estimates });
   model.dropped = dropped;
-  model.chosen = chosen && chosen.size ? new Set(opts.papers) : null;    // study ids of the reader's choice, or null
   applyTaskTypes(model, tables, taskTypes);
   // the entries that are no work task (surveys and tests, the AI's own output, programme or market results, steps of another
   // entry, pooled analyses) leave every figure and count (the user, 27 Nov 2026); they stay in the records and on the study pages
@@ -105,7 +92,20 @@ export async function loadAll(opts = {}) {
     const lab = sc && sc.labels && sc.labels[column] && sc.labels[column].options && sc.labels[column].options[code(value)];
     return pretty(lab || String(code(value)));
   };
-  return { cfg, release, meta, tables, studies, subgroups, model, labelOf, pretty, taskTypes, complexity, exclusions, allPapers };
+  // the reader's choice of papers (opts.papers: a Set of study ids, js/paper-filter.js), applied once the model is complete: `full`
+  // keeps every paper (the "Find studies" filters are built on it), the model keeps only the chosen ones, so every figure, count
+  // and table of the page is drawn from the same subset
+  const full = { rows: model.rows, papers: model.papers, leftOut: model.leftOut };
+  model.chosen = null;
+  const pick = opts.papers ? new Set(model.papers.filter((p) => p.rid && opts.papers.has(p.rid)).map((p) => p.title)) : null;
+  if (pick && pick.size) {
+    model.chosen = new Set(opts.papers);
+    model.rows = model.rows.filter((d) => pick.has(d.title));
+    model.papers = model.papers.filter((p) => pick.has(p.title));
+    const outE = outEntries.filter((e) => pick.has(e.get("_title")));
+    model.leftOut = { entries: outE.length, estimates: outRows.filter((d) => d.role !== "reference" && pick.has(d.title)).length, papers: new Set(outE.map((e) => e.get("_title"))).size };
+  }
+  return { cfg, release, meta, tables, studies, subgroups, model, full, labelOf, pretty, taskTypes, complexity, exclusions };
 }
 
 export function statusLine(ctx) {

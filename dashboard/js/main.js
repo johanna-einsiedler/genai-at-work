@@ -199,8 +199,9 @@ async function main() {
   if (model.chosen) { const m = $("#fx-meta"); if (m) m.innerHTML = `<p class="muted small">The pooled estimates are computed on all papers of the release and cannot be redrawn for a choice of papers; they are not shown while one is on.</p>`; }
   else drawPooled($("#fx-meta"), ctx).then(overview, () => {});
   if (PF) {
-    PF.banner($("#pf-banner"), model.papers.length, ctx.allPapers.length, "choose-papers");
-    PF.mount($("#pf-chooser"), ctx.allPapers, { note: "The pooled estimates and the short overviews at the top of each section are computed on the whole release and are left out while a choice is on." });
+    const fs = findStudies(ctx, classLabel);
+    PF.banner($("#pf-banner"), model.papers.length, fs.papers.length, "choose-papers");
+    PF.mount($("#pf-chooser"), fs.papers, fs.facets, { note: "The pooled estimates and the short overviews at the top of each section are computed on the whole release and are left out while a choice is on." });
   }
   // task complexity: its own figures, every task of the complexity run, no page setting applies (the user, 27 Nov 2026)
   drawComplexity({ defs: $("#cx-defs"), dist: $("#cx-dist"), quad: $("#cx-quad"), rank: $("#cx-rank") },
@@ -210,6 +211,63 @@ async function main() {
   $("#foot").innerHTML = `Built on release v${rel.number} of “${esc(ds.title || ctx.cfg.release)}” (sha256 ${esc((rel.content_sha || "").slice(0, 12))}) with D3 and the Metalens dev kit.`;
   window.__model = model;
   traceHint($("main")); tapNearest($("main")); sectionRail($("main"));
+}
+
+// "Find studies" (js/paper-filter.js): tags, tick boxes and drop-downs over every paper of the release (ctx.full, not the chosen
+// subset), each paper with the values of its estimates: the tasks, the AI's role, who did the work, their expertise, the outcomes
+function findStudies(ctx, classLabel) {
+  const { full, tables, labelOf } = ctx;
+  const fv = (x) => (x && typeof x === "object" && "value" in x ? x.value : x);
+  const byTitle = new Map();
+  for (const d of full.rows) { if (d.role === "reference") continue; if (!byTitle.has(d.title)) byTitle.set(d.title, []); byTitle.get(d.title).push(d); }
+  const vals = (rows, f) => [...new Set(rows.map((d) => FIELDS[f].of(d)).filter((v) => v !== "" && v != null))];
+  const TYPE = { single_task: "Single task", bundle: "Bundle of tasks", general_work: "General work" };
+  const papers = full.papers.filter((p) => p.rid).map((p) => {
+    const rows = byTitle.get(p.title) || [], f = p.fields || {}, au = p.authors || [];
+    const who = au.length ? `${String(au[0]).split(",")[0].trim()}${au.length > 1 ? " et al." : ""}` : "";
+    const year = String(p.date || p.year || "").slice(0, 4);
+    return {
+      id: p.rid, title: p.title, meta: [who, year].filter(Boolean).join(", "),
+      values: {
+        agentic: [rows.some((d) => FIELDS.is_agentic.of(d) === "agentic")],
+        experts: [rows.some((d) => FIELDS.sample_expertise.of(d) === "expert")],
+        professionals: [rows.some((d) => /^professionals/.test(FIELDS.sample_population_type.of(d) || ""))],
+        field: [fv(f.research_design) === "field_rct" || fv(f.research_design) === "natural_experiment"],
+        prereg: [fv(f.preregistered) === "yes"],
+        peer: [fv(f.peer_reviewed) === "yes"],
+        task: vals(rows, "task_label"),
+        task_type: [...new Set(rows.map((d) => d.entryType).filter((v) => TYPE[v]))],
+        ai_role: vals(rows, "ai_role"),
+        who: vals(rows, "sample_population_type"),
+        expertise: vals(rows, "sample_expertise"),
+        outcome: [...new Set(rows.map((d) => d.findingType).filter(Boolean))],
+        design: [fv(f.research_design)].filter(Boolean),
+        year: year ? [year] : [],
+      },
+    };
+  });
+  const list = (key, label, name) => {
+    const codes = [...new Set(papers.flatMap((p) => p.values[key]))];
+    return { key, label, kind: "list", options: codes.map((v) => ({ value: String(v), label: String(name(v) || v) })).sort((a, b) => a.label.localeCompare(b.label)) };
+  };
+  const nm = (f) => (v) => FIELDS[f].name(v, tables, labelOf);
+  const facets = [
+    { key: "agentic", label: "Agentic AI", kind: "tag", help: "At least one AI arm is an agent that acts on its own over several steps" },
+    { key: "experts", label: "Experts in the sample", kind: "tag", help: "At least one arm is made of experts" },
+    { key: "professionals", label: "Professionals at work", kind: "tag", help: "At least one arm is made of professionals" },
+    { key: "field", label: "Field setting", kind: "tag", help: "A field experiment or a natural experiment" },
+    { key: "prereg", label: "Preregistered", kind: "tag" },
+    { key: "peer", label: "Peer reviewed", kind: "tag" },
+    list("task", "Task", nm("task_label")),
+    list("task_type", "Task type", (v) => TYPE[v]),
+    list("ai_role", "AI role", nm("ai_role")),
+    list("who", "Who did the task", nm("sample_population_type")),
+    list("expertise", "Expertise", nm("sample_expertise")),
+    list("outcome", "Outcome", classLabel),
+    list("design", "Research design", nm("research_design")),
+    list("year", "Year", (v) => v),
+  ];
+  return { papers, facets };
 }
 
 main().catch((e) => { console.error(e); $("#status").innerHTML = `<span class="err">Could not load the release: ${esc(e.message)}. The page needs an http server (python3 -m http.server) and data/config.json.</span>`; });

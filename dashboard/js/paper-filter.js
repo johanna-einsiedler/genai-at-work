@@ -1,9 +1,11 @@
-// paper-filter.js — "Choose papers": the reader ticks the papers they want and every section of the page then uses only
-// those (the user, 3 Dec 2026). The choice lives in the page address (?papers=<id>,<id>…), so a filtered view can be shared
-// and every figure is drawn from the same subset: each page applies it when it loads its data, before anything is drawn.
+// paper-filter.js — "Find studies": the reader picks tags, ticks boxes and chooses from drop-downs, sees the studies that match,
+// and can then show only those on the page (the user, 3 Dec 2026). Within one filter the choices are alternatives (any of them);
+// across filters every one must hold. A filter with more than ten options is a drop-down, a shorter one a row of tick boxes.
+// The resulting papers live in the page address (?papers=<id>,…, plus ?pf=<the filters> to restore the form), so a filtered view
+// can be shared; each page applies the choice when it loads its data, before anything is drawn.
 // A plain script (window.PaperFilter), used by analysis.html (T1) and labor_market.html (T3).
 (() => {
-  const PARAM = "papers";
+  const PARAM = "papers", FORM = "pf", MAX_BOXES = 10;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   // the ids in the address, or null when no choice is made
@@ -13,62 +15,149 @@
     const ids = v.split(",").map((s) => s.trim()).filter((s) => /^[\w.-]+$/.test(s));
     return ids.length ? new Set(ids) : null;
   }
-
-  function go(ids) {
+  // the filters in the address: "key:v1|v2;key2:v3" → { key: Set }
+  function formState() {
+    const v = new URLSearchParams(location.search).get(FORM), out = {};
+    if (!v) return out;
+    for (const part of v.split(";")) {
+      const i = part.indexOf(":");
+      if (i > 0) out[part.slice(0, i)] = new Set(part.slice(i + 1).split("|").filter(Boolean));
+    }
+    return out;
+  }
+  function go(ids, form) {
     const u = new URL(location.href);
-    if (ids && ids.length) u.searchParams.set(PARAM, ids.join(","));
-    else u.searchParams.delete(PARAM);
+    u.searchParams.delete(PARAM); u.searchParams.delete(FORM);
+    if (ids && ids.length) {
+      u.searchParams.set(PARAM, ids.join(","));
+      const f = Object.entries(form || {}).filter(([, s]) => s.size).map(([k, s]) => `${k}:${[...s].join("|")}`).join(";");
+      if (f) u.searchParams.set(FORM, f);
+    }
     u.hash = "";
     location.href = u.toString();
   }
 
-  // the line at the top of the page while a choice is on: how many papers, and a way back to all of them
+  // the line at the top of the page while a choice is on
   function banner(el, nShown, nAll, anchor) {
     if (!el) return;
-    const sel = selected();
-    if (!sel) { el.hidden = true; el.innerHTML = ""; return; }
+    if (!selected()) { el.hidden = true; el.innerHTML = ""; return; }
     el.hidden = false;
-    el.innerHTML = `<span class="muted small">Showing only the ${nShown} of ${nAll} papers you chose; every section uses them.</span> `
-      + `<a class="chip" href="#${esc(anchor)}">change the choice</a> <button type="button" class="chip clear">show all papers</button>`;
+    el.innerHTML = `<span class="muted small">Showing only the ${nShown} of ${nAll} studies you chose; every section uses them.</span> `
+      + `<a class="chip" href="#${esc(anchor)}">change the choice</a> <button type="button" class="chip clear">show all studies</button>`;
     el.querySelector("button.clear").addEventListener("click", () => go(null));
   }
 
-  // the chooser: papers = [{ id, title, meta }] (all papers of the page, not only the chosen ones)
-  function mount(el, papers, opts = {}) {
+  // papers: [{ id, title, meta, values: { facetKey: [codes] } }]
+  // facets: [{ key, label, kind: "tag" | "list", options: [{ value, label }] (lists; omitted = taken from the papers), help? }]
+  //   a "tag" facet is one switch (a paper has it when values[key] includes true); a "list" facet is tick boxes or a drop-down
+  function mount(el, papers, facets, opts = {}) {
     if (!el) return;
-    const sel = selected();
-    const ticked = new Set(sel ? papers.filter((p) => sel.has(p.id)).map((p) => p.id) : []);
-    // the chosen papers first (sorted once, so a row does not jump while the reader ticks), then the rest by title
-    const sorted = [...papers].sort((a, b) => (ticked.has(b.id) - ticked.has(a.id)) || a.title.localeCompare(b.title));
-    el.innerHTML = `
-      <div class="pf-bar">
-        <input type="search" class="pf-search" placeholder="Search titles and authors…" aria-label="search papers">
-        <span class="muted small pf-count"></span>
-      </div>
-      <div class="controls">
-        <button type="button" class="seg" data-act="all">Tick all shown</button>
-        <button type="button" class="seg" data-act="none">Untick all</button>
-        <button type="button" class="seg on" data-act="apply">Show only the ticked papers</button>
-        ${sel ? `<button type="button" class="seg" data-act="reset">Show all papers</button>` : ""}
-      </div>
-      <ul class="pf-list"></ul>`;
-    const list = el.querySelector(".pf-list"), search = el.querySelector(".pf-search"), count = el.querySelector(".pf-count");
-    const match = (p, q) => !q || (p.title + " " + (p.meta || "")).toLowerCase().includes(q);
-    const shown = () => sorted.filter((p) => match(p, search.value.trim().toLowerCase()));
-    const paintCount = () => { count.textContent = `${ticked.size} of ${papers.length} ticked`; };
-    const paint = () => {
-      list.innerHTML = shown().map((p) => `<li><label><input type="checkbox" value="${esc(p.id)}"${ticked.has(p.id) ? " checked" : ""}>`
-        + `<span><span class="pf-title">${esc(p.title)}</span>${p.meta ? ` <span class="muted small">${esc(p.meta)}</span>` : ""}</span></label></li>`).join("")
-        || `<li class="muted small">No paper matches.</li>`;
-      paintCount();
+    const chosen = selected(), form = formState();
+    const state = {};                                   // facet key → Set of chosen codes ("1" for a tag)
+    for (const f of facets) state[f.key] = new Set(form[f.key] || []);
+    const unticked = new Set();                         // papers the reader unticked by hand in the list of matches
+
+    const vals = (p, f) => (p.values && p.values[f.key]) || [];
+    const passes = (p, except) => facets.every((f) => {
+      if (f.key === except) return true;
+      const s = state[f.key];
+      if (!s.size) return true;
+      if (f.kind === "tag") return vals(p, f).includes(true);
+      return vals(p, f).some((v) => s.has(String(v)));
+    });
+    const optionsOf = (f) => {
+      if (f.options) return f.options;
+      const seen = new Map();
+      papers.forEach((p) => vals(p, f).forEach((v) => { if (v !== "" && v != null && !seen.has(String(v))) seen.set(String(v), String(v)); }));
+      return [...seen.keys()].sort().map((v) => ({ value: v, label: v }));
     };
-    list.addEventListener("change", (e) => { const c = e.target; if (c.type !== "checkbox") return; if (c.checked) ticked.add(c.value); else ticked.delete(c.value); paintCount(); });
+    // counts beside each option: the studies that would match if it were ticked, under the other filters
+    const countFor = (f, v) => papers.filter((p) => passes(p, f.key) && (f.kind === "tag" ? vals(p, f).includes(true) : vals(p, f).some((x) => String(x) === v))).length;
+
+    // a page opened with a choice: the matching papers the address leaves out count as unticked by hand
+    if (chosen) papers.forEach((p) => { if (!chosen.has(p.id) && passes(p)) unticked.add(p.id); });
+
+    const tags = facets.filter((f) => f.kind === "tag"), lists = facets.filter((f) => f.kind !== "tag");
+    el.innerHTML = `
+      ${tags.length ? `<div class="pf-group"><div class="pf-label">Tags</div><div class="controls pf-tags">${tags.map((f) =>
+        `<button type="button" class="seg" data-tag="${esc(f.key)}"${f.help ? ` title="${esc(f.help)}"` : ""}>${esc(f.label)} <span class="pf-n"></span></button>`).join("")}</div></div>` : ""}
+      <div class="pf-grid">${lists.map((f) => {
+        const opts = optionsOf(f);
+        if (opts.length > MAX_BOXES) {
+          return `<div class="pf-group" data-facet="${esc(f.key)}"><div class="pf-label">${esc(f.label)}</div>
+            <details class="pf-dd"><summary><span class="pf-sum">Any</span></summary><div class="pf-dd-body">
+              ${opts.map((o) => `<label class="pf-opt"><input type="checkbox" value="${esc(o.value)}"> <span>${esc(o.label)}</span> <span class="pf-n"></span></label>`).join("")}
+            </div></details></div>`;
+        }
+        return `<div class="pf-group" data-facet="${esc(f.key)}"><div class="pf-label">${esc(f.label)}</div><div class="pf-boxes">
+          ${opts.map((o) => `<label class="pf-opt"><input type="checkbox" value="${esc(o.value)}"> <span>${esc(o.label)}</span> <span class="pf-n"></span></label>`).join("")}
+        </div></div>`;
+      }).join("")}</div>
+      <div class="pf-result">
+        <span class="pf-count"></span>
+        <div class="controls">
+          <button type="button" class="seg on" data-act="apply">Show only these studies on the page</button>
+          <button type="button" class="seg" data-act="clear">Clear the filters</button>
+          ${chosen ? `<button type="button" class="seg" data-act="reset">Show all studies</button>` : ""}
+        </div>
+      </div>
+      <details class="pf-matches"><summary>The matching studies <span class="muted small">(untick any you want to leave out)</span></summary>
+        <input type="search" class="pf-search" placeholder="Search titles and authors…" aria-label="search the matching studies">
+        <ul class="pf-list"></ul>
+      </details>`;
+
+    const list = el.querySelector(".pf-list"), search = el.querySelector(".pf-search"), count = el.querySelector(".pf-count");
+    const matching = () => papers.filter((p) => passes(p)).sort((a, b) => a.title.localeCompare(b.title));
+    const kept = () => matching().filter((p) => !unticked.has(p.id));
+
+    function paint() {
+      // tags
+      el.querySelectorAll("button[data-tag]").forEach((b) => {
+        const f = facets.find((x) => x.key === b.dataset.tag);
+        b.classList.toggle("on", state[f.key].size > 0);
+        b.querySelector(".pf-n").textContent = countFor(f, "1");
+      });
+      // tick boxes and drop-downs
+      el.querySelectorAll(".pf-group[data-facet]").forEach((g) => {
+        const f = facets.find((x) => x.key === g.dataset.facet), s = state[f.key];
+        g.querySelectorAll("input[type=checkbox]").forEach((c) => {
+          c.checked = s.has(c.value);
+          const n = countFor(f, c.value);
+          c.closest(".pf-opt").querySelector(".pf-n").textContent = n;
+          c.closest(".pf-opt").classList.toggle("pf-zero", n === 0 && !c.checked);
+        });
+        const sum = g.querySelector(".pf-sum");
+        if (sum) {
+          const names = optionsOf(f).filter((o) => s.has(o.value)).map((o) => o.label);
+          sum.textContent = !names.length ? "Any" : names.length <= 2 ? names.join(", ") : `${names.length} chosen`;
+        }
+      });
+      const m = matching(), k = m.filter((p) => !unticked.has(p.id));
+      count.innerHTML = `<b>${k.length}</b> of ${papers.length} studies match` + (m.length !== k.length ? ` <span class="muted small">(${m.length - k.length} unticked by hand)</span>` : "");
+      const q = search.value.trim().toLowerCase();
+      const shown = m.filter((p) => !q || (p.title + " " + (p.meta || "")).toLowerCase().includes(q));
+      list.innerHTML = shown.map((p) => `<li><label><input type="checkbox" value="${esc(p.id)}"${unticked.has(p.id) ? "" : " checked"}>`
+        + `<span><span class="pf-title">${esc(p.title)}</span>${p.meta ? ` <span class="muted small">${esc(p.meta)}</span>` : ""}</span></label></li>`).join("")
+        || `<li class="muted small">No study matches.</li>`;
+    }
+
+    el.querySelectorAll("button[data-tag]").forEach((b) => b.addEventListener("click", () => {
+      const s = state[b.dataset.tag]; if (s.size) s.clear(); else s.add("1"); paint();
+    }));
+    el.querySelectorAll(".pf-group[data-facet] input[type=checkbox]").forEach((c) => c.addEventListener("change", () => {
+      const s = state[c.closest(".pf-group").dataset.facet]; if (c.checked) s.add(c.value); else s.delete(c.value); paint();
+    }));
+    list.addEventListener("change", (e) => { const c = e.target; if (c.type !== "checkbox") return; if (c.checked) unticked.delete(c.value); else unticked.add(c.value); paint(); });
     search.addEventListener("input", paint);
-    el.querySelector(".controls").addEventListener("click", (e) => {
+    // a drop-down closes when the reader clicks elsewhere
+    document.addEventListener("click", (e) => el.querySelectorAll("details.pf-dd[open]").forEach((d) => { if (!d.contains(e.target)) d.open = false; }));
+    el.querySelector(".pf-result").addEventListener("click", (e) => {
       const act = e.target.dataset && e.target.dataset.act;
-      if (act === "all") { shown().forEach((p) => ticked.add(p.id)); paint(); }
-      else if (act === "none") { ticked.clear(); paint(); }
-      else if (act === "apply") { if (!ticked.size) { count.textContent = "Tick at least one paper first."; return; } go(ticked.size === papers.length ? null : [...ticked]); }
+      if (act === "apply") {
+        const k = kept();
+        if (!k.length) { count.innerHTML = `<b>No study matches</b>; loosen a filter first.`; return; }
+        go(k.length === papers.length ? null : k.map((p) => p.id), state);
+      } else if (act === "clear") { Object.values(state).forEach((s) => s.clear()); unticked.clear(); paint(); }
       else if (act === "reset") go(null);
     });
     paint();
