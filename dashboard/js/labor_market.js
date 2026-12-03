@@ -721,7 +721,8 @@
         const hasLoss = dirs.has("contraction_or_loss");
         const hasGain = dirs.has("expansion_or_gain");
         const hasNull = dirs.has("no_clear_change");
-        if (hasLoss && hasGain) c.other++;
+        const nDistinct = (hasLoss ? 1 : 0) + (hasGain ? 1 : 0) + (hasNull ? 1 : 0);
+        if (nDistinct > 1) c.other++;          // mixed (e.g. loss + null, or loss + gain) — never erase null!
         else if (hasLoss) c.loss++;
         else if (hasGain) c.gain++;
         else if (hasNull) c.null++;
@@ -804,8 +805,18 @@
     }
 
     const rangeHtml = buildRangeHtml(matchedF, segCls);
+    // Deduplicate illustrative examples by paper (at most 1 per unique study, preferring printed estimates)
     const ordered = [...matchedF].sort((a, b) => (b.estimate ? 1 : 0) - (a.estimate ? 1 : 0));
-    const exHtml = ordered.slice(0, 3).map((f) => {
+    const seenPid = new Set();
+    const deduped = [];
+    for (const f of ordered) {
+      if (!seenPid.has(f.pid)) {
+        seenPid.add(f.pid);
+        deduped.push(f);
+      }
+      if (deduped.length >= 3) break;
+    }
+    const exHtml = deduped.map((f) => {
       const p = PAPER_MAP.get(f.pid);
       const est = (segCls === "loss" || segCls === "gain") ? formatEst(f) : "";
       const estBadge = est ? `<strong>${esc(est)}</strong> · ` : "";
@@ -1065,8 +1076,11 @@
     };
     const nPapers = new Set(rows.map((r) => r.pid)).size;
     document.getElementById("lm-el-title").textContent = `${groupLabels[state.elGroup]} findings by ${dimLabels[state.elDim]}`;
+    const ctryNote = state.elDim === "country"
+      ? " Single-country studies are shown under their country; studies covering 2+ countries are grouped under Multi-country so no study is double-counted."
+      : "";
     document.getElementById("lm-el-caption").textContent =
-      `${rows.length} core labor-market main findings across ${nPapers} studies (employment, hiring, labor demand, wages; excl. AI-skill-only postings). Hover any color segment for matching findings and printed estimates.`;
+      `${rows.length} core labor-market main findings across ${nPapers} studies (employment, hiring, labor demand, wages; excl. AI-skill-only postings).${ctryNote} Click any color block to pin summary & filter studies.`;
 
     const byKey = new Map();
     rows.forEach((f) => {
@@ -1074,7 +1088,12 @@
       if (!p) return;
       let keys = [];
       if (state.elDim === "data_source") keys = p.data_source;
-      else if (state.elDim === "country") keys = p.countries.filter((c) => c !== "Not stated");
+      else if (state.elDim === "country") {
+        const named = p.countries.filter((c) => c !== "Not stated" && c !== "Multi-country");
+        if (p.countries.includes("Multi-country") || named.length > 1) keys = ["Multi-country (2+ countries)"];
+        else if (named.length === 1) keys = [named[0]];
+        else keys = ["Not stated"];
+      }
       else if (state.elDim === "id_strategy") keys = [p.id_strategy];
       else if (state.elDim === "treatment_intensity_type") keys = [p.treatment_intensity_type];
       else if (state.elDim === "seniority_def") keys = [f.seniority_def];
@@ -1088,7 +1107,12 @@
       });
     });
 
-    const sorted = [...byKey.entries()].sort((a, b) => b[1].length - a[1].length).slice(0, 8);
+    // Sort by unique study count first, then finding count; never slice off countries!
+    const sorted = [...byKey.entries()].sort((a, b) => {
+      const pa = new Set(a[1].map((r) => r.pid)).size;
+      const pb = new Set(b[1].map((r) => r.pid)).size;
+      return (pb - pa) || (b[1].length - a[1].length);
+    });
     const chLabels = {
       automation_substitution: "Automation / substitution",
       augmentation_complementarity: "Augmentation / complementarity",
