@@ -63,10 +63,18 @@ time" shows all papers per publication year, then one small panel per category w
    in every row it covers (69 entries).
 4. Methods and status, the citation from `release.json`.
 
-`papers.html`: the index of studies — every study listed under each task type it covers, then
-per study its design facts (the paper-level fields from the sidecar) and the link to its page.
+`papers.html` (the Database tab, "Database of studies"): first the experimental studies (`js/papers-page.js`): a search,
+filters by task type, research design, data source, level (the unit of analysis) and peer review, and the studies grouped either by
+task type (the default) or A–Z by the first author. Each group is a tile; a tile opens a panel of study cards
+(`studyCard` in `js/study.js`: title linking to the study's page, task types, the coded design facts, journal, peer
+review, DOI). A study with several task types is in each of their panels; `papers.html#p-<rid>` opens a panel holding
+that study. Then the adoption telemetry providers and the exposure indices (`js/sources.js`, which also fills the
+`[data-count]` spans of the Methods page).
 
-`papers/<rid>.html`: one page per study, built by `scripts/dashboard/paper_pages.py` from the
+`papers/<rid>.html`: one page per study. Its top (3 Dec 2026): a row of section buttons with a link back to the Database
+(`papers.html#p-<rid>`) and the four numbered sections; "Overview", the Database card of the study (`#overview`, filled by
+`js/study-results.js` with `studyCard` without its title) with the record's other design facts (`dl.db-more`, written by the
+generator) under the card's; then "Summary" and "Abstract from the authors" under headings of their own. Built by `scripts/dashboard/paper_pages.py` from the
 headline-estimate trial (`labeling/headline_plan/trial_<rid>.json`), the split record and the
 O*NET pass (`labeling/split/<rid>/onet.json`): the study's design facts; its tasks with their
 label, occupation and O*NET work activities; the tripartite graph of tasks, outcome-category
@@ -179,7 +187,8 @@ per source, the de-duplication counts) for the Search fold. Every funnel step an
 paper has a "More details" fold holding that paragraph (funnel: `<details>` in the step's template; extraction: one panel
 under the cards, `template[data-more]`); each checked step's validation numbers sit under its bar (`template[data-checks]`).
 These texts and numbers are copied from the paper's Methods by hand: update them when the paper changes.
-The navigation since 2 Dec 2026 (the user): Home, Analysis, Adoption, Studies, About, Methods, and as its last item "Sign up for
+The navigation since 3 Dec 2026: Home, Experimental Evidence, Adoption & Exposure, Database (`papers.html`, back as a tab of its
+own after a day folded into the Methods page), About, Explore with AI, Methods, and as its last item "Sign up for
 updates" (`a.nav-cta`), which opens the mailing-list Google Form in a new tab; `paper_pages.py` writes the same navigation
 into the study pages. Two tabs left it that day. **Taxonomies** is the last section of the Methods page (`methods.html#taxonomies`):
 the tree is `js/taxonomy.js`, the three tables are the fragment `taxonomy_tables.html` that `taxonomy_page.py` writes and the

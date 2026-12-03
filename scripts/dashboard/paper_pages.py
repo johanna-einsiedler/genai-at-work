@@ -32,6 +32,9 @@ FT = {"productivity_time": "time saved", "productivity_quality": "output quality
       "employment_hiring": "employment", "wages_earnings": "earnings", "labor_demand": "labour demand", "other": "other"}
 LABEL = {v["field"]: v["label"] for v in T.VARIABLES}
 OPT = {v["field"]: {o["code"]: o["label"] for o in (v["options"] or [])} for v in T.variables()}
+# the study's facts sit in the overview card at the top of the page (the user, 3 Dec 2026): the card (js/study.js studyCard,
+# from the release) shows design, identification, data, level, sample size, period and peer review; the page adds the rest
+ON_CARD = {"research_design", "identification_strategy", "unit_of_analysis", "data_source", "sample_size", "peer_reviewed"}
 FACTS = ["research_design", "identification_strategy", "experimental_design", "scale", "unit_of_analysis", "data_source", "sample_size", "preregistered", "incentivized", "vendor_affiliated", "peer_reviewed", "focus_topic", "focus_topic_secondary", "focus_dimension"]
 
 
@@ -102,14 +105,14 @@ class Page:
         out = ""
         if o.get("status") == "ok" and o.get("summary"):
             who = {"gemini-3.1-pro-preview": "Gemini 3.1 Pro"}.get(o.get("model"), o.get("model") or "a model")
-            out += (f"<section class='sum'><p>{E(o['summary'])}</p><p class='mut'>Written by {E(who)} from this study's extracted record "
+            out += (f"<h2 id='summary'>Summary</h2>\n<section class='sum'><p>{E(o['summary'])}</p><p class='mut'>Written by {E(who)} from this study's extracted record "
                     "(its design, arms and headline estimates), not from the paper or its abstract. Every number was checked in code against "
                     "the estimates the sentence cites; the wording has not yet been read by a coder.</p></section>\n")
         # the paper's own abstract beside the model's summary (the user, 25 Nov 2026): from the search record; withheld from every model pass
         pe = self.pool if isinstance(self.pool, dict) and "abstract" in self.pool else (self.pool or {}).get(self.d["record_id"], {}) if isinstance(self.pool, dict) else {}
         ab = (pe or {}).get("abstract")
         if ab:
-            out += (f"<section class='sum abs'><div class='hvh'>Abstract</div><p>{E(ab)}</p><p class='mut'>The paper's own abstract, as the search "
+            out += (f"<h2 id='abstract'>Abstract from the authors</h2>\n<section class='sum abs'><p>{E(ab)}</p><p class='mut'>The paper's own abstract, as the search "
                     "record holds it. It was withheld from every model pass: the record above rests on the full text, and the summary on the record.</p></section>\n")
         return out
 
@@ -117,13 +120,12 @@ class Page:
         st = self.rec.get("study") or {}
         rows = []
         for f in FACTS:
+            if f in ON_CARD:
+                continue
             v = lab(f, val(st.get(f)))
             if v:
                 rows.append((LABEL.get(f, f), v))
-        ys = [val(st.get("period_start_year")), val(st.get("period_end_year"))]
-        if ys[0]:
-            rows.append(("Data period", f"{ys[0]}" + (f"–{ys[1]}" if ys[1] and ys[1] != ys[0] else "")))
-        return "<dl class='facts'>" + "".join(f"<div><dt>{E(k)}</dt><dd>{E(str(v))}</dd></div>" for k, v in rows) + "</dl>"
+        return "<dl class='db-facts db-more'>" + "".join(f"<div><dt>{E(k)}</dt><dd>{E(str(v))}</dd></div>" for k, v in rows) + "</dl>"
 
     def tasks_section(self):
         on = {t["task_id"]: t for t in (self.onet or {}).get("tasks") or []}
@@ -446,6 +448,17 @@ class Page:
         n_ver = sum(1 for c in d["chains"] if c.get("verified"))
         n_ch = sum(1 for c in d["chains"] if c.get("verified") is not None)        # numbers that name an estimate; counts, model names and figure numbers are left out
         n_other = sum(1 for c in d["chains"] if c.get("verified") is None)
+        summ = self.summary_section()
+        # the row of section buttons under the navigation, as on the other pages (the user, 3 Dec 2026): the numbered sections
+        # only; the summary and the abstract are right under the buttons
+        pills = [
+            ("task-overview", "1", "Task overview"), ("claims", "2", "Abstract claims"), ("main-estimates", "3", "Main estimates"), ("results-by-task", "4", "Results by task")]
+        rows = []
+        for a, n, t in pills:
+            num = '<span class="jump-num">' + n + '</span>' if n else ""
+            rows.append('    <a class="jump-pill' + (" p" + n if n else "") + '" href="#' + a + '">' + num + t + '</a>\n')
+        jump = ('<div class="wrap jump-bar">\n  <a class="jump-back" href="../papers.html#p-' + E(d["record_id"]) + '">← Database</a>\n'
+                '  <span class="meta">Jump to:</span>\n  <div class="jump-pills" aria-label="Jump to section">\n' + "".join(rows) + "  </div>\n</div>\n")
         return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -497,25 +510,24 @@ class Page:
 </header>
 <nav class="topnav wrap" aria-label="Pages">
   <span class="brand">metalens · evidence</span>
-  <a href="../index.html">Home</a><a href="../analysis.html">Experimental Evidence</a><a href="../adoption.html">Adoption &amp; Exposure</a><a href="../about.html">About</a><a class="nav-beta" href="../explore.html">Explore <span class="beta">Beta</span></a><a href="../methods.html">Methods &amp; Studies</a><a href="../papers.html#p-{E(d['record_id'])}" class="sub">This study's results</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
+  <a href="../index.html">Home</a><a href="../analysis.html">Experimental Evidence</a><a href="../adoption.html">Adoption &amp; Exposure</a><a href="../papers.html">Database</a><a href="../about.html">About</a><a class="nav-beta" href="../explore.html">Explore with AI <span class="beta">Beta</span></a><a href="../methods.html">Methods</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
 </nav>
-<main>
-{self.summary_section()}<h2>1 · Task overview</h2>
+{jump}<main>
+<h2 id="study-overview">Overview</h2>
+<div class="db-card study-top" id="overview" data-rid="{E(d['record_id'])}">{self.facts()}</div>
+{summ}<h2 id="task-overview">1 · Task overview</h2>
 <p class="mut">Left the tasks, middle the study's outcomes (one node per outcome category, its measures under it), right the arms. A link from a task to an outcome means that outcome was measured on that task; the units in the tables below are those pairings. Dashed links lead to a reference arm.</p>
 <div class="card">{self.graph_svg()}</div>
 
-<h2>2 · The study</h2>
-{self.facts()}
-
-<h2>3 · What the abstract claims</h2>
+<h2 id="claims">2 · What the abstract claims</h2>
 <p class="mut">Each sentence of the abstract that states a result; under it where the introduction and the conclusion restate it, and the estimands and estimates the claim was matched to, with whether its numbers could be reproduced from the printed cells.</p>
 {self.claims_section()}
 
-<h2>4 · Main estimates</h2>
+<h2 id="main-estimates">3 · Main estimates</h2>
 <p class="mut">One row per main estimate the analysis figures use (the release's headline rule), the number as the paper reports it. Hover a number (or tap it) for where it comes from, how a claimed number was calculated from it, and the sentences that state it; the units the rule passed over are folded below the table.</p>
 {self.main_estimates_table()}
 
-<h2>5 · The results as reported, by task</h2>
+<h2 id="results-by-task">4 · The results as reported, by task</h2>
 <p class="mut">From the current release: per task its arms and the main estimates as reported, one table per treatment arm; a cell's tint is the sign of the effect once the better side is known, and hovering a cell shows the passage it was read from.</p>
 <article class="paper" id="results" data-rid="{E(d['record_id'])}"><p class="mut">loading the release…</p></article>
 <div id="panel"></div>

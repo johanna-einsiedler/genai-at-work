@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light only">
 <meta name="robots" content="noindex, nofollow">
-<title>The Studies</title>
-<meta name="description" content="The included studies by task type, each with its design, its arms and its results as reported, one table per treatment arm.">
+<title>Database of studies — Observatory on AI and Work</title>
+<meta name="description" content="All the studies and data sources behind the Observatory: the experimental studies on generative AI at work, searchable and filterable, and the AI usage datasets and exposure indices.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -18,27 +18,56 @@
 <header class="hero small">
   <div class="wrap">
     <div class="eyebrow">A Living Literature Review · AI and Work</div>
-    <h1>The studies.</h1>
-    <p class="lede">Every included study by the type of task it covers; a study with several task types is listed under each. Open a study for its design, its units and the abstract's claims traced to the printed numbers, the evidence on each task, and its results as reported, one table per treatment arm.</p>
+    <h1>Database of studies.</h1>
+    <p class="lede">All the studies and data sources behind the Observatory. Browse the experimental studies by task type or from A to Z, or search and filter them; each one links to its own page with the full results. Further down are the AI usage datasets and exposure indices we draw on.</p>
     <div class="status" id="status"><span class="badge">loading the release…</span></div>
   </div>
 </header>
 <nav class="topnav wrap" aria-label="Pages">
   <span class="brand">metalens · evidence</span>
-  <a href="index.html">Home</a><a href="analysis.html">Experimental Evidence</a><a href="adoption.html">Adoption &amp; Exposure</a><a href="about.html">About</a><a class="nav-beta" href="explore.html">Explore <span class="beta">Beta</span></a><a href="methods.html">Methods &amp; Studies</a><a href="#bytask" class="sub">By task</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
+  <a href="index.html">Home</a><a href="analysis.html">Experimental Evidence</a><a href="adoption.html">Adoption &amp; Exposure</a><a href="papers.html">Database</a><a href="about.html">About</a><a class="nav-beta" href="explore.html">Explore with AI <span class="beta">Beta</span></a><a href="methods.html">Methods</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
 </nav>
 <main>
-  <section id="bytask"><div class="wrap">
-    <h2>By task type</h2>
-    <div class="studies" id="list"></div>
+  <div class="wrap jump-bar">
+    <span class="meta">Jump to:</span>
+    <div class="jump-pills" aria-label="Jump to section">
+      <a class="jump-pill p1" href="#experimental"><span class="jump-num">1</span>Experimental studies</a>
+      <a class="jump-pill p2" href="#sources"><span class="jump-num">2</span>Usage &amp; exposure sources</a>
+    </div>
+  </div>
+  <section id="experimental"><div class="wrap">
+    <h2>Experimental studies</h2>
+    <p class="lead">Click a tile to see its studies. Use the search box or the filters on the left to narrow them down. A study that covers several task types appears under each one.</p>
+    <div class="db">
+      <aside class="db-side" id="db-filters" aria-label="Filters"></aside>
+      <div class="db-main">
+        <div class="db-top">
+          <input type="search" id="db-q" class="db-search" placeholder="Search title, author, journal, task…" aria-label="Search the studies" autocomplete="off">
+          <div class="db-view" role="group" aria-label="Group the studies">
+            <button type="button" class="seg on" data-view="task" aria-pressed="true">By task type</button><button type="button" class="seg" data-view="az" aria-pressed="false">A–Z</button>
+          </div>
+        </div>
+        <div class="db-bar"><span id="db-count" class="db-count" aria-live="polite"></span></div>
+        <div class="db-tiles" id="db-tiles"></div>
+        <div id="db-panels"></div>
+      </div>
+    </div>
   </div></section>
-  <section id="studies"><div class="wrap">
-    <h2>The studies</h2>
-    <div id="cards"></div>
-    <div id="panel"></div>
+  <section id="sources"><div class="wrap">
+    <h2>Adoption &amp; exposure sources</h2>
+    <p class="lead">The three frontier-provider adoption telemetry releases and the <span data-count="n_exposure">18</span> curated occupational exposure indices harmonized on the <a href="adoption.html">Adoption &amp; Exposure</a> page.</p>
+    <div class="card">
+      <h3>Adoption telemetry providers (3 sources)</h3>
+      <p class="caption">Publicly released occupational usage datasets.</p>
+      <div id="sources-providers"></div>
+      <h3 style="margin-top:22px">Occupational exposure studies &amp; indices (<span data-count="n_exposure">18</span> theoretical measures)</h3>
+      <p class="caption">Academic AI, automation, RL, and robotics exposure measures projected onto civilian SOC 2018 and ISCO-08.</p>
+      <div id="sources-exposure"><p class="muted">Loading exposure catalog…</p></div>
+    </div>
   </div></section>
 </main>
 <footer><div class="wrap" id="foot"></div></footer>
 <script type="module" src="js/papers-page.js"></script>
+<script type="module" src="js/sources.js"></script>
 </body>
 </html>
