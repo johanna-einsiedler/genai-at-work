@@ -70,6 +70,9 @@
     recent_graduates: "Recent graduates",
     firm_tenure: "Firm tenure",
     not_specified: "Not specified in quote",
+    // Remote work control
+    yes_in_record: "Yes (explicit in record)",
+    needs_full_text: "Needs full-text check (v3)",
   };
 
   const DEFS = {
@@ -874,6 +877,7 @@
             <span class="lm-tag">Shock: ${esc(lbl(p.shock_event))}</span>
             <span class="lm-tag">Intensity: ${esc(lbl(p.treatment_intensity_type))}</span>
             <span class="lm-tag">${esc(lbl(p.sector_focus))}</span>
+            ${p.controls_remote_work === "yes_in_record" ? `<span class="lm-tag" style="background:var(--cream);border-color:var(--stroke);color:var(--ink)">Remote work / WFH</span>` : ""}
             ${p.providers.filter((x) => x !== "Other / custom").slice(0, 3).map((pr) => `<span class="lm-tag">${esc(pr)}</span>`).join("")}
           </div>
           <details class="table" style="margin-top:8px">
@@ -901,6 +905,7 @@
       treatment_intensity_type: "treatment intensity",
       seniority_def: "entry-level definition",
       channel: "automation vs. augmentation channel",
+      controls_remote_work: "remote work / WFH control",
       sector_focus: "sector",
     };
     const groupLabels = {
@@ -923,6 +928,7 @@
       else if (state.elDim === "treatment_intensity_type") keys = [p.treatment_intensity_type];
       else if (state.elDim === "seniority_def") keys = [f.seniority_def];
       else if (state.elDim === "channel") keys = [f.channel];
+      else if (state.elDim === "controls_remote_work") keys = [p.controls_remote_work || "needs_full_text"];
       else if (state.elDim === "sector_focus") keys = [p.sector_focus];
       keys.forEach((k) => {
         if (!byKey.has(k)) byKey.set(k, []);

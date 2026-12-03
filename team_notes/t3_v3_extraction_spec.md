@@ -48,6 +48,12 @@ The `v2` extraction (`papers.csv` + `findings.csv`) gives strong study-level met
   - `other`
 - **`treatment_intensity_detail`** *(short text)* — Named index or construction (e.g., `"Eloundou et al. (2024) GPT-4 beta"`, `"ILO-NASK GenAI exposure"`, `"monthly AI vendor spend per employee"`).
 - **`instrument`** *(short text or `not_applicable` / `needs_full_text`)* — When `identification_strategy == "instrumental_variable"`, the exact instrument used (e.g., Bartik/shift-share, historical patent/tech exposure, broadband/infrastructure, peer adoption).
+- **`controls_remote_work`** *(enum)* — Whether the study explicitly controls for or tests **remote work / work-from-home (WFH) / teleworkability** (e.g., Dingel–Neiman WFH index, remote-job share, hybrid/on-site controls), which is a critical confounder for post-2022 entry-level hiring studies:
+  - `yes_controlled` (includes remote work / WFH as a control variable or robustness check)
+  - `yes_main_mechanism` (explicitly models remote work / WFH alongside AI as a primary mechanism or interaction)
+  - `no` (does not control for remote work / WFH)
+  - `not_applicable` (descriptive / no regression model)
+  - `needs_full_text` *(first-pass only, when control lists are not in the extracted quotes — currently 140/142 GenAI papers)*
 
 ### B. Sector / Domain & Exposure Channel
 - **`sector_focus`** *(enum)* — Distinguishes economy-wide studies from domain-specific ones (orthogonal to `scale`):
@@ -128,7 +134,7 @@ The `v2` extraction (`papers.csv` + `findings.csv`) gives strong study-level met
 1. **Tighten the full-text gate or exclude `fits == "no"`:** Filtering out the 210 `fits == "no"` papers (plus adding a `is_primary_empirical` boolean to catch the few systematic reviews that slipped into `fits == "yes"`) will immediately clean the corpus.
 2. **Run the document check** (language, thesis, abstract-only) as done for T1, and prioritise fetching the remaining **664 missing PDFs** (especially post-2023 GenAI working papers).
 3. **Enforce controlled vocabularies for `countries` and `data_names`** directly in the `v3` prompt (or via a post-export harmonisation table in `t3_record.py`).
-4. **Priority fields requiring full-text PDFs:** `treatment_timing` (staggered vs. single-event), `instrument` (for IV papers), exact `seniority_cutoff` (when omitted from the abstract/results quote), and `stat_sig` (when SEs/p-values appear only in tables).
+4. **Priority fields requiring full-text PDFs:** `controls_remote_work` (whether regression/DiD specifications control for remote work / WFH / teleworkability — only 2/142 GenAI papers mention remote work in their short `v2` quotes), `treatment_timing` (staggered vs. single-event), `instrument` (for IV papers), exact `seniority_cutoff` (when omitted from the abstract/results quote), and `stat_sig` (when SEs/p-values appear only in tables).
 
 ---
 

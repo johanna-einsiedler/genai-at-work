@@ -48,6 +48,7 @@ def main():
             "treatment_intensity_type": p["treatment_intensity_type"],
             "treatment_intensity_detail": p["treatment_intensity_detail"],
             "instrument": p["instrument"],
+            "controls_remote_work": p.get("controls_remote_work", "needs_full_text"),
             "sector_focus": p["sector_focus"],
             "exposure_channel": p["exposure_channel"],
             "focus_topic": p["focus_topic"],
