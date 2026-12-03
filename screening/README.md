@@ -309,3 +309,12 @@ a wrong file: two other versions of pool papers, three preprints whose article i
 through the DOI lookup), and one record whose PDF is a pool paper. Of the 266 widened papers extracted, 135 are
 excluded on sample size by their record and 37 by the document check.
 
+Later on 3 December the last 17 of these went into the release (9 whose PDF lies on the external drive, 8 whose task labels
+were outstanding). One of them, `nda42173426e` (Hamza, Siemon & Awan 2026), turned out to be the paper whose PDF sat under
+the first pool's record `0e925a5517f8` (Ragkhitwetsagul et al., "AIDev"): the two files are the same byte for byte, so the
+pool record had been read, judged and extracted from another paper's file. On the user's decision the widened record
+stands for the paper and the pool record leaves the release (`WRONG_FILE` in `scripts/extraction/same_study.py`, a row in
+`second_reports.csv`). Open: how the first pool's funnel counts the AIDev record, whose own paper has not been read. The
+review page then lists 59 papers (21 of the pool, 38 of the widened search), and gives the same list whether or not the
+drive is connected: an unreadable scan stays on it also where the record found no sample size.
+

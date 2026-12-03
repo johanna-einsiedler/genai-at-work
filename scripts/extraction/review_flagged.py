@@ -77,7 +77,8 @@ def union():
         p.update({k: v for k, v in more.items() if v not in (None, "")})
 
     # ---- the first pool
-    included = set(flow_counts()["included_ids"])
+    from .same_study import WRONG_FILE
+    included = set(flow_counts()["included_ids"]) - set(WRONG_FILE)        # a record whose file is another paper's: that paper is read under its own record
     try:
         from ..screening.common import load_pool
         pool = {r["record_id"]: r for r in load_pool()}
@@ -95,7 +96,8 @@ def union():
 
     # ---- the widened search: what the document check took out is gone; what the record excluded on sample size is gone
     doc = {r["record_id"]: r.get("decision", "") for r in read(ND / "fulltext" / "document" / "document_check.csv")}
-    gone = {rid for rid, d in doc.items() if d.startswith(("excluded", "wrong file"))}
+    from .same_study import OUT_OF_ANALYSIS
+    gone = {rid for rid, d in doc.items() if d.startswith(("excluded", "wrong file"))} | set(OUT_OF_ANALYSIS)   # and another report of a paper already held
     full = {r["record_id"]: r for r in read(ND / "fulltext" / "fulltext_decisions.csv")}
     # the routing of the widened records: the drive's file (every extracted paper), and, for the papers copied into the records in use
     # for a release, the pool's file, which also carries the triage of their headline estimates
@@ -114,12 +116,12 @@ def union():
         if r["source"] != "info" and rid not in gone and rid not in out_by_size:
             add(rid, "widened", r["code"], r["detail"], **wmeta(rid))
     for rid, r in full.items():
-        if rid in gone or rid in out_by_size:
+        if rid in gone:
             continue
-        if r["decision"] == "included, flagged for a reader":
-            add(rid, "widened", "judge_flag", r.get("human_review_why") or "", **wmeta(rid))
-        elif r["decision"].startswith("no usable text"):
+        if r["decision"].startswith("no usable text"):            # stays for a reader also where the record found no sample size: a reading of a scan settles little
             add(rid, "widened", "no_text", "the PDF's text layer cannot be read; it needs OCR or a reader", **wmeta(rid))
+        elif rid not in out_by_size and r["decision"] == "included, flagged for a reader":
+            add(rid, "widened", "judge_flag", r.get("human_review_why") or "", **wmeta(rid))
     rows = list(papers.values())
     first = lambda p: min(ORDER.index(c) if c in ORDER else len(ORDER) for c, _ in p["flags"])
     rows.sort(key=lambda p: (first(p), p["set"], p["title"].lower()))

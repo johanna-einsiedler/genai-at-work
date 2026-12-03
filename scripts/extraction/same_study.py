@@ -48,6 +48,17 @@ SAME_TRIAL = {
 
 DUPLICATES = frozenset(SAME_STUDY)
 
+# A record of the first search whose file is another paper's. The reference names one paper; the PDF placed under it, which was
+# read, judged and extracted, is a different paper, and the widened search holds that paper under its own reference. The analysis
+# takes the paper under the record named here; the record below leaves the release. Its own paper has not been read, so how the
+# first search's funnel counts it is still open (the user's decision of 3 Dec 2026 covers the release, not the funnel).
+WRONG_FILE = {
+    "0e925a5517f8": "nda42173426e",   # the record is Ragkhitwetsagul et al. (2025), "AIDev: Studying AI Coding Agents on GitHub"
+                                      # (10.4230/lipics.esem.2026.67); the PDF under it is Hamza, Siemon & Awan (2026), "Does Working
+                                      # with AI Agents Change How Developers Code, Test, and Review?" (10.2139/ssrn.7070979), byte for
+                                      # byte the widened record's file. Shown under the wrong name in the releases up to v6
+}
+
 # Excluded on review after the extraction: a human verdict that a paper the judge kept fails a criterion (the exclusion audit's
 # decoys, screening/fulltext/T1/other_criteria/audit/labels_reference.csv).
 EXCLUDED_ON_REVIEW = {
@@ -59,4 +70,4 @@ EXCLUDED_ON_REVIEW = {
     "46a4c264592c": "criterion 1: an agreeing against a disagreeing LLM; no arm without AI (Efendić & Van de Calseyde 2026)",
 }
 
-OUT_OF_ANALYSIS = DUPLICATES | frozenset(EXCLUDED_ON_REVIEW)
+OUT_OF_ANALYSIS = DUPLICATES | frozenset(EXCLUDED_ON_REVIEW) | frozenset(WRONG_FILE)

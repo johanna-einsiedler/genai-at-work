@@ -88,7 +88,10 @@ def release_note(c):
     first = shown - wide
     new = len(c["included_ids"] - first - _duplicates())
     gone = len(first - c["included_ids"])
-    parts = ([f"{new} included since are not extracted yet"] if new else []) + ([f"{gone} still shown have since left the screening"] if gone else [])
+    from ..extraction.same_study import WRONG_FILE
+    moved = len((c["included_ids"] & set(WRONG_FILE)) - first)       # the file under the record is another paper's; that paper is in under the widened search's record
+    parts = (([f"{new} included since are not extracted yet"] if new else []) + ([f"{gone} still shown have since left the screening"] if gone else [])
+             + ([f"{moved} included record{' was' if moved == 1 else 's were'} read from another paper's file, and that paper is shown under the widened search's record"] if moved else []))
     note = ""
     if wide:
         nd = ROOT / "screening" / "scopes" / "no_design"
@@ -108,8 +111,10 @@ def release_note(c):
 
 
 def _duplicates():
-    from ..extraction.same_study import DUPLICATES
-    return set(DUPLICATES)
+    """Included records the release does not hold by design: other reports of a study, and a record whose file is another
+    paper's (that paper is in under the widened search's record)."""
+    from ..extraction.same_study import DUPLICATES, WRONG_FILE
+    return set(DUPLICATES) | set(WRONG_FILE)
 
 
 def reasons(counter):
