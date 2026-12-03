@@ -20,7 +20,7 @@ export const valueOf = {
 
 // Tasks by AI role: every task with a main full-sample estimate, under its task type and the role of the estimate's AI arm; a
 // type or role outside the coded options counts under "other" (its own term kept). A cell holds its tasks, studies and arms.
-const blank = (task, role) => ({ task, role, tasks: new Set(), taskNames: new Set(), papers: new Set(), rids: new Set(), arms: new Map(), armStudy: new Map(), terms: new Set() });
+const blank = (task, role) => ({ task, role, tasks: new Set(), peer: new Set(), taskNames: new Set(), papers: new Set(), rids: new Set(), arms: new Map(), armStudy: new Map(), terms: new Set() });
 export function taskRoleCells(model, taskOptions, roleOptions, rid) {
   const fold = (v, options) => (v && options.has(v) ? v : "other");
   const cells = new Map();
@@ -31,14 +31,15 @@ export function taskRoleCells(model, taskOptions, roleOptions, rid) {
     const k = `${task}|${role}`;
     if (!cells.has(k)) cells.set(k, blank(task, role));
     const c = cells.get(k), arm = `${d.rec.id}|${d.arm.get("arm_id")}`;
-    c.tasks.add(`${d.rec.id}|${d.task}`); if (d.taskName) c.taskNames.add(d.taskName); c.papers.add(d.study); c.arms.set(arm, d.arm); c.armStudy.set(arm, d.study);
+    c.tasks.add(`${d.rec.id}|${d.task}`); if (valueOf.peer_reviewed(d) === "yes") c.peer.add(`${d.rec.id}|${d.task}`);    // the tasks of peer-reviewed studies: the inner circle (the user, 3 Dec 2026)
+    if (d.taskName) c.taskNames.add(d.taskName); c.papers.add(d.study); c.arms.set(arm, d.arm); c.armStudy.set(arm, d.study);
     if (rid(d)) c.rids.add(rid(d));
     if (task === "other" && taskRaw !== "other") c.terms.add(`task: ${taskRaw}`);
     if (role === "other" && roleRaw !== "other") c.terms.add(`role: ${roleRaw}`);
   }
   const studiesByTask = new Map();
   for (const c of cells.values()) {
-    c.nt = c.tasks.size; c.ns = c.papers.size;
+    c.nt = c.tasks.size; c.ns = c.papers.size; c.np = c.peer.size;
     if (!studiesByTask.has(c.task)) studiesByTask.set(c.task, new Set());
     for (const p of c.papers) studiesByTask.get(c.task).add(p);
   }
@@ -59,10 +60,10 @@ export function mergeTasks(cells, taskTypes, key) {
     if (!which.has(c.task)) { kept.push(c); continue; }
     if (!agg.has(c.role)) agg.set(c.role, blank(key, c.role));
     const a = agg.get(c.role);
-    for (const f of ["tasks", "taskNames", "papers", "terms"]) for (const v of c[f]) a[f].add(v);
+    for (const f of ["tasks", "peer", "taskNames", "papers", "terms"]) for (const v of c[f]) a[f].add(v);
     for (const f of ["arms", "armStudy"]) for (const [k, v] of c[f]) a[f].set(k, v);
   }
-  for (const a of agg.values()) { a.nt = a.tasks.size; a.ns = a.papers.size; }
+  for (const a of agg.values()) { a.nt = a.tasks.size; a.ns = a.papers.size; a.np = a.peer.size; }
   return kept.concat([...agg.values()]);
 }
 

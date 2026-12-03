@@ -36,6 +36,8 @@ time" shows all papers per publication year, then one small panel per category w
    its row's tooltip, a figure scrolls to it), a status line, and a fold with the changes since the previous release
    sentence by sentence (unchanged / strengthened / weakened / reversed / new, with the two numbers), what changed in
    the inputs, and the previous text. `scripts/analysis/section_summary.py` writes it: `--dump` opens the page headless
+   Since 3 Dec 2026 every numbered section opens with **three points** instead of a paragraph (prompt b21d98b360: exactly three
+   statements, each checked like a sentence of the paragraph was), for all six sections; they are written again for each release.
    and reads `window.__sections` (every `findings()` call registers its paragraph and the numbers it drew, so the model's
    input is the figures' own text and data in the default view), `--write` makes one call per section over those plus
    the study summaries (`labeling/split/<rid>/summary.json`) and the previous version, checks every number and citation

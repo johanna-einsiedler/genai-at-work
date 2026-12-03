@@ -8,7 +8,7 @@ import { esc, day } from "../lib/metalens-dash.js";
 import { describeEstimate } from "./charts/shared.js";
 
 const d3 = window.d3;
-const SECTION_EL = { covered: "#covered", effects: "#effects", subgroups: "#subgroups" };
+const SECTION_EL = { covered: "#covered", effects: "#effects", overtime: "#over-time", subgroups: "#subgroups", complexity: "#complexity", expertise: "#expertise" };
 const RID = /^[0-9a-f]{12}$/, EST = /^([0-9a-f]{12}):(.+)$/;
 const FIG_LABEL = {
   "covered.tasks_roles": "tasks × AI role", "covered.sample_population_type": "who did the tasks", "covered.sample_expertise": "expertise",
@@ -73,7 +73,10 @@ export async function drawSynthesis(ctx, { tips }) {
       return out + esc(text.slice(at));
     };
     // the citation chips are not drawn under the text (the user, 25 Nov 2026): the sentences stand alone
-    const body = rec.sentences.map((s, i) => `<span class="s">${annotate(s.text, chg.get(i + 1))}</span>`).join(" ");
+    // three points a section, as a list (the user, 3 Dec 2026); an overview written as a paragraph before that still reads as one
+    const points = rec.sentences.length <= 3;
+    const body = points ? rec.sentences.map((s, i) => `<li class="s">${annotate(s.text, chg.get(i + 1))}</li>`).join("")
+      : rec.sentences.map((s, i) => `<span class="s">${annotate(s.text, chg.get(i + 1))}</span>`).join(" ");
     const written = rec.written_at ? day(rec.written_at) : "";
     const status = rec.status === "fallback"
       ? "The model's draft failed the number or citation checks twice, so the figures' own paragraphs stand in."
@@ -89,7 +92,8 @@ export async function drawSynthesis(ctx, { tips }) {
     } else {
       changes = `<p class="status">First version of this overview; the next release can show what changed.</p>`;
     }
-    card.innerHTML = `<p class="kicker">Overview of this section · release ${esc(rec.release_label || ctx.cfg.release)}</p><p class="text">${body}</p><p class="status">${status}</p>${changes}`;
+    card.innerHTML = `<p class="kicker">${points ? "Three points on this section" : "Overview of this section"} · release ${esc(rec.release_label || ctx.cfg.release)}</p>`
+      + (points ? `<ul class="text points">${body}</ul>` : `<p class="text">${body}</p>`) + `<p class="status">${status}</p>${changes}`;
     lead.after(card);
     const btn = card.querySelector(".diffbtn");
     if (btn) btn.addEventListener("click", () => { const on = card.classList.toggle("diff-on"); btn.setAttribute("aria-pressed", String(on)); btn.textContent = on ? "Hide the difference to the last release" : "Show the difference to the last release"; });

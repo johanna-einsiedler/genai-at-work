@@ -106,12 +106,13 @@ async function main() {
       + (nt ? `; ${nt} reports of a trial already in the set count under that trial` : "") + (lo.entries || nd || na || nt ? "." : "");
     const chips = $("#filters");
     const valName = (f, val) => (Array.isArray(val) ? "Other" : FIELDS[f].name(val, tables, labelOf));
-    chips.innerHTML = on ? `<span class="muted small">Filtering the sample charts:</span> ` + Object.entries(state.filters).map(([f, val]) => `<button class="chip" data-field="${esc(f)}">${esc(FIELDS[f].label)}: ${esc(valName(f, val))} ×</button>`).join("") + `<button class="chip clear">show all studies</button>` : "";
+    chips.innerHTML = on ? `<span class="muted small">Showing only:</span> ` + Object.entries(state.filters).map(([f, val]) => `<button class="chip" data-field="${esc(f)}">${esc(FIELDS[f].label)}: ${esc(valName(f, val))} ×</button>`).join("") + `<button class="chip clear">show all studies</button>` : "";
     chips.querySelectorAll("button[data-field]").forEach((b) => b.addEventListener("click", () => toggle(b.dataset.field, state.filters[b.dataset.field])));
     const clr = chips.querySelector(".clear"); if (clr) clr.addEventListener("click", () => { state.filters = {}; redraw(); });
     // the task × AI-role matrix, back (the user, 25 Nov 2026): every study, not filtered by the sample charts below it
-    try { drawMatrix($("#matrix") || document.createElement("div"), model, { tips: tipsOv, tables, labelOf }); } catch (e) { console.error("#matrix:", e); }
+    // since 3 Dec 2026 (the user) the three bar charts stand above it and filter it: a click on a bar keeps only those studies in the chart
     drawBars($("#bars"), model, { tables, labelOf, state, view, onToggle: toggle });
+    try { drawMatrix($("#matrix") || document.createElement("div"), v, { tips: tipsOv, tables, labelOf, filtered: on > 0 }); } catch (e) { console.error("#matrix:", e); }
     const sp = splitNow();
     // the effects and who-benefits figures: AI against no AI only (the user, 25 Nov 2026); the other comparisons get their own figure
     // and only outcomes with a better direction: "messages read" going down is not the AI doing worse (30 Nov 2026)
@@ -156,7 +157,7 @@ async function main() {
   drawComplexity({ defs: $("#cx-defs"), dist: $("#cx-dist"), quad: $("#cx-quad"), rank: $("#cx-rank") },
     { cx: ctx.complexity, model, effModel: { ...model, rows: model.rows.filter((d) => d.role === "reference" || (d.aiVsNoAi && !d.neutral)) }, tables, taskTypes: ctx.taskTypes, tips: tipsCx, colour, labelName: (k) => (k === "__several__" ? "several task types" : labelOf(tables.entries, "task_label", k)) });
   tidyAbout();
-  drawSynthesis(ctx, { tips: { covered: tipsOv, effects: tipsFx, subgroups: tipsSub } }).catch((e) => console.warn("no section overviews:", e));
+  drawSynthesis(ctx, { tips: { covered: tipsOv, effects: tipsFx, overtime: tipsTime, subgroups: tipsSub, complexity: tipsCx, expertise: tipsEx } }).catch((e) => console.warn("no section overviews:", e));
   $("#foot").innerHTML = `Built on release v${rel.number} of “${esc(ds.title || ctx.cfg.release)}” (sha256 ${esc((rel.content_sha || "").slice(0, 12))}) with D3 and the Metalens dev kit.`;
   window.__model = model;
   traceHint($("main")); tapNearest($("main")); sectionRail($("main"));

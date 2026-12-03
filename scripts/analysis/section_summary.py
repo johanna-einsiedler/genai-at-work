@@ -52,7 +52,12 @@ DASH = ROOT / "dashboard"
 SYN = ROOT / "labeling" / "synthesis"
 SPLIT = ROOT / "labeling" / "split"
 STORE = ROOT / "labeling" / "llm"
-SECTIONS = {"covered": "The corpus", "effects": "Effects on performance", "subgroups": "Who benefits"}
+# every numbered section of the page has its three points since 3 Dec 2026 (the user); a figure belongs to the section its key
+# starts with, except the over-time figure, which is registered under the effects and stands in a section of its own
+SECTIONS = {"covered": "The corpus", "effects": "Effects on performance", "overtime": "Effects over time", "subgroups": "Who benefits",
+            "complexity": "Task complexity", "expertise": "Expertise"}
+SECTION_KEYS = {"overtime": lambda k: k == "effects.over_time", "effects": lambda k: k.startswith("effects.") and k != "effects.over_time"}
+N_POINTS = 3
 LABELS = ("unchanged", "strengthened", "weakened", "reversed", "new")
 RID = re.compile(r"^[0-9a-f]{12}$")
 EST = re.compile(r"^[0-9a-f]{12}:.+$")
@@ -60,34 +65,38 @@ COUNTS = {"one", "two", "three", "four", "five", "six", "seven", "eight", "nine"
 MODEL_NAME = re.compile(r"\b[A-Za-z]+[-‑]\d[\w.]*")      # GPT-4, Claude-3.5: a name, not a quantity
 GATE_KEY = "gate:ack:937b7aab297a"                       # the password curtain's session acknowledgement (js/gate.js)
 
-PROMPT = """# The overview of one section of a living review's evidence page
+# The first version of this prompt (24 Nov to 2 Dec 2026) asked for a paragraph of four to eight sentences; its outputs are the
+# records under labeling/synthesis/<section>/ that carry another prompt_hash. Since 3 Dec 2026 (the user) a section opens with three
+# points instead.
+PROMPT = """# Three points on one section of a living review's evidence page
 
-You write the paragraph that opens one section of the analysis page of a living systematic review of experiments on
+You write the three points that open one section of the analysis page of a living systematic review of experiments on
 generative AI at work. You are given (1) the paragraph each figure of the section prints, computed in code from the
 released data, with the figure's key in brackets; (2) the numbers each figure draws, as JSON; (3) a summary of every
 study in the section, written from its extracted record, with the study's id; and (4) where there is one, the previous
-release's overview of the section and what changed in the inputs since.
+release's text for the section and what changed in the inputs since.
 
-Write `sentences`: four to eight sentences for a reader who has not seen the figures, saying what the section's
-evidence covers, what it shows, where the studies agree and where they differ, and what to read with care. Plain
-language; the present tense for what the evidence shows, the past tense for what a study did.
+Write `sentences`: exactly three statements, the three things a reader should take from this section, the most
+important first. Each is one sentence of at most 40 words that can be read on its own, for a reader who has not seen
+the figures: what the evidence shows, with its number and how many studies it rests on; then where it is uneven or what
+to read with care. Plain language; the present tense for what the evidence shows, the past tense for what a study did.
 
 Rules
 - Every number is copied from the inputs as given there, with its unit (a percent stays a percent; "16 studies" is a
   number too). Never compute, convert, combine or re-round a number; leave it out rather than derive it.
-- Every sentence names what it rests on in `cites`: figure keys (such as effects.percent), study ids (12 characters) or
-  estimate ids (study id, a colon, the estimate's id), exactly as they appear in the inputs. A sentence that rests on
-  nothing is not written. A sentence stating a figure's number cites that figure; one about a study cites the study.
-- `numbers`: the numbers the sentence states, as written in it.
+- Every statement names what it rests on in `cites`: figure keys (such as effects.percent), study ids (12 characters) or
+  estimate ids (study id, a colon, the estimate's id), exactly as they appear in the inputs. A statement that rests on
+  nothing is not written. A statement of a figure's number cites that figure; one about a study cites the study.
+- `numbers`: the numbers the statement states, as written in it.
 - Nothing from outside the inputs: no literature, mechanisms, policy or judgement of the papers' quality.
-- Lead with the pooled or median effect where the section has one, then the spread and the checks, then coverage and
-  the caveats the figures state; do not list every study; name a study only where its result stands out or stands alone.
-- With a previous version given, fill `changes`: for every new sentence, the number of the previous sentence it replaces
+- Where the section has a pooled or median effect, the first statement gives it. Do not list studies; name a study only
+  where its result stands alone.
+- With a previous version given, fill `changes`: for every new statement, the number of the previous sentence it replaces
   (0 when none) and a label — unchanged (same claim, same numbers), strengthened (same direction; a larger effect, more
   studies or a narrower interval), weakened (same direction; a smaller effect, fewer studies or a wider interval),
   reversed (the direction or the significance changed) or new — with the numbers compared in `previous_numbers` and
   `current_numbers` (as written in the two sentences) and a `note` of one clause. In `dropped`, every previous sentence
-  no new sentence replaces, with why. Without a previous version, `changes` and `dropped` are empty.
+  no new statement replaces, with why. Without a previous version, `changes` and `dropped` are empty.
 """
 
 STR_LIST = {"type": "array", "items": {"type": "string"}}
@@ -185,7 +194,8 @@ def load_dump(rel):
 # ----------------------------------------------------------------------------------------------------------- input
 
 def keys_of(section, dumped):
-    return [k for k in dumped["sections"] if k.split(".")[0] == section]
+    belongs = SECTION_KEYS.get(section, lambda k: k.split(".")[0] == section)
+    return [k for k in dumped["sections"] if belongs(k)]
 
 
 def ids_in(data):
@@ -355,6 +365,8 @@ def check(ans, input_text, scope, prev_sentences):
         sents.append({"text": text, "cites": cites, "numbers": nums})
     if not sents:
         fails.append("no sentences")
+    elif len(sents) != N_POINTS:
+        fails.append(f"{len(sents)} statements: write exactly {N_POINTS}")
     changes, dropped = [], []
     if prev_sentences:
         by_s = {}
@@ -418,8 +430,8 @@ def write_section(section, dumped, prev_rec, client, model=MODEL):
             break
         user = text + "\n\n## Your previous draft failed these checks; write the overview again so that none recurs\n" + "\n".join(f"- {f}" for f in fails)
     status = "ok" if sents is not None else "fallback"
-    if sents is None:                                                   # the figures' own paragraphs stand in
-        sents = [{"text": dumped["sections"][k]["text"], "cites": [k], "numbers": []} for k in keys_of(section, dumped)]
+    if sents is None:                                                   # the figures' own paragraphs stand in (the first three: the section opens with three points)
+        sents = [{"text": dumped["sections"][k]["text"], "cites": [k], "numbers": []} for k in keys_of(section, dumped)][:N_POINTS]
         changes, dropped = [], []
     rids = sorted(r for r in scope if RID.match(r))
     rec = {"section": section, "title": SECTIONS[section], "release": dumped["release"], "date": dumped["date"], "n_papers": dumped.get("n_papers"),

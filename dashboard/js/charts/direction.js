@@ -127,8 +127,12 @@ export function drawDirection(root, model, opts) {
     const S = (k) => (split
       ? ["a", "b"].map((g) => `<span class="gchip" style="background:${DIR[k][g]}">${esc(split[g].label)} <b>${n(k, tested, g)}</b></span>`).join(" ")
       : `<b>${n(k)}</b>`);
-    const unitWord = byStudy ? "study × task-type units" : `${which}estimates`;
-    let html = `Of the <b>${tested.length} ${unitWord}</b> of ${what} from ${fig.studies} studies that report a test${split ? `, split by ${esc(split.label)},` : ","} ${S("improved")} show the AI arm significantly better (p < 0.05), ${S("worse")} significantly worse and ${S("null")} ${byStudy ? "no clear or mixed effect" : "no clear difference"}. ${fig.noTest} more report no test and are not drawn.`;
+    // reworded (the user, 3 Dec 2026: "Of the 69 study × task-type units of time saved from 60 studies that report a test" was not readable):
+    // first who tested, then how they are counted, then what was found
+    const lead = byStudy
+      ? `<b>${fig.studies} studies</b> report a statistical test of the AI's effect on ${what}. A study counts once for each type of task it covers, which gives <b>${tested.length} comparisons</b>`
+      : `<b>${fig.studies} studies</b> report a statistical test of the AI's effect on ${what}, in <b>${tested.length} ${which}estimates</b>`;
+    let html = `${lead}${split ? `, split by ${esc(split.label)}` : ""}: ${S("improved")} show the AI arm significantly better (p < 0.05), ${S("worse")} significantly worse and ${S("null")} ${byStudy ? "no clear or mixed effect" : "no clear difference"}. ${fig.noTest} more report no test and are not drawn.`;
     const groups = split ? groupSummary(rows, split) : null;
     if (groups && groups.a.n && groups.b.n) html += ` As shares: ${esc(split.a.label)} <b>${Math.round(groups.a.share)}%</b> significantly better (${groups.a.better} of ${groups.a.n}), ${esc(split.b.label)} <b>${Math.round(groups.b.share)}%</b> (${groups.b.better} of ${groups.b.n})`
       + (groups.a.pctN && groups.b.pctN ? `; the median change in percent is ${pctText(groups.a.pct)} (${groups.a.pctN}) against ${pctText(groups.b.pct)} (${groups.b.pctN}).` : ".")
@@ -183,9 +187,9 @@ export function drawDirection(root, model, opts) {
     ctl.appendChild(btn);
     body.appendChild(ctl);
   }
-  countLine(body, `${tested.length} ${kindLabel.toLowerCase()} ${byStudy ? "study × task-type units" : "estimates"} with a test, from ${fig.studies} studies; ${fig.noTest} without a test are not drawn${split ? `; the split keeps the ${split.a.label} and the ${split.b.label}, other arms are left out` : ""}.`);
+  countLine(body, `${tested.length} ${kindLabel.toLowerCase()} ${byStudy ? "comparisons (one per study and type of task)" : "estimates"} with a test, from ${fig.studies} studies; ${fig.noTest} without a test are not drawn${split ? `; the split keeps the ${split.a.label} and the ${split.b.label}, other arms are left out` : ""}.`);
   const det = document.createElement("details"); det.className = "table";
-  det.innerHTML = `<summary>The ${rows.length} ${byStudy ? "study × task-type units" : "estimates"} as a table, those without a test included</summary><div class="tablewrap"><table><thead><tr><th>Study</th><th>Task</th><th>Task type</th><th>Outcome</th><th>Direction</th>${split ? "<th>Group</th>" : ""}<th>As reported</th><th>p</th></tr></thead><tbody>`
+  det.innerHTML = `<summary>The ${rows.length} ${byStudy ? "comparisons (one per study and type of task)" : "estimates"} as a table, those without a test included</summary><div class="tablewrap"><table><thead><tr><th>Study</th><th>Task</th><th>Task type</th><th>Outcome</th><th>Direction</th>${split ? "<th>Group</th>" : ""}<th>As reported</th><th>p</th></tr></thead><tbody>`
     + rows.map((d) => `<tr><td>${esc(d.study)}</td><td>${esc(d.taskName)}</td><td>${esc(labelOf(tables.entries, "task_label", d.taskLabel || "other"))}</td><td>${esc(d.measure)}${d.horizon ? ` · ${esc(d.horizon)}` : ""}</td><td>${esc(LABEL[directionOf(d)] || "")}</td>${split ? `<td>${esc(split[split.of(d)] ? split[split.of(d)].label : "")}</td>` : ""}<td class="n">${esc(d.effReported || "")}</td><td class="n">${esc(d.p || "")}</td></tr>`).join("")
     + "</tbody></table></div>";
   body.appendChild(det);

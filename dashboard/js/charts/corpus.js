@@ -6,6 +6,7 @@ import { valueOf, taskRoleCells, mergeTasks, studiesBy, OTHER_BAR } from "../cal
 import { tailRank } from "../calc/common.js";
 
 const d3 = window.d3;
+const escHtml = (x) => String(x == null ? "" : x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const optionSet = (table, column) => new Set(((table && table.col(column) && table.col(column).options) || []).map((o) => o.value || o.code));
 const pretty = (v) => acronyms(String(v || "").replace(/^other:\s*/, "other: ").replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase()));
 
@@ -22,10 +23,18 @@ export const FIELDS = {
 };
 
 let matrixExpanded = false;
+let matrixYear = null;          // the year the timeline under the chart stands on; null = every year (the user, 3 Dec 2026)
 
-export function drawMatrix(root, model, opts) {
-  const { tips, tables, labelOf } = opts;
+// The chart of tasks by AI role. `full` is the view under the bar filters above it (a click on a bar of who did the tasks, their
+// expertise or the design keeps only those studies here: the user, 3 Dec 2026); the timeline under the chart then keeps one year.
+export function drawMatrix(root, full, opts) {
+  const { tips, tables, labelOf, filtered } = opts;
   root.innerHTML = "";
+  const yearOf = new Map((full.papers || []).map((p) => [p.title, +String(p.date || p.year || "").slice(0, 4) || null]));
+  const mainRows = full.rows.filter((d) => d.role === "main" && d.arm && !d.subgroupRow);
+  const perYear = d3.rollups(mainRows.filter((d) => yearOf.get(d.title)), (v) => new Set(v.map((d) => d.study)).size, (d) => yearOf.get(d.title)).sort((x, y) => x[0] - y[0]);
+  if (matrixYear != null && !perYear.some(([y]) => y === matrixYear)) matrixYear = null;
+  const model = matrixYear == null ? full : { ...full, rows: full.rows.filter((d) => d.role === "reference" || yearOf.get(d.title) === matrixYear) };
   const m = taskRoleCells(model, optionSet(tables.entries, "task_label"), optionSet(tables.arms, "ai_role"), ridOf(model));
   const { cells, studiesByTask: papersByTask, tasks: allTasks, roles, taskTotal, roleTotal } = m;
 
@@ -36,13 +45,15 @@ export function drawMatrix(root, model, opts) {
   const top10 = namedTasks.slice(0, 10);
   const restTasks = allTasks.filter((t) => !top10.includes(t) && !groupTasks.includes(t));
 
-  const caption = collapsed
-    ? "Top 10 task types ranked by number of studies, with the rest grouped under Other. Each row shows how many studies cover that task type; circles show the split of tasks with a main estimate across AI roles. Hover any circle for the papers."
-    : "All task types ranked by number of studies. Each row shows how many studies cover that task type; circles show the split of tasks with a main estimate across AI roles. Hover any circle for the papers.";
+  const caption = (collapsed
+    ? "Top 10 task types ranked by number of studies, with the rest grouped under Other. "
+    : "All task types ranked by number of studies. ")
+    + "Each row shows how many studies cover that task type; circles show the split of tasks with a main estimate across AI roles. The light circle counts every task, the dark circle inside it the tasks of studies that appeared in a peer-reviewed journal or conference. "
+    + "Hover any circle for the papers. A click on a bar in the three charts above keeps only those studies here; the timeline under the chart keeps the studies of one year.";
   const body = block(root, "Tasks and the role the AI played", caption);
   body.style.overflowX = "auto";
   if (!allTasks.length) { body.innerHTML = `<p class="muted small">No main estimates under the current filter.</p>`; return; }
-  {
+  if (!filtered && matrixYear == null) {
     const topTasks = allTasks.filter((t) => t !== "other").slice(0, 3).map((t) => `${lc(labelOf(tables.entries, "task_label", t))} (${papersByTask.get(t).size} studies)`);
     const byRole = roles.filter((r) => r !== "other" && r !== "none").map((r) => ({ r, n: m.tasksOfRole(r) })).sort((a, b) => b.n - a.n);
     findings(root, `The <b>${m.studies} studies</b> report main estimates for ${m.taskCount} tasks. The most-studied kinds of task are ${andList(topTasks)}.`
@@ -53,6 +64,12 @@ export function drawMatrix(root, model, opts) {
         tasks_by_ai_role: Object.fromEntries(roles.map((r) => [r, (cells.get(`${t}|${r}`) || { nt: 0 }).nt]).filter(([, n]) => n)), rids: [...new Set(cs.flatMap((c) => [...c.rids]))] }; }),
       by_ai_role: roles.map((r) => ({ ai_role: r, label: labelOf(tables.arms, "ai_role", r), tasks: roleTotal(r), studies: m.studiesOfRole(r) })),
     } });
+  } else {
+    // under a filter or a year the paragraph says what is shown; it is not registered as the figure's statement of record
+    const p = document.createElement("p"); p.className = "findings";
+    p.innerHTML = `Shown: <b>${m.studies} ${m.studies === 1 ? "study" : "studies"}</b> with main estimates for ${m.taskCount} ${m.taskCount === 1 ? "task" : "tasks"}`
+      + (matrixYear != null ? `, published in ${matrixYear}` : "") + (filtered ? `, under the filter chosen above` : "") + ".";
+    (root.querySelector("h3") || root.firstChild).after(p);
   }
 
   const OTHER_KEY = "__other_collapsed__";
@@ -105,7 +122,7 @@ export function drawMatrix(root, model, opts) {
     const d = describeCount(`${name(tables.entries, "task_label", c.task)} · ${name(tables.arms, "ai_role", c.role)}`, "tasks", c.nt, [...c.papers],
       evidenceRows(c), [{ column: "task_label", label: "Task type", value: c.task }, { column: "ai_role", label: "AI role", value: c.role }, { column: "ai_model", label: "AI model", value: null }]);
     d.maxQuotes = 30;
-    d.values = [{ label: "tasks", value: c.nt }, { label: "studies", value: c.ns }];
+    d.values = [{ label: "tasks", value: c.nt }, { label: "of them in peer-reviewed studies", value: c.np }, { label: "studies", value: c.ns }];
     const parts = [];
     if (c.task === OTHER_KEY) parts.push(`Combines ${restTasks.length} other task types. Click “Other” or the button below to expand.`);
     if (c.taskNames.size) parts.push(`Tasks studied: ${summarizeList([...c.taskNames], 6)}`);
@@ -114,7 +131,11 @@ export function drawMatrix(root, model, opts) {
     d.note = parts.join("\n");
     return d;
   };
-  const circles = svg.append("g").selectAll("circle").data(vals).join("circle").attr("class", "mark").attr("cx", (c) => x(c.role)).attr("cy", (c) => y(c.task)).attr("r", (c) => size(c.nt)).attr("fill", "var(--c4)").attr("fill-opacity", 0.85);
+  // two circles a cell, one inside the other (the user, 3 Dec 2026, in place of the bars by peer review): every task in a light
+  // shade, the tasks of peer-reviewed studies in the full shade, both on the one area scale
+  const circles = svg.append("g").selectAll("circle").data(vals).join("circle").attr("class", "mark").attr("cx", (c) => x(c.role)).attr("cy", (c) => y(c.task)).attr("r", (c) => size(c.nt)).attr("fill", "var(--c4)").attr("fill-opacity", 0.3);
+  svg.append("g").selectAll("circle").data(vals.filter((c) => c.np > 0)).join("circle").attr("class", "mark").attr("cx", (c) => x(c.role)).attr("cy", (c) => y(c.task)).attr("r", (c) => size(c.np))
+    .attr("fill", "var(--c4)").attr("fill-opacity", 0.95).attr("stroke", "none").style("pointer-events", "none");
   svg.append("g").selectAll("text").data(vals).join("text").attr("class", "label").attr("x", (c) => x(c.role) + size(c.nt) + 4).attr("y", (c) => y(c.task) + 4).style("pointer-events", "none").style("font-size", "11px").text((c) => `${c.nt}`);
   tips.mark(circles, (c) => describe(c));
 
@@ -126,7 +147,29 @@ export function drawMatrix(root, model, opts) {
     ctl.appendChild(btn);
     body.appendChild(ctl);
   }
-  legend(body, [{ label: "tasks with a main estimate (area)", colour: "var(--c4)", round: true }]);
+  legend(body, [{ label: "tasks with a main estimate (area)", colour: "color-mix(in srgb, var(--c4d) 30%, white)", round: true },
+    { label: "of them in peer-reviewed studies", colour: "var(--c4)", round: true }]);
+  drawYears(body, perYear, () => drawMatrix(root, full, opts), new Set(mainRows.map((d) => d.study)).size);
+}
+
+// the timeline under the chart (the user, 3 Dec 2026): one bar a year of publication with its number of studies, and a marker that
+// keeps the chart to the studies of the year it stands on; at the left end it stands on every year
+function drawYears(body, perYear, again, total) {
+  if (perYear.length < 2) return;
+  const box = document.createElement("div"); box.className = "years";
+  const stops = [null, ...perYear.map((d) => d[0])], at = stops.indexOf(matrixYear), cols = stops.length;
+  const max = d3.max(perYear, (d) => d[1]) || 1;
+  box.innerHTML = `<p class="ctllab">Studies by year of publication</p>`
+    + `<div class="years-row"><button type="button" class="years-stop${matrixYear == null ? " on" : ""}" data-i="0"><span class="years-n">${total}</span><span class="years-bar" style="height:6px"></span><span class="years-y">all years</span></button>`
+    + perYear.map(([y, n], i) => `<button type="button" class="years-stop${matrixYear === y ? " on" : ""}" data-i="${i + 1}"><span class="years-n">${n}</span><span class="years-bar" style="height:${Math.max(3, Math.round(44 * n / max))}px"></span><span class="years-y">${y}</span></button>`).join("")
+    + `</div><input type="range" class="years-range" style="width:calc(${100 - 100 / cols}% + 16px);margin-left:calc(${50 / cols}% - 8px)" min="0" max="${stops.length - 1}" step="1" value="${Math.max(0, at)}" aria-label="year of publication: move the marker to keep the chart to one year">`
+    + `<p class="muted small years-say">${matrixYear == null ? "Move the marker, or click a year, to keep the chart to the studies published that year." : `Showing the ${perYear.find((d) => d[0] === matrixYear)[1]} studies published in ${matrixYear}. Move the marker to the left end for every year.`}</p>`;
+  const set = (i) => { matrixYear = stops[+i]; again(); };
+  box.querySelectorAll(".years-stop").forEach((b) => b.addEventListener("click", () => set(b.dataset.i)));
+  const range = box.querySelector(".years-range");
+  range.addEventListener("input", () => box.querySelectorAll(".years-stop").forEach((b) => b.classList.toggle("on", b.dataset.i === range.value)));
+  range.addEventListener("change", () => set(range.value));
+  body.appendChild(box);
 }
 
 // one bar per option: how many studies have a contrast row with that value, under the other filters;
@@ -140,13 +183,24 @@ export function drawBars(root, model, { tables, labelOf, state, view, onToggle }
     { title: "Who did the tasks", field: "sample_population_type" },
     { title: "Expertise of the sample", field: "sample_expertise" },
     { title: "Research design", field: "research_design", study: true },          // clickable like the other two (the user, 29 Nov 2026)
-    { title: "Peer review", field: "peer_reviewed", study: true },                 // the user, 30 Nov 2026
-  ];
+  ];                                                                               // peer review is the inner circle of the chart below since 3 Dec 2026
+  // the studies behind a bar, on hover (the bars said "hover" and carried only the browser's slow title: the user, 3 Dec 2026)
+  let tip = document.querySelector(".ml-tip.bar-tip");
+  if (!tip) { tip = document.createElement("div"); tip.className = "ml-tip bar-tip"; tip.style.display = "none"; tip.style.pointerEvents = "none"; document.body.appendChild(tip); }
+  const showTip = (ev, d) => {
+    const ps = [...d.papers].sort((x, y) => x.localeCompare(y));
+    tip.innerHTML = `<div class="ml-title">${escHtml(d.label)}</div><div class="ml-vals">${d.n} ${d.n === 1 ? "study" : "studies"}</div>`
+      + `<div class="ml-note">${escHtml(ps.slice(0, 14).join("; "))}${ps.length > 14 ? ` and ${ps.length - 14} more` : ""}</div><div class="ml-note" style="opacity:.75">Click the bar to keep only these studies in the chart below.</div>`;
+    tip.style.display = "block";
+    const w = tip.offsetWidth, h = tip.offsetHeight, x = Math.min(window.innerWidth - w - 8, ev.clientX + 14), y = ev.clientY + 16 + h > window.innerHeight ? ev.clientY - h - 10 : ev.clientY + 16;
+    tip.style.left = `${Math.max(8, x)}px`; tip.style.top = `${Math.max(8, y)}px`;
+  };
+  const hideTip = () => { tip.style.display = "none"; };
   for (const sp of specs) { sp.card = document.createElement("div"); sp.card.className = "card"; root.appendChild(sp.card); }
   for (const sp of specs) {
     const body = block(sp.card, sp.title, (sp.field === "peer_reviewed" ? "Studies by where they appeared when the search was run: a journal article or a conference paper, or a working paper, preprint, report or thesis. "
       : sp.study ? "Studies by the design recorded for their main comparison. " : "Studies with at least one AI arm of this kind. ")
-      + "A kind with fewer than two studies is counted under Other. Click a bar to keep only those studies in the other charts here; click again to release.");
+      + "A kind with fewer than two studies is counted under Other. Hover a bar for its studies. Click a bar to keep only those studies in the chart below and in the two charts beside this one; click again to release.");
     const rows = view(sp.field).rows.filter((d) => d.role !== "reference");
     const named = (v) => FIELDS[sp.field].name(v, tables, labelOf);
     const bars = studiesBy(rows, sp.field, ridOf(model));
@@ -168,7 +222,8 @@ export function drawBars(root, model, { tables, labelOf, state, view, onToggle }
     row.append("rect").attr("class", "mark").attr("x", left).attr("y", 5).attr("height", rh - 10).attr("rx", 3).attr("width", (d) => Math.max(2, x(d.n)))
       .attr("fill", (d) => (isSel(d) ? "var(--c1d)" : sel != null ? "var(--grey)" : "var(--c1)"));
     row.append("text").attr("class", "label").attr("x", (d) => left + Math.max(2, x(d.n)) + 6).attr("y", rh / 2 + 4).text((d) => d.n);
-    row.append("title").text((d) => `${d.label}: ${d.n} stud${d.n === 1 ? "y" : "ies"} — ${d.papers.join("; ")}`);
-    row.on("click", (ev, d) => onToggle(sp.field, d.v === OTHER_BAR ? d.codes : d.v));
+    row.append("rect").attr("x", 0).attr("y", 0).attr("width", W).attr("height", rh).attr("fill", "transparent");      // the whole row takes the pointer
+    row.on("mouseenter", showTip).on("mousemove", showTip).on("mouseleave", hideTip);
+    row.on("click", (ev, d) => { hideTip(); onToggle(sp.field, d.v === OTHER_BAR ? d.codes : d.v); });
   }
 }
