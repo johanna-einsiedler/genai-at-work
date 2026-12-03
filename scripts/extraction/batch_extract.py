@@ -88,7 +88,7 @@ def run(a):
     tt = all_titles()
     store = S.STORE / f"split_{S.split_hash()}_{S.MODEL}"
     store.mkdir(parents=True, exist_ok=True)
-    state_f = state_dir(out, a.prefix) / "batch_state.json"
+    state_f = state_dir(out, a.prefix) / f"batch_state_{a.prefix}.json"   # a run's own start: the budget is the run's, not the folder's (the first run's file is batch_state.json)
     state = json.loads(state_f.read_text()) if state_f.exists() else {"spent_at_start": spent(store, S.MODEL), "started_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
     state_f.write_text(json.dumps(state, indent=1))
     used = lambda: spent(store, S.MODEL) - state["spent_at_start"]
