@@ -4,6 +4,8 @@
     python3 -m scripts.extraction.t3_record --draw 10            # the trial's papers -> labeling/t3/trial/papers.csv
     python3 -m scripts.extraction.t3_record --run --yes          # two readings a paper (live), quotes checked
     python3 -m scripts.extraction.t3_record --review             # labeling/t3/trial/review.md and summary.json, no model call
+    python3 -m scripts.extraction.t3_record --all --batch --yes  # every included T3 paper, one reading, as batch jobs (half price)
+    python3 -m scripts.extraction.t3_record --export             # labeling/t3/records.jsonl, papers.csv, findings.csv, summary.json; no model call
 
 The extraction in use (split.py) is the Work experiments tier's: tasks, arms with and without the AI, estimates of the
 AI's effect on work output. A T3 paper has none of these. It relates an AI variable (an exposure index, adoption, the
@@ -240,6 +242,101 @@ def run(a):
     return review(a)
 
 
+def included():
+    """The T3 papers the full-text rule includes and whose text is readable: [{record_id, title, …}]."""
+    return [r for r in csv.DictReader(DECISIONS.open(encoding="utf-8")) if r["decision"].startswith("included") and (TXT / f"{r['record_id']}.txt").exists()]
+
+
+def run_all(a):
+    """One reading (r1) of every included paper. With --batch the calls go as batch jobs; what a job leaves open is called live."""
+    from .llm import MODEL, Cache, cached_call, client as make_client, spent
+    (OUT / "prompts").mkdir(parents=True, exist_ok=True)
+    (OUT / "prompts" / f"t3_record_{VERSION}.md").write_text(f"<!-- the T3 record, {VERSION}; hash {phash()} (prompt and schema) -->\n\n" + prompt(), encoding="utf-8")
+    ps, sdir = included(), store()
+    if a.limit:
+        ps = ps[:a.limit]
+    P, SC = prompt(), schema()
+    have = sum(1 for r in ps if (sdir / f"{r['record_id']}.jsonl").exists() and Cache(sdir / f"{r['record_id']}.jsonl").get("t3_record:r1"))
+    print(f"{len(ps)} included papers, {have} with a record, {len(ps) - have} to read (prompt {phash()}, {MODEL})", flush=True)
+    if not a.yes:
+        print("pass --yes to run"); return 0
+
+    def ask(client, r):
+        text = (TXT / f"{r['record_id']}.txt").read_text(encoding="utf-8", errors="ignore")[:600_000]
+        return cached_call(Cache(sdir / f"{r['record_id']}.jsonl"), client, "t3_record:r1", P, f"Title: {r['title']}\n\n{text}", SC, model=MODEL, max_tokens=32000)
+    if a.batch:
+        from ..screening.fulltext_batch import rounds
+
+        def build(col):
+            for r in ps:
+                ask(col, r)
+        rounds(build, "t3rec", MODEL)
+    client = make_client()
+
+    def one(r):
+        try:
+            ask(client, r)
+        except Exception as e:  # noqa: BLE001
+            return f"{r['record_id']}: {str(e)[:120]}"
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        errs = [e for e in ex.map(one, ps) if e]
+    for e in errs[:10]:
+        print("  ", e)
+    print(f"${spent(sdir, MODEL):.2f} for the answers in this store (thinking included, batch answers at half price)")
+    return export(a)
+
+
+def export(a):
+    """The records of the included papers as files: records.jsonl (as answered, with the quote checks), papers.csv (one row
+    a paper), findings.csv (one row a finding), summary.json."""
+    import os
+    os.environ.setdefault("FULLTEXT_TIER", "T3")
+    from ..screening import fulltext_judge as J
+    from .llm import Cache
+    J.TXT = TXT
+    sdir = store()
+    recs, prow, frow, quotes = [], [], [], Counter()
+    for r in included():
+        f = sdir / f"{r['record_id']}.jsonl"
+        ans = (Cache(f).get("t3_record:r1") or {}).get("answer") if f.exists() else None
+        if not ans:
+            continue
+        _, pages = J.load_text(r["record_id"])
+
+        def chk(q):
+            st = J.check_quote(q.get("quote"), int(q.get("page") or 0), pages)
+            quotes["found" if st in J.FOUND else "not found"] += 1
+            return st
+        p = ans["paper"]
+        ev = {k: chk(v) for k, v in p["evidence"].items()}
+        for i, x in enumerate(ans["findings"], 1):
+            x["_check"] = chk(x)
+            frow.append({"record_id": r["record_id"], "finding": i, **{k: (x[k] if not isinstance(x[k], bool) else int(x[k])) for k in
+                         ("finding_type", "outcome_measure", "population", "comparison", "direction", "estimate", "estimate_unit", "uncertainty", "horizon", "is_main", "page", "quote")}, "quote_check": x["_check"]})
+        prow.append({"record_id": r["record_id"], "title": r["title"], "doi": r.get("doi", ""), "judge_lowest_mean": r.get("lowest_mean", ""), "fits": ans["fit"]["fits"], "fit_note": ans["fit"]["fit_note"],
+                     **{k: ("|".join(p[k]) if isinstance(p[k], list) else p[k]) for k in list(SHARED) + ["ai_scope", "exposure_measure", "exposure_basis", "data_names", "countries", "period_start_year",
+                                                                                                         "period_end_year", "sample_size", "n_observations", "document_type"]},
+                     "n_findings": len(ans["findings"]), "n_main_findings": sum(1 for x in ans["findings"] if x["is_main"]), **{f"evidence_{k}": v for k, v in ev.items()}})
+        recs.append({"record_id": r["record_id"], "title": r["title"], "prompt": phash(), "record": ans, "evidence_checks": ev})
+    if not recs:
+        print("no record yet"); return 0
+    with (OUT / "records.jsonl").open("w", encoding="utf-8") as f:
+        for x in recs:
+            f.write(json.dumps(x, ensure_ascii=False) + "\n")
+    for name, rows in (("papers.csv", prow), ("findings.csv", frow)):
+        with (OUT / name).open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+    summary = {"papers": len(recs), "of_included": len(included()), "prompt": phash(), "version": VERSION, "fits": dict(Counter(x["fits"] for x in prow).most_common()),
+               "findings": len(frow), "main_findings": sum(x["is_main"] for x in frow), "quotes": dict(quotes),
+               "document_type": dict(Counter(x["document_type"] for x in prow).most_common()), "ai_measure": dict(Counter(x["ai_measure"] for x in prow).most_common()),
+               "research_design": dict(Counter(x["research_design"] for x in prow).most_common()), "data_source": dict(Counter(d for x in prow for d in x["data_source"].split("|") if d).most_common()),
+               "unit_of_analysis": dict(Counter(x["unit_of_analysis"] for x in prow).most_common()), "finding_type": dict(Counter(x["finding_type"] for x in frow).most_common()),
+               "direction_of_main_findings": dict(Counter(x["direction"] for x in frow if x["is_main"]).most_common())}
+    (OUT / "summary.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps(summary, indent=1))
+    return 0
+
+
 def same(x, y):
     return json.dumps(x, sort_keys=True) == json.dumps(y, sort_keys=True)
 
@@ -305,7 +402,13 @@ def review(a):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--draw", type=int); ap.add_argument("--run", action="store_true"); ap.add_argument("--review", action="store_true"); ap.add_argument("--yes", action="store_true")
+    ap.add_argument("--all", action="store_true", help="every included T3 paper, one reading"); ap.add_argument("--batch", action="store_true"); ap.add_argument("--export", action="store_true")
+    ap.add_argument("--limit", type=int)
     a = ap.parse_args()
+    if a.all:
+        return run_all(a)
+    if a.export:
+        return export(a)
     if a.draw:
         return draw(a.draw)
     if a.run:

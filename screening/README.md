@@ -74,8 +74,9 @@ working paper in `data/pdfs/initial_set/`: 640 people, included, not extracted).
 
 **Its audit.** `scripts/screening/doc_audit.py` (`--draw`, `--page`, `--score EXPORT.json`; files under
 `fulltext/T1/document/audit/`) draws one blind reading over the pool and the widened search together: every paper the
-check took out that the later stages had kept (48, a census), 30 of the 138 it took out that were excluded anyway (in
-proportion to the reasons), the 11 it let go on with a note, and 15 it passed, mixed unmarked: 104 papers. The page
+check took out that the later stages had kept (48, a census), the 11 it let go on with a note, and 15 it passed, mixed
+unmarked: 74 papers. The 138 papers it took out that a later stage had excluded anyway are not read (the user, 3 Dec
+2026): a wrong answer on them changes nothing in the review. The page
 shows the title, the page count, the start and end of the text and the PDF, nothing of the model; the reader answers
 the check's own questions. Not read yet.
 

@@ -10,8 +10,8 @@ Who is read (pool and widened search together; the check is one):
 
     kept      every paper the check took out that the later stages had kept or included: these are the exclusions that
               change the review (a census)
-    excluded  a random N_OTHER of the papers it took out that a later stage had excluded anyway, in proportion to the
-              reasons
+    excluded  (left out since the user's word of 3 Dec 2026, WITH_EXCLUDED_ANYWAY) a random N_OTHER of the papers it
+              took out that a later stage had excluded anyway: a wrong answer on these changes nothing in the review
     listed    every paper the check let go on with a note (the two runs differ, or the file's title is not the
               record's): the reader settles these
     passed    a random N_PASS of the papers it passed, so that the reader cannot tell the check's answer from the page
@@ -44,6 +44,7 @@ OUT = SETS["pool"] / "audit"
 KEY = OUT / "labels_sample.csv"
 REFERENCE = OUT / "labels_reference.csv"
 SEED, N_OTHER, N_PASS = 20261203, 30, 15
+WITH_EXCLUDED_ANYWAY = False
 DRIVE = Path("/Volumes/J")
 E = html.escape
 
@@ -69,8 +70,12 @@ def draw(a):
         pick += rnd.sample(rs, min(len(rs), max(1, round(N_OTHER * len(rs) / len(other)))))
     listed = [r for r in rows if r["decision"].startswith("passes:")]
     passed = rnd.sample(sorted((r for r in rows if r["decision"] == "passes"), key=lambda r: r["record_id"]), N_PASS)
+    # the user, 3 Dec 2026: the papers a later stage excluded anyway are left out of the reading. A wrong answer of the check on
+    # them changes nothing in the review, and the check's error that matters is the one on papers that would have stayed. The
+    # sample is still drawn, so that the papers passed stay the same ones as in the first page.
+    groups = (("kept", kept), ("listed", listed), ("passed", passed)) + ((("excluded", pick),) if WITH_EXCLUDED_ANYWAY else ())
     out = [{"record_id": r["record_id"], "set": r["set"], "group": g, "check_decision": r["decision"], "later_verdict": r["later_verdict"], "pages": r["pages"], "title": r["title"]}
-           for g, rs in (("kept", kept), ("excluded", pick), ("listed", listed), ("passed", passed)) for r in rs]
+           for g, rs in groups for r in rs]
     OUT.mkdir(parents=True, exist_ok=True)
     with KEY.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0].keys())); w.writeheader(); w.writerows(out)
