@@ -175,7 +175,7 @@
     aiskill: "exclude",
     sig: "all",
     elDim: "data_source",
-    elGroup: "junior_all",
+    elGroup: "entry_level_junior",
     elUnit: "findings",
     search: "",
     activeFilter: null,
@@ -376,22 +376,26 @@
       const entryN = subPapers.filter((p) => ENTRY_PIDS.has(p.id)).length;
       const topInt = countBy(subPapers, (p) => p.treatment_intensity_type);
       if (key === "Multi-country") {
-        // Mini histogram of continents across the single-country corpus + multi-country platform breakdown
-        const contCounts = new Map();
-        papers.forEach((p) => {
-          const seen = new Set();
-          p.countries.forEach((c) => {
-            const cont = CONTINENT_MAP[c];
-            if (cont && !seen.has(cont)) {
-              seen.add(cont);
-              contCounts.set(cont, (contCounts.get(cont) || 0) + 1);
-            }
-          });
+        // Classify the 23 multi-country studies themselves (not single-country US studies!)
+        const mcCats = new Map();
+        subPapers.forEach((p) => {
+          const hay = (p.title + " " + p.data_source.join(" ") + " " + p.providers.join(" ")).toLowerCase();
+          let cat = "Global / multi-region panel";
+          if (/upwork|freelancer|fiverr|online_freelancing|github|stack overflow|online_platform/.test(hay)) {
+            cat = "Global digital / freelance platforms";
+          } else if (/europe|eu-27|eu27|oecd/.test(hay)) {
+            cat = "Europe / OECD cross-country";
+          } else if (/developing|global south|advanced and developing/.test(hay)) {
+            cat = "Advanced & developing economies";
+          }
+          mcCats.set(cat, (mcCats.get(cat) || 0) + 1);
         });
-        const sortedCont = [...contCounts.entries()].sort((a, b) => b[1] - a[1]);
+        const sortedMc = [...mcCats.entries()].sort((a, b) => b[1] - a[1]);
         const topProv = countBy(subPapers, (p) => p.providers.filter((x) => x !== "Other / custom"));
-        body += `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Named-country corpus by region</div>${miniBarsHtml(sortedCont, 5)}</div>`;
-        body += `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Top global platforms / providers</div>${pillsHtml(topProv, 5)}</div>`;
+        const ex = subPapers.slice(0, 3).map((p) => `<div class="lm-tt-ex">${esc(p.title.length > 74 ? p.title.slice(0, 72) + "…" : p.title)}</div>`).join("");
+        body += `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Multi-country scope (${subPapers.length} studies)</div>${miniBarsHtml(sortedMc, 5)}</div>`;
+        if (topProv.length) body += `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Top global platforms / providers</div>${pillsHtml(topProv, 5)}</div>`;
+        body += `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Example studies</div>${ex}</div>`;
       } else {
         const topData = countBy(subPapers, (p) => p.data_source);
         body += `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Entry-level / junior focus</div><span class="meta">${entryN} of ${subPapers.length} studies (${Math.round((100 * entryN) / Math.max(1, subPapers.length))}%) report junior/entry-level findings</span></div>`;
@@ -609,12 +613,15 @@
           const sorted = [...idxCounts.entries()].sort((a, b) => b[1] - a[1]);
           extra = `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Exposure indices in this cell</div>${miniBarsHtml(sorted, 5)}</div>`;
         }
+        const cellDef = s === "none"
+          ? `No single launch shock; measures treatment via: ${DEFS[i] || lbl(i)}`
+          : `Uses ${lbl(s)} as onset combined with: ${DEFS[i] || lbl(i)}`;
         tt.innerHTML = `
           <div class="lm-tt-head">
             <span class="lm-tt-title">${esc(lbl(s))} × ${esc(lbl(i))}</span>
             <span class="lm-tt-n">${sub.length} ${sub.length === 1 ? "study" : "studies"}</span>
           </div>
-          <div class="lm-tt-def">${esc(DEFS[s] || "")}</div>
+          <div class="lm-tt-def">${esc(cellDef)}</div>
           ${extra}
           <div class="lm-tt-sec"><div class="lm-tt-sec-label">Top outcomes</div>${pillsHtml(topOut, 4)}</div>
           <div class="lm-tt-sec"><div class="lm-tt-sec-label">Top countries</div>${pillsHtml(topCtry, 4)}</div>
@@ -685,11 +692,33 @@
     }
   }
 
-  function renderDirBars(containerId, specs) {
+  function formatEst(f) {
+    if (!f.estimate) return "";
+    const uMap = { percent: "%", percentage_points: " pp", log_points: " log pts", standard_deviations: " SD", level: "", share: " share", other: "", none: "" };
+    const u = uMap[f.unit] ?? "";
+    const raw = String(f.estimate).trim();
+    if (!u || raw.endsWith("%") || raw.toLowerCase().includes("pp") || raw.toLowerCase().includes("log")) return raw;
+    return raw + u;
+  }
+
+  function filterRowsBySeg(rows, segCls) {
+    if (segCls === "loss") return rows.filter((f) => f.econ_dir === "contraction_or_loss");
+    if (segCls === "null") return rows.filter((f) => f.econ_dir === "no_clear_change");
+    if (segCls === "gain") return rows.filter((f) => f.econ_dir === "expansion_or_gain");
+    return rows.filter((f) => !["contraction_or_loss", "no_clear_change", "expansion_or_gain"].includes(f.econ_dir));
+  }
+
+  function renderDirBars(containerId, specs, unitMode) {
     const el = document.getElementById(containerId);
-    const unitWord = state.unit === "findings" ? "findings" : "papers";
-    el.innerHTML = specs.map((sp) => {
+    const tt = document.getElementById("lm-tooltip");
+    const mode = unitMode || state.unit;
+    const unitWord = mode === "findings" ? "findings" : "papers";
+
+    el.innerHTML = specs.map((sp, rIdx) => {
+      const saved = state.unit;
+      state.unit = mode;
       const c = bucketCounts(sp.rows);
+      state.unit = saved;
       if (c.total === 0) {
         return `<div class="lm-dir-row"><div class="lm-dir-label">${esc(sp.label)}</div><div class="meta">No matching ${unitWord}</div><div class="lm-dir-n">0</div></div>`;
       }
@@ -702,7 +731,7 @@
       const bars = segs.map((s) => {
         const pct = (100 * s.n) / c.total;
         const txt = pct >= 10 ? s.n : "";
-        return `<div class="lm-bar-seg ${s.cls}" style="width:${pct.toFixed(2)}%" title="${esc(s.name)}: ${s.n} ${unitWord} (${pct.toFixed(0)}%)">${txt}</div>`;
+        return `<div class="lm-bar-seg ${s.cls}" data-ridx="${rIdx}" data-seg="${s.cls}" data-segname="${esc(s.name)}" data-n="${s.n}" data-pct="${pct.toFixed(0)}" style="width:${pct.toFixed(2)}%">${txt}</div>`;
       }).join("");
       return `
         <div class="lm-dir-row">
@@ -711,6 +740,47 @@
           <div class="lm-dir-n">n = ${c.total}</div>
         </div>`;
     }).join("");
+
+    // Segment-specific color hovers showing ONLY matching findings + printed estimates
+    el.querySelectorAll(".lm-bar-seg").forEach((segEl) => {
+      segEl.addEventListener("mouseenter", (ev) => {
+        const sp = specs[Number(segEl.dataset.ridx)];
+        const segCls = segEl.dataset.seg;
+        const segName = segEl.dataset.segname;
+        const nVal = Number(segEl.dataset.n);
+        const pct = segEl.dataset.pct;
+        const matchedF = filterRowsBySeg(sp.rows, segCls);
+        const uniqueP = new Set(matchedF.map((f) => f.pid)).size;
+        const ordered = [...matchedF].sort((a, b) => (b.estimate ? 1 : 0) - (a.estimate ? 1 : 0));
+        const exHtml = ordered.slice(0, 5).map((f) => {
+          const p = PAPER_MAP.get(f.pid);
+          const est = formatEst(f);
+          const estBadge = est ? `<strong>${esc(est)}</strong> · ` : "";
+          const ctry = p && p.countries.length ? p.countries[0] : "";
+          const t = p ? (p.title.length > 52 ? p.title.slice(0, 50) + "…" : p.title) : "";
+          return `<div class="lm-tt-ex">${estBadge}${esc(f.outcome)}${f.population ? " (" + esc(f.population.slice(0, 32)) + ")" : ""}<br><span class="meta">${esc(t)}${ctry ? " · " + esc(ctry) : ""}</span></div>`;
+        }).join("");
+        const more = ordered.length > 5 ? `<div class="lm-tt-hint">+ ${ordered.length - 5} more ${segName.toLowerCase()} findings in this bar</div>` : "";
+        tt.innerHTML = `
+          <div class="lm-tt-head">
+            <span class="lm-tt-title">${esc(sp.label)} — ${esc(segName)}</span>
+            <span class="lm-tt-n">${nVal} ${unitWord} (${pct}%)</span>
+          </div>
+          <div class="lm-tt-def">${matchedF.length} matching findings across ${uniqueP} ${uniqueP === 1 ? "study" : "studies"}.</div>
+          <div class="lm-tt-sec"><div class="lm-tt-sec-label">Examples with printed estimates</div>${exHtml || '<span class="meta">No individual findings listed</span>'}</div>
+          ${more}`;
+        tt.style.display = "block";
+        tt.setAttribute("aria-hidden", "false");
+        positionTooltip(tt, ev);
+      });
+      segEl.addEventListener("mousemove", (ev) => {
+        if (tt.style.display === "block") positionTooltip(tt, ev);
+      });
+      segEl.addEventListener("mouseleave", () => {
+        tt.style.display = "none";
+        tt.setAttribute("aria-hidden", "true");
+      });
+    });
   }
 
   function renderDirections() {
@@ -722,16 +792,9 @@
     ]);
 
     const empDem = rows.filter((f) => f.type === "employment_hiring" || f.type === "labor_demand");
-    renderDirBars("lm-chart-career", [
-      { label: "Entry-level / junior", sub: "Young, 0–3 yrs, grads, novices", rows: empDem.filter((f) => f.career_stage === "entry_level_junior") },
-      { label: "Junior vs. senior gap", sub: "Direct seniority ratio / gap", rows: empDem.filter((f) => f.career_stage === "junior_vs_senior_gap") },
-      { label: "Senior / experienced", sub: "Older, experienced, managers", rows: empDem.filter((f) => f.career_stage === "senior_experienced") },
-      { label: "All workers", sub: "No career-stage split", rows: empDem.filter((f) => f.career_stage === "all_workers") },
-    ]);
-
     renderDirBars("lm-chart-channel", [
-      { label: "Automation / substitution", sub: "Replacement, labor-saving", rows: empDem.filter((f) => f.channel === "automation_substitution") },
-      { label: "Augmentation / complementarity", sub: "Assistance, human-AI collab.", rows: empDem.filter((f) => f.channel === "augmentation_complementarity") },
+      { label: "Automation / substitution", sub: "Replacement, labor-saving, displacement", rows: empDem.filter((f) => f.channel === "automation_substitution") },
+      { label: "Augmentation / complementarity", sub: "Assistance, human-AI collaboration", rows: empDem.filter((f) => f.channel === "augmentation_complementarity") },
       { label: "General / undifferentiated", sub: "Overall exposure or adoption", rows: empDem.filter((f) => f.channel === "general_undifferentiated") },
     ]);
   }
@@ -828,7 +891,6 @@
     const coreTypes = new Set(["employment_hiring", "labor_demand", "wages_earnings"]);
     const rows = DATA.findings.filter((f) => {
       if (!coreTypes.has(f.type) || f.job_scope === "ai_specific_jobs_or_skills") return false;
-      if (state.elGroup === "junior_all") return f.career_stage === "entry_level_junior" || f.career_stage === "junior_vs_senior_gap";
       return f.career_stage === state.elGroup;
     });
 
@@ -842,14 +904,13 @@
       sector_focus: "sector",
     };
     const groupLabels = {
-      junior_all: "Junior / entry-level (incl. gap)",
-      entry_level_junior: "Entry-level only",
+      entry_level_junior: "Entry-level / junior",
       senior_experienced: "Senior / experienced",
     };
     const nPapers = new Set(rows.map((r) => r.pid)).size;
     document.getElementById("lm-el-title").textContent = `${groupLabels[state.elGroup]} findings by ${dimLabels[state.elDim]}`;
     document.getElementById("lm-el-caption").textContent =
-      `${rows.length} core labor-market main findings across ${nPapers} studies (employment, hiring, labor demand, wages; excl. AI-skill-only postings). Hover any bar for study details.`;
+      `${rows.length} core labor-market main findings across ${nPapers} studies (employment, hiring, labor demand, wages; excl. AI-skill-only postings). Hover any color segment for matching findings and printed estimates.`;
 
     const byKey = new Map();
     rows.forEach((f) => {
@@ -870,9 +931,6 @@
     });
 
     const sorted = [...byKey.entries()].sort((a, b) => b[1].length - a[1].length).slice(0, 8);
-    const el = document.getElementById("lm-el-chart");
-    const tt = document.getElementById("lm-tooltip");
-    const unitWord = state.elUnit === "findings" ? "findings" : "papers";
     const chLabels = {
       automation_substitution: "Automation / substitution",
       augmentation_complementarity: "Augmentation / complementarity",
@@ -881,71 +939,20 @@
     const idMap = { none: "Descriptive / none" };
 
     if (!sorted.length) {
-      el.innerHTML = `<p class="meta">No matching findings for this combination.</p>`;
+      document.getElementById("lm-el-chart").innerHTML = `<p class="meta">No matching findings for this combination.</p>`;
       return;
     }
 
-    el.innerHTML = sorted.map(([k, kRows], idx) => {
-      const savedUnit = state.unit;
-      state.unit = state.elUnit;
-      const c = bucketCounts(kRows);
-      state.unit = savedUnit;
-      const segs = [
-        { cls: "loss", n: c.loss, name: "Contraction / loss" },
-        { cls: "null", n: c.null, name: "No clear change" },
-        { cls: "gain", n: c.gain, name: "Expansion / gain" },
-        { cls: "other", n: c.other, name: "Mixed / descriptive" },
-      ].filter((s) => s.n > 0);
-      const bars = segs.map((s) => {
-        const pct = (100 * s.n) / c.total;
-        const txt = pct >= 10 ? s.n : "";
-        return `<div class="lm-bar-seg ${s.cls}" style="width:${pct.toFixed(2)}%">${txt}</div>`;
-      }).join("");
+    const specs = sorted.map(([k, kRows]) => {
       const name = state.elDim === "channel" ? (chLabels[k] || lbl(k)) : lbl(k, state.elDim === "id_strategy" ? idMap : null);
       const subN = new Set(kRows.map((r) => r.pid)).size;
-      return `
-        <div class="lm-dir-row lm-el-row" data-idx="${idx}" style="cursor:pointer">
-          <div class="lm-dir-label">${esc(name)}<span class="lm-dir-sub">${subN} ${subN === 1 ? "study" : "studies"}</span></div>
-          <div class="lm-bar-track">${bars}</div>
-          <div class="lm-dir-n">n = ${c.total}</div>
-        </div>`;
-    }).join("");
-
-    el.querySelectorAll(".lm-el-row").forEach((rowEl) => {
-      const idx = Number(rowEl.dataset.idx);
-      const [k, kRows] = sorted[idx];
-      const name = state.elDim === "channel" ? (chLabels[k] || lbl(k)) : lbl(k, state.elDim === "id_strategy" ? idMap : null);
-      rowEl.addEventListener("mouseenter", (ev) => {
-        const savedUnit = state.unit;
-        state.unit = state.elUnit;
-        const c = bucketCounts(kRows);
-        state.unit = savedUnit;
-        const exHtml = kRows.slice(0, 4).map((f) => {
-          const p = PAPER_MAP.get(f.pid);
-          const dirShort = f.econ_dir === "contraction_or_loss" ? "Loss" : f.econ_dir === "expansion_or_gain" ? "Gain" : f.econ_dir === "no_clear_change" ? "Null" : "Desc/Mix";
-          const est = f.estimate ? ` (${f.estimate})` : "";
-          const t = p ? (p.title.length > 52 ? p.title.slice(0, 50) + "…" : p.title) : "";
-          return `<div class="lm-tt-ex"><strong>${dirShort}${esc(est)}:</strong> ${esc(f.outcome)} — <em>${esc(t)}</em></div>`;
-        }).join("");
-        tt.innerHTML = `
-          <div class="lm-tt-head">
-            <span class="lm-tt-title">${esc(name)}</span>
-            <span class="lm-tt-n">${c.total} ${unitWord}</span>
-          </div>
-          <div class="lm-tt-def">Loss: <strong>${c.loss}</strong> · No clear change: <strong>${c.null}</strong> · Gain: <strong>${c.gain}</strong> · Mixed/desc: <strong>${c.other}</strong></div>
-          <div class="lm-tt-sec"><div class="lm-tt-sec-label">Example findings</div>${exHtml}</div>`;
-        tt.style.display = "block";
-        tt.setAttribute("aria-hidden", "false");
-        positionTooltip(tt, ev);
-      });
-      rowEl.addEventListener("mousemove", (ev) => {
-        if (tt.style.display === "block") positionTooltip(tt, ev);
-      });
-      rowEl.addEventListener("mouseleave", () => {
-        tt.style.display = "none";
-        tt.setAttribute("aria-hidden", "true");
-      });
+      return {
+        label: name,
+        sub: `${subN} ${subN === 1 ? "study" : "studies"}`,
+        rows: kRows,
+      };
     });
+    renderDirBars("lm-el-chart", specs, state.elUnit);
   }
 
   function renderAll() {
