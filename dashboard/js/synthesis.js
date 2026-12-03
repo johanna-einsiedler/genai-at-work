@@ -12,7 +12,7 @@ const SECTION_EL = { covered: "#covered", effects: "#effects", overtime: "#over-
 const RID = /^[0-9a-f]{12}$/, EST = /^([0-9a-f]{12}):(.+)$/;
 const FIG_LABEL = {
   "covered.tasks_roles": "tasks × AI role", "covered.sample_population_type": "who did the tasks", "covered.sample_expertise": "expertise",
-  "effects.percent": "percent strip", "effects.over_time": "over time", "effects.pooled": "pooled estimates",
+  "effects.percent": "percent strip", "effects.over_time": "size by year", "effects.over_time_counts": "count by year", "effects.pooled": "pooled estimates",
   "subgroups.skill": "skill & experience", "subgroups.occupation": "occupation / role", "subgroups.other": "other splits",
 };
 const figLabel = (k) => FIG_LABEL[k] || (k.startsWith("effects.direction.") ? `direction: ${k.slice(18).replace(/_/g, " ").replace("productivity ", "")}` : k);

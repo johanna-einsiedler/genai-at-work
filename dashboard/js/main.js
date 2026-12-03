@@ -5,7 +5,7 @@ import { loadAll, statusLine } from "./load.js";
 import { colourScale, tidyAbout } from "./charts/shared.js";
 import { drawPercent } from "./charts/percent.js";
 import { drawWhoBenefits } from "./charts/who-benefits.js";
-import { drawOverTime } from "./charts/over-time.js";
+import { drawOverTimeBars } from "./charts/over-time-bars.js";
 import { drawDirection } from "./charts/direction.js";
 import { directionFigure } from "./calc/direction.js";
 import { code } from "./derive.js";
@@ -148,7 +148,8 @@ async function main() {
     // benefits read the headline estimates and carry their own controls
     const own = { mode: "main", taskLabel: state.taskLabel };
     fig("#fx-pct", (el) => drawPercent(el, core, { tips: tipsFx, tables, colour, classLabel, state: own }));
-    fig("#fx-time", (el) => drawOverTime(el, core, { tips: tipsTime, tables, classLabel, labelOf, split: null, state: own }));
+    // the cumulative line figure of the effects over time left the page on 3 Dec 2026 (the user); charts/over-time.js keeps it
+    fig("#fx-time-bars", (el) => drawOverTimeBars(el, core, { tips: tipsTime, tables, classLabel, labelOf, state: own }));
     fig("#sub", (el) => drawWhoBenefits(el, core, { tips: tipsSub, tables, colour, state: own, subgroups }));
     fig("#fx-expertise", (el) => drawExpertise(el, core, { tips: tipsEx, tables, subgroups, classLabel }));
     tidyAbout();
