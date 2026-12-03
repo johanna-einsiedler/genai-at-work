@@ -7,10 +7,16 @@
 // Across studies: the headline estimates of time saved and of output quality, one unit per study and task type (calc/direction.js),
 // for the studies whose sample is expert and for those whose sample is not, on the percent scale. This second comparison sets
 // different studies side by side; it is no contrast within a sample.
+// By research design (the user, 3 Dec 2026): the same units, expert and non-expert samples compared within each design that has
+// both; the gap of a design is the expert samples' median minus the others', in percentage points, and the design-adjusted gap is
+// the mean of the designs' gaps weighted by 2 / (1/n_expert + 1/n_other), so that a design with few units on one side counts
+// little. Designs with units on one side only drop out of the adjusted gap; they are counted.
 import { subgroupRows, skillComparisons } from "./who-benefits.js";
 import { directionFigure } from "./direction.js";
 import { isTested, median, nStudies } from "./common.js";
 import { valueOf } from "./corpus.js";
+
+const d3 = window.d3;
 
 export const KINDS = ["productivity_time", "productivity_quality"];
 // expert samples against the others, as in the comparison of two groups of the effects section (main.js SPLITS.sample_expertise)
@@ -27,7 +33,18 @@ export function expertiseFigure(model, subgroups, knownKinds) {
     const fig = directionFigure(model, { outcome: kind, mode: "main", countBy: "studies", split: expertSplit });
     const units = fig.kind === kind ? fig.rows.filter((d) => isTested(d) && d.pct) : [];
     const one = (g) => { const us = units.filter((d) => expertSplit.of(d) === g); return { units: us, median: median(us.map((d) => d.pct.v)), studies: nStudies(us) }; };
-    return { kind, expert: one("a"), other: one("b") };
+    const byDesign = d3.groups(units.filter((d) => expertSplit.of(d)), (d) => valueOf.research_design(d) || "not coded").map(([design, us]) => {
+      const e = us.filter((d) => expertSplit.of(d) === "a"), o = us.filter((d) => expertSplit.of(d) === "b");
+      const side = (xs) => ({ units: xs, median: median(xs.map((d) => d.pct.v)), studies: nStudies(xs) });
+      const E = side(e), O = side(o), both = e.length > 0 && o.length > 0;
+      return { design, expert: E, other: O, both, gap: both ? E.median - O.median : null, weight: both ? 2 / (1 / e.length + 1 / o.length) : 0 };
+    }).sort((a, b) => b.both - a.both || (b.expert.units.length + b.other.units.length) - (a.expert.units.length + a.other.units.length));
+    const paired = byDesign.filter((x) => x.both), wsum = d3.sum(paired, (x) => x.weight);
+    const ex = one("a"), ot = one("b");
+    const adjusted = { gap: wsum ? d3.sum(paired, (x) => x.weight * x.gap) / wsum : null, designs: paired.length,
+      units: d3.sum(paired, (x) => x.expert.units.length + x.other.units.length), unpaired: d3.sum(byDesign.filter((x) => !x.both), (x) => x.expert.units.length + x.other.units.length),
+      crude: ex.median != null && ot.median != null ? ex.median - ot.median : null };
+    return { kind, expert: ex, other: ot, byDesign, adjusted };
   });
   return { within, across };
 }

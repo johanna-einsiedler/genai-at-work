@@ -8,7 +8,7 @@ import { esc, day } from "../lib/metalens-dash.js";
 import { describeEstimate } from "./charts/shared.js";
 
 const d3 = window.d3;
-const SECTION_EL = { covered: "#covered", effects: "#effects", overtime: "#over-time", subgroups: "#subgroups", complexity: "#complexity", expertise: "#expertise" };
+const SECTION_EL = { covered: "#covered", effects: "#effects", overtime: "#over-time", subgroups: "#subgroups", expertise: "#expertise", complexity: "#complexity" };
 const RID = /^[0-9a-f]{12}$/, EST = /^([0-9a-f]{12}):(.+)$/;
 const FIG_LABEL = {
   "covered.tasks_roles": "tasks × AI role", "covered.sample_population_type": "who did the tasks", "covered.sample_expertise": "expertise",

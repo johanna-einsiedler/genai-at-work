@@ -20,7 +20,7 @@ from pathlib import Path
 
 URL = "http://127.0.0.1:8899"
 GATE = "try { sessionStorage.setItem('gate:ack:937b7aab297a', 'ok'); } catch (e) {}"
-CARDS = ["#counts", "#corpus-overview", "#fx-radial", "#fx-meta", "#fx-pct", "#fx-time-bars", "#sub", "#cx-defs", "#cx-dist", "#cx-quad", "#cx-rank"]
+CARDS = ["#counts", "#corpus-overview", "#fx-radial", "#fx-meta", "#fx-pct", "#fx-time-bars", "#sub", "#cx-defs", "#cx-quad", "#cx-design"]
 GRAB = """(sels) => { const out = {}; for (const s of sels) { const el = document.querySelector(s); if (!el) { out[s] = null; continue; }
   const marks = {}; for (const m of el.querySelectorAll('svg circle, svg rect, svg line, svg path, svg text')) marks[m.tagName] = (marks[m.tagName] || 0) + 1;
   out[s] = { text: el.textContent.replace(/\\s+/g, ' ').trim(), marks, svg: [...el.querySelectorAll('svg')].map((x) => x.outerHTML).join('').replace(/-?\\d+\\.\\d+/g, (m) => (+m).toFixed(2)) }; }
@@ -51,7 +51,7 @@ def snap(out, url=URL):
         pg.add_init_script(GATE)
         pg.route("**/*", lambda r: r.abort() if "fonts.g" in r.request.url else r.continue_())
         for name, clicks in STATES:
-            pg.goto(f"{url}/analysis.html"); pg.wait_for_function("window.__model && document.querySelector('#cx-rank') && document.querySelector('#cx-rank').childElementCount > 0", timeout=60000)
+            pg.goto(f"{url}/analysis.html"); pg.wait_for_function("window.__model && document.querySelector('#cx-design') && document.querySelector('#cx-design').childElementCount > 0", timeout=60000)
             pg.wait_for_timeout(1200)
             ok = True
             for c in clicks:

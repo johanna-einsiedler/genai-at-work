@@ -151,7 +151,7 @@ async function main() {
     // the cumulative line figure of the effects over time left the page on 3 Dec 2026 (the user); charts/over-time.js keeps it
     fig("#fx-time-bars", (el) => drawOverTimeBars(el, core, { tips: tipsTime, tables, classLabel, labelOf, state: own }));
     fig("#sub", (el) => drawWhoBenefits(el, core, { tips: tipsSub, tables, colour, state: own, subgroups }));
-    fig("#fx-expertise", (el) => drawExpertise(el, core, { tips: tipsEx, tables, subgroups, classLabel }));
+    fig("#fx-expertise", (el) => drawExpertise(el, core, { tips: tipsEx, tables, subgroups, classLabel, labelOf }));
     tidyAbout();
   }
   // the pinned evidence panel (the user, 25 Nov 2026): on a wide screen at the left, level with the reader, the page moving over while
@@ -193,13 +193,13 @@ async function main() {
       + (t ? ` Time saved is tested in ${t.n} studies. People with AI are significantly faster in ${k(t.better)} of them and significantly slower in ${k(t.worse)}.` : "")
       + (q ? ` Quality of the work is tested in ${q.n} studies. It is significantly better with AI in ${k(q.better)} and worse in ${k(q.worse)}.` : "")
       + (pt ? ` Combining the ${pt.studies} studies whose results can be put on one scale, AI saves ${k(`${pt.pooled.pct}%`)} of time on average (95% interval ${pt.pooled.lo} to ${pt.pooled.hi}).` : "")
-      + ` The sections below show how the evidence grew over time, the effects by outcome and type of task, who benefits most, and the role of task complexity and expertise. All numbers come from the current release. The <a href="methods.html">Methods page</a> explains how we found and read the studies.`;
+      + ` The sections below show how the evidence grew over time, the effects by outcome and type of task, who benefits most, and the role of expertise and task complexity. All numbers come from the current release. The <a href="methods.html">Methods page</a> explains how we found and read the studies.`;
   };
   overview();
   drawPooled($("#fx-meta"), ctx).then(overview, () => {});
   // task complexity: its own figures, every task of the complexity run, no page setting applies (the user, 27 Nov 2026)
-  drawComplexity({ defs: $("#cx-defs"), dist: $("#cx-dist"), quad: $("#cx-quad"), rank: $("#cx-rank") },
-    { cx: ctx.complexity, model, effModel: { ...model, rows: model.rows.filter((d) => d.role === "reference" || (d.aiVsNoAi && !d.neutral)) }, tables, taskTypes: ctx.taskTypes, tips: tipsCx, colour, labelName: (k) => (k === "__several__" ? "several task types" : labelOf(tables.entries, "task_label", k)) });
+  drawComplexity({ defs: $("#cx-defs"), quad: $("#cx-quad"), design: $("#cx-design") },
+    { cx: ctx.complexity, model, subgroups: ctx.subgroups, labelOf, effModel: { ...model, rows: model.rows.filter((d) => d.role === "reference" || (d.aiVsNoAi && !d.neutral)) }, tables, taskTypes: ctx.taskTypes, tips: tipsCx, colour, labelName: (k) => (k === "__several__" ? "several task types" : labelOf(tables.entries, "task_label", k)) });
   tidyAbout();
   drawSynthesis(ctx, { tips: { covered: tipsOv, effects: tipsFx, overtime: tipsTime, subgroups: tipsSub, complexity: tipsCx, expertise: tipsEx } }).catch((e) => console.warn("no section overviews:", e));
   $("#foot").innerHTML = `Built on release v${rel.number} of “${esc(ds.title || ctx.cfg.release)}” (sha256 ${esc((rel.content_sha || "").slice(0, 12))}) with D3 and the Metalens dev kit.`;

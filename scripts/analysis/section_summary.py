@@ -55,7 +55,7 @@ STORE = ROOT / "labeling" / "llm"
 # every numbered section of the page has its three points since 3 Dec 2026 (the user); a figure belongs to the section its key
 # starts with, except the over-time figure, which is registered under the effects and stands in a section of its own
 SECTIONS = {"covered": "The corpus", "effects": "Effects on performance", "overtime": "Effects over time", "subgroups": "Who benefits",      # in the page's order (over time third, after the effects, since 3 Dec 2026)
-            "complexity": "Task complexity", "expertise": "Expertise"}
+            "expertise": "Expertise", "complexity": "Task complexity"}                                                     # expertise before task complexity since 3 Dec 2026
 SECTION_KEYS = {"overtime": lambda k: k.startswith("effects.over_time"), "effects": lambda k: k.startswith("effects.") and not k.startswith("effects.over_time")}
 N_POINTS = 3
 LABELS = ("unchanged", "strengthened", "weakened", "reversed", "new")
