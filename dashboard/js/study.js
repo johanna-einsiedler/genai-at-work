@@ -2,7 +2,7 @@
 // its main estimates as reported, one table per treatment arm, with the quote tooltips. Shared by the
 // studies page (facts only, linking to the study's page) and the study pages (everything).
 import { esc, fmt } from "../lib/metalens-dash.js";
-import { pctText, gText, describeEstimate, armLabel } from "./charts/shared.js";
+import { pctText, gText, describeEstimate, armLabel, tailRank, SLOTS, OTHER } from "./charts/shared.js";
 import { code } from "./derive.js";
 
 const d3 = window.d3;
@@ -69,6 +69,57 @@ export function fillTables(art, p, ctx, tips) {
     const rows = all.filter((d) => d.headline !== false);
     const tr = d3.select(table).select("tbody").selectAll("tr").data(rows).join("tr").html(rowHtml);
     tips.mark(tr, (d) => describeEstimate(d, d.pct ? "pct" : d.g ? "g" : null, ctx.tables));
-    if (all.length > rows.length) d3.select(table).select("tbody").append("tr").html(`<td colspan="5" class="muted small">${all.length - rows.length} more main estimate${all.length - rows.length === 1 ? "" : "s"} of this arm are not in the analysis figures (subgroup-only, variant or pooled contrasts); the study page's section 2 lists them.</td>`);
+    if (all.length > rows.length) d3.select(table).select("tbody").append("tr").html(`<td colspan="5" class="muted small">${all.length - rows.length} more main estimate${all.length - rows.length === 1 ? "" : "s"} of this arm are not in the analysis figures (subgroup-only, variant or pooled contrasts); section 3 of this page, Main estimates, lists them.</td>`);
   }
+}
+
+// the Database page's facets of a study (js/papers-page.js): per filter a Map of option code → label. A value the
+// release's options do not list ("other: …", free text) counts as Other.
+export function studyFacets(p, ctx) {
+  const { tables: T, labelOf, studies: sc } = ctx;
+  const field = (k) => { const x = p.fields && p.fields[k]; const v = x && typeof x === "object" && !Array.isArray(x) ? x.value : x; return v == null || v === "" ? [] : Array.isArray(v) ? v : [v]; };
+  const opts = (k) => (sc && sc.labels && sc.labels[k] && sc.labels[k].options) || {};
+  const coded = (k) => {
+    const m = new Map();
+    for (const v of field(k)) { const c = code(v) in opts(k) && code(v) !== "" ? code(v) : "other"; m.set(c, labelOf(null, k, c, sc)); }
+    return m;
+  };
+  const task = new Map();
+  for (const t of p.tasks) { const k = code(t.get("task_label")) || "other"; task.set(k, labelOf(T.entries, "task_label", k)); }
+  const pr = field("peer_reviewed")[0], peer = new Map(pr === "yes" ? [["yes", "Peer reviewed"]] : pr === "no" ? [["no", "Not peer reviewed"]] : []);
+  return { task, design: coded("research_design"), data: coded("data_source"), level: coded("unit_of_analysis"), peer };
+}
+
+// a task type's tint, the same on the Database page and the study pages: the task types in the order of the filter
+// (the figures' order, then by the number of studies), one pastel slot each, grey past the ninth
+export function taskColours(ctx) {
+  const m = new Map();
+  for (const p of ctx.model.papers) for (const [c, l] of studyFacets(p, ctx).task) { if (!m.has(c)) m.set(c, { code: c, label: l, n: 0 }); m.get(c).n++; }
+  const order = [...m.values()].sort((a, b) => tailRank(a.code) - tailRank(b.code) || b.n - a.n || a.label.localeCompare(b.label));
+  return new Map(order.map((o, i) => [o.code, i < SLOTS.length ? SLOTS[i] : OTHER]));
+}
+
+// one study as a card of the Database page: title (to its page), authors and year, its task types as tags, the coded design
+// facts, and where it appeared. `colour` gives a task type's tint. On the study's own page (title: false) the card leaves
+// out the title and authors, which the page's header shows.
+export function studyCard(p, ctx, { pageLink = null, facets, colour = () => "var(--grey)", title: showTitle = true } = {}) {
+  const { labelOf, studies: sc } = ctx;
+  const f = (k) => (p.fields && p.fields[k] && p.fields[k].value != null && p.fields[k].value !== "" ? p.fields[k].value : null);
+  const lab = (k) => (f(k) == null ? null : Array.isArray(f(k)) ? f(k).map((v) => labelOf(null, k, v, sc)).join(", ") : labelOf(null, k, f(k), sc));
+  const quoteOf = (k) => (p.fields && p.fields[k] && p.fields[k].quote ? ` title="${esc(`p. ${p.fields[k].page}: “${p.fields[k].quote}”`)}"` : "");
+  const period = [f("period_start_year"), f("period_end_year")].filter(Boolean);
+  const facts = [["Design", "research_design", lab("research_design")], ["Identification", "identification_strategy", lab("identification_strategy")],
+    ["Data", "data_source", lab("data_source")], ["Level", "unit_of_analysis", lab("unit_of_analysis")],
+    ["Sample size", "sample_size", f("sample_size") > 0 ? fmt(f("sample_size")) : null],   // -1 codes "not known"
+    ["Period", "period_start_year", period.length ? `${period[0]}${period[1] && period[1] !== period[0] ? "–" + period[1] : ""}` : null]].filter(([, , v]) => v);
+  const a = p.authors || [];
+  const authors = a.length ? (a.length > 3 ? `${a[0]} et al.` : a.length > 1 ? `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}` : a[0]) : p.study;
+  const doi = p.doi ? `https://doi.org/${p.doi}` : null;
+  const pr = f("peer_reviewed");
+  const title = pageLink ? `<a href="${esc(pageLink)}">${esc(p.title)}</a>` : esc(p.title);
+  return (showTitle ? `<h4 class="db-card-t">${title}</h4>
+    <div class="db-card-by">${esc(authors)}${p.year ? ` · ${p.year}` : ""}</div>` : "") + `
+    <div class="db-tags">${[...facets.task].map(([c, l]) => `<span class="db-tag" style="--tag:${colour(c)}">${esc(l)}</span>`).join("")}</div>
+    <dl class="db-facts">${facts.map(([k, key, v]) => `<div${quoteOf(key)}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+    <div class="db-card-foot">${p.journal ? `<span>${esc(p.journal)}</span>` : ""}${pr === "yes" ? `<span class="db-pr">Peer reviewed</span>` : pr === "no" ? `<span class="db-pr no">Not peer reviewed</span>` : ""}${doi ? `<a href="${esc(doi)}" target="_blank" rel="noopener">DOI ↗</a>` : ""}${pageLink ? `<a class="db-open" href="${esc(pageLink)}">Study page →</a>` : ""}</div>`;
 }
