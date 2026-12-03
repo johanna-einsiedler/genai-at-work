@@ -48,12 +48,23 @@ The `v2` extraction (`papers.csv` + `findings.csv`) gives strong study-level met
   - `other`
 - **`treatment_intensity_detail`** *(short text)* — Named index or construction (e.g., `"Eloundou et al. (2024) GPT-4 beta"`, `"ILO-NASK GenAI exposure"`, `"monthly AI vendor spend per employee"`).
 - **`instrument`** *(short text or `not_applicable` / `needs_full_text`)* — When `identification_strategy == "instrumental_variable"`, the exact instrument used (e.g., Bartik/shift-share, historical patent/tech exposure, broadband/infrastructure, peer adoption).
-- **`controls_remote_work`** *(enum)* — Whether the study explicitly controls for or tests **remote work / work-from-home (WFH) / teleworkability** (e.g., Dingel–Neiman WFH index, remote-job share, hybrid/on-site controls), which is a critical confounder for post-2022 entry-level hiring studies:
-  - `yes_controlled` (includes remote work / WFH as a control variable or robustness check)
-  - `yes_main_mechanism` (explicitly models remote work / WFH alongside AI as a primary mechanism or interaction)
-  - `no` (does not control for remote work / WFH)
-  - `not_applicable` (descriptive / no regression model)
-  - `needs_full_text` *(first-pass only, when control lists are not in the extracted quotes — currently 140/142 GenAI papers)*
+
+### A2. Confounders, Controls & Specification Checks *(Full-Text `v3` Priority)*
+*In `v2`, regression control lists and robustness checks are rarely present in the 3 short evidence quotes (across 142 GenAI papers: `pre_trends` appears in 16 records, `covid_rebound` in 3, `remote_work` in 2, `fixed_effects` in 2, `interest_rates` in 0, `offshoring` in 0). Extracting these directly from the Empirical Strategy / Robustness sections and main table notes is high value for interpreting post-2022 labor-market findings:*
+
+- **`controls_confounders`** *(multi-label list — all that apply)*:
+  - `remote_work_wfh` (remote work / work-from-home / teleworkability, e.g. Dingel–Neiman index, remote-job share, hybrid/on-site controls)
+  - `interest_rates_tech_cycle` (monetary policy / 2022–2023 interest rate hikes, post-COVID tech boom–bust, VC funding slowdown, macro business cycle)
+  - `covid_rebound` (COVID-19 pandemic shock, 2020–2022 hiring surge and mean reversion)
+  - `offshoring_trade` (offshorability index, outsourcing, trade exposure, immigration/visas)
+  - `pre_genai_automation_rbtc` (routine-task intensity, pre-GenAI software, industrial robots, prior automation)
+  - `education_demographics` (worker age, education, gender, experience)
+  - `firm_financials_size` (firm size, revenue, profitability, R&D, capital intensity)
+  - `none_stated` (descriptive or no explicit confounder controls)
+- **`controls_remote_work`** *(enum, quick flag for entry-level analyses)* — `yes_controlled`, `yes_main_mechanism`, `no`, `not_applicable`, `needs_full_text`.
+- **`fixed_effects`** *(multi-label list — all that apply)* — `occupation_fe`, `firm_fe`, `worker_fe`, `industry_time_fe`, `region_time_fe`, `occupation_time_fe`, `time_fe`, `none`.
+- **`pre_trends_tested`** *(enum)* — Whether an event-study / parallel-trends test is reported before the shock: `yes_supported`, `yes_violated_or_mixed`, `no`, `not_applicable`.
+- **`controls_quote`** *(verbatim quote + page)* — Quote from the empirical specification or main regression table notes listing the controls and fixed effects.
 
 ### B. Sector / Domain & Exposure Channel
 - **`sector_focus`** *(enum)* — Distinguishes economy-wide studies from domain-specific ones (orthogonal to `scale`):
@@ -134,7 +145,7 @@ The `v2` extraction (`papers.csv` + `findings.csv`) gives strong study-level met
 1. **Tighten the full-text gate or exclude `fits == "no"`:** Filtering out the 210 `fits == "no"` papers (plus adding a `is_primary_empirical` boolean to catch the few systematic reviews that slipped into `fits == "yes"`) will immediately clean the corpus.
 2. **Run the document check** (language, thesis, abstract-only) as done for T1, and prioritise fetching the remaining **664 missing PDFs** (especially post-2023 GenAI working papers).
 3. **Enforce controlled vocabularies for `countries` and `data_names`** directly in the `v3` prompt (or via a post-export harmonisation table in `t3_record.py`).
-4. **Priority fields requiring full-text PDFs:** `controls_remote_work` (whether regression/DiD specifications control for remote work / WFH / teleworkability — only 2/142 GenAI papers mention remote work in their short `v2` quotes), `treatment_timing` (staggered vs. single-event), `instrument` (for IV papers), exact `seniority_cutoff` (when omitted from the abstract/results quote), and `stat_sig` (when SEs/p-values appear only in tables).
+4. **Priority fields requiring full-text PDFs:** `controls_confounders`, `fixed_effects`, and `pre_trends_tested` (checking whether specifications control for remote work/WFH, interest rates/tech boom–bust, COVID rebound, offshoring, and pre-GenAI automation — almost never present in `v2` short quotes), `treatment_timing` (staggered vs. single-event), `instrument` (for IV papers), exact `seniority_cutoff` (when omitted from the abstract/results quote), and `stat_sig` (when SEs/p-values appear only in tables).
 
 ---
 
