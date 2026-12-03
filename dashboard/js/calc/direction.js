@@ -24,6 +24,10 @@ export function directionFigure(model, { outcome, mode, countBy, split }) {
   const byStudy = countBy === "studies";
   let rows = directionRows(model, [kind], mode);
   if (split) rows = rows.filter((d) => split.of(d));
+  // each study once, over all the types of task it covers (as the over-time figure counts; with a split, once per group): the
+  // figure's totals when it counts studies. The chart is drawn by type of task, so there a study stands in every row it covers
+  const whole = byStudy ? studyUnits(rows, (d) => `${d.study}${split ? `|${split.of(d)}` : ""}`) : null, wholeTested = whole ? whole.filter(isTested) : null;
+  const countWhole = (dir, group = null) => (wholeTested || []).filter((d) => directionOf(d) === dir && (!group || split.of(d) === group)).length;
   if (byStudy) rows = studyUnits(rows, split ? (d) => `${d.study}|${d.taskLabel || "other"}|${split.of(d)}` : undefined);
   const tested = rows.filter(isTested), keep = new Set(tested);
   // by task type: the single-task labels by their number of studies, then bundles, general work, other
@@ -32,7 +36,7 @@ export function directionFigure(model, { outcome, mode, countBy, split }) {
   // the share significantly better by task type, among the types with three or more tested units
   const share = sectors.filter(([k]) => k !== "other").map(([k, rs]) => [k, rs.filter((d) => keep.has(d))]).filter(([, rs]) => rs.length >= 3)
     .map(([k, rs]) => ({ k, m: rs.length, i: count("improved", rs) })).sort((a, b) => b.i / b.m - a.i / a.m || b.m - a.m);
-  return { kinds, kind, byStudy, rows, tested, noTest: rows.length - tested.length, studies: nStudies(tested), sectors, count, share };
+  return { kinds, kind, byStudy, rows, tested, noTest: rows.length - tested.length, studies: nStudies(tested), sectors, count, share, whole, wholeTested, countWhole };
 }
 
 // With a comparison of two groups on: what each group shows among some units (a task type's, or all). The tested units, how

@@ -54,7 +54,7 @@ SPLIT = ROOT / "labeling" / "split"
 STORE = ROOT / "labeling" / "llm"
 # every numbered section of the page has its three points since 3 Dec 2026 (the user); a figure belongs to the section its key
 # starts with, except the over-time figure, which is registered under the effects and stands in a section of its own
-SECTIONS = {"covered": "The corpus", "effects": "Effects on performance", "overtime": "Effects over time", "subgroups": "Who benefits",
+SECTIONS = {"covered": "The corpus", "overtime": "Effects over time", "effects": "Effects on performance", "subgroups": "Who benefits",      # in the page's order (over time second since 3 Dec 2026)
             "complexity": "Task complexity", "expertise": "Expertise"}
 SECTION_KEYS = {"overtime": lambda k: k == "effects.over_time", "effects": lambda k: k.startswith("effects.") and k != "effects.over_time"}
 N_POINTS = 3

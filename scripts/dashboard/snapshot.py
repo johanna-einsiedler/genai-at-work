@@ -27,7 +27,7 @@ GRAB = """(sels) => { const out = {}; for (const s of sels) { const el = documen
   return { cards: out, sections: window.__sections || {} }; }"""
 # each state: a name and the clicks that lead to it from a fresh load (a CSS selector, or [selector, index])
 STATES = [("default", [])]
-STATES += [("mode-estimates", ["#fx-radial button[data-mode=estimates]"]), ("count-estimates", ["#fx-radial button[data-count=estimates]"])]
+STATES += [("count-estimates", ["#fx-radial button[data-count=estimates]"])]      # the choice of all main specifications left the page on 3 Dec 2026
 STATES += [(f"split-{s}", [f"#fx-radial button[data-split={s}]"]) for s in ("sample_expertise", "is_agentic", "research_design", "sample_population_type", "ai_role")]
 STATES += [(f"outcome-{i}", [["#fx-radial button[data-kind]", i]]) for i in range(1, 5)]
 STATES += [("pct-by-type", ["#fx-pct button[data-by=type]"])] + [(f"pct-by-type-{i}", ["#fx-pct button[data-by=type]", ["#fx-pct button[data-kind]", i]]) for i in range(1, 5)]

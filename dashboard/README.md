@@ -54,6 +54,13 @@ time" shows all papers per publication year, then one small panel per category w
    their pages with the passages folded below; its timeline has a handle at each end (first and last year shown) and
    opens on every year. The comparison of two groups in "Effects on performance" is a row of pairs, each group under
    a small drawing (`ICON` in js/main.js), a trial of 3 Dec 2026.
+   Later on 3 Dec 2026 (the user): "Effects over time" is the page's second section, before "Effects on performance". The
+   page opens with one paragraph on the whole of it (`overview()` in js/main.js, `#overview`), computed from the release:
+   studies, papers, years, tasks, the studies by direction for time saved and output quality, the pooled time saved. The
+   direction figure has one setting, "Estimates": one per study and outcome kind, or the headline estimates; the choice
+   of all main-specification estimates is gone. Counting studies, its totals are studies, each once over all its types of
+   task (as the over-time figure counts: 40 of 60 for time saved), while the chart, drawn by type of task, shows a study
+   in every row it covers (69 entries).
 4. Methods and status, the citation from `release.json`.
 
 `papers.html`: the index of studies — every study listed under each task type it covers, then

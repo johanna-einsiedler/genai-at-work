@@ -84,7 +84,7 @@ export function drawDirection(root, model, opts) {
   const unit = byStudy ? "studies" : "estimates";
 
   const caption = "Every estimate with a test, by task type: significantly worse to the left of zero, significantly better to the right, no clear effect across it (p < 0.05)."
-    + (byStudy ? " Counted once per study and task type: better when every tested estimate is significantly better, worse when every one is significantly worse, otherwise no clear or mixed effect." : "")
+    + (byStudy ? " Each study is counted once, and in the chart once in the row of every type of task it covers: better when every tested estimate is significantly better, worse when every one is significantly worse, otherwise no clear or mixed effect." : " Each headline estimate is counted: one per outcome kind, task and arm pair.")
     + (split ? ` With a comparison on, the first chart sets the two groups on one axis: each group's share of ${unit} significantly better, or its median change in percent (among those on the percent scale; the count in brackets); a small hollow marker stands on fewer than three. Almost every study belongs to one group only, so this sets studies of one kind against studies of another, which also differ in their tasks and designs; how two groups fare inside one study is in the section Who benefits.` : "");
   const body = block(root, `Number of ${unit} finding a positive or negative effect`, caption);
   { const h3 = root.querySelector(":scope > h3"); if (h3) h3.insertAdjacentHTML("beforeend", `<span class="h3sub"> · ${esc(kindLabel)}, by task type</span>`); }
@@ -100,7 +100,8 @@ export function drawDirection(root, model, opts) {
     body.appendChild(row);
   }
   const viewRow = document.createElement("div"); viewRow.className = "ctlrow";
-  viewRow.innerHTML = `<span class="ctllab">Count</span><div class="controls"><button class="seg${byStudy ? " on" : ""}" type="button" data-count="studies">Each study once</button><button class="seg${!byStudy ? " on" : ""}" type="button" data-count="estimates">Each estimate</button></div>`;
+  // one setting with two choices (the user, 3 Dec 2026), in place of "headline or all main specifications" crossed with "each study once or each estimate"
+  viewRow.innerHTML = `<span class="ctllab">Estimates</span><div class="controls"><button class="seg${byStudy ? " on" : ""}" type="button" data-count="studies">one per study and outcome kind</button><button class="seg${!byStudy ? " on" : ""}" type="button" data-count="estimates">headline estimates (one per outcome kind, task and arm pair)</button></div>`;
   viewRow.querySelectorAll("button[data-count]").forEach((b) => b.addEventListener("click", () => { countMode = b.dataset.count; again(); }));
   body.appendChild(viewRow);
 
@@ -123,32 +124,33 @@ export function drawDirection(root, model, opts) {
     const what = isTime ? "time saved" : kindLabel.toLowerCase();
     const named = allSectors.filter(([k]) => k !== "other");
     const rid = ridOf(model), n = fig.count;
-    const onlyUntested = nStudies(fig.rows) - fig.studies;                // studies in which no estimate of this kind carries a test
-    // with a split, each count is printed once per group on a box of the group's shade (the user, 25 Nov 2026)
+    // with a split, each count is printed once per group on a box of the group's shade (the user, 25 Nov 2026). Counting studies, the
+    // totals are studies (each once, as the over-time figure counts them); counting estimates, the headline estimates
+    const nn = byStudy ? fig.countWhole : (k, g) => n(k, tested, g);
     const S = (k) => (split
-      ? ["a", "b"].map((g) => `<span class="gchip" style="background:${DIR[k][g]}">${esc(split[g].label)} <b>${n(k, tested, g)}</b></span>`).join(" ")
-      : `<b>${n(k)}</b>`);
-    // reworded (the user, 3 Dec 2026: "Of the 69 study × task-type units of time saved from 60 studies that report a test" was not readable):
-    // first who tested, then how they are counted, then what was found
-    const lead = byStudy
-      ? `<b>${fig.studies} studies</b> report a statistical test of the AI's effect on ${what}. A study counts once for each type of task it covers, which gives <b>${tested.length} comparisons</b>`
-      : `<b>${fig.studies} studies</b> report a statistical test of the AI's effect on ${what}, in <b>${tested.length} ${which}estimates</b>`;
-    let html = `${lead}${split ? `, split by ${esc(split.label)}` : ""}: ${S("improved")} show the AI arm significantly better (p < 0.05), ${S("worse")} significantly worse and ${S("null")} ${byStudy ? "no clear or mixed effect" : "no clear difference"}.`
-      // what the other studies report (the user's question, 3 Dec 2026): an effect as a number, with no p-value, standard error or interval in the record
-      + (fig.noTest ? ` ${fig.noTest} more ${byStudy ? "comparisons" : "estimates"} give the effect as a number with no test (no p-value, standard error or interval) and are not drawn`
-        + (onlyUntested ? `; ${onlyUntested} ${onlyUntested === 1 ? "study has" : "studies have"} no other.` : ".") : "");
-    const groups = split ? groupSummary(rows, split) : null;
+      ? ["a", "b"].map((g) => `<span class="gchip" style="background:${DIR[k][g]}">${esc(split[g].label)} <b>${nn(k, g)}</b></span>`).join(" ")
+      : `<b>${nn(k)}</b>`);
+    // first who tested, then what was found (reworded on 3 Dec 2026, the user); then what the others report: an effect as a number,
+    // with no p-value, standard error or interval in the record
+    const lead = `<b>${fig.studies} studies</b> report a statistical test of the AI's effect on ${what}` + (byStudy ? "" : `, in <b>${tested.length} ${which}estimates</b>`);
+    const untested = byStudy ? fig.whole.length - fig.wholeTested.length : fig.noTest;
+    let html = `${lead}${split ? `, split by ${esc(split.label)}` : ""}${byStudy ? ". Each study counted once:" : ":"} ${S("improved")} show the AI arm significantly better (p < 0.05), ${S("worse")} significantly worse and ${S("null")} ${byStudy ? "no clear or mixed effect" : "no clear difference"}.`
+      + (untested ? ` ${untested} more ${byStudy ? (untested === 1 ? "study gives" : "studies give") : (untested === 1 ? "estimate gives" : "estimates give")} the effect as a number with no test (no p-value, standard error or interval) and ${untested === 1 ? "is" : "are"} not drawn.` : "")
+      + (byStudy && tested.length !== fig.wholeTested.length ? ` In the chart a study stands in the row of every type of task it covers, ${tested.length} entries in all.` : "");
+    const groups = split ? groupSummary(byStudy ? fig.whole : rows, split) : null;
     if (groups && groups.a.n && groups.b.n) html += ` As shares: ${esc(split.a.label)} <b>${Math.round(groups.a.share)}%</b> significantly better (${groups.a.better} of ${groups.a.n}), ${esc(split.b.label)} <b>${Math.round(groups.b.share)}%</b> (${groups.b.better} of ${groups.b.n})`
       + (groups.a.pctN && groups.b.pctN ? `; the median change in percent is ${pctText(groups.a.pct)} (${groups.a.pctN}) against ${pctText(groups.b.pct)} (${groups.b.pctN}).` : ".")
       + " The two groups are different studies, not two parts of one sample.";
     const a = fig.share[0], b = fig.share[fig.share.length - 1];
     if (fig.share.length >= 2 && a.i / a.m !== b.i / b.m) html += ` Among task types with three or more, the share significantly better is highest for ${lc(taskName(a.k))} (${a.i} of ${a.m}) and lowest for ${lc(taskName(b.k))} (${b.i} of ${b.m}).`;
     findings(root, html, { key: `effects.direction.${kind}`, data: {
-      kind, label: kindLabel, scale: "estimates with a test, by direction and significance", mode: state.mode, count: byStudy ? "study x task type" : "estimates",
-      split: split ? split.label : null, estimates: tested.length, studies: fig.studies, no_test: fig.noTest, studies_with_no_test_at_all: onlyUntested,
+      kind, label: kindLabel, scale: "estimates with a test, by direction and significance", mode: state.mode,
+      count: byStudy ? "each study once (the totals); by task type a study stands in every row it covers (chart_entries)" : "headline estimates",
+      split: split ? split.label : null, [byStudy ? "chart_entries" : "estimates"]: tested.length, studies: fig.studies, no_test: untested,
       groups: groups ? Object.fromEntries(["a", "b"].map((g) => [split[g].label, { units: groups[g].n, studies: groups[g].studies, significantly_better: groups[g].better, significantly_worse: groups[g].worse,
         share_better_pct: groups[g].share == null ? null : Math.round(groups[g].share), median_pct: round1(groups[g].pct), on_percent_scale: groups[g].pctN }])) : null,
-      significantly_better: n("improved"), no_clear_difference: n("null"), significantly_worse: n("worse"), 
+      significantly_better: nn("improved"), no_clear_difference: nn("null"), significantly_worse: nn("worse"),
+
       by_task_type: named.map(([k, rs]) => ({ task_type: k, label: taskName(k), estimates: rs.filter((d) => directionOf(d) !== "notest").length, significantly_better: n("improved", rs), no_clear_difference: n("null", rs), significantly_worse: n("worse", rs), no_test: rs.filter((d) => directionOf(d) === "notest").length })),
       rows: rows.map((d) => ({ id: estId(d, rid(d)), rid: rid(d), study: d.study, task_type: d.taskLabel || null, measure: d.measure, unit: d.unit || null, direction: directionOf(d), pct: d.pct ? round1(d.pct.v) : null, p: d.p || null })),
     } });
@@ -163,7 +165,7 @@ export function drawDirection(root, model, opts) {
   drawDiverging(body, secs, {
     title: `${kindLabel} direction by task type`, split, tips, unit,
     label: (k) => taskName(k),
-    sub: (k, rs, w) => { const ns = nStudies(rs); return w < 190 ? `${ns} st. · ${rs.length} ${byStudy ? "units" : "est."}` : `${ns} stud${ns === 1 ? "y" : "ies"} · ${rs.length} ${byStudy ? "units" : `estimate${rs.length === 1 ? "" : "s"}`}`; },
+    sub: (k, rs, w) => { const ns = nStudies(rs), st = w < 190 ? `${ns} st.` : `${ns} stud${ns === 1 ? "y" : "ies"}`; return byStudy && !split ? st : `${st} · ${rs.length} ${byStudy ? "entries" : w < 190 ? "est." : `estimate${rs.length === 1 ? "" : "s"}`}`; },
     onLabel: (k) => { if (k === OTHER_TASK) { tasksExpanded = true; again(); } },
     describe: (s) => {
       const papers = [...new Set(s.items.map((d) => d.study))];
@@ -191,9 +193,9 @@ export function drawDirection(root, model, opts) {
     ctl.appendChild(btn);
     body.appendChild(ctl);
   }
-  countLine(body, `${tested.length} ${kindLabel.toLowerCase()} ${byStudy ? "comparisons (one per study and type of task)" : "estimates"} with a test, from ${fig.studies} studies; ${fig.noTest} without a test are not drawn${split ? `; the split keeps the ${split.a.label} and the ${split.b.label}, other arms are left out` : ""}.`);
+  countLine(body, `${byStudy ? `${fig.studies} studies with a test of ${kindLabel.toLowerCase()}, drawn as ${tested.length} entries (one per study and type of task)` : `${tested.length} ${kindLabel.toLowerCase()} estimates with a test, from ${fig.studies} studies`}; ${fig.noTest} without a test are not drawn${split ? `; the split keeps the ${split.a.label} and the ${split.b.label}, other arms are left out` : ""}.`);
   const det = document.createElement("details"); det.className = "table";
-  det.innerHTML = `<summary>The ${rows.length} ${byStudy ? "comparisons (one per study and type of task)" : "estimates"} as a table, those without a test included</summary><div class="tablewrap"><table><thead><tr><th>Study</th><th>Task</th><th>Task type</th><th>Outcome</th><th>Direction</th>${split ? "<th>Group</th>" : ""}<th>As reported</th><th>p</th></tr></thead><tbody>`
+  det.innerHTML = `<summary>The ${rows.length} ${byStudy ? "entries (one per study and type of task)" : "estimates"} as a table, those without a test included</summary><div class="tablewrap"><table><thead><tr><th>Study</th><th>Task</th><th>Task type</th><th>Outcome</th><th>Direction</th>${split ? "<th>Group</th>" : ""}<th>As reported</th><th>p</th></tr></thead><tbody>`
     + rows.map((d) => `<tr><td>${esc(d.study)}</td><td>${esc(d.taskName)}</td><td>${esc(labelOf(tables.entries, "task_label", d.taskLabel || "other"))}</td><td>${esc(d.measure)}${d.horizon ? ` · ${esc(d.horizon)}` : ""}</td><td>${esc(LABEL[directionOf(d)] || "")}</td>${split ? `<td>${esc(split[split.of(d)] ? split[split.of(d)].label : "")}</td>` : ""}<td class="n">${esc(d.effReported || "")}</td><td class="n">${esc(d.p || "")}</td></tr>`).join("")
     + "</tbody></table></div>";
   body.appendChild(det);

@@ -8,7 +8,7 @@
  "previous_date": "2026-12-01",
  "model": "gemini-3.1-pro-preview",
  "prompt_hash": "b368cb4ee7",
- "input_hash": "a6dbeb041ecc",
+ "input_hash": "0a49fcf51a4e",
  "status": "ok",
  "attempts": [
   {
@@ -16,16 +16,16 @@
    "fails": []
   }
  ],
- "written_at": "2026-12-03T06:11:23",
+ "written_at": "2026-12-03T06:19:33",
  "sentences": [
   {
-   "text": "Among 69 comparisons from 60 studies that report a test for time saved, 48 show the AI arm significantly better, 18 find no clear effect, and 3 find it significantly worse.",
+   "text": "For time saved, 40 of the 60 studies reporting a statistical test show the AI arm doing significantly better, 3 significantly worse, and 17 no clear or mixed effect.",
    "cites": [
     "effects.direction.productivity_time"
    ],
    "numbers": [
     {
-     "number": "69",
+     "number": "40",
      "ok": true
     },
     {
@@ -33,27 +33,35 @@
      "ok": true
     },
     {
-     "number": "48",
-     "ok": true
-    },
-    {
-     "number": "18",
-     "ok": true
-    },
-    {
      "number": "3",
+     "ok": true
+    },
+    {
+     "number": "17",
      "ok": true
     }
    ]
   },
   {
-   "text": "In pooled estimates, time saved averages 17.6% across 29 studies, output count rises by 15.8% in 19 studies, and pass rate or accuracy increases by 12.3% across 12 studies.",
+   "text": "With the three-level model, time saved averaged 17.6% (95% CI 9.4 to 25.1; 29 studies) and output count rose by 15.8% (95% CI 2.2 to 31.3; 19 studies).",
    "cites": [
     "effects.pooled"
    ],
    "numbers": [
     {
      "number": "17.6%",
+     "ok": true
+    },
+    {
+     "number": "95%",
+     "ok": true
+    },
+    {
+     "number": "9.4",
+     "ok": true
+    },
+    {
+     "number": "25.1",
      "ok": true
     },
     {
@@ -65,21 +73,25 @@
      "ok": true
     },
     {
+     "number": "95%",
+     "ok": true
+    },
+    {
+     "number": "2.2",
+     "ok": true
+    },
+    {
+     "number": "31.3",
+     "ok": true
+    },
+    {
      "number": "19",
-     "ok": true
-    },
-    {
-     "number": "12.3%",
-     "ok": true
-    },
-    {
-     "number": "12",
      "ok": true
     }
    ]
   },
   {
-   "text": "However, the intervals for time saved and the share of tasks completed no longer exclude zero after the PET-PEESE correction for small-study effects.",
+   "text": "The intervals for time saved, output count and share of tasks completed exclude zero, but time saved and share of tasks completed no longer do after the PET-PEESE correction for small-study effects.",
    "cites": [
     "effects.pooled"
    ],
@@ -90,22 +102,22 @@
   {
    "sentence": 1,
    "previous_sentence": 5,
-   "label": "strengthened",
+   "label": "weakened",
    "previous_numbers": [
     "67",
     "58 studies",
     "47",
+    "p < 0.05",
     "3",
     "17"
    ],
    "current_numbers": [
-    "69 comparisons",
+    "40",
     "60 studies",
-    "48",
-    "18",
-    "3"
+    "3",
+    "17"
    ],
-   "note": "more studies test the effect on time saved"
+   "note": "fewer studies report a significantly better effect despite an increase in the total number of studies"
   },
   {
    "sentence": 2,
@@ -113,21 +125,21 @@
    "label": "weakened",
    "previous_numbers": [
     "18.5%",
+    "95% CI 10.4 to 25.9",
     "28 studies",
     "16.6%",
-    "18 studies",
-    "14.7%",
-    "11 studies"
+    "95% CI 2.0 to 33.2",
+    "18 studies"
    ],
    "current_numbers": [
     "17.6%",
+    "95% CI 9.4 to 25.1",
     "29 studies",
     "15.8%",
-    "19 studies",
-    "12.3%",
-    "12 studies"
+    "95% CI 2.2 to 31.3",
+    "19 studies"
    ],
-   "note": "the pooled effects are slightly smaller despite the addition of more studies"
+   "note": "the pooled estimates for both time saved and output count are slightly smaller"
   },
   {
    "sentence": 3,
@@ -139,21 +151,21 @@
    "current_numbers": [
     "zero"
    ],
-   "note": "the pooled estimate for output count is now robust to the correction for small-study effects"
+   "note": "the interval for output count now excludes zero even after correcting for small-study effects"
   }
  ],
  "dropped": [
   {
    "previous_sentence": 3,
-   "why": "the summary is strictly limited to three statements and prioritizes pooled estimates"
+   "why": "Only three sentences are allowed, so the median percentage changes were omitted to prioritize pooled effects."
   },
   {
    "previous_sentence": 4,
-   "why": "the summary focuses its first sentence on the outcome the figure opens on"
+   "why": "Only three sentences are allowed, so the counts for output quality were omitted."
   },
   {
    "previous_sentence": 6,
-   "why": "the summary is strictly limited to three statements"
+   "why": "The section no longer includes a breakdown of effects by publication date."
   }
  ],
  "input_diff": {
@@ -198,23 +210,23 @@
  },
  "figures": {
   "effects.direction.productivity_time": {
-   "text": "60 studies report a statistical test of the AI's effect on time saved. A study counts once for each type of task it covers, which gives 69 comparisons: 48 show the AI arm significantly better (p < 0.05), 3 significantly worse and 18 no clear or mixed effect. 9 more comparisons give the effect as a number with no test (no p-value, standard error or interval) and are not drawn; 7 studies have no other. Among task types with three or more, the share significantly better is highest for thinking creatively (6 of 7) and lowest for analytical problem solving (4 of 7).",
+   "text": "60 studies report a statistical test of the AI's effect on time saved. Each study counted once: 40 show the AI arm significantly better (p < 0.05), 3 significantly worse and 17 no clear or mixed effect. 7 more studies give the effect as a number with no test (no p-value, standard error or interval) and are not drawn. In the chart a study stands in the row of every type of task it covers, 69 entries in all. Among task types with three or more, the share significantly better is highest for thinking creatively (6 of 7) and lowest for analytical problem solving (4 of 7).",
    "anchor": "fx-radial"
   },
   "effects.direction.adoption_usage": {
-   "text": "7 studies report a statistical test of the AI's effect on adoption or usage of the ai. A study counts once for each type of task it covers, which gives 9 comparisons: 8 show the AI arm significantly better (p < 0.05), 1 significantly worse and 0 no clear or mixed effect. 5 more comparisons give the effect as a number with no test (no p-value, standard error or interval) and are not drawn; 5 studies have no other.",
+   "text": "7 studies report a statistical test of the AI's effect on adoption or usage of the ai. Each study counted once: 6 show the AI arm significantly better (p < 0.05), 1 significantly worse and 0 no clear or mixed effect. 5 more studies give the effect as a number with no test (no p-value, standard error or interval) and are not drawn. In the chart a study stands in the row of every type of task it covers, 9 entries in all.",
    "anchor": "fx-radial"
   },
   "effects.direction.employment_hiring": {
-   "text": "1 studies report a statistical test of the AI's effect on employment or hiring. A study counts once for each type of task it covers, which gives 1 comparisons: 0 show the AI arm significantly better (p < 0.05), 0 significantly worse and 1 no clear or mixed effect. 2 more comparisons give the effect as a number with no test (no p-value, standard error or interval) and are not drawn; 2 studies have no other.",
+   "text": "1 studies report a statistical test of the AI's effect on employment or hiring. Each study counted once: 0 show the AI arm significantly better (p < 0.05), 0 significantly worse and 1 no clear or mixed effect. 2 more studies give the effect as a number with no test (no p-value, standard error or interval) and are not drawn.",
    "anchor": "fx-radial"
   },
   "effects.direction.output_diversity": {
-   "text": "3 studies report a statistical test of the AI's effect on output diversity. A study counts once for each type of task it covers, which gives 3 comparisons: 2 show the AI arm significantly better (p < 0.05), 1 significantly worse and 0 no clear or mixed effect. 1 more comparisons give the effect as a number with no test (no p-value, standard error or interval) and are not drawn; 1 study has no other.",
+   "text": "3 studies report a statistical test of the AI's effect on output diversity. Each study counted once: 2 show the AI arm significantly better (p < 0.05), 1 significantly worse and 0 no clear or mixed effect. 1 more study gives the effect as a number with no test (no p-value, standard error or interval) and is not drawn.",
    "anchor": "fx-radial"
   },
   "effects.direction.productivity_quality": {
-   "text": "68 studies report a statistical test of the AI's effect on output quality. A study counts once for each type of task it covers, which gives 79 comparisons: 45 show the AI arm significantly better (p < 0.05), 5 significantly worse and 29 no clear or mixed effect. 13 more comparisons give the effect as a number with no test (no p-value, standard error or interval) and are not drawn; 8 studies have no other. Among task types with three or more, the share significantly better is highest for evaluating & classifying (3 of 3) and lowest for translation (1 of 3).",
+   "text": "68 studies report a statistical test of the AI's effect on output quality. Each study counted once: 36 show the AI arm significantly better (p < 0.05), 4 significantly worse and 28 no clear or mixed effect. 8 more studies give the effect as a number with no test (no p-value, standard error or interval) and are not drawn. In the chart a study stands in the row of every type of task it covers, 79 entries in all. Among task types with three or more, the share significantly better is highest for evaluating & classifying (3 of 3) and lowest for translation (1 of 3).",
    "anchor": "fx-radial"
   },
   "effects.percent": {
@@ -425,9 +437,9 @@
   "fe4646de830c": "Rhee (2026)"
  },
  "usage": {
-  "input_tokens": 68540,
-  "output_tokens": 846,
-  "thinking_tokens": 4663
+  "input_tokens": 68542,
+  "output_tokens": 947,
+  "thinking_tokens": 5177
  },
- "cost": 0.203188
+ "cost": 0.210572
 }

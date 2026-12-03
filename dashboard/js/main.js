@@ -8,6 +8,7 @@ import { drawPercent } from "./charts/percent.js";
 import { drawWhoBenefits } from "./charts/who-benefits.js";
 import { drawOverTime } from "./charts/over-time.js";
 import { drawDirection } from "./charts/direction.js";
+import { directionFigure } from "./calc/direction.js";
 import { drawMatrix, drawBars, FIELDS } from "./charts/corpus.js";
 import { drawPooled } from "./charts/pooled.js";
 import { drawExpertise } from "./charts/expertise.js";           // expertise within a study and across studies (a static pilot on 30 Nov 2026; a figure since 1 Dec 2026)
@@ -43,11 +44,8 @@ async function main() {
   };
   const tipsOv = createTips({ release, panel: "#ov-panel" }), tipsFx = createTips({ release, panel: "#fx-panel" }), tipsSub = createTips({ release, panel: "#sub-panel" }),
     tipsTime = createTips({ release, panel: "#time-panel" }), tipsCx = createTips({ release, panel: "#cx-panel" }), tipsEx = createTips({ release, panel: "#expertise-panel" });
-  const controls = $("#fx-controls");
-  // which estimates (the subgroup-and-robustness option is gone, the user, 25 Nov 2026), and, set apart, the comparison of two groups
-  controls.innerHTML = `<div class="ctlrow"><span class="ctllab">Estimates</span><div class="controls"><button class="seg on" data-mode="main">headline estimate (one per outcome kind, task and arm pair)</button><button class="seg" data-mode="estimates">all main-specification estimates</button></div></div>`;
-  const modeRow = controls.querySelector(".ctlrow");
-  modeRow.querySelectorAll("button[data-mode]").forEach((b) => b.addEventListener("click", () => { state.mode = b.dataset.mode; modeRow.querySelectorAll("button[data-mode]").forEach((x) => x.classList.toggle("on", x === b)); redraw(); }));
+  // the figures read the headline estimates (state.mode stays "main"): the choice "headline or all main-specification estimates" is gone
+  // (the user, 3 Dec 2026); the direction figure keeps one setting, each study once or each headline estimate (charts/direction.js)
   // split the effects by two groups of arms (the user, 25 Nov 2026): the direction and over-time figures draw the first group in a dark
   // shade and the second in a light one, the percent strip gets one panel per group; arms in neither group leave the split view
   const SPLITS = {
@@ -144,8 +142,8 @@ async function main() {
       // estimates above the outcome row, the comparison of two groups below the study rows; they still apply to every figure here
       const rows = [...el.querySelectorAll(".body > .ctlrow")];
       // under the paragraph: the comparison first, then the estimate, outcome and count rows (the user, 26 Nov 2026)
-      if (rows.length) { rows[0].before(splitBox, modeRow); }
-      else { const h = el.querySelector(":scope > p.findings") || el.querySelector("h3"); if (h) h.after(splitBox, modeRow); }
+      if (rows.length) { rows[0].before(splitBox); }
+      else { const h = el.querySelector(":scope > p.findings") || el.querySelector("h3"); if (h) h.after(splitBox); }
     });
     // the other comparisons' figure is off for now (the user, 25 Nov 2026); charts/other-comparisons.js keeps it
     // every setting acts on the figure it sits in only (the user, 25 Nov 2026): the percent strip, the over-time figure and who
@@ -171,7 +169,30 @@ async function main() {
     }).observe(side, { childList: true });
   }
   redraw();
-  drawPooled($("#fx-meta"), ctx);
+  // One paragraph on the whole page, above the first section (the user, 3 Dec 2026): what the page holds and what it shows in the
+  // large, every number computed here from the release, so it follows each new one; no model writes it. Drawn once on the full set
+  // (the corpus filters do not move it), and again when the pooled estimates are in.
+  const overview = () => {
+    const el = $("#overview"); if (!el) return;
+    const k = (x) => `<span class="keynum">${esc(String(x))}</span>`;
+    const contrasts = model.rows.filter((d) => d.role !== "reference");
+    const nS = new Set(contrasts.map((d) => d.study)).size, nP = model.papers.length, nT = new Set(contrasts.map((d) => `${d.rec.id}|${d.task}`)).size;
+    const ys = model.papers.map((p) => +String(p.date || p.year || "").slice(0, 4)).filter(Boolean);
+    const core = { ...model, rows: model.rows.filter((d) => d.role === "reference" || (d.aiVsNoAi && !d.neutral)) };
+    const dir = (kind) => { const f = directionFigure(core, { outcome: kind, mode: "main", countBy: "studies", split: null }); return f.kind === kind && f.wholeTested.length ? { n: f.wholeTested.length, better: f.countWhole("improved"), worse: f.countWhole("worse") } : null; };
+    const t = dir("productivity_time"), q = dir("productivity_quality");
+    const reg = window.__sections || {}, tr = (reg["covered.tasks_roles"] || {}).data, pooled = (reg["effects.pooled"] || {}).data;
+    const top = tr ? tr.by_task_type.filter((x) => x.task_type !== "other").slice(0, 3).map((x) => x.label.toLowerCase()) : [];
+    const pt = pooled && (pooled.kinds || []).find((x) => /^productivity_time/.test(x.key) && x.pooled);
+    const list = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}` : xs.join(""));
+    el.innerHTML = `This page gathers the studies that set people doing a work task with a generative AI tool against people doing it without one: ${k(nS)} studies${nP !== nS ? ` in ${nP} papers` : ""}`
+      + (ys.length ? `, published from ${Math.min(...ys)} to ${Math.max(...ys)}` : "") + `, on ${k(nT)} tasks` + (top.length ? `, most often ${list(top)}` : "") + "."
+      + (t ? ` Of the ${t.n} studies that test the effect on time saved, ${k(t.better)} find the AI arm significantly better and ${k(t.worse)} significantly worse` + (q ? `; for output quality it is ${k(q.better)} of ${q.n}, with ${k(q.worse)} worse.` : ".") : "")
+      + (pt ? ` Pooled over the ${pt.studies} studies whose estimates can be put on one scale, time saved averages ${k(`${pt.pooled.pct}%`)} (95% interval ${pt.pooled.lo} to ${pt.pooled.hi}).` : "")
+      + ` The sections below show how this evidence has built up over time, the effects by outcome and type of task, who gains more, and how the effects relate to the complexity of the task and to expertise. Every number is computed from the records of the current release, and every mark can be traced to the passage it was read from; how the studies were found and read is on the <a href="methods.html">Methods page</a>.`;
+  };
+  overview();
+  drawPooled($("#fx-meta"), ctx).then(overview, () => {});
   // task complexity: its own figures, every task of the complexity run, no page setting applies (the user, 27 Nov 2026)
   drawComplexity({ defs: $("#cx-defs"), dist: $("#cx-dist"), quad: $("#cx-quad"), rank: $("#cx-rank") },
     { cx: ctx.complexity, model, effModel: { ...model, rows: model.rows.filter((d) => d.role === "reference" || (d.aiVsNoAi && !d.neutral)) }, tables, taskTypes: ctx.taskTypes, tips: tipsCx, colour, labelName: (k) => (k === "__several__" ? "several task types" : labelOf(tables.entries, "task_label", k)) });

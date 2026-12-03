@@ -59,6 +59,9 @@
 </nav>
 <main>
 
+  <!-- one paragraph on the whole page, computed from the release (js/main.js overview(); the user, 3 Dec 2026) -->
+  <div class="wrap"><p class="overview" id="overview"></p></div>
+
   <section id="covered" data-findings="none"><div class="wrap">
     <h2><span class="num">01</span>The corpus</h2>
     <!-- a section's explanation sits at the top of one figure's "How to read this figure" fold; the section overview takes its place under the heading (the user, 26 Nov 2026) -->
@@ -70,22 +73,21 @@
     <div id="ov-panel" class="side"></div>
   </div></section>
 
+  <!-- effects over time, a section of its own (the user, 27 Nov 2026), second on the page since 3 Dec 2026 -->
+  <section id="over-time"><div class="wrap">
+    <h2><span class="num">02</span>Effects over time</h2>
+    <div class="card" id="fx-time"></div>
+    <div id="time-panel" class="side"></div>
+  </div></section>
+
   <section id="effects"><div class="wrap">
-    <h2><span class="num">02</span>Effects on performance</h2>
-    <template class="howto" data-card="#fx-radial">People working with the AI against people working without it: an AI arm against a no-AI reference arm, or the same people before they had the AI. Positive always means the AI arm did better. The headline estimate is one per outcome kind, task and arm pair, picked by a fixed rule (a composite measure first, the full sample, an intention-to-treat estimate; the abstract’s claim where it names one); “all main-specification estimates” adds the papers' other main specifications. Comparisons that are not AI against no AI — one AI version against another, two AIs, more against less use — are left out of this section.</template>
-    <div class="controls" id="fx-controls"></div>
+    <h2><span class="num">03</span>Effects on performance</h2>
+    <template class="howto" data-card="#fx-radial">People working with the AI against people working without it: an AI arm against a no-AI reference arm, or the same people before they had the AI. Positive always means the AI arm did better. The figure counts each study once, or each headline estimate: one per outcome kind, task and arm pair, picked by a fixed rule (a composite measure first, the full sample, an intention-to-treat estimate; the abstract’s claim where it names one). Comparisons that are not AI against no AI — one AI version against another, two AIs, more against less use — are left out of this section.</template>
     <!-- the count figure, then the pooled estimates, then the percent strip (the user, 27 Nov 2026) -->
     <div class="card" id="fx-radial"></div>
     <div class="card" id="fx-meta"></div>
     <div class="card" id="fx-pct"></div>
     <div id="fx-panel" class="side"></div>
-  </div></section>
-
-  <!-- effects over time, a section of its own (the user, 27 Nov 2026) -->
-  <section id="over-time"><div class="wrap">
-    <h2><span class="num">03</span>Effects over time</h2>
-    <div class="card" id="fx-time"></div>
-    <div id="time-panel" class="side"></div>
   </div></section>
 
   <section id="subgroups"><div class="wrap">
