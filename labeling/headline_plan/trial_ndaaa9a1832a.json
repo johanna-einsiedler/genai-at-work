@@ -1,0 +1,2241 @@
+{
+ "record_id": "ndaaa9a1832a",
+ "title": "FaMA: LLM-Empowered Agentic Assistant for Consumer-to-Consumer Marketplace",
+ "at": "2026-12-03 16:23",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 19319,
+  "output_tokens": 3965,
+  "thinking_tokens": 16216
+ },
+ "cost": 0.28081,
+ "tasks": [
+  {
+   "quote": "For the single-step Inventory Search task, the agent achieved a 98% success rate, with 100% of successful attempts completed in the optimal single step.",
+   "page": 5,
+   "task_id": "T1",
+   "name": "Automated Evaluation - Inventory Search",
+   "description": "Automated evaluation of FaMA searching the inventory for an item on the marketplace with a simulated user.",
+   "sample": "LLM-based user simulator",
+   "check": "page"
+  },
+  {
+   "quote": "For the more complex, multi-step tasks of Renew Listing and Bulk Reply, FaMA also performed robustly, achieving a success rate of over 96%.",
+   "page": 5,
+   "task_id": "T2",
+   "name": "Automated Evaluation - Renew Listing",
+   "description": "Automated evaluation of FaMA renewing an existing item to improve its visibility with a simulated user.",
+   "sample": "LLM-based user simulator",
+   "check": "page"
+  },
+  {
+   "quote": "A task is marked as a failure if it is not completed within 5 interactive steps.",
+   "page": 5,
+   "task_id": "T3",
+   "name": "Automated Evaluation - Bulk Messages Reply",
+   "description": "Automated evaluation of FaMA performing a bulk reply to multiple inquiries about a listing with a simulated user.",
+   "sample": "LLM-based user simulator",
+   "check": "page"
+  },
+  {
+   "quote": "Many routine tasks on e-commerce platforms can be time-consuming and cumbersome.",
+   "page": 5,
+   "task_id": "T4",
+   "name": "Human Evaluation - Bulk Messaging",
+   "description": "Sending a reply to five unread inquiries for a single listing, timed by experienced users manually versus with FaMA.",
+   "sample": "experienced users of the Facebook Marketplace",
+   "check": "page"
+  },
+  {
+   "quote": "For buyers, navigating complex interfaces with multiple filters to find a specific item can be a non-trivial task.",
+   "page": 5,
+   "task_id": "T5",
+   "name": "Human Evaluation - Filtered Inventory Search",
+   "description": "Searching for an item with three specific filters applied, timed by experienced users manually versus with FaMA.",
+   "sample": "experienced users of the Facebook Marketplace",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "To quantitatively assess the agent’s core performance, we developed an automated evaluation pipeline.",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "No comparison baseline",
+   "is_reference": true,
+   "control_type": "none",
+   "treatment": "No comparison",
+   "sample": "not applicable",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "This pipeline leverages an LLM-based user simulator to interact with FaMA, allowing for scalable and repeatable testing.",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "label": "FaMA (Automated)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "FaMA interacting with an LLM-based user simulator",
+   "sample": "synthetic dataset of 100 diverse marketplace listings",
+   "n": 100,
+   "n_quote": "The evaluation was conducted on a synthetic dataset of 100 diverse marketplace listings",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "As experienced users of the Facebook Marketplace, we timed the process of completing two common tasks: once manually using the standard mobile application, and once conversationally using FaMA.",
+   "page": 5,
+   "arm_id": "C2",
+   "task_ids": [
+    "T4",
+    "T5"
+   ],
+   "label": "Manual",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "manual operation on the Marketplace app on a mobile device",
+   "sample": "experienced users of the Facebook Marketplace",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "By interacting with an agent through natural language, users can delegate complex tasks and bypass the need to navigate the traditional app interface for most core operations.",
+   "page": 1,
+   "arm_id": "T2",
+   "task_ids": [
+    "T4",
+    "T5"
+   ],
+   "label": "FaMA (Human)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "conversationally using FaMA",
+   "sample": "experienced users of the Facebook Marketplace",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Task Success Rate, defined as the percentage of tasks completed within a 5-step limit.",
+   "page": 5,
+   "outcome_id": "O1",
+   "measure": "Task Success Rate",
+   "unit": "percentage",
+   "direction": "up",
+   "how_measured": "percentage of tasks completed within a 5-step limit",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Task Optimality Rate, which is the percentage of tasks completed in the minimum possible number of steps.",
+   "page": 5,
+   "outcome_id": "O2",
+   "measure": "Task Optimality Rate",
+   "unit": "percentage",
+   "direction": "up",
+   "how_measured": "percentage of tasks completed in the minimum possible number of steps",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table 1: Comparison of the interaction time to complete a task using FaMA versus manual operation on the Marketplace app on a mobile device.",
+   "page": 5,
+   "outcome_id": "O3",
+   "measure": "Interaction Time",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "timed the process of completing two common tasks",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "This indicates a high proficiency in basic tool selection and execution.",
+   "page": 5,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "none",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Automated Evaluation - Inventory Search, FaMA (Automated) versus No comparison baseline on Task Success Rate.",
+   "check": "page"
+  },
+  {
+   "quote": "The overall success rate is 98% or higher and the optimality rate is above 84%.",
+   "page": 5,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "none",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Automated Evaluation - Inventory Search, FaMA (Automated) versus No comparison baseline on Task Optimality Rate.",
+   "check": "page"
+  },
+  {
+   "quote": "The 100% success rate on the Renew Listing task also indicates that the agent can effectively distinguish the correct item from the 100 listings stored in the Listings Information Memory based on a user’s natural language description.",
+   "page": 5,
+   "estimand_id": "E3",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "none",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Automated Evaluation - Renew Listing, FaMA (Automated) versus No comparison baseline on Task Success Rate.",
+   "check": "page"
+  },
+  {
+   "quote": "Among these successful multi-step tasks, more than 84% were completed in the optimal number of steps.",
+   "page": 5,
+   "estimand_id": "E4",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "none",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Automated Evaluation - Renew Listing, FaMA (Automated) versus No comparison baseline on Task Optimality Rate.",
+   "check": "page"
+  },
+  {
+   "quote": "The overall failure rate across these complex tasks remained below 2%.",
+   "page": 5,
+   "estimand_id": "E5",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "none",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Automated Evaluation - Bulk Messages Reply, FaMA (Automated) versus No comparison baseline on Task Success Rate.",
+   "check": "page"
+  },
+  {
+   "quote": "Task success and optimality rates for the automated evaluation of FaMA on representative tasks.",
+   "page": 5,
+   "estimand_id": "E6",
+   "task_id": "T3",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "none",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Automated Evaluation - Bulk Messages Reply, FaMA (Automated) versus No comparison baseline on Task Optimality Rate.",
+   "check": "page"
+  },
+  {
+   "quote": "This experiment aims to quantify the efficiency gains offered by FaMA for these types of workflows.",
+   "page": 5,
+   "estimand_id": "E7",
+   "task_id": "T4",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Human Evaluation - Bulk Messaging, FaMA (Human) versus Manual on Interaction Time.",
+   "check": "page"
+  },
+  {
+   "quote": "The results of this analysis are presented in Table 1.",
+   "page": 5,
+   "estimand_id": "E8",
+   "task_id": "T5",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Human Evaluation - Filtered Inventory Search, FaMA (Human) versus Manual on Interaction Time.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "E1_text",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Main result for success rate on this task.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Automated evaluation of task success rate",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 98,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "98%",
+   "effect_value": 98,
+   "effect_type": "other",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": "Success Rate",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "For the single-step Inventory Search task, the agent achieved a 98% success rate, with 100% of successful attempts completed in the optimal single step.",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E2_fig3",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Main result for optimality rate on this task.",
+   "source": {
+    "exhibit": "Figure 3",
+    "panel": null,
+    "column": "Optimal",
+    "row": "Search Inventory",
+    "page": 5
+   },
+   "specification": "Automated evaluation of task optimality rate",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 98,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "98%",
+   "effect_value": 98,
+   "effect_type": "other",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": "Optimality Rate",
+   "cell_as_printed": "98%",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Search Inventory Optimal: 98%",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E3_text",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Main result for success rate on this task.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Automated evaluation of task success rate",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 100,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "100%",
+   "effect_value": 100,
+   "effect_type": "other",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": "Success Rate",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The 100% success rate on the Renew Listing task also indicates that the agent can effectively distinguish the correct item from the 100 listings stored in the Listings Information Memory based on a user’s natural language description.",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E4_fig3",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Main result for optimality rate on this task.",
+   "source": {
+    "exhibit": "Figure 3",
+    "panel": null,
+    "column": "Optimal",
+    "row": "Renew Listing",
+    "page": 5
+   },
+   "specification": "Automated evaluation of task optimality rate",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 84,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "84%",
+   "effect_value": 84,
+   "effect_type": "other",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": "Optimality Rate",
+   "cell_as_printed": "84%",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Renew Listing Optimal: 84%",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E6_fig3",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Main result for optimality rate on this task.",
+   "source": {
+    "exhibit": "Figure 3",
+    "panel": null,
+    "column": "Optimal",
+    "row": "Bulk Messages Reply",
+    "page": 5
+   },
+   "specification": "Automated evaluation of task optimality rate",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 85,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "85%",
+   "effect_value": 85,
+   "effect_type": "other",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": "Optimality Rate",
+   "cell_as_printed": "85%",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Bulk Messages Reply Optimal: 85%",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E7_tab1",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Main result for human evaluation timing on this task.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "Speedup",
+    "row": "Bulk Messages Reply",
+    "page": 5
+   },
+   "specification": "Interaction time comparison",
+   "n_ref": null,
+   "mean_ref": 50,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 25,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "2x",
+   "effect_value": 2,
+   "effect_type": "ratio",
+   "effect_units": "Speedup",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "2x",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "ratio",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row Bulk Messages Reply, column Manual",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Bulk Messages Reply | 25 sec | 50 sec | 2x",
+   "page": 5,
+   "text_quote": "We also quantify its real-world efficiency gains through an interaction timing study, which confirms up to a 2x speedup in task completion time.",
+   "text_page": 1,
+   "check": "page",
+   "text_check": "other_page"
+  },
+  {
+   "estimate_id": "E8_tab1",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Main result for human evaluation timing on this task.",
+   "source": {
+    "exhibit": "Table 1",
+    "panel": null,
+    "column": "Speedup",
+    "row": "Inventory Search",
+    "page": 5
+   },
+   "specification": "Interaction time comparison",
+   "n_ref": null,
+   "mean_ref": 25,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 15,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "1.66x",
+   "effect_value": 1.66,
+   "effect_type": "ratio",
+   "effect_units": "Speedup",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "1.66x",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "ratio",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "Table 1, row Inventory Search, column Manual",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Inventory Search | 15 sec | 25 sec | 1.66x",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O2"
+   ],
+   "estimands": [
+    "E1",
+    "E2"
+   ],
+   "estimates": [
+    "E1_text",
+    "E2_fig3"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The user simulator was prompted with the persona of a typical Facebook Marketplace user interacting with the assistant.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "other"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "No comparison baseline",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "synthetic dataset of 100 diverse marketplace listings",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "FaMA (Automated)",
+      "is_reference": false,
+      "ai_model": "Llama-4-Maverick-17B-128E-Instruct",
+      "ai_role": "ai_only",
+      "is_agentic": true,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "LLM-based user simulator",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T2",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O2"
+   ],
+   "estimands": [
+    "E3",
+    "E4"
+   ],
+   "estimates": [
+    "E3_text",
+    "E4_fig3"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The user simulator was prompted with the persona of a typical Facebook Marketplace user interacting with the assistant.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "other"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "No comparison baseline",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "synthetic dataset of 100 diverse marketplace listings",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "FaMA (Automated)",
+      "is_reference": false,
+      "ai_model": "Llama-4-Maverick-17B-128E-Instruct",
+      "ai_role": "ai_only",
+      "is_agentic": true,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "LLM-based user simulator",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T3",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O2"
+   ],
+   "estimands": [
+    "E5",
+    "E6"
+   ],
+   "estimates": [
+    "E6_fig3"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The user simulator was prompted with the persona of a typical Facebook Marketplace user interacting with the assistant.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "other"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "No comparison baseline",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "synthetic dataset of 100 diverse marketplace listings",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "FaMA (Automated)",
+      "is_reference": false,
+      "ai_model": "Llama-4-Maverick-17B-128E-Instruct",
+      "ai_role": "ai_only",
+      "is_agentic": true,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "LLM-based user simulator",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T4",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "estimands": [
+    "E7"
+   ],
+   "estimates": [
+    "E7_tab1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "As experienced users of the Facebook Marketplace, we timed the process of completing two common tasks: once manually using the standard mobile application, and once conversationally using FaMA.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Manual",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "experienced users of the Facebook Marketplace",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "FaMA (Human)",
+      "is_reference": false,
+      "ai_model": "Llama-4-Maverick-17B-128E-Instruct",
+      "ai_role": "ai_acts_human_oversees",
+      "is_agentic": true,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "experienced users of the Facebook Marketplace",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U5",
+   "task": "T5",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "estimands": [
+    "E8"
+   ],
+   "estimates": [
+    "E8_tab1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "As experienced users of the Facebook Marketplace, we timed the process of completing two common tasks: once manually using the standard mobile application, and once conversationally using FaMA.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Manual",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "experienced users of the Facebook Marketplace",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "FaMA (Human)",
+      "is_reference": false,
+      "ai_model": "Llama-4-Maverick-17B-128E-Instruct",
+      "ai_role": "ai_acts_human_oversees",
+      "is_agentic": true,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "experienced users of the Facebook Marketplace",
+      "n_arm": null
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P6",
+    "page": 2,
+    "text": "For buyers, the agent simplifies product discovery. Instead of using rigid filters, a buyer can describe their needs naturally, for example: \"I’m looking for a blue vintage jacket in a medium size. \" The agent interprets this request and uses its search tools to find relevant items, making the discovery process more intuitive and efficient. This conversational paradigm offers a lightweight and accessible alternative to the traditional app, allowing users to manage their marketplace activities more efficiently. This paper makes several key contributions to the field of agentic AI for e-commerce.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P14",
+    "page": 3,
+    "text": "The available tools and their usage are detailed in Section 3.3. Within this framework, Chain-of-Thought (CoT) prompting [10] is utilized to guide the LLM’s reasoning process. Once an action is executed, its output is returned to the agent as an Observation. This observation is appended to the context, allowing the LLM to assess the outcome of its previous action and plan its next move. In a key difference from the standard ReAct agent, where the thought-action-observation cycle runs autonomously until task completion, FaMA operates in a single-step interactive mode. After each cycle, the agent pauses to present its proposed action to the user for confirmation before execution.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 107
+   },
+   {
+    "chunk": "P15",
+    "page": 3,
+    "text": "This design is intentionally tailored to the nature of platforms like Facebook Marketplace for two primary reasons. First, many operations involve critical state changes to a user’s account (e.g., sending a message, modifying a listing), making explicit user consent essential for safety and correctness. Second, this interactive approach enhances the user experience by providing transparent, step-by-step updates and allowing for immediate correction, which mitigates long wait times and prevents erroneous actions. Voice Message. To accommodate users who prefer voice input—a modality often faster and more convenient than typing on mobile devices [8]—we augmented FaMA with speech processing capabilities.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P24",
+    "page": 4,
+    "text": "This suite of tools provides sellers with direct, conversational control over their inventory. These tools allow the agent to create new listings, update the details of existing ones (such as price or description), and renew listings to improve their visibility. To perform updates or renewals on the correct item, the agent intelligently uses the listings information memory to identify the specific listing the user is referring to. Inventory Search Tools. This tool serves as the agent’s primary interface for buyers to explore the marketplace. It gives the agent the ability to query the marketplace search API based on a user’s conversational request.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 102
+   },
+   {
+    "chunk": "P25",
+    "page": 4,
+    "text": "The LLM’s role is to parse the user’s language, such as \"show me used iPhone 13 under $200, \" and extract key information like the item name, price constraints, and desired condition. The agent then uses these extracted details to perform a search and present the findings to the user. Messaging Tools. Communication is central to e-commerce, and this tool enables the agent to interact with other users on the platform on the user’s behalf. Its capabilities include sending an AI-generated message to a user to initiate contact about a specific product.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P28",
+    "page": 4,
+    "text": "4.1 Automated Evaluation of Task Performance To quantitatively assess the agent’s core performance, we developed an automated evaluation pipeline. This pipeline leverages an LLM-based user simulator to interact with FaMA, allowing for scalable and repeatable testing. For consistency and to isolate the agent’s architectural merits, both the user 4",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 49
+   },
+   {
+    "chunk": "P29",
+    "page": 5,
+    "text": "Search Inventory (minimum 1 step) Renew Listing (minimum 2 steps) Bulk Messages Reply (minimum 3 steps) Tasks 0% 25% 50% 75% 100% 2% 2% 16% 13% 98% 84% 85% Failed Suboptimal Optimal Figure 3: Task success and optimality rates for the automated evaluation of FaMA on representative tasks. The overall success rate is 98% or higher and the optimality rate is above 84%. simulator and FaMA were powered by the same Llama-4- Maverick-17B-128E-Instruct model. The evaluation was conducted on a synthetic dataset of 100 diverse marketplace listings (including electronics, vehicles, toys, and furniture) that we pre-generated using an LLM.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 99
+   },
+   {
+    "chunk": "P30",
+    "page": 5,
+    "text": "The user simulator was prompted with the persona of a typical Facebook Marketplace user interacting with the assistant. For each of the 100 listings in our dataset, the simulator was assigned a set of representative tasks, such as renewing an existing item to improve its visibility, searching the inventory for an item on the marketplace, and performing a bulk reply to multiple inquiries about a listing. To ensure that FaMA was solely responsible for task execution, the simulator was instructed to never perform the tasks itself but to insist on the agent’s help.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P31",
+    "page": 5,
+    "text": "To foster diverse and less deterministic conversational paths, the simulator’s temperature was set to 1.0. Our primary metric is the Task Success Rate, defined as the percentage of tasks completed within a 5-step limit. For all successful tasks, we also measure the Task Optimality Rate, which is the percentage of tasks completed in the minimum possible number of steps. The optimal number of steps is predefined based on the task’s inherent complexity, ranging from a single step for a basic inventory search, to two steps for renewing a listing (which requires confirming the listing to operate and renewing the listing), and three steps for a bulk reply (which involves finding the listing, fetching unread threads, and then sending replies).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 119
+   },
+   {
+    "chunk": "P32",
+    "page": 5,
+    "text": "A task is marked as a failure if it is not completed within 5 interactive steps. The results, summarized in Figure 3, demonstrate FaMA’s strong performance. For the single-step Inventory Search task, the agent achieved a 98% success rate, with 100% of successful attempts completed in the optimal single step. This indicates a high proficiency in basic tool selection and execution. For the more complex, multi-step tasks of Renew Listing and Bulk Reply, FaMA also performed robustly, achieving a success rate of over 96%. Among these successful multi-step tasks, more than 84% were completed in the optimal number of steps.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 100
+   }
+  ],
+  "T2": [
+   {
+    "chunk": "P5",
+    "page": 2,
+    "text": "guidelines and helping them create listings via natural language. For sellers, the agent provides key operations such as listing management and bulk messaging. A seller can simply provide an image and a brief description, and instruct the agent: \"Create a new listing for this. \" The agent can then use its tools to populate the necessary fields and publish the item. Similarly, a command like \"Renew all my listings that are expiring this week\" automates the otherwise manual renewal process. To manage high-volume communications, a seller can issue a command such as \"Reply to all unread messages asking about availability with ’Yes, it’s still available’\", allowing them to respond to multiple buyers at once.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 114
+   },
+   {
+    "chunk": "P14",
+    "page": 3,
+    "text": "The available tools and their usage are detailed in Section 3.3. Within this framework, Chain-of-Thought (CoT) prompting [10] is utilized to guide the LLM’s reasoning process. Once an action is executed, its output is returned to the agent as an Observation. This observation is appended to the context, allowing the LLM to assess the outcome of its previous action and plan its next move. In a key difference from the standard ReAct agent, where the thought-action-observation cycle runs autonomously until task completion, FaMA operates in a single-step interactive mode. After each cycle, the agent pauses to present its proposed action to the user for confirmation before execution.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 107
+   },
+   {
+    "chunk": "P15",
+    "page": 3,
+    "text": "This design is intentionally tailored to the nature of platforms like Facebook Marketplace for two primary reasons. First, many operations involve critical state changes to a user’s account (e.g., sending a message, modifying a listing), making explicit user consent essential for safety and correctness. Second, this interactive approach enhances the user experience by providing transparent, step-by-step updates and allowing for immediate correction, which mitigates long wait times and prevents erroneous actions. Voice Message. To accommodate users who prefer voice input—a modality often faster and more convenient than typing on mobile devices [8]—we augmented FaMA with speech processing capabilities.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P21",
+    "page": 4,
+    "text": "This improves its focus on the immediate task and prevents context from unrelated prior conversations from causing interference, while also significantly reducing token consumption and associated costs. Listings Information. Many seller-side operations on the marketplace, such as renewing a listing or lowering the price, require the user to specify a target listing. Graphical selection menus or requiring users to supply exact listing IDs can be cumbersome and disrupt the conversational flow. To create a more fluid and natural user experience, we designed FaMA to understand and resolve ambiguous, text-based references to a user’s listings.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P22",
+    "page": 4,
+    "text": "For example, Figure 2 shows an example where a seller can simply state, \"Mark my Meta Quest 2 as available. \" and the agent can identify the correct item without needing a specific ID. To enable this capability, FaMA utilizes a dedicated Listings Information Memory. At the start of each user session, the agent retrieves key details (e.g., title, description, and ID) for all of the seller’s listings from their profile. This information is structured and injected into the LLM’s context. When a seller refers to a listing during the chat, the LLM can find the listing that matches the user’s description by checking the listings information memory.",
+    "found": true,
+    "informs": [
+     "resources_context"
+    ],
+    "words": 108
+   },
+   {
+    "chunk": "P23",
+    "page": 4,
+    "text": "The listings information contains the unique listing ID, which is then used to execute the appropriate action. This approach significantly reduces user effort and provides a more natural way for them to manage listings. 3.3 Tools To solve complex tasks like operating a listing on Marketplace, the ability to perform tool calling [6] is a must for an AI agent. Llama 4, the language model we use, supports this feature [7]. We developed a set of tools for FaMA to interact with Facebook Marketplace. We categorize those tools into the following types: Listing Operation Tools.",
+    "found": true,
+    "informs": [
+     "resources_context"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P24",
+    "page": 4,
+    "text": "This suite of tools provides sellers with direct, conversational control over their inventory. These tools allow the agent to create new listings, update the details of existing ones (such as price or description), and renew listings to improve their visibility. To perform updates or renewals on the correct item, the agent intelligently uses the listings information memory to identify the specific listing the user is referring to. Inventory Search Tools. This tool serves as the agent’s primary interface for buyers to explore the marketplace. It gives the agent the ability to query the marketplace search API based on a user’s conversational request.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 102
+   },
+   {
+    "chunk": "P28",
+    "page": 4,
+    "text": "4.1 Automated Evaluation of Task Performance To quantitatively assess the agent’s core performance, we developed an automated evaluation pipeline. This pipeline leverages an LLM-based user simulator to interact with FaMA, allowing for scalable and repeatable testing. For consistency and to isolate the agent’s architectural merits, both the user 4",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 49
+   },
+   {
+    "chunk": "P29",
+    "page": 5,
+    "text": "Search Inventory (minimum 1 step) Renew Listing (minimum 2 steps) Bulk Messages Reply (minimum 3 steps) Tasks 0% 25% 50% 75% 100% 2% 2% 16% 13% 98% 84% 85% Failed Suboptimal Optimal Figure 3: Task success and optimality rates for the automated evaluation of FaMA on representative tasks. The overall success rate is 98% or higher and the optimality rate is above 84%. simulator and FaMA were powered by the same Llama-4- Maverick-17B-128E-Instruct model. The evaluation was conducted on a synthetic dataset of 100 diverse marketplace listings (including electronics, vehicles, toys, and furniture) that we pre-generated using an LLM.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 99
+   },
+   {
+    "chunk": "P30",
+    "page": 5,
+    "text": "The user simulator was prompted with the persona of a typical Facebook Marketplace user interacting with the assistant. For each of the 100 listings in our dataset, the simulator was assigned a set of representative tasks, such as renewing an existing item to improve its visibility, searching the inventory for an item on the marketplace, and performing a bulk reply to multiple inquiries about a listing. To ensure that FaMA was solely responsible for task execution, the simulator was instructed to never perform the tasks itself but to insist on the agent’s help.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P31",
+    "page": 5,
+    "text": "To foster diverse and less deterministic conversational paths, the simulator’s temperature was set to 1.0. Our primary metric is the Task Success Rate, defined as the percentage of tasks completed within a 5-step limit. For all successful tasks, we also measure the Task Optimality Rate, which is the percentage of tasks completed in the minimum possible number of steps. The optimal number of steps is predefined based on the task’s inherent complexity, ranging from a single step for a basic inventory search, to two steps for renewing a listing (which requires confirming the listing to operate and renewing the listing), and three steps for a bulk reply (which involves finding the listing, fetching unread threads, and then sending replies).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 119
+   },
+   {
+    "chunk": "P32",
+    "page": 5,
+    "text": "A task is marked as a failure if it is not completed within 5 interactive steps. The results, summarized in Figure 3, demonstrate FaMA’s strong performance. For the single-step Inventory Search task, the agent achieved a 98% success rate, with 100% of successful attempts completed in the optimal single step. This indicates a high proficiency in basic tool selection and execution. For the more complex, multi-step tasks of Renew Listing and Bulk Reply, FaMA also performed robustly, achieving a success rate of over 96%. Among these successful multi-step tasks, more than 84% were completed in the optimal number of steps.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 100
+   }
+  ],
+  "T3": [
+   {
+    "chunk": "P5",
+    "page": 2,
+    "text": "guidelines and helping them create listings via natural language. For sellers, the agent provides key operations such as listing management and bulk messaging. A seller can simply provide an image and a brief description, and instruct the agent: \"Create a new listing for this. \" The agent can then use its tools to populate the necessary fields and publish the item. Similarly, a command like \"Renew all my listings that are expiring this week\" automates the otherwise manual renewal process. To manage high-volume communications, a seller can issue a command such as \"Reply to all unread messages asking about availability with ’Yes, it’s still available’\", allowing them to respond to multiple buyers at once.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 114
+   },
+   {
+    "chunk": "P14",
+    "page": 3,
+    "text": "The available tools and their usage are detailed in Section 3.3. Within this framework, Chain-of-Thought (CoT) prompting [10] is utilized to guide the LLM’s reasoning process. Once an action is executed, its output is returned to the agent as an Observation. This observation is appended to the context, allowing the LLM to assess the outcome of its previous action and plan its next move. In a key difference from the standard ReAct agent, where the thought-action-observation cycle runs autonomously until task completion, FaMA operates in a single-step interactive mode. After each cycle, the agent pauses to present its proposed action to the user for confirmation before execution.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 107
+   },
+   {
+    "chunk": "P15",
+    "page": 3,
+    "text": "This design is intentionally tailored to the nature of platforms like Facebook Marketplace for two primary reasons. First, many operations involve critical state changes to a user’s account (e.g., sending a message, modifying a listing), making explicit user consent essential for safety and correctness. Second, this interactive approach enhances the user experience by providing transparent, step-by-step updates and allowing for immediate correction, which mitigates long wait times and prevents erroneous actions. Voice Message. To accommodate users who prefer voice input—a modality often faster and more convenient than typing on mobile devices [8]—we augmented FaMA with speech processing capabilities.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P21",
+    "page": 4,
+    "text": "This improves its focus on the immediate task and prevents context from unrelated prior conversations from causing interference, while also significantly reducing token consumption and associated costs. Listings Information. Many seller-side operations on the marketplace, such as renewing a listing or lowering the price, require the user to specify a target listing. Graphical selection menus or requiring users to supply exact listing IDs can be cumbersome and disrupt the conversational flow. To create a more fluid and natural user experience, we designed FaMA to understand and resolve ambiguous, text-based references to a user’s listings.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P22",
+    "page": 4,
+    "text": "For example, Figure 2 shows an example where a seller can simply state, \"Mark my Meta Quest 2 as available. \" and the agent can identify the correct item without needing a specific ID. To enable this capability, FaMA utilizes a dedicated Listings Information Memory. At the start of each user session, the agent retrieves key details (e.g., title, description, and ID) for all of the seller’s listings from their profile. This information is structured and injected into the LLM’s context. When a seller refers to a listing during the chat, the LLM can find the listing that matches the user’s description by checking the listings information memory.",
+    "found": true,
+    "informs": [
+     "resources_context"
+    ],
+    "words": 108
+   },
+   {
+    "chunk": "P23",
+    "page": 4,
+    "text": "The listings information contains the unique listing ID, which is then used to execute the appropriate action. This approach significantly reduces user effort and provides a more natural way for them to manage listings. 3.3 Tools To solve complex tasks like operating a listing on Marketplace, the ability to perform tool calling [6] is a must for an AI agent. Llama 4, the language model we use, supports this feature [7]. We developed a set of tools for FaMA to interact with Facebook Marketplace. We categorize those tools into the following types: Listing Operation Tools.",
+    "found": true,
+    "informs": [
+     "resources_context"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P25",
+    "page": 4,
+    "text": "The LLM’s role is to parse the user’s language, such as \"show me used iPhone 13 under $200, \" and extract key information like the item name, price constraints, and desired condition. The agent then uses these extracted details to perform a search and present the findings to the user. Messaging Tools. Communication is central to e-commerce, and this tool enables the agent to interact with other users on the platform on the user’s behalf. Its capabilities include sending an AI-generated message to a user to initiate contact about a specific product.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P26",
+    "page": 4,
+    "text": "It also supports bulk messaging actions, allowing a buyer to efficiently contact multiple sellers about similar items or a seller to send a standardized response to multiple inquiries at once. RAG as a Tool. We treat Retrieval-Augmented Generation (RAG) [12] as a specialized informational tool. The base LLM lacks deep, up-to-date knowledge of specific marketplace policies or \"how-to\" guides. To address this, we equipped FaMA with a tool to access a marketplace knowledge base. When the LLM’s reasoning determines that a user’s question requires platform-specific knowledge, it calls this tool.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P28",
+    "page": 4,
+    "text": "4.1 Automated Evaluation of Task Performance To quantitatively assess the agent’s core performance, we developed an automated evaluation pipeline. This pipeline leverages an LLM-based user simulator to interact with FaMA, allowing for scalable and repeatable testing. For consistency and to isolate the agent’s architectural merits, both the user 4",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 49
+   },
+   {
+    "chunk": "P29",
+    "page": 5,
+    "text": "Search Inventory (minimum 1 step) Renew Listing (minimum 2 steps) Bulk Messages Reply (minimum 3 steps) Tasks 0% 25% 50% 75% 100% 2% 2% 16% 13% 98% 84% 85% Failed Suboptimal Optimal Figure 3: Task success and optimality rates for the automated evaluation of FaMA on representative tasks. The overall success rate is 98% or higher and the optimality rate is above 84%. simulator and FaMA were powered by the same Llama-4- Maverick-17B-128E-Instruct model. The evaluation was conducted on a synthetic dataset of 100 diverse marketplace listings (including electronics, vehicles, toys, and furniture) that we pre-generated using an LLM.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 99
+   },
+   {
+    "chunk": "P30",
+    "page": 5,
+    "text": "The user simulator was prompted with the persona of a typical Facebook Marketplace user interacting with the assistant. For each of the 100 listings in our dataset, the simulator was assigned a set of representative tasks, such as renewing an existing item to improve its visibility, searching the inventory for an item on the marketplace, and performing a bulk reply to multiple inquiries about a listing. To ensure that FaMA was solely responsible for task execution, the simulator was instructed to never perform the tasks itself but to insist on the agent’s help.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P31",
+    "page": 5,
+    "text": "To foster diverse and less deterministic conversational paths, the simulator’s temperature was set to 1.0. Our primary metric is the Task Success Rate, defined as the percentage of tasks completed within a 5-step limit. For all successful tasks, we also measure the Task Optimality Rate, which is the percentage of tasks completed in the minimum possible number of steps. The optimal number of steps is predefined based on the task’s inherent complexity, ranging from a single step for a basic inventory search, to two steps for renewing a listing (which requires confirming the listing to operate and renewing the listing), and three steps for a bulk reply (which involves finding the listing, fetching unread threads, and then sending replies).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 119
+   },
+   {
+    "chunk": "P32",
+    "page": 5,
+    "text": "A task is marked as a failure if it is not completed within 5 interactive steps. The results, summarized in Figure 3, demonstrate FaMA’s strong performance. For the single-step Inventory Search task, the agent achieved a 98% success rate, with 100% of successful attempts completed in the optimal single step. This indicates a high proficiency in basic tool selection and execution. For the more complex, multi-step tasks of Renew Listing and Bulk Reply, FaMA also performed robustly, achieving a success rate of over 96%. Among these successful multi-step tasks, more than 84% were completed in the optimal number of steps.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 100
+   }
+  ],
+  "T4": [
+   {
+    "chunk": "P2",
+    "page": 1,
+    "text": "However, the user experience on these platforms is often defined by a series of manual, repetitive, and time-consuming tasks that are managed through complex GUIs. This operational friction creates challenges for both sides of the marketplace [14]. For sellers, the workflow involves a sequence of tedious steps. Creating a single, well-optimized product listing can be a lengthy process of data entry and description writing. As their inventory grows, tasks like renewing or relisting items to maintain visibility become a significant time commitment. Furthermore, managing a high volume of inquiries from potential buyers often requires sending similar responses repeatedly, a task that does not scale well for active sellers.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 108
+   },
+   {
+    "chunk": "P5",
+    "page": 2,
+    "text": "guidelines and helping them create listings via natural language. For sellers, the agent provides key operations such as listing management and bulk messaging. A seller can simply provide an image and a brief description, and instruct the agent: \"Create a new listing for this. \" The agent can then use its tools to populate the necessary fields and publish the item. Similarly, a command like \"Renew all my listings that are expiring this week\" automates the otherwise manual renewal process. To manage high-volume communications, a seller can issue a command such as \"Reply to all unread messages asking about availability with ’Yes, it’s still available’\", allowing them to respond to multiple buyers at once.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 114
+   },
+   {
+    "chunk": "P14",
+    "page": 3,
+    "text": "The available tools and their usage are detailed in Section 3.3. Within this framework, Chain-of-Thought (CoT) prompting [10] is utilized to guide the LLM’s reasoning process. Once an action is executed, its output is returned to the agent as an Observation. This observation is appended to the context, allowing the LLM to assess the outcome of its previous action and plan its next move. In a key difference from the standard ReAct agent, where the thought-action-observation cycle runs autonomously until task completion, FaMA operates in a single-step interactive mode. After each cycle, the agent pauses to present its proposed action to the user for confirmation before execution.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 107
+   },
+   {
+    "chunk": "P15",
+    "page": 3,
+    "text": "This design is intentionally tailored to the nature of platforms like Facebook Marketplace for two primary reasons. First, many operations involve critical state changes to a user’s account (e.g., sending a message, modifying a listing), making explicit user consent essential for safety and correctness. Second, this interactive approach enhances the user experience by providing transparent, step-by-step updates and allowing for immediate correction, which mitigates long wait times and prevents erroneous actions. Voice Message. To accommodate users who prefer voice input—a modality often faster and more convenient than typing on mobile devices [8]—we augmented FaMA with speech processing capabilities.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P21",
+    "page": 4,
+    "text": "This improves its focus on the immediate task and prevents context from unrelated prior conversations from causing interference, while also significantly reducing token consumption and associated costs. Listings Information. Many seller-side operations on the marketplace, such as renewing a listing or lowering the price, require the user to specify a target listing. Graphical selection menus or requiring users to supply exact listing IDs can be cumbersome and disrupt the conversational flow. To create a more fluid and natural user experience, we designed FaMA to understand and resolve ambiguous, text-based references to a user’s listings.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P22",
+    "page": 4,
+    "text": "For example, Figure 2 shows an example where a seller can simply state, \"Mark my Meta Quest 2 as available. \" and the agent can identify the correct item without needing a specific ID. To enable this capability, FaMA utilizes a dedicated Listings Information Memory. At the start of each user session, the agent retrieves key details (e.g., title, description, and ID) for all of the seller’s listings from their profile. This information is structured and injected into the LLM’s context. When a seller refers to a listing during the chat, the LLM can find the listing that matches the user’s description by checking the listings information memory.",
+    "found": true,
+    "informs": [
+     "resources_context"
+    ],
+    "words": 108
+   },
+   {
+    "chunk": "P23",
+    "page": 4,
+    "text": "The listings information contains the unique listing ID, which is then used to execute the appropriate action. This approach significantly reduces user effort and provides a more natural way for them to manage listings. 3.3 Tools To solve complex tasks like operating a listing on Marketplace, the ability to perform tool calling [6] is a must for an AI agent. Llama 4, the language model we use, supports this feature [7]. We developed a set of tools for FaMA to interact with Facebook Marketplace. We categorize those tools into the following types: Listing Operation Tools.",
+    "found": true,
+    "informs": [
+     "resources_context"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P25",
+    "page": 4,
+    "text": "The LLM’s role is to parse the user’s language, such as \"show me used iPhone 13 under $200, \" and extract key information like the item name, price constraints, and desired condition. The agent then uses these extracted details to perform a search and present the findings to the user. Messaging Tools. Communication is central to e-commerce, and this tool enables the agent to interact with other users on the platform on the user’s behalf. Its capabilities include sending an AI-generated message to a user to initiate contact about a specific product.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P26",
+    "page": 4,
+    "text": "It also supports bulk messaging actions, allowing a buyer to efficiently contact multiple sellers about similar items or a seller to send a standardized response to multiple inquiries at once. RAG as a Tool. We treat Retrieval-Augmented Generation (RAG) [12] as a specialized informational tool. The base LLM lacks deep, up-to-date knowledge of specific marketplace policies or \"how-to\" guides. To address this, we equipped FaMA with a tool to access a marketplace knowledge base. When the LLM’s reasoning determines that a user’s question requires platform-specific knowledge, it calls this tool.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P34",
+    "page": 5,
+    "text": "Interaction Time Task FaMA Manual Speedup Bulk Messages Reply 25 sec 50 sec 2x Inventory Search 15 sec 25 sec 1.66x Many routine tasks on e-commerce platforms can be timeconsuming and cumbersome. For sellers, popular listings can generate numerous inquiries that require repetitive, individual replies. For buyers, navigating complex interfaces with multiple filters to find a specific item can be a non-trivial task. This experiment aims to quantify the efficiency gains offered by FaMA for these types of workflows. To measure this, we conducted a comparative timing analysis. As experienced users of the Facebook Marketplace, we timed the process of completing two common tasks: once manually using the standard mobile application, and once conversationally using FaMA.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 116
+   },
+   {
+    "chunk": "P35",
+    "page": 5,
+    "text": "The two evaluated tasks were: (1) Bulk Messaging, defined as sending a reply to five unread inquiries for a single listing, and (2) Filtered Inventory Search, defined as searching for an item with three specific filters applied (e.g., condition, price, and location). The results of this analysis are presented in Table 1. FaMA achieved a speedup of up to 2x. These findings indicate that FaMA can substantially reduce the time and interactive steps 5",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 74
+   }
+  ],
+  "T5": [
+   {
+    "chunk": "P3",
+    "page": 1,
+    "text": "For buyers, the primary challenge lies in product discovery. Navigating a vast and unstructured inventory with basic search and filtering tools can be a frustrating experience. Finding a specific item often requires trying multiple keyword combinations and manually sifting through irrelevant results, making the search process inefficient. These operational hurdles, inherent to the GUI-based model, limit the efficiency and accessibility of C2C platforms for everyday users. We propose Facebook Marketplace Assistant (FaMA), an LLM-powered agentic assistant [13] that can serve as a new, conversational entry point to C2C marketplaces, fundamentally simplifying the user experience.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P6",
+    "page": 2,
+    "text": "For buyers, the agent simplifies product discovery. Instead of using rigid filters, a buyer can describe their needs naturally, for example: \"I’m looking for a blue vintage jacket in a medium size. \" The agent interprets this request and uses its search tools to find relevant items, making the discovery process more intuitive and efficient. This conversational paradigm offers a lightweight and accessible alternative to the traditional app, allowing users to manage their marketplace activities more efficiently. This paper makes several key contributions to the field of agentic AI for e-commerce.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P14",
+    "page": 3,
+    "text": "The available tools and their usage are detailed in Section 3.3. Within this framework, Chain-of-Thought (CoT) prompting [10] is utilized to guide the LLM’s reasoning process. Once an action is executed, its output is returned to the agent as an Observation. This observation is appended to the context, allowing the LLM to assess the outcome of its previous action and plan its next move. In a key difference from the standard ReAct agent, where the thought-action-observation cycle runs autonomously until task completion, FaMA operates in a single-step interactive mode. After each cycle, the agent pauses to present its proposed action to the user for confirmation before execution.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 107
+   },
+   {
+    "chunk": "P15",
+    "page": 3,
+    "text": "This design is intentionally tailored to the nature of platforms like Facebook Marketplace for two primary reasons. First, many operations involve critical state changes to a user’s account (e.g., sending a message, modifying a listing), making explicit user consent essential for safety and correctness. Second, this interactive approach enhances the user experience by providing transparent, step-by-step updates and allowing for immediate correction, which mitigates long wait times and prevents erroneous actions. Voice Message. To accommodate users who prefer voice input—a modality often faster and more convenient than typing on mobile devices [8]—we augmented FaMA with speech processing capabilities.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P24",
+    "page": 4,
+    "text": "This suite of tools provides sellers with direct, conversational control over their inventory. These tools allow the agent to create new listings, update the details of existing ones (such as price or description), and renew listings to improve their visibility. To perform updates or renewals on the correct item, the agent intelligently uses the listings information memory to identify the specific listing the user is referring to. Inventory Search Tools. This tool serves as the agent’s primary interface for buyers to explore the marketplace. It gives the agent the ability to query the marketplace search API based on a user’s conversational request.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 102
+   },
+   {
+    "chunk": "P25",
+    "page": 4,
+    "text": "The LLM’s role is to parse the user’s language, such as \"show me used iPhone 13 under $200, \" and extract key information like the item name, price constraints, and desired condition. The agent then uses these extracted details to perform a search and present the findings to the user. Messaging Tools. Communication is central to e-commerce, and this tool enables the agent to interact with other users on the platform on the user’s behalf. Its capabilities include sending an AI-generated message to a user to initiate contact about a specific product.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P34",
+    "page": 5,
+    "text": "Interaction Time Task FaMA Manual Speedup Bulk Messages Reply 25 sec 50 sec 2x Inventory Search 15 sec 25 sec 1.66x Many routine tasks on e-commerce platforms can be timeconsuming and cumbersome. For sellers, popular listings can generate numerous inquiries that require repetitive, individual replies. For buyers, navigating complex interfaces with multiple filters to find a specific item can be a non-trivial task. This experiment aims to quantify the efficiency gains offered by FaMA for these types of workflows. To measure this, we conducted a comparative timing analysis. As experienced users of the Facebook Marketplace, we timed the process of completing two common tasks: once manually using the standard mobile application, and once conversationally using FaMA.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 116
+   },
+   {
+    "chunk": "P35",
+    "page": 5,
+    "text": "The two evaluated tasks were: (1) Bulk Messaging, defined as sending a reply to five unread inquiries for a single listing, and (2) Filtered Inventory Search, defined as searching for an item with three specific filters applied (e.g., condition, price, and location). The results of this analysis are presented in Table 1. FaMA achieved a speedup of up to 2x. These findings indicate that FaMA can substantially reduce the time and interactive steps 5",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 74
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": false,
+  "pointers": []
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   28,
+   55
+  ],
+  "text": " The emergence of agentic AI, powered by Large Language Models (LLMs), marks a paradigm shift from reactive generative systems to proactive, goal-oriented autonomous agents capable of sophisticated planning, memory, and tool use. This evolution presents a novel opportunity to address longstanding challenges in complex digital environments. Core tasks on Consumer-to-Consumer (C2C) e-commerce platforms often require users to navigate complex Graphical User Interfaces (GUIs), making the experience time-consuming for both buyers and sellers. This paper introduces a novel approach to simplify these interactions through an LLMpowered agentic assistant. This agent functions as a new, conversational entry point to the marketplace, shifting the primary interaction model from a complex GUI to an intuitive AI agent. By interpreting natural language commands, the agent automates key high-friction workflows. For sellers, this includes simplified updating and renewal of listings, and the ability to send bulk messages. For buyers, the agent facilitates a more efficient product discovery process through conversational search. We present the architecture for Facebook Marketplace Assistant (FaMA), arguing that this agentic, conversational paradigm provides a lightweight and more accessible alternative to traditional app interfaces, allowing users to manage their marketplace activities with greater efficiency. Experiments show FaMA achieves a 98% task success rate on solving complex tasks on the marketplace and enables up to a 2x speedup on interaction time."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "The emergence of agentic AI, powered by Large Language Models (LLMs), marks a paradigm shift from reactive generative systems to proactive, goal-oriented autonomous agents capable of sophisticated planning, memory, and tool use.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "This evolution presents a novel opportunity to address longstanding challenges in complex digital environments.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "Core tasks on Consumer-to-Consumer (C2C) e-commerce platforms often require users to navigate complex Graphical User Interfaces (GUIs), making the experience time-consuming for both buyers and sellers.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "This paper introduces a novel approach to simplify these interactions through an LLMpowered agentic assistant.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "This agent functions as a new, conversational entry point to the marketplace, shifting the primary interaction model from a complex GUI to an intuitive AI agent.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "By interpreting natural language commands, the agent automates key high-friction workflows.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "For sellers, this includes simplified updating and renewal of listings, and the ability to send bulk messages.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "For buyers, the agent facilitates a more efficient product discovery process through conversational search.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "We present the architecture for Facebook Marketplace Assistant (FaMA), arguing that this agentic, conversational paradigm provides a lightweight and more accessible alternative to traditional app interfaces, allowing users to manage their marketplace activities with greater efficiency.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A10",
+   "page": 1,
+   "text": "Experiments show FaMA achieves a 98% task success rate on solving complex tasks on the marketplace and enables up to a 2x speedup on interaction time.",
+   "kind": "result",
+   "numbers": [
+    "98%",
+    "2x"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I26",
+     "page": 2,
+     "text": "Second, we evaluate the agent’s reliability and reasoning capabilities through an automated framework that shows a 98% task success rate."
+    },
+    {
+     "id": "I27",
+     "page": 2,
+     "text": "We also quantify its real-world efficiency gains through an interaction timing study, which confirms up to a 2x speedup in task completion time."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "E1_text",
+    "E7_tab1"
+   ],
+   "coverage": "exact",
+   "why": "98% task success rate in E1_text and 2x speedup in E7_tab1",
+   "number_checks": [
+    {
+     "number": "98%",
+     "value": 98.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E1_text",
+     "field": "effect_reported"
+    },
+    {
+     "number": "2",
+     "value": 2.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E7_tab1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "98%",
+     "value": 98.0,
+     "from": "I26",
+     "found": "exact",
+     "in": "E1_text",
+     "field": "effect_reported"
+    },
+    {
+     "number": "2",
+     "value": 2.0,
+     "from": "I27",
+     "found": "exact",
+     "in": "E7_tab1",
+     "field": "effect_reported"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "4/4",
+   "flag": null
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "C1",
+   "sentence_id": "A10",
+   "statement": "FaMA achieves a high task success rate on automated inventory search tasks, reaching 98%.",
+   "unit_id": "U1",
+   "number": "98%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I26"
+   ],
+   "conclusion_ids": [
+    "D3"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I26",
+     "page": 2,
+     "text": "Second, we evaluate the agent’s reliability and reasoning capabilities through an automated framework that shows a 98% task success rate."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 6,
+     "text": "Our experiments show that FMA is highly effective, achieving a 98% success rate in complex, automated evaluations and enabling up to a 2x speedup in common user workflows compared to manual operation."
+    }
+   ],
+   "numbers_in_restatements": [
+    "2",
+    "98%"
+   ]
+  },
+  {
+   "id": "C2",
+   "sentence_id": "A10",
+   "statement": "FaMA achieves a high task success rate on automated renew listing tasks, reaching 98%.",
+   "unit_id": "U2",
+   "number": "98%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I26"
+   ],
+   "conclusion_ids": [
+    "D3"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I26",
+     "page": 2,
+     "text": "Second, we evaluate the agent’s reliability and reasoning capabilities through an automated framework that shows a 98% task success rate."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 6,
+     "text": "Our experiments show that FMA is highly effective, achieving a 98% success rate in complex, automated evaluations and enabling up to a 2x speedup in common user workflows compared to manual operation."
+    }
+   ],
+   "numbers_in_restatements": [
+    "2",
+    "98%"
+   ]
+  },
+  {
+   "id": "C3",
+   "sentence_id": "A10",
+   "statement": "FaMA achieves a high task success rate on automated bulk message reply tasks, reaching 98%.",
+   "unit_id": "U3",
+   "number": "98%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I26"
+   ],
+   "conclusion_ids": [
+    "D3"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I26",
+     "page": 2,
+     "text": "Second, we evaluate the agent’s reliability and reasoning capabilities through an automated framework that shows a 98% task success rate."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 6,
+     "text": "Our experiments show that FMA is highly effective, achieving a 98% success rate in complex, automated evaluations and enabling up to a 2x speedup in common user workflows compared to manual operation."
+    }
+   ],
+   "numbers_in_restatements": [
+    "2",
+    "98%"
+   ]
+  },
+  {
+   "id": "C4",
+   "sentence_id": "A10",
+   "statement": "FaMA enables up to a 2x speedup on interaction time for human bulk messaging tasks.",
+   "unit_id": "U4",
+   "number": "2x",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I27"
+   ],
+   "conclusion_ids": [
+    "D3"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I27",
+     "page": 2,
+     "text": "We also quantify its real-world efficiency gains through an interaction timing study, which confirms up to a 2x speedup in task completion time."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 6,
+     "text": "Our experiments show that FMA is highly effective, achieving a 98% success rate in complex, automated evaluations and enabling up to a 2x speedup in common user workflows compared to manual operation."
+    }
+   ],
+   "numbers_in_restatements": [
+    "2",
+    "98%"
+   ]
+  },
+  {
+   "id": "C5",
+   "sentence_id": "A10",
+   "statement": "FaMA enables up to a 2x speedup on interaction time for human filtered inventory search tasks.",
+   "unit_id": "U5",
+   "number": "2x",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I27"
+   ],
+   "conclusion_ids": [
+    "D3"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I27",
+     "page": 2,
+     "text": "We also quantify its real-world efficiency gains through an interaction timing study, which confirms up to a 2x speedup in task completion time."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 6,
+     "text": "Our experiments show that FMA is highly effective, achieving a 98% success rate in complex, automated evaluations and enabling up to a 2x speedup in common user workflows compared to manual operation."
+    }
+   ],
+   "numbers_in_restatements": [
+    "2",
+    "98%"
+   ]
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 6,
+   "text": "5 Conclusion In this paper, we introduced the Facebook Marketplace Assistant (FaMA), an LLM-powered agentic assistant designed for C2C e-commerce platforms."
+  },
+  {
+   "id": "D2",
+   "page": 6,
+   "text": "We presented a comprehensive architecture that integrates a Large Language Model for reasoning, a memory system to maintain state and context, and a suite of specialized tools to interact directly with the marketplace platform."
+  },
+  {
+   "id": "D3",
+   "page": 6,
+   "text": "Our experiments show that FMA is highly effective, achieving a 98% success rate in complex, automated evaluations and enabling up to a 2x speedup in common user workflows compared to manual operation."
+  }
+ ],
+ "uncovered_units": [],
+ "numeric_claims": [
+  {
+   "claim_id": "C1",
+   "number": "98%",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "FaMA achieves a high task success rate on automated inventory search tasks, reaching 98%."
+  },
+  {
+   "claim_id": "C2",
+   "number": "98%",
+   "unit_id": "U2",
+   "from": "abstract",
+   "statement": "FaMA achieves a high task success rate on automated renew listing tasks, reaching 98%."
+  },
+  {
+   "claim_id": "C3",
+   "number": "98%",
+   "unit_id": "U3",
+   "from": "abstract",
+   "statement": "FaMA achieves a high task success rate on automated bulk message reply tasks, reaching 98%."
+  },
+  {
+   "claim_id": "C4",
+   "number": "2x",
+   "unit_id": "U4",
+   "from": "abstract",
+   "statement": "FaMA enables up to a 2x speedup on interaction time for human bulk messaging tasks."
+  },
+  {
+   "claim_id": "C5",
+   "number": "2x",
+   "unit_id": "U5",
+   "from": "abstract",
+   "statement": "FaMA enables up to a 2x speedup on interaction time for human filtered inventory search tasks."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "C1",
+   "number": "98%",
+   "estimate_ids": [
+    "E1_text"
+   ],
+   "printed_in": "E1_text.effect_reported",
+   "formula": null,
+   "inputs": [],
+   "why": "The 98% task success rate for inventory search is directly printed as the reported effect in the text.",
+   "unit_id": "U1",
+   "claimed_value": 98.0,
+   "verified": false,
+   "computed": null,
+   "cells": [
+    {
+     "name": "effect_reported",
+     "estimate_id": "E1_text",
+     "field": "effect_reported",
+     "value": "98%",
+     "source": "text",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "C2",
+   "number": "98%",
+   "estimate_ids": [
+    "E3_text"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The claim states 98%, but the printed task success rate for the renew listing task is 100%, suggesting the claim's number may be a generalization or extraction error.",
+   "unit_id": "U2",
+   "claimed_value": 98.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C3",
+   "number": "98%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The task success rate for bulk message reply is not provided in the estimates to verify the 98% figure.",
+   "unit_id": "U3",
+   "claimed_value": 98.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C4",
+   "number": "2x",
+   "estimate_ids": [
+    "E7_tab1"
+   ],
+   "printed_in": "E7_tab1.effect_reported",
+   "formula": null,
+   "inputs": [],
+   "why": "The 2x speedup for bulk messaging is directly printed as the reported effect in Table 1.",
+   "unit_id": "U4",
+   "claimed_value": 2.0,
+   "verified": false,
+   "computed": null,
+   "cells": [
+    {
+     "name": "effect_reported",
+     "estimate_id": "E7_tab1",
+     "field": "effect_reported",
+     "value": "2x",
+     "source": "Table 1, col Speedup, row Bulk Messages Reply",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "C5",
+   "number": "2x",
+   "estimate_ids": [
+    "E8_tab1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The claim generalizes to 'up to a 2x speedup', but the specific printed estimate for the filtered inventory search task is 1.66x.",
+   "unit_id": "U5",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "C1"
+   ],
+   "numeric_claims": [
+    "C1"
+   ],
+   "branch": "one claim, numeric → printed",
+   "main": [
+    "E1_text"
+   ],
+   "chain": "C1",
+   "note": ""
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "C2"
+   ],
+   "numeric_claims": [
+    "C2"
+   ],
+   "branch": "one claim, numeric → no chain found → results lead",
+   "main": [
+    "E3_text",
+    "E4_fig3"
+   ],
+   "chain": null,
+   "note": "the claimed number was not traced to an estimate of this unit"
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "C3"
+   ],
+   "numeric_claims": [
+    "C3"
+   ],
+   "branch": "one claim, numeric → no chain found → results lead",
+   "main": [
+    "E6_fig3"
+   ],
+   "chain": null,
+   "note": "the claimed number was not traced to an estimate of this unit"
+  },
+  {
+   "unit": "U4",
+   "claims": [
+    "C4"
+   ],
+   "numeric_claims": [
+    "C4"
+   ],
+   "branch": "one claim, numeric → printed",
+   "main": [
+    "E7_tab1"
+   ],
+   "chain": "C4",
+   "note": ""
+  },
+  {
+   "unit": "U5",
+   "claims": [
+    "C5"
+   ],
+   "numeric_claims": [
+    "C5"
+   ],
+   "branch": "one claim, numeric → no chain found → results lead",
+   "main": [
+    "E8_tab1"
+   ],
+   "chain": null,
+   "note": "the claimed number was not traced to an estimate of this unit"
+  }
+ ]
+}

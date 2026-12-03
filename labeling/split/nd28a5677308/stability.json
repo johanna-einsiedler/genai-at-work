@@ -1,0 +1,843 @@
+{
+ "run": "r2",
+ "metrics": {
+  "tasks_primary": 2,
+  "tasks_run": 2,
+  "tasks_matched": 2,
+  "arms_primary": 5,
+  "arms_matched": 5,
+  "outcomes_primary": 36,
+  "outcomes_matched": 36,
+  "estimands_both": 62,
+  "estimands_only_primary": 0,
+  "estimands_only_run": 0,
+  "estimates_primary": 66,
+  "estimates_stable": 66,
+  "estimates_differ": 0,
+  "estimates_missing": 0,
+  "estimates_extra_in_run": 0,
+  "estimates_other_estimand": 0,
+  "design_agreement": {
+   "study": [
+    14,
+    14
+   ],
+   "tasks": [
+    8,
+    8
+   ],
+   "arms": [
+    40,
+    40
+   ]
+  },
+  "share_unstable_estimates": 0.0,
+  "estimands_model_paired": 0,
+  "estimands_run_only_missed": 0,
+  "design_majority": {
+   "agree": 57,
+   "settled": 5
+  }
+ },
+ "alignment": {
+  "tid_map": {
+   "T1": "T1",
+   "T2": "T2"
+  },
+  "aid_map": {
+   "C": "C",
+   "C2": "C2",
+   "T1": "T1",
+   "T2": "T2",
+   "T3": "T3"
+  },
+  "oid_map": {
+   "O_acc": "O_acc",
+   "O_acc_mean": "O_acc_mean",
+   "O_acc_median": "O_acc_median",
+   "O_err": "O_err",
+   "O_consist": "O_consist",
+   "O_time": "O_time",
+   "O_forecast": "O_forecast",
+   "O_risk_acc": "O_risk_acc",
+   "O_resource": "O_resource",
+   "O_bench_agree": "O_bench_agree",
+   "O_conf": "O_conf",
+   "O_accept": "O_accept",
+   "O_verify": "O_verify",
+   "O_modif": "O_modif",
+   "O_rely_int": "O_rely_int",
+   "O_over_rate": "O_over_rate",
+   "O_acc_correct": "O_acc_correct",
+   "O_under_rely": "O_under_rely",
+   "O_acc_err": "O_acc_err",
+   "O_corr_over": "O_corr_over",
+   "O_acc_after_err": "O_acc_after_err",
+   "O_trust": "O_trust",
+   "O_adopt_scale": "O_adopt_scale",
+   "O_reliance_scale": "O_reliance_scale",
+   "O_expl": "O_expl",
+   "O_transp": "O_transp",
+   "O_perc_rel": "O_perc_rel",
+   "O_perc_use": "O_perc_use",
+   "O_perc_risk": "O_perc_risk",
+   "O_beh_int": "O_beh_int",
+   "O_act_use": "O_act_use",
+   "O_ver_beh": "O_ver_beh",
+   "O_over_beh": "O_over_beh",
+   "O_gov_mat": "O_gov_mat",
+   "O_org_dig": "O_org_dig",
+   "O_man_dec_qual": "O_man_dec_qual"
+  },
+  "estimands": {
+   "E_acc_med_conv_vs_hum": "E_acc_med_conv_vs_hum",
+   "E_accpt_conv_vs_ai": "E_accpt_conv_vs_ai",
+   "E_err_conv_vs_hum": "E_err_conv_vs_hum",
+   "E_consist_expl_vs_hum": "E_consist_expl_vs_hum",
+   "E_accpt_expl_vs_ai": "E_accpt_expl_vs_ai",
+   "E_acc_med_aionly_vs_hum": "E_acc_med_aionly_vs_hum",
+   "E_accpt_expl_vs_conv": "E_accpt_expl_vs_conv",
+   "E_err_aionly_vs_hum": "E_err_aionly_vs_hum",
+   "E_consist_conv_vs_hum": "E_consist_conv_vs_hum",
+   "E_bench_expl_vs_hum": "E_bench_expl_vs_hum",
+   "E_res_expl_vs_hum": "E_res_expl_vs_hum",
+   "E_corr_ov_conv_vs_ai": "E_corr_ov_conv_vs_ai",
+   "E_corr_ov_expl_vs_ai": "E_corr_ov_expl_vs_ai",
+   "E_corr_ov_expl_vs_conv": "E_corr_ov_expl_vs_conv",
+   "E_bench_conv_vs_hum": "E_bench_conv_vs_hum",
+   "E_res_conv_vs_hum": "E_res_conv_vs_hum",
+   "E_consist_aionly_vs_hum": "E_consist_aionly_vs_hum",
+   "E_riskacc_expl_vs_hum": "E_riskacc_expl_vs_hum",
+   "E_modif_expl_vs_ai": "E_modif_expl_vs_ai",
+   "E_modif_conv_vs_ai": "E_modif_conv_vs_ai",
+   "E_bench_aionly_vs_hum": "E_bench_aionly_vs_hum",
+   "E_res_aionly_vs_hum": "E_res_aionly_vs_hum",
+   "E_conf_expl_vs_hum": "E_conf_expl_vs_hum",
+   "E_modif_expl_vs_conv": "E_modif_expl_vs_conv",
+   "E_riskacc_conv_vs_hum": "E_riskacc_conv_vs_hum",
+   "E_conf_conv_vs_hum": "E_conf_conv_vs_hum",
+   "E_forc_expl_vs_hum": "E_forc_expl_vs_hum",
+   "E_relyint_expl_vs_ai": "E_relyint_expl_vs_ai",
+   "E_verif_conv_vs_ai": "E_verif_conv_vs_ai",
+   "E_relyint_conv_vs_ai": "E_relyint_conv_vs_ai",
+   "E_underrely_conv_vs_ai": "E_underrely_conv_vs_ai",
+   "E_forc_conv_vs_hum": "E_forc_conv_vs_hum",
+   "E_acc_conv_vs_hum": "E_acc_conv_vs_hum",
+   "E_time_expl_vs_hum": "E_time_expl_vs_hum",
+   "E_verif_expl_vs_ai": "E_verif_expl_vs_ai",
+   "E_riskacc_aionly_vs_hum": "E_riskacc_aionly_vs_hum",
+   "E_conf_aionly_vs_hum": "E_conf_aionly_vs_hum",
+   "E_acc_expl_vs_hum": "E_acc_expl_vs_hum",
+   "E_verif_expl_vs_conv": "E_verif_expl_vs_conv",
+   "E_relyint_expl_vs_conv": "E_relyint_expl_vs_conv",
+   "E_underrely_expl_vs_ai": "E_underrely_expl_vs_ai",
+   "E_acc_expl_vs_ai": "E_acc_expl_vs_ai",
+   "E_time_conv_vs_hum": "E_time_conv_vs_hum",
+   "E_acc_expl_vs_conv": "E_acc_expl_vs_conv",
+   "E_underrely_expl_vs_conv": "E_underrely_expl_vs_conv",
+   "E_acc_aft_err_conv_vs_ai": "E_acc_aft_err_conv_vs_ai",
+   "E_forc_aionly_vs_hum": "E_forc_aionly_vs_hum",
+   "E_acc_aionly_vs_hum": "E_acc_aionly_vs_hum",
+   "E_acc_aft_err_expl_vs_ai": "E_acc_aft_err_expl_vs_ai",
+   "E_overr_conv_vs_ai": "E_overr_conv_vs_ai",
+   "E_acc_aft_err_expl_vs_conv": "E_acc_aft_err_expl_vs_conv",
+   "E_time_aionly_vs_hum": "E_time_aionly_vs_hum",
+   "E_overr_expl_vs_ai": "E_overr_expl_vs_ai",
+   "E_acc_corr_conv_vs_ai": "E_acc_corr_conv_vs_ai",
+   "E_overr_expl_vs_conv": "E_overr_expl_vs_conv",
+   "E_acc_err_conv_vs_ai": "E_acc_err_conv_vs_ai",
+   "E_acc_med_expl_vs_hum": "E_acc_med_expl_vs_hum",
+   "E_acc_corr_expl_vs_ai": "E_acc_corr_expl_vs_ai",
+   "E_acc_err_expl_vs_ai": "E_acc_err_expl_vs_ai",
+   "E_acc_err_expl_vs_conv": "E_acc_err_expl_vs_conv",
+   "E_err_expl_vs_hum": "E_err_expl_vs_hum",
+   "E_acc_corr_expl_vs_conv": "E_acc_corr_expl_vs_conv"
+  },
+  "estimands_only_primary": [],
+  "estimands_only_run": []
+ },
+ "estimates": {
+  "est_acc_expl_vs_hum_diff": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acc_expl_vs_hum_diff",
+   "other_estimand": false
+  },
+  "est_acc_expl_vs_hum_d": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acc_expl_vs_hum_d",
+   "other_estimand": false
+  },
+  "est_acc_expl_vs_ai_diff": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acc_expl_vs_ai_diff",
+   "other_estimand": false
+  },
+  "est_acc_expl_vs_ai_d": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acc_expl_vs_ai_d",
+   "other_estimand": false
+  },
+  "est_acc_expl_vs_conv_diff": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acc_expl_vs_conv_diff",
+   "other_estimand": false
+  },
+  "est_acc_expl_vs_conv_d": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acc_expl_vs_conv_d",
+   "other_estimand": false
+  },
+  "est_acc_conv_vs_hum_means": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acc_conv_vs_hum_means",
+   "other_estimand": false
+  },
+  "est_acc_conv_vs_hum_d": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acc_conv_vs_hum_d",
+   "other_estimand": false
+  },
+  "est_acc_aionly_vs_hum_means": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acc_aionly_vs_hum_means",
+   "other_estimand": false
+  },
+  "est_acc_med_expl_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acc_med_expl_vs_hum",
+   "other_estimand": false
+  },
+  "est_acc_med_conv_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acc_med_conv_vs_hum",
+   "other_estimand": false
+  },
+  "est_acc_med_aionly_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acc_med_aionly_vs_hum",
+   "other_estimand": false
+  },
+  "est_err_expl_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_err_expl_vs_hum",
+   "other_estimand": false
+  },
+  "est_err_conv_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_err_conv_vs_hum",
+   "other_estimand": false
+  },
+  "est_err_aionly_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_err_aionly_vs_hum",
+   "other_estimand": false
+  },
+  "est_consist_expl_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_consist_expl_vs_hum",
+   "other_estimand": false
+  },
+  "est_consist_conv_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_consist_conv_vs_hum",
+   "other_estimand": false
+  },
+  "est_consist_aionly_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_consist_aionly_vs_hum",
+   "other_estimand": false
+  },
+  "est_time_expl_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_time_expl_vs_hum",
+   "other_estimand": false
+  },
+  "est_time_conv_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_time_conv_vs_hum",
+   "other_estimand": false
+  },
+  "est_time_aionly_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_time_aionly_vs_hum",
+   "other_estimand": false
+  },
+  "est_forc_expl_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_forc_expl_vs_hum",
+   "other_estimand": false
+  },
+  "est_forc_conv_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_forc_conv_vs_hum",
+   "other_estimand": false
+  },
+  "est_forc_aionly_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_forc_aionly_vs_hum",
+   "other_estimand": false
+  },
+  "est_riskacc_expl_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_riskacc_expl_vs_hum",
+   "other_estimand": false
+  },
+  "est_riskacc_conv_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_riskacc_conv_vs_hum",
+   "other_estimand": false
+  },
+  "est_riskacc_aionly_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_riskacc_aionly_vs_hum",
+   "other_estimand": false
+  },
+  "est_res_expl_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_res_expl_vs_hum",
+   "other_estimand": false
+  },
+  "est_res_conv_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_res_conv_vs_hum",
+   "other_estimand": false
+  },
+  "est_res_aionly_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_res_aionly_vs_hum",
+   "other_estimand": false
+  },
+  "est_bench_expl_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_bench_expl_vs_hum",
+   "other_estimand": false
+  },
+  "est_bench_conv_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_bench_conv_vs_hum",
+   "other_estimand": false
+  },
+  "est_bench_aionly_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_bench_aionly_vs_hum",
+   "other_estimand": false
+  },
+  "est_conf_expl_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_conf_expl_vs_hum",
+   "other_estimand": false
+  },
+  "est_conf_conv_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_conf_conv_vs_hum",
+   "other_estimand": false
+  },
+  "est_conf_aionly_vs_hum": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_conf_aionly_vs_hum",
+   "other_estimand": false
+  },
+  "est_accpt_expl_vs_ai": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_accpt_expl_vs_ai",
+   "other_estimand": false
+  },
+  "est_accpt_expl_vs_conv": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_accpt_expl_vs_conv",
+   "other_estimand": false
+  },
+  "est_accpt_conv_vs_ai": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_accpt_conv_vs_ai",
+   "other_estimand": false
+  },
+  "est_verif_expl_vs_ai": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_verif_expl_vs_ai",
+   "other_estimand": false
+  },
+  "est_verif_expl_vs_conv": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_verif_expl_vs_conv",
+   "other_estimand": false
+  },
+  "est_verif_conv_vs_ai": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_verif_conv_vs_ai",
+   "other_estimand": false
+  },
+  "est_modif_expl_vs_ai": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_modif_expl_vs_ai",
+   "other_estimand": false
+  },
+  "est_modif_expl_vs_conv": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_modif_expl_vs_conv",
+   "other_estimand": false
+  },
+  "est_modif_conv_vs_ai": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_modif_conv_vs_ai",
+   "other_estimand": false
+  },
+  "est_relyint_expl_vs_ai": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_relyint_expl_vs_ai",
+   "other_estimand": false
+  },
+  "est_relyint_expl_vs_conv": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_relyint_expl_vs_conv",
+   "other_estimand": false
+  },
+  "est_relyint_conv_vs_ai": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_relyint_conv_vs_ai",
+   "other_estimand": false
+  },
+  "est_overr_expl_vs_ai": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_overr_expl_vs_ai",
+   "other_estimand": false
+  },
+  "est_overr_expl_vs_conv": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_overr_expl_vs_conv",
+   "other_estimand": false
+  },
+  "est_overr_conv_vs_ai": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_overr_conv_vs_ai",
+   "other_estimand": false
+  },
+  "est_acc_corr_expl_vs_ai": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acc_corr_expl_vs_ai",
+   "other_estimand": false
+  },
+  "est_acc_corr_expl_vs_conv": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acc_corr_expl_vs_conv",
+   "other_estimand": false
+  },
+  "est_acc_corr_conv_vs_ai": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acc_corr_conv_vs_ai",
+   "other_estimand": false
+  },
+  "est_underrely_expl_vs_ai": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_underrely_expl_vs_ai",
+   "other_estimand": false
+  },
+  "est_underrely_expl_vs_conv": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_underrely_expl_vs_conv",
+   "other_estimand": false
+  },
+  "est_underrely_conv_vs_ai": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_underrely_conv_vs_ai",
+   "other_estimand": false
+  },
+  "est_acc_err_expl_vs_ai": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acc_err_expl_vs_ai",
+   "other_estimand": false
+  },
+  "est_acc_err_expl_vs_conv": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acc_err_expl_vs_conv",
+   "other_estimand": false
+  },
+  "est_acc_err_conv_vs_ai": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acc_err_conv_vs_ai",
+   "other_estimand": false
+  },
+  "est_corr_ov_expl_vs_ai": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_corr_ov_expl_vs_ai",
+   "other_estimand": false
+  },
+  "est_corr_ov_expl_vs_conv": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_corr_ov_expl_vs_conv",
+   "other_estimand": false
+  },
+  "est_corr_ov_conv_vs_ai": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_corr_ov_conv_vs_ai",
+   "other_estimand": false
+  },
+  "est_acc_aft_err_expl_vs_ai": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acc_aft_err_expl_vs_ai",
+   "other_estimand": false
+  },
+  "est_acc_aft_err_expl_vs_conv": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acc_aft_err_expl_vs_conv",
+   "other_estimand": false
+  },
+  "est_acc_aft_err_conv_vs_ai": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_acc_aft_err_conv_vs_ai",
+   "other_estimand": false
+  }
+ },
+ "design": {
+  "study": {
+   "scale": [
+    "micro",
+    "micro"
+   ],
+   "research_design": [
+    "online_rct",
+    "online_rct"
+   ],
+   "identification_strategy": [
+    "random_assignment",
+    "random_assignment"
+   ],
+   "experimental_design": [
+    "across_person",
+    "across_person"
+   ],
+   "unit_of_analysis": [
+    "individual",
+    "individual"
+   ],
+   "data_source": [
+    [
+     "experimental_data"
+    ],
+    [
+     "experimental_data"
+    ]
+   ],
+   "period_start_year": [
+    null,
+    null
+   ],
+   "period_end_year": [
+    null,
+    null
+   ],
+   "sample_size": [
+    527,
+    527
+   ],
+   "preregistered": [
+    "not_stated",
+    "not_stated"
+   ],
+   "incentivized": [
+    "not_stated",
+    "not_stated"
+   ],
+   "focus_topic": [
+    "productivity",
+    "productivity"
+   ],
+   "focus_topic_secondary": [
+    [],
+    []
+   ],
+   "focus_dimension": [
+    [
+     "supply"
+    ],
+    [
+     "supply"
+    ]
+   ]
+  },
+  "tasks": {
+   "T1": {
+    "task_label": [
+     null,
+     null
+    ],
+    "soc_major_group": [
+     "not_applicable",
+     "not_applicable"
+    ],
+    "task_structure": [
+     null,
+     null
+    ],
+    "task_embodiment": [
+     "remote",
+     "remote"
+    ]
+   },
+   "T2": {
+    "task_label": [
+     "analytical_problem_solving",
+     "analytical_problem_solving"
+    ],
+    "soc_major_group": [
+     "11",
+     "11"
+    ],
+    "task_structure": [
+     "closed",
+     "closed"
+    ],
+    "task_embodiment": [
+     "remote",
+     "remote"
+    ]
+   }
+  },
+  "arms": {
+   "T1/C2": {
+    "control_type": [
+     "none",
+     "none"
+    ],
+    "sample_population_type": [
+     "professionals_in_domain",
+     "professionals_in_domain"
+    ],
+    "sample_expertise": [
+     "expert",
+     "expert"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T2/C": {
+    "control_type": [
+     "no_ai_concurrent",
+     "no_ai_concurrent"
+    ],
+    "sample_population_type": [
+     "professionals_in_domain",
+     "professionals_in_domain"
+    ],
+    "sample_expertise": [
+     "expert",
+     "expert"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T2/T1": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "professionals_in_domain",
+     "professionals_in_domain"
+    ],
+    "sample_expertise": [
+     "expert",
+     "expert"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "ai_advice",
+     "ai_advice"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T2/T2": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "professionals_in_domain",
+     "professionals_in_domain"
+    ],
+    "sample_expertise": [
+     "expert",
+     "expert"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "ai_advice",
+     "ai_advice"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   },
+   "T2/T3": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "professionals_in_domain",
+     "professionals_in_domain"
+    ],
+    "sample_expertise": [
+     "expert",
+     "expert"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "ai_advice",
+     "ai_advice"
+    ],
+    "is_agentic": [
+     false,
+     false
+    ],
+    "ai_measure": [
+     "experimental_access",
+     "experimental_access"
+    ]
+   }
+  }
+ },
+ "runs": [
+  "r2",
+  "r3"
+ ],
+ "design_majority": {
+  "agree": 57,
+  "settled": 5
+ }
+}

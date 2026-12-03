@@ -1,0 +1,1888 @@
+{
+ "run": "r2",
+ "metrics": {
+  "tasks_primary": 4,
+  "tasks_run": 4,
+  "tasks_matched": 4,
+  "arms_primary": 21,
+  "arms_matched": 21,
+  "outcomes_primary": 17,
+  "outcomes_matched": 17,
+  "estimands_both": 116,
+  "estimands_only_primary": 0,
+  "estimands_only_run": 0,
+  "estimates_primary": 134,
+  "estimates_stable": 134,
+  "estimates_differ": 0,
+  "estimates_missing": 0,
+  "estimates_extra_in_run": 0,
+  "estimates_other_estimand": 0,
+  "design_agreement": {
+   "study": [
+    13,
+    14
+   ],
+   "tasks": [
+    14,
+    16
+   ],
+   "arms": [
+    104,
+    168
+   ]
+  },
+  "share_unstable_estimates": 0.0,
+  "estimands_model_paired": 0,
+  "estimands_run_only_missed": 0,
+  "design_majority": {
+   "agree": 123,
+   "settled": 50,
+   "wording": 12,
+   "unsettled": 13
+  }
+ },
+ "alignment": {
+  "tid_map": {
+   "T1": "T1",
+   "T2": "T2",
+   "T3": "T3",
+   "T4": "T4"
+  },
+  "aid_map": {
+   "C": "C",
+   "C2": "C2",
+   "C3": "C3",
+   "C4": "C4",
+   "T1": "T1",
+   "T2": "T2",
+   "T3": "T3",
+   "T4": "T4",
+   "T5": "T5",
+   "T6": "T6",
+   "T7": "T7",
+   "T8": "T8",
+   "T9": "T9",
+   "T10": "T10",
+   "T11": "T11",
+   "T12": "T12",
+   "T13": "T13",
+   "T14": "T14",
+   "T15": "T15",
+   "T16": "T16",
+   "T17": "T17"
+  },
+  "oid_map": {
+   "O1_LeadTime": "O1_LeadTime",
+   "O1_Throughput": "O1_Throughput",
+   "O2_Lead": "O2_Lead",
+   "O2_Size": "O2_Size",
+   "O3_AcceptTime": "O3_AcceptTime",
+   "O3_MergedShare": "O3_MergedShare",
+   "O3_RejectTime": "O3_RejectTime",
+   "O3_UnmergedShare": "O3_UnmergedShare",
+   "O3_AcceptTimeVsHuman": "O3_AcceptTimeVsHuman",
+   "O3_AnyHumanReview": "O3_AnyHumanReview",
+   "O3_NoExplicitReview": "O3_NoExplicitReview",
+   "O3_HumanOnly": "O3_HumanOnly",
+   "O3_BotOnly": "O3_BotOnly",
+   "O3_HumanAndBot": "O3_HumanAndBot",
+   "O4_LeadTime": "O4_LeadTime",
+   "O4_WaitFactor": "O4_WaitFactor",
+   "O4_WaitChange": "O4_WaitChange"
+  },
+  "estimands": {
+   "E_T4_Vol25_WF": "E_T4_Vol25_WF",
+   "E_T3_Devin_Accept": "E_T3_Devin_Accept",
+   "E_T3_Claude_BotOnly": "E_T3_Claude_BotOnly",
+   "E_T4_Google_20": "E_T4_Google_20",
+   "E_T4_Google_30": "E_T4_Google_30",
+   "E_T4_Google_40": "E_T4_Google_40",
+   "E_T3_Codex_BotOnly": "E_T3_Codex_BotOnly",
+   "E_T3_Copilot_HumanOnly": "E_T3_Copilot_HumanOnly",
+   "E_T4_Peng_20": "E_T4_Peng_20",
+   "E_T4_Peng_30": "E_T4_Peng_30",
+   "E_T4_Peng_40": "E_T4_Peng_40",
+   "E_T3_Copilot_Delta": "E_T3_Copilot_Delta",
+   "E_T3_Copilot_Reject": "E_T3_Copilot_Reject",
+   "E_T3_Copilot_NoExplicitReview": "E_T3_Copilot_NoExplicitReview",
+   "E_T3_AllAgents_BotOnly": "E_T3_AllAgents_BotOnly",
+   "E_T3_Cursor_Merged": "E_T3_Cursor_Merged",
+   "E_T3_Devin_BotOnly": "E_T3_Devin_BotOnly",
+   "E_T3_Copilot_AnyHumanReview": "E_T3_Copilot_AnyHumanReview",
+   "E_T4_Vol50_WC": "E_T4_Vol50_WC",
+   "E_T3_AllAgents_NoExplicitReview": "E_T3_AllAgents_NoExplicitReview",
+   "E_T3_Copilot_Accept": "E_T3_Copilot_Accept",
+   "E_T4_Vol66_WC": "E_T4_Vol66_WC",
+   "E_T2_Lead_Full": "E_T2_Lead_Full",
+   "E_T2_Lead_rails": "E_T2_Lead_rails",
+   "E_T2_Lead_PrestaShop": "E_T2_Lead_PrestaShop",
+   "E_T2_Lead_moby": "E_T2_Lead_moby",
+   "E_T2_Lead_vscode": "E_T2_Lead_vscode",
+   "E_T2_Lead_symfony": "E_T2_Lead_symfony",
+   "E_T2_Lead_opencv": "E_T2_Lead_opencv",
+   "E_T2_Lead_containerd": "E_T2_Lead_containerd",
+   "E_T2_Lead_doctrine": "E_T2_Lead_doctrine",
+   "E_T2_Lead_laravel": "E_T2_Lead_laravel",
+   "E_T2_Lead_six": "E_T2_Lead_six",
+   "E_T2_Lead_90days": "E_T2_Lead_90days",
+   "E_T3_Cursor_HumanOnly": "E_T3_Cursor_HumanOnly",
+   "E_T3_Cursor_Delta": "E_T3_Cursor_Delta",
+   "E_T3_Cursor_Reject": "E_T3_Cursor_Reject",
+   "E_T3_Cursor_NoExplicitReview": "E_T3_Cursor_NoExplicitReview",
+   "E_T3_Copilot_BotOnly": "E_T3_Copilot_BotOnly",
+   "E_T4_Vol25_WC": "E_T4_Vol25_WC",
+   "E_T4_Vol50_WF": "E_T4_Vol50_WF",
+   "E_T3_Cursor_AnyHumanReview": "E_T3_Cursor_AnyHumanReview",
+   "E_T3_Claude_HumanAndBot": "E_T3_Claude_HumanAndBot",
+   "E_T3_Cursor_Accept": "E_T3_Cursor_Accept",
+   "E_T3_Claude_Unmerged": "E_T3_Claude_Unmerged",
+   "E_T1_METR_T1": "E_T1_METR_T1",
+   "E_T1_METR_T2": "E_T1_METR_T2",
+   "E_T1_METR_T3": "E_T1_METR_T3",
+   "E_T1_METR_T4": "E_T1_METR_T4",
+   "E_T1_METR_T5": "E_T1_METR_T5",
+   "E_T1_METR_T6": "E_T1_METR_T6",
+   "E_T3_Codex_HumanAndBot": "E_T3_Codex_HumanAndBot",
+   "E_T4_Vol66_WF": "E_T4_Vol66_WF",
+   "E_T3_AllAgents_HumanAndBot": "E_T3_AllAgents_HumanAndBot",
+   "E_T3_Codex_Unmerged": "E_T3_Codex_Unmerged",
+   "E_T3_Cursor_BotOnly": "E_T3_Cursor_BotOnly",
+   "E_T3_Devin_HumanAndBot": "E_T3_Devin_HumanAndBot",
+   "E_T3_Devin_Unmerged": "E_T3_Devin_Unmerged",
+   "E_T1_METR_L1": "E_T1_METR_L1",
+   "E_T1_METR_L2": "E_T1_METR_L2",
+   "E_T1_METR_L3": "E_T1_METR_L3",
+   "E_T1_METR_L4": "E_T1_METR_L4",
+   "E_T1_METR_L5": "E_T1_METR_L5",
+   "E_T1_METR_L6": "E_T1_METR_L6",
+   "E_T1_METR_L7": "E_T1_METR_L7",
+   "E_T1_METR_L8": "E_T1_METR_L8",
+   "E_T1_METR_L9": "E_T1_METR_L9",
+   "E_T1_METR_L10": "E_T1_METR_L10",
+   "E_T1_METR_L11": "E_T1_METR_L11",
+   "E_T1_METR_L12": "E_T1_METR_L12",
+   "E_T3_Claude_Merged": "E_T3_Claude_Merged",
+   "E_T3_Claude_Merged_100to500": "E_T3_Claude_Merged_100to500",
+   "E_T3_Claude_Merged_500plus": "E_T3_Claude_Merged_500plus",
+   "E_T3_Codex_Merged": "E_T3_Codex_Merged",
+   "E_T3_Codex_Merged_100to500": "E_T3_Codex_Merged_100to500",
+   "E_T3_Codex_Merged_500plus": "E_T3_Codex_Merged_500plus",
+   "E_T3_Copilot_HumanAndBot": "E_T3_Copilot_HumanAndBot",
+   "E_T2_Size_Full": "E_T2_Size_Full",
+   "E_T2_Size_rails": "E_T2_Size_rails",
+   "E_T2_Size_PrestaShop": "E_T2_Size_PrestaShop",
+   "E_T2_Size_moby": "E_T2_Size_moby",
+   "E_T2_Size_vscode": "E_T2_Size_vscode",
+   "E_T2_Size_symfony": "E_T2_Size_symfony",
+   "E_T2_Size_opencv": "E_T2_Size_opencv",
+   "E_T2_Size_containerd": "E_T2_Size_containerd",
+   "E_T2_Size_doctrine": "E_T2_Size_doctrine",
+   "E_T2_Size_laravel": "E_T2_Size_laravel",
+   "E_T3_Copilot_Unmerged": "E_T3_Copilot_Unmerged",
+   "E_T3_Devin_Merged": "E_T3_Devin_Merged",
+   "E_T3_Claude_Delta": "E_T3_Claude_Delta",
+   "E_T3_Claude_HumanOnly": "E_T3_Claude_HumanOnly",
+   "E_T3_Codex_HumanOnly": "E_T3_Codex_HumanOnly",
+   "E_T3_Claude_Reject": "E_T3_Claude_Reject",
+   "E_T3_Claude_NoExplicitReview": "E_T3_Claude_NoExplicitReview",
+   "E_T3_Codex_Delta": "E_T3_Codex_Delta",
+   "E_T3_Codex_Reject": "E_T3_Codex_Reject",
+   "E_T3_Codex_NoExplicitReview": "E_T3_Codex_NoExplicitReview",
+   "E_T4_METR_20": "E_T4_METR_20",
+   "E_T4_METR_30": "E_T4_METR_30",
+   "E_T4_METR_40": "E_T4_METR_40",
+   "E_T3_Claude_AnyHumanReview": "E_T3_Claude_AnyHumanReview",
+   "E_T3_Claude_Accept": "E_T3_Claude_Accept",
+   "E_T3_AllAgents_HumanOnly": "E_T3_AllAgents_HumanOnly",
+   "E_T3_Codex_AnyHumanReview": "E_T3_Codex_AnyHumanReview",
+   "E_T3_Devin_HumanOnly": "E_T3_Devin_HumanOnly",
+   "E_T3_Cursor_HumanAndBot": "E_T3_Cursor_HumanAndBot",
+   "E_T3_Devin_Delta": "E_T3_Devin_Delta",
+   "E_T3_Devin_NoExplicitReview": "E_T3_Devin_NoExplicitReview",
+   "E_T3_Copilot_Merged": "E_T3_Copilot_Merged",
+   "E_T3_Cursor_Unmerged": "E_T3_Cursor_Unmerged",
+   "E_T3_Codex_Accept": "E_T3_Codex_Accept",
+   "E_T3_Codex_Accept_100to500": "E_T3_Codex_Accept_100to500",
+   "E_T3_Codex_Accept_500plus": "E_T3_Codex_Accept_500plus",
+   "E_T3_AllAgents_AnyHumanReview": "E_T3_AllAgents_AnyHumanReview",
+   "E_T3_Devin_AnyHumanReview": "E_T3_Devin_AnyHumanReview",
+   "E_T3_Devin_Reject": "E_T3_Devin_Reject"
+  },
+  "estimands_only_primary": [],
+  "estimands_only_run": []
+ },
+ "estimates": {
+  "est_T2_Lead_Full_tbl6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_Full_tbl6",
+   "other_estimand": false
+  },
+  "est_T2_Lead_Full_unadj": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_Full_unadj",
+   "other_estimand": false
+  },
+  "est_T2_Lead_Full_adj_size": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_Full_adj_size",
+   "other_estimand": false
+  },
+  "est_T2_Lead_Full_adj_q": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_Full_adj_q",
+   "other_estimand": false
+  },
+  "est_T2_Lead_Full_rand1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_Full_rand1",
+   "other_estimand": false
+  },
+  "est_T2_Lead_Full_rand2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_Full_rand2",
+   "other_estimand": false
+  },
+  "est_T2_Lead_Full_loo_moby": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_Full_loo_moby",
+   "other_estimand": false
+  },
+  "est_T2_Lead_Full_loo_rails": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_Full_loo_rails",
+   "other_estimand": false
+  },
+  "est_T2_Lead_Full_loo_presta": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_Full_loo_presta",
+   "other_estimand": false
+  },
+  "est_T2_Lead_Full_loo_vscode": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_Full_loo_vscode",
+   "other_estimand": false
+  },
+  "est_T2_Lead_Full_cem": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_Full_cem",
+   "other_estimand": false
+  },
+  "est_T2_Size_Full_tbl6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Size_Full_tbl6",
+   "other_estimand": false
+  },
+  "est_T2_Size_Full_adj": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Size_Full_adj",
+   "other_estimand": false
+  },
+  "est_T2_Lead_rails_tbl6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_rails_tbl6",
+   "other_estimand": false
+  },
+  "est_T2_Lead_rails_tbl7": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_rails_tbl7",
+   "other_estimand": false
+  },
+  "est_T2_Size_rails_tbl6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Size_rails_tbl6",
+   "other_estimand": false
+  },
+  "est_T2_Lead_PrestaShop_tbl6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_PrestaShop_tbl6",
+   "other_estimand": false
+  },
+  "est_T2_Lead_PrestaShop_tbl7": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_PrestaShop_tbl7",
+   "other_estimand": false
+  },
+  "est_T2_Size_PrestaShop_tbl6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Size_PrestaShop_tbl6",
+   "other_estimand": false
+  },
+  "est_T2_Lead_moby_tbl6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_moby_tbl6",
+   "other_estimand": false
+  },
+  "est_T2_Lead_moby_tbl7": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_moby_tbl7",
+   "other_estimand": false
+  },
+  "est_T2_Size_moby_tbl6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Size_moby_tbl6",
+   "other_estimand": false
+  },
+  "est_T2_Lead_vscode_tbl6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_vscode_tbl6",
+   "other_estimand": false
+  },
+  "est_T2_Lead_vscode_tbl7": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_vscode_tbl7",
+   "other_estimand": false
+  },
+  "est_T2_Size_vscode_tbl6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Size_vscode_tbl6",
+   "other_estimand": false
+  },
+  "est_T2_Lead_symfony_tbl6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_symfony_tbl6",
+   "other_estimand": false
+  },
+  "est_T2_Lead_symfony_tbl7": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_symfony_tbl7",
+   "other_estimand": false
+  },
+  "est_T2_Size_symfony_tbl6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Size_symfony_tbl6",
+   "other_estimand": false
+  },
+  "est_T2_Lead_opencv_tbl6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_opencv_tbl6",
+   "other_estimand": false
+  },
+  "est_T2_Lead_opencv_tbl7": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_opencv_tbl7",
+   "other_estimand": false
+  },
+  "est_T2_Size_opencv_tbl6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Size_opencv_tbl6",
+   "other_estimand": false
+  },
+  "est_T2_Lead_containerd_tbl6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_containerd_tbl6",
+   "other_estimand": false
+  },
+  "est_T2_Size_containerd_tbl6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Size_containerd_tbl6",
+   "other_estimand": false
+  },
+  "est_T2_Lead_doctrine_tbl6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_doctrine_tbl6",
+   "other_estimand": false
+  },
+  "est_T2_Size_doctrine_tbl6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Size_doctrine_tbl6",
+   "other_estimand": false
+  },
+  "est_T2_Lead_laravel_tbl6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_laravel_tbl6",
+   "other_estimand": false
+  },
+  "est_T2_Size_laravel_tbl6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Size_laravel_tbl6",
+   "other_estimand": false
+  },
+  "est_T2_Lead_six_meta": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_six_meta",
+   "other_estimand": false
+  },
+  "est_T2_Lead_six_t": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_six_t",
+   "other_estimand": false
+  },
+  "est_T2_Lead_90days_tbl7": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T2_Lead_90days_tbl7",
+   "other_estimand": false
+  },
+  "est_T3_Codex_Accept_tbl8": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_Codex_Accept_tbl8",
+   "other_estimand": false
+  },
+  "est_T3_Cursor_Accept_tbl8": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_Cursor_Accept_tbl8",
+   "other_estimand": false
+  },
+  "est_T3_Claude_Accept_tbl8": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_Claude_Accept_tbl8",
+   "other_estimand": false
+  },
+  "est_T3_Devin_Accept_tbl8": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_Devin_Accept_tbl8",
+   "other_estimand": false
+  },
+  "est_T3_Copilot_Accept_tbl8": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_Copilot_Accept_tbl8",
+   "other_estimand": false
+  },
+  "est_T3_Codex_Merged_tbl8": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_Codex_Merged_tbl8",
+   "other_estimand": false
+  },
+  "est_T3_Cursor_Merged_tbl8": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_Cursor_Merged_tbl8",
+   "other_estimand": false
+  },
+  "est_T3_Claude_Merged_tbl8": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_Claude_Merged_tbl8",
+   "other_estimand": false
+  },
+  "est_T3_Devin_Merged_tbl8": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_Devin_Merged_tbl8",
+   "other_estimand": false
+  },
+  "est_T3_Copilot_Merged_tbl8": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_Copilot_Merged_tbl8",
+   "other_estimand": false
+  },
+  "est_T3_Codex_Reject_tbl8": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_Codex_Reject_tbl8",
+   "other_estimand": false
+  },
+  "est_T3_Cursor_Reject_tbl8": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_Cursor_Reject_tbl8",
+   "other_estimand": false
+  },
+  "est_T3_Claude_Reject_tbl8": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_Claude_Reject_tbl8",
+   "other_estimand": false
+  },
+  "est_T3_Devin_Reject_tbl8": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_Devin_Reject_tbl8",
+   "other_estimand": false
+  },
+  "est_T3_Copilot_Reject_tbl8": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_Copilot_Reject_tbl8",
+   "other_estimand": false
+  },
+  "est_T3_Codex_Unmerged_tbl8": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_Codex_Unmerged_tbl8",
+   "other_estimand": false
+  },
+  "est_T3_Cursor_Unmerged_tbl8": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_Cursor_Unmerged_tbl8",
+   "other_estimand": false
+  },
+  "est_T3_Claude_Unmerged_tbl8": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "est_T3_Claude_Unmerged_tbl8",
+   "other_estimand": false
+  },
+  "EST_E_T3_Devin_Unmerged_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Devin_Unmerged_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Copilot_Unmerged_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Copilot_Unmerged_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Codex_Delta_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Codex_Delta_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Cursor_Delta_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Cursor_Delta_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Claude_Delta_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Claude_Delta_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Devin_Delta_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Devin_Delta_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Copilot_Delta_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Copilot_Delta_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Codex_NoExplicitReview_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Codex_NoExplicitReview_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Claude_NoExplicitReview_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Claude_NoExplicitReview_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Devin_NoExplicitReview_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Devin_NoExplicitReview_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Cursor_NoExplicitReview_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Cursor_NoExplicitReview_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Copilot_NoExplicitReview_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Copilot_NoExplicitReview_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_AllAgents_NoExplicitReview_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_AllAgents_NoExplicitReview_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Codex_AnyHumanReview_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Codex_AnyHumanReview_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Claude_AnyHumanReview_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Claude_AnyHumanReview_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Devin_AnyHumanReview_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Devin_AnyHumanReview_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Cursor_AnyHumanReview_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Cursor_AnyHumanReview_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Copilot_AnyHumanReview_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Copilot_AnyHumanReview_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_AllAgents_AnyHumanReview_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_AllAgents_AnyHumanReview_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Codex_HumanOnly_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Codex_HumanOnly_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Claude_HumanOnly_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Claude_HumanOnly_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Devin_HumanOnly_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Devin_HumanOnly_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Cursor_HumanOnly_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Cursor_HumanOnly_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Copilot_HumanOnly_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Copilot_HumanOnly_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_AllAgents_HumanOnly_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_AllAgents_HumanOnly_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Codex_BotOnly_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Codex_BotOnly_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Claude_BotOnly_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Claude_BotOnly_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Devin_BotOnly_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Devin_BotOnly_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Cursor_BotOnly_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Cursor_BotOnly_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Copilot_BotOnly_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Copilot_BotOnly_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_AllAgents_BotOnly_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_AllAgents_BotOnly_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Codex_HumanAndBot_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Codex_HumanAndBot_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Claude_HumanAndBot_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Claude_HumanAndBot_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Devin_HumanAndBot_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Devin_HumanAndBot_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Cursor_HumanAndBot_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Cursor_HumanAndBot_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Copilot_HumanAndBot_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Copilot_HumanAndBot_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_AllAgents_HumanAndBot_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_AllAgents_HumanAndBot_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Codex_Merged_100to500_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Codex_Merged_100to500_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Claude_Merged_100to500_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Claude_Merged_100to500_Main",
+   "other_estimand": false
+  },
+  "EST_E_T3_Codex_Merged_500plus_Main": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "EST_E_T3_Codex_Merged_500plus_Main",
+   "other_estimand": false
+  },
+  "Est_T3_Claude_Merged_500plus": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T3_Claude_Merged_500plus",
+   "other_estimand": false
+  },
+  "Est_T3_Codex_Accept_100to500": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T3_Codex_Accept_100to500",
+   "other_estimand": false
+  },
+  "Est_T3_Codex_Accept_500plus": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T3_Codex_Accept_500plus",
+   "other_estimand": false
+  },
+  "Est_T1_METR_L1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T1_METR_L1",
+   "other_estimand": false
+  },
+  "Est_T1_METR_L2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T1_METR_L2",
+   "other_estimand": false
+  },
+  "Est_T1_METR_L3": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T1_METR_L3",
+   "other_estimand": false
+  },
+  "Est_T1_METR_L4": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T1_METR_L4",
+   "other_estimand": false
+  },
+  "Est_T1_METR_L5": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T1_METR_L5",
+   "other_estimand": false
+  },
+  "Est_T1_METR_L6_T4": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T1_METR_L6_T4",
+   "other_estimand": false
+  },
+  "Est_T1_METR_L6_T5": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T1_METR_L6_T5",
+   "other_estimand": false
+  },
+  "Est_T1_METR_L7": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T1_METR_L7",
+   "other_estimand": false
+  },
+  "Est_T1_METR_L8_T4": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T1_METR_L8_T4",
+   "other_estimand": false
+  },
+  "Est_T1_METR_L8_T5": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T1_METR_L8_T5",
+   "other_estimand": false
+  },
+  "Est_T1_METR_L9": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T1_METR_L9",
+   "other_estimand": false
+  },
+  "Est_T1_METR_L10": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T1_METR_L10",
+   "other_estimand": false
+  },
+  "Est_T1_METR_L11": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T1_METR_L11",
+   "other_estimand": false
+  },
+  "Est_T1_METR_L12": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T1_METR_L12",
+   "other_estimand": false
+  },
+  "Est_T1_METR_T1": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T1_METR_T1",
+   "other_estimand": false
+  },
+  "Est_T1_METR_T2": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T1_METR_T2",
+   "other_estimand": false
+  },
+  "Est_T1_METR_T3": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T1_METR_T3",
+   "other_estimand": false
+  },
+  "Est_T1_METR_T4": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T1_METR_T4",
+   "other_estimand": false
+  },
+  "Est_T1_METR_T5": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T1_METR_T5",
+   "other_estimand": false
+  },
+  "Est_T1_METR_T6": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T1_METR_T6",
+   "other_estimand": false
+  },
+  "Est_T4_METR_20": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T4_METR_20",
+   "other_estimand": false
+  },
+  "Est_T4_METR_30": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T4_METR_30",
+   "other_estimand": false
+  },
+  "Est_T4_METR_40": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T4_METR_40",
+   "other_estimand": false
+  },
+  "Est_T4_Google_20": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T4_Google_20",
+   "other_estimand": false
+  },
+  "Est_T4_Google_30": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T4_Google_30",
+   "other_estimand": false
+  },
+  "Est_T4_Google_40": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T4_Google_40",
+   "other_estimand": false
+  },
+  "Est_T4_Peng_20": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T4_Peng_20",
+   "other_estimand": false
+  },
+  "Est_T4_Peng_30": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T4_Peng_30",
+   "other_estimand": false
+  },
+  "Est_T4_Peng_40": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T4_Peng_40",
+   "other_estimand": false
+  },
+  "Est_T4_Vol25_WF": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T4_Vol25_WF",
+   "other_estimand": false
+  },
+  "Est_T4_Vol25_WC": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T4_Vol25_WC",
+   "other_estimand": false
+  },
+  "Est_T4_Vol50_WF": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T4_Vol50_WF",
+   "other_estimand": false
+  },
+  "Est_T4_Vol50_WC": {
+   "status": "stable",
+   "diff": {},
+   "run_estimate": "Est_T4_Vol50_WC",
+   "other_estimand": false
+  }
+ },
+ "design": {
+  "study": {
+   "scale": [
+    "meso",
+    "meso"
+   ],
+   "research_design": [
+    "observational",
+    "observational"
+   ],
+   "identification_strategy": [
+    "regression_adjustment",
+    "regression_adjustment"
+   ],
+   "experimental_design": [
+    "not_applicable",
+    "across_person"
+   ],
+   "unit_of_analysis": [
+    "other",
+    "other"
+   ],
+   "data_source": [
+    [
+     "online_platform_data"
+    ],
+    [
+     "online_platform_data"
+    ]
+   ],
+   "period_start_year": [
+    2024,
+    2024
+   ],
+   "period_end_year": [
+    2026,
+    2026
+   ],
+   "sample_size": [
+    -1,
+    -1
+   ],
+   "preregistered": [
+    "not_stated",
+    "not_stated"
+   ],
+   "incentivized": [
+    "not_stated",
+    "not_stated"
+   ],
+   "focus_topic": [
+    "productivity",
+    "productivity"
+   ],
+   "focus_topic_secondary": [
+    [],
+    []
+   ],
+   "focus_dimension": [
+    [
+     "supply"
+    ],
+    [
+     "supply"
+    ]
+   ]
+  },
+  "tasks": {
+   "T1": {
+    "task_label": [
+     null,
+     null
+    ],
+    "soc_major_group": [
+     null,
+     "15"
+    ],
+    "task_structure": [
+     null,
+     null
+    ],
+    "task_embodiment": [
+     null,
+     null
+    ]
+   },
+   "T2": {
+    "task_label": [
+     "programming",
+     "programming"
+    ],
+    "soc_major_group": [
+     "15",
+     "15"
+    ],
+    "task_structure": [
+     "open_ended",
+     "open_ended"
+    ],
+    "task_embodiment": [
+     "remote",
+     "remote"
+    ]
+   },
+   "T3": {
+    "task_label": [
+     "programming",
+     "programming"
+    ],
+    "soc_major_group": [
+     "15",
+     "15"
+    ],
+    "task_structure": [
+     "open_ended",
+     "open_ended"
+    ],
+    "task_embodiment": [
+     "remote",
+     "remote"
+    ]
+   },
+   "T4": {
+    "task_label": [
+     null,
+     null
+    ],
+    "soc_major_group": [
+     null,
+     "15"
+    ],
+    "task_structure": [
+     null,
+     null
+    ],
+    "task_embodiment": [
+     null,
+     null
+    ]
+   }
+  },
+  "arms": {
+   "T1/C": {
+    "control_type": [
+     "other",
+     "other"
+    ],
+    "sample_population_type": [
+     "other",
+     "ai_alone"
+    ],
+    "sample_expertise": [
+     "not_applicable",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "not_applicable",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T1/T1": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "other",
+     "ai_alone"
+    ],
+    "sample_expertise": [
+     "not_applicable",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "not_applicable",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "METR (m = 1.19)",
+     "METR effect"
+    ],
+    "ai_role": [
+     "other",
+     "other"
+    ],
+    "is_agentic": [
+     null,
+     false
+    ],
+    "ai_measure": [
+     "other",
+     null
+    ]
+   },
+   "T1/T2": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "other",
+     "ai_alone"
+    ],
+    "sample_expertise": [
+     "not_applicable",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "not_applicable",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "No coding effect (m = 1.00)",
+     "No coding effect"
+    ],
+    "ai_role": [
+     "other",
+     "other"
+    ],
+    "is_agentic": [
+     null,
+     false
+    ],
+    "ai_measure": [
+     "other",
+     null
+    ]
+   },
+   "T1/T3": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "other",
+     "ai_alone"
+    ],
+    "sample_expertise": [
+     "not_applicable",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "not_applicable",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "Google (m = 0.79)",
+     "Google effect"
+    ],
+    "ai_role": [
+     "other",
+     "other"
+    ],
+    "is_agentic": [
+     null,
+     false
+    ],
+    "ai_measure": [
+     "other",
+     null
+    ]
+   },
+   "T1/T4": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "other",
+     "ai_alone"
+    ],
+    "sample_expertise": [
+     "not_applicable",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "not_applicable",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "Peng (m = 0.442)",
+     "Peng effect"
+    ],
+    "ai_role": [
+     "other",
+     "other"
+    ],
+    "is_agentic": [
+     null,
+     false
+    ],
+    "ai_measure": [
+     "other",
+     null
+    ]
+   },
+   "T2/C2": {
+    "control_type": [
+     "no_ai_concurrent",
+     "no_ai_concurrent"
+    ],
+    "sample_population_type": [
+     "professionals_in_domain",
+     "professionals_in_domain"
+    ],
+    "sample_expertise": [
+     "expert",
+     "expert"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T2/T5": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "professionals_in_domain",
+     "professionals_in_domain"
+    ],
+    "sample_expertise": [
+     "expert",
+     "expert"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "Anthropic or Cursor co-author address, a Claude Code or Copilot agent notice, Aider and similar tools",
+     "Various (Anthropic, Cursor, Claude Code, Copilot, Aider)"
+    ],
+    "ai_role": [
+     "other",
+     "open_ended_assistance"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     "observed_usage",
+     "observed_usage"
+    ]
+   },
+   "T3/C3": {
+    "control_type": [
+     "no_ai_concurrent",
+     "no_ai_concurrent"
+    ],
+    "sample_population_type": [
+     "general_population",
+     "professionals_in_domain"
+    ],
+    "sample_expertise": [
+     "mixed",
+     "expert"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T3/T6": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "general_population",
+     "ai_alone"
+    ],
+    "sample_expertise": [
+     "mixed",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "OpenAI Codex",
+     "OpenAI Codex"
+    ],
+    "ai_role": [
+     "ai_acts_human_oversees",
+     "ai_acts_human_oversees"
+    ],
+    "is_agentic": [
+     true,
+     true
+    ],
+    "ai_measure": [
+     "observed_usage",
+     "observed_usage"
+    ]
+   },
+   "T3/T7": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "general_population",
+     "ai_alone"
+    ],
+    "sample_expertise": [
+     "mixed",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "Cursor",
+     "Cursor"
+    ],
+    "ai_role": [
+     "ai_acts_human_oversees",
+     "ai_acts_human_oversees"
+    ],
+    "is_agentic": [
+     true,
+     true
+    ],
+    "ai_measure": [
+     "observed_usage",
+     "observed_usage"
+    ]
+   },
+   "T3/T8": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "general_population",
+     "ai_alone"
+    ],
+    "sample_expertise": [
+     "mixed",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "Claude Code",
+     "Claude Code"
+    ],
+    "ai_role": [
+     "ai_acts_human_oversees",
+     "ai_acts_human_oversees"
+    ],
+    "is_agentic": [
+     true,
+     true
+    ],
+    "ai_measure": [
+     "observed_usage",
+     "observed_usage"
+    ]
+   },
+   "T3/T9": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "general_population",
+     "ai_alone"
+    ],
+    "sample_expertise": [
+     "mixed",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "Devin",
+     "Devin"
+    ],
+    "ai_role": [
+     "ai_acts_human_oversees",
+     "ai_acts_human_oversees"
+    ],
+    "is_agentic": [
+     true,
+     true
+    ],
+    "ai_measure": [
+     "observed_usage",
+     "observed_usage"
+    ]
+   },
+   "T3/T10": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "general_population",
+     "ai_alone"
+    ],
+    "sample_expertise": [
+     "mixed",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "GitHub Copilot",
+     "GitHub Copilot"
+    ],
+    "ai_role": [
+     "ai_acts_human_oversees",
+     "ai_acts_human_oversees"
+    ],
+    "is_agentic": [
+     true,
+     true
+    ],
+    "ai_measure": [
+     "observed_usage",
+     "observed_usage"
+    ]
+   },
+   "T3/T11": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "general_population",
+     "ai_alone"
+    ],
+    "sample_expertise": [
+     "mixed",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "non_representative_sample",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "All agents",
+     "All 5 agents"
+    ],
+    "ai_role": [
+     "ai_acts_human_oversees",
+     "ai_acts_human_oversees"
+    ],
+    "is_agentic": [
+     true,
+     true
+    ],
+    "ai_measure": [
+     "observed_usage",
+     "observed_usage"
+    ]
+   },
+   "T4/C4": {
+    "control_type": [
+     "other",
+     "other"
+    ],
+    "sample_population_type": [
+     "other",
+     "other"
+    ],
+    "sample_expertise": [
+     "not_applicable",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "not_applicable",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     null,
+     null
+    ],
+    "ai_role": [
+     "none",
+     "none"
+    ],
+    "is_agentic": [
+     null,
+     null
+    ],
+    "ai_measure": [
+     null,
+     null
+    ]
+   },
+   "T4/T12": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "other",
+     "other"
+    ],
+    "sample_expertise": [
+     "not_applicable",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "not_applicable",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "METR (m = 1.19)",
+     "METR effect"
+    ],
+    "ai_role": [
+     "other",
+     "other"
+    ],
+    "is_agentic": [
+     null,
+     false
+    ],
+    "ai_measure": [
+     "other",
+     null
+    ]
+   },
+   "T4/T13": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "other",
+     "other"
+    ],
+    "sample_expertise": [
+     "not_applicable",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "not_applicable",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "Google (m = 0.79)",
+     "Google effect"
+    ],
+    "ai_role": [
+     "other",
+     "other"
+    ],
+    "is_agentic": [
+     null,
+     false
+    ],
+    "ai_measure": [
+     "other",
+     null
+    ]
+   },
+   "T4/T14": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "other",
+     "other"
+    ],
+    "sample_expertise": [
+     "not_applicable",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "not_applicable",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "Peng (m = 0.442)",
+     "Peng effect"
+    ],
+    "ai_role": [
+     "other",
+     "other"
+    ],
+    "is_agentic": [
+     null,
+     false
+    ],
+    "ai_measure": [
+     "other",
+     null
+    ]
+   },
+   "T4/T15": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "other",
+     "other"
+    ],
+    "sample_expertise": [
+     "not_applicable",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "not_applicable",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "+25% volume",
+     "Volume effect"
+    ],
+    "ai_role": [
+     "other",
+     "other"
+    ],
+    "is_agentic": [
+     null,
+     false
+    ],
+    "ai_measure": [
+     "other",
+     null
+    ]
+   },
+   "T4/T16": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "other",
+     "other"
+    ],
+    "sample_expertise": [
+     "not_applicable",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "not_applicable",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "+50% volume",
+     "Volume effect"
+    ],
+    "ai_role": [
+     "other",
+     "other"
+    ],
+    "is_agentic": [
+     null,
+     false
+    ],
+    "ai_measure": [
+     "other",
+     null
+    ]
+   },
+   "T4/T17": {
+    "control_type": [
+     null,
+     null
+    ],
+    "sample_population_type": [
+     "other",
+     "other"
+    ],
+    "sample_expertise": [
+     "not_applicable",
+     "not_applicable"
+    ],
+    "sample_representativeness": [
+     "not_applicable",
+     "non_representative_sample"
+    ],
+    "ai_model": [
+     "+66% volume",
+     "Volume effect"
+    ],
+    "ai_role": [
+     "other",
+     "other"
+    ],
+    "is_agentic": [
+     null,
+     false
+    ],
+    "ai_measure": [
+     "other",
+     null
+    ]
+   }
+  }
+ },
+ "runs": [
+  "r2",
+  "r3"
+ ],
+ "design_majority": {
+  "agree": 123,
+  "settled": 50,
+  "wording": 12,
+  "unsettled": 13
+ }
+}

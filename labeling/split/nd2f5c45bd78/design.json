@@ -1,0 +1,3857 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "measure the adoption and use of genAI ... at the level of individuals whom we can track over longer periods of time",
+   "page": 3,
+   "_check": "fragments"
+  },
+  "research_design": {
+   "value": "observational",
+   "quote": "we leverage this novel source of micro-data to study how quickly the use of genAI in coding diffuses ... and how it affects programming activity",
+   "page": 3,
+   "proposed": null,
+   "_check": "fragments"
+  },
+  "identification_strategy": {
+   "value": "difference_in_differences",
+   "quote": "regression models with user and quarter-of-year fixed effects. This compares the output ... of the same programmer at different points of AI adoption, controlling for economy-wide trends",
+   "page": 7,
+   "proposed": null,
+   "_check": "fragments"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "Using within-developer variation—comparing the same programmer before and after adopting genAI—we show that AI adoption substantially increases output.",
+   "page": 9,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "level of individuals whom we can track over longer periods of time",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_platform_data"
+   ],
+   "quote": "over 30 million software developer contributions, also known as commits, to open-source Python projects on GitHub.",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2019,
+   "quote": "from the beginning of 2019 to the end of 2024",
+   "page": 5,
+   "_check": "page"
+  },
+  "period_start_month": null,
+  "period_end_year": {
+   "value": 2024,
+   "quote": "from the beginning of 2019 to the end of 2024",
+   "page": 5,
+   "_check": "page"
+  },
+  "period_end_month": null,
+  "sample_size": {
+   "value": 100097,
+   "quote": "yields a user-quarter level dataset that describes AI usage rates of 100,097 users over a time span of, on average, 5.1 quarters.",
+   "page": 28,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "To answer these questions, we study genAI use at a fine-grained level",
+   "page": 3,
+   "_check": "page"
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "To answer these questions, we study genAI use at a fine-grained level",
+   "page": 3,
+   "_check": "page"
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "To answer these questions, we study genAI use at a fine-grained level",
+   "page": 3,
+   "_check": "page"
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "First, we collect all users who have made a commit to public repositories on GitHub",
+   "page": 14,
+   "_check": "page"
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "How does genAI impact the outputs individuals produce, and how do individual characteristics such as experience moderate these effects?",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "How does genAI impact the outputs individuals produce, and how do individual characteristics such as experience moderate these effects?",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "How does genAI impact the outputs individuals produce",
+   "page": 3,
+   "_check": "page"
+  },
+  "study_notes": "Observational panel data of GitHub users. Adoption rates and the corresponding effects are estimated.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Design elements are explicitly reported."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "GitHub Commits Panel Analysis",
+   "task_label": {
+    "value": "programming",
+    "quote": "software developer contributions, also known as commits, to open-source Python projects",
+    "page": 3,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "software developer contributions",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "blocks of code that represent functions",
+    "page": 4,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "GitHub users to Python-based open-source projects",
+    "page": 3,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Knowledge of Python programming language and software engineering practices to contribute to open-source projects.",
+    "quote": "contributions, also known as commits, to open-source Python projects",
+    "page": 3,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Contributors freely choose what to implement, fix, or add, meaning paths are open-ended and goals are self-defined.",
+    "quote": "commits that modify multiple files (which typically require navigating complex dependencies across scripts), and commits that add new libraries or library combinations",
+    "page": 7,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Commits to open-source projects often involve navigating complex dependencies and integrating with existing codebases.",
+    "quote": "multi-file commits (“Multi-File”) that navigate project interdependencies",
+    "page": 8,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Requires access to the internet, GitHub, coding environments, and the specific repository's codebase and documentation.",
+    "quote": "we collect commits by users that report US locations to projects that use Python as their",
+    "page": 14,
+    "model_quote": "We collect commits by users that report US locations to projects that use Python as their programming language.",
+    "_check": "snapped"
+   },
+   "task_notes": "Analyzes observational commits on GitHub.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "0% genAI usage (Baseline / Counterfactual without AI)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "Moving from 0 to 29% genAI usage",
+      "page": 7,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "about 100k US GitHub users to Python-based open-source projects",
+      "quote": "about 100k US GitHub users to Python-based open-source projects",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "US developers",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "US developers",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "about 100k US GitHub users to Python-based open-source projects",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "US"
+      ],
+      "quote": "about 100k US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 100097,
+      "quote": "AI usage rates of 100,097 users over a time span",
+      "page": 28
+     },
+     "arm_description": {
+      "value": "Moving from 0",
+      "quote": "Moving from 0 to 29% genAI usage",
+      "page": 7
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "Moving from 0 to 29% genAI usage",
+      "page": 7,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "Moving from 0 to 29% genAI usage",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "Moving from 0 to 29% genAI usage",
+      "page": 7,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "Moving from 0 to 29% genAI usage",
+      "page": 7,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "Moving from 0 to 29% genAI usage",
+      "page": 7,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described in text."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Higher genAI usage rate",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "Moving from 0 to 29% genAI usage",
+      "page": 7,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "about 100k US GitHub users to Python-based open-source projects",
+      "quote": "about 100k US GitHub users to Python-based open-source projects",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "US developers",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "US developers",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "about 100k US GitHub users to Python-based open-source projects",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "US"
+      ],
+      "quote": "about 100k US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "AI usage rates of 100,097 users over a time span",
+      "page": 28
+     },
+     "arm_description": {
+      "value": "to 29% genAI usage",
+      "quote": "Moving from 0 to 29% genAI usage",
+      "page": 7
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "Moving from 0 to 29% genAI usage",
+      "page": 7,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "Estimated AI usage rates",
+      "page": 22,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "average score from our AI-detection algorithm across all functions",
+      "page": 28,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "C2",
+     "arm_label": "AI Use 1st Quintile",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "same quintile of AI adoption. Next, we adjust the regression model ... The lowest quintile serves as reference category.",
+      "page": 26,
+      "proposed": "lowest AI usage quintile"
+     },
+     "sample_population": {
+      "value": "about 100k US GitHub users to Python-based open-source projects",
+      "quote": "about 100k US GitHub users to Python-based open-source projects",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "US developers",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "US developers",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "about 100k US GitHub users to Python-based open-source projects",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "US"
+      ],
+      "quote": "about 100k US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "same quintile of AI adoption",
+      "page": 26
+     },
+     "arm_description": {
+      "value": "lowest quintile",
+      "quote": "same quintile of AI adoption. Next, we adjust the regression model ... The lowest quintile serves as reference category.",
+      "page": 26
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "same quintile of AI adoption",
+      "page": 26,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "same quintile of AI adoption",
+      "page": 26,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "same quintile of AI adoption",
+      "page": 26,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "AI Use 2nd Quintile",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "same quintile of AI adoption",
+      "page": 26,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "about 100k US GitHub users to Python-based open-source projects",
+      "quote": "about 100k US GitHub users to Python-based open-source projects",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "US developers",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "US developers",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "about 100k US GitHub users to Python-based open-source projects",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "US"
+      ],
+      "quote": "about 100k US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "same quintile of AI adoption",
+      "page": 26
+     },
+     "arm_description": {
+      "value": "AI Use 2nd Quint.",
+      "quote": "same quintile of AI adoption",
+      "page": 26
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "same quintile of AI adoption",
+      "page": 26,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "same quintile of AI adoption",
+      "page": 26,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "same quintile of AI adoption",
+      "page": 26,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "AI Use 3rd Quintile",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "same quintile of AI adoption",
+      "page": 26,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "about 100k US GitHub users to Python-based open-source projects",
+      "quote": "about 100k US GitHub users to Python-based open-source projects",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "US developers",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "US developers",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "about 100k US GitHub users to Python-based open-source projects",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "US"
+      ],
+      "quote": "about 100k US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "same quintile of AI adoption",
+      "page": 26
+     },
+     "arm_description": {
+      "value": "AI Use 3rd Quint.",
+      "quote": "same quintile of AI adoption",
+      "page": 26
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "same quintile of AI adoption",
+      "page": 26,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "same quintile of AI adoption",
+      "page": 26,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "same quintile of AI adoption",
+      "page": 26,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T4",
+     "arm_label": "AI Use 4th Quintile",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "same quintile of AI adoption",
+      "page": 26,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "about 100k US GitHub users to Python-based open-source projects",
+      "quote": "about 100k US GitHub users to Python-based open-source projects",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "US developers",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "US developers",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "about 100k US GitHub users to Python-based open-source projects",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "US"
+      ],
+      "quote": "about 100k US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "same quintile of AI adoption",
+      "page": 26
+     },
+     "arm_description": {
+      "value": "AI Use 4th Quint.",
+      "quote": "same quintile of AI adoption",
+      "page": 26
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "same quintile of AI adoption",
+      "page": 26,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "same quintile of AI adoption",
+      "page": 26,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "same quintile of AI adoption",
+      "page": 26,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T5",
+     "arm_label": "AI Use 5th Quintile",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "same quintile of AI adoption",
+      "page": 26,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "about 100k US GitHub users to Python-based open-source projects",
+      "quote": "about 100k US GitHub users to Python-based open-source projects",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "US developers",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "US developers",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "about 100k US GitHub users to Python-based open-source projects",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "US"
+      ],
+      "quote": "about 100k US GitHub users",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "same quintile of AI adoption",
+      "page": 26
+     },
+     "arm_description": {
+      "value": "AI Use 5th Quint.",
+      "quote": "same quintile of AI adoption",
+      "page": 26
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "same quintile of AI adoption",
+      "page": 26,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "same quintile of AI adoption",
+      "page": 26,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "same quintile of AI adoption",
+      "page": 26,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Clearly described as GitHub commits panel analysis."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Open source developer tasks."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "Placebo GitHub Commits Panel Analysis",
+   "task_label": {
+    "value": "programming",
+    "quote": "software developer contributions, also known as commits, to open-source Python projects",
+    "page": 3,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "software developer contributions",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "blocks of code that represent functions",
+    "page": 4,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "GitHub users to Python-based open-source projects",
+    "page": 3,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Knowledge of Python and software engineering.",
+    "quote": "contributions, also known as commits, to open-source Python projects",
+    "page": 3,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Open-ended contributions to projects.",
+    "quote": "commits that modify multiple files (which typically require navigating complex dependencies across scripts), and commits that add new libraries or library combinations",
+    "page": 7,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Integrating code with existing open-source codebases.",
+    "quote": "multi-file commits (“Multi-File”) that navigate project interdependencies",
+    "page": 8,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "GitHub platform, internet, code repositories.",
+    "quote": "we collect commits by users that report US locations to projects that use Python as their",
+    "page": 14,
+    "model_quote": "We collect commits by users that report US locations to projects that use Python as their programming language.",
+    "_check": "snapped"
+   },
+   "task_notes": "Placebo test using data prior to 2022 to check for spurious correlations with falsely detected AI use.",
+   "arms": [
+    {
+     "arm_id": "C3",
+     "arm_label": "Zero true AI use (pre-2022 period)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "none",
+      "quote": "sample that only contains quarters before the year in which co-pilot was launched, i.e., before 2022",
+      "page": 18,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US-based GitHub users",
+      "quote": "sample that only contains quarters before the year in which co-pilot was launched, i.e., before 2022",
+      "page": 18,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "US developers",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "US developers",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "US-based GitHub users",
+      "page": 18,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "US"
+      ],
+      "quote": "US-based GitHub users",
+      "page": 18,
+      "_check": "not_found"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "sample that only contains quarters before the year in which co-pilot was launched, i.e., before 2022",
+      "page": 18
+     },
+     "arm_description": {
+      "value": "sample that only contains quarters before the year in which co-pilot was launched, i.e., before 2022",
+      "quote": "sample that only contains quarters before the year in which co-pilot was launched, i.e., before 2022",
+      "page": 18
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "sample that only contains quarters before the year in which co-pilot was launched, i.e., before 2022",
+      "page": 18,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "sample that only contains quarters before the year in which co-pilot was launched, i.e., before 2022",
+      "page": 18,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "sample that only contains quarters before the year in which co-pilot was launched, i.e., before 2022",
+      "page": 18,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "sample that only contains quarters before the year in which co-pilot was launched, i.e., before 2022",
+      "page": 18,
+      "_check": "elsewhere"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "sample that only contains quarters before the year in which co-pilot was launched, i.e., before 2022",
+      "page": 18,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described as pre-2022 data."
+      }
+     }
+    },
+    {
+     "arm_id": "T6",
+     "arm_label": "Falsely detected higher AI use pre-2022",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "detected AI usage rates before the introduction of genAI tools.",
+      "page": 18,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US-based GitHub users",
+      "quote": "detected AI usage rates before the introduction of genAI tools.",
+      "page": 18,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "US developers",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "US developers",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "US-based GitHub users",
+      "page": 18,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "US"
+      ],
+      "quote": "US-based GitHub users",
+      "page": 18,
+      "_check": "not_found"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "detected AI usage rates before the introduction of genAI tools.",
+      "page": 18
+     },
+     "arm_description": {
+      "value": "detect the use of AI in a function",
+      "quote": "detected AI usage rates before the introduction of genAI tools.",
+      "page": 18
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "detected AI usage rates before the introduction of genAI tools.",
+      "page": 18,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "detected AI usage rates before the introduction of genAI tools.",
+      "page": 18,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "detected AI usage rates before the introduction of genAI tools.",
+      "page": 18,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "detected AI usage rates before the introduction of genAI tools.",
+      "page": 18,
+      "_check": "elsewhere"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "detected AI usage rates before the introduction of genAI tools.",
+      "page": 18,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Clearly described placebo test."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Same setting as T1."
+    }
+   }
+  },
+  {
+   "task_id": "T3",
+   "task_name": "AI Adoption Rate by User Demographics",
+   "task_label": {
+    "value": null,
+    "quote": "we estimate how AI adoption rates themselves differ by experience and gender",
+    "page": 20,
+    "proposed": null,
+    "_check": "elsewhere"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "US-based users",
+    "page": 20,
+    "_check": "elsewhere"
+   },
+   "task_structure": {
+    "value": null,
+    "quote": "AI adoption rates themselves differ by experience and gender",
+    "page": 20,
+    "_check": "elsewhere"
+   },
+   "task_embodiment": {
+    "value": null,
+    "quote": "US-based users",
+    "page": 20,
+    "_check": "elsewhere"
+   },
+   "knowledge_education": {
+    "value": "Knowledge of Python programming and software engineering.",
+    "quote": "US-based users",
+    "page": 20,
+    "_check": "elsewhere"
+   },
+   "goal_path_specification": {
+    "value": "Not a task but measuring adoption rates by demographics.",
+    "quote": "AI adoption rates themselves differ by experience and gender",
+    "page": 20,
+    "_check": "elsewhere"
+   },
+   "interdependence": {
+    "value": "Not a task but measuring adoption rates by demographics.",
+    "quote": "AI adoption rates themselves differ by experience and gender",
+    "page": 20,
+    "_check": "elsewhere"
+   },
+   "resources_context": {
+    "value": "Not a task but measuring adoption rates by demographics.",
+    "quote": "AI adoption rates themselves differ by experience and gender",
+    "page": 20,
+    "_check": "elsewhere"
+   },
+   "task_notes": "Entry type: ai_use_or_adoption. Measures demographic correlates of AI use.",
+   "arms": [
+    {
+     "arm_id": "C4",
+     "arm_label": "Less than 2 years of experience",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "proposed": "less experienced baseline"
+     },
+     "sample_population": {
+      "value": "US-based users",
+      "quote": "US-based users",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "US developers",
+      "page": 21,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "proxy experience as the number of years since a user's first recorded activity",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "US-based users",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "US"
+      ],
+      "quote": "US-based users",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20
+     },
+     "arm_description": {
+      "value": "dummies that encode the user’s years of experience.",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T7",
+     "arm_label": "2 years of experience",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US-based users",
+      "quote": "US-based users",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "US developers",
+      "page": 21,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "US-based users",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "US"
+      ],
+      "quote": "US-based users",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20
+     },
+     "arm_description": {
+      "value": "dummies that encode the user’s years of experience.",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T8",
+     "arm_label": "4 years of experience",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US-based users",
+      "quote": "US-based users",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "US developers",
+      "page": 21,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "US-based users",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "US"
+      ],
+      "quote": "US-based users",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20
+     },
+     "arm_description": {
+      "value": "dummies that encode the user’s years of experience.",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T9",
+     "arm_label": "6 years of experience",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US-based users",
+      "quote": "US-based users",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "US developers",
+      "page": 21,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "US-based users",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "US"
+      ],
+      "quote": "US-based users",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20
+     },
+     "arm_description": {
+      "value": "dummies that encode the user’s years of experience.",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T10",
+     "arm_label": "8 years of experience",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US-based users",
+      "quote": "US-based users",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "US developers",
+      "page": 21,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "US-based users",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "US"
+      ],
+      "quote": "US-based users",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20
+     },
+     "arm_description": {
+      "value": "dummies that encode the user’s years of experience.",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T11",
+     "arm_label": "10 years of experience",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US-based users",
+      "quote": "US-based users",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "US developers",
+      "page": 21,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "US-based users",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "US"
+      ],
+      "quote": "US-based users",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20
+     },
+     "arm_description": {
+      "value": "dummies that encode the user’s years of experience.",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T12",
+     "arm_label": "12 years of experience",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US-based users",
+      "quote": "US-based users",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "US developers",
+      "page": 21,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "US-based users",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "US"
+      ],
+      "quote": "US-based users",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20
+     },
+     "arm_description": {
+      "value": "dummies that encode the user’s years of experience.",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T13",
+     "arm_label": "14 years of experience",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US-based users",
+      "quote": "US-based users",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "US developers",
+      "page": 21,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "US-based users",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "US"
+      ],
+      "quote": "US-based users",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20
+     },
+     "arm_description": {
+      "value": "dummies that encode the user’s years of experience.",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "dummies that encode the user’s years of experience.",
+      "page": 20,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "C5",
+     "arm_label": "Female users",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "female",
+      "page": 21,
+      "proposed": "female users baseline"
+     },
+     "sample_population": {
+      "value": "US-based developers active in 2024",
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "US"
+      ],
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": 983,
+      "quote": "983",
+      "page": 21
+     },
+     "arm_description": {
+      "value": "female",
+      "quote": "female",
+      "page": 21
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "female",
+      "page": 21,
+      "_check": "empty"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "female",
+      "page": 21,
+      "_check": "empty"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "female",
+      "page": 21,
+      "_check": "empty"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T14",
+     "arm_label": "Male users",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "male",
+      "page": 21,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US-based developers active in 2024",
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "US"
+      ],
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": 9531,
+      "quote": "9,531",
+      "page": 21
+     },
+     "arm_description": {
+      "value": "male",
+      "quote": "male",
+      "page": 21
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "male",
+      "page": 21,
+      "_check": "empty"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "male",
+      "page": 21,
+      "_check": "empty"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "male",
+      "page": 21,
+      "_check": "empty"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T15",
+     "arm_label": "Unknown gender users",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "unknown",
+      "page": 21,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US-based developers active in 2024",
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "US"
+      ],
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": 18809,
+      "quote": "18,809",
+      "page": 21
+     },
+     "arm_description": {
+      "value": "unknown",
+      "quote": "unknown",
+      "page": 21
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "unknown",
+      "page": 21,
+      "_check": "empty"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "unknown",
+      "page": 21,
+      "_check": "empty"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "unknown",
+      "page": 21,
+      "_check": "empty"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "C6",
+     "arm_label": "Female users (less strict)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "mostly female",
+      "page": 21,
+      "proposed": "female users (less strict) baseline"
+     },
+     "sample_population": {
+      "value": "US-based developers active in 2024",
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "US"
+      ],
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "mostly female",
+      "page": 21
+     },
+     "arm_description": {
+      "value": "mostly female",
+      "quote": "mostly female",
+      "page": 21
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "mostly female",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "mostly female",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "mostly female",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T16",
+     "arm_label": "Male users (less strict)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "mostly male",
+      "page": 21,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US-based developers active in 2024",
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "US"
+      ],
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "mostly male",
+      "page": 21
+     },
+     "arm_description": {
+      "value": "mostly male",
+      "quote": "mostly male",
+      "page": 21
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "mostly male",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "mostly male",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "mostly male",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T17",
+     "arm_label": "Unknown gender users (less strict)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "unknown",
+      "page": 21,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "US-based developers active in 2024",
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "US"
+      ],
+      "quote": "US-based developers active in 2024",
+      "page": 21,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "unknown",
+      "page": 21
+     },
+     "arm_description": {
+      "value": "unknown",
+      "quote": "unknown",
+      "page": 21
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "unknown",
+      "page": 21,
+      "_check": "empty"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "unknown",
+      "page": 21,
+      "_check": "empty"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "unknown",
+      "page": 21,
+      "_check": "empty"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Measures demographic differences."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Not a work task."
+    }
+   }
+  },
+  {
+   "task_id": "T4",
+   "task_name": "Cross-country comparison of AI adoption",
+   "task_label": {
+    "value": null,
+    "quote": "compare adoption rates across countries",
+    "page": 9,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "programmers",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": null,
+    "quote": "compare adoption rates across countries",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": null,
+    "quote": "software development",
+    "page": 9,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Knowledge of Python programming and software engineering.",
+    "quote": "software development",
+    "page": 9,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Not a task but measuring adoption rates by country.",
+    "quote": "compare adoption rates across countries",
+    "page": 9,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Not a task but measuring adoption rates by country.",
+    "quote": "compare adoption rates across countries",
+    "page": 9,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Not a task but measuring adoption rates by country.",
+    "quote": "compare adoption rates across countries",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_notes": "Entry type: ai_use_or_adoption. Measures geographical variation of AI use.",
+   "arms": [
+    {
+     "arm_id": "C7",
+     "arm_label": "GitHub users in the United States",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "proposed": "US users baseline"
+     },
+     "sample_population": {
+      "value": "full population of US-based users",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "US"
+      ],
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "full population of US-based users",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "full population of US-based users",
+      "quote": "full population of US-based users",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "full population of US-based users",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T18",
+     "arm_label": "GitHub users in China",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "sampled users in the five other countries",
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "China",
+      "page": 3,
+      "_check": "empty"
+     },
+     "n_arm": {
+      "value": 2000,
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "random sample of 2,000 programmers per year for each of five other major countries",
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T19",
+     "arm_label": "GitHub users in France",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "sampled users in the five other countries",
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "France"
+      ],
+      "quote": "France",
+      "page": 3,
+      "_check": "empty"
+     },
+     "n_arm": {
+      "value": 2000,
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "random sample of 2,000 programmers per year for each of five other major countries",
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T20",
+     "arm_label": "GitHub users in Germany",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "sampled users in the five other countries",
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Germany"
+      ],
+      "quote": "Germany",
+      "page": 3,
+      "_check": "empty"
+     },
+     "n_arm": {
+      "value": 2000,
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "random sample of 2,000 programmers per year for each of five other major countries",
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T21",
+     "arm_label": "GitHub users in India",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "sampled users in the five other countries",
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "India"
+      ],
+      "quote": "India",
+      "page": 3,
+      "_check": "empty"
+     },
+     "n_arm": {
+      "value": 2000,
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "random sample of 2,000 programmers per year for each of five other major countries",
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T22",
+     "arm_label": "GitHub users in Russia",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "sampled users in the five other countries",
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "sampled users in the five other countries",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Russia"
+      ],
+      "quote": "Russia",
+      "page": 3,
+      "_check": "empty"
+     },
+     "n_arm": {
+      "value": 2000,
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "random sample of 2,000 programmers per year for each of five other major countries",
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "genAI",
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "genAI has become widely accessible through tools such as ChatGPT or Claude",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "random sample of 2,000 programmers per year for each of five other major countries",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Measures geographical differences."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Not a work task."
+    }
+   }
+  },
+  {
+   "task_id": "T5",
+   "task_name": "Classifier Performance on Recent LLMs",
+   "task_label": {
+    "value": null,
+    "quote": "test the performance of our detection model on code created by four such models",
+    "page": 11,
+    "proposed": null,
+    "_check": "elsewhere"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "code created by four such models",
+    "page": 11,
+    "_check": "elsewhere"
+   },
+   "task_structure": {
+    "value": null,
+    "quote": "test the performance of our detection model",
+    "page": 11,
+    "_check": "elsewhere"
+   },
+   "task_embodiment": {
+    "value": null,
+    "quote": "code created by four such models",
+    "page": 11,
+    "_check": "elsewhere"
+   },
+   "knowledge_education": {
+    "value": "No human solver, AI only task.",
+    "quote": "test the performance of our detection model on code created by four such models",
+    "page": 11,
+    "_check": "elsewhere"
+   },
+   "goal_path_specification": {
+    "value": "No human solver, AI only task.",
+    "quote": "test the performance of our detection model on code created by four such models",
+    "page": 11,
+    "_check": "elsewhere"
+   },
+   "interdependence": {
+    "value": "No human solver, AI only task.",
+    "quote": "test the performance of our detection model on code created by four such models",
+    "page": 11,
+    "_check": "elsewhere"
+   },
+   "resources_context": {
+    "value": "No human solver, AI only task.",
+    "quote": "test the performance of our detection model on code created by four such models",
+    "page": 11,
+    "_check": "elsewhere"
+   },
+   "task_notes": "Entry type: ai_only_output. Measures classifier true positive rates.",
+   "arms": [
+    {
+     "arm_id": "C8",
+     "arm_label": "Before training (DeepSeek-V3)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "without retraining the classifier",
+      "page": 12,
+      "proposed": "pre-training baseline"
+     },
+     "sample_population": {
+      "value": "functions for DeepSeek-V3",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11
+     },
+     "arm_description": {
+      "value": "without retraining the classifier",
+      "quote": "without retraining the classifier",
+      "page": 12
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Deepseek-V3",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T23",
+     "arm_label": "After training (DeepSeek-V3)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "retrained classifier that uses an additional 500 training examples",
+      "page": 12,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "functions for DeepSeek-V3",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11
+     },
+     "arm_description": {
+      "value": "retrained classifier that uses an additional 500 training examples",
+      "quote": "retrained classifier that uses an additional 500 training examples",
+      "page": 12
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Deepseek-V3",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "C9",
+     "arm_label": "Before training (Claude-Sonnet-4)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "without retraining the classifier",
+      "page": 12,
+      "proposed": "pre-training baseline"
+     },
+     "sample_population": {
+      "value": "functions for Claude-Sonnet-4",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11
+     },
+     "arm_description": {
+      "value": "without retraining the classifier",
+      "quote": "without retraining the classifier",
+      "page": 12
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Claude Sonnet 4",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T24",
+     "arm_label": "After training (Claude-Sonnet-4)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "retrained classifier that uses an additional 500 training examples",
+      "page": 12,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "functions for Claude-Sonnet-4",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11
+     },
+     "arm_description": {
+      "value": "retrained classifier that uses an additional 500 training examples",
+      "quote": "retrained classifier that uses an additional 500 training examples",
+      "page": 12
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Claude Sonnet 4",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "C10",
+     "arm_label": "Before training (o3)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "without retraining the classifier",
+      "page": 12,
+      "proposed": "pre-training baseline"
+     },
+     "sample_population": {
+      "value": "functions for o3",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11
+     },
+     "arm_description": {
+      "value": "without retraining the classifier",
+      "quote": "without retraining the classifier",
+      "page": 12
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "o3",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T25",
+     "arm_label": "After training (o3)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "retrained classifier that uses an additional 500 training examples",
+      "page": 12,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "functions for o3",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11
+     },
+     "arm_description": {
+      "value": "retrained classifier that uses an additional 500 training examples",
+      "quote": "retrained classifier that uses an additional 500 training examples",
+      "page": 12
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "o3",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "C11",
+     "arm_label": "Before training (GPT-4.1)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "without retraining the classifier",
+      "page": 12,
+      "proposed": "pre-training baseline"
+     },
+     "sample_population": {
+      "value": "functions for GPT-4.1",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11
+     },
+     "arm_description": {
+      "value": "without retraining the classifier",
+      "quote": "without retraining the classifier",
+      "page": 12
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-4.1",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T26",
+     "arm_label": "After training (GPT-4.1)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "retrained classifier that uses an additional 500 training examples",
+      "page": 12,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "functions for GPT-4.1",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11
+     },
+     "arm_description": {
+      "value": "retrained classifier that uses an additional 500 training examples",
+      "quote": "retrained classifier that uses an additional 500 training examples",
+      "page": 12
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-4.1",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "generate an additional 1,000 synthetic functions for GPT-4.1 and o3, and 500 for Claude Sonnet 4 and Deepseek-V3",
+      "page": 11,
+      "_check": "elsewhere"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Measures classifier true positive rate."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "AI only task."
+    }
+   }
+  }
+ ]
+}

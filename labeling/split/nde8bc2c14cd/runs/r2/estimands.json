@@ -1,0 +1,1743 @@
+{
+ "tasks": [
+  {
+   "quote": "The DBSCAN clustering algorithm is tested with three embedding models from a widely recognized text embedding benchmark MTEB [36] on a test set comprising 1,479 tickets collected from Huawei.",
+   "page": 3,
+   "task_id": "T1",
+   "name": "Aggregation of 1,479 tickets",
+   "description": "Clustering of 1,479 collected tickets using various aggregation methods.",
+   "sample": "1,479 tickets collected from Huawei",
+   "check": "page"
+  },
+  {
+   "quote": "To validate the role of image data in enhancing explainability, we generate three types of explanations for each group of aggregated tickets",
+   "page": 7,
+   "task_id": "T2",
+   "name": "Explainability ranking",
+   "description": "Triage engineers rank the generated explanations for each group of aggregated tickets on a scale from 1 to 3.",
+   "sample": "triage engineers",
+   "check": "page"
+  },
+  {
+   "quote": "To evaluate TixFusion’s effectiveness in reducing labeling labor costs, we conducted a study involving two groups of triage engineers tasked with labeling 1,200 tickets using two distinct methods.",
+   "page": 8,
+   "task_id": "T3",
+   "name": "Labeling labor cost",
+   "description": "Two groups of triage engineers label 1,200 tickets using two distinct methods to measure labor cost.",
+   "sample": "two groups of triage engineers",
+   "check": "page"
+  },
+  {
+   "quote": "We have integrated the proposed method, TixFusion, into the ticket handling system of Huawei for trial implementation.",
+   "page": 8,
+   "task_id": "T4",
+   "name": "Deployment of TixFusion",
+   "description": "Deployment of TixFusion in the ticket handling system of Huawei to measure improvement in processing speed.",
+   "sample": "triage engineers at Huawei",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 7, which presents the cosine similarity matrices comparing the original defect descriptions and the extracted discriminative information.",
+   "page": 9,
+   "task_id": "T5",
+   "name": "Cosine similarity comparison",
+   "description": "Comparison of cosine similarity matrices between original defect descriptions and extracted discriminative information.",
+   "sample": "a group of duplicate tickets",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "The top three rows represent the aggregation performance of unsupervised clustering using raw tickets",
+   "page": 3,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Raw data with acge",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "Unsupervised clustering using raw tickets with acge embedding model",
+   "sample": "1,479 tickets",
+   "n": 1479,
+   "n_quote": "a test set comprising 1,479 tickets collected from Huawei.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "while the bottom three rows show its performance when discriminative information is used.",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Discriminative with acge",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Discriminative information extracted by the LLM with acge embedding model",
+   "sample": "1,479 tickets",
+   "n": 1479,
+   "n_quote": "a test set comprising 1,479 tickets collected from Huawei.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The DBSCAN clustering algorithm is tested with three embedding models from a widely recognized text embedding benchmark MTEB [36]",
+   "page": 3,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Raw data with conan_v1",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "Unsupervised clustering using raw tickets with conan_v1 embedding model",
+   "sample": "1,479 tickets",
+   "n": 1479,
+   "n_quote": "a test set comprising 1,479 tickets collected from Huawei.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The DBSCAN clustering algorithm is tested with three embedding models from a widely recognized text embedding benchmark MTEB [36]",
+   "page": 3,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Discriminative with conan_v1",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Discriminative information extracted by the LLM with conan_v1 embedding model",
+   "sample": "1,479 tickets",
+   "n": 1479,
+   "n_quote": "a test set comprising 1,479 tickets collected from Huawei.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The DBSCAN clustering algorithm is tested with three embedding models from a widely recognized text embedding benchmark MTEB [36]",
+   "page": 3,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Raw data with xiaobu_v2",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "Unsupervised clustering using raw tickets with xiaobu_v2 embedding model",
+   "sample": "1,479 tickets",
+   "n": 1479,
+   "n_quote": "a test set comprising 1,479 tickets collected from Huawei.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The DBSCAN clustering algorithm is tested with three embedding models from a widely recognized text embedding benchmark MTEB [36]",
+   "page": 3,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Discriminative with xiaobu_v2",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Discriminative information extracted by the LLM with xiaobu_v2 embedding model",
+   "sample": "1,479 tickets",
+   "n": 1479,
+   "n_quote": "a test set comprising 1,479 tickets collected from Huawei.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "We use a pre-trained Sentence-BERT model acge [22] to vectorize tickets and subsequently apply DBSCAN clustering to aggregate duplicate tickets.",
+   "page": 6,
+   "arm_id": "C4",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "DBSCAN",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "DBSCAN clustering algorithm on raw tickets",
+   "sample": "1,479 tickets",
+   "n": 1479,
+   "n_quote": "a test set comprising 1,479 tickets collected from Huawei.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "LiDAR [8]: LiDAR is a deep learning-based approach to identify linked incidents in cloud systems.",
+   "page": 6,
+   "arm_id": "C5",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "LiDAR",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "LiDAR deep learning-based ticket aggregation",
+   "sample": "1,479 tickets",
+   "n": 1479,
+   "n_quote": "a test set comprising 1,479 tickets collected from Huawei.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "iPACK [32]: iPACK is an incident-aware method used to aggregate duplicate customer support tickets in cloud systems.",
+   "page": 6,
+   "arm_id": "C6",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "iPACK",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "iPACK incident-aware ticket aggregation method",
+   "sample": "1,479 tickets",
+   "n": 1479,
+   "n_quote": "a test set comprising 1,479 tickets collected from Huawei.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "COLA [27]: COLA combines correlation mining and LLM reasoning to aggregate alerts in cloud systems.",
+   "page": 6,
+   "arm_id": "C7",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "COLA",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "COLA alert aggregation using LLM reasoning",
+   "sample": "1,479 tickets",
+   "n": 1479,
+   "n_quote": "a test set comprising 1,479 tickets collected from Huawei.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "This paper presents TixFusion, an LLM-augmented ticket aggregation framework. To address Challenge 1, we propose an in-context learning-based method to extract discriminative information from tickets.",
+   "page": 2,
+   "arm_id": "T4",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "TixFusion",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "TixFusion framework for ticket aggregation",
+   "sample": "1,479 tickets",
+   "n": 1479,
+   "n_quote": "a test set comprising 1,479 tickets collected from Huawei.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "TixFusion addresses these challenges by employing an LLM to extract discriminative information from tickets before applying unsupervised aggregation, resulting in a marked performance improvement.",
+   "page": 6,
+   "arm_id": "C8",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "TixFusion Reference",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "TixFusion framework for ticket aggregation",
+   "sample": "1,479 tickets",
+   "n": 1479,
+   "n_quote": "a test set comprising 1,479 tickets collected from Huawei.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Experiments are conducted under two configurations: one without the extraction module, using raw ticket descriptions directly (denoted as w/o EM)",
+   "page": 7,
+   "arm_id": "T5",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "TixFusion w/o EM",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "TixFusion without the extraction module",
+   "sample": "1,479 tickets",
+   "n": 1479,
+   "n_quote": "a test set comprising 1,479 tickets collected from Huawei.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "and another with the extraction module but without the ICL-based enhancement (denoted as w/o ICL-e).",
+   "page": 7,
+   "arm_id": "T6",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "TixFusion w/o ICL-e",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "TixFusion without ICL-based enhancement",
+   "sample": "1,479 tickets",
+   "n": 1479,
+   "n_quote": "a test set comprising 1,479 tickets collected from Huawei.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "This method is compared against a single-round DBSCAN approach using a smaller, fixed epsilon value (denoted as w/o 2R-DBSCAN).",
+   "page": 7,
+   "arm_id": "T7",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "TixFusion w/o 2R-DBSCAN",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "TixFusion using single-round DBSCAN",
+   "sample": "1,479 tickets",
+   "n": 1479,
+   "n_quote": "a test set comprising 1,479 tickets collected from Huawei.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "When evaluating aggregation results without utilizing image data (denoted as w/o Image), we observe only minimal improvements",
+   "page": 7,
+   "arm_id": "T8",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "TixFusion w/o Image",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "TixFusion without image data utilization",
+   "sample": "1,479 tickets",
+   "n": 1479,
+   "n_quote": "a test set comprising 1,479 tickets collected from Huawei.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "We compare acge against two other embedding models from the same benchmark.",
+   "page": 8,
+   "arm_id": "T9",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "ICL-xiaobu_v2",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "TixFusion with xiaobu_v2 embedding for ICL",
+   "sample": "1,479 tickets",
+   "n": 1479,
+   "n_quote": "a test set comprising 1,479 tickets collected from Huawei.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "We compare acge against two other embedding models from the same benchmark.",
+   "page": 8,
+   "arm_id": "T10",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "ICL-conan_v1",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "TixFusion with conan_v1 embedding for ICL",
+   "sample": "1,479 tickets",
+   "n": 1479,
+   "n_quote": "a test set comprising 1,479 tickets collected from Huawei.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "We compare acge against two other embedding models from the same benchmark.",
+   "page": 8,
+   "arm_id": "T11",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Clustering-xiaobu_v2",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "TixFusion with xiaobu_v2 embedding for clustering",
+   "sample": "1,479 tickets",
+   "n": 1479,
+   "n_quote": "a test set comprising 1,479 tickets collected from Huawei.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "We compare acge against two other embedding models from the same benchmark.",
+   "page": 8,
+   "arm_id": "T12",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Clustering-conan_v1",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "TixFusion with conan_v1 embedding for clustering",
+   "sample": "1,479 tickets",
+   "n": 1479,
+   "n_quote": "a test set comprising 1,479 tickets collected from Huawei.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Its performance is compared against two similarly sized state-of-the-art models: Qwen-2.5-7B [44] and InternLM-2.5-7B [2].",
+   "page": 8,
+   "arm_id": "T13",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "LLM-Qwen-2.5-7B",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "TixFusion using Qwen-2.5-7B LLM",
+   "sample": "1,479 tickets",
+   "n": 1479,
+   "n_quote": "a test set comprising 1,479 tickets collected from Huawei.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Its performance is compared against two similarly sized state-of-the-art models: Qwen-2.5-7B [44] and InternLM-2.5-7B [2].",
+   "page": 8,
+   "arm_id": "T14",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "LLM-InternLM-2.5-7B",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "TixFusion using InternLM-2.5-7B LLM",
+   "sample": "1,479 tickets",
+   "n": 1479,
+   "n_quote": "a test set comprising 1,479 tickets collected from Huawei.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "To validate the role of image data in enhancing explainability, we generate three types of explanations for each group of aggregated tickets: (1) using both text and image data, (2) using only text data, and (3) rule-based explanations.",
+   "page": 7,
+   "arm_id": "C9",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Rule-based explanations",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "Rule-based explanations for ticket groups",
+   "sample": "triage engineers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "To validate the role of image data in enhancing explainability, we generate three types of explanations for each group of aggregated tickets: (1) using both text and image data, (2) using only text data, and (3) rule-based explanations.",
+   "page": 7,
+   "arm_id": "C10",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Text explanation",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Explanations generated using only text data",
+   "sample": "triage engineers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "To validate the role of image data in enhancing explainability, we generate three types of explanations for each group of aggregated tickets: (1) using both text and image data, (2) using only text data, and (3) rule-based explanations.",
+   "page": 7,
+   "arm_id": "T15",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Text and image explanation",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Explanations generated using both text and image data",
+   "sample": "triage engineers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Labeling of connections: This method, corresponding to existing ticket aggregation approaches, involves two steps",
+   "page": 8,
+   "arm_id": "C11",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Labeling connections",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Manual labeling of connections between tickets",
+   "sample": "two groups of triage engineers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Labeling of discriminative information: This method aligns with the labeling required by TixFusion and also comprises two steps",
+   "page": 8,
+   "arm_id": "T16",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Labeling discriminative information",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Manual labeling of discriminative information",
+   "sample": "two groups of triage engineers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "On average, an experienced triage engineer can process only about 40 tickets per day.",
+   "page": 2,
+   "arm_id": "C12",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Manual processing",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Manual ticket processing without TixFusion",
+   "sample": "triage engineers at Huawei",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "We have integrated the proposed method, TixFusion, into the ticket handling system of Huawei for trial implementation.",
+   "page": 8,
+   "arm_id": "T17",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "TixFusion deployment",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Ticket processing with deployed TixFusion system",
+   "sample": "triage engineers at Huawei",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The relatively low cosine similarities among the original descriptions indicate challenges in grouping the tickets directly based on raw input",
+   "page": 9,
+   "arm_id": "C13",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Original defect descriptions",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "Original defect descriptions",
+   "sample": "a group of duplicate tickets",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "not_found"
+  },
+  {
+   "quote": "the higher cosine similarities among the extracted discriminative information highlight the effectiveness of the extraction step in enhancing aggregation accuracy.",
+   "page": 9,
+   "arm_id": "T18",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Extracted discriminative information",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Discriminative information extracted by LLM",
+   "sample": "a group of duplicate tickets",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "calculates Precision, Recall, and 𝐹1-score by measuring the similarity between the aggregation result and the ground truth.",
+   "page": 6,
+   "outcome_id": "out_precision",
+   "measure": "Precision",
+   "unit": "index",
+   "direction": "up",
+   "how_measured": "calculated by comparing the aggregation results with the ground truth",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "calculates Precision, Recall, and 𝐹1-score by measuring the similarity between the aggregation result and the ground truth.",
+   "page": 6,
+   "outcome_id": "out_recall",
+   "measure": "Recall",
+   "unit": "index",
+   "direction": "up",
+   "how_measured": "calculated by comparing the aggregation results with the ground truth",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "calculates Precision, Recall, and 𝐹1-score by measuring the similarity between the aggregation result and the ground truth.",
+   "page": 6,
+   "outcome_id": "out_f1",
+   "measure": "F1-score",
+   "unit": "index",
+   "direction": "up",
+   "how_measured": "calculated by comparing the aggregation results with the ground truth",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Triage engineers rank the explanations on a scale from 1 to 3, where a ranking of 1 denotes the most effective and readable explanation",
+   "page": 7,
+   "outcome_id": "out_rank",
+   "measure": "Effectiveness and readability rank",
+   "unit": "scale 1-3",
+   "direction": "down",
+   "how_measured": "ranked by triage engineers",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The total time consumption (measured in person-days) is recorded for both methods",
+   "page": 8,
+   "outcome_id": "out_time",
+   "measure": "Time consumption",
+   "unit": "person-days",
+   "direction": "down",
+   "how_measured": "recorded for both methods",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "improving the processing speed of triage engineers by 3.78 times.",
+   "page": 8,
+   "outcome_id": "out_efficiency",
+   "measure": "Processing efficiency",
+   "unit": "times",
+   "direction": "up",
+   "how_measured": "measured during trial implementation",
+   "finding_type": "productivity_time",
+   "measure_kind": "throughput",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure 7, which presents the cosine similarity matrices comparing the original defect descriptions and the extracted discriminative information.",
+   "page": 9,
+   "outcome_id": "out_similarity",
+   "measure": "Cosine similarity",
+   "unit": "index",
+   "direction": "up",
+   "how_measured": "calculated between tickets",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "while the bottom three rows show its performance when discriminative information is used.",
+   "page": 3,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_precision",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, Discriminative with acge versus Raw data with acge on Precision.",
+   "check": "page"
+  },
+  {
+   "quote": "while the bottom three rows show its performance when discriminative information is used.",
+   "page": 3,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_recall",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, Discriminative with acge versus Raw data with acge on Recall.",
+   "check": "page"
+  },
+  {
+   "quote": "while the bottom three rows show its performance when discriminative information is used.",
+   "page": 3,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_f1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, Discriminative with acge versus Raw data with acge on F1-score.",
+   "check": "page"
+  },
+  {
+   "quote": "The DBSCAN clustering algorithm is tested with three embedding models from a widely recognized text embedding benchmark MTEB [36]",
+   "page": 3,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "out_precision",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, Discriminative with conan_v1 versus Raw data with conan_v1 on Precision.",
+   "check": "page"
+  },
+  {
+   "quote": "The DBSCAN clustering algorithm is tested with three embedding models from a widely recognized text embedding benchmark MTEB [36]",
+   "page": 3,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "out_recall",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, Discriminative with conan_v1 versus Raw data with conan_v1 on Recall.",
+   "check": "page"
+  },
+  {
+   "quote": "The DBSCAN clustering algorithm is tested with three embedding models from a widely recognized text embedding benchmark MTEB [36]",
+   "page": 3,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "out_f1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, Discriminative with conan_v1 versus Raw data with conan_v1 on F1-score.",
+   "check": "page"
+  },
+  {
+   "quote": "The DBSCAN clustering algorithm is tested with three embedding models from a widely recognized text embedding benchmark MTEB [36]",
+   "page": 3,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_precision",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, Discriminative with xiaobu_v2 versus Raw data with xiaobu_v2 on Precision.",
+   "check": "page"
+  },
+  {
+   "quote": "The DBSCAN clustering algorithm is tested with three embedding models from a widely recognized text embedding benchmark MTEB [36]",
+   "page": 3,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_recall",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, Discriminative with xiaobu_v2 versus Raw data with xiaobu_v2 on Recall.",
+   "check": "page"
+  },
+  {
+   "quote": "The DBSCAN clustering algorithm is tested with three embedding models from a widely recognized text embedding benchmark MTEB [36]",
+   "page": 3,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_f1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, Discriminative with xiaobu_v2 versus Raw data with xiaobu_v2 on F1-score.",
+   "check": "page"
+  },
+  {
+   "quote": "This paper presents TixFusion, an LLM-augmented ticket aggregation framework. To address Challenge 1, we propose an in-context learning-based method to extract discriminative information from tickets.",
+   "page": 2,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "out_precision",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, TixFusion versus DBSCAN on Precision.",
+   "check": "page"
+  },
+  {
+   "quote": "This paper presents TixFusion, an LLM-augmented ticket aggregation framework. To address Challenge 1, we propose an in-context learning-based method to extract discriminative information from tickets.",
+   "page": 2,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "out_recall",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, TixFusion versus DBSCAN on Recall.",
+   "check": "page"
+  },
+  {
+   "quote": "This paper presents TixFusion, an LLM-augmented ticket aggregation framework. To address Challenge 1, we propose an in-context learning-based method to extract discriminative information from tickets.",
+   "page": 2,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "out_f1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, TixFusion versus DBSCAN on F1-score.",
+   "check": "page"
+  },
+  {
+   "quote": "This paper presents TixFusion, an LLM-augmented ticket aggregation framework. To address Challenge 1, we propose an in-context learning-based method to extract discriminative information from tickets.",
+   "page": 2,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_precision",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, TixFusion versus LiDAR on Precision.",
+   "check": "page"
+  },
+  {
+   "quote": "This paper presents TixFusion, an LLM-augmented ticket aggregation framework. To address Challenge 1, we propose an in-context learning-based method to extract discriminative information from tickets.",
+   "page": 2,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_recall",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, TixFusion versus LiDAR on Recall.",
+   "check": "page"
+  },
+  {
+   "quote": "This paper presents TixFusion, an LLM-augmented ticket aggregation framework. To address Challenge 1, we propose an in-context learning-based method to extract discriminative information from tickets.",
+   "page": 2,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_f1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, TixFusion versus LiDAR on F1-score.",
+   "check": "page"
+  },
+  {
+   "quote": "This paper presents TixFusion, an LLM-augmented ticket aggregation framework. To address Challenge 1, we propose an in-context learning-based method to extract discriminative information from tickets.",
+   "page": 2,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_precision",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, TixFusion versus iPACK on Precision.",
+   "check": "page"
+  },
+  {
+   "quote": "This paper presents TixFusion, an LLM-augmented ticket aggregation framework. To address Challenge 1, we propose an in-context learning-based method to extract discriminative information from tickets.",
+   "page": 2,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_recall",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, TixFusion versus iPACK on Recall.",
+   "check": "page"
+  },
+  {
+   "quote": "This paper presents TixFusion, an LLM-augmented ticket aggregation framework. To address Challenge 1, we propose an in-context learning-based method to extract discriminative information from tickets.",
+   "page": 2,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C6",
+   "outcome_id": "out_f1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, TixFusion versus iPACK on F1-score.",
+   "check": "page"
+  },
+  {
+   "quote": "This paper presents TixFusion, an LLM-augmented ticket aggregation framework. To address Challenge 1, we propose an in-context learning-based method to extract discriminative information from tickets.",
+   "page": 2,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C7",
+   "outcome_id": "out_precision",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, TixFusion versus COLA on Precision.",
+   "check": "page"
+  },
+  {
+   "quote": "This paper presents TixFusion, an LLM-augmented ticket aggregation framework. To address Challenge 1, we propose an in-context learning-based method to extract discriminative information from tickets.",
+   "page": 2,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C7",
+   "outcome_id": "out_recall",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, TixFusion versus COLA on Recall.",
+   "check": "page"
+  },
+  {
+   "quote": "This paper presents TixFusion, an LLM-augmented ticket aggregation framework. To address Challenge 1, we propose an in-context learning-based method to extract discriminative information from tickets.",
+   "page": 2,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C7",
+   "outcome_id": "out_f1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, TixFusion versus COLA on F1-score.",
+   "check": "page"
+  },
+  {
+   "quote": "Experiments are conducted under two configurations: one without the extraction module, using raw ticket descriptions directly (denoted as w/o EM)",
+   "page": 7,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_precision",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, TixFusion w/o EM versus TixFusion Reference on Precision.",
+   "check": "page"
+  },
+  {
+   "quote": "Experiments are conducted under two configurations: one without the extraction module, using raw ticket descriptions directly (denoted as w/o EM)",
+   "page": 7,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_recall",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, TixFusion w/o EM versus TixFusion Reference on Recall.",
+   "check": "page"
+  },
+  {
+   "quote": "Experiments are conducted under two configurations: one without the extraction module, using raw ticket descriptions directly (denoted as w/o EM)",
+   "page": 7,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_f1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, TixFusion w/o EM versus TixFusion Reference on F1-score.",
+   "check": "page"
+  },
+  {
+   "quote": "and another with the extraction module but without the ICL-based enhancement (denoted as w/o ICL-e).",
+   "page": 7,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T6",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_precision",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, TixFusion w/o ICL-e versus TixFusion Reference on Precision.",
+   "check": "page"
+  },
+  {
+   "quote": "and another with the extraction module but without the ICL-based enhancement (denoted as w/o ICL-e).",
+   "page": 7,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T6",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_recall",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, TixFusion w/o ICL-e versus TixFusion Reference on Recall.",
+   "check": "page"
+  },
+  {
+   "quote": "and another with the extraction module but without the ICL-based enhancement (denoted as w/o ICL-e).",
+   "page": 7,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T6",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_f1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, TixFusion w/o ICL-e versus TixFusion Reference on F1-score.",
+   "check": "page"
+  },
+  {
+   "quote": "This method is compared against a single-round DBSCAN approach using a smaller, fixed epsilon value (denoted as w/o 2R-DBSCAN).",
+   "page": 7,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T7",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_precision",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, TixFusion w/o 2R-DBSCAN versus TixFusion Reference on Precision.",
+   "check": "page"
+  },
+  {
+   "quote": "This method is compared against a single-round DBSCAN approach using a smaller, fixed epsilon value (denoted as w/o 2R-DBSCAN).",
+   "page": 7,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T7",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_recall",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, TixFusion w/o 2R-DBSCAN versus TixFusion Reference on Recall.",
+   "check": "page"
+  },
+  {
+   "quote": "This method is compared against a single-round DBSCAN approach using a smaller, fixed epsilon value (denoted as w/o 2R-DBSCAN).",
+   "page": 7,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T7",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_f1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, TixFusion w/o 2R-DBSCAN versus TixFusion Reference on F1-score.",
+   "check": "page"
+  },
+  {
+   "quote": "When evaluating aggregation results without utilizing image data (denoted as w/o Image), we observe only minimal improvements",
+   "page": 7,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_precision",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, TixFusion w/o Image versus TixFusion Reference on Precision.",
+   "check": "page"
+  },
+  {
+   "quote": "When evaluating aggregation results without utilizing image data (denoted as w/o Image), we observe only minimal improvements",
+   "page": 7,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_recall",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, TixFusion w/o Image versus TixFusion Reference on Recall.",
+   "check": "page"
+  },
+  {
+   "quote": "When evaluating aggregation results without utilizing image data (denoted as w/o Image), we observe only minimal improvements",
+   "page": 7,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T8",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_f1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, TixFusion w/o Image versus TixFusion Reference on F1-score.",
+   "check": "page"
+  },
+  {
+   "quote": "We compare acge against two other embedding models from the same benchmark.",
+   "page": 8,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T9",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_precision",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, ICL-xiaobu_v2 versus TixFusion Reference on Precision.",
+   "check": "page"
+  },
+  {
+   "quote": "We compare acge against two other embedding models from the same benchmark.",
+   "page": 8,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T9",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_recall",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, ICL-xiaobu_v2 versus TixFusion Reference on Recall.",
+   "check": "page"
+  },
+  {
+   "quote": "We compare acge against two other embedding models from the same benchmark.",
+   "page": 8,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T9",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_f1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, ICL-xiaobu_v2 versus TixFusion Reference on F1-score.",
+   "check": "page"
+  },
+  {
+   "quote": "We compare acge against two other embedding models from the same benchmark.",
+   "page": 8,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T10",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_precision",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, ICL-conan_v1 versus TixFusion Reference on Precision.",
+   "check": "page"
+  },
+  {
+   "quote": "We compare acge against two other embedding models from the same benchmark.",
+   "page": 8,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T10",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_recall",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, ICL-conan_v1 versus TixFusion Reference on Recall.",
+   "check": "page"
+  },
+  {
+   "quote": "We compare acge against two other embedding models from the same benchmark.",
+   "page": 8,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T10",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_f1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, ICL-conan_v1 versus TixFusion Reference on F1-score.",
+   "check": "page"
+  },
+  {
+   "quote": "We compare acge against two other embedding models from the same benchmark.",
+   "page": 8,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T11",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_precision",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, Clustering-xiaobu_v2 versus TixFusion Reference on Precision.",
+   "check": "page"
+  },
+  {
+   "quote": "We compare acge against two other embedding models from the same benchmark.",
+   "page": 8,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T11",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_recall",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, Clustering-xiaobu_v2 versus TixFusion Reference on Recall.",
+   "check": "page"
+  },
+  {
+   "quote": "We compare acge against two other embedding models from the same benchmark.",
+   "page": 8,
+   "estimand_id": "E42",
+   "task_id": "T1",
+   "arm_id": "T11",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_f1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, Clustering-xiaobu_v2 versus TixFusion Reference on F1-score.",
+   "check": "page"
+  },
+  {
+   "quote": "We compare acge against two other embedding models from the same benchmark.",
+   "page": 8,
+   "estimand_id": "E43",
+   "task_id": "T1",
+   "arm_id": "T12",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_precision",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, Clustering-conan_v1 versus TixFusion Reference on Precision.",
+   "check": "page"
+  },
+  {
+   "quote": "We compare acge against two other embedding models from the same benchmark.",
+   "page": 8,
+   "estimand_id": "E44",
+   "task_id": "T1",
+   "arm_id": "T12",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_recall",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, Clustering-conan_v1 versus TixFusion Reference on Recall.",
+   "check": "page"
+  },
+  {
+   "quote": "We compare acge against two other embedding models from the same benchmark.",
+   "page": 8,
+   "estimand_id": "E45",
+   "task_id": "T1",
+   "arm_id": "T12",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_f1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, Clustering-conan_v1 versus TixFusion Reference on F1-score.",
+   "check": "page"
+  },
+  {
+   "quote": "Its performance is compared against two similarly sized state-of-the-art models: Qwen-2.5-7B [44] and InternLM-2.5-7B [2].",
+   "page": 8,
+   "estimand_id": "E46",
+   "task_id": "T1",
+   "arm_id": "T13",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_precision",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, LLM-Qwen-2.5-7B versus TixFusion Reference on Precision.",
+   "check": "page"
+  },
+  {
+   "quote": "Its performance is compared against two similarly sized state-of-the-art models: Qwen-2.5-7B [44] and InternLM-2.5-7B [2].",
+   "page": 8,
+   "estimand_id": "E47",
+   "task_id": "T1",
+   "arm_id": "T13",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_recall",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, LLM-Qwen-2.5-7B versus TixFusion Reference on Recall.",
+   "check": "page"
+  },
+  {
+   "quote": "Its performance is compared against two similarly sized state-of-the-art models: Qwen-2.5-7B [44] and InternLM-2.5-7B [2].",
+   "page": 8,
+   "estimand_id": "E48",
+   "task_id": "T1",
+   "arm_id": "T13",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_f1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, LLM-Qwen-2.5-7B versus TixFusion Reference on F1-score.",
+   "check": "page"
+  },
+  {
+   "quote": "Its performance is compared against two similarly sized state-of-the-art models: Qwen-2.5-7B [44] and InternLM-2.5-7B [2].",
+   "page": 8,
+   "estimand_id": "E49",
+   "task_id": "T1",
+   "arm_id": "T14",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_precision",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, LLM-InternLM-2.5-7B versus TixFusion Reference on Precision.",
+   "check": "page"
+  },
+  {
+   "quote": "Its performance is compared against two similarly sized state-of-the-art models: Qwen-2.5-7B [44] and InternLM-2.5-7B [2].",
+   "page": 8,
+   "estimand_id": "E50",
+   "task_id": "T1",
+   "arm_id": "T14",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_recall",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, LLM-InternLM-2.5-7B versus TixFusion Reference on Recall.",
+   "check": "page"
+  },
+  {
+   "quote": "Its performance is compared against two similarly sized state-of-the-art models: Qwen-2.5-7B [44] and InternLM-2.5-7B [2].",
+   "page": 8,
+   "estimand_id": "E51",
+   "task_id": "T1",
+   "arm_id": "T14",
+   "vs_arm_id": "C8",
+   "outcome_id": "out_f1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Aggregation of 1,479 tickets, LLM-InternLM-2.5-7B versus TixFusion Reference on F1-score.",
+   "check": "page"
+  },
+  {
+   "quote": "To validate the role of image data in enhancing explainability, we generate three types of explanations for each group of aggregated tickets: (1) using both text and image data, (2) using only text data, and (3) rule-based explanations.",
+   "page": 7,
+   "estimand_id": "E52",
+   "task_id": "T2",
+   "arm_id": "C10",
+   "vs_arm_id": "C9",
+   "outcome_id": "out_rank",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Explainability ranking, Text explanation versus Rule-based explanations on Effectiveness and readability rank.",
+   "check": "page"
+  },
+  {
+   "quote": "To validate the role of image data in enhancing explainability, we generate three types of explanations for each group of aggregated tickets: (1) using both text and image data, (2) using only text data, and (3) rule-based explanations.",
+   "page": 7,
+   "estimand_id": "E53",
+   "task_id": "T2",
+   "arm_id": "T15",
+   "vs_arm_id": "C9",
+   "outcome_id": "out_rank",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Explainability ranking, Text and image explanation versus Rule-based explanations on Effectiveness and readability rank.",
+   "check": "page"
+  },
+  {
+   "quote": "To validate the role of image data in enhancing explainability, we generate three types of explanations for each group of aggregated tickets: (1) using both text and image data, (2) using only text data, and (3) rule-based explanations.",
+   "page": 7,
+   "estimand_id": "E54",
+   "task_id": "T2",
+   "arm_id": "T15",
+   "vs_arm_id": "C10",
+   "outcome_id": "out_rank",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Explainability ranking, Text and image explanation versus Text explanation on Effectiveness and readability rank.",
+   "check": "page"
+  },
+  {
+   "quote": "Labeling of discriminative information: This method aligns with the labeling required by TixFusion and also comprises two steps",
+   "page": 8,
+   "estimand_id": "E55",
+   "task_id": "T3",
+   "arm_id": "T16",
+   "vs_arm_id": "C11",
+   "outcome_id": "out_time",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "manual task variant",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Labeling labor cost, Labeling discriminative information versus Labeling connections on Time consumption.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We have integrated the proposed method, TixFusion, into the ticket handling system of Huawei for trial implementation.",
+   "page": 8,
+   "estimand_id": "E56",
+   "task_id": "T4",
+   "arm_id": "T17",
+   "vs_arm_id": "C12",
+   "outcome_id": "out_efficiency",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Deployment of TixFusion, TixFusion deployment versus Manual processing on Processing efficiency.",
+   "check": "page"
+  },
+  {
+   "quote": "the higher cosine similarities among the extracted discriminative information highlight the effectiveness of the extraction step in enhancing aggregation accuracy.",
+   "page": 9,
+   "estimand_id": "E57",
+   "task_id": "T5",
+   "arm_id": "T18",
+   "vs_arm_id": "C13",
+   "outcome_id": "out_similarity",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Cosine similarity comparison, Extracted discriminative information versus Original defect descriptions on Cosine similarity.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [],
+ "horizons": []
+}

@@ -1,0 +1,5477 @@
+{
+ "record_id": "ndb64ba7fe68",
+ "title": "AI IDEs or Autonomous Agents? Measuring the Impact of Coding Agents on Software Development",
+ "at": "2026-12-03 16:22",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 108654,
+  "output_tokens": 4698,
+  "thinking_tokens": 12130
+ },
+ "cost": 0.419244,
+ "tasks": [
+  {
+   "quote": "In this paper, we use the AIDev dataset [28] to examine how agentic coding tools affect software development velocity and quality at the repository level",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Open-source software development",
+   "description": "Longitudinal development activity and software quality of open-source GitHub repositories adopting autonomous coding agents.",
+   "sample": "GitHub repositories with >= 10 stars",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "later adopters serve as controls for earlier adopters prior to adoption; never-adopters provide additional counterfactuals.",
+   "page": 3,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control repositories (matched)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "GitHub repositories without agentic tool adoption, matched on propensity scores, or treated repositories prior to their adoption month.",
+   "sample": "GitHub repositories with >= 10 stars",
+   "n": 679,
+   "n_quote": "After filtering, our heterogeneous samples contain 401 AF repositories matched to 606 controls and 117 IF repositories matched to 73 controls.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "We estimate the causal effects of adopting LLM-based coding agents on project-level development velocity and software quality",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Agentic coding tool adoption",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Adoption of LLM-based autonomous coding agents at the repository level.",
+   "sample": "GitHub repositories with >= 10 stars",
+   "n": 518,
+   "n_quote": "After filtering, our heterogeneous samples contain 401 AF repositories matched to 606 controls and 117 IF repositories matched to 73 controls.",
+   "n_page": 3,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "We measure development velocity via monthly commit counts and lines added",
+   "page": 3,
+   "outcome_id": "O1",
+   "measure": "Commits",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "monthly commit counts ... from GHArchive",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We measure development velocity via monthly commit counts and lines added;",
+   "page": 3,
+   "outcome_id": "O2",
+   "measure": "Lines Added",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "lines added ... from SonarQube",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "software quality via static-analysis warnings, duplicated-line density, and cognitive complexity using SonarQube[11].",
+   "page": 3,
+   "outcome_id": "O3",
+   "measure": "Duplicate Line Density",
+   "unit": "density",
+   "direction": "down",
+   "how_measured": "duplicated-line density ... using SonarQube",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Comment density diverges across groups: IF repositories show substantial and sustained increases",
+   "page": 4,
+   "outcome_id": "O4",
+   "measure": "Comment Line Density",
+   "unit": "density",
+   "direction": "neutral",
+   "how_measured": "comment line density",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "code_commenting",
+   "measure_kind_proposed": "comment_density",
+   "check": "page"
+  },
+  {
+   "quote": "software quality via static-analysis warnings, duplicated-line density, and cognitive complexity using SonarQube",
+   "page": 3,
+   "outcome_id": "O5",
+   "measure": "Static Analysis Warnings",
+   "unit": "count",
+   "direction": "down",
+   "how_measured": "static-analysis warnings ... using SonarQube",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "cognitive complexity using SonarQube[11].",
+   "page": 3,
+   "outcome_id": "O6",
+   "measure": "Code Complexity",
+   "unit": "score",
+   "direction": "down",
+   "how_measured": "cognitive complexity using SonarQube",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "complexity_score",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "AF",
+   "horizon": "average post-adoption",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for AF, at average post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "AF",
+   "horizon": "month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for AF, at month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "AF",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for AF, at month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "AF",
+   "horizon": "month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for AF, at month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "AF",
+   "horizon": "month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for AF, at month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "AF",
+   "horizon": "month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for AF, at month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "AF",
+   "horizon": "month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for AF, at month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "AF",
+   "horizon": "month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for AF, at month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "IF",
+   "horizon": "average post-adoption",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for IF, at average post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "IF",
+   "horizon": "month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for IF, at month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "IF",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for IF, at month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "IF",
+   "horizon": "month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for IF, at month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "IF",
+   "horizon": "month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for IF, at month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "IF",
+   "horizon": "month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for IF, at month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "IF",
+   "horizon": "month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for IF, at month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "IF",
+   "horizon": "month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Commits, for IF, at month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "AF",
+   "horizon": "average post-adoption",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for AF, at average post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "AF",
+   "horizon": "month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for AF, at month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "AF",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for AF, at month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "AF",
+   "horizon": "month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for AF, at month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "AF",
+   "horizon": "month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for AF, at month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "AF",
+   "horizon": "month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for AF, at month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "AF",
+   "horizon": "month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for AF, at month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "AF",
+   "horizon": "month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for AF, at month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "IF",
+   "horizon": "average post-adoption",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for IF, at average post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "IF",
+   "horizon": "month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for IF, at month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "IF",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for IF, at month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "IF",
+   "horizon": "month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for IF, at month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "IF",
+   "horizon": "month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for IF, at month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "IF",
+   "horizon": "month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for IF, at month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "IF",
+   "horizon": "month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for IF, at month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "IF",
+   "horizon": "month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Lines Added, for IF, at month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "AF",
+   "horizon": "average post-adoption",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for AF, at average post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "AF",
+   "horizon": "month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for AF, at month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "AF",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for AF, at month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "AF",
+   "horizon": "month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for AF, at month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "AF",
+   "horizon": "month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for AF, at month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "AF",
+   "horizon": "month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for AF, at month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "AF",
+   "horizon": "month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for AF, at month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "AF",
+   "horizon": "month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for AF, at month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "IF",
+   "horizon": "average post-adoption",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for IF, at average post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E42",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "IF",
+   "horizon": "month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for IF, at month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E43",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "IF",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for IF, at month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E44",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "IF",
+   "horizon": "month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for IF, at month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E45",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "IF",
+   "horizon": "month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for IF, at month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E46",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "IF",
+   "horizon": "month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for IF, at month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E47",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "IF",
+   "horizon": "month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for IF, at month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E48",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "IF",
+   "horizon": "month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Duplicate Line Density, for IF, at month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E49",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "AF",
+   "horizon": "average post-adoption",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for AF, at average post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E50",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "AF",
+   "horizon": "month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for AF, at month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E51",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "AF",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for AF, at month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E52",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "AF",
+   "horizon": "month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for AF, at month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E53",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "AF",
+   "horizon": "month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for AF, at month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E54",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "AF",
+   "horizon": "month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for AF, at month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E55",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "AF",
+   "horizon": "month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for AF, at month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E56",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "AF",
+   "horizon": "month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for AF, at month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E57",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "IF",
+   "horizon": "average post-adoption",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for IF, at average post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E58",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "IF",
+   "horizon": "month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for IF, at month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E59",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "IF",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for IF, at month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E60",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "IF",
+   "horizon": "month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for IF, at month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E61",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "IF",
+   "horizon": "month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for IF, at month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E62",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "IF",
+   "horizon": "month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for IF, at month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E63",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "IF",
+   "horizon": "month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for IF, at month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E64",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "IF",
+   "horizon": "month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Comment Line Density, for IF, at month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E65",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "AF",
+   "horizon": "average post-adoption",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for AF, at average post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E66",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "AF",
+   "horizon": "month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for AF, at month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E67",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "AF",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for AF, at month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E68",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "AF",
+   "horizon": "month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for AF, at month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E69",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "AF",
+   "horizon": "month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for AF, at month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E70",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "AF",
+   "horizon": "month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for AF, at month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E71",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "AF",
+   "horizon": "month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for AF, at month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E72",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "AF",
+   "horizon": "month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for AF, at month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E73",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "IF",
+   "horizon": "average post-adoption",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for IF, at average post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E74",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "IF",
+   "horizon": "month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for IF, at month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E75",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "IF",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for IF, at month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E76",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "IF",
+   "horizon": "month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for IF, at month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E77",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "IF",
+   "horizon": "month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for IF, at month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E78",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "IF",
+   "horizon": "month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for IF, at month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E79",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "IF",
+   "horizon": "month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for IF, at month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E80",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "IF",
+   "horizon": "month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Static Analysis Warnings, for IF, at month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E81",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "AF",
+   "horizon": "average post-adoption",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for AF, at average post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E82",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "AF",
+   "horizon": "month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for AF, at month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E83",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "AF",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for AF, at month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E84",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "AF",
+   "horizon": "month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for AF, at month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E85",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "AF",
+   "horizon": "month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for AF, at month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E86",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "AF",
+   "horizon": "month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for AF, at month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E87",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "AF",
+   "horizon": "month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for AF, at month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E88",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "AF",
+   "horizon": "month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for AF, at month 6",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E89",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "IF",
+   "horizon": "average post-adoption",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for IF, at average post-adoption",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E90",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "IF",
+   "horizon": "month 0",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for IF, at month 0",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E91",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "IF",
+   "horizon": "month 1",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for IF, at month 1",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E92",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "IF",
+   "horizon": "month 2",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for IF, at month 2",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E93",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "IF",
+   "horizon": "month 3",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for IF, at month 3",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E94",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "IF",
+   "horizon": "month 4",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for IF, at month 4",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E95",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "IF",
+   "horizon": "month 5",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for IF, at month 5",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates.",
+   "page": 3,
+   "estimand_id": "E96",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "IF",
+   "horizon": "month 6",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Open-source software development, Agentic coding tool adoption versus Control repositories (matched) on Code Complexity, for IF, at month 6",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "E1_beta",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "main table result",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "𝛽(AF / IF)",
+    "row": "Commits",
+    "page": 3
+   },
+   "specification": "imputation-based DiD estimator with staggered adoption and matching",
+   "n_ref": 606,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 401,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15664,
+   "effect_reported": "0.309 ***",
+   "effect_value": 0.309,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.051,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.309 ***/0.030",
+   "se_cell_as_printed": "(0.051)/(0.092)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "separated by prior AI exposure",
+   "placement_page": 3,
+   "quote": "Commits | 0.309 ***/0.030 | (0.051)/(0.092)",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E1_pct",
+   "estimand_id": "E1",
+   "role": "supporting",
+   "why_role": "percentage change derived from main estimate",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "% Change (AF / IF)",
+    "row": "Commits",
+    "page": 3
+   },
+   "specification": "percentage change derived from imputation-based DiD",
+   "n_ref": 606,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 401,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15664,
+   "effect_reported": "36.25",
+   "effect_value": 36.25,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "36.25 / 3.06",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "separated by prior AI exposure",
+   "placement_page": 3,
+   "quote": "Commits | 0.309 ***/0.030 | (0.051)/(0.092) | 36.25 / 3.06",
+   "page": 3,
+   "text_quote": "AF repos see large average gains (+36.3%commits; +76.6% lines added)",
+   "text_page": 4,
+   "check": "page",
+   "text_check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E9_beta",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "main table result",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "𝛽(AF / IF)",
+    "row": "Commits",
+    "page": 3
+   },
+   "specification": "imputation-based DiD estimator with staggered adoption and matching",
+   "n_ref": 73,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 117,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 3572,
+   "effect_reported": "0.030",
+   "effect_value": 0.03,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.092,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.309 ***/0.030",
+   "se_cell_as_printed": "(0.051)/(0.092)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "separated by prior AI exposure",
+   "placement_page": 3,
+   "quote": "Commits | 0.309 ***/0.030 | (0.051)/(0.092)",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E9_pct",
+   "estimand_id": "E9",
+   "role": "supporting",
+   "why_role": "percentage change derived from main estimate",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "% Change (AF / IF)",
+    "row": "Commits",
+    "page": 3
+   },
+   "specification": "percentage change derived from imputation-based DiD",
+   "n_ref": 73,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 117,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 3572,
+   "effect_reported": "3.06",
+   "effect_value": 3.06,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "36.25 / 3.06",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "separated by prior AI exposure",
+   "placement_page": 3,
+   "quote": "Commits | 0.309 ***/0.030 | (0.051)/(0.092) | 36.25 / 3.06",
+   "page": 3,
+   "text_quote": "whereas IF repos show minimal changes (+3.1%; −6.3%)",
+   "text_page": 4,
+   "check": "page",
+   "text_check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E17_beta",
+   "estimand_id": "E17",
+   "role": "main",
+   "why_role": "main table result",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "𝛽(AF / IF)",
+    "row": "Lines Added",
+    "page": 3
+   },
+   "specification": "imputation-based DiD estimator with staggered adoption and matching",
+   "n_ref": 606,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 401,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15664,
+   "effect_reported": "0.569 ***",
+   "effect_value": 0.569,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.103,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.569 ***/–0.066",
+   "se_cell_as_printed": "(0.103)/(0.189)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "separated by prior AI exposure",
+   "placement_page": 3,
+   "quote": "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189)",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E17_pct",
+   "estimand_id": "E17",
+   "role": "supporting",
+   "why_role": "percentage change derived from main estimate",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "% Change (AF / IF)",
+    "row": "Lines Added",
+    "page": 3
+   },
+   "specification": "percentage change derived from imputation-based DiD",
+   "n_ref": 606,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 401,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15664,
+   "effect_reported": "76.59",
+   "effect_value": 76.59,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "76.59 / –6.34",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "separated by prior AI exposure",
+   "placement_page": 3,
+   "quote": "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189) | 76.59 / –6.34",
+   "page": 3,
+   "text_quote": "+76.6% lines added",
+   "text_page": 4,
+   "check": "page",
+   "text_check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E25_beta",
+   "estimand_id": "E25",
+   "role": "main",
+   "why_role": "main table result",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "𝛽(AF / IF)",
+    "row": "Lines Added",
+    "page": 3
+   },
+   "specification": "imputation-based DiD estimator with staggered adoption and matching",
+   "n_ref": 73,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 117,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 3572,
+   "effect_reported": "–0.066",
+   "effect_value": -0.066,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.189,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.569 ***/–0.066",
+   "se_cell_as_printed": "(0.103)/(0.189)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "separated by prior AI exposure",
+   "placement_page": 3,
+   "quote": "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189)",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E25_pct",
+   "estimand_id": "E25",
+   "role": "supporting",
+   "why_role": "percentage change derived from main estimate",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "% Change (AF / IF)",
+    "row": "Lines Added",
+    "page": 3
+   },
+   "specification": "percentage change derived from imputation-based DiD",
+   "n_ref": 73,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 117,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 3572,
+   "effect_reported": "–6.34",
+   "effect_value": -6.34,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "76.59 / –6.34",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "separated by prior AI exposure",
+   "placement_page": 3,
+   "quote": "Lines Added | 0.569 ***/–0.066 | (0.103)/(0.189) | 76.59 / –6.34",
+   "page": 3,
+   "text_quote": "−6.3%",
+   "text_page": 4,
+   "check": "page",
+   "text_check": "table_cells",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E33_beta",
+   "estimand_id": "E33",
+   "role": "main",
+   "why_role": "main table result",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "𝛽(AF / IF)",
+    "row": "Duplicate Line Density",
+    "page": 3
+   },
+   "specification": "imputation-based DiD estimator with staggered adoption and matching",
+   "n_ref": 606,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 401,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15664,
+   "effect_reported": "0.076",
+   "effect_value": 0.076,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.044,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.076/–0.009",
+   "se_cell_as_printed": "(0.044)/(0.056)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "separated by prior AI exposure",
+   "placement_page": 3,
+   "quote": "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056)",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E33_pct",
+   "estimand_id": "E33",
+   "role": "supporting",
+   "why_role": "percentage change derived from main estimate",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "% Change (AF / IF)",
+    "row": "Duplicate Line Density",
+    "page": 3
+   },
+   "specification": "percentage change derived from imputation-based DiD",
+   "n_ref": 606,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 401,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15664,
+   "effect_reported": "7.92",
+   "effect_value": 7.92,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "7.92 / –0.94",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "separated by prior AI exposure",
+   "placement_page": 3,
+   "quote": "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056) | 7.92 / –0.94",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E41_beta",
+   "estimand_id": "E41",
+   "role": "main",
+   "why_role": "main table result",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "𝛽(AF / IF)",
+    "row": "Duplicate Line Density",
+    "page": 3
+   },
+   "specification": "imputation-based DiD estimator with staggered adoption and matching",
+   "n_ref": 73,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 117,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 3572,
+   "effect_reported": "–0.009",
+   "effect_value": -0.009,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.056,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.076/–0.009",
+   "se_cell_as_printed": "(0.044)/(0.056)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "separated by prior AI exposure",
+   "placement_page": 3,
+   "quote": "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056)",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E41_pct",
+   "estimand_id": "E41",
+   "role": "supporting",
+   "why_role": "percentage change derived from main estimate",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "% Change (AF / IF)",
+    "row": "Duplicate Line Density",
+    "page": 3
+   },
+   "specification": "percentage change derived from imputation-based DiD",
+   "n_ref": 73,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 117,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 3572,
+   "effect_reported": "–0.94",
+   "effect_value": -0.94,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "7.92 / –0.94",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "separated by prior AI exposure",
+   "placement_page": 3,
+   "quote": "Duplicate Line Density | 0.076/–0.009 | (0.044)/(0.056) | 7.92 / –0.94",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E49_beta",
+   "estimand_id": "E49",
+   "role": "main",
+   "why_role": "main table result",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "𝛽(AF / IF)",
+    "row": "Comment Line Density",
+    "page": 3
+   },
+   "specification": "imputation-based DiD estimator with staggered adoption and matching",
+   "n_ref": 606,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 401,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15664,
+   "effect_reported": "0.042",
+   "effect_value": 0.042,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.028,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.042/0.201 ***",
+   "se_cell_as_printed": "(0.028)/(0.055)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "separated by prior AI exposure",
+   "placement_page": 3,
+   "quote": "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055)",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E49_pct",
+   "estimand_id": "E49",
+   "role": "supporting",
+   "why_role": "percentage change derived from main estimate",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "% Change (AF / IF)",
+    "row": "Comment Line Density",
+    "page": 3
+   },
+   "specification": "percentage change derived from imputation-based DiD",
+   "n_ref": 606,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 401,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15664,
+   "effect_reported": "4.34",
+   "effect_value": 4.34,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "4.34 / 22.30",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "separated by prior AI exposure",
+   "placement_page": 3,
+   "quote": "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055) | 4.34 / 22.30",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E57_beta",
+   "estimand_id": "E57",
+   "role": "main",
+   "why_role": "main table result",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "𝛽(AF / IF)",
+    "row": "Comment Line Density",
+    "page": 3
+   },
+   "specification": "imputation-based DiD estimator with staggered adoption and matching",
+   "n_ref": 73,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 117,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 3572,
+   "effect_reported": "0.201 ***",
+   "effect_value": 0.201,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.055,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.042/0.201 ***",
+   "se_cell_as_printed": "(0.028)/(0.055)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "separated by prior AI exposure",
+   "placement_page": 3,
+   "quote": "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055)",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E57_pct",
+   "estimand_id": "E57",
+   "role": "supporting",
+   "why_role": "percentage change derived from main estimate",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "% Change (AF / IF)",
+    "row": "Comment Line Density",
+    "page": 3
+   },
+   "specification": "percentage change derived from imputation-based DiD",
+   "n_ref": 73,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 117,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 3572,
+   "effect_reported": "22.30",
+   "effect_value": 22.3,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "4.34 / 22.30",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "separated by prior AI exposure",
+   "placement_page": 3,
+   "quote": "Comment Line Density | 0.042/0.201 *** | (0.028)/(0.055) | 4.34 / 22.30",
+   "page": 3,
+   "text_quote": "IF repositories show substantial and sustained increases (about +22%on average and >+ 30%by 𝑡=6)",
+   "text_page": 4,
+   "check": "page",
+   "text_check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E65_beta",
+   "estimand_id": "E65",
+   "role": "main",
+   "why_role": "main table result",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "𝛽(AF / IF)",
+    "row": "Static Analysis Warnings",
+    "page": 3
+   },
+   "specification": "imputation-based DiD estimator with staggered adoption and matching",
+   "n_ref": 606,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 401,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15664,
+   "effect_reported": "0.163 ***",
+   "effect_value": 0.163,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.048,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.163 ***/0.174",
+   "se_cell_as_printed": "(0.048)/(0.114)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "separated by prior AI exposure",
+   "placement_page": 3,
+   "quote": "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114)",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E65_pct",
+   "estimand_id": "E65",
+   "role": "supporting",
+   "why_role": "percentage change derived from main estimate",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "% Change (AF / IF)",
+    "row": "Static Analysis Warnings",
+    "page": 3
+   },
+   "specification": "percentage change derived from imputation-based DiD",
+   "n_ref": 606,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 401,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15664,
+   "effect_reported": "17.73",
+   "effect_value": 17.73,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "17.73 / 19.00",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "separated by prior AI exposure",
+   "placement_page": 3,
+   "quote": "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114) | 17.73 / 19.00",
+   "page": 3,
+   "text_quote": "Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2).",
+   "text_page": 4,
+   "check": "page",
+   "text_check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E73_beta",
+   "estimand_id": "E73",
+   "role": "main",
+   "why_role": "main table result",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "𝛽(AF / IF)",
+    "row": "Static Analysis Warnings",
+    "page": 3
+   },
+   "specification": "imputation-based DiD estimator with staggered adoption and matching",
+   "n_ref": 73,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 117,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 3572,
+   "effect_reported": "0.174",
+   "effect_value": 0.174,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.114,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.163 ***/0.174",
+   "se_cell_as_printed": "(0.048)/(0.114)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "separated by prior AI exposure",
+   "placement_page": 3,
+   "quote": "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114)",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E73_pct",
+   "estimand_id": "E73",
+   "role": "supporting",
+   "why_role": "percentage change derived from main estimate",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "% Change (AF / IF)",
+    "row": "Static Analysis Warnings",
+    "page": 3
+   },
+   "specification": "percentage change derived from imputation-based DiD",
+   "n_ref": 73,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 117,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 3572,
+   "effect_reported": "19.00",
+   "effect_value": 19.0,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "17.73 / 19.00",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "separated by prior AI exposure",
+   "placement_page": 3,
+   "quote": "Static Analysis Warnings | 0.163 ***/0.174 | (0.048)/(0.114) | 17.73 / 19.00",
+   "page": 3,
+   "text_quote": "Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2).",
+   "text_page": 4,
+   "check": "page",
+   "text_check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E81_beta",
+   "estimand_id": "E81",
+   "role": "main",
+   "why_role": "main table result",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "𝛽(AF / IF)",
+    "row": "Code Complexity",
+    "page": 3
+   },
+   "specification": "imputation-based DiD estimator with staggered adoption and matching",
+   "n_ref": 606,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 401,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15664,
+   "effect_reported": "0.299 ***",
+   "effect_value": 0.299,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.059,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.299 ***/0.357**",
+   "se_cell_as_printed": "(0.059)/(0.114)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "separated by prior AI exposure",
+   "placement_page": 3,
+   "quote": "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114)",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E81_pct",
+   "estimand_id": "E81",
+   "role": "supporting",
+   "why_role": "percentage change derived from main estimate",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "% Change (AF / IF)",
+    "row": "Code Complexity",
+    "page": 3
+   },
+   "specification": "percentage change derived from imputation-based DiD",
+   "n_ref": 606,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 401,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15664,
+   "effect_reported": "34.85",
+   "effect_value": 34.85,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "34.85 / 42.87",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "separated by prior AI exposure",
+   "placement_page": 3,
+   "quote": "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114) | 34.85 / 42.87",
+   "page": 3,
+   "text_quote": "Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2).",
+   "text_page": 4,
+   "check": "page",
+   "text_check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E89_beta",
+   "estimand_id": "E89",
+   "role": "main",
+   "why_role": "main table result",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "𝛽(AF / IF)",
+    "row": "Code Complexity",
+    "page": 3
+   },
+   "specification": "imputation-based DiD estimator with staggered adoption and matching",
+   "n_ref": 73,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 117,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 3572,
+   "effect_reported": "0.357 **",
+   "effect_value": 0.357,
+   "effect_type": "regression_coefficient",
+   "effect_units": "log points",
+   "se": 0.114,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.01",
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.299 ***/0.357**",
+   "se_cell_as_printed": "(0.059)/(0.114)",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "log_points",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "separated by prior AI exposure",
+   "placement_page": 3,
+   "quote": "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114)",
+   "page": 3,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E89_pct",
+   "estimand_id": "E89",
+   "role": "supporting",
+   "why_role": "percentage change derived from main estimate",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "% Change (AF / IF)",
+    "row": "Code Complexity",
+    "page": 3
+   },
+   "specification": "percentage change derived from imputation-based DiD",
+   "n_ref": 73,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 117,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 3572,
+   "effect_reported": "42.87",
+   "effect_value": 42.87,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "34.85 / 42.87",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "separated by prior AI exposure",
+   "placement_page": 3,
+   "quote": "Code Complexity | 0.299 ***/0.357** | (0.059)/(0.114) | 34.85 / 42.87",
+   "page": 3,
+   "text_quote": "Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2).",
+   "text_page": 4,
+   "check": "page",
+   "text_check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E2_text",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "only point estimate provided in text for this horizon",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "imputation-based DiD estimator with staggered adoption and matching",
+   "n_ref": 606,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 401,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15664,
+   "effect_reported": "+111%",
+   "effect_value": 111.0,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added)",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E18_text",
+   "estimand_id": "E18",
+   "role": "main",
+   "why_role": "only point estimate provided in text for this horizon",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "imputation-based DiD estimator with staggered adoption and matching",
+   "n_ref": 606,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 401,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15664,
+   "effect_reported": "+216%",
+   "effect_value": 216.0,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added)",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E16_text",
+   "estimand_id": "E16",
+   "role": "main",
+   "why_role": "only point estimate provided in text for this horizon",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "imputation-based DiD estimator with staggered adoption and matching",
+   "n_ref": 73,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 117,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 3572,
+   "effect_reported": "−35%",
+   "effect_value": -35.0,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6).",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E32_text",
+   "estimand_id": "E32",
+   "role": "main",
+   "why_role": "only point estimate provided in text for this horizon",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "imputation-based DiD estimator with staggered adoption and matching",
+   "n_ref": 73,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 117,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 3572,
+   "effect_reported": "− 61%",
+   "effect_value": -61.0,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6).",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E82_text",
+   "estimand_id": "E82",
+   "role": "main",
+   "why_role": "only point estimate provided in text for this horizon",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "imputation-based DiD estimator with staggered adoption and matching",
+   "n_ref": 606,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 401,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15664,
+   "effect_reported": "+20.7%",
+   "effect_value": 20.7,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Dynamics show persistent complexity accumulation: AF repos increase +20.7%at 𝑡=0and reach ∼ + 49%by 𝑡=5",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E87_text",
+   "estimand_id": "E87",
+   "role": "main",
+   "why_role": "only point estimate provided in text for this horizon",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "imputation-based DiD estimator with staggered adoption and matching",
+   "n_ref": 606,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 401,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 15664,
+   "effect_reported": "+ 49%",
+   "effect_value": 49.0,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Dynamics show persistent complexity accumulation: AF repos increase +20.7%at 𝑡=0and reach ∼ + 49%by 𝑡=5",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E64_text",
+   "estimand_id": "E64",
+   "role": "main",
+   "why_role": "only point estimate provided in text for this horizon",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "imputation-based DiD estimator with staggered adoption and matching",
+   "n_ref": 73,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": 117,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 3572,
+   "effect_reported": ">+ 30%",
+   "effect_value": 30.0,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "repository",
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "IF repositories show substantial and sustained increases (about +22%on average and >+ 30%by 𝑡=6)",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O2"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E27",
+    "E28",
+    "E29",
+    "E30",
+    "E31",
+    "E32"
+   ],
+   "estimates": [
+    "E1_beta",
+    "E1_pct",
+    "E2_text",
+    "E9_beta",
+    "E9_pct",
+    "E16_text",
+    "E17_beta",
+    "E17_pct",
+    "E18_text",
+    "E25_beta",
+    "E25_pct",
+    "E32_text"
+   ],
+   "attributes": {
+    "level": "team",
+    "unit_size": null,
+    "level_quote": "All outcomes are aggregated at the repository–month level.",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "other",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [
+     "repository"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control repositories (matched)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "other",
+      "sample_expertise": "not_stated",
+      "sample_population": "all GitHub repositories with ≥10 stars at collection time",
+      "n_arm": 679
+     },
+     {
+      "arm_id": "T1",
+      "label": "Agentic coding tool adoption",
+      "is_reference": false,
+      "ai_model": "Claude, Copilot, Cursor, Devin, Codex, jules, openhands, codegen, cosine, and tembo",
+      "ai_role": "ai_acts_human_oversees",
+      "is_agentic": true,
+      "ai_measure": "adoption",
+      "sample_population_type": "other",
+      "sample_expertise": "not_stated",
+      "sample_population": "repositories with ≥10 stars and require ≥10 agentic PRs per treated repository",
+      "n_arm": 518
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O3",
+    "O5",
+    "O6"
+   ],
+   "estimands": [
+    "E33",
+    "E34",
+    "E35",
+    "E36",
+    "E37",
+    "E38",
+    "E39",
+    "E40",
+    "E41",
+    "E42",
+    "E43",
+    "E44",
+    "E45",
+    "E46",
+    "E47",
+    "E48",
+    "E65",
+    "E66",
+    "E67",
+    "E68",
+    "E69",
+    "E70",
+    "E71",
+    "E72",
+    "E73",
+    "E74",
+    "E75",
+    "E76",
+    "E77",
+    "E78",
+    "E79",
+    "E80",
+    "E81",
+    "E82",
+    "E83",
+    "E84",
+    "E85",
+    "E86",
+    "E87",
+    "E88",
+    "E89",
+    "E90",
+    "E91",
+    "E92",
+    "E93",
+    "E94",
+    "E95",
+    "E96"
+   ],
+   "estimates": [
+    "E33_beta",
+    "E33_pct",
+    "E41_beta",
+    "E41_pct",
+    "E65_beta",
+    "E65_pct",
+    "E73_beta",
+    "E73_pct",
+    "E81_beta",
+    "E81_pct",
+    "E82_text",
+    "E87_text",
+    "E89_beta",
+    "E89_pct"
+   ],
+   "attributes": {
+    "level": "team",
+    "unit_size": null,
+    "level_quote": "All outcomes are aggregated at the repository–month level.",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "other",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [
+     "repository"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control repositories (matched)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "other",
+      "sample_expertise": "not_stated",
+      "sample_population": "all GitHub repositories with ≥10 stars at collection time",
+      "n_arm": 679
+     },
+     {
+      "arm_id": "T1",
+      "label": "Agentic coding tool adoption",
+      "is_reference": false,
+      "ai_model": "Claude, Copilot, Cursor, Devin, Codex, jules, openhands, codegen, cosine, and tembo",
+      "ai_role": "ai_acts_human_oversees",
+      "is_agentic": true,
+      "ai_measure": "adoption",
+      "sample_population_type": "other",
+      "sample_expertise": "not_stated",
+      "sample_population": "repositories with ≥10 stars and require ≥10 agentic PRs per treated repository",
+      "n_arm": 518
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T1",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O4"
+   ],
+   "estimands": [
+    "E49",
+    "E50",
+    "E51",
+    "E52",
+    "E53",
+    "E54",
+    "E55",
+    "E56",
+    "E57",
+    "E58",
+    "E59",
+    "E60",
+    "E61",
+    "E62",
+    "E63",
+    "E64"
+   ],
+   "estimates": [
+    "E49_beta",
+    "E49_pct",
+    "E57_beta",
+    "E57_pct",
+    "E64_text"
+   ],
+   "attributes": {
+    "level": "team",
+    "unit_size": null,
+    "level_quote": "All outcomes are aggregated at the repository–month level.",
+    "level_page": 3,
+    "level_check": "page",
+    "study_unit_of_analysis": "other",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [
+     "repository"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control repositories (matched)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "other",
+      "sample_expertise": "not_stated",
+      "sample_population": "all GitHub repositories with ≥10 stars at collection time",
+      "n_arm": 679
+     },
+     {
+      "arm_id": "T1",
+      "label": "Agentic coding tool adoption",
+      "is_reference": false,
+      "ai_model": "Claude, Copilot, Cursor, Devin, Codex, jules, openhands, codegen, cosine, and tembo",
+      "ai_role": "ai_acts_human_oversees",
+      "is_agentic": true,
+      "ai_measure": "adoption",
+      "sample_population_type": "other",
+      "sample_expertise": "not_stated",
+      "sample_population": "repositories with ≥10 stars and require ≥10 agentic PRs per treated repository",
+      "n_arm": 518
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P3",
+    "page": 1,
+    "text": "These tools operate synchronously within the editing workflow, offering suggestions that developers can accept, modify, or reject as they type [24, 30]. The second, more recent paradigm involvesIDE and web-based coding agents—autonomous AI systems that operate at the repository level to generate entire pull requests, implement features, and make substantial code contributions with minimal human intervention. Tools such as OpenAI Codex [4], Anthropic’s Claude Code Agent [2], Devin [6], and the Cursor Agent [5] exemplify this emerging category, where AI systems act more like autonomous contributors. Unlike pre-agentic assistants that augment individual coding sessions, coding agents can work asynchronously, potentially completing full features or bug fixes independently [37].",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 108
+   },
+   {
+    "chunk": "P4",
+    "page": 1,
+    "text": "They differ from traditional assistants in at least four key dimensions: (1)Autonomy—ability to complete tasks without continuous human guidance; (2)Scope—operation across multiple files and entire codebases; (3)Planning—breaking down requirements into subtasks and executing multi-step solutions; and (4)Interaction—primarily contributing through pull requests rather than inline suggestions. Despite the growing use of agentic coding tools in open-source development, empirical research has largely focused on pre-agentic assistants, in part due to the recency of agentic tools as a technology category. Existing evaluations of coding agents primarily rely on benchmarks without humans-in-the-loop [16], limiting insight into impacts on user experience and productivity [ 20].",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 100
+   },
+   {
+    "chunk": "P7",
+    "page": 2,
+    "text": "MSR ’26, April 13–14, 2026, Rio de Janeiro, Brazil Agarwal et al. entire features versus individual code snippets, necessitates different evaluation frameworks and metrics [20]. Finally, as organizations consider adopting these tools, evidence-based understanding of their impact on development velocity and software quality becomes essential for informed decision-making [14, 19]. In this paper, we use the AIDev dataset [28] to examine how agentic coding tools affect software development velocity and quality at the repository level, reflecting their role as autonomous contributors rather than inline assistants. Focusing on repository-level outcomes, rather than individual-level, captures the fundamentally different operational model of agentic tools.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P13",
+    "page": 2,
+    "text": "Our empirical strategy, outcome definitions, matching procedure, and estimation methods follow similar work on Cursor adoption [25], unless otherwise specified, enabling direct comparability. We summarize the methodology and highlight deviations specific to coding agents. 3.1 Data Collection and Treatment Definition We build on the AIDev dataset (v3) [28], which links GitHub repositories to AI-generated pull requests and provides explicit evidence of agentic contributions (e.g., multi-file edits, autonomous refactorings, test and documentation generation). For each repository, we define theagent adoption dateas the earliest month containing an agent-attributed PR. Because AIDev coverage begins in December 2024 while most agentic tools were released earlier that year, we mitigate left-censoring by retrospectively parsing all PRs from January 2024 through November 2025, ensuring that the earliest observed agentic PR closely approximates true adoption timing—crucial for valid temporal ordering in our staggered DiD design.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 138
+   },
+   {
+    "chunk": "P16",
+    "page": 3,
+    "text": "Correctly recovering theearliestagentic PR is essential because adoption timing determines treatment assignment in our causal design; any remaining attribution errors primarily introduce noise in treatment timing rather than systematic bias, likely attenuating effects toward zero. We restrict analysis to repositories with ≥10 stars to exclude toy and spam projects and require ≥10 agentic PRs per treated repository to ensure non-trivial exposure. Repositories are observed monthly before and after adoption, forming an unbalanced panel with staggered timing. To examine moderation by prior AI usage, we partition treated repositories intoagent-first(AF), which show no traces of AI IDEs throughout the collection time period, and IDE-first(IF), which exhibit IDE activity prior to agent adoption.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 110
+   },
+   {
+    "chunk": "P18",
+    "page": 3,
+    "text": "Our control set consists of all GitHub repositories with ≥10 stars at collection time. For each month with agent adoption, we extract monthly activity series from GHArchive [1] for repositories with at least one event (age, active users, stars, forks, releases, pull requests, issues, comments, total events). Because inferring prior IDE exposure at this scale is initially infeasible, we first perform propensity-score matching over the full control population without conditioning on prior exposure. We then infer prior exposure only for matched candidates and retain matched control sets that mirror treated repositories’ AF/IF status.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P19",
+    "page": 3,
+    "text": "After filtering, our heterogeneous samples contain 401 AF repositories matched to 606 controls and 117 IF repositories matched to 73 controls. 3.2 Outcomes and Covariates We measure development velocity via monthly commit counts and lines added; software quality via static-analysis warnings, duplicatedline density, and cognitive complexity using SonarQube[11]. All outcomes are aggregated at the repository–month level. We control for time-varying covariates: lines of code, repository age (days), contributors, stars received, issues opened, and issue comments added in the observation month. Lines of code nd outcome metrics Table 2: The Borusyak et al .",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 93
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": false,
+  "pointers": []
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   13,
+   38
+  ],
+  "text": " Large language model (LLM) based coding agents increasingly act as autonomous contributors that generate and merge pull requests, yet their real-world effects on software projects are unclear—especially compared with widely adopted IDE-based AI assistants. We present a longitudinal causal study of agent adoption in open-source repositories using staggered difference-in-differences with matched controls. Using the AIDev dataset, we define adoption as the first agentgenerated pull request and analyze monthly repository-level outcomes spanning development velocity (commits, lines added) and software quality (static-analysis warnings, cognitive complexity, duplication, and comment density). Results show large, front-loaded velocity gains only when agents are the first observable AI tool in a project; repositories with prior AI IDE usage experience minimal or short-lived throughput increases. In contrast, quality risks are persistent across settings, with static-analysis warnings and cognitive complexity rising by roughly 18% and 39%, indicating sustained agent-induced technical debt even when velocity advantages fade. These heterogeneous effects suggest diminishing returns to AI assistance and highlight the need for quality safeguards, provenance tracking, and selective deployment of autonomous agents. Our findings establish an empirical basis for understanding how agentic and IDE-based tools interact, and motivate research on balancing acceleration with maintainability in AI-integrated development workflows. The replication package for this study is publicly available at https://github.com/shyamagarwal13/agentic-coding-impact."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Large language model (LLM) based coding agents increasingly act as autonomous contributors that generate and merge pull requests, yet their real-world effects on software projects are unclear—especially compared with widely adopted IDE-based AI assistants.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "We present a longitudinal causal study of agent adoption in open-source repositories using staggered difference-in-differences with matched controls.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "Using the AIDev dataset, we define adoption as the first agentgenerated pull request and analyze monthly repository-level outcomes spanning development velocity (commits, lines added) and software quality (static-analysis warnings, cognitive complexity, duplication, and comment density).",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Results show large, front-loaded velocity gains only when agents are the first observable AI tool in a project; repositories with prior AI IDE usage experience minimal or short-lived throughput increases.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E1_beta",
+    "E1_pct",
+    "E2_text",
+    "E9_beta",
+    "E9_pct",
+    "E16_text",
+    "E17_beta",
+    "E17_pct",
+    "E18_text",
+    "E25_beta",
+    "E25_pct",
+    "E32_text"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "In contrast, quality risks are persistent across settings, with static-analysis warnings and cognitive complexity rising by roughly 18% and 39%, indicating sustained agent-induced technical debt even when velocity advantages fade.",
+   "kind": "result",
+   "numbers": [
+    "18%",
+    "39%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E65_pct",
+    "E73_pct",
+    "E81_pct",
+    "E89_pct"
+   ],
+   "coverage": "partial",
+   "why": "The record provides subgroup estimates for AF and IF on static-analysis warnings (17.73% and 19%) and code complexity (34.85% and 42.87%), but lacks the pooled estimates (roughly 18% and 39%) that the claim refers to, particularly missing any value that rounds to 39%.",
+   "number_checks": [
+    {
+     "number": "18%",
+     "value": 18.0,
+     "from": "abstract",
+     "found": "rounded",
+     "in": "E65_pct",
+     "field": "effect_reported"
+    },
+    {
+     "number": "39%",
+     "value": 39.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "1/2",
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "These heterogeneous effects suggest diminishing returns to AI assistance and highlight the need for quality safeguards, provenance tracking, and selective deployment of autonomous agents.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "Our findings establish an empirical basis for understanding how agentic and IDE-based tools interact, and motivate research on balancing acceleration with maintainability in AI-integrated development workflows.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "The replication package for this study is publicly available at https://github.com/shyamagarwal13/agentic-coding-impact.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "A4.1",
+   "sentence_id": "A4",
+   "statement": "Throughput (time taken) on the open-source software development task improved, showing large, front-loaded velocity gains.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "when agents are the first observable AI tool in a project",
+   "intro_ids": [
+    "I26",
+    "I31",
+    "I32"
+   ],
+   "conclusion_ids": [
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D8",
+    "D9",
+    "D11",
+    "D23",
+    "D27"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I26",
+     "page": 2,
+     "text": "In this paper, we use the AIDev dataset [28] to examine how agentic coding tools affect software development velocity and quality at the repository level, reflecting their role as autonomous contributors rather than inline assistants."
+    },
+    {
+     "id": "I31",
+     "page": 2,
+     "text": "Our research addresses: • RQ1: Development Velocity Impact— How does the adoption of coding agents affect development velocity? • RQ2: Software Quality Impact— How does the adoption of coding agents affect software quality? • RQ3: Prior AI Exposure and Transition Effects— How do the effects of adopting coding agents differ between repositories with and without prior IDE-based AI assistance?"
+    },
+    {
+     "id": "I32",
+     "page": 2,
+     "text": "Our contributions are twofold: (1) We replicate and extend prior results on newer data and a broader ecosystem of autonomous coding agents, providing the first large-scale longitudinal evidence on agentic contributions at the repository level, and (2) We provide the first causal evidence on the differential effects of transitioning from IDE-based AI assistants to autonomous coding agents, showing how prior AI tool adoption affects both velocity and code quality."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 4,
+     "text": "AF repositories gain velocity and accumulate maintainability risks; IF repositories show minimal velocity gains but comparable maintainability increases."
+    },
+    {
+     "id": "D4",
+     "page": 4,
+     "text": "Development Velocity.Agentic tools substantially accelerate development only when introduced as a repository’s first observable AI tool."
+    },
+    {
+     "id": "D5",
+     "page": 4,
+     "text": "AF repos see large average gains (+36.3%commits; +76.6% lines added), whereas IF repos show minimal changes (+3.1%; −6.3%)."
+    },
+    {
+     "id": "D6",
+     "page": 4,
+     "text": "Dynamics reveal a sharper contrast: AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added) and persistently elevated activity, with lines added remaining roughly +49–+109%through 𝑡=6."
+    },
+    {
+     "id": "D8",
+     "page": 4,
+     "text": "These patterns indicate that agentic tools act as high-throughput contributors primarily in new-to-AI workflows, but yield diminishing returns in AI-saturated ones."
+    },
+    {
+     "id": "D9",
+     "page": 4,
+     "text": "AF repositories appear able to harvest “first AI” acceleration, while IF repositories, having already absorbed productivity gains from AI IDEs, likely face higher coordination and integration costs that limit throughput."
+    },
+    {
+     "id": "D11",
+     "page": 4,
+     "text": "Overall, agent adoption yields sustained velocity gains only when not preceded by IDE-based AI tooling."
+    },
+    {
+     "id": "D23",
+     "page": 4,
+     "text": "Implications and Ethical ConsiderationsAutonomous coding agents function as powerful but risky accelerators whose value depends on prior AI exposure: in our sample substantial front-loaded velocity gains materialize only when agents are a project’s first AI tool; more broadly, velocity increases likely won’t suffice, and AI adoption will need to be paired with strong quality safeguards (e.g., complexity-aware review of agent pull requests, routine refactoring, comprehensive automated tests) to prevent accumulating complexity debt."
+    },
+    {
+     "id": "D27",
+     "page": 4,
+     "text": "5 Conclusion Autonomous agents offer meaningful velocity gains only in new-to- AI settings while consistently raising complexity and warning levels across contexts, reinforcing a speed–maintainability trade-off."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0",
+    "1",
+    "109%",
+    "111%",
+    "2",
+    "216%",
+    "28",
+    "3.1%",
+    "36.3%",
+    "49",
+    "5",
+    "6",
+    "76.6%",
+    "−6.3%"
+   ]
+  },
+  {
+   "id": "A4.2",
+   "sentence_id": "A4",
+   "statement": "Throughput (time taken) on the open-source software development task showed only minimal or short-lived increases.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "repositories with prior AI IDE usage",
+   "intro_ids": [
+    "I26",
+    "I31",
+    "I32"
+   ],
+   "conclusion_ids": [
+    "D3",
+    "D5",
+    "D7",
+    "D8",
+    "D9",
+    "D23",
+    "D28"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I26",
+     "page": 2,
+     "text": "In this paper, we use the AIDev dataset [28] to examine how agentic coding tools affect software development velocity and quality at the repository level, reflecting their role as autonomous contributors rather than inline assistants."
+    },
+    {
+     "id": "I31",
+     "page": 2,
+     "text": "Our research addresses: • RQ1: Development Velocity Impact— How does the adoption of coding agents affect development velocity? • RQ2: Software Quality Impact— How does the adoption of coding agents affect software quality? • RQ3: Prior AI Exposure and Transition Effects— How do the effects of adopting coding agents differ between repositories with and without prior IDE-based AI assistance?"
+    },
+    {
+     "id": "I32",
+     "page": 2,
+     "text": "Our contributions are twofold: (1) We replicate and extend prior results on newer data and a broader ecosystem of autonomous coding agents, providing the first large-scale longitudinal evidence on agentic contributions at the repository level, and (2) We provide the first causal evidence on the differential effects of transitioning from IDE-based AI assistants to autonomous coding agents, showing how prior AI tool adoption affects both velocity and code quality."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 4,
+     "text": "AF repositories gain velocity and accumulate maintainability risks; IF repositories show minimal velocity gains but comparable maintainability increases."
+    },
+    {
+     "id": "D5",
+     "page": 4,
+     "text": "AF repos see large average gains (+36.3%commits; +76.6% lines added), whereas IF repos show minimal changes (+3.1%; −6.3%)."
+    },
+    {
+     "id": "D7",
+     "page": 4,
+     "text": "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6)."
+    },
+    {
+     "id": "D8",
+     "page": 4,
+     "text": "These patterns indicate that agentic tools act as high-throughput contributors primarily in new-to-AI workflows, but yield diminishing returns in AI-saturated ones."
+    },
+    {
+     "id": "D9",
+     "page": 4,
+     "text": "AF repositories appear able to harvest “first AI” acceleration, while IF repositories, having already absorbed productivity gains from AI IDEs, likely face higher coordination and integration costs that limit throughput."
+    },
+    {
+     "id": "D23",
+     "page": 4,
+     "text": "Implications and Ethical ConsiderationsAutonomous coding agents function as powerful but risky accelerators whose value depends on prior AI exposure: in our sample substantial front-loaded velocity gains materialize only when agents are a project’s first AI tool; more broadly, velocity increases likely won’t suffice, and AI adoption will need to be paired with strong quality safeguards (e.g., complexity-aware review of agent pull requests, routine refactoring, comprehensive automated tests) to prevent accumulating complexity debt."
+    },
+    {
+     "id": "D28",
+     "page": 4,
+     "text": "Prior exposure to AI IDEs moderates benefits but not risks, underscoring the need for selective deployment and active oversight."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0",
+    "1",
+    "16",
+    "2",
+    "28",
+    "28%",
+    "3.1%",
+    "36.3%",
+    "6",
+    "61%",
+    "76.6%",
+    "−35%",
+    "−6.3%"
+   ]
+  },
+  {
+   "id": "A5.1",
+   "sentence_id": "A5",
+   "statement": "Output quality on the open-source software development task worsened, with static-analysis warnings and cognitive complexity rising by roughly 18% and 39% respectively, indicating sustained technical debt.",
+   "unit_id": "U2",
+   "number": "roughly 18% and 39%",
+   "direction": "worse",
+   "subgroup_or_horizon": "across settings",
+   "intro_ids": [
+    "I26",
+    "I31",
+    "I32"
+   ],
+   "conclusion_ids": [
+    "D3",
+    "D12",
+    "D13",
+    "D14",
+    "D15",
+    "D16",
+    "D20",
+    "D23",
+    "D25",
+    "D27"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I26",
+     "page": 2,
+     "text": "In this paper, we use the AIDev dataset [28] to examine how agentic coding tools affect software development velocity and quality at the repository level, reflecting their role as autonomous contributors rather than inline assistants."
+    },
+    {
+     "id": "I31",
+     "page": 2,
+     "text": "Our research addresses: • RQ1: Development Velocity Impact— How does the adoption of coding agents affect development velocity? • RQ2: Software Quality Impact— How does the adoption of coding agents affect software quality? • RQ3: Prior AI Exposure and Transition Effects— How do the effects of adopting coding agents differ between repositories with and without prior IDE-based AI assistance?"
+    },
+    {
+     "id": "I32",
+     "page": 2,
+     "text": "Our contributions are twofold: (1) We replicate and extend prior results on newer data and a broader ecosystem of autonomous coding agents, providing the first large-scale longitudinal evidence on agentic contributions at the repository level, and (2) We provide the first causal evidence on the differential effects of transitioning from IDE-based AI assistants to autonomous coding agents, showing how prior AI tool adoption affects both velocity and code quality."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 4,
+     "text": "AF repositories gain velocity and accumulate maintainability risks; IF repositories show minimal velocity gains but comparable maintainability increases."
+    },
+    {
+     "id": "D12",
+     "page": 4,
+     "text": "Software Quality.Regardless of prior AI exposure, adoption is associated with increased maintainability risks."
+    },
+    {
+     "id": "D13",
+     "page": 4,
+     "text": "Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2)."
+    },
+    {
+     "id": "D14",
+     "page": 4,
+     "text": "Dynamics show persistent complexity accumulation: AF repos increase +20.7%at 𝑡=0and reach ∼ + 49%by 𝑡=5, while IF repositories become significantly elevated as early as 𝑡=−2and remain ∼ + 15–+62%through 𝑡=6."
+    },
+    {
+     "id": "D15",
+     "page": 4,
+     "text": "Warning growth is somewhat noisier but similarly persistent (∼ +22–+31%in AF by 𝑡=4–5; IF values consistently positive around +25%at𝑡=4–6)."
+    },
+    {
+     "id": "D16",
+     "page": 4,
+     "text": "These simultaneous increases in complexity and warnings, even when net velocity gains are weak or negative (IF), indicateagentinduced complexity debt: agents accelerate the introduction of code that raises long-term cognitive and maintenance load."
+    },
+    {
+     "id": "D20",
+     "page": 4,
+     "text": "Relative to prior work on AI IDEs [25], which finds modest productivity gains and mixed quality effects, these findings suggest autonomous agents amplify the speed–maintainability trade-off, and in AI-rich environments may magnify complexity without delivering sustained velocity benefits."
+    },
+    {
+     "id": "D23",
+     "page": 4,
+     "text": "Implications and Ethical ConsiderationsAutonomous coding agents function as powerful but risky accelerators whose value depends on prior AI exposure: in our sample substantial front-loaded velocity gains materialize only when agents are a project’s first AI tool; more broadly, velocity increases likely won’t suffice, and AI adoption will need to be paired with strong quality safeguards (e.g., complexity-aware review of agent pull requests, routine refactoring, comprehensive automated tests) to prevent accumulating complexity debt."
+    },
+    {
+     "id": "D25",
+     "page": 4,
+     "text": "Persistent complexity growth underscores the need to surface maintainability metrics directly in agent planning and prompting, while modulating behavior according to existing AI usage."
+    },
+    {
+     "id": "D27",
+     "page": 4,
+     "text": "5 Conclusion Autonomous agents offer meaningful velocity gains only in new-to- AI settings while consistently raising complexity and warning levels across contexts, reinforcing a speed–maintainability trade-off."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0",
+    "1",
+    "15",
+    "2",
+    "20.7%",
+    "22",
+    "25",
+    "25%",
+    "28",
+    "31%",
+    "4",
+    "49%",
+    "5",
+    "5,",
+    "6",
+    "62%",
+    "−2"
+   ]
+  },
+  {
+   "id": "d1",
+   "sentence_id": "D18",
+   "statement": "IF repositories show substantial and sustained increases in comment density",
+   "unit_id": "U3",
+   "number": "+22% on average and >+ 30% by 𝑡=6",
+   "direction": "better",
+   "subgroup_or_horizon": "IF repositories",
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d2",
+   "sentence_id": "D18",
+   "statement": "AF repositories show muted effects on comment density",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "null_effect",
+   "subgroup_or_horizon": "AF repositories",
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 3,
+   "text": "4 Results and Discussion Table 2 summarizes average post-adoption effects, while Figure 2 shows six-month dynamic estimates."
+  },
+  {
+   "id": "D2",
+   "page": 4,
+   "text": "MSR ’26, April 13–14, 2026, Rio de Janeiro, Brazil Agarwal et al. Commits Lines Added % Comment Lines Duplicated Lines Density Static Analysis Warnings Cognitive/Code Complexity -6 -5 -4 -3 -2 -1 0 1 2 3 4 5 6 -6 -5 -4 -3 -2 -1 0 1 2 3 4 5 6 -6 -5 -4 -3 -2 -1 0 1 2 3 4 5 6 -6 -5 -4 -3 -2 -1 0 1 2 3 4 5 6 -6 -5 -4 -3 -2 -1 0 1 2 3 4 5 6 -6 -5 -4 -3 -2 -1 0 1 2 3 4 5 6 -0.5 0.0 0.5 -0.4 -0.2 0.0 0.2 0.4 0.6 -0.2 -0.1 0.0 0.1 0.2 0.3 0.0 0.2 0.4 -1 0 1 -0.5 0.0 0.5 Months Relative to Agent Adoption Treatment Effect Setting Repositories without prior AI traces (AF) (n=401+606, obs=15664) Repositories with prior AI traces (IF) (n=117+73, obs=3572) Filled dots: p < 0.05 (signiﬁcant), Hollow dots: p ≥ 0.05 (non-signiﬁcant) Figure 2: Estimated post-adoption effects of agentic coding tools by prior AI exposure."
+  },
+  {
+   "id": "D3",
+   "page": 4,
+   "text": "AF repositories gain velocity and accumulate maintainability risks; IF repositories show minimal velocity gains but comparable maintainability increases."
+  },
+  {
+   "id": "D4",
+   "page": 4,
+   "text": "Development Velocity.Agentic tools substantially accelerate development only when introduced as a repository’s first observable AI tool."
+  },
+  {
+   "id": "D5",
+   "page": 4,
+   "text": "AF repos see large average gains (+36.3%commits; +76.6% lines added), whereas IF repos show minimal changes (+3.1%; −6.3%)."
+  },
+  {
+   "id": "D6",
+   "page": 4,
+   "text": "Dynamics reveal a sharper contrast: AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added) and persistently elevated activity, with lines added remaining roughly +49–+109%through 𝑡=6."
+  },
+  {
+   "id": "D7",
+   "page": 4,
+   "text": "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6)."
+  },
+  {
+   "id": "D8",
+   "page": 4,
+   "text": "These patterns indicate that agentic tools act as high-throughput contributors primarily in new-to-AI workflows, but yield diminishing returns in AI-saturated ones."
+  },
+  {
+   "id": "D9",
+   "page": 4,
+   "text": "AF repositories appear able to harvest “first AI” acceleration, while IF repositories, having already absorbed productivity gains from AI IDEs, likely face higher coordination and integration costs that limit throughput."
+  },
+  {
+   "id": "D10",
+   "page": 4,
+   "text": "The greater maturity of IF repos (higher stars, forks, PR volume; from Table 1) likely constrains how aggressively agentic changes can be merged, so that localized speedups are offset by triage and review overhead."
+  },
+  {
+   "id": "D11",
+   "page": 4,
+   "text": "Overall, agent adoption yields sustained velocity gains only when not preceded by IDE-based AI tooling."
+  },
+  {
+   "id": "D12",
+   "page": 4,
+   "text": "Software Quality.Regardless of prior AI exposure, adoption is associated with increased maintainability risks."
+  },
+  {
+   "id": "D13",
+   "page": 4,
+   "text": "Across both AF and IF repositories, static-analysis warnings rise by about18%and cognitive complexity by roughly39%(Table 2)."
+  },
+  {
+   "id": "D14",
+   "page": 4,
+   "text": "Dynamics show persistent complexity accumulation: AF repos increase +20.7%at 𝑡=0and reach ∼ + 49%by 𝑡=5, while IF repositories become significantly elevated as early as 𝑡=−2and remain ∼ + 15–+62%through 𝑡=6."
+  },
+  {
+   "id": "D15",
+   "page": 4,
+   "text": "Warning growth is somewhat noisier but similarly persistent (∼ +22–+31%in AF by 𝑡=4–5; IF values consistently positive around +25%at𝑡=4–6)."
+  },
+  {
+   "id": "D16",
+   "page": 4,
+   "text": "These simultaneous increases in complexity and warnings, even when net velocity gains are weak or negative (IF), indicateagentinduced complexity debt: agents accelerate the introduction of code that raises long-term cognitive and maintenance load."
+  },
+  {
+   "id": "D17",
+   "page": 4,
+   "text": "Duplication effects are small and inconsistent, suggesting quality risks stem from structural complexity rather than copy–paste proliferation."
+  },
+  {
+   "id": "D18",
+   "page": 4,
+   "text": "Comment density diverges across groups: IF repositories show substantial and sustained increases (about +22%on average and >+ 30%by 𝑡=6), whereas AF effects are muted, hinting that teams already using AI IDEs rely on agents for documentation as well as code."
+  },
+  {
+   "id": "D19",
+   "page": 4,
+   "text": "While additional comments can aid comprehension, they do not counterbalance persistent complexity growth."
+  },
+  {
+   "id": "D20",
+   "page": 4,
+   "text": "Relative to prior work on AI IDEs [25], which finds modest productivity gains and mixed quality effects, these findings suggest autonomous agents amplify the speed–maintainability trade-off, and in AI-rich environments may magnify complexity without delivering sustained velocity benefits."
+  },
+  {
+   "id": "D21",
+   "page": 4,
+   "text": "We also observe isolated significant pre-treatment coefficients in static-analysis warnings and code complexity, suggesting that untreated potential outcomes are not fully captured by additive fixed effects, reflecting systematic mean differences between treated and matched controls."
+  },
+  {
+   "id": "D22",
+   "page": 4,
+   "text": "These are not pervasive enough to indicate a sustained pre-trend or clear violation of parallel trends, but they are concerning and highlight a limitation of our quasi-experimental design and the underlying data."
+  },
+  {
+   "id": "D23",
+   "page": 4,
+   "text": "Implications and Ethical ConsiderationsAutonomous coding agents function as powerful but risky accelerators whose value depends on prior AI exposure: in our sample substantial front-loaded velocity gains materialize only when agents are a project’s first AI tool; more broadly, velocity increases likely won’t suffice, and AI adoption will need to be paired with strong quality safeguards (e.g., complexity-aware review of agent pull requests, routine refactoring, comprehensive automated tests) to prevent accumulating complexity debt."
+  },
+  {
+   "id": "D24",
+   "page": 4,
+   "text": "Teams using AI IDEs should not assume additive productivity and may instead deploy agents selectively or for tightly scoped tasks."
+  },
+  {
+   "id": "D25",
+   "page": 4,
+   "text": "Persistent complexity growth underscores the need to surface maintainability metrics directly in agent planning and prompting, while modulating behavior according to existing AI usage."
+  },
+  {
+   "id": "D26",
+   "page": 4,
+   "text": "Ethically, increased automation shifts accountability and maintainability burdens; provenance tracking, transparency of agent-generated changes, and review practices that emphasize human oversight are still essential to avoid debt."
+  },
+  {
+   "id": "D27",
+   "page": 4,
+   "text": "5 Conclusion Autonomous agents offer meaningful velocity gains only in new-to- AI settings while consistently raising complexity and warning levels across contexts, reinforcing a speed–maintainability trade-off."
+  },
+  {
+   "id": "D28",
+   "page": 4,
+   "text": "Prior exposure to AI IDEs moderates benefits but not risks, underscoring the need for selective deployment and active oversight."
+  },
+  {
+   "id": "D29",
+   "page": 4,
+   "text": "Future work should follow post-adoption trajectories over longer horizons and examine collaborative patterns that balance acceleration with sustained code quality."
+  },
+  {
+   "id": "D30",
+   "page": 5,
+   "text": "AI IDEs or Autonomous Agents?"
+  },
+  {
+   "id": "D31",
+   "page": 5,
+   "text": "Measuring the Impact of Coding Agents on Software Development MSR ’26, April 13–14, 2026, Rio de Janeiro, Brazil"
+  }
+ ],
+ "uncovered_units": [
+  "U3"
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "A4.1/I26",
+   "number": "28",
+   "unit_id": "U1",
+   "from": "I26",
+   "statement": "In this paper, we use the AIDev dataset [28] to examine how agentic coding tools affect software development velocity and quality at the repository level, reflecting their role as autonomous contributors rather than inline assistants."
+  },
+  {
+   "claim_id": "A4.1/I32",
+   "number": "1",
+   "unit_id": "U1",
+   "from": "I32",
+   "statement": "Our contributions are twofold: (1) We replicate and extend prior results on newer data and a broader ecosystem of autonomous coding agents, providing the first large-scale longitudinal evidence on agentic contributions at the repository level, and (2) We provide the first causal evidence on the differential effects of transitioning from IDE-based AI assistants to autonomous coding agents, showing how prior AI tool adoption affects both velocity and code quality."
+  },
+  {
+   "claim_id": "A4.1/I32#2",
+   "number": "2",
+   "unit_id": "U1",
+   "from": "I32",
+   "statement": "Our contributions are twofold: (1) We replicate and extend prior results on newer data and a broader ecosystem of autonomous coding agents, providing the first large-scale longitudinal evidence on agentic contributions at the repository level, and (2) We provide the first causal evidence on the differential effects of transitioning from IDE-based AI assistants to autonomous coding agents, showing how prior AI tool adoption affects both velocity and code quality."
+  },
+  {
+   "claim_id": "A4.1/D5",
+   "number": "36.3%",
+   "unit_id": "U1",
+   "from": "D5",
+   "statement": "AF repos see large average gains (+36.3%commits; +76.6% lines added), whereas IF repos show minimal changes (+3.1%; −6.3%)."
+  },
+  {
+   "claim_id": "A4.1/D5#2",
+   "number": "76.6%",
+   "unit_id": "U1",
+   "from": "D5",
+   "statement": "AF repos see large average gains (+36.3%commits; +76.6% lines added), whereas IF repos show minimal changes (+3.1%; −6.3%)."
+  },
+  {
+   "claim_id": "A4.1/D5#3",
+   "number": "3.1%",
+   "unit_id": "U1",
+   "from": "D5",
+   "statement": "AF repos see large average gains (+36.3%commits; +76.6% lines added), whereas IF repos show minimal changes (+3.1%; −6.3%)."
+  },
+  {
+   "claim_id": "A4.1/D5#4",
+   "number": "−6.3%",
+   "unit_id": "U1",
+   "from": "D5",
+   "statement": "AF repos see large average gains (+36.3%commits; +76.6% lines added), whereas IF repos show minimal changes (+3.1%; −6.3%)."
+  },
+  {
+   "claim_id": "A4.1/D6",
+   "number": "0",
+   "unit_id": "U1",
+   "from": "D6",
+   "statement": "Dynamics reveal a sharper contrast: AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added) and persistently elevated activity, with lines added remaining roughly +49–+109%through 𝑡=6."
+  },
+  {
+   "claim_id": "A4.1/D6#2",
+   "number": "111%",
+   "unit_id": "U1",
+   "from": "D6",
+   "statement": "Dynamics reveal a sharper contrast: AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added) and persistently elevated activity, with lines added remaining roughly +49–+109%through 𝑡=6."
+  },
+  {
+   "claim_id": "A4.1/D6#3",
+   "number": "216%",
+   "unit_id": "U1",
+   "from": "D6",
+   "statement": "Dynamics reveal a sharper contrast: AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added) and persistently elevated activity, with lines added remaining roughly +49–+109%through 𝑡=6."
+  },
+  {
+   "claim_id": "A4.1/D6#4",
+   "number": "49",
+   "unit_id": "U1",
+   "from": "D6",
+   "statement": "Dynamics reveal a sharper contrast: AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added) and persistently elevated activity, with lines added remaining roughly +49–+109%through 𝑡=6."
+  },
+  {
+   "claim_id": "A4.1/D6#5",
+   "number": "109%",
+   "unit_id": "U1",
+   "from": "D6",
+   "statement": "Dynamics reveal a sharper contrast: AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added) and persistently elevated activity, with lines added remaining roughly +49–+109%through 𝑡=6."
+  },
+  {
+   "claim_id": "A4.1/D6#6",
+   "number": "6",
+   "unit_id": "U1",
+   "from": "D6",
+   "statement": "Dynamics reveal a sharper contrast: AF repositories experience a spike at 𝑡=0(about +111%commits; +216%lines added) and persistently elevated activity, with lines added remaining roughly +49–+109%through 𝑡=6."
+  },
+  {
+   "claim_id": "A4.1/D27",
+   "number": "5",
+   "unit_id": "U1",
+   "from": "D27",
+   "statement": "5 Conclusion Autonomous agents offer meaningful velocity gains only in new-to- AI settings while consistently raising complexity and warning levels across contexts, reinforcing a speed–maintainability trade-off."
+  },
+  {
+   "claim_id": "A4.2/I26",
+   "number": "28",
+   "unit_id": "U1",
+   "from": "I26",
+   "statement": "In this paper, we use the AIDev dataset [28] to examine how agentic coding tools affect software development velocity and quality at the repository level, reflecting their role as autonomous contributors rather than inline assistants."
+  },
+  {
+   "claim_id": "A4.2/I32",
+   "number": "1",
+   "unit_id": "U1",
+   "from": "I32",
+   "statement": "Our contributions are twofold: (1) We replicate and extend prior results on newer data and a broader ecosystem of autonomous coding agents, providing the first large-scale longitudinal evidence on agentic contributions at the repository level, and (2) We provide the first causal evidence on the differential effects of transitioning from IDE-based AI assistants to autonomous coding agents, showing how prior AI tool adoption affects both velocity and code quality."
+  },
+  {
+   "claim_id": "A4.2/I32#2",
+   "number": "2",
+   "unit_id": "U1",
+   "from": "I32",
+   "statement": "Our contributions are twofold: (1) We replicate and extend prior results on newer data and a broader ecosystem of autonomous coding agents, providing the first large-scale longitudinal evidence on agentic contributions at the repository level, and (2) We provide the first causal evidence on the differential effects of transitioning from IDE-based AI assistants to autonomous coding agents, showing how prior AI tool adoption affects both velocity and code quality."
+  },
+  {
+   "claim_id": "A4.2/D5",
+   "number": "36.3%",
+   "unit_id": "U1",
+   "from": "D5",
+   "statement": "AF repos see large average gains (+36.3%commits; +76.6% lines added), whereas IF repos show minimal changes (+3.1%; −6.3%)."
+  },
+  {
+   "claim_id": "A4.2/D5#2",
+   "number": "76.6%",
+   "unit_id": "U1",
+   "from": "D5",
+   "statement": "AF repos see large average gains (+36.3%commits; +76.6% lines added), whereas IF repos show minimal changes (+3.1%; −6.3%)."
+  },
+  {
+   "claim_id": "A4.2/D5#3",
+   "number": "3.1%",
+   "unit_id": "U1",
+   "from": "D5",
+   "statement": "AF repos see large average gains (+36.3%commits; +76.6% lines added), whereas IF repos show minimal changes (+3.1%; −6.3%)."
+  },
+  {
+   "claim_id": "A4.2/D5#4",
+   "number": "−6.3%",
+   "unit_id": "U1",
+   "from": "D5",
+   "statement": "AF repos see large average gains (+36.3%commits; +76.6% lines added), whereas IF repos show minimal changes (+3.1%; −6.3%)."
+  },
+  {
+   "claim_id": "A4.2/D7",
+   "number": "16",
+   "unit_id": "U1",
+   "from": "D7",
+   "statement": "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6)."
+  },
+  {
+   "claim_id": "A4.2/D7#2",
+   "number": "28%",
+   "unit_id": "U1",
+   "from": "D7",
+   "statement": "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6)."
+  },
+  {
+   "claim_id": "A4.2/D7#3",
+   "number": "0",
+   "unit_id": "U1",
+   "from": "D7",
+   "statement": "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6)."
+  },
+  {
+   "claim_id": "A4.2/D7#4",
+   "number": "2",
+   "unit_id": "U1",
+   "from": "D7",
+   "statement": "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6)."
+  },
+  {
+   "claim_id": "A4.2/D7#5",
+   "number": "61%",
+   "unit_id": "U1",
+   "from": "D7",
+   "statement": "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6)."
+  },
+  {
+   "claim_id": "A4.2/D7#6",
+   "number": "−35%",
+   "unit_id": "U1",
+   "from": "D7",
+   "statement": "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6)."
+  },
+  {
+   "claim_id": "A4.2/D7#7",
+   "number": "6",
+   "unit_id": "U1",
+   "from": "D7",
+   "statement": "IF repositories show only a short-lived bump around adoption (commits +16–28%at 𝑡=0–2) before estimates return near zero and eventually turn negative (lines ∼ − 61%, commits∼ −35%by𝑡=6)."
+  },
+  {
+   "claim_id": "A5.1",
+   "number": "roughly 18% and 39%",
+   "unit_id": "U2",
+   "from": "abstract",
+   "statement": "Output quality on the open-source software development task worsened, with static-analysis warnings and cognitive complexity rising by roughly 18% and 39% respectively, indicating sustained technical debt."
+  },
+  {
+   "claim_id": "d1",
+   "number": "+22% on average and >+ 30% by 𝑡=6",
+   "unit_id": "U3",
+   "from": "discussion",
+   "statement": "IF repositories show substantial and sustained increases in comment density"
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "A4.1/I26",
+   "number": "28",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number is a citation index, not a quantity derived from the estimates.",
+   "unit_id": "U1",
+   "claimed_value": 28.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4.1/I32",
+   "number": "1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number is a list item indicator, not a data value.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4.1/I32#2",
+   "number": "2",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number is a list item indicator, not a data value.",
+   "unit_id": "U1",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4.1/D5",
+   "number": "36.3%",
+   "estimate_ids": [
+    "E1_pct"
+   ],
+   "printed_in": null,
+   "formula": "round(effect, 1)",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "E1_pct",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The claimed percentage is the estimated percentage change for AF commits rounded to one decimal place.",
+   "unit_id": "U1",
+   "claimed_value": 36.3,
+   "verified": false,
+   "computed": null,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "E1_pct",
+     "field": "effect_value",
+     "value": 36.25,
+     "source": "Table 2, col % Change (AF / IF), row Commits",
+     "page": 3
+    }
+   ],
+   "error": "Call(func=Name(id='round', ctx=Load()), args=[Name(id='effect', ctx=Load()), Constant(value=1)], keywords=[])"
+  },
+  {
+   "claim_id": "A4.1/D5#2",
+   "number": "76.6%",
+   "estimate_ids": [
+    "E17_pct"
+   ],
+   "printed_in": null,
+   "formula": "round(effect, 1)",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "E17_pct",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The claimed percentage is the estimated percentage change for AF lines added rounded to one decimal place.",
+   "unit_id": "U1",
+   "claimed_value": 76.6,
+   "verified": false,
+   "computed": null,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "E17_pct",
+     "field": "effect_value",
+     "value": 76.59,
+     "source": "Table 2, col % Change (AF / IF), row Lines Added",
+     "page": 3
+    }
+   ],
+   "error": "Call(func=Name(id='round', ctx=Load()), args=[Name(id='effect', ctx=Load()), Constant(value=1)], keywords=[])"
+  },
+  {
+   "claim_id": "A4.1/D5#3",
+   "number": "3.1%",
+   "estimate_ids": [
+    "E9_pct"
+   ],
+   "printed_in": null,
+   "formula": "round(effect, 1)",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "E9_pct",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The claimed percentage is the estimated percentage change for IF commits rounded to one decimal place.",
+   "unit_id": "U1",
+   "claimed_value": 3.1,
+   "verified": false,
+   "computed": null,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "E9_pct",
+     "field": "effect_value",
+     "value": 3.06,
+     "source": "Table 2, col % Change (AF / IF), row Commits",
+     "page": 3
+    }
+   ],
+   "error": "Call(func=Name(id='round', ctx=Load()), args=[Name(id='effect', ctx=Load()), Constant(value=1)], keywords=[])"
+  },
+  {
+   "claim_id": "A4.1/D5#4",
+   "number": "−6.3%",
+   "estimate_ids": [
+    "E25_pct"
+   ],
+   "printed_in": null,
+   "formula": "round(effect, 1)",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "E25_pct",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The claimed percentage is the estimated percentage change for IF lines added rounded to one decimal place.",
+   "unit_id": "U1",
+   "claimed_value": 6.3,
+   "verified": false,
+   "computed": null,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "E25_pct",
+     "field": "effect_value",
+     "value": -6.34,
+     "source": "Table 2, col % Change (AF / IF), row Lines Added",
+     "page": 3
+    }
+   ],
+   "error": "Call(func=Name(id='round', ctx=Load()), args=[Name(id='effect', ctx=Load()), Constant(value=1)], keywords=[])"
+  },
+  {
+   "claim_id": "A4.1/D6",
+   "number": "0",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number refers to the initial time point (month 0) of adoption, not a measured effect size.",
+   "unit_id": "U1",
+   "claimed_value": 0.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4.1/D6#2",
+   "number": "111%",
+   "estimate_ids": [
+    "E2_text"
+   ],
+   "printed_in": "E2_text.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number matches the estimated percentage increase in commits for AF repositories at month 0.",
+   "unit_id": "U1",
+   "claimed_value": 111.0,
+   "verified": true,
+   "computed": 111.0,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "E2_text",
+     "field": "effect_value",
+     "value": 111.0,
+     "source": "text",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "claim_id": "A4.1/D6#3",
+   "number": "216%",
+   "estimate_ids": [
+    "E18_text"
+   ],
+   "printed_in": "E18_text.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number matches the estimated percentage increase in lines added for AF repositories at month 0.",
+   "unit_id": "U1",
+   "claimed_value": 216.0,
+   "verified": true,
+   "computed": 216.0,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "E18_text",
+     "field": "effect_value",
+     "value": 216.0,
+     "source": "text",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "claim_id": "A4.1/D6#4",
+   "number": "49",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The lower bound of this range (49%) does not match any of the provided estimate values directly.",
+   "unit_id": "U1",
+   "claimed_value": 49.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4.1/D6#5",
+   "number": "109%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The upper bound of this range (109%) does not match any of the provided estimate values.",
+   "unit_id": "U1",
+   "claimed_value": 109.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4.1/D6#6",
+   "number": "6",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number denotes the time horizon (month 6), not an effect size.",
+   "unit_id": "U1",
+   "claimed_value": 6.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4.1/D27",
+   "number": "5",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a section number in the paper's formatting, not a data point.",
+   "unit_id": "U1",
+   "claimed_value": 5.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4.2/I26",
+   "number": "28",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This number is a citation index.",
+   "unit_id": "U1",
+   "claimed_value": 28.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4.2/I32",
+   "number": "1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a structural list item number in the text.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4.2/I32#2",
+   "number": "2",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a structural list item number in the text.",
+   "unit_id": "U1",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4.2/D5",
+   "number": "36.3%",
+   "estimate_ids": [
+    "E1_pct"
+   ],
+   "printed_in": null,
+   "formula": "round(effect, 1)",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "E1_pct",
+     "field": "effect_value"
+    }
+   ],
+   "why": "Matches the percentage effect on commits for AF rounded to one decimal place.",
+   "unit_id": "U1",
+   "claimed_value": 36.3,
+   "verified": false,
+   "computed": null,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "E1_pct",
+     "field": "effect_value",
+     "value": 36.25,
+     "source": "Table 2, col % Change (AF / IF), row Commits",
+     "page": 3
+    }
+   ],
+   "error": "Call(func=Name(id='round', ctx=Load()), args=[Name(id='effect', ctx=Load()), Constant(value=1)], keywords=[])"
+  },
+  {
+   "claim_id": "A4.2/D5#2",
+   "number": "76.6%",
+   "estimate_ids": [
+    "E17_pct"
+   ],
+   "printed_in": null,
+   "formula": "round(effect, 1)",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "E17_pct",
+     "field": "effect_value"
+    }
+   ],
+   "why": "Matches the percentage effect on lines added for AF rounded to one decimal place.",
+   "unit_id": "U1",
+   "claimed_value": 76.6,
+   "verified": false,
+   "computed": null,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "E17_pct",
+     "field": "effect_value",
+     "value": 76.59,
+     "source": "Table 2, col % Change (AF / IF), row Lines Added",
+     "page": 3
+    }
+   ],
+   "error": "Call(func=Name(id='round', ctx=Load()), args=[Name(id='effect', ctx=Load()), Constant(value=1)], keywords=[])"
+  },
+  {
+   "claim_id": "A4.2/D5#3",
+   "number": "3.1%",
+   "estimate_ids": [
+    "E9_pct"
+   ],
+   "printed_in": null,
+   "formula": "round(effect, 1)",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "E9_pct",
+     "field": "effect_value"
+    }
+   ],
+   "why": "Matches the percentage effect on commits for IF rounded to one decimal place.",
+   "unit_id": "U1",
+   "claimed_value": 3.1,
+   "verified": false,
+   "computed": null,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "E9_pct",
+     "field": "effect_value",
+     "value": 3.06,
+     "source": "Table 2, col % Change (AF / IF), row Commits",
+     "page": 3
+    }
+   ],
+   "error": "Call(func=Name(id='round', ctx=Load()), args=[Name(id='effect', ctx=Load()), Constant(value=1)], keywords=[])"
+  },
+  {
+   "claim_id": "A4.2/D5#4",
+   "number": "−6.3%",
+   "estimate_ids": [
+    "E25_pct"
+   ],
+   "printed_in": null,
+   "formula": "round(effect, 1)",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "E25_pct",
+     "field": "effect_value"
+    }
+   ],
+   "why": "Matches the percentage effect on lines added for IF rounded to one decimal place.",
+   "unit_id": "U1",
+   "claimed_value": 6.3,
+   "verified": false,
+   "computed": null,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "E25_pct",
+     "field": "effect_value",
+     "value": -6.34,
+     "source": "Table 2, col % Change (AF / IF), row Lines Added",
+     "page": 3
+    }
+   ],
+   "error": "Call(func=Name(id='round', ctx=Load()), args=[Name(id='effect', ctx=Load()), Constant(value=1)], keywords=[])"
+  },
+  {
+   "claim_id": "A4.2/D7",
+   "number": "16",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The lower bound of this range (16%) is not provided among the available estimates.",
+   "unit_id": "U1",
+   "claimed_value": 16.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4.2/D7#2",
+   "number": "28%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The upper bound of this range (28%) is not provided among the available estimates.",
+   "unit_id": "U1",
+   "claimed_value": 28.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4.2/D7#3",
+   "number": "0",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a time point index (month 0).",
+   "unit_id": "U1",
+   "claimed_value": 0.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4.2/D7#4",
+   "number": "2",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a time point index (month 2).",
+   "unit_id": "U1",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A4.2/D7#5",
+   "number": "61%",
+   "estimate_ids": [
+    "E32_text"
+   ],
+   "printed_in": null,
+   "formula": "abs(effect)",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "E32_text",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The text states the change drops by ~61%, matching the absolute value of the -61.0% estimate.",
+   "unit_id": "U1",
+   "claimed_value": 61.0,
+   "verified": true,
+   "computed": 61.0,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "E32_text",
+     "field": "effect_value",
+     "value": -61.0,
+     "source": "text",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "claim_id": "A4.2/D7#6",
+   "number": "−35%",
+   "estimate_ids": [
+    "E16_text"
+   ],
+   "printed_in": "E16_text.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "Matches the estimated percentage change for commits in IF repositories at month 6 exactly.",
+   "unit_id": "U1",
+   "claimed_value": 35.0,
+   "verified": true,
+   "computed": 35.0,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "E16_text",
+     "field": "effect_value",
+     "value": -35.0,
+     "source": "text",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "claim_id": "A4.2/D7#7",
+   "number": "6",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This is a time point index (month 6).",
+   "unit_id": "U1",
+   "claimed_value": 6.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "A5.1",
+   "number": "roughly 18% and 39%",
+   "estimate_ids": [
+    "E65_pct",
+    "E81_pct"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This string combines two separate metrics; 18% matches the rounded static analysis warning effect (17.73%), but the 39% complexity effect cannot be fully derived from the provided estimate of 34.85%.",
+   "unit_id": "U2",
+   "claimed_value": 18.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d1",
+   "number": "+22% on average and >+ 30% by 𝑡=6",
+   "estimate_ids": [
+    "E57_pct",
+    "E64_text"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "This string combines two statistics (22% matches the rounded 22.30% average and 30% matches the month 6 estimate) so it cannot be expressed by a single mathematical formula.",
+   "unit_id": "U3",
+   "claimed_value": 22.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "A4.1",
+    "A4.2"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → several numbers → results lead",
+   "main": [
+    "E1_beta",
+    "E2_text",
+    "E9_beta",
+    "E16_text",
+    "E17_beta",
+    "E18_text",
+    "E25_beta",
+    "E32_text"
+   ],
+   "chain": null,
+   "note": "numbers: 111%, 216%, 3.1%, 36.3%, 61%, 76.6%, −35%, −6.3%"
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "A5.1"
+   ],
+   "numeric_claims": [
+    "A5.1"
+   ],
+   "branch": "one claim, numeric → no chain found → results lead",
+   "main": [
+    "E33_beta",
+    "E41_beta",
+    "E65_beta",
+    "E73_beta",
+    "E81_beta",
+    "E82_text",
+    "E87_text",
+    "E89_beta"
+   ],
+   "chain": null,
+   "note": "the claimed number was not traced to an estimate of this unit"
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "d1",
+    "d2"
+   ],
+   "numeric_claims": [
+    "d1"
+   ],
+   "branch": "no abstract claim → the discussion's: several claims, one numeric → prefer it → no chain → results lead",
+   "main": [
+    "E49_beta",
+    "E57_beta",
+    "E64_text"
+   ],
+   "chain": null,
+   "note": "the claimed number was not traced to an estimate of this unit"
+  }
+ ]
+}

@@ -1,0 +1,672 @@
+{
+ "tasks": [
+  {
+   "quote": "Participants were randomly assigned to one condition in the two (task complexity: low vs high) by two (partner: human vs LLM) between-participants design.",
+   "page": 4,
+   "task_id": "T1",
+   "name": "Experiment 1",
+   "description": "Participants completed a 10-minute creative ideation task (either a simple task of proposing alternative uses for a tire, or a complex task of proposing innovative features for VR glasses) in an online chat system, collaborating with either a human research assistant or an LLM partner.",
+   "sample": "204 participants with experience using LLM tools",
+   "check": "page"
+  },
+  {
+   "quote": "Participants were randomly assigned to one condition in the two (task complexity: low vs high) by two (LLM response type: batch-responsive vs constrained-responsive) between-participants design.",
+   "page": 5,
+   "task_id": "T2",
+   "name": "Experiment 2",
+   "description": "Participants completed a 10-minute creative ideation task (simple or complex) collaborating with an LLM partner that provided either batch responses (10 ideas per response) or constrained responses (2 ideas per response).",
+   "sample": "204 participants with experience using LLM tools",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "When participants were assigned to collaborate with a human partner, LLM was excluded from the room.",
+   "page": 3,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Human partner",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Participants collaborated with a human research assistant who provided ideas from a pre-compiled human idea pool.",
+   "sample": "Participants in the human partner condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "In addition, we integrated ERNIE Bot, the knowledge-enhanced large language model developed by Baidu, as an LLM partner.",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "LLM partner",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Participants collaborated with an ERNIE Bot LLM partner that randomly selected five ideas from a pre-compiled LLM idea pool as responses each time.",
+   "sample": "Participants in the LLM partner condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "batch-responsive LLM: each response contained ten different ideas",
+   "page": 5,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Batch-responsive LLM",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Participants collaborated with an LLM partner configured to generate ten different ideas in each response.",
+   "sample": "Participants in the batch-responsive LLM condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "constrained-responsive LLM: each response contained two different ideas",
+   "page": 5,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Constrained-responsive LLM",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Participants collaborated with an LLM partner configured to generate two different ideas in each response.",
+   "sample": "Participants in the constrained-responsive LLM condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Self-reported creativity was measured using a scale (e.g., “How do you rate your creative performance in this task? ”).",
+   "page": 5,
+   "outcome_id": "O1",
+   "measure": "Self-reported creativity",
+   "unit": "5-point scale",
+   "direction": "up",
+   "how_measured": "Self-reported creativity was measured using a scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The two experts were asked to independently rate each idea based on its overall novelty and usefulness, using a 5-point rating scale",
+   "page": 5,
+   "outcome_id": "O2",
+   "measure": "Objective creativity",
+   "unit": "5-point scale",
+   "direction": "up",
+   "how_measured": "Rated by two independent external experts based on overall novelty and usefulness, then averaged.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We then calculated the gap as the difference between the self-reported creativity (subjective score) and the objective creativity score.",
+   "page": 5,
+   "outcome_id": "O3",
+   "measure": "Gap between self-reported and objective creativity",
+   "unit": "Difference in score",
+   "direction": "neutral",
+   "how_measured": "Calculated as the difference between the self-reported creativity (subjective score) and the objective creativity score.",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": "self_assessment_bias",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Two experts were asked to independently rate each idea based on its overall similarity to the ideas already generated by LLM.",
+   "page": 5,
+   "outcome_id": "O4",
+   "measure": "Creative fixation",
+   "unit": "3-point scale",
+   "direction": "down",
+   "how_measured": "Rated by two experts on a 3-point scale based on overall similarity to the ideas already generated by LLM, then averaged.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Inspirational stimulation was measured using ﬁve items from Bottger et al.",
+   "page": 5,
+   "outcome_id": "O5",
+   "measure": "Inspirational stimulation",
+   "unit": "5-point scale",
+   "direction": "up",
+   "how_measured": "Self-reported using a five-item scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Under the constrained-responsive LLM condition, participants perceived that the number of ideas contained in each response of the LLM is signi ﬁcantly less than that under the batch-responsive LLM condition",
+   "page": 6,
+   "outcome_id": "O6",
+   "measure": "Perceived number of ideas per response",
+   "unit": "Scale",
+   "direction": "neutral",
+   "how_measured": "Self-reported perception of the number of ideas contained in each response of the LLM.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "A one-way ANOVA revealed a signi ﬁcant main effect of the partner type... Participants collaborating with an LLM partner (compared to a human partner) rated their proposed ideas as less creative",
+   "page": 5,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Self-reported creativity, for full sample.",
+   "check": "fragments"
+  },
+  {
+   "quote": "the objective creativity score of the AI collaboration group was signi ﬁcantly higher than that of the human collaboration group",
+   "page": 5,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Objective creativity, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "In complex tasks, participants who collaborate with an LLM partner were rated as less creative in their ideas compared to those who collaborate with a human partner",
+   "page": 5,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Complex task",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Objective creativity, for Complex task.",
+   "check": "page"
+  },
+  {
+   "quote": "In simple tasks, participants collaborating with an LLM partner were rated as more creative in their ideas compared to collaborating with a human partner",
+   "page": 5,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Simple task",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Objective creativity, for Simple task.",
+   "check": "page"
+  },
+  {
+   "quote": "we also replicated a signi ﬁcant interaction effect between task complexity and partner type",
+   "page": 5,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Complex vs simple task",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Objective creativity, for Complex vs simple task.",
+   "check": "page"
+  },
+  {
+   "quote": "An independent-samples t-test on this gap revealed a signiﬁcant difference between groups... the human collaboration group showed a larger gap",
+   "page": 5,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Gap between self-reported and objective creativity, for full sample.",
+   "check": "fragments"
+  },
+  {
+   "quote": "we found that collaborating with an LLM partner (compared to collaborating with a human partner) signi ﬁcantly increased creativity ﬁxation in complex tasks",
+   "page": 6,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Complex task",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Creative fixation, for Complex task.",
+   "check": "page"
+  },
+  {
+   "quote": "but not signi ﬁcant under simple task conditions (ωM1 = −0.003; 95% CI; (−0.044, 0.045));",
+   "page": 6,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Simple task",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Creative fixation, for Simple task.",
+   "check": "near_page"
+  },
+  {
+   "quote": "In addition, the index of moderated mediation was signi ﬁcant and negative",
+   "page": 6,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Complex vs simple task",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Creative fixation, for Complex vs simple task.",
+   "check": "page"
+  },
+  {
+   "quote": "We found that collaborating with an LLM partner (compared to collaborating with a human partner) positively inﬂuences cognitive stimulation",
+   "page": 6,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Inspirational stimulation, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The indirect effects were positively signi ﬁcant in both the complex task conditions",
+   "page": 6,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Complex task",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Inspirational stimulation, for Complex task.",
+   "check": "page"
+  },
+  {
+   "quote": "and the simple task conditions (ωM2 = 0.665; 95% CI; (0.271, 1.133))",
+   "page": 6,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Simple task",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Inspirational stimulation, for Simple task.",
+   "check": "near_page"
+  },
+  {
+   "quote": "while the index of moderated mediation was not signi ﬁcant",
+   "page": 6,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "Complex vs simple task",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In Experiment 1, LLM partner versus Human partner on Inspirational stimulation, for Complex vs simple task.",
+   "check": "page"
+  },
+  {
+   "quote": "There was no signi ﬁcant difference in the self-reported creativity of participants collaborating with batch-responsive LLM and constraint-responsive LLM",
+   "page": 6,
+   "estimand_id": "E14",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Experiment 2, Constrained-responsive LLM versus Batch-responsive LLM on Self-reported creativity, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Under the constrained-responsive LLM condition, participants perceived that the number of ideas contained in each response of the LLM is signi ﬁcantly less than that under the batch-responsive LLM condition",
+   "page": 6,
+   "estimand_id": "E15",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Experiment 2, Constrained-responsive LLM versus Batch-responsive LLM on Perceived number of ideas per response, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Our 2 (LLM response type) × 2 (task complexity) ANOVA analysis showed that LLM response type... had no signi ﬁcant effect on creativity.",
+   "page": 6,
+   "estimand_id": "E16",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Experiment 2, Constrained-responsive LLM versus Batch-responsive LLM on Objective creativity, for full sample.",
+   "check": "fragments"
+  },
+  {
+   "quote": "In complex tasks, participants who collaborate with batch-responsive LLM were rated as less creative in their ideas compared to those who collaborate with constrained-responsive LLM",
+   "page": 7,
+   "estimand_id": "E17",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "Complex task",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Experiment 2, Constrained-responsive LLM versus Batch-responsive LLM on Objective creativity, for Complex task.",
+   "check": "near_page"
+  },
+  {
+   "quote": "In simple tasks, participants who collaborate with batch-responsive LLM were rated as more creative in their ideas compared to those who collaborate with constrained-responsive LLM",
+   "page": 7,
+   "estimand_id": "E18",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "Simple task",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Experiment 2, Constrained-responsive LLM versus Batch-responsive LLM on Objective creativity, for Simple task.",
+   "check": "page"
+  },
+  {
+   "quote": "we also replicated a signi ﬁcant interaction effect between LLM response type and task complexity",
+   "page": 6,
+   "estimand_id": "E19",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "Complex vs simple task",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 4"
+   ],
+   "statement": "In Experiment 2, Constrained-responsive LLM versus Batch-responsive LLM on Objective creativity, for Complex vs simple task.",
+   "check": "page"
+  },
+  {
+   "quote": "we found that collaborating with constrained-responsive LLM (compared to collaborating with batch-responsive LLM) signi ﬁcantly decreased creativity ﬁxation in complex tasks",
+   "page": 7,
+   "estimand_id": "E20",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "Complex task",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Experiment 2, Constrained-responsive LLM versus Batch-responsive LLM on Creative fixation, for Complex task.",
+   "check": "page"
+  },
+  {
+   "quote": "but not signi ﬁcant under simple task conditions (ωM1 = 0.018; 95% CI; (−0.043, 0.090));",
+   "page": 7,
+   "estimand_id": "E21",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "Simple task",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Experiment 2, Constrained-responsive LLM versus Batch-responsive LLM on Creative fixation, for Simple task.",
+   "check": "near_page"
+  },
+  {
+   "quote": "In addition, the index of moderated mediation was signi ﬁcant and positive",
+   "page": 7,
+   "estimand_id": "E22",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "Complex vs simple task",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Experiment 2, Constrained-responsive LLM versus Batch-responsive LLM on Creative fixation, for Complex vs simple task.",
+   "check": "page"
+  },
+  {
+   "quote": "We found that collaborating with constrained-responsive LLM (compared to collaborating with batch-responsive LLM) negatively in ﬂuenced cognitive stimulation in simple tasks",
+   "page": 7,
+   "estimand_id": "E23",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "Simple task",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Experiment 2, Constrained-responsive LLM versus Batch-responsive LLM on Inspirational stimulation, for Simple task.",
+   "check": "page"
+  },
+  {
+   "quote": "but not signi ﬁcant under complex task conditions (ωM2 = 0.012; 95% CI; (−0.067, 0.103))",
+   "page": 7,
+   "estimand_id": "E24",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "Complex task",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Experiment 2, Constrained-responsive LLM versus Batch-responsive LLM on Inspirational stimulation, for Complex task.",
+   "check": "near_page"
+  },
+  {
+   "quote": "while the index of moderated mediation was positively signi ﬁcant",
+   "page": 7,
+   "estimand_id": "E25",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "Complex vs simple task",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 5"
+   ],
+   "statement": "In Experiment 2, Constrained-responsive LLM versus Batch-responsive LLM on Inspirational stimulation, for Complex vs simple task.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "The complex task required participants to propose innovative feature points and solutions for the product (VR glasses) developed by the enterprise.",
+   "page": 4,
+   "label": "Complex task",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "Participants assigned to the complex task, which involves proposing innovative feature points and solutions for enterprise products (VR glasses).",
+   "ordered_by": "task complexity",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "The simple task required participants to propose creative uses for the tire as an item.",
+   "page": 4,
+   "label": "Simple task",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "Participants assigned to the simple task, which is an alternative use test for a tire.",
+   "ordered_by": "task complexity",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "we also replicated a signi ﬁcant interaction effect between task complexity and partner type",
+   "page": 5,
+   "label": "Complex vs simple task",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "The interaction effect comparing the AI effect in the complex task to the AI effect in the simple task.",
+   "ordered_by": "task complexity",
+   "position": "high",
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

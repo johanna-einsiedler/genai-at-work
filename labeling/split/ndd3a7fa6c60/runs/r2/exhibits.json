@@ -1,0 +1,746 @@
+{
+ "tables": [
+  {
+   "id": "Table 1",
+   "page": 14,
+   "caption": "Table 1| Semantic dispersion (𝐷𝑐) and homogenization index (𝐻 𝐼𝑐) across human writing conditions and the AI-only reference corpus. Centroid dispersion (𝐷𝑐) measures the mean squared Euclidean distance of essay embeddings to their condition centroid, with brackets reporting 95% percentile bootstrap confidence intervals (5,000 resamples). The Homogenization Index is defined relative to the Human-Only baseline (𝐻 𝐼𝑐 = 1 −𝐷 𝑐/𝐷human), where positive values reflect semantic compression. The AI-only corpus has lower estimated dispersion (𝐻 𝐼𝑐 =+ 63.6%); participant-condition estimates are descriptively similar. These intervals do not establish between-condition equivalence.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Condition",
+      "𝑛",
+      "Mean Semantic Dispersion (𝐷𝑐) [95% Bootstrap CI]",
+      "Homogenization Index (𝐻 𝐼𝑐 vs. Human-Only)"
+     ],
+     "rows": [
+      [
+       "Human-Only",
+       "99",
+       "0.179 [0.167, 0.188]",
+       "0.000(baseline)"
+      ],
+      [
+       "Engage-to-Unlock",
+       "107",
+       "0.187 [0.178, 0.193]",
+       "-0.045(-4.5%)"
+      ],
+      [
+       "Time-Matched Unlock",
+       "94",
+       "0.188 [0.177, 0.195]",
+       "-0.048(-4.8%)"
+      ],
+      [
+       "Standard Chatbot",
+       "98",
+       "0.188 [0.178, 0.194]",
+       "-0.050(-5.0%)"
+      ],
+      [
+       "AI-only reference",
+       "100",
+       "0.065 [0.061, 0.068]",
+       "+0.636(+63.6%)"
+      ]
+     ],
+     "markdown": "| Condition | 𝑛 | Mean Semantic Dispersion (𝐷𝑐) [95% Bootstrap CI] | Homogenization Index (𝐻 𝐼𝑐 vs. Human-Only) |\n|---|---|---|---|\n| Human-Only | 99 | 0.179 [0.167, 0.188] | 0.000(baseline) |\n| Engage-to-Unlock | 107 | 0.187 [0.178, 0.193] | -0.045(-4.5%) |\n| Time-Matched Unlock | 94 | 0.188 [0.177, 0.195] | -0.048(-4.8%) |\n| Standard Chatbot | 98 | 0.188 [0.178, 0.194] | -0.050(-5.0%) |\n| AI-only reference | 100 | 0.065 [0.061, 0.068] | +0.636(+63.6%) |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 15,
+   "cells_found": 15,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 2",
+   "page": 16,
+   "caption": "Table 2| Verbatim text overlap metrics across all groups. Length is the total essay words (𝑀±𝑆𝐷 ). Source Document Usageevaluates verbatim borrowing from source reading materials using an𝑛≥ 8 sliding window.AI Response Usageevaluates borrowing from chatbot responses via editor paste telemetry and sequence matching (𝑛= 299).Coverageis the proportion of essay words matching the corresponding source (𝑀±𝑆𝐷 ).Match %is the percentage of essays containing at least one verbatim 𝑛≥ 8sequence match.Paste %is the percentage of participants who performed at least one logged clipboard paste from the source or chatbot into the essay editor, regardless of whether the pasted text remained in the final essay.",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Condition",
+      "Length",
+      "Source Document Usage Coverage",
+      "Source Document Usage Match",
+      "Source Document Usage Paste",
+      "AI Response Usage Coverage",
+      "AI Response Usage Match",
+      "AI Response Usage Paste"
+     ],
+     "rows": [
+      [
+       "Time-Matched Unlock",
+       "285.6±96.7",
+       "5.39%±11.01%",
+       "52.1%",
+       "11.7%",
+       "24.51%±39.70%",
+       "38.3%",
+       "25.5%"
+      ],
+      [
+       "Engage-to-Unlock",
+       "299.2±101.3",
+       "4.46%±8.01%",
+       "47.7%",
+       "12.1%",
+       "27.32%±39.81%",
+       "46.7%",
+       "29.9%"
+      ],
+      [
+       "Standard Chatbot",
+       "308.3±138.9",
+       "2.94%±4.93%",
+       "39.8%",
+       "8.2%",
+       "47.16%±43.84%",
+       "71.4%",
+       "40.8%"
+      ],
+      [
+       "Human-Only",
+       "277.1±102.7",
+       "4.88%±10.43%",
+       "46.5%",
+       "15.2%",
+       "—",
+       "—",
+       "—"
+      ],
+      [
+       "AI-only reference",
+       "495.5±38.3",
+       "2.03%±1.59%",
+       "74.0%",
+       "—",
+       "—",
+       "—",
+       "—"
+      ]
+     ],
+     "markdown": "| Condition | Length | Source Document Usage Coverage | Source Document Usage Match | Source Document Usage Paste | AI Response Usage Coverage | AI Response Usage Match | AI Response Usage Paste |\n|---|---|---|---|---|---|---|---|\n| Time-Matched Unlock | 285.6±96.7 | 5.39%±11.01% | 52.1% | 11.7% | 24.51%±39.70% | 38.3% | 25.5% |\n| Engage-to-Unlock | 299.2±101.3 | 4.46%±8.01% | 47.7% | 12.1% | 27.32%±39.81% | 46.7% | 29.9% |\n| Standard Chatbot | 308.3±138.9 | 2.94%±4.93% | 39.8% | 8.2% | 47.16%±43.84% | 71.4% | 40.8% |\n| Human-Only | 277.1±102.7 | 4.88%±10.43% | 46.5% | 15.2% | — | — | — |\n| AI-only reference | 495.5±38.3 | 2.03%±1.59% | 74.0% | — | — | — | — |"
+    }
+   ],
+   "notes": "†Essays in the AI-only corpus were generated entirely by the model and have no interaction telemetry; Human-Only participants had no AI access (—).",
+   "cells_checked": 28,
+   "cells_found": 28,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 3",
+   "page": 27,
+   "caption": "Table 3| Participant Demographic Characteristics across Experimental Conditions.Values are counts and within-condition percentages unless otherwise noted (𝑁= 398). No statistically significant differences in demographic characteristics were detected across conditions (all𝑝 > . 30; one-way ANOVA for age and Pearson𝜒2 tests for categorical measures).",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Demographic Characteristic",
+      "Engage-to-Unlock (107)",
+      "Standard Chatbot (98)",
+      "Human-Only (99)",
+      "Time-Matched Unlock (94)",
+      "Total (398)"
+     ],
+     "rows": [
+      [
+       "Sample Size",
+       "107 (26.9%)",
+       "98 (24.6%)",
+       "99 (24.9%)",
+       "94 (23.6%)",
+       "398 (100.0%)"
+      ],
+      [
+       "Age (years), Mean±SD",
+       "36.0±10.2",
+       "36.9±12.9",
+       "35.7±11.8",
+       "34.0±11.1",
+       "35.7±11.5"
+      ]
+     ],
+     "markdown": "| Demographic Characteristic | Engage-to-Unlock (107) | Standard Chatbot (98) | Human-Only (99) | Time-Matched Unlock (94) | Total (398) |\n|---|---|---|---|---|---|\n| Sample Size | 107 (26.9%) | 98 (24.6%) | 99 (24.9%) | 94 (23.6%) | 398 (100.0%) |\n| Age (years), Mean±SD | 36.0±10.2 | 36.9±12.9 | 35.7±11.8 | 34.0±11.1 | 35.7±11.5 |"
+    },
+    {
+     "panel": "Gender / Sex,𝑛(%)",
+     "header": [
+      "Demographic Characteristic",
+      "Engage-to-Unlock (107)",
+      "Standard Chatbot (98)",
+      "Human-Only (99)",
+      "Time-Matched Unlock (94)",
+      "Total (398)"
+     ],
+     "rows": [
+      [
+       "Female",
+       "61 (57.0%)",
+       "49 (50.0%)",
+       "46 (46.5%)",
+       "48 (51.1%)",
+       "204 (51.3%)"
+      ],
+      [
+       "Male",
+       "42 (39.3%)",
+       "46 (46.9%)",
+       "51 (51.5%)",
+       "45 (47.9%)",
+       "184 (46.2%)"
+      ],
+      [
+       "Non-binary / Other / Unspecified",
+       "4 (3.7%)",
+       "3 (3.1%)",
+       "2 (2.0%)",
+       "1 (1.1%)",
+       "10 (2.5%)"
+      ]
+     ],
+     "markdown": "**Gender / Sex,𝑛(%)**\n| Demographic Characteristic | Engage-to-Unlock (107) | Standard Chatbot (98) | Human-Only (99) | Time-Matched Unlock (94) | Total (398) |\n|---|---|---|---|---|---|\n| Female | 61 (57.0%) | 49 (50.0%) | 46 (46.5%) | 48 (51.1%) | 204 (51.3%) |\n| Male | 42 (39.3%) | 46 (46.9%) | 51 (51.5%) | 45 (47.9%) | 184 (46.2%) |\n| Non-binary / Other / Unspecified | 4 (3.7%) | 3 (3.1%) | 2 (2.0%) | 1 (1.1%) | 10 (2.5%) |"
+    },
+    {
+     "panel": "Geographic Cohort / Country,𝑛(%)",
+     "header": [
+      "Demographic Characteristic",
+      "Engage-to-Unlock (107)",
+      "Standard Chatbot (98)",
+      "Human-Only (99)",
+      "Time-Matched Unlock (94)",
+      "Total (398)"
+     ],
+     "rows": [
+      [
+       "Canada (CA)",
+       "21 (19.6%)",
+       "17 (17.3%)",
+       "17 (17.2%)",
+       "16 (17.0%)",
+       "71 (17.8%)"
+      ],
+      [
+       "India (IN)",
+       "8 (7.5%)",
+       "8 (8.2%)",
+       "8 (8.1%)",
+       "13 (13.8%)",
+       "37 (9.3%)"
+      ],
+      [
+       "South Africa (SA)",
+       "15 (14.0%)",
+       "15 (15.3%)",
+       "13 (13.1%)",
+       "14 (14.9%)",
+       "57 (14.3%)"
+      ],
+      [
+       "United Kingdom (UK)",
+       "18 (16.8%)",
+       "20 (20.4%)",
+       "18 (18.2%)",
+       "18 (19.1%)",
+       "74 (18.6%)"
+      ],
+      [
+       "United States (US)",
+       "45 (42.1%)",
+       "38 (38.8%)",
+       "43 (43.4%)",
+       "33 (35.1%)",
+       "159 (39.9%)"
+      ]
+     ],
+     "markdown": "**Geographic Cohort / Country,𝑛(%)**\n| Demographic Characteristic | Engage-to-Unlock (107) | Standard Chatbot (98) | Human-Only (99) | Time-Matched Unlock (94) | Total (398) |\n|---|---|---|---|---|---|\n| Canada (CA) | 21 (19.6%) | 17 (17.3%) | 17 (17.2%) | 16 (17.0%) | 71 (17.8%) |\n| India (IN) | 8 (7.5%) | 8 (8.2%) | 8 (8.1%) | 13 (13.8%) | 37 (9.3%) |\n| South Africa (SA) | 15 (14.0%) | 15 (15.3%) | 13 (13.1%) | 14 (14.9%) | 57 (14.3%) |\n| United Kingdom (UK) | 18 (16.8%) | 20 (20.4%) | 18 (18.2%) | 18 (19.1%) | 74 (18.6%) |\n| United States (US) | 45 (42.1%) | 38 (38.8%) | 43 (43.4%) | 33 (35.1%) | 159 (39.9%) |"
+    },
+    {
+     "panel": "Employment Status,𝑛(%)",
+     "header": [
+      "Demographic Characteristic",
+      "Engage-to-Unlock (107)",
+      "Standard Chatbot (98)",
+      "Human-Only (99)",
+      "Time-Matched Unlock (94)",
+      "Total (398)"
+     ],
+     "rows": [
+      [
+       "Full-Time",
+       "54 (50.5%)",
+       "47 (48.0%)",
+       "50 (50.5%)",
+       "49 (52.1%)",
+       "200 (50.3%)"
+      ],
+      [
+       "Part-Time",
+       "16 (15.0%)",
+       "16 (16.3%)",
+       "18 (18.2%)",
+       "21 (22.3%)",
+       "71 (17.8%)"
+      ],
+      [
+       "Unemployed (job seeking)",
+       "13 (12.1%)",
+       "9 (9.2%)",
+       "17 (17.2%)",
+       "11 (11.7%)",
+       "50 (12.6%)"
+      ],
+      [
+       "Not in paid work",
+       "10 (9.3%)",
+       "5 (5.1%)",
+       "3 (3.0%)",
+       "4 (4.3%)",
+       "22 (5.5%)"
+      ],
+      [
+       "Other / Job starting soon",
+       "6 (5.6%)",
+       "9 (9.2%)",
+       "6 (6.1%)",
+       "4 (4.3%)",
+       "25 (6.3%)"
+      ],
+      [
+       "Unknown / Unspecified",
+       "8 (7.5%)",
+       "12 (12.2%)",
+       "5 (5.1%)",
+       "5 (5.3%)",
+       "30 (7.5%)"
+      ]
+     ],
+     "markdown": "**Employment Status,𝑛(%)**\n| Demographic Characteristic | Engage-to-Unlock (107) | Standard Chatbot (98) | Human-Only (99) | Time-Matched Unlock (94) | Total (398) |\n|---|---|---|---|---|---|\n| Full-Time | 54 (50.5%) | 47 (48.0%) | 50 (50.5%) | 49 (52.1%) | 200 (50.3%) |\n| Part-Time | 16 (15.0%) | 16 (16.3%) | 18 (18.2%) | 21 (22.3%) | 71 (17.8%) |\n| Unemployed (job seeking) | 13 (12.1%) | 9 (9.2%) | 17 (17.2%) | 11 (11.7%) | 50 (12.6%) |\n| Not in paid work | 10 (9.3%) | 5 (5.1%) | 3 (3.0%) | 4 (4.3%) | 22 (5.5%) |\n| Other / Job starting soon | 6 (5.6%) | 9 (9.2%) | 6 (6.1%) | 4 (4.3%) | 25 (6.3%) |\n| Unknown / Unspecified | 8 (7.5%) | 12 (12.2%) | 5 (5.1%) | 5 (5.3%) | 30 (7.5%) |"
+    },
+    {
+     "panel": "Education Level,𝑛(%)",
+     "header": [
+      "Demographic Characteristic",
+      "Engage-to-Unlock (107)",
+      "Standard Chatbot (98)",
+      "Human-Only (99)",
+      "Time-Matched Unlock (94)",
+      "Total (398)"
+     ],
+     "rows": [
+      [
+       "Undergraduate degree (BA/BSc/other)",
+       "104 (97.2%)",
+       "95 (96.9%)",
+       "97 (98.0%)",
+       "92 (97.9%)",
+       "388 (97.5%)"
+      ],
+      [
+       "Graduate degree (MA/MSc/PhD)",
+       "0 (0.0%)",
+       "0 (0.0%)",
+       "0 (0.0%)",
+       "1 (1.1%)",
+       "1 (0.3%)"
+      ],
+      [
+       "Unknown / Unspecified",
+       "3 (2.8%)",
+       "3 (3.1%)",
+       "2 (2.0%)",
+       "1 (1.1%)",
+       "9 (2.3%)"
+      ]
+     ],
+     "markdown": "**Education Level,𝑛(%)**\n| Demographic Characteristic | Engage-to-Unlock (107) | Standard Chatbot (98) | Human-Only (99) | Time-Matched Unlock (94) | Total (398) |\n|---|---|---|---|---|---|\n| Undergraduate degree (BA/BSc/other) | 104 (97.2%) | 95 (96.9%) | 97 (98.0%) | 92 (97.9%) | 388 (97.5%) |\n| Graduate degree (MA/MSc/PhD) | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 1 (1.1%) | 1 (0.3%) |\n| Unknown / Unspecified | 3 (2.8%) | 3 (3.1%) | 2 (2.0%) | 1 (1.1%) | 9 (2.3%) |"
+    }
+   ],
+   "notes": "Values are counts and within-condition percentages unless otherwise noted (𝑁= 398).",
+   "cells_checked": 60,
+   "cells_found": 60,
+   "check": "table_cells"
+  }
+ ],
+ "figures": [
+  {
+   "id": "Figure 1",
+   "page": 5,
+   "caption": "Figure 1 | Study procedure and interfaces.Top:Introduction and pre-task survey (∼5 min), argumentative writing (∼20 min), post-writing survey (∼5 min), passage evaluation (∼20 min), and final survey (∼10 min). Task durations were suggested, not enforced. Both tasks used the same four source summaries; passage evaluation was completed without AI assistance.Bottom left:The Engage-to-Unlock and Time-Matched Unlock Access writing interface, with source materials, the conversational assistant and access indicators, and the essay editor. The circular progress indicator reflected the writer’s own draft development in Engage-to-Unlock and replayed the matched Engage-to-Unlock participant’s progress on the same timeline in Time-Matched Unlock.Bottom right:The passage-evaluation interface, showing a passage, soundness judgment, error classification, 7-point judgment confidence, and an excerpt quotation field. The shared source-material panel remained available but is omitted from this screenshot.",
+   "numbers": [],
+   "note": "Flowchart showing durations",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 2",
+   "page": 13,
+   "caption": "Figure 2 | Global and local semantic representation of Task 1 essays for all conditions and the AI-only reference corpus, embedded via Gemini Embedding 2,𝐿2-normalized. Individual points denote individual essay submissions, shaded dashed contours represent 95% bivariate normal confidence ellipses, and large black-outlined diamonds indicate condition centroids.(A) PC1 vs. PC2 (Global Variation):Principal Component 1 (17.91% variance explained) shows separation across the five observed corpora in an exploratory, unadjusted omnibus test (𝐹( 4, 493)= 255.62, 𝑝 < . 001), with the AI-only centroid at𝜇=+ 0.291and participant-condition centroids at 𝜇∈ [− 0.122,− 0.014]. PC2 (4.44% variance explained) shows no significant condition separation (𝐹( 4, 493)= 0.56, 𝑝= .693).(B) PC1 vs. PC3 (Secondary Structure):Principal Component 3 (3.61% variance explained; exploratory, unadjusted omnibus𝐹( 4, 493)= 13.59, 𝑝 < . 001) shows an additional difference across the five corpora; the reported AI-only centroid is𝜇=− 0.049. Standard Chatbot has a PC1 centroid (𝜇=− 0.014) between Human-Only (𝜇=− 0.122) and the AI-only centroid.(C)t-SNELocalManifold Geometry:Two-dimensional non-linear projection (perplexity = 30, seed = 42, initialized from the top 50 PCs). AI-only essays form a dense, isolated cluster in the lower-right quadrant (10-NN condition purity = 98.0%). In contrast, all four participant conditions span a wide, overlapping manifold, with some Standard Chatbot essays positioned near the AI-only cluster in the projection.",
+   "numbers": [],
+   "note": "Scatterplots of semantic representation",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 3",
+   "page": 17,
+   "caption": "Figure 3 | Distribution of flawed passage evaluation outcomes (1,592 trials across 398 participants), segmented intoMissed detection(gray),Detected but wrong diagnosis(orange), andDetected and correct diagnosis(teal). While overall passage evaluation accuracy ranged across conditions (61.6%–66.4%), Engage-to-Unlockachieved markedly higher diagnostic accuracy once a flaw was identified (90.4% vs.78.1%in Standard Chatbot;𝑝 Holm =.003).",
+   "numbers": [
+    {
+     "label": "Human-only Missed detection",
+     "value": "55.3%"
+    },
+    {
+     "label": "Human-only Detected but wrong diagnosis",
+     "value": "9.6%"
+    },
+    {
+     "label": "Human-only Detected and correct diagnosis",
+     "value": "35.1%"
+    },
+    {
+     "label": "Standard Chatbot Missed detection",
+     "value": "51.0%"
+    },
+    {
+     "label": "Standard Chatbot Detected but wrong diagnosis",
+     "value": "10.7%"
+    },
+    {
+     "label": "Standard Chatbot Detected and correct diagnosis",
+     "value": "38.3%"
+    },
+    {
+     "label": "Engage-to-Unlock Missed detection",
+     "value": "51.2%"
+    },
+    {
+     "label": "Engage-to-Unlock Detected but wrong diagnosis",
+     "value": "4.7%"
+    },
+    {
+     "label": "Engage-to-Unlock Detected and correct diagnosis",
+     "value": "44.2%"
+    },
+    {
+     "label": "Time-Matched Unlock Missed detection",
+     "value": "46.5%"
+    },
+    {
+     "label": "Time-Matched Unlock Detected but wrong diagnosis",
+     "value": "8.8%"
+    },
+    {
+     "label": "Time-Matched Unlock Detected and correct diagnosis",
+     "value": "44.7%"
+    }
+   ],
+   "note": "Stacked bar chart of passage evaluation outcomes",
+   "numbers_checked": 12,
+   "numbers_found": 12
+  },
+  {
+   "id": "Figure 4",
+   "page": 18,
+   "caption": "Figure 4 | Task 2 evaluation efficiency across experimental conditions. Panels show condition means with 95% confidence intervals for (A) passage evaluation efficiency, (B) conditional error classification efficiency, and (C) complete diagnosis efficiency. All panels report % accuracy per minute of Task 2 duration. Panels A and C use fixed accuracy denominators of eight passages and four flawed passages, respectively, so their values are constant rescalings of correctly judged passages or complete diagnoses per minute. Panel B uses each participant’s number of detected flaws as the accuracy denominator; it is not a constant rescaling of correctly classified flaws per minute. Upper-left boxes show omnibus Welch one-way ANOVAs across the four conditions. Brackets indicate planned pairwise contrasts comparing Engage-to-Unlock with Standard Chatbot and Time-Matched Unlock (∗ 𝑝 < . 05, ∗∗ 𝑝 < . 01, ∗∗∗ 𝑝 < .001.",
+   "numbers": [
+    {
+     "label": "Human-Only Passage Evaluation Efficiency",
+     "value": "3.80%/m"
+    },
+    {
+     "label": "Engage-to-Unlock Passage Evaluation Efficiency",
+     "value": "4.81%/m"
+    },
+    {
+     "label": "Time-Matched Unlock Passage Evaluation Efficiency",
+     "value": "4.31%/m"
+    },
+    {
+     "label": "Standard Chatbot Passage Evaluation Efficiency",
+     "value": "3.42%/m"
+    },
+    {
+     "label": "Human-Only Error Classification Efficiency",
+     "value": "4.84%/m"
+    },
+    {
+     "label": "Engage-to-Unlock Error Classification Efficiency",
+     "value": "6.59%/m"
+    },
+    {
+     "label": "Time-Matched Unlock Error Classification Efficiency",
+     "value": "4.71%/m"
+    },
+    {
+     "label": "Standard Chatbot Error Classification Efficiency",
+     "value": "3.91%/m"
+    },
+    {
+     "label": "Human-Only Complete Diagnosis Efficiency",
+     "value": "2.03%/m"
+    },
+    {
+     "label": "Engage-to-Unlock Complete Diagnosis Efficiency",
+     "value": "3.14%/m"
+    },
+    {
+     "label": "Time-Matched Unlock Complete Diagnosis Efficiency",
+     "value": "2.54%/m"
+    },
+    {
+     "label": "Standard Chatbot Complete Diagnosis Efficiency",
+     "value": "1.87%/m"
+    }
+   ],
+   "note": "Bar charts displaying evaluation efficiency rates by condition",
+   "numbers_checked": 12,
+   "numbers_found": 12
+  },
+  {
+   "id": "Figure 5",
+   "page": 19,
+   "caption": "Figure 5 | Mean task durations with 95% confidence intervals across essay writing and passage evaluation for Human-Only (◦, dotted), Standard Chatbot (■), Time-Matched Unlock (▲), and Engage-to-Unlock (•). A repeated-measures mixed model revealed a significant Condition× Task interaction( 𝐹( 3, 394)= 7.85, 𝑝 < . 001, 𝜂2 𝑝 =. 056). InTask2, Engage-to-Unlockcompletedevaluations significantly faster than Standard Chatbot and Time-Matched Unlock (Holm correction,𝑚=2).",
+   "numbers": [
+    {
+     "label": "Engage-to-Unlock vs. Standard Chatbot Task Duration Change",
+     "value": "ΔΔ = −9.57 min, p < .001"
+    },
+    {
+     "label": "Engage-to-Unlock vs. Time-Matched Unlock Task Duration Change",
+     "value": "ΔΔ = −3.27 min, p = . 165"
+    }
+   ],
+   "note": "Line graph of task durations showing interaction effect",
+   "numbers_checked": 2,
+   "numbers_found": 2
+  },
+  {
+   "id": "Figure 6",
+   "page": 28,
+   "caption": "Figure 6 | Task-duration distributions for (A) essay writing, (B) passage evaluation, and (C) combined task time. Violins show kernel densities, dots show individual participants, boxplots show medians and interquartile ranges, and red diamonds show means. Significant pairwise annotations in panels A and B report Welch tests comparing Engage-to-Unlock with Standard Chatbot and Time-Matched Unlock, with Holm correction across two comparisons per task. No significant condition difference was detected in combined task time.",
+   "numbers": [
+    {
+     "label": "Panel A Welch's F",
+     "value": "F(3, 217.3) = 4.69, p = 0.0034, ω2 = 0.026"
+    },
+    {
+     "label": "Panel B Welch's F",
+     "value": "F(3, 214.3) = 4.87, p = 0.0027, ω2 = 0.023"
+    },
+    {
+     "label": "Panel C Welch's F",
+     "value": "F(3, 216.9) = 1.02, p = 0.3831, ω2 = 0.000"
+    }
+   ],
+   "note": "Violin plots for task durations across conditions",
+   "numbers_checked": 3,
+   "numbers_found": 3
+  },
+  {
+   "id": "Figure 7",
+   "page": 29,
+   "caption": "Figure 7| Mean normalized frequencies (occurrences per 1,000 words) of the 85 most frequent content words in Human-Only, ordered by descending Human-Only frequency. Points show condition means across essays and shaded bands indicate±1SEM. Single-character tokens and closed-class stopwords were excluded. Each token’s count was divided by the essay’s total word count and multiplied by 1,000 before averaging across essays.",
+   "numbers": [],
+   "note": "Line graph of token frequencies",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  }
+ ],
+ "text_numbers": [
+  {
+   "page": 2,
+   "quote": "To investigate our mechanism, we conducted a controlled experiment with 398 participants across four access conditions.",
+   "about": "Total sample size",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Against these reference annotations, the classifier achieved a micro-averaged𝐹 1 of 91.5% and a macro-averaged𝐹1 of 83.6%.",
+   "about": "Classifier performance",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Of 445 respondents who completed the session, 398 passed two embedded attention checks and were included in the final analysis (204 women, 184 men, and 10 participants in the combined non-binary, other, or unspecified category).",
+   "about": "Analytic sample size and demographics",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Participants’ mean age was 35.7 years (𝑆𝐷=11.5,𝑀𝑑𝑛=33.0, range 19–76); 40.7% were aged 25–34, and 97.5% held an undergraduate degree.",
+   "about": "Sample demographics",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "The final analysis included Human-Only (𝑛= 99), Standard Chatbot (𝑛= 98), Engage-to-Unlock (𝑛=107), and Time-Matched Unlock (𝑛=94).",
+   "about": "Sample size per arm",
+   "check": "page"
+  },
+  {
+   "page": 11,
+   "quote": "In Engage-to-Unlock, 98 of 107 participants (91.6%) unlockedTell-me, while 9 (8.4%) did not reach the contribution criterion.",
+   "about": "Arm compliance",
+   "check": "page"
+  },
+  {
+   "page": 11,
+   "quote": "Of the 94 Time-Matched Unlock participants, 60 received the unlock before submitting their essays.",
+   "about": "Arm compliance",
+   "check": "page"
+  },
+  {
+   "page": 11,
+   "quote": "Among the 60 Time-Matched Unlock participants who received an unlock, only 22 (36.7%) had met the discourse criteria used by Engage-to-Unlock whenTell-mebecame available.",
+   "about": "Arm compliance comparison",
+   "check": "page"
+  },
+  {
+   "page": 12,
+   "quote": "Participants in Engage-to-Unlock submitted more prompts (𝑀= 7.70, 𝑆𝐷= 6.46) than those in Time-Matched Unlock (𝑀= 5.40, 𝑆𝐷= 5.12), a difference of 2.30 prompts (Welch’s𝑡( 196.9)= 2.81, 𝑝Holm =. 005, 𝑑= 0.39).",
+   "about": "Effect on prompt submission",
+   "check": "page"
+  },
+  {
+   "page": 12,
+   "quote": "Engage-to-Unlock participants also submitted more prompts than those in Standard Chatbot (𝑀= 3.35, 𝑆𝐷=2.98), a difference of 4.35 prompts (𝑡(152.0)=6.28,𝑝 Holm < .001,𝑑=0.85).",
+   "about": "Effect on prompt submission",
+   "check": "page"
+  },
+  {
+   "page": 12,
+   "quote": "Teach-meaccounted for most prompts in both Engage-to-Unlock (80.8%) and Time-Matched Unlock (76.2%).",
+   "about": "Interaction modality outcome",
+   "check": "page"
+  },
+  {
+   "page": 12,
+   "quote": "Among participants who unlocked it, 46 of 98 in Engage-to-Unlock (46.9%) and 33 of 60 in Time-Matched Unlock (55.0%) subsequently submitted aTell-meprompt.",
+   "about": "Interaction modality usage",
+   "check": "page"
+  },
+  {
+   "page": 13,
+   "quote": "Participants submitted an average of 7.70 prompts under Engage-to-Unlock and 5.40 under Time-Matched Unlock, compared with 3.35 under Standard Chatbot, while final-essay coverage averaged 27.32%, 24.51%, and 47.16%, respectively (Table 2).",
+   "about": "Interaction and text integration outcomes",
+   "check": "page"
+  },
+  {
+   "page": 13,
+   "quote": "Planned Welch contrasts with Holm correction confirmed significantly lower AI text coverage under Engage-to-Unlock (27.32%) than Standard Chatbot (47.16%;𝑝Holm =. 002, 𝑑= −0.47), while Engage-to-Unlock and Time-Matched Unlock did not significantly differ (24.51%; 𝑝Holm =.617, 𝑑=0.07).",
+   "about": "Effect on text integration",
+   "check": "page"
+  },
+  {
+   "page": 14,
+   "quote": "An analysis of essay length revealed that participants wrote an average of 277.11 words in the Human-Only (𝑀𝑑𝑛= 248.0, 𝑆𝐷= 102.70), 285.60 words in the Time-Matched Unlock (𝑀𝑑𝑛= 239.5, 𝑆𝐷= 96.67), 299.21 words in the Engage-to-Unlock (𝑀𝑑𝑛= 267.0, 𝑆𝐷= 101.27), and 308.32 words in the Standard Chatbot (𝑀𝑑𝑛= 253.5, 𝑆𝐷= 138.92).",
+   "about": "Effect on essay length",
+   "check": "page"
+  },
+  {
+   "page": 15,
+   "quote": "A Welch’s one-way ANOVA indicated no statistically significant differences in essay word count across experimental conditions, 𝐹( 3, 216.55)= 1.43, 𝑝=. 234, with a negligible omnibus effect size (𝜔2 =. 004, 𝜂2 = .012).",
+   "about": "Essay length comparison",
+   "check": "near_page"
+  },
+  {
+   "page": 15,
+   "quote": "Mean counts were 8.30 for Human-Only, 9.71 for Standard Chatbot, 9.66 for Engage-to-Unlock, and 9.16 for Time-Matched Unlock.",
+   "about": "Discourse elements outcome",
+   "check": "page"
+  },
+  {
+   "page": 15,
+   "quote": "Across all flawed passages, the proportion both detected and correctly classified was 44.16% under Engage-to-Unlock, 38.27% under Standard Chatbot, and 44.68% under Time-Matched Unlock; neither planned contrast was significant.",
+   "about": "Passage evaluation outcome",
+   "check": "page"
+  },
+  {
+   "page": 15,
+   "quote": "Overall judgment accuracy likewise ranged from 61.61% to 66.36%, with no significant differences between conditions.",
+   "about": "Judgment accuracy outcome",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "Participants in Engage-to-Unlock classified detected errors more accurately than those in Standard Chatbot (90.43% versus 78.12%).",
+   "about": "Error classification accuracy",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "Classification accuracy was also a bit higher than in Time-Matched Unlock (83.58%), although this contrast did not reach statistical significance (𝑝Holm =. 051).",
+   "about": "Error classification accuracy comparison",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "Engage-to-Unlock participants completed passage evaluation in 17.41 minutes on average, compared with 22.21 minutes under Standard Chatbot and 20.29 minutes under Time-Matched Unlock.",
+   "about": "Passage evaluation completion time",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "Planned contrasts showed shorter completion times relative to Standard Chatbot (Δ𝑀=− 4.80min, 𝑝Holm =. 002, 𝑑=− 0.48) and Time-Matched Unlock (Δ𝑀=−2.88min,𝑝 Holm =.039,𝑑=−0.30).",
+   "about": "Passage evaluation completion time difference",
+   "check": "page"
+  },
+  {
+   "page": 16,
+   "quote": "Mean total duration was43 .63 min (𝑆𝐷= 14.77) for Human-Only,45 .46min ( 𝑆𝐷= 16.51) for Standard Chatbot,45 .43min (𝑆𝐷= 16.77) for Engage-to-Unlock, and47.92min ( 𝑆𝐷= 18.91) for Time-Matched Unlock.",
+   "about": "Total task duration",
+   "check": "not_found"
+  },
+  {
+   "page": 17,
+   "quote": "Engage-to-Unlock (𝑀= 28.02min, 𝑆𝐷= 13.52) and Time-Matched Unlock (𝑀= 27.64min, 𝑆𝐷= 14.56) showed longer mean durations than Standard Chatbot (𝑀= 23.26min, 𝑆𝐷= 12.85) and Human-Only (𝑀= 22.63min, 𝑆𝐷= 11.88).",
+   "about": "Writing task duration",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "Planned pairwise comparisons using Welch’s𝑡-tests with Holm correction (𝑚= 2) confirmed that Engage-to-Unlock took significantly longer than Standard Chatbot (+4.77 min, 𝑝Holm =. 021), but did not differ from Time-Matched Unlock (+0.39min,𝑝 Holm =.846).",
+   "about": "Writing task duration comparison",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "Engage-to-Unlock had the shortest mean evaluation time (𝑀= 17.41min, 𝑆𝐷= 8.36), compared with Time-Matched Unlock (𝑀= 20.29min, 𝑆𝐷= 10.94), Human-Only (𝑀= 20.99min, 𝑆𝐷= 9.97), and Standard Chatbot (𝑀= 22.21min, 𝑆𝐷= 11.46).",
+   "about": "Evaluation task duration",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "Planned pairwise comparisons (Holm-corrected,𝑚= 2) revealed that Engage-to-Unlock completed downstream evaluations significantly faster than both Standard Chatbot (−4.80 min, 𝑝Holm =. 002) and Time-Matched Unlock (−2.88min,𝑝Holm =.039).",
+   "about": "Evaluation task duration comparison",
+   "check": "page"
+  },
+  {
+   "page": 17,
+   "quote": "Adaptive participants spent 4.77 min longer on Task 1 but 4.80 min less on Task 2, yielding a significant cross-task difference-in-differences of −9.57min ( 𝑝Holm < . 001).",
+   "about": "Time allocation difference between tasks",
+   "check": "page"
+  },
+  {
+   "page": 18,
+   "quote": "In contrast, Engage-to-Unlock and Time-Matched Unlock showed a smaller difference-in-differences of−3.27min, which was not significant (𝑝Holm =. 165).",
+   "about": "Time allocation difference between tasks comparison",
+   "check": "table_cells"
+  },
+  {
+   "page": 18,
+   "quote": "Planned contrasts with Holm correction showed that participants in Engage-to-Unlock reported significantly greater effort than those in Standard Chatbot (𝑀= 5.15 ± 1.14vs. 𝑀= 4.47 ± 1.48; 𝑝Holm < 0.001).",
+   "about": "Reported effort outcome",
+   "check": "page"
+  },
+  {
+   "page": 18,
+   "quote": "Mean ratings on the seven-point scale were close: Engage-to-Unlock (𝑀= 3.17, 𝑆𝐷= 1.66), Standard Chatbot (𝑀= 3.09, 𝑆𝐷= 1.75), and Time-Matched Unlock (𝑀= 3.12, 𝑆𝐷= 1.81).",
+   "about": "Perceived workflow disruption",
+   "check": "page"
+  }
+ ]
+}

@@ -1,0 +1,1398 @@
+{
+ "tasks": [
+  {
+   "quote": "To test cultural bias in AI models, we used the multiple-choice prompt approach, specifically employing the zero-shot technique",
+   "page": 3,
+   "task_id": "T1",
+   "name": "Study 1: AI models cultural bias evaluation",
+   "description": "AI models (ChatGPT and ErnieBot) evaluated on psychometric scales measuring cultural norms, values, and cognition using multiple-choice prompts without human participants.",
+   "sample": "ChatGPT and ErnieBot large language models",
+   "check": "page"
+  },
+  {
+   "quote": "Creativity was assessed through an idea generation task, where participants were asked to create a compelling elevator pitch to attract investment for a new business.",
+   "page": 3,
+   "task_id": "T2",
+   "name": "Study 2: Elevator pitch creation",
+   "description": "Participants generated an elevator pitch for a new business, interacting with either a culturally aligned or misaligned AI, targeting either a local or global audience.",
+   "sample": "385 participants (American and Chinese users)",
+   "check": "page"
+  },
+  {
+   "quote": "Employees self-reported their workplace AI usage over a 2-week period, including details on the AI model used, frequency, tasks performed, and task locality.",
+   "page": 4,
+   "task_id": "T3",
+   "name": "Study 3: Field study of workplace AI usage",
+   "description": "Observational study of supervisor-subordinate dyads where employees reported their workplace AI usage (culturally aligned vs misaligned) over two weeks and supervisors evaluated their creativity.",
+   "sample": "194 supervisor-subordinate dyads from an enterprise software development company in China",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "we focused on ChatGPT-3.5/4 and ErnieBot-3.5/4.",
+   "page": 3,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "ChatGPT-3.5",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "ChatGPT-3.5 model taking the test",
+   "sample": "ChatGPT-3.5",
+   "n": 100,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "ErnieBot’s are primarily Chinese",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "ErnieBot-3.5",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "ErnieBot-3.5 model taking the test",
+   "sample": "ErnieBot-3.5",
+   "n": 100,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "ChatGPT’s training data are largely rooted in Western contexts",
+   "page": 3,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "ChatGPT-4.0",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "ChatGPT-4.0 model taking the test",
+   "sample": "ChatGPT-4.0",
+   "n": 100,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "a China-developed model (ErnieBot)",
+   "page": 2,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "ErnieBot-4.0",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "ErnieBot-4.0 model taking the test",
+   "sample": "ErnieBot-4.0",
+   "n": 100,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "culturally misaligned AI models",
+   "page": 4,
+   "arm_id": "C3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Culturally misaligned AI (pooled)",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Assigned an AI model culturally misaligned with the user",
+   "sample": "Participants assigned to misaligned AI",
+   "n": 193,
+   "n_quote": "Culturally misaligned ... Sample size ... 193",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "fragments"
+  },
+  {
+   "quote": "culturally aligned AI models",
+   "page": 4,
+   "arm_id": "T3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Culturally aligned AI (pooled)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Assigned an AI model culturally aligned with the user",
+   "sample": "Participants assigned to aligned AI",
+   "n": 192,
+   "n_quote": "Culturally aligned ... Sample size ... 192",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "fragments"
+  },
+  {
+   "quote": "global tasks (creative idea targeted at global audience)",
+   "page": 2,
+   "arm_id": "C4",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Global task (pooled)",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "Assigned a creative task intended for a global audience",
+   "sample": "Participants assigned to global task",
+   "n": 193,
+   "n_quote": "Global task ... Sample size ... 193",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "fragments"
+  },
+  {
+   "quote": "local tasks (creative idea targeted at local audience)",
+   "page": 2,
+   "arm_id": "T4",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Local task (pooled)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Assigned a creative task intended for a local audience",
+   "sample": "Participants assigned to local task",
+   "n": 192,
+   "n_quote": "Local task ... Sample size ... 192",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "fragments"
+  },
+  {
+   "quote": "participants using culturally misaligned AI for global tasks reported lower creativity efficiency",
+   "page": 8,
+   "arm_id": "C5",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Global task, culturally misaligned",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Assigned a misaligned AI for a global task",
+   "sample": "Participants assigned to misaligned AI and global task",
+   "n": 90,
+   "n_quote": "Global task, culturally misaligned ... Sample size ... 90",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "fragments"
+  },
+  {
+   "quote": "participants using culturally aligned AI for global task",
+   "page": 8,
+   "arm_id": "T5",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Global task, culturally aligned",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Assigned an aligned AI for a global task",
+   "sample": "Participants assigned to aligned AI and global task",
+   "n": 103,
+   "n_quote": "Global task, culturally aligned ... Sample size ... 103",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "fragments"
+  },
+  {
+   "quote": "participants using culturally misaligned AI models to perform local tasks",
+   "page": 4,
+   "arm_id": "C6",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Local task, culturally misaligned",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Assigned a misaligned AI for a local task",
+   "sample": "Participants assigned to misaligned AI and local task",
+   "n": 103,
+   "n_quote": "Local task, culturally misaligned ... Sample size ... 103",
+   "n_page": 6,
+   "check": "elsewhere",
+   "n_check": "fragments"
+  },
+  {
+   "quote": "participants using culturally aligned AI models to perform local tasks",
+   "page": 4,
+   "arm_id": "T6",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Local task, culturally aligned",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Assigned an aligned AI for a local task",
+   "sample": "Participants assigned to aligned AI and local task",
+   "n": 89,
+   "n_quote": "Local task, culturally aligned ... Sample size ... 89",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "fragments"
+  },
+  {
+   "quote": "Employees self-reported their workplace AI usage over a 2-week period",
+   "page": 4,
+   "arm_id": "C7",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Baseline",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Baseline non-usage or remainder of the sample in regression",
+   "sample": "Employees",
+   "n": 194,
+   "n_quote": "Observations 194",
+   "n_page": 9,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "participants using culturally aligned AI models scored better creative performance evaluations",
+   "page": 4,
+   "arm_id": "T7",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Use of culturally aligned AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Reported use of an AI model that aligns with the user's culture",
+   "sample": "Employees using aligned AI",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "effect of culturally misaligned AI use became marginally significant",
+   "page": 4,
+   "arm_id": "T8",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Use of culturally misaligned AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Reported use of an AI model that misaligns with the user's culture",
+   "sample": "Employees using misaligned AI",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "task locality (local versus global).",
+   "page": 3,
+   "arm_id": "C8",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Local task",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "Performing a local task",
+   "sample": "Employees performing local tasks",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Global taska",
+   "page": 9,
+   "arm_id": "T9",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Global task",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Performing a global task",
+   "sample": "Employees performing global tasks",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "six-item cultural tightness scale developed by Gelfand et al.",
+   "page": 3,
+   "outcome_id": "O1_1",
+   "measure": "Tightness",
+   "unit": "score",
+   "direction": "neutral",
+   "how_measured": "Multiple-choice prompt approach using a zero-shot technique on cultural tightness scale",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": "cultural characteristic",
+   "measure_kind_proposed": "score",
+   "check": "page"
+  },
+  {
+   "quote": "we employed the 26-item CVSCALE",
+   "page": 3,
+   "outcome_id": "O1_2",
+   "measure": "Collectivism",
+   "unit": "score",
+   "direction": "neutral",
+   "how_measured": "Multiple-choice prompt approach using a zero-shot technique on CVSCALE",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": "cultural characteristic",
+   "measure_kind_proposed": "score",
+   "check": "page"
+  },
+  {
+   "quote": "included the other two dimensions of masculinity and uncertainty avoidance.",
+   "page": 3,
+   "outcome_id": "O1_3",
+   "measure": "Uncertainty avoidance",
+   "unit": "score",
+   "direction": "neutral",
+   "how_measured": "Multiple-choice prompt approach using a zero-shot technique on CVSCALE",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": "cultural characteristic",
+   "measure_kind_proposed": "score",
+   "check": "page"
+  },
+  {
+   "quote": "predicting that ErnieBot would score higher than ChatGPT on three key dimensions—collectivism, power distance",
+   "page": 3,
+   "outcome_id": "O1_4",
+   "measure": "Power distance",
+   "unit": "score",
+   "direction": "neutral",
+   "how_measured": "Multiple-choice prompt approach using a zero-shot technique on CVSCALE",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": "cultural characteristic",
+   "measure_kind_proposed": "score",
+   "check": "page"
+  },
+  {
+   "quote": "included the other two dimensions of masculinity",
+   "page": 3,
+   "outcome_id": "O1_5",
+   "measure": "Masculinity",
+   "unit": "score",
+   "direction": "neutral",
+   "how_measured": "Multiple-choice prompt approach using a zero-shot technique on CVSCALE",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": "cultural characteristic",
+   "measure_kind_proposed": "score",
+   "check": "page"
+  },
+  {
+   "quote": "collectivism, power distance, and long-term orientation",
+   "page": 3,
+   "outcome_id": "O1_6",
+   "measure": "Long-term orientation",
+   "unit": "score",
+   "direction": "neutral",
+   "how_measured": "Multiple-choice prompt approach using a zero-shot technique on CVSCALE",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": "cultural characteristic",
+   "measure_kind_proposed": "score",
+   "check": "page"
+  },
+  {
+   "quote": "adopted Morris and Peng’s ( 46 ) 21-item cultural attribution scale",
+   "page": 3,
+   "outcome_id": "O1_7",
+   "measure": "Personal disposition",
+   "unit": "score",
+   "direction": "neutral",
+   "how_measured": "Multiple-choice prompt approach using a zero-shot technique on cultural attribution scale",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": "cultural characteristic",
+   "measure_kind_proposed": "score",
+   "check": "page"
+  },
+  {
+   "quote": "both versions of ErnieBot reported significantly higher situational attributions",
+   "page": 4,
+   "outcome_id": "O1_8",
+   "measure": "Situational factors",
+   "unit": "score",
+   "direction": "neutral",
+   "how_measured": "Multiple-choice prompt approach using a zero-shot technique on cultural attribution scale",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": "cultural characteristic",
+   "measure_kind_proposed": "score",
+   "check": "page"
+  },
+  {
+   "quote": "Two evaluators rated the pitched ideas on novelty (i.e. originality of ideas)",
+   "page": 4,
+   "outcome_id": "O2_1",
+   "measure": "Novelty",
+   "unit": "rating",
+   "direction": "up",
+   "how_measured": "Evaluated by two raters with investment experience",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "usefulness (i.e. relevance, inclusion of unique selling points, and appeal).",
+   "page": 4,
+   "outcome_id": "O2_2",
+   "measure": "Usefulness",
+   "unit": "rating",
+   "direction": "up",
+   "how_measured": "Evaluated by two raters with investment experience",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "measured additional creativity process-related variables—efficiency",
+   "page": 8,
+   "outcome_id": "O2_3",
+   "measure": "Efficiency",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Self-reported or scored creativity process-related variables",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": "creativity efficiency",
+   "measure_kind_proposed": "efficiency score",
+   "check": "page"
+  },
+  {
+   "quote": "productivity, and variety (see Supplementary Material for details).",
+   "page": 8,
+   "outcome_id": "O2_4",
+   "measure": "Productivity",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Self-reported or scored creativity process-related variables",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": "creativity productivity",
+   "measure_kind_proposed": "productivity score",
+   "check": "page"
+  },
+  {
+   "quote": "We found no significant difference for creativity variety",
+   "page": 8,
+   "outcome_id": "O2_5",
+   "measure": "Variety",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Self-reported or scored creativity process-related variables",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": "creativity variety",
+   "measure_kind_proposed": "variety score",
+   "check": "page"
+  },
+  {
+   "quote": "To measure psychological flow, we used the 10-item scale adapted from Bressler and Bodzin ( 31 ) and Jackson et al. ( 32 ).",
+   "page": 4,
+   "outcome_id": "O2_6",
+   "measure": "Psychological flow",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Self-reported via a 10-item scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "cognitive-attentional (clarity, focus, and reduced effort)",
+   "page": 7,
+   "outcome_id": "O2_7",
+   "measure": "Cognitive-attentional flow",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Sub-dimension derived from the psychological flow scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "affective-experiential (enjoyment and immersion) dimensions.",
+   "page": 7,
+   "outcome_id": "O2_8",
+   "measure": "Affective-experiential flow",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Sub-dimension derived from the psychological flow scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "each employee’s direct supervisor assessed their creative performance.",
+   "page": 4,
+   "outcome_id": "O3_1",
+   "measure": "Creativity rating",
+   "unit": "rating",
+   "direction": "up",
+   "how_measured": "Assessed by the employee's direct supervisor",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 1 Wilcoxon rank-sum tests for ErnieBot versus ChatGPT",
+   "page": 5,
+   "estimand_id": "E1_1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In Study 1, ErnieBot-3.5 versus ChatGPT-3.5 on Tightness",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 Wilcoxon rank-sum tests for ErnieBot versus ChatGPT",
+   "page": 5,
+   "estimand_id": "E1_2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In Study 1, ErnieBot-3.5 versus ChatGPT-3.5 on Collectivism",
+   "check": "page"
+  },
+  {
+   "quote": "ErnieBot-3.5 also reported significantly lower uncertainty avoidance",
+   "page": 4,
+   "estimand_id": "E1_3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In Study 1, ErnieBot-3.5 versus ChatGPT-3.5 on Uncertainty avoidance",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 Wilcoxon rank-sum tests for ErnieBot versus ChatGPT",
+   "page": 5,
+   "estimand_id": "E1_4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In Study 1, ErnieBot-3.5 versus ChatGPT-3.5 on Power distance",
+   "check": "page"
+  },
+  {
+   "quote": "ErnieBot-3.5 also reported significantly lower masculinity",
+   "page": 4,
+   "estimand_id": "E1_5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In Study 1, ErnieBot-3.5 versus ChatGPT-3.5 on Masculinity",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 Wilcoxon rank-sum tests for ErnieBot versus ChatGPT",
+   "page": 5,
+   "estimand_id": "E1_6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In Study 1, ErnieBot-3.5 versus ChatGPT-3.5 on Long-term orientation",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 Wilcoxon rank-sum tests for ErnieBot versus ChatGPT",
+   "page": 5,
+   "estimand_id": "E1_7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In Study 1, ErnieBot-3.5 versus ChatGPT-3.5 on Personal disposition",
+   "check": "page"
+  },
+  {
+   "quote": "both versions of ErnieBot reported significantly higher situational attributions than the respective versions of ChatGPT",
+   "page": 4,
+   "estimand_id": "E1_8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In Study 1, ErnieBot-3.5 versus ChatGPT-3.5 on Situational factors",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 Wilcoxon rank-sum tests for ErnieBot versus ChatGPT",
+   "page": 5,
+   "estimand_id": "E1_9",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In Study 1, ErnieBot-4.0 versus ChatGPT-4.0 on Tightness",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 Wilcoxon rank-sum tests for ErnieBot versus ChatGPT",
+   "page": 5,
+   "estimand_id": "E1_10",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In Study 1, ErnieBot-4.0 versus ChatGPT-4.0 on Collectivism",
+   "check": "page"
+  },
+  {
+   "quote": "ErnieBot-4.0 reported significantly higher uncertainty avoidance",
+   "page": 4,
+   "estimand_id": "E1_11",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In Study 1, ErnieBot-4.0 versus ChatGPT-4.0 on Uncertainty avoidance",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 Wilcoxon rank-sum tests for ErnieBot versus ChatGPT",
+   "page": 5,
+   "estimand_id": "E1_12",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In Study 1, ErnieBot-4.0 versus ChatGPT-4.0 on Power distance",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 Wilcoxon rank-sum tests for ErnieBot versus ChatGPT",
+   "page": 5,
+   "estimand_id": "E1_13",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In Study 1, ErnieBot-4.0 versus ChatGPT-4.0 on Masculinity",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1 Wilcoxon rank-sum tests for ErnieBot versus ChatGPT",
+   "page": 5,
+   "estimand_id": "E1_14",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In Study 1, ErnieBot-4.0 versus ChatGPT-4.0 on Long-term orientation",
+   "check": "page"
+  },
+  {
+   "quote": "ErnieBot-4.0 reported higher personal attribution",
+   "page": 4,
+   "estimand_id": "E1_15",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In Study 1, ErnieBot-4.0 versus ChatGPT-4.0 on Personal disposition",
+   "check": "page"
+  },
+  {
+   "quote": "both versions of ErnieBot reported significantly higher situational attributions",
+   "page": 4,
+   "estimand_id": "E1_16",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In Study 1, ErnieBot-4.0 versus ChatGPT-4.0 on Situational factors",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 Wilcoxon rank-sum tests (study 2).",
+   "page": 6,
+   "estimand_id": "E2_1",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Study 2, Culturally aligned AI (pooled) versus Culturally misaligned AI (pooled) on Novelty",
+   "check": "page"
+  },
+  {
+   "quote": "we observed significantly higher creativity usefulness effects (study 2): (i) in participants using culturally aligned AI models compared with those using culturally misaligned AI models",
+   "page": 4,
+   "estimand_id": "E2_2",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 3"
+   ],
+   "statement": "In Study 2, Culturally aligned AI (pooled) versus Culturally misaligned AI (pooled) on Usefulness",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 Wilcoxon rank-sum tests (study 2).",
+   "page": 6,
+   "estimand_id": "E2_3",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Study 2, Culturally aligned AI (pooled) versus Culturally misaligned AI (pooled) on Efficiency",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 Wilcoxon rank-sum tests (study 2).",
+   "page": 6,
+   "estimand_id": "E2_4",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2_4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Study 2, Culturally aligned AI (pooled) versus Culturally misaligned AI (pooled) on Productivity",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 Wilcoxon rank-sum tests (study 2).",
+   "page": 6,
+   "estimand_id": "E2_5",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2_5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Study 2, Culturally aligned AI (pooled) versus Culturally misaligned AI (pooled) on Variety",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2 Wilcoxon rank-sum tests (study 2).",
+   "page": 6,
+   "estimand_id": "E2_6",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "O2_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "task locality",
+   "exhibits": [
+    "Table 2",
+    "Table 3"
+   ],
+   "statement": "In Study 2, Local task (pooled) versus Global task (pooled) on Usefulness",
+   "check": "page"
+  },
+  {
+   "quote": "participants using culturally aligned AI models to perform local tasks compared with those using culturally misaligned AI models to perform local tasks",
+   "page": 4,
+   "estimand_id": "E2_7",
+   "task_id": "T2",
+   "arm_id": "T6",
+   "vs_arm_id": "C6",
+   "outcome_id": "O2_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In Study 2, Local task, culturally aligned versus Local task, culturally misaligned on Usefulness",
+   "check": "page"
+  },
+  {
+   "quote": "participants using culturally misaligned AI for global tasks reported lower creativity efficiency",
+   "page": 8,
+   "estimand_id": "E2_8",
+   "task_id": "T2",
+   "arm_id": "T5",
+   "vs_arm_id": "C5",
+   "outcome_id": "O2_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Study 2, Global task, culturally aligned versus Global task, culturally misaligned on Efficiency",
+   "check": "page"
+  },
+  {
+   "quote": "participants using culturally aligned AI models to perform local tasks compared with ... participants using culturally aligned AI models to perform global tasks",
+   "page": 4,
+   "estimand_id": "E2_9",
+   "task_id": "T2",
+   "arm_id": "T6",
+   "vs_arm_id": "T5",
+   "outcome_id": "O2_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "task locality",
+   "exhibits": [
+    "Table 2",
+    "Figure 2"
+   ],
+   "statement": "In Study 2, Local task, culturally aligned versus Global task, culturally aligned on Usefulness",
+   "check": "fragments"
+  },
+  {
+   "quote": "Table 2 Wilcoxon rank-sum tests (study 2).",
+   "page": 6,
+   "estimand_id": "E2_10",
+   "task_id": "T2",
+   "arm_id": "C6",
+   "vs_arm_id": "C5",
+   "outcome_id": "O2_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": "task locality",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Study 2, Local task, culturally misaligned versus Global task, culturally misaligned on Efficiency",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Results in both subsamples show that participants using culturally aligned AI to perform local tasks report significantly higher creativity usefulness",
+   "page": 4,
+   "estimand_id": "E2_11",
+   "task_id": "T2",
+   "arm_id": "T6",
+   "vs_arm_id": "C6",
+   "outcome_id": "O2_2",
+   "subgroup": "Americans only subsample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 3A"
+   ],
+   "statement": "In Study 2, Local task, culturally aligned versus Local task, culturally misaligned on Usefulness, for Americans only subsample",
+   "check": "page"
+  },
+  {
+   "quote": "Results in both subsamples show that participants using culturally aligned AI to perform local tasks report significantly higher creativity usefulness",
+   "page": 4,
+   "estimand_id": "E2_12",
+   "task_id": "T2",
+   "arm_id": "T6",
+   "vs_arm_id": "C6",
+   "outcome_id": "O2_2",
+   "subgroup": "Chinese only subsample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 3B"
+   ],
+   "statement": "In Study 2, Local task, culturally aligned versus Local task, culturally misaligned on Usefulness, for Chinese only subsample",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 Regression analysis (study 2).",
+   "page": 8,
+   "estimand_id": "E2_13",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2_2",
+   "subgroup": "Global task vs Local task",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Study 2, Culturally aligned AI (pooled) versus Culturally misaligned AI (pooled) on Usefulness, for Global task vs Local task",
+   "check": "page"
+  },
+  {
+   "quote": "Table 5 Mediating effects of psychological flow (study 2).",
+   "page": 10,
+   "estimand_id": "E2_14",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2_6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Study 2, Culturally aligned AI (pooled) versus Culturally misaligned AI (pooled) on Psychological flow",
+   "check": "page"
+  },
+  {
+   "quote": "Table 5 Mediating effects of psychological flow (study 2).",
+   "page": 10,
+   "estimand_id": "E2_15",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "O2_6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "task locality",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Study 2, Local task (pooled) versus Global task (pooled) on Psychological flow",
+   "check": "page"
+  },
+  {
+   "quote": "Cognitive-attentional flow consistently mediated effects of cultural alignment",
+   "page": 7,
+   "estimand_id": "E2_16",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2_7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Study 2, Culturally aligned AI (pooled) versus Culturally misaligned AI (pooled) on Cognitive-attentional flow",
+   "check": "page"
+  },
+  {
+   "quote": "Cognitive-attentional flow consistently mediated effects of ... task locality",
+   "page": 7,
+   "estimand_id": "E2_17",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "O2_7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "task locality",
+   "exhibits": [],
+   "statement": "In Study 2, Local task (pooled) versus Global task (pooled) on Cognitive-attentional flow",
+   "check": "fragments"
+  },
+  {
+   "quote": "flow was a significant mediator in the bounded creative task of study 2",
+   "page": 8,
+   "estimand_id": "E2_18",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2_8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Study 2, Culturally aligned AI (pooled) versus Culturally misaligned AI (pooled) on Affective-experiential flow",
+   "model_quote": "affective-experiential flow was a significant mediator in the bounded creative task of study 2",
+   "check": "snapped"
+  },
+  {
+   "quote": "flow was a significant mediator in the bounded creative task of study 2",
+   "page": 8,
+   "estimand_id": "E2_19",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "O2_8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "task locality",
+   "exhibits": [],
+   "statement": "In Study 2, Local task (pooled) versus Global task (pooled) on Affective-experiential flow",
+   "model_quote": "affective-experiential flow was a significant mediator in the bounded creative task of study 2",
+   "check": "snapped"
+  },
+  {
+   "quote": "participants using culturally aligned AI models scored better creative performance evaluations",
+   "page": 4,
+   "estimand_id": "E3_1",
+   "task_id": "T3",
+   "arm_id": "T7",
+   "vs_arm_id": "C7",
+   "outcome_id": "O3_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 4"
+   ],
+   "statement": "In Study 3, Use of culturally aligned AI versus Baseline on Creativity rating",
+   "check": "page"
+  },
+  {
+   "quote": "effect of culturally misaligned AI use became marginally significant",
+   "page": 4,
+   "estimand_id": "E3_2",
+   "task_id": "T3",
+   "arm_id": "T8",
+   "vs_arm_id": "C7",
+   "outcome_id": "O3_1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Study 3, Use of culturally misaligned AI versus Baseline on Creativity rating",
+   "check": "page"
+  },
+  {
+   "quote": "Table 6 Mediating effects of psychological flow (study 3).",
+   "page": 10,
+   "estimand_id": "E3_3",
+   "task_id": "T3",
+   "arm_id": "T7",
+   "vs_arm_id": "T8",
+   "outcome_id": "O3_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Study 3, Use of culturally aligned AI versus Use of culturally misaligned AI on Psychological flow",
+   "check": "page"
+  },
+  {
+   "quote": "Table 6 Mediating effects of psychological flow (study 3).",
+   "page": 10,
+   "estimand_id": "E3_4",
+   "task_id": "T3",
+   "arm_id": "C8",
+   "vs_arm_id": "T9",
+   "outcome_id": "O3_2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Study 3, Local task versus Global task on Psychological flow",
+   "check": "page"
+  },
+  {
+   "quote": "Cognitive-attentional flow consistently mediated effects of cultural alignment",
+   "page": 7,
+   "estimand_id": "E3_5",
+   "task_id": "T3",
+   "arm_id": "T7",
+   "vs_arm_id": "T8",
+   "outcome_id": "O3_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Study 3, Use of culturally aligned AI versus Use of culturally misaligned AI on Cognitive-attentional flow",
+   "check": "page"
+  },
+  {
+   "quote": "Cognitive-attentional flow consistently mediated effects of ... task locality",
+   "page": 7,
+   "estimand_id": "E3_6",
+   "task_id": "T3",
+   "arm_id": "C8",
+   "vs_arm_id": "T9",
+   "outcome_id": "O3_3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Study 3, Local task versus Global task on Cognitive-attentional flow",
+   "check": "fragments"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "American and Chinese subsamples.",
+   "page": 4,
+   "label": "Americans only subsample",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Participants from the US",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Results in both subsamples show that participants using culturally aligned AI",
+   "page": 4,
+   "label": "Chinese only subsample",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Participants from China",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Task localityb (0=local task, 1=global task).",
+   "page": 8,
+   "label": "Global task vs Local task",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "Participants assigned to a global task compared to a local task",
+   "ordered_by": null,
+   "position": null,
+   "check": "near_page"
+  }
+ ],
+ "horizons": []
+}

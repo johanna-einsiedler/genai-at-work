@@ -1,0 +1,3812 @@
+{
+ "record_id": "nd8104e97880",
+ "title": "Teaching Algorithms and Data Structures with a Test-Driven Development Framework",
+ "status": "done",
+ "mode": "split",
+ "model": "gemini-3.1-pro-preview",
+ "prompt_hash": "db533ee319",
+ "run": "r3",
+ "schema_hash": "2a02427da9",
+ "extracted_at": "2026-12-03 01:20",
+ "rescored": false,
+ "abstract_withheld": true,
+ "n_tasks": 2,
+ "n_arms": 4,
+ "n_results": 31,
+ "quotes_total": 112,
+ "quotes_failed": 0,
+ "issues_fail": 10,
+ "issues_warn": 17,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 6,
+  "referenced": 4,
+  "ratio": 0.6666666666666666
+ },
+ "unmatched_reasons": {},
+ "usage": {
+  "input_tokens": 25621,
+  "output_tokens": 4848,
+  "thinking_tokens": 5507
+ },
+ "record": {
+  "study": {
+   "scale": {
+    "value": "micro",
+    "quote": "The 14-week intervention focused on linked lists and binary trees, wherein the experimental group utilized pre-configured test scaffolds",
+    "page": 2,
+    "_check": "page"
+   },
+   "research_design": {
+    "value": "field_rct",
+    "quote": "Participants were randomly assigned to either the experimental group (n=50) using scaffolded TDD or the control group (n=50)",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "identification_strategy": {
+    "value": "random_assignment",
+    "quote": "Participants were randomly assigned to either the experimental group (n=50) using scaffolded TDD or the control group (n=50)",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "experimental_design": {
+    "value": "across_person",
+    "quote": "Participants were randomly assigned to either the experimental group (n=50) using scaffolded TDD or the control group (n=50)",
+    "page": 2,
+    "_check": "page"
+   },
+   "unit_of_analysis": {
+    "value": "individual",
+    "quote": "100 computer science undergraduates were recruited with stratification based on prerequisite course performance",
+    "page": 1,
+    "proposed": null,
+    "_check": "page"
+   },
+   "data_source": {
+    "value": [
+     "experimental_data"
+    ],
+    "quote": "Two complementary studies evaluated the scaffolded TDD framework across distinct educational contexts",
+    "page": 1,
+    "proposed": null,
+    "_check": "page"
+   },
+   "period_start_year": {
+    "value": 2021,
+    "quote": "Longitudinal Cohort Study (Chengdu 2021-2023).",
+    "page": 2,
+    "_check": "page"
+   },
+   "period_start_month": null,
+   "period_end_year": {
+    "value": 2023,
+    "quote": "Longitudinal Cohort Study (Chengdu 2021-2023).",
+    "page": 2,
+    "_check": "page"
+   },
+   "period_end_month": null,
+   "sample_size": {
+    "value": 235,
+    "quote": "The longitudinal cohort study recruited 235 students across three consecutive academic years",
+    "page": 2,
+    "_check": "page"
+   },
+   "preregistered": {
+    "value": "not_stated",
+    "quote": "Randomized Controlled Trial (Stanford RCT).",
+    "page": 1,
+    "_check": "page"
+   },
+   "preregistration_id": {
+    "value": null,
+    "quote": "",
+    "page": 1
+   },
+   "also_reported_in": {
+    "value": null,
+    "quote": "",
+    "page": 1
+   },
+   "incentivized": {
+    "value": "yes",
+    "quote": "Assessments employed final exams containing 70% identical core questions and 30% rotated items",
+    "page": 2,
+    "_check": "page"
+   },
+   "focus_topic": {
+    "value": "other",
+    "quote": "To address these challenges, this research introduces a scaffolded TDD framework with three innovations",
+    "page": 1,
+    "proposed": "pedagogy",
+    "_check": "page"
+   },
+   "focus_topic_secondary": {
+    "value": [],
+    "quote": "",
+    "page": 1,
+    "proposed": null
+   },
+   "focus_dimension": {
+    "value": [
+     "supply"
+    ],
+    "quote": "100 computer science undergraduates were recruited",
+    "page": 1,
+    "_check": "page"
+   },
+   "study_notes": "The paper does not involve a generative AI intervention; it evaluates a TDD framework using conventional scaffolds. AI is only discussed as a future extension in Section 4. The study variables are filled based on the TDD interventions as requested.",
+   "confidence": {
+    "design": {
+     "level": "high",
+     "notes": "Clear descriptions of the RCT and longitudinal study setups."
+    }
+   }
+  },
+  "tasks": [
+   {
+    "task_id": "T1",
+    "task_name": "implementing linked lists and binary trees",
+    "task_label": {
+     "value": "programming",
+     "quote": "The 14-week intervention focused on linked lists and binary trees",
+     "page": 2,
+     "proposed": null,
+     "_check": "page"
+    },
+    "soc_major_group": {
+     "value": "15",
+     "quote": "100 computer science undergraduates",
+     "page": 1,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "closed",
+     "quote": "Metrics encompassed defect density (errors/KLOC via SonarQube 9.7 [ 9]), test coverage",
+     "page": 2,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "IDE usage (VS Code with identical extensions), hardware specifications (standardized lab machines)",
+     "page": 2,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "Basic programming knowledge for CS undergrads.",
+     "quote": "100 computer science undergraduates were recruited with stratification based on prerequisite course performance",
+     "page": 1,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "Implement algorithms to pass the predefined test cases.",
+     "quote": "focused on linked lists and binary trees, wherein the experimental group utilized pre-configured test scaffolds",
+     "page": 2,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "Writing algorithm code independently from test structures.",
+     "quote": "simultaneously managing algorithm design and test infrastructure",
+     "page": 1,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "IDE and specific framework dependencies.",
+     "quote": "IDE usage (VS Code with identical extensions), hardware specifications (standardized lab machines), and external resource access (restricted to official documentation).",
+     "page": 2,
+     "_check": "page"
+    },
+    "task_notes": "No generative AI was used in this task.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "RCT task clearly stated."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Coding a linked list and binary tree is standard CS assignment."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "O1",
+      "outcome_name": "Defect density",
+      "how_measured": "via SonarQube 9.7 static analysis",
+      "outcome_unit": "errors/KLOC",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "error_count",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O2",
+      "outcome_name": "Test coverage",
+      "how_measured": "JaCoCo/Coverage.py ≥80% line coverage",
+      "outcome_unit": "percentage",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "completion_share",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O3",
+      "outcome_name": "First-run success rate",
+      "how_measured": "GitHub Actions CI pipelines",
+      "outcome_unit": "percentage",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "pass_rate",
+      "outcome_measured_on": "output"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "arm_label": "Traditional workflow",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_concurrent",
+       "quote": "the control group (n =50) following traditional ”implement-then-test” workflows [ 8].",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "computer science undergraduates",
+       "quote": "100 computer science undergraduates were recruited",
+       "page": 1,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "students",
+       "quote": "100 computer science undergraduates were recruited",
+       "page": 1,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "intermediate",
+       "quote": "100 computer science undergraduates were recruited",
+       "page": 1,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "100 computer science undergraduates were recruited",
+       "page": 1,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "United States"
+       ],
+       "quote": "Randomized Controlled Trial (Stanford RCT).",
+       "page": 1,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 50,
+       "quote": "the control group (n =50) following traditional ”implement-then-test” workflows [ 8].",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "traditional implement-then-test workflows",
+       "quote": "the control group (n =50) following traditional ”implement-then-test” workflows [ 8].",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_notes": "No AI treatment.",
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 2
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "control group (n =50) following traditional ”implement-then-test” workflows",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 2
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 2
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 2
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Arm well-defined in the RCT section."
+       }
+      }
+     },
+     {
+      "arm_id": "T1",
+      "arm_label": "Scaffolded TDD",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "wherein the experimental group utilized pre-configured test scaffolds (JUnit 5.8.2 for Java, Pytest 7.1.2 for Python) with embedded validation patterns",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "computer science undergraduates",
+       "quote": "100 computer science undergraduates were recruited",
+       "page": 1,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "students",
+       "quote": "100 computer science undergraduates were recruited",
+       "page": 1,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "intermediate",
+       "quote": "100 computer science undergraduates were recruited",
+       "page": 1,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "100 computer science undergraduates were recruited",
+       "page": 1,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "United States"
+       ],
+       "quote": "Randomized Controlled Trial (Stanford RCT).",
+       "page": 1,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 50,
+       "quote": "experimental group (n=50) using scaffolded TDD",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "pre-configured test scaffolds with embedded validation patterns",
+       "quote": "wherein the experimental group utilized pre-configured test scaffolds (JUnit 5.8.2 for Java, Pytest 7.1.2 for Python) with embedded validation patterns",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_notes": "Used a TDD framework, no generative AI.",
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 2
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "experimental group (n=50) using scaffolded TDD",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 2
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 2
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 2
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Treatment arm is fully detailed without AI."
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Defect density",
+      "measure_unit": "errors/KLOC",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E1_est1",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 8.7,
+      "sd": 1.2,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "52.9% defect density reduction (8.7±1.2 to 4.1 ±0.8 errors/KLOC, t(98) =2.75, p=0.007)",
+      "stats_page": 7,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E1_est1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "52.9% defect density reduction (8.7±1.2 to 4.1 ±0.8 errors/KLOC, t(98) =2.75, p=0.007)",
+        7
+       ]
+      ]
+     },
+     {
+      "measure": "Defect density",
+      "measure_unit": "errors/KLOC",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E1_est1",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "tdd_vs_traditional"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 100,
+      "mean": 4.1,
+      "sd": 0.8,
+      "effect_reported": "52.9% decrease",
+      "effect_value": -52.9,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.007,
+      "p_reported": "p=0.007",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference in means, reported as percent reduction — Main estimate reported in the text.",
+      "stats_quote": "52.9% defect density reduction (8.7±1.2 to 4.1 ±0.8 errors/KLOC, t(98) =2.75, p=0.007)",
+      "stats_page": 7,
+      "effect_quote": "52.9% defect density reduction (8.7±1.2 to 4.1 ±0.8 errors/KLOC, t(98) =2.75, p=0.007)",
+      "effect_page": 7,
+      "estimate_id": "E1_est1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "52.9% defect density reduction (8.7±1.2 to 4.1 ±0.8 errors/KLOC, t(98) =2.75, p=0.007)",
+        7
+       ]
+      ]
+     },
+     {
+      "measure": "Defect density",
+      "measure_unit": "errors/KLOC",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "error_count",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O1",
+      "estimate": "E1_est2",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "tdd_vs_traditional"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 100,
+      "mean": 4.1,
+      "sd": null,
+      "effect_reported": "0.82",
+      "effect_value": 0.82,
+      "effect_type": {
+       "value": "standardized_difference",
+       "proposed": null
+      },
+      "effect_units": "SDs",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.007,
+      "p_reported": "p=0.007",
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "supporting: Standardized effect size",
+      "stats_quote": "52.9% decrease (8.7→4.1 errors/KLOC; t(98)=2.75, p=0.007, Cohen’s d=0.82)",
+      "stats_page": 4,
+      "effect_quote": "52.9% decrease (8.7→4.1 errors/KLOC; t(98)=2.75, p=0.007, Cohen’s d=0.82)",
+      "effect_page": 4,
+      "estimate_id": "E1_est2",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "52.9% decrease (8.7→4.1 errors/KLOC; t(98)=2.75, p=0.007, Cohen’s d=0.82)",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Test coverage",
+      "measure_unit": "percentage",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "completion_share",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O2",
+      "estimate": "E2_est1",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 72.4,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "+15.6 percentage-point increase in test coverage (83.2% vs. 72.4%; F(1,99) = 18.3, p<0.001)",
+      "stats_page": 5,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E2_est1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "+15.6 percentage-point increase in test coverage (83.2% vs. 72.4%; F(1,99) = 18.3, p<0.001)",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Test coverage",
+      "measure_unit": "percentage",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "completion_share",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O2",
+      "estimate": "E2_est1",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "tdd_vs_traditional"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 100,
+      "mean": 83.2,
+      "sd": null,
+      "effect_reported": "+15.6",
+      "effect_value": 15.6,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "percentage points",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference in means, reported in percentage points — Main estimate reported in the text.",
+      "stats_quote": "+15.6 percentage-point increase in test coverage (83.2% vs. 72.4%; F(1,99) = 18.3, p<0.001)",
+      "stats_page": 5,
+      "effect_quote": "+15.6 percentage-point increase in test coverage (83.2% vs. 72.4%; F(1,99) = 18.3, p<0.001)",
+      "effect_page": 5,
+      "estimate_id": "E2_est1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "+15.6 percentage-point increase in test coverage (83.2% vs. 72.4%; F(1,99) = 18.3, p<0.001)",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "First-run success rate",
+      "measure_unit": "percentage",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O3",
+      "estimate": "E3_est1",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 42.0,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "First-run success rate surge to 71.2% (vs. 42.0% baseline; 𝜒2=16.9, p<0.001, OR=3.41)",
+      "stats_page": 5,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E3_est1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "First-run success rate surge to 71.2% (vs. 42.0% baseline; 𝜒2=16.9, p<0.001, OR=3.41)",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "First-run success rate",
+      "measure_unit": "percentage",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O3",
+      "estimate": "E3_est1",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "tdd_vs_traditional"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 100,
+      "mean": 71.2,
+      "sd": null,
+      "effect_reported": "3.41",
+      "effect_value": 3.41,
+      "effect_type": {
+       "value": "ratio",
+       "proposed": "odds ratio"
+      },
+      "effect_units": "ratio",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Odds ratio — Main estimate reported in the text.",
+      "stats_quote": "First-run success rate surge to 71.2% (vs. 42.0% baseline; 𝜒2=16.9, p<0.001, OR=3.41)",
+      "stats_page": 5,
+      "effect_quote": "First-run success rate surge to 71.2% (vs. 42.0% baseline; 𝜒2=16.9, p<0.001, OR=3.41)",
+      "effect_page": 5,
+      "estimate_id": "E3_est1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "First-run success rate surge to 71.2% (vs. 42.0% baseline; 𝜒2=16.9, p<0.001, OR=3.41)",
+        5
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "task_id": "T2",
+    "task_name": "Data Structures course assignments",
+    "task_label": {
+     "value": "programming",
+     "quote": "Data Structures courses constitute a fundamental pillar of computer science education",
+     "page": 1,
+     "proposed": null,
+     "_check": "page"
+    },
+    "soc_major_group": {
+     "value": "15",
+     "quote": "Data Structures courses constitute a fundamental pillar of computer science education",
+     "page": 1,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "closed",
+     "quote": "Assessments employed final exams containing 70% identical core questions and 30% rotated items",
+     "page": 2,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "IDE monitoring with restricted web access during lab sessions",
+     "page": 2,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "CS student curriculum.",
+     "quote": "longitudinal cohort study recruited 235 students across three consecutive academic years",
+     "page": 2,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "Implement core concepts in a programming environment.",
+     "quote": "Identical core syllabus (linked lists/binary trees/graphs)",
+     "page": 2,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "Developing functionality based on specs.",
+     "quote": "Identical core syllabus (linked lists/binary trees/graphs)",
+     "page": 2,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "Classroom resources, IDE monitoring.",
+     "quote": "IDE monitoring with restricted web access during lab sessions",
+     "page": 2,
+     "_check": "page"
+    },
+    "task_notes": "No generative AI was used in this task.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Task in the longitudinal study is well-defined."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Data structures course structure."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "O4",
+      "outcome_name": "Conceptual understanding",
+      "how_measured": "normalized exam scores adjusted for difficulty variance",
+      "outcome_unit": "score",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "rating",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O5",
+      "outcome_name": "Debugging time",
+      "how_measured": "tracked through a custom VS Code extension",
+      "outcome_unit": "minutes",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "duration",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O6",
+      "outcome_name": "Pass Rate",
+      "how_measured": "course pass rates",
+      "outcome_unit": "percentage",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "pass_rate",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O7",
+      "outcome_name": "Excellence Rate (A+)",
+      "how_measured": "course grades",
+      "outcome_unit": "percentage",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "pass_rate",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O8",
+      "outcome_name": "Authored own tests",
+      "how_measured": "proportion of students who authored tests independently",
+      "outcome_unit": "percentage",
+      "outcome_direction": "up",
+      "outcome_type": "behaviour",
+      "outcome_finding": "adoption_usage",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O9",
+      "outcome_name": "Imposter syndrome",
+      "how_measured": "qualitative feedback surveys",
+      "outcome_unit": "Likert scale ratings",
+      "outcome_direction": "down",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O10",
+      "outcome_name": "Self-efficacy",
+      "how_measured": "self-reported",
+      "outcome_unit": "multiplier",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O11",
+      "outcome_name": "Cognitive Load (NASA-TLX)",
+      "how_measured": "NASA-TLX assessment",
+      "outcome_unit": "score",
+      "outcome_direction": "down",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O12",
+      "outcome_name": "Assignment completion time",
+      "how_measured": "completion time tracking",
+      "outcome_unit": "percentage faster",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "duration",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O13",
+      "outcome_name": "Problem-solving confidence",
+      "how_measured": "self-reported",
+      "outcome_unit": "percentage higher",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O14",
+      "outcome_name": "Motivation",
+      "how_measured": "self-reported",
+      "outcome_unit": "percentage increase",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O15",
+      "outcome_name": "Debugging Success Rate",
+      "how_measured": "success passing CI tests in the debugging phase",
+      "outcome_unit": "percentage",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "pass_rate",
+      "outcome_measured_on": "output"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "arm_label": "Control cohort (2021)",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_prior",
+       "quote": "comprising a control cohort (2021, n =115) following traditional methodology",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "students",
+       "quote": "control cohort (2021, n =115) following traditional methodology",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "students",
+       "quote": "control cohort (2021, n =115) following traditional methodology",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "intermediate",
+       "quote": "control cohort (2021, n =115) following traditional methodology",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "control cohort (2021, n =115) following traditional methodology",
+       "page": 2,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "China"
+       ],
+       "quote": "Longitudinal Cohort Study (Chengdu 2021-2023).",
+       "page": 2,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 115,
+       "quote": "comprising a control cohort (2021, n =115) following traditional methodology",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "traditional methodology without the scaffolded TDD",
+       "quote": "comprising a control cohort (2021, n =115) following traditional methodology",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_notes": "No AI treatment.",
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 2
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "control cohort (2021, n =115) following traditional methodology",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 2
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 2
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 2
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Historical cohort properly described."
+       }
+      }
+     },
+     {
+      "arm_id": "T2",
+      "arm_label": "Intervention cohorts (2022-2023)",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "intervention cohorts (2022–2023, n=120) utilizing scaffolded TDD.",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "students",
+       "quote": "intervention cohorts (2022–2023, n=120) utilizing scaffolded TDD.",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "students",
+       "quote": "intervention cohorts (2022–2023, n=120) utilizing scaffolded TDD.",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "intermediate",
+       "quote": "intervention cohorts (2022–2023, n=120) utilizing scaffolded TDD.",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "intervention cohorts (2022–2023, n=120) utilizing scaffolded TDD.",
+       "page": 2,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "China"
+       ],
+       "quote": "Longitudinal Cohort Study (Chengdu 2021-2023).",
+       "page": 2,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 120,
+       "quote": "intervention cohorts (2022–2023, n=120) utilizing scaffolded TDD.",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "scaffolded TDD framework",
+       "quote": "intervention cohorts (2022–2023, n=120) utilizing scaffolded TDD.",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_notes": "Used a TDD framework, no generative AI.",
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 2
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "intervention cohorts (2022–2023, n=120) utilizing scaffolded TDD.",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 2
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 2
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 2
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Intervention well described in the cohort."
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Conceptual understanding",
+      "measure_unit": "score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Improvement, row Average Score (%)",
+      "outcome": "O4",
+      "estimate": "E4_est1",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 68.4,
+      "sd": 9.2,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "+21.5** | score enhancement of +21.5 mean points (SD=8.3, t(233)=16.2, p<0.01, 95% CI [19.1, 23.9])",
+      "stats_page": 7,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E4_est1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "+21.5**",
+        7
+       ],
+       [
+        "score enhancement of +21.5 mean points (SD=8.3, t(233)=16.2, p<0.01, 95% CI [19.1, 23.9])",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Conceptual understanding",
+      "measure_unit": "score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Improvement, row Average Score (%)",
+      "outcome": "O4",
+      "estimate": "E4_est1",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "cohort_vs_prior_cohort"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 235,
+      "mean": 89.9,
+      "sd": 5.7,
+      "effect_reported": "+21.5**",
+      "effect_value": 21.5,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "points",
+      "se": 8.3,
+      "ci_low": 19.1,
+      "ci_high": 23.9,
+      "p_value": null,
+      "p_reported": "<0.01",
+      "is_main": true,
+      "_cell_as_printed": "+21.5**",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference in means — Reported in the main results table.",
+      "stats_quote": "+21.5** | score enhancement of +21.5 mean points (SD=8.3, t(233)=16.2, p<0.01, 95% CI [19.1, 23.9])",
+      "stats_page": 7,
+      "effect_quote": "+21.5** | score enhancement of +21.5 mean points (SD=8.3, t(233)=16.2, p<0.01, 95% CI [19.1, 23.9])",
+      "effect_page": 7,
+      "estimate_id": "E4_est1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "+21.5**",
+        7
+       ],
+       [
+        "score enhancement of +21.5 mean points (SD=8.3, t(233)=16.2, p<0.01, 95% CI [19.1, 23.9])",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Debugging time",
+      "measure_unit": "minutes",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Avg. Duration, row Debugging",
+      "outcome": "O5",
+      "estimate": "E5_est1",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 18.4,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from text",
+      "stats_quote": "the 62.5% reduction in debugging time (from 18.4 to 6.9 minutes; t(198) =7.32, p<0.01)",
+      "stats_page": 5,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E5_est1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "the 62.5% reduction in debugging time (from 18.4 to 6.9 minutes; t(198) =7.32, p<0.01)",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Debugging time",
+      "measure_unit": "minutes",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Avg. Duration, row Debugging",
+      "outcome": "O5",
+      "estimate": "E5_est1",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "cohort_vs_prior_cohort"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 235,
+      "mean": 6.9,
+      "sd": null,
+      "effect_reported": "62.5% reduction",
+      "effect_value": -62.5,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.01",
+      "is_main": true,
+      "_cell_as_printed": "6.9 min",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Percent reduction — Main estimate reported in table and supplemented by text.",
+      "stats_quote": "6.9 min | the 62.5% reduction in debugging time (from 18.4 to 6.9 minutes; t(198) =7.32, p<0.01)",
+      "stats_page": 5,
+      "effect_quote": "6.9 min | the 62.5% reduction in debugging time (from 18.4 to 6.9 minutes; t(198) =7.32, p<0.01)",
+      "effect_page": 5,
+      "estimate_id": "E5_est1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "6.9 min",
+        4
+       ],
+       [
+        "the 62.5% reduction in debugging time (from 18.4 to 6.9 minutes; t(198) =7.32, p<0.01)",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Pass Rate",
+      "measure_unit": "percentage",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Improvement, row Pass Rate",
+      "outcome": "O6",
+      "estimate": "E6_est1",
+      "estimand_id": "E6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 67.2,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "+22.2 p.p. *",
+      "stats_page": 7,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E6_est1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "+22.2 p.p. *",
+        7
+       ]
+      ]
+     },
+     {
+      "measure": "Pass Rate",
+      "measure_unit": "percentage",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Improvement, row Pass Rate",
+      "outcome": "O6",
+      "estimate": "E6_est1",
+      "estimand_id": "E6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "cohort_vs_prior_cohort"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 89.4,
+      "sd": null,
+      "effect_reported": "+22.2 p.p. *",
+      "effect_value": 22.2,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "percentage points",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "< 0.05",
+      "is_main": true,
+      "_cell_as_printed": "+22.2 p.p. *",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference in percentage points — Reported in the main results table.",
+      "stats_quote": "+22.2 p.p. *",
+      "stats_page": 7,
+      "effect_quote": "+22.2 p.p. *",
+      "effect_page": 7,
+      "estimate_id": "E6_est1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "+22.2 p.p. *",
+        7
+       ]
+      ]
+     },
+     {
+      "measure": "Excellence Rate (A+)",
+      "measure_unit": "percentage",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Improvement, row Excellence Rate (A+)",
+      "outcome": "O7",
+      "estimate": "E7_est1",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 12.7,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "+28.6 p.p. * | the 28.6 percentage-point increase in A+ grades",
+      "stats_page": 5,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E7_est1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "+28.6 p.p. *",
+        7
+       ],
+       [
+        "the 28.6 percentage-point increase in A+ grades",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Excellence Rate (A+)",
+      "measure_unit": "percentage",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 4, col Improvement, row Excellence Rate (A+)",
+      "outcome": "O7",
+      "estimate": "E7_est1",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "cohort_vs_prior_cohort"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 41.3,
+      "sd": null,
+      "effect_reported": "+28.6 p.p. *",
+      "effect_value": 28.6,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "percentage points",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "< 0.05",
+      "is_main": true,
+      "_cell_as_printed": "+28.6 p.p. *",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference in percentage points — Reported in the main results table.",
+      "stats_quote": "+28.6 p.p. * | the 28.6 percentage-point increase in A+ grades",
+      "stats_page": 5,
+      "effect_quote": "+28.6 p.p. * | the 28.6 percentage-point increase in A+ grades",
+      "effect_page": 5,
+      "estimate_id": "E7_est1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "+28.6 p.p. *",
+        7
+       ],
+       [
+        "the 28.6 percentage-point increase in A+ grades",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Authored own tests",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O8",
+      "estimate": "E8_est1",
+      "estimand_id": "E8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 28.7,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "83.6% of students authored their own tests after the intervention—a dramatic increase from the baseline of 28.7% pre-TDD",
+      "stats_page": 5,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E8_est1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "83.6% of students authored their own tests after the intervention—a dramatic increase from the baseline of 28.7% pre-TDD",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Authored own tests",
+      "measure_unit": "percentage",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O8",
+      "estimate": "E8_est1",
+      "estimand_id": "E8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "cohort_vs_prior_cohort"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 83.6,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Comparison of means — Main estimate reported in the text.",
+      "stats_quote": "83.6% of students authored their own tests after the intervention—a dramatic increase from the baseline of 28.7% pre-TDD",
+      "stats_page": 5,
+      "effect_quote": "83.6% of students authored their own tests after the intervention—a dramatic increase from the baseline of 28.7% pre-TDD",
+      "effect_page": 5,
+      "estimate_id": "E8_est1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "83.6% of students authored their own tests after the intervention—a dramatic increase from the baseline of 28.7% pre-TDD",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Imposter syndrome",
+      "measure_unit": "Likert scale ratings",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O9",
+      "estimate": "E9_est1",
+      "estimand_id": "E9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 3.2,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "67.3% reduction in reported ”imposter syndrome” (with Likert scale ratings dropping from 3.2 to 1.05)",
+      "stats_page": 5,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E9_est1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "67.3% reduction in reported ”imposter syndrome” (with Likert scale ratings dropping from 3.2 to 1.05)",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Imposter syndrome",
+      "measure_unit": "Likert scale ratings",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O9",
+      "estimate": "E9_est1",
+      "estimand_id": "E9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "cohort_vs_prior_cohort"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 1.05,
+      "sd": null,
+      "effect_reported": "67.3% reduction",
+      "effect_value": -67.3,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Percent reduction — Main estimate reported in the text.",
+      "stats_quote": "67.3% reduction in reported ”imposter syndrome” (with Likert scale ratings dropping from 3.2 to 1.05)",
+      "stats_page": 5,
+      "effect_quote": "67.3% reduction in reported ”imposter syndrome” (with Likert scale ratings dropping from 3.2 to 1.05)",
+      "effect_page": 5,
+      "estimate_id": "E9_est1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "67.3% reduction in reported ”imposter syndrome” (with Likert scale ratings dropping from 3.2 to 1.05)",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Self-efficacy",
+      "measure_unit": "multiplier",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O10",
+      "estimate": "E10_est1",
+      "estimand_id": "E10",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "comprising a control cohort (2021, n =115) following traditional methodology",
+      "stats_page": 2,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E10_est1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Self-efficacy",
+      "measure_unit": "multiplier",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O10",
+      "estimate": "E10_est1",
+      "estimand_id": "E10",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "cohort_vs_prior_cohort"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "2.4×",
+      "effect_value": 2.4,
+      "effect_type": {
+       "value": "ratio",
+       "proposed": "multiplier"
+      },
+      "effect_units": "ratio",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Multiplier — Main estimate reported in the text.",
+      "stats_quote": "2.4× increase in self-efficacy",
+      "stats_page": 5,
+      "effect_quote": "2.4× increase in self-efficacy",
+      "effect_page": 5,
+      "estimate_id": "E10_est1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "2.4× increase in self-efficacy",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Cognitive Load (NASA-TLX)",
+      "measure_unit": "score",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Cognitive Load (NASA-TLX), row Debugging",
+      "outcome": "O11",
+      "estimate": "E11_est1",
+      "estimand_id": "E11",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 41.7,
+      "sd": 5.3,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "41.7 ± 5.3 → 25.02 ± 3.9* | 43% cognitive load reduction",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E11_est1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "41.7 ± 5.3 → 25.02 ± 3.9*",
+        4
+       ],
+       [
+        "43% cognitive load reduction",
+        7
+       ]
+      ]
+     },
+     {
+      "measure": "Cognitive Load (NASA-TLX)",
+      "measure_unit": "score",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Cognitive Load (NASA-TLX), row Debugging",
+      "outcome": "O11",
+      "estimate": "E11_est1",
+      "estimand_id": "E11",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "cohort_vs_prior_cohort"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 25.02,
+      "sd": 3.9,
+      "effect_reported": "43% cognitive load reduction",
+      "effect_value": -43.0,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.01",
+      "is_main": true,
+      "_cell_as_printed": "41.7 ± 5.3 → 25.02 ± 3.9*",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Percent reduction reported in text — Main estimate reported in table and text.",
+      "stats_quote": "41.7 ± 5.3 → 25.02 ± 3.9* | 43% cognitive load reduction",
+      "stats_page": 4,
+      "effect_quote": "41.7 ± 5.3 → 25.02 ± 3.9* | 43% cognitive load reduction",
+      "effect_page": 1,
+      "estimate_id": "E11_est1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "41.7 ± 5.3 → 25.02 ± 3.9*",
+        4
+       ],
+       [
+        "43% cognitive load reduction",
+        7
+       ]
+      ]
+     },
+     {
+      "measure": "Assignment completion time",
+      "measure_unit": "percentage faster",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O12",
+      "estimate": "E12_est1",
+      "estimand_id": "E12",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "comprising a control cohort (2021, n =115) following traditional methodology",
+      "stats_page": 2,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E12_est1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Assignment completion time",
+      "measure_unit": "percentage faster",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O12",
+      "estimate": "E12_est1",
+      "estimand_id": "E12",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "cohort_vs_prior_cohort"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "37% faster",
+      "effect_value": -37.0,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Percent faster — Main estimate reported in the text.",
+      "stats_quote": "37% faster assignment completion",
+      "stats_page": 7,
+      "effect_quote": "37% faster assignment completion",
+      "effect_page": 7,
+      "estimate_id": "E12_est1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "37% faster assignment completion",
+        7
+       ]
+      ]
+     },
+     {
+      "measure": "Problem-solving confidence",
+      "measure_unit": "percentage higher",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O13",
+      "estimate": "E13_est1",
+      "estimand_id": "E13",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "comprising a control cohort (2021, n =115) following traditional methodology",
+      "stats_page": 2,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E13_est1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Problem-solving confidence",
+      "measure_unit": "percentage higher",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O13",
+      "estimate": "E13_est1",
+      "estimand_id": "E13",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "cohort_vs_prior_cohort"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "89% higher",
+      "effect_value": 89.0,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Percent increase — Main estimate reported in the text.",
+      "stats_quote": "89% higher problem-solving confidence",
+      "stats_page": 7,
+      "effect_quote": "89% higher problem-solving confidence",
+      "effect_page": 7,
+      "estimate_id": "E13_est1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "89% higher problem-solving confidence",
+        7
+       ]
+      ]
+     },
+     {
+      "measure": "Motivation",
+      "measure_unit": "percentage increase",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O14",
+      "estimate": "E14_est1",
+      "estimand_id": "E14",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "comprising a control cohort (2021, n =115) following traditional methodology",
+      "stats_page": 2,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E14_est1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Motivation",
+      "measure_unit": "percentage increase",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O14",
+      "estimate": "E14_est1",
+      "estimand_id": "E14",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "cohort_vs_prior_cohort"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "78% motivation increase",
+      "effect_value": 78.0,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Percent increase — Main estimate reported in the text.",
+      "stats_quote": "78% motivation increase",
+      "stats_page": 7,
+      "effect_quote": "78% motivation increase",
+      "effect_page": 7,
+      "estimate_id": "E14_est1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "78% motivation increase",
+        7
+       ]
+      ]
+     },
+     {
+      "measure": "Debugging Success Rate",
+      "measure_unit": "percentage",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Success Rate, row Debugging",
+      "outcome": "O15",
+      "estimate": "E15_est1",
+      "estimand_id": "E15",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "comprising a control cohort (2021, n =115) following traditional methodology",
+      "stats_page": 2,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E15_est1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Debugging Success Rate",
+      "measure_unit": "percentage",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 3, col Success Rate, row Debugging",
+      "outcome": "O15",
+      "estimate": "E15_est1",
+      "estimand_id": "E15",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": "cohort_vs_prior_cohort"
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 89.4,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.01",
+      "is_main": true,
+      "_cell_as_printed": "89.4%*",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Reported mean for treatment group — Main estimate reported in the table.",
+      "stats_quote": "89.4%*",
+      "stats_page": 4,
+      "effect_quote": "89.4%*",
+      "effect_page": 4,
+      "estimate_id": "E15_est1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "89.4%*",
+        4
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "quotes": [
+  {
+   "path": "study.scale",
+   "quote": "The 14-week intervention focused on linked lists and binary trees, wherein the experimental group utilized pre-configured test scaffolds",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.research_design",
+   "quote": "Participants were randomly assigned to either the experimental group (n=50) using scaffolded TDD or the control group (n=50)",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.identification_strategy",
+   "quote": "Participants were randomly assigned to either the experimental group (n=50) using scaffolded TDD or the control group (n=50)",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.experimental_design",
+   "quote": "Participants were randomly assigned to either the experimental group (n=50) using scaffolded TDD or the control group (n=50)",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.unit_of_analysis",
+   "quote": "100 computer science undergraduates were recruited with stratification based on prerequisite course performance",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "study.data_source",
+   "quote": "Two complementary studies evaluated the scaffolded TDD framework across distinct educational contexts",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "study.period_start_year",
+   "quote": "Longitudinal Cohort Study (Chengdu 2021-2023).",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.period_end_year",
+   "quote": "Longitudinal Cohort Study (Chengdu 2021-2023).",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.sample_size",
+   "quote": "The longitudinal cohort study recruited 235 students across three consecutive academic years",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.preregistered",
+   "quote": "Randomized Controlled Trial (Stanford RCT).",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "study.incentivized",
+   "quote": "Assessments employed final exams containing 70% identical core questions and 30% rotated items",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic",
+   "quote": "To address these challenges, this research introduces a scaffolded TDD framework with three innovations",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_dimension",
+   "quote": "100 computer science undergraduates were recruited",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_label",
+   "quote": "The 14-week intervention focused on linked lists and binary trees",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].soc_major_group",
+   "quote": "100 computer science undergraduates",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_structure",
+   "quote": "Metrics encompassed defect density (errors/KLOC via SonarQube 9.7 [ 9]), test coverage",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_embodiment",
+   "quote": "IDE usage (VS Code with identical extensions), hardware specifications (standardized lab machines)",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].knowledge_education",
+   "quote": "100 computer science undergraduates were recruited with stratification based on prerequisite course performance",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].goal_path_specification",
+   "quote": "focused on linked lists and binary trees, wherein the experimental group utilized pre-configured test scaffolds",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].interdependence",
+   "quote": "simultaneously managing algorithm design and test infrastructure",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].resources_context",
+   "quote": "IDE usage (VS Code with identical extensions), hardware specifications (standardized lab machines), and external resource access (restricted to official documentation).",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].control_type",
+   "quote": "the control group (n =50) following traditional ”implement-then-test” workflows [ 8].",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population",
+   "quote": "100 computer science undergraduates were recruited",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population_type",
+   "quote": "100 computer science undergraduates were recruited",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_expertise",
+   "quote": "100 computer science undergraduates were recruited",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_representativeness",
+   "quote": "100 computer science undergraduates were recruited",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].countries",
+   "quote": "Randomized Controlled Trial (Stanford RCT).",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].n_arm",
+   "quote": "the control group (n =50) following traditional ”implement-then-test” workflows [ 8].",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].arm_description",
+   "quote": "the control group (n =50) following traditional ”implement-then-test” workflows [ 8].",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_role",
+   "quote": "control group (n =50) following traditional ”implement-then-test” workflows",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].control_type",
+   "quote": "wherein the experimental group utilized pre-configured test scaffolds (JUnit 5.8.2 for Java, Pytest 7.1.2 for Python) with embedded validation patterns",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population",
+   "quote": "100 computer science undergraduates were recruited",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population_type",
+   "quote": "100 computer science undergraduates were recruited",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_expertise",
+   "quote": "100 computer science undergraduates were recruited",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_representativeness",
+   "quote": "100 computer science undergraduates were recruited",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].countries",
+   "quote": "Randomized Controlled Trial (Stanford RCT).",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].n_arm",
+   "quote": "experimental group (n=50) using scaffolded TDD",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].arm_description",
+   "quote": "wherein the experimental group utilized pre-configured test scaffolds (JUnit 5.8.2 for Java, Pytest 7.1.2 for Python) with embedded validation patterns",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_role",
+   "quote": "experimental group (n=50) using scaffolded TDD",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].task_label",
+   "quote": "Data Structures courses constitute a fundamental pillar of computer science education",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].soc_major_group",
+   "quote": "Data Structures courses constitute a fundamental pillar of computer science education",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].task_structure",
+   "quote": "Assessments employed final exams containing 70% identical core questions and 30% rotated items",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].task_embodiment",
+   "quote": "IDE monitoring with restricted web access during lab sessions",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].knowledge_education",
+   "quote": "longitudinal cohort study recruited 235 students across three consecutive academic years",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].goal_path_specification",
+   "quote": "Identical core syllabus (linked lists/binary trees/graphs)",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].interdependence",
+   "quote": "Identical core syllabus (linked lists/binary trees/graphs)",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].resources_context",
+   "quote": "IDE monitoring with restricted web access during lab sessions",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].control_type",
+   "quote": "comprising a control cohort (2021, n =115) following traditional methodology",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_population",
+   "quote": "control cohort (2021, n =115) following traditional methodology",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_population_type",
+   "quote": "control cohort (2021, n =115) following traditional methodology",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_expertise",
+   "quote": "control cohort (2021, n =115) following traditional methodology",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_representativeness",
+   "quote": "control cohort (2021, n =115) following traditional methodology",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].countries",
+   "quote": "Longitudinal Cohort Study (Chengdu 2021-2023).",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].n_arm",
+   "quote": "comprising a control cohort (2021, n =115) following traditional methodology",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].arm_description",
+   "quote": "comprising a control cohort (2021, n =115) following traditional methodology",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].ai_role",
+   "quote": "control cohort (2021, n =115) following traditional methodology",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].control_type",
+   "quote": "intervention cohorts (2022–2023, n=120) utilizing scaffolded TDD.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_population",
+   "quote": "intervention cohorts (2022–2023, n=120) utilizing scaffolded TDD.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_population_type",
+   "quote": "intervention cohorts (2022–2023, n=120) utilizing scaffolded TDD.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_expertise",
+   "quote": "intervention cohorts (2022–2023, n=120) utilizing scaffolded TDD.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_representativeness",
+   "quote": "intervention cohorts (2022–2023, n=120) utilizing scaffolded TDD.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].countries",
+   "quote": "Longitudinal Cohort Study (Chengdu 2021-2023).",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].n_arm",
+   "quote": "intervention cohorts (2022–2023, n=120) utilizing scaffolded TDD.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].arm_description",
+   "quote": "intervention cohorts (2022–2023, n=120) utilizing scaffolded TDD.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_role",
+   "quote": "intervention cohorts (2022–2023, n=120) utilizing scaffolded TDD.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[0].stats",
+   "quote": "52.9% defect density reduction (8.7±1.2 to 4.1 ±0.8 errors/KLOC, t(98) =2.75, p=0.007)",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[1].stats",
+   "quote": "52.9% defect density reduction (8.7±1.2 to 4.1 ±0.8 errors/KLOC, t(98) =2.75, p=0.007)",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[1].effect",
+   "quote": "52.9% defect density reduction (8.7±1.2 to 4.1 ±0.8 errors/KLOC, t(98) =2.75, p=0.007)",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[2].stats",
+   "quote": "52.9% decrease (8.7→4.1 errors/KLOC; t(98)=2.75, p=0.007, Cohen’s d=0.82)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[2].effect",
+   "quote": "52.9% decrease (8.7→4.1 errors/KLOC; t(98)=2.75, p=0.007, Cohen’s d=0.82)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[3].stats",
+   "quote": "+15.6 percentage-point increase in test coverage (83.2% vs. 72.4%; F(1,99) = 18.3, p<0.001)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[4].stats",
+   "quote": "+15.6 percentage-point increase in test coverage (83.2% vs. 72.4%; F(1,99) = 18.3, p<0.001)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[4].effect",
+   "quote": "+15.6 percentage-point increase in test coverage (83.2% vs. 72.4%; F(1,99) = 18.3, p<0.001)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[5].stats",
+   "quote": "First-run success rate surge to 71.2% (vs. 42.0% baseline; 𝜒2=16.9, p<0.001, OR=3.41)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[6].stats",
+   "quote": "First-run success rate surge to 71.2% (vs. 42.0% baseline; 𝜒2=16.9, p<0.001, OR=3.41)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[6].effect",
+   "quote": "First-run success rate surge to 71.2% (vs. 42.0% baseline; 𝜒2=16.9, p<0.001, OR=3.41)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[0].stats",
+   "quote": "+21.5** | score enhancement of +21.5 mean points (SD=8.3, t(233)=16.2, p<0.01, 95% CI [19.1, 23.9])",
+   "page": 7,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[1].stats",
+   "quote": "+21.5** | score enhancement of +21.5 mean points (SD=8.3, t(233)=16.2, p<0.01, 95% CI [19.1, 23.9])",
+   "page": 7,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[1].effect",
+   "quote": "+21.5** | score enhancement of +21.5 mean points (SD=8.3, t(233)=16.2, p<0.01, 95% CI [19.1, 23.9])",
+   "page": 7,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[2].stats",
+   "quote": "the 62.5% reduction in debugging time (from 18.4 to 6.9 minutes; t(198) =7.32, p<0.01)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[3].stats",
+   "quote": "6.9 min | the 62.5% reduction in debugging time (from 18.4 to 6.9 minutes; t(198) =7.32, p<0.01)",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[3].effect",
+   "quote": "6.9 min | the 62.5% reduction in debugging time (from 18.4 to 6.9 minutes; t(198) =7.32, p<0.01)",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[4].stats",
+   "quote": "+22.2 p.p. *",
+   "page": 7,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[1].results[5].stats",
+   "quote": "+22.2 p.p. *",
+   "page": 7,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[1].results[5].effect",
+   "quote": "+22.2 p.p. *",
+   "page": 7,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[1].results[6].stats",
+   "quote": "+28.6 p.p. * | the 28.6 percentage-point increase in A+ grades",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[7].stats",
+   "quote": "+28.6 p.p. * | the 28.6 percentage-point increase in A+ grades",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[7].effect",
+   "quote": "+28.6 p.p. * | the 28.6 percentage-point increase in A+ grades",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[8].stats",
+   "quote": "83.6% of students authored their own tests after the intervention—a dramatic increase from the baseline of 28.7% pre-TDD",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[9].stats",
+   "quote": "83.6% of students authored their own tests after the intervention—a dramatic increase from the baseline of 28.7% pre-TDD",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[9].effect",
+   "quote": "83.6% of students authored their own tests after the intervention—a dramatic increase from the baseline of 28.7% pre-TDD",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[10].stats",
+   "quote": "67.3% reduction in reported ”imposter syndrome” (with Likert scale ratings dropping from 3.2 to 1.05)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[11].stats",
+   "quote": "67.3% reduction in reported ”imposter syndrome” (with Likert scale ratings dropping from 3.2 to 1.05)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[11].effect",
+   "quote": "67.3% reduction in reported ”imposter syndrome” (with Likert scale ratings dropping from 3.2 to 1.05)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[12].stats",
+   "quote": "comprising a control cohort (2021, n =115) following traditional methodology",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[13].stats",
+   "quote": "2.4× increase in self-efficacy",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[13].effect",
+   "quote": "2.4× increase in self-efficacy",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[14].stats",
+   "quote": "41.7 ± 5.3 → 25.02 ± 3.9* | 43% cognitive load reduction",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[15].stats",
+   "quote": "41.7 ± 5.3 → 25.02 ± 3.9* | 43% cognitive load reduction",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[15].effect",
+   "quote": "41.7 ± 5.3 → 25.02 ± 3.9* | 43% cognitive load reduction",
+   "page": 1,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].results[16].stats",
+   "quote": "comprising a control cohort (2021, n =115) following traditional methodology",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[17].stats",
+   "quote": "37% faster assignment completion",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[17].effect",
+   "quote": "37% faster assignment completion",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[18].stats",
+   "quote": "comprising a control cohort (2021, n =115) following traditional methodology",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[19].stats",
+   "quote": "89% higher problem-solving confidence",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[19].effect",
+   "quote": "89% higher problem-solving confidence",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[20].stats",
+   "quote": "comprising a control cohort (2021, n =115) following traditional methodology",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[21].stats",
+   "quote": "78% motivation increase",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[21].effect",
+   "quote": "78% motivation increase",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[22].stats",
+   "quote": "comprising a control cohort (2021, n =115) following traditional methodology",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].results[23].stats",
+   "quote": "89.4%*",
+   "page": 4,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[1].results[23].effect",
+   "quote": "89.4%*",
+   "page": 4,
+   "check": "table_cells"
+  }
+ ],
+ "issues": [
+  {
+   "path": "tasks[0].results[1].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 100 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[2].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 100 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[4].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 100 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[0].results[6].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 100 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[1].results[0].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 68.4 does not appear in its quote"
+  },
+  {
+   "path": "tasks[1].results[0].stats:sd",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "sd = 9.2 does not appear in its quote"
+  },
+  {
+   "path": "tasks[1].results[1].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 89.9 does not appear in its quote"
+  },
+  {
+   "path": "tasks[1].results[1].stats:sd",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "sd = 5.7 does not appear in its quote"
+  },
+  {
+   "path": "tasks[1].results[1].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 235 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[1].results[3].effect:n_obs",
+   "code": "number_on_page_not_in_quote",
+   "severity": "warn",
+   "message": "n_obs = 235 is on the cited page but not in the quote"
+  },
+  {
+   "path": "tasks[1].results[4].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 67.2 does not appear in its quote"
+  },
+  {
+   "path": "tasks[1].results[5].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 89.4 does not appear in its quote"
+  },
+  {
+   "path": "tasks[1].results[6].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 12.7 does not appear in its quote"
+  },
+  {
+   "path": "tasks[1].results[7].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 41.3 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[4].effect_value",
+   "code": "effect_vs_means",
+   "severity": "warn",
+   "message": "a raw difference of 15.6 but the means 83.2 vs 72.4 differ by 10.8"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E4_est1]",
+   "code": "number_not_in_source_row",
+   "message": "se = 8.3 is not in the cited row “Average Score (%)” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E4_est1]",
+   "code": "number_not_in_source_row",
+   "message": "ci_low = 19.1 is not in the cited row “Average Score (%)” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E4_est1]",
+   "code": "number_not_in_source_row",
+   "message": "ci_high = 23.9 is not in the cited row “Average Score (%)” nor its SE row"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E5_est1]",
+   "code": "source_cell_mismatch",
+   "message": "effect -62.5 is not printed in the cited cell “6.9 min” (Table 3, row “Debugging”, column “Avg. Duration”)"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E5_est1]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 18.4 is not in the cited row “Debugging” nor its SE row"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[E11_est1]",
+   "code": "source_cell_mismatch",
+   "message": "effect -43.0 is not printed in the cited cell “41.7 ± 5.3 → 25.02 ± 3.9*” (Table 3, row “Debugging”, column “Cognitive Load (NASA-TLX)”)"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 3].panels[0].rows[0]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Implementation” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 3].panels[0].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Validation” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Baseline (2021 pre-TDD)” of Table 4 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4].panels[0].header[2]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Post-TDD (2023)” of Table 4 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E1_est1]",
+   "code": "pm_unlabelled",
+   "message": "a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E4_est1]",
+   "code": "ci_se_inconsistent",
+   "message": "(ci_high − ci_low)/(2·se) = 0.29"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E4_est1]",
+   "code": "t_se_inconsistent",
+   "message": "statistic 't(233)=16.2' but effect/se = 2.59"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E11_est1]",
+   "code": "pm_unlabelled",
+   "message": "a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference"
+  }
+ ]
+}

@@ -1,0 +1,1478 @@
+{
+ "tasks": [
+  {
+   "quote": "Developers on GitHub engage in a range of observable activities, including pushing code, opening pull requests, creating issues, commenting on discussions, creating repositories, and forking existing projects.",
+   "page": 14,
+   "task_id": "T1",
+   "name": "Developer GitHub activity",
+   "description": "Developers engage in open-source software development activities on GitHub, including pushing code, creating original repositories, and forking existing projects.",
+   "sample": "Matched GitHub developers",
+   "check": "other_page"
+  },
+  {
+   "quote": "We use the OpenSSF Scorecard framework, an automated assessment maintained by the Open",
+   "page": 17,
+   "task_id": "T2",
+   "name": "Repository Security",
+   "description": "Repositories created by developers are evaluated for security practices and vulnerability state using the OpenSSF Scorecard framework.",
+   "sample": "Repositories created by matched developers",
+   "model_quote": "We use the OpenSSF Scorecard framework, an automated assessment maintained by the Open Source Security Foundation",
+   "check": "snapped"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "each treated developer is paired, at the month before first observed use, with a control developer drawn from the same calendar period and matched on pre-treatment activity",
+   "page": 18,
+   "arm_id": "C",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "label": "Matched Control",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Matched control developers drawn from the same calendar period, acting as the untreated counterfactual.",
+   "sample": "Matched never-treated GitHub developers",
+   "n": 61056,
+   "n_quote": "yielding 61,056 treated and 61,056 control developers observed monthly from January 2025 through March 2026.",
+   "n_page": 4,
+   "check": "elsewhere",
+   "n_check": "page"
+  },
+  {
+   "quote": "We then identify developers’ Claude Code use through commit-message markers on GitHub.",
+   "page": 15,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "label": "Claude Code",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Claude Code, an AI coding agent that accepts goal-level instructions and executes tasks end to end.",
+   "sample": "Treated GitHub developers with observed Claude Code commit-message markers.",
+   "n": 61056,
+   "n_quote": "yielding 61,056 treated and 61,056 control developers observed monthly from January 2025 through March 2026.",
+   "n_page": 4,
+   "check": "other_page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "The number of new repositories the developer initiated in a developer-month, counting original repositories created plus repositories forked",
+   "page": 19,
+   "outcome_id": "O_RepoInit",
+   "measure": "Repository initiation",
+   "unit": "log-transformed count",
+   "direction": "up",
+   "how_measured": "The number of new repositories a developer starts in a month, combining original repositories created and repositories forked.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The total number of push events the developer made in a developer-month across all repositories, own and other namespaces",
+   "page": 19,
+   "outcome_id": "O_Push",
+   "measure": "Push activity",
+   "unit": "log-transformed count",
+   "direction": "up",
+   "how_measured": "Total number of push events the developer made in a developer-month across all repositories.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Repository creation events for original repositories created by the developer",
+   "page": 19,
+   "outcome_id": "O_OrigRepo",
+   "measure": "Original repositories initiated",
+   "unit": "log-transformed count",
+   "direction": "up",
+   "how_measured": "Repository creation events for original repositories created by the developer.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Fork events in which the developer creates a copy of an existing upstream repository",
+   "page": 19,
+   "outcome_id": "O_ForkRepo",
+   "measure": "Forks created",
+   "unit": "log-transformed count",
+   "direction": "up",
+   "how_measured": "Fork events creating a copy of an existing upstream repository.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Push events to developer-created repositories with no observed fork relationship",
+   "page": 19,
+   "outcome_id": "O_OrigPush",
+   "measure": "Original-repository pushes",
+   "unit": "log-transformed count",
+   "direction": "up",
+   "how_measured": "Push events to developer-created repositories with no observed fork relationship.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Push events to developer-created repositories linked to an upstream project",
+   "page": 19,
+   "outcome_id": "O_ForkPush",
+   "measure": "Fork-repository pushes",
+   "unit": "log-transformed count",
+   "direction": "up",
+   "how_measured": "Push events to developer-created repositories linked to an upstream project.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The exploration-minus-exploitation coefficient difference is 0.032 log points",
+   "page": 23,
+   "outcome_id": "O_DiffRepo",
+   "measure": "Exploration minus exploitation difference in repository initiation",
+   "unit": "log points",
+   "direction": "neutral",
+   "how_measured": "The difference between the treatment effect on original repositories created and the effect on forks created.",
+   "finding_type": "task_shift",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "The contrast is much larger for push activity: the coefficient difference is 0.502 log points",
+   "page": 23,
+   "outcome_id": "O_DiffPush",
+   "measure": "Exploration minus exploitation difference in push activity",
+   "unit": "log points",
+   "direction": "neutral",
+   "how_measured": "The difference between the treatment effect on original-repository pushes and the effect on fork-repository pushes.",
+   "finding_type": "task_shift",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "not_found"
+  },
+  {
+   "quote": "Repository-level OpenSSF Scorecard score, reported from 0 to 10, for a recognized security-policy file and actionable reporting or disclosure content",
+   "page": 19,
+   "outcome_id": "O_SecPol",
+   "measure": "Security policy score",
+   "unit": "score 0 to 10",
+   "direction": "up",
+   "how_measured": "OpenSSF Scorecard score for whether the repository publishes a recognized security-policy file and actionable reporting content.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Repository-level OpenSSF Scorecard score, reported from 0 to 10, for detectable static application security testing configuration or supported static-analysis runs",
+   "page": 19,
+   "outcome_id": "O_SAST",
+   "measure": "SAST check score",
+   "unit": "score 0 to 10",
+   "direction": "up",
+   "how_measured": "OpenSSF Scorecard score for detectable static application security testing configuration or supported static-analysis runs.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Repository-level OpenSSF Scorecard score, reported from 0 to 10, for known open or unpatched vulnerabilities in the repository or its dependencies using OSV.dev",
+   "page": 19,
+   "outcome_id": "O_Vuln",
+   "measure": "Vulnerabilities check score",
+   "unit": "score 0 to 10",
+   "direction": "up",
+   "how_measured": "OpenSSF Scorecard score for known open or unpatched vulnerabilities in the repository or its dependencies.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "agentic coding increases repository initiation by 7.4%",
+   "page": 22,
+   "estimand_id": "E_O1_Full_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_RepoInit",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Repository initiation, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "the effect on repository initiation is front-loaded, spiking at treatment onset",
+   "page": 22,
+   "estimand_id": "E_O1_Full_months",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_RepoInit",
+   "subgroup": "full sample",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1",
+    "Figure B1"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Repository initiation, for full sample, at Months from treatment",
+   "check": "other_page"
+  },
+  {
+   "quote": "Novice developers’ repository initiation rises by 11.1% after treatment",
+   "page": 28,
+   "estimand_id": "E_O1_Nov_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_RepoInit",
+   "subgroup": "Novice",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Repository initiation, for Novice",
+   "check": "other_page"
+  },
+  {
+   "quote": "compared with 4.0% for experienced developers",
+   "page": 28,
+   "estimand_id": "E_O1_Exp_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_RepoInit",
+   "subgroup": "Experienced",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Repository initiation, for Experienced",
+   "check": "other_page"
+  },
+  {
+   "quote": "contrasts are 0.066 log points for repository initiation",
+   "page": 30,
+   "estimand_id": "E_O1_NovExp_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_RepoInit",
+   "subgroup": "Novice vs Experienced",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Repository initiation, for Novice vs Experienced",
+   "model_quote": "The novice-experienced contrasts are 0.066 log points for repository initiation",
+   "check": "snapped"
+  },
+  {
+   "quote": "Figure 4 contrasts novice developers and experienced developers in their responses to agentic coding",
+   "page": 31,
+   "estimand_id": "E_O1_Nov_months",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_RepoInit",
+   "subgroup": "Novice",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Repository initiation, for Novice, at Months from treatment",
+   "check": "other_page"
+  },
+  {
+   "quote": "novice developers have significantly larger post-treatment increases in both repository initiation and push activity.",
+   "page": 31,
+   "estimand_id": "E_O1_Exp_months",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_RepoInit",
+   "subgroup": "Experienced",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Repository initiation, for Experienced, at Months from treatment",
+   "check": "other_page"
+  },
+  {
+   "quote": "and push activity by 93.1%",
+   "page": 22,
+   "estimand_id": "E_O2_Full_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Push",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Push activity, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "the estimated effect on push activity rises sharply and then settles at a stable positive level",
+   "page": 22,
+   "estimand_id": "E_O2_Full_months",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Push",
+   "subgroup": "full sample",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 1",
+    "Figure B1"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Push activity, for full sample, at Months from treatment",
+   "check": "other_page"
+  },
+  {
+   "quote": "novice developers’ push activity rises by 120.1%",
+   "page": 28,
+   "estimand_id": "E_O2_Nov_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Push",
+   "subgroup": "Novice",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Push activity, for Novice",
+   "check": "other_page"
+  },
+  {
+   "quote": "compared with 70.7% for experienced developers",
+   "page": 28,
+   "estimand_id": "E_O2_Exp_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Push",
+   "subgroup": "Experienced",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Push activity, for Experienced",
+   "check": "other_page"
+  },
+  {
+   "quote": "and 0.254 log points for push activity",
+   "page": 28,
+   "estimand_id": "E_O2_NovExp_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Push",
+   "subgroup": "Novice vs Experienced",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Push activity, for Novice vs Experienced",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure 4: Dynamic Heterogeneous Effects on Overall Developer Activity by Developer Experience",
+   "page": 33,
+   "estimand_id": "E_O2_Nov_months",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Push",
+   "subgroup": "Novice",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Push activity, for Novice, at Months from treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Event-study plots for repository initiation and push activity by novice and experienced developers.",
+   "page": 33,
+   "estimand_id": "E_O2_Exp_months",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Push",
+   "subgroup": "Experienced",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Push activity, for Experienced, at Months from treatment",
+   "check": "not_found"
+  },
+  {
+   "quote": "agentic coding increases original-repository creation by 5.3%",
+   "page": 23,
+   "estimand_id": "E_O3_Full_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_OrigRepo",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Original repositories initiated, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "original-repository creation and original-repository pushes rise more than the corresponding fork outcomes.",
+   "page": 24,
+   "estimand_id": "E_O3_Full_months",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_OrigRepo",
+   "subgroup": "full sample",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2",
+    "Figure B2"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Original repositories initiated, for full sample, at Months from treatment",
+   "check": "other_page"
+  },
+  {
+   "quote": "original-repository creation increases by 8.8% for novice developers",
+   "page": 29,
+   "estimand_id": "E_O3_Nov_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_OrigRepo",
+   "subgroup": "Novice",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Original repositories initiated, for Novice",
+   "check": "other_page"
+  },
+  {
+   "quote": "and by 2.2% for experienced developers",
+   "page": 29,
+   "estimand_id": "E_O3_Exp_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_OrigRepo",
+   "subgroup": "Experienced",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Original repositories initiated, for Experienced",
+   "check": "other_page"
+  },
+  {
+   "quote": "The novice-experienced contrast is 0.062 log points for original-repository creation",
+   "page": 29,
+   "estimand_id": "E_O3_NovExp_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_OrigRepo",
+   "subgroup": "Novice vs Experienced",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Original repositories initiated, for Novice vs Experienced",
+   "check": "other_page"
+  },
+  {
+   "quote": "Figure 5 also reports both the repository-initiation and push-activity comparisons.",
+   "page": 31,
+   "estimand_id": "E_O3_Nov_months",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_OrigRepo",
+   "subgroup": "Novice",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Original repositories initiated, for Novice, at Months from treatment",
+   "check": "other_page"
+  },
+  {
+   "quote": "The event-study path for repository-initiation in comparison to push-activities (particularly for experienced developers) should be read as a flow response.",
+   "page": 31,
+   "estimand_id": "E_O3_Exp_months",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_OrigRepo",
+   "subgroup": "Experienced",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Original repositories initiated, for Experienced, at Months from treatment",
+   "check": "other_page"
+  },
+  {
+   "quote": "while fork creation rises by 2.0%",
+   "page": 23,
+   "estimand_id": "E_O4_Full_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ForkRepo",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Forks created, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "Figure 2: Dynamic Effects of Agentic Coding on Developer Exploration vs. Exploitation",
+   "page": 24,
+   "estimand_id": "E_O4_Full_months",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ForkRepo",
+   "subgroup": "full sample",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2",
+    "Figure B2"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Forks created, for full sample, at Months from treatment",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Novice 0.084*** 0.026***",
+   "page": 29,
+   "estimand_id": "E_O4_Nov_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ForkRepo",
+   "subgroup": "Novice",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Forks created, for Novice",
+   "check": "other_page"
+  },
+  {
+   "quote": "Experienced 0.022*** 0.015***",
+   "page": 29,
+   "estimand_id": "E_O4_Exp_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ForkRepo",
+   "subgroup": "Experienced",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Forks created, for Experienced",
+   "check": "other_page"
+  },
+  {
+   "quote": "For fork creation, the corresponding contrast is 0.011 log points",
+   "page": 29,
+   "estimand_id": "E_O4_NovExp_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ForkRepo",
+   "subgroup": "Novice vs Experienced",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Forks created, for Novice vs Experienced",
+   "check": "other_page"
+  },
+  {
+   "quote": "Original-repository initiation is front-loaded around treatment onset",
+   "page": 31,
+   "estimand_id": "E_O4_Nov_months",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ForkRepo",
+   "subgroup": "Novice",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Forks created, for Novice, at Months from treatment",
+   "check": "other_page"
+  },
+  {
+   "quote": "while original-repository push activity remains positive afterward.",
+   "page": 31,
+   "estimand_id": "E_O4_Exp_months",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ForkRepo",
+   "subgroup": "Experienced",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Forks created, for Experienced, at Months from treatment",
+   "check": "other_page"
+  },
+  {
+   "quote": "original-repository pushes increase by 72.6%",
+   "page": 23,
+   "estimand_id": "E_O5_Full_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_OrigPush",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Original-repository pushes, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The effect on original-repository pushes rises sharply at treatment onset",
+   "page": 24,
+   "estimand_id": "E_O5_Full_months",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_OrigPush",
+   "subgroup": "full sample",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2",
+    "Figure B2"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Original-repository pushes, for full sample, at Months from treatment",
+   "check": "other_page"
+  },
+  {
+   "quote": "original-repository pushes increase by 93.3% for novice developers",
+   "page": 29,
+   "estimand_id": "E_O5_Nov_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_OrigPush",
+   "subgroup": "Novice",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Original-repository pushes, for Novice",
+   "check": "other_page"
+  },
+  {
+   "quote": "and by 54.8% for experienced developers",
+   "page": 29,
+   "estimand_id": "E_O5_Exp_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_OrigPush",
+   "subgroup": "Experienced",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Original-repository pushes, for Experienced",
+   "check": "other_page"
+  },
+  {
+   "quote": "The novice-experienced contrast is 0.222 log points for original-repository pushes",
+   "page": 29,
+   "estimand_id": "E_O5_NovExp_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_OrigPush",
+   "subgroup": "Novice vs Experienced",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Original-repository pushes, for Novice vs Experienced",
+   "check": "other_page"
+  },
+  {
+   "quote": "Figure 5: Dynamic Heterogeneous Effects on Exploration vs. Exploitation by Developer Experience",
+   "page": 33,
+   "estimand_id": "E_O5_Nov_months",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_OrigPush",
+   "subgroup": "Novice",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Original-repository pushes, for Novice, at Months from treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Event-study plots for exploration and exploitation by developer experience.",
+   "page": 33,
+   "estimand_id": "E_O5_Exp_months",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_OrigPush",
+   "subgroup": "Experienced",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Original-repository pushes, for Experienced, at Months from treatment",
+   "check": "not_found"
+  },
+  {
+   "quote": "whereas fork-repository pushes rise by 4.5%",
+   "page": 23,
+   "estimand_id": "E_O6_Full_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ForkPush",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Fork-repository pushes, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "agentic coding mainly expands self-initiated project work rather than activity in forks",
+   "page": 24,
+   "estimand_id": "E_O6_Full_months",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ForkPush",
+   "subgroup": "full sample",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 2",
+    "Figure B2"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Fork-repository pushes, for full sample, at Months from treatment",
+   "check": "other_page"
+  },
+  {
+   "quote": "Developer-month push activity Novice 0.659*** 0.051***",
+   "page": 29,
+   "estimand_id": "E_O6_Nov_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ForkPush",
+   "subgroup": "Novice",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Fork-repository pushes, for Novice",
+   "check": "other_page"
+  },
+  {
+   "quote": "Developer-month push activity Exploration0.052",
+   "page": 25,
+   "estimand_id": "E_O6_Exp_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ForkPush",
+   "subgroup": "Experienced",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Fork-repository pushes, for Experienced",
+   "model_quote": "Developer-month push activity Experienced 0.437*** 0.039***",
+   "check": "snapped"
+  },
+  {
+   "quote": "For fork-repository pushes, the corresponding contrast is 0.012 log points",
+   "page": 29,
+   "estimand_id": "E_O6_NovExp_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ForkPush",
+   "subgroup": "Novice vs Experienced",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Fork-repository pushes, for Novice vs Experienced",
+   "check": "other_page"
+  },
+  {
+   "quote": "Novice vs. Experienced: Developer-Month Push Activity",
+   "page": 33,
+   "estimand_id": "E_O6_Nov_months",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ForkPush",
+   "subgroup": "Novice",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Fork-repository pushes, for Novice, at Months from treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Novice: exploitation",
+   "page": 32,
+   "estimand_id": "E_O6_Exp_months",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ForkPush",
+   "subgroup": "Experienced",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Fork-repository pushes, for Experienced, at Months from treatment",
+   "check": "other_page"
+  },
+  {
+   "quote": "The exploration-minus-exploitation coefficient difference is 0.032 log points",
+   "page": 23,
+   "estimand_id": "E_O7_Full_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_DiffRepo",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Exploration minus exploitation difference in repository initiation, for full sample",
+   "check": "other_page"
+  },
+  {
+   "quote": "The contrast is much larger for push activity: the coefficient difference is 0.502 log points",
+   "page": 23,
+   "estimand_id": "E_O8_Full_null",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_DiffPush",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In T_Activity, T_Claude versus C on Exploration minus exploitation difference in push activity, for full sample",
+   "check": "not_found"
+  },
+  {
+   "quote": "The security-policy score rises by 0.042 points",
+   "page": 26,
+   "estimand_id": "E_O9_Full_null",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_SecPol",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T_Security, T_Claude versus C on Security policy score, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "the two security-practice measures, security policy and static analysis, move upward after treatment onset.",
+   "page": 26,
+   "estimand_id": "E_O9_Full_months",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_SecPol",
+   "subgroup": "full sample",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3",
+    "Figure B3"
+   ],
+   "statement": "In T_Security, T_Claude versus C on Security policy score, for full sample, at Months from treatment",
+   "check": "other_page"
+  },
+  {
+   "quote": "For novice developers, the security-policy score rises by 0.056 points",
+   "page": 30,
+   "estimand_id": "E_O9_Nov_null",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_SecPol",
+   "subgroup": "Novice",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T_Security, T_Claude versus C on Security policy score, for Novice",
+   "check": "other_page"
+  },
+  {
+   "quote": "For experienced developers, the corresponding estimates are 0.031 and 0.057 points.",
+   "page": 30,
+   "estimand_id": "E_O9_Exp_null",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_SecPol",
+   "subgroup": "Experienced",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T_Security, T_Claude versus C on Security policy score, for Experienced",
+   "check": "other_page"
+  },
+  {
+   "quote": "The novice-experienced differences in these two practice measures are small and statistically insignificant.",
+   "page": 30,
+   "estimand_id": "E_O9_NovExp_null",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_SecPol",
+   "subgroup": "Novice vs Experienced",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T_Security, T_Claude versus C on Security policy score, for Novice vs Experienced",
+   "check": "other_page"
+  },
+  {
+   "quote": "The security outcome plots show similar positive security practice effects for novice and experienced developers",
+   "page": 31,
+   "estimand_id": "E_O9_Nov_months",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_SecPol",
+   "subgroup": "Novice",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T_Security, T_Claude versus C on Security policy score, for Novice, at Months from treatment",
+   "check": "other_page"
+  },
+  {
+   "quote": "Figure 6: Dynamic Heterogeneous Effects on Security Practice and Security State by Developer Experience",
+   "page": 34,
+   "estimand_id": "E_O9_Exp_months",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_SecPol",
+   "subgroup": "Experienced",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T_Security, T_Claude versus C on Security policy score, for Experienced, at Months from treatment",
+   "check": "page"
+  },
+  {
+   "quote": "and the SAST score rises by 0.057 points",
+   "page": 27,
+   "estimand_id": "E_O10_Full_null",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_SAST",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T_Security, T_Claude versus C on SAST check score, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Panels (a) and (b) show that the two security-practice measures, security policy and static analysis, move upward",
+   "page": 26,
+   "estimand_id": "E_O10_Full_months",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_SAST",
+   "subgroup": "full sample",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3",
+    "Figure B3"
+   ],
+   "statement": "In T_Security, T_Claude versus C on SAST check score, for full sample, at Months from treatment",
+   "check": "other_page"
+  },
+  {
+   "quote": "and the SAST score rises by 0.055 points.",
+   "page": 30,
+   "estimand_id": "E_O10_Nov_null",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_SAST",
+   "subgroup": "Novice",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T_Security, T_Claude versus C on SAST check score, for Novice",
+   "check": "other_page"
+  },
+  {
+   "quote": "Experienced 0.031** 0.057***",
+   "page": 30,
+   "estimand_id": "E_O10_Exp_null",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_SAST",
+   "subgroup": "Experienced",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T_Security, T_Claude versus C on SAST check score, for Experienced",
+   "check": "other_page"
+  },
+  {
+   "quote": "∆ bβN−E 0.025 -0.002",
+   "page": 30,
+   "estimand_id": "E_O10_NovExp_null",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_SAST",
+   "subgroup": "Novice vs Experienced",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T_Security, T_Claude versus C on SAST check score, for Novice vs Experienced",
+   "check": "other_page"
+  },
+  {
+   "quote": "Event-study plots for security practice and security state outcomes by novice vs. experienced developers.",
+   "page": 34,
+   "estimand_id": "E_O10_Nov_months",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_SAST",
+   "subgroup": "Novice",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T_Security, T_Claude versus C on SAST check score, for Novice, at Months from treatment",
+   "check": "not_found"
+  },
+  {
+   "quote": "Novice vs. Experienced: SAST check",
+   "page": 34,
+   "estimand_id": "E_O10_Exp_months",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_SAST",
+   "subgroup": "Experienced",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T_Security, T_Claude versus C on SAST check score, for Experienced, at Months from treatment",
+   "check": "page"
+  },
+  {
+   "quote": "Its score falls by 0.620 points",
+   "page": 27,
+   "estimand_id": "E_O11_Full_null",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Vuln",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In T_Security, T_Claude versus C on Vulnerabilities check score, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Panel (c) shows that the vulnerability-check score moves downward.",
+   "page": 26,
+   "estimand_id": "E_O11_Full_months",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Vuln",
+   "subgroup": "full sample",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3",
+    "Figure B3"
+   ],
+   "statement": "In T_Security, T_Claude versus C on Vulnerabilities check score, for full sample, at Months from treatment",
+   "check": "other_page"
+  },
+  {
+   "quote": "Repositories created after novice developers begin using Claude Code have a 0.971-point lower vulnerability-check score",
+   "page": 30,
+   "estimand_id": "E_O11_Nov_null",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Vuln",
+   "subgroup": "Novice",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T_Security, T_Claude versus C on Vulnerabilities check score, for Novice",
+   "check": "other_page"
+  },
+  {
+   "quote": "compared with a 0.392-point lower score for experienced developers.",
+   "page": 30,
+   "estimand_id": "E_O11_Exp_null",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Vuln",
+   "subgroup": "Experienced",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T_Security, T_Claude versus C on Vulnerabilities check score, for Experienced",
+   "check": "other_page"
+  },
+  {
+   "quote": "The novice-experienced difference is -0.579 points",
+   "page": 30,
+   "estimand_id": "E_O11_NovExp_null",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Vuln",
+   "subgroup": "Novice vs Experienced",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In T_Security, T_Claude versus C on Vulnerabilities check score, for Novice vs Experienced",
+   "check": "other_page"
+  },
+  {
+   "quote": "but a significantly larger decline in security state for novice developers, based on vulnerability checks.",
+   "page": 31,
+   "estimand_id": "E_O11_Nov_months",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Vuln",
+   "subgroup": "Novice",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T_Security, T_Claude versus C on Vulnerabilities check score, for Novice, at Months from treatment",
+   "check": "other_page"
+  },
+  {
+   "quote": "Novice vs. Experienced: Vulnerabilities check",
+   "page": 34,
+   "estimand_id": "E_O11_Exp_months",
+   "task_id": "T2",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_Vuln",
+   "subgroup": "Experienced",
+   "horizon": "Months from treatment",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In T_Security, T_Claude versus C on Vulnerabilities check score, for Experienced, at Months from treatment",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "Novice developers are matched treated developers with pre-2025 public pushes at or below the matched-treated median of 11 pushes",
+   "page": 15,
+   "label": "Novice",
+   "task_ids": [
+    "T_Activity",
+    "T_Security"
+   ],
+   "definition": "matched treated developers with pre-2025 public pushes at or below the matched-treated median of 11 pushes",
+   "ordered_by": "pre-2025 public pushes",
+   "position": "low",
+   "check": "other_page"
+  },
+  {
+   "quote": "experienced developers are those above that median.",
+   "page": 15,
+   "label": "Experienced",
+   "task_ids": [
+    "T_Activity",
+    "T_Security"
+   ],
+   "definition": "matched treated developers with pre-2025 public pushes above the matched-treated median of 11 pushes",
+   "ordered_by": "pre-2025 public pushes",
+   "position": "high",
+   "check": "other_page"
+  },
+  {
+   "quote": "novice minus experienced coefficient differences",
+   "page": 28,
+   "label": "Novice vs Experienced",
+   "task_ids": [
+    "T_Activity",
+    "T_Security"
+   ],
+   "definition": "novice minus experienced coefficient differences",
+   "ordered_by": "pre-2025 public pushes",
+   "position": "low",
+   "check": "other_page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "event time 0 on the x-axis denotes the month in which treatment begins.",
+   "page": 22,
+   "label": "Months from treatment",
+   "task_ids": [
+    "T_Activity",
+    "T_Security"
+   ],
+   "definition": "Dynamic event-study estimates of the treatment effect across months relative to treatment onset.",
+   "check": "other_page"
+  }
+ ]
+}

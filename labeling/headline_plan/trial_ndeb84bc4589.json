@@ -1,0 +1,4081 @@
+{
+ "record_id": "ndeb84bc4589",
+ "title": "Enhancing AI-Assisted Group Decision Making through LLM-Powered Devil's Advocate",
+ "at": "2026-12-03 16:37",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 50866,
+  "output_tokens": 2316,
+  "thinking_tokens": 11602
+ },
+ "cost": 0.268748,
+ "tasks": [
+  {
+   "quote": "In this experiment, participants were assigned to different groups, and together with other members of their group, they were asked to assess how likely different defendants would re-offend within 2 years of their most recent charge.",
+   "page": 4,
+   "task_id": "T1",
+   "name": "Recidivism risk assessment",
+   "description": "Participants worked in groups to assess the recidivism risk of defendants based on profiles from the COMPAS dataset. Groups received an AI prediction and discussed the case before making a final group decision.",
+   "sample": "groups of participants recruited from Prolific",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "in the Control treatment, we did not introduce the LLM-powered devil’s advocate to the group decision making processes, thus participants in each group were asked to discuss the defendant’s case for each task by themselves.",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Did not interact with an LLM-powered devil's advocate; discussed the AI recommendation by themselves.",
+   "sample": "Groups in the Control treatment",
+   "n": 24,
+   "n_quote": "These participants formed 120 groups (Control: 24, Static-AI: 28, Static-Majority: 23, Dynamic-AI: 28, Dynamic-Majority: 17).",
+   "n_page": 8,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "We requested the LLM to generate 3 short critiques challenging the correctness of the group’s initial majority prediction.",
+   "page": 5,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Static-Majority",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Non-interactive LLM-powered devil's advocate generated 3 short critiques challenging the group's initial majority prediction at the beginning of the discussion.",
+   "sample": "Groups in the Static-Majority treatment",
+   "n": 23,
+   "n_quote": "These participants formed 120 groups (Control: 24, Static-AI: 28, Static-Majority: 23, Dynamic-AI: 28, Dynamic-Majority: 17).",
+   "n_page": 8,
+   "check": "near_page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Similarly, for the Static-AI treatment, we used another prompt to inform the LLM about the recidivism prediction made by the AI model RiskComp, and asked it to generate 3 short critiques challenging the correctness of the AI model’s prediction.",
+   "page": 5,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Static-AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Non-interactive LLM-powered devil's advocate generated 3 short critiques challenging the correctness of the AI model's prediction at the beginning of the discussion.",
+   "sample": "Groups in the Static-AI treatment",
+   "n": 28,
+   "n_quote": "These participants formed 120 groups (Control: 24, Static-AI: 28, Static-Majority: 23, Dynamic-AI: 28, Dynamic-Majority: 17).",
+   "n_page": 8,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In the Dynamic-Majority treatment, the LLM-powered devil’s advocate actively responds to group members’ arguments and challenges the majority opinion within the group.",
+   "page": 6,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Dynamic-Majority",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Interactive LLM-powered devil's advocate actively participated in the group discussion and provided critique questions and comments challenging the majority opinion.",
+   "sample": "Groups in the Dynamic-Majority treatment",
+   "n": 17,
+   "n_quote": "These participants formed 120 groups (Control: 24, Static-AI: 28, Static-Majority: 23, Dynamic-AI: 28, Dynamic-Majority: 17).",
+   "n_page": 8,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "This means that the introduction of an interactive devil’s advocate that challenges the correctness of the AI model’s decision recommendation promotes groups’ appropriate reliance on AI.",
+   "page": 8,
+   "arm_id": "T4",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Dynamic-AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Interactive LLM-powered devil's advocate actively participated in the group discussion and provided critique questions and comments challenging the AI model's recommendation.",
+   "sample": "Groups in the Dynamic-AI treatment",
+   "n": 28,
+   "n_quote": "These participants formed 120 groups (Control: 24, Static-AI: 28, Static-Majority: 23, Dynamic-AI: 28, Dynamic-Majority: 17).",
+   "n_page": 8,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "A static LLM-based devil’s advocate would only present its critique questions and comments at the beginning of the discussions to inspire more critical, follow-up discussions from participants.",
+   "page": 5,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Pooled Static",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Pooled over Static-Majority and Static-AI treatments.",
+   "sample": "Groups in the Static-Majority and Static-AI treatments",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "A dynamic LLM-based devil’s advocate would participate in the group discussion as an active member and provide critique questions and comments in response to the points made by participants in group discussions.",
+   "page": 5,
+   "arm_id": "T5",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Pooled Dynamic",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Pooled over Dynamic-Majority and Dynamic-AI treatments.",
+   "sample": "Groups in the Dynamic-Majority and Dynamic-AI treatments",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "having the devil’s advocate object to the majority’s initial prediction made by a group of participants allows the group to thoroughly examine the “unpopular” view.",
+   "page": 4,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Pooled Target Majority",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Pooled over Static-Majority and Dynamic-Majority treatments.",
+   "sample": "Groups in the Static-Majority and Dynamic-Majority treatments",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "we also considered the design where the devil’s advocate was required to object to the AI model’s recommendation in order to encourage the group of participants to carefully assess whether the AI recommendation is trustworthy.",
+   "page": 4,
+   "arm_id": "T6",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Pooled Target AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Pooled over Static-AI and Dynamic-AI treatments.",
+   "sample": "Groups in the Static-AI and Dynamic-AI treatments",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Group’s decision accuracy: The accuracy of a group’s final decision in a task.",
+   "page": 8,
+   "outcome_id": "O1",
+   "measure": "Group's standardized decision accuracy",
+   "unit": "z-score",
+   "direction": "up",
+   "how_measured": "calculated as the average z-score of the group's decision accuracy across formal tasks",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Group’s reliance on AI (AI correct): When the AI recommendation on a task is correct, whether a group’s final decision is the same as the AI recommendation.",
+   "page": 8,
+   "outcome_id": "O2",
+   "measure": "Group's standardized reliance on correct AI recommendations",
+   "unit": "z-score",
+   "direction": "up",
+   "how_measured": "average z-score of reliance across formal tasks where the AI recommendation was correct",
+   "finding_type": "productivity_quality",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Group’s reliance on AI (AI wrong): When the AI recommendation on a task is wrong, whether a group’s final decision is the same as the AI recommendation.",
+   "page": 8,
+   "outcome_id": "O3",
+   "measure": "Group's standardized reliance on incorrect AI recommendations",
+   "unit": "z-score",
+   "direction": "down",
+   "how_measured": "average z-score of reliance across formal tasks where the AI recommendation was incorrect",
+   "finding_type": "productivity_quality",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We modified the original index by excluding unrelated questions (e.g., questions about the physical demand) and focusing instead on the participant’s perceived mental demand, temporal demand, performance, effort, and frustration in completing the decision-making tasks.",
+   "page": 7,
+   "outcome_id": "O4",
+   "measure": "Perceived performance",
+   "unit": "5-point Likert scale",
+   "direction": "up",
+   "how_measured": "self-reported on the modified NASA-TLX questionnaire",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "(Precision) I’m happy with the precision of the information from other team members.",
+   "page": 7,
+   "outcome_id": "O5",
+   "measure": "Perceived precision of teammates' information",
+   "unit": "5-point Likert scale",
+   "direction": "up",
+   "how_measured": "self-reported agreement on a 5-point Likert scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "(Usefulness) I’m happy with the usefulness of the information from other team members.",
+   "page": 7,
+   "outcome_id": "O6",
+   "measure": "Perceived usefulness of teammates' information",
+   "unit": "5-point Likert scale",
+   "direction": "up",
+   "how_measured": "self-reported agreement on a 5-point Likert scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "(Collaboration): I feel like I was collaborating with devil’s advocate during the task.",
+   "page": 7,
+   "outcome_id": "O7",
+   "measure": "Perceived collaboration with devil's advocate",
+   "unit": "5-point Likert scale",
+   "direction": "up",
+   "how_measured": "self-reported agreement on a 5-point Likert scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "(Quality): I’m pleased with the quality of devil’s advocate in completing the tasks.",
+   "page": 7,
+   "outcome_id": "O8",
+   "measure": "Perceived quality of devil's advocate",
+   "unit": "5-point Likert scale",
+   "direction": "up",
+   "how_measured": "self-reported agreement on a 5-point Likert scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We first notice that the inclusion of the devil’s advocate in the AI-assisted group decision making process generally makes group members engage in longer discussions",
+   "page": 10,
+   "outcome_id": "O9",
+   "measure": "Discussion length",
+   "unit": "words",
+   "direction": "neutral",
+   "how_measured": "number of words in the chat messages produced by participants",
+   "finding_type": "productivity_time",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "With respect to participants’ perceived workload, we find that participants in different treatments reported similar perceptions on all but one aspect, which is their perceived performance on completing the decision making task",
+   "page": 11,
+   "outcome_id": "O10",
+   "measure": "Perceived mental demand",
+   "unit": "5-point Likert scale",
+   "direction": "down",
+   "how_measured": "self-reported on the modified NASA-TLX questionnaire",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "In this survey, we adapted the NASA Task Load Index to assess the workload participants perceived during the group decision-making tasks.",
+   "page": 7,
+   "outcome_id": "O11",
+   "measure": "Perceived temporal demand",
+   "unit": "5-point Likert scale",
+   "direction": "down",
+   "how_measured": "self-reported on the modified NASA-TLX questionnaire",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "Participants’ responses on their perceived workload in completing the AI-assisted group decision making tasks using the NASA-TLX questionnaire, as well as their perceived teamwork quality within the group.",
+   "page": 6,
+   "outcome_id": "O12",
+   "measure": "Perceived effort",
+   "unit": "5-point Likert scale",
+   "direction": "down",
+   "how_measured": "self-reported on the modified NASA-TLX questionnaire",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "participants in the Dynamic-AI reported the lowest level of self-perceived performance",
+   "page": 11,
+   "outcome_id": "O13",
+   "measure": "Perceived frustration",
+   "unit": "5-point Likert scale",
+   "direction": "down",
+   "how_measured": "self-reported on the modified NASA-TLX questionnaire",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "elsewhere"
+  },
+  {
+   "quote": "(Timeliness) I’m happy with the timeliness of the information from other team members.",
+   "page": 7,
+   "outcome_id": "O14",
+   "measure": "Perceived timeliness of teammates' information",
+   "unit": "5-point Likert scale",
+   "direction": "up",
+   "how_measured": "self-reported agreement on a 5-point Likert scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "(Satisfaction): I’m satisfied with the assistance provided by devil’s advocate in completing the tasks.",
+   "page": 7,
+   "outcome_id": "O15",
+   "measure": "Satisfaction with devil's advocate",
+   "unit": "5-point Likert scale",
+   "direction": "up",
+   "how_measured": "self-reported agreement on a 5-point Likert scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s (a) standardized accuracy",
+   "page": 10,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Recidivism risk assessment, Static-Majority versus Control on Group's standardized decision accuracy, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s (a) standardized accuracy",
+   "page": 10,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Recidivism risk assessment, Static-AI versus Control on Group's standardized decision accuracy, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s (a) standardized accuracy",
+   "page": 10,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-Majority versus Control on Group's standardized decision accuracy, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "groups that were assigned to the Dynamic-AI treatment had a significantly higher level of accuracy in solving the decision making tasks",
+   "page": 8,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-AI versus Control on Group's standardized decision accuracy, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s... (b) standardized reliance on correct AI recommendations",
+   "page": 10,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Recidivism risk assessment, Static-Majority versus Control on Group's standardized reliance on correct AI recommendations, for full sample",
+   "check": "fragments"
+  },
+  {
+   "quote": "groups in the Static-AI treatment appeared to slightly increase their reliance on correct AI recommendations than groups in the Control treatment",
+   "page": 8,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Recidivism risk assessment, Static-AI versus Control on Group's standardized reliance on correct AI recommendations, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s... (b) standardized reliance on correct AI recommendations",
+   "page": 10,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-Majority versus Control on Group's standardized reliance on correct AI recommendations, for full sample",
+   "check": "fragments"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s... (b) standardized reliance on correct AI recommendations",
+   "page": 10,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-AI versus Control on Group's standardized reliance on correct AI recommendations, for full sample",
+   "check": "fragments"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s... (c) standardized reliance on incorrect AI recommendations.",
+   "page": 10,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Recidivism risk assessment, Static-Majority versus Control on Group's standardized reliance on incorrect AI recommendations, for full sample",
+   "check": "fragments"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s... (c) standardized reliance on incorrect AI recommendations.",
+   "page": 10,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Recidivism risk assessment, Static-AI versus Control on Group's standardized reliance on incorrect AI recommendations, for full sample",
+   "check": "fragments"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s... (c) standardized reliance on incorrect AI recommendations.",
+   "page": 10,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-Majority versus Control on Group's standardized reliance on incorrect AI recommendations, for full sample",
+   "check": "fragments"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s... (c) standardized reliance on incorrect AI recommendations.",
+   "page": 10,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-AI versus Control on Group's standardized reliance on incorrect AI recommendations, for full sample",
+   "check": "fragments"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s (a) standardized accuracy on all in-distribution tasks",
+   "page": 10,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "in-distribution tasks",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism risk assessment, Static-Majority versus Control on Group's standardized decision accuracy, for in-distribution tasks",
+   "check": "page"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s (a) standardized accuracy on all in-distribution tasks",
+   "page": 10,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "in-distribution tasks",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism risk assessment, Static-AI versus Control on Group's standardized decision accuracy, for in-distribution tasks",
+   "check": "page"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s (a) standardized accuracy on all in-distribution tasks",
+   "page": 10,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "in-distribution tasks",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-Majority versus Control on Group's standardized decision accuracy, for in-distribution tasks",
+   "check": "page"
+  },
+  {
+   "quote": "increase in groups’ decision accuracy that is brought about by the interactive devil’s advocate... mainly occurs on in-distribution task instances",
+   "page": 9,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "in-distribution tasks",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-AI versus Control on Group's standardized decision accuracy, for in-distribution tasks",
+   "check": "fragments"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s... (b) standardized reliance on in-distribution tasks where the AI recommendation is correct",
+   "page": 10,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "in-distribution tasks",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism risk assessment, Static-Majority versus Control on Group's standardized reliance on correct AI recommendations, for in-distribution tasks",
+   "check": "fragments"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s... (b) standardized reliance on in-distribution tasks where the AI recommendation is correct",
+   "page": 10,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "in-distribution tasks",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism risk assessment, Static-AI versus Control on Group's standardized reliance on correct AI recommendations, for in-distribution tasks",
+   "check": "fragments"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s... (b) standardized reliance on in-distribution tasks where the AI recommendation is correct",
+   "page": 10,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "in-distribution tasks",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-Majority versus Control on Group's standardized reliance on correct AI recommendations, for in-distribution tasks",
+   "check": "fragments"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s... (b) standardized reliance on in-distribution tasks where the AI recommendation is correct",
+   "page": 10,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "in-distribution tasks",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-AI versus Control on Group's standardized reliance on correct AI recommendations, for in-distribution tasks",
+   "check": "fragments"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s... (c) standardized reliance on in-distribution tasks where the AI recommendation is wrong.",
+   "page": 10,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "in-distribution tasks",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism risk assessment, Static-Majority versus Control on Group's standardized reliance on incorrect AI recommendations, for in-distribution tasks",
+   "check": "fragments"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s... (c) standardized reliance on in-distribution tasks where the AI recommendation is wrong.",
+   "page": 10,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "in-distribution tasks",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism risk assessment, Static-AI versus Control on Group's standardized reliance on incorrect AI recommendations, for in-distribution tasks",
+   "check": "fragments"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s... (c) standardized reliance on in-distribution tasks where the AI recommendation is wrong.",
+   "page": 10,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "in-distribution tasks",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-Majority versus Control on Group's standardized reliance on incorrect AI recommendations, for in-distribution tasks",
+   "check": "fragments"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s... (c) standardized reliance on in-distribution tasks where the AI recommendation is wrong.",
+   "page": 10,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "in-distribution tasks",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-AI versus Control on Group's standardized reliance on incorrect AI recommendations, for in-distribution tasks",
+   "check": "fragments"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s (a) standardized accuracy on all out-of-distribution tasks",
+   "page": 11,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "out-of-distribution tasks",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Recidivism risk assessment, Static-Majority versus Control on Group's standardized decision accuracy, for out-of-distribution tasks",
+   "check": "page"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s (a) standardized accuracy on all out-of-distribution tasks",
+   "page": 11,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "out-of-distribution tasks",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Recidivism risk assessment, Static-AI versus Control on Group's standardized decision accuracy, for out-of-distribution tasks",
+   "check": "page"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s (a) standardized accuracy on all out-of-distribution tasks",
+   "page": 11,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "out-of-distribution tasks",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-Majority versus Control on Group's standardized decision accuracy, for out-of-distribution tasks",
+   "check": "page"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s (a) standardized accuracy on all out-of-distribution tasks",
+   "page": 11,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "out-of-distribution tasks",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-AI versus Control on Group's standardized decision accuracy, for out-of-distribution tasks",
+   "check": "page"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s... (b) standardized reliance on out-of-distribution tasks where the AI recommendation is correct",
+   "page": 11,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "out-of-distribution tasks",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Recidivism risk assessment, Static-Majority versus Control on Group's standardized reliance on correct AI recommendations, for out-of-distribution tasks",
+   "check": "fragments"
+  },
+  {
+   "quote": "marginal increase in groups’ reliance on correct AI recommendations... observed in the Static-AI treatment compared to the Control treatment mainly comes from the out-of-distribution task instances",
+   "page": 9,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "out-of-distribution tasks",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Recidivism risk assessment, Static-AI versus Control on Group's standardized reliance on correct AI recommendations, for out-of-distribution tasks",
+   "check": "fragments"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s... (b) standardized reliance on out-of-distribution tasks where the AI recommendation is correct",
+   "page": 11,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "out-of-distribution tasks",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-Majority versus Control on Group's standardized reliance on correct AI recommendations, for out-of-distribution tasks",
+   "check": "fragments"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s... (b) standardized reliance on out-of-distribution tasks where the AI recommendation is correct",
+   "page": 11,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "out-of-distribution tasks",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-AI versus Control on Group's standardized reliance on correct AI recommendations, for out-of-distribution tasks",
+   "check": "fragments"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s... (c) standardized reliance on out-of-distribution tasks where the AI recommendation is wrong.",
+   "page": 11,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "out-of-distribution tasks",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Recidivism risk assessment, Static-Majority versus Control on Group's standardized reliance on incorrect AI recommendations, for out-of-distribution tasks",
+   "check": "fragments"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s... (c) standardized reliance on out-of-distribution tasks where the AI recommendation is wrong.",
+   "page": 11,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "out-of-distribution tasks",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Recidivism risk assessment, Static-AI versus Control on Group's standardized reliance on incorrect AI recommendations, for out-of-distribution tasks",
+   "check": "fragments"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s... (c) standardized reliance on out-of-distribution tasks where the AI recommendation is wrong.",
+   "page": 11,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "out-of-distribution tasks",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-Majority versus Control on Group's standardized reliance on incorrect AI recommendations, for out-of-distribution tasks",
+   "check": "fragments"
+  },
+  {
+   "quote": "Estimated coefficients from linear regression models for predicting a group’s... (c) standardized reliance on out-of-distribution tasks where the AI recommendation is wrong.",
+   "page": 11,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "out-of-distribution tasks",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 5"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-AI versus Control on Group's standardized reliance on incorrect AI recommendations, for out-of-distribution tasks",
+   "check": "fragments"
+  },
+  {
+   "quote": "marginal main effect of the target of objection... when the devil’s advocate was designed to target the AI model’s recommendation... groups exhibited a marginally higher level of decision accuracy",
+   "page": 9,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Recidivism risk assessment, Pooled Target AI versus Pooled Target Majority on Group's standardized decision accuracy, for full sample",
+   "check": "fragments"
+  },
+  {
+   "quote": "neither the target of objection nor the interactivity of the devil’s advocate significantly changes groups’ reliance on correct AI recommendations.",
+   "page": 9,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Recidivism risk assessment, Pooled Target AI versus Pooled Target Majority on Group's standardized reliance on correct AI recommendations, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "we find that neither the target of objection nor the interactivity of the devil’s advocate significantly changes groups’ reliance on correct AI recommendations.",
+   "page": 9,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Recidivism risk assessment, Pooled Target AI versus Pooled Target Majority on Group's standardized reliance on incorrect AI recommendations, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "The interactivity of the devil’s advocate has no significant effect on groups’ standardized accuracy",
+   "page": 9,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Recidivism risk assessment, Pooled Dynamic versus Pooled Static on Group's standardized decision accuracy, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "neither the target of objection nor the interactivity of the devil’s advocate significantly changes groups’ reliance on correct AI recommendations.",
+   "page": 9,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Recidivism risk assessment, Pooled Dynamic versus Pooled Static on Group's standardized reliance on correct AI recommendations, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "we find that the use of an interactive devil’s advocate marginally reduces groups’ reliance on AI than a non-interactive devil’s advocate",
+   "page": 9,
+   "estimand_id": "E42",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Recidivism risk assessment, Pooled Dynamic versus Pooled Static on Group's standardized reliance on incorrect AI recommendations, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Participants’ responses on their perceived workload in completing the AI-assisted group decision making tasks using the NASA-TLX questionnaire",
+   "page": 6,
+   "estimand_id": "E43",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Static-Majority versus Control on Perceived performance, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Participants’ responses on their perceived workload in completing the AI-assisted group decision making tasks using the NASA-TLX questionnaire",
+   "page": 6,
+   "estimand_id": "E44",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Static-AI versus Control on Perceived performance, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Participants’ responses on their perceived workload in completing the AI-assisted group decision making tasks using the NASA-TLX questionnaire",
+   "page": 6,
+   "estimand_id": "E45",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-Majority versus Control on Perceived performance, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "participants in the Dynamic-AI reported the lowest level of self-perceived performance",
+   "page": 11,
+   "estimand_id": "E46",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-AI versus Control on Perceived performance, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "post-hoc pair-wise comparison further reveals that they felt themselves as significantly less successful in completing the group decision-making tasks than participants in the Static-AI treatment",
+   "page": 9,
+   "estimand_id": "E47",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "T2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Recidivism risk assessment, Dynamic-AI versus Static-AI on Perceived performance, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "perceived teamwork quality within the group. All responses are given on a 5-point Likert scale.",
+   "page": 6,
+   "estimand_id": "E48",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Static-Majority versus Control on Perceived precision of teammates' information, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "perceived teamwork quality within the group. All responses are given on a 5-point Likert scale.",
+   "page": 6,
+   "estimand_id": "E49",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Static-AI versus Control on Perceived precision of teammates' information, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "perceived teamwork quality within the group. All responses are given on a 5-point Likert scale.",
+   "page": 6,
+   "estimand_id": "E50",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-Majority versus Control on Perceived precision of teammates' information, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "these participants... rated the information provided by their teammates as significantly less precise than participants in the Control",
+   "page": 9,
+   "estimand_id": "E51",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-AI versus Control on Perceived precision of teammates' information, for full sample",
+   "check": "fragments"
+  },
+  {
+   "quote": "rated the information provided by their teammates as significantly less precise than participants in the Control... or Static-Majority... treatments.",
+   "page": 9,
+   "estimand_id": "E52",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "T1",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Recidivism risk assessment, Dynamic-AI versus Static-Majority on Perceived precision of teammates' information, for full sample",
+   "check": "fragments"
+  },
+  {
+   "quote": "perceived teamwork quality within the group. All responses are given on a 5-point Likert scale.",
+   "page": 6,
+   "estimand_id": "E53",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Static-Majority versus Control on Perceived usefulness of teammates' information, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "perceived teamwork quality within the group. All responses are given on a 5-point Likert scale.",
+   "page": 6,
+   "estimand_id": "E54",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Static-AI versus Control on Perceived usefulness of teammates' information, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "perceived teamwork quality within the group. All responses are given on a 5-point Likert scale.",
+   "page": 6,
+   "estimand_id": "E55",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-Majority versus Control on Perceived usefulness of teammates' information, for full sample",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Participants in the Dynamic-AI treatment... perceived the information provided by their teammates as significantly less useful than participants in the Control",
+   "page": 9,
+   "estimand_id": "E56",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-AI versus Control on Perceived usefulness of teammates' information, for full sample",
+   "check": "fragments"
+  },
+  {
+   "quote": "perceived the information provided by their teammates as significantly less useful than participants in the Control... or Static-Majority... treatments.",
+   "page": 10,
+   "estimand_id": "E57",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "T1",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Recidivism risk assessment, Dynamic-AI versus Static-Majority on Perceived usefulness of teammates' information, for full sample",
+   "check": "fragments"
+  },
+  {
+   "quote": "participants in different treatments reported similar perceptions on all but one aspect, which is their perceived performance on completing the decision making task",
+   "page": 9,
+   "estimand_id": "E58",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Static-Majority versus Control on Perceived mental demand, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "participants in different treatments reported similar perceptions on all but one aspect, which is their perceived performance on completing the decision making task",
+   "page": 9,
+   "estimand_id": "E59",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Static-AI versus Control on Perceived mental demand, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "participants in different treatments reported similar perceptions on all but one aspect, which is their perceived performance on completing the decision making task",
+   "page": 9,
+   "estimand_id": "E60",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-Majority versus Control on Perceived mental demand, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "participants in different treatments reported similar perceptions on all but one aspect, which is their perceived performance on completing the decision making task",
+   "page": 9,
+   "estimand_id": "E61",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-AI versus Control on Perceived mental demand, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "participants in different treatments reported similar perceptions on all but one aspect, which is their perceived performance on completing the decision making task",
+   "page": 9,
+   "estimand_id": "E62",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Static-Majority versus Control on Perceived temporal demand, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "participants in different treatments reported similar perceptions on all but one aspect, which is their perceived performance on completing the decision making task",
+   "page": 9,
+   "estimand_id": "E63",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Static-AI versus Control on Perceived temporal demand, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "participants in different treatments reported similar perceptions on all but one aspect, which is their perceived performance on completing the decision making task",
+   "page": 9,
+   "estimand_id": "E64",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-Majority versus Control on Perceived temporal demand, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "participants in different treatments reported similar perceptions on all but one aspect, which is their perceived performance on completing the decision making task",
+   "page": 9,
+   "estimand_id": "E65",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-AI versus Control on Perceived temporal demand, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "participants in different treatments reported similar perceptions on all but one aspect, which is their perceived performance on completing the decision making task",
+   "page": 9,
+   "estimand_id": "E66",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Static-Majority versus Control on Perceived effort, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "participants in different treatments reported similar perceptions on all but one aspect, which is their perceived performance on completing the decision making task",
+   "page": 9,
+   "estimand_id": "E67",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Static-AI versus Control on Perceived effort, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "participants in different treatments reported similar perceptions on all but one aspect, which is their perceived performance on completing the decision making task",
+   "page": 9,
+   "estimand_id": "E68",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-Majority versus Control on Perceived effort, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "participants in different treatments reported similar perceptions on all but one aspect, which is their perceived performance on completing the decision making task",
+   "page": 9,
+   "estimand_id": "E69",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-AI versus Control on Perceived effort, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "participants in different treatments reported similar perceptions on all but one aspect, which is their perceived performance on completing the decision making task",
+   "page": 9,
+   "estimand_id": "E70",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Static-Majority versus Control on Perceived frustration, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "participants in different treatments reported similar perceptions on all but one aspect, which is their perceived performance on completing the decision making task",
+   "page": 9,
+   "estimand_id": "E71",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Static-AI versus Control on Perceived frustration, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "participants in different treatments reported similar perceptions on all but one aspect, which is their perceived performance on completing the decision making task",
+   "page": 9,
+   "estimand_id": "E72",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-Majority versus Control on Perceived frustration, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "participants in different treatments reported similar perceptions on all but one aspect, which is their perceived performance on completing the decision making task",
+   "page": 9,
+   "estimand_id": "E73",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-AI versus Control on Perceived frustration, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "participants in different treatments exhibited significantly different perceptions regarding the precision and usefulness of the information",
+   "page": 9,
+   "estimand_id": "E74",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Static-Majority versus Control on Perceived timeliness of teammates' information, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "participants in different treatments exhibited significantly different perceptions regarding the precision and usefulness of the information",
+   "page": 9,
+   "estimand_id": "E75",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Static-AI versus Control on Perceived timeliness of teammates' information, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "participants in different treatments exhibited significantly different perceptions regarding the precision and usefulness of the information",
+   "page": 9,
+   "estimand_id": "E76",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-Majority versus Control on Perceived timeliness of teammates' information, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "participants in different treatments exhibited significantly different perceptions regarding the precision and usefulness of the information",
+   "page": 9,
+   "estimand_id": "E77",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Recidivism risk assessment, Dynamic-AI versus Control on Perceived timeliness of teammates' information, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "compared to the non-interactive devil’s advocate, participants were more likely to report themselves as collaborating with the interactive devil’s advocate",
+   "page": 10,
+   "estimand_id": "E78",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Recidivism risk assessment, Pooled Dynamic versus Pooled Static on Perceived collaboration with devil's advocate, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "and they also considered the interactive devil’s advocate as exhibiting higher quality",
+   "page": 10,
+   "estimand_id": "E79",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Recidivism risk assessment, Pooled Dynamic versus Pooled Static on Perceived quality of devil's advocate, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "participants’ satisfaction with the devil’s advocate is also not significantly different across treatments.",
+   "page": 10,
+   "estimand_id": "E80",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Recidivism risk assessment, Pooled Dynamic versus Pooled Static on Satisfaction with devil's advocate, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "whether the devil’s advocate is targeted at challenging the AI model’s recommendation or the group’s initial majority opinion does not appear to affect participants’ perceptions of its collaborative degree",
+   "page": 10,
+   "estimand_id": "E81",
+   "task_id": "T1",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Recidivism risk assessment, Pooled Target AI versus Pooled Target Majority on Perceived collaboration with devil's advocate, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "whether the devil’s advocate is targeted at challenging the AI model’s recommendation or the group’s initial majority opinion does not appear to affect participants’ perceptions of its collaborative degree or quality.",
+   "page": 10,
+   "estimand_id": "E82",
+   "task_id": "T1",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Recidivism risk assessment, Pooled Target AI versus Pooled Target Majority on Perceived quality of devil's advocate, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "participants’ satisfaction with the devil’s advocate is also not significantly different across treatments.",
+   "page": 10,
+   "estimand_id": "E83",
+   "task_id": "T1",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Recidivism risk assessment, Pooled Target AI versus Pooled Target Majority on Satisfaction with devil's advocate, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "especially for groups in the Dynamic-AI treatment",
+   "page": 10,
+   "estimand_id": "E84",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Recidivism risk assessment, Dynamic-AI versus Control on Discussion length, for full sample",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "E4_1",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Highlighted in the text as the main effect on group decision accuracy for the Dynamic-AI treatment.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 8
+   },
+   "specification": "Linear regression predicting standardized accuracy",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.135",
+   "effect_value": 0.135,
+   "effect_type": "regression_coefficient",
+   "effect_units": "sd_units",
+   "se": 0.068,
+   "ci_low": 0.002,
+   "ci_high": 0.269,
+   "p_value": 0.047,
+   "p_reported": "0.047",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "We find that compared to groups in the Control treatment, groups that were assigned to the Dynamic-AI treatment had a significantly higher level of accuracy in solving the decision making tasks (𝛽 = 0.135, SE = 0.068, 95% CI = [0.002, 0.269], 𝑝 = 0.047).",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E6_1",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Highlighted in the text as the key finding for the Static-AI treatment.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 8
+   },
+   "specification": "Linear regression predicting standardized reliance on correct AI recommendations",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.200",
+   "effect_value": 0.2,
+   "effect_type": "regression_coefficient",
+   "effect_units": "sd_units",
+   "se": 0.107,
+   "ci_low": -0.01,
+   "ci_high": 0.41,
+   "p_value": 0.062,
+   "p_reported": "0.062",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Here, we notice that groups in the Static-AI treatment appeared to slightly increase their reliance on correct AI recommendations than groups in theControl treatment (𝛽 = 0.200, SE = 0.107, 95% CI = [−0.010, 0.410], 𝑝 = 0.062)",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E16_1",
+   "estimand_id": "E16",
+   "role": "main",
+   "why_role": "Text states this as the main finding for in-distribution tasks.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Linear regression predicting standardized accuracy on in-distribution tasks",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.122",
+   "effect_value": 0.122,
+   "effect_type": "regression_coefficient",
+   "effect_units": "sd_units",
+   "se": 0.067,
+   "ci_low": -0.009,
+   "ci_high": 0.254,
+   "p_value": 0.069,
+   "p_reported": "0.069",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Overall, we find that the increase in groups’ decision accuracy that is brought about by the interactive devil’s advocate challenging the correctness of the AI model’s recommendation (i.e., the one used in the Dynamic-AI treatment) mainly occurs on in-distribution task instances (Figure 4a,𝛽 = 0.122, SE = 0.067, 95% CI= [−0.009, 0.254], 𝑝 = 0.069).",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E30_1",
+   "estimand_id": "E30",
+   "role": "main",
+   "why_role": "Text singles this out as the primary source of the increased reliance observed in the Static-AI treatment.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Linear regression predicting standardized reliance on correct AI recommendations for out-of-distribution tasks",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "0.619",
+   "effect_value": 0.619,
+   "effect_type": "regression_coefficient",
+   "effect_units": "sd_units",
+   "se": 0.355,
+   "ci_low": -0.077,
+   "ci_high": 1.315,
+   "p_value": 0.081,
+   "p_reported": "0.081",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "In addition, the marginal increase in groups’ reliance on correct AI recommendations (i.e., a marginal decrease in under-reliance on AI) observed in the Static-AI treatment compared to the Control treatment mainly comes from the out-of-distribution task instances (Figure 5b, 𝛽 = 0.619, SE = 0.355 95% CI = [−0.077, 1.315], 𝑝 = 0.081).",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E37_1",
+   "estimand_id": "E37",
+   "role": "main",
+   "why_role": "Text features this as the main effect of target of objection on standardized accuracy.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Two-way ANOVA main effect comparison",
+   "n_ref": null,
+   "mean_ref": -0.036,
+   "sd_ref": 0.227,
+   "n_treat": null,
+   "mean_treat": 0.042,
+   "sd_treat": 0.261,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.064,
+   "p_reported": "0.064",
+   "statistic": "F(1, 92) = 3.500",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "With respect to groups’ standardized accuracy, we detect a marginal main effect of the target of objection ( 𝐹 (1, 92) = 3.500, 𝑝 = 0.064, 𝜂2 = 0.029)—when the devil’s advocate was designed to target the AI model’s recommendation (𝑀 = 0.042, 𝑆𝐷 = 0.261) rather than the majority initial opinion within the group ( 𝑀 = −0.036, 𝑆𝐷 = 0.227), groups exhibited a marginally higher level of decision accuracy.",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E42_1",
+   "estimand_id": "E42",
+   "role": "main",
+   "why_role": "Text provides this as the main finding for the effect of interactivity on reliance when AI is wrong.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Two-way ANOVA marginal main effect",
+   "n_ref": null,
+   "mean_ref": 0.029,
+   "sd_ref": 0.252,
+   "n_treat": null,
+   "mean_treat": -0.013,
+   "sd_treat": 0.351,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.063,
+   "p_reported": "0.063",
+   "statistic": "F(1, 91) = 3.554",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "However, on those decision making tasks where AI recommendations are wrong, we find that the use of an interactive devil’s advocate marginally reduces groups’ reliance on AI than a non-interactive devil’s advocate (non-interactive: 𝑀 = 0.029, 𝑆𝐷 = 0.252; interactive: 𝑀 = −0.013, 𝑆𝐷 = 0.351; 𝐹 (1, 91) = 3.554, 𝑝 = 0.063, 𝜂2 = 0.038).",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E51_1",
+   "estimand_id": "E51",
+   "role": "main",
+   "why_role": "Reported in the text as the primary post-hoc difference between treatments in perceived precision.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Post-hoc pairwise comparison following ANOVA",
+   "n_ref": null,
+   "mean_ref": 4.393,
+   "sd_ref": 0.781,
+   "n_treat": null,
+   "mean_treat": 3.94,
+   "sd_treat": 0.896,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.01,
+   "p_reported": "0.010",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Post-hoc analyses suggest that, consistent with the earlier observation that participants in the Dynamic-AI treatment perceived themselves as less successful in completing the group decision making tasks, these participants ( 𝑀 = 3.940, 𝑆𝐷 = 0.896) also rated the information provided by their teammates as significantly less precise than participants in the Control (𝑀 = 4.393, 𝑆𝐷 = 0.781; 𝑝 = 0.010) or Static-Majority (𝑀 = 4.211, 𝑆𝐷 = 0.853; 𝑝 = 0.036) treatments.",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E52_1",
+   "estimand_id": "E52",
+   "role": "main",
+   "why_role": "Reported in the text as the primary post-hoc difference between treatments in perceived precision.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Post-hoc pairwise comparison following ANOVA",
+   "n_ref": null,
+   "mean_ref": 4.211,
+   "sd_ref": 0.853,
+   "n_treat": null,
+   "mean_treat": 3.94,
+   "sd_treat": 0.896,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.036,
+   "p_reported": "0.036",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Post-hoc analyses suggest that, consistent with the earlier observation that participants in the Dynamic-AI treatment perceived themselves as less successful in completing the group decision making tasks, these participants ( 𝑀 = 3.940, 𝑆𝐷 = 0.896) also rated the information provided by their teammates as significantly less precise than participants in the Control (𝑀 = 4.393, 𝑆𝐷 = 0.781; 𝑝 = 0.010) or Static-Majority (𝑀 = 4.211, 𝑆𝐷 = 0.853; 𝑝 = 0.036) treatments.",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E78_1",
+   "estimand_id": "E78",
+   "role": "main",
+   "why_role": "Text states this as the main finding regarding perceived collaboration with the devil's advocate.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 10
+   },
+   "specification": "Two-way ANOVA main effect",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.002,
+   "p_reported": "0.002",
+   "statistic": "F(1, 268) = 9.757",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "We find that compared to the non-interactive devil’s advocate, participants were more likely to report themselves as collaborating with the interactive devil’s advocate (𝐹 (1, 268) = 9.757, 𝑝 = 0.002, 𝜂2 = 0.035), and they also considered the interactive devil’s advocate as exhibiting higher quality ( 𝐹 (1, 268) = 11.211, 𝑝 = 0.001, 𝜂2 = 0.040).",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E79_1",
+   "estimand_id": "E79",
+   "role": "main",
+   "why_role": "Text states this as the main finding regarding perceived quality of the devil's advocate.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 10
+   },
+   "specification": "Two-way ANOVA main effect",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.001,
+   "p_reported": "0.001",
+   "statistic": "F(1, 268) = 11.211",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "We find that compared to the non-interactive devil’s advocate, participants were more likely to report themselves as collaborating with the interactive devil’s advocate (𝐹 (1, 268) = 9.757, 𝑝 = 0.002, 𝜂2 = 0.035), and they also considered the interactive devil’s advocate as exhibiting higher quality ( 𝐹 (1, 268) = 11.211, 𝑝 = 0.001, 𝜂2 = 0.040).",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E84_1",
+   "estimand_id": "E84",
+   "role": "main",
+   "why_role": "Text presents this regression result to demonstrate the effect on discussion length.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 10
+   },
+   "specification": "Regression model predicting discussion length",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "198.25",
+   "effect_value": 198.25,
+   "effect_type": "regression_coefficient",
+   "effect_units": "words",
+   "se": 55.31,
+   "ci_low": 89.85,
+   "ci_high": 306.66,
+   "p_value": 0.001,
+   "p_reported": "< 0.001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "We first notice that the inclusion of the devil’s advocate in the AI-assisted group decision making process generally makes group members engage in longer discussions (as measured by the number of words in the chat messages produced by participants), especially for groups in the Dynamic-AI treatment (𝛽 = 198.25, 𝑆𝐸 = 55.31, 95% CI = [89.85, 306.66], 𝑝 < 0.001).",
+   "page": 10,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C"
+    ],
+    [
+     "T3",
+     "C"
+    ],
+    [
+     "T4",
+     "C"
+    ],
+    [
+     "T6",
+     "C3"
+    ],
+    [
+     "T5",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E27",
+    "E28",
+    "E29",
+    "E30",
+    "E31",
+    "E32",
+    "E33",
+    "E34",
+    "E35",
+    "E36",
+    "E37",
+    "E38",
+    "E39",
+    "E40",
+    "E41",
+    "E42"
+   ],
+   "estimates": [
+    "E4_1",
+    "E6_1",
+    "E16_1",
+    "E30_1",
+    "E37_1",
+    "E42_1"
+   ],
+   "attributes": {
+    "level": "team",
+    "unit_size": null,
+    "level_quote": "In this experiment, participants were assigned to different groups, and together with other members of their group, they were asked to assess how likely different defendants would re-offend within 2 years of their most recent charge.",
+    "level_page": 4,
+    "level_check": "page",
+    "study_unit_of_analysis": "team",
+    "measured_on": [
+     "output",
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_variant"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control",
+      "is_reference": true,
+      "ai_model": "RiskComp",
+      "ai_role": "ai_advice",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants who were able to complete all formal tasks in our experiment within a group",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C2",
+      "label": "Pooled Static",
+      "is_reference": true,
+      "ai_model": "GPT-3.5-turbo",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants who were able to complete all formal tasks in our experiment within a group",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C3",
+      "label": "Pooled Target Majority",
+      "is_reference": true,
+      "ai_model": "GPT-3.5-turbo",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants who were able to complete all formal tasks in our experiment within a group",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Static-Majority",
+      "is_reference": false,
+      "ai_model": "GPT-3.5-turbo",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants who were able to complete all formal tasks in our experiment within a group",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "Static-AI",
+      "is_reference": false,
+      "ai_model": "GPT-3.5-turbo",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants who were able to complete all formal tasks in our experiment within a group",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T3",
+      "label": "Dynamic-Majority",
+      "is_reference": false,
+      "ai_model": "GPT-3.5-turbo",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants who were able to complete all formal tasks in our experiment within a group",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T4",
+      "label": "Dynamic-AI",
+      "is_reference": false,
+      "ai_model": "GPT-3.5-turbo",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants who were able to complete all formal tasks in our experiment within a group",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T5",
+      "label": "Pooled Dynamic",
+      "is_reference": false,
+      "ai_model": "GPT-3.5-turbo",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants who were able to complete all formal tasks in our experiment within a group",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T6",
+      "label": "Pooled Target AI",
+      "is_reference": false,
+      "ai_model": "GPT-3.5-turbo",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants who were able to complete all formal tasks in our experiment within a group",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T2",
+     "C"
+    ],
+    [
+     "T3",
+     "C"
+    ],
+    [
+     "T4",
+     "C"
+    ],
+    [
+     "T4",
+     "T2"
+    ],
+    [
+     "T4",
+     "T1"
+    ],
+    [
+     "T5",
+     "C2"
+    ],
+    [
+     "T6",
+     "C3"
+    ]
+   ],
+   "outcomes": [
+    "O4",
+    "O5",
+    "O6",
+    "O10",
+    "O11",
+    "O12",
+    "O13",
+    "O14",
+    "O7",
+    "O8",
+    "O15"
+   ],
+   "estimands": [
+    "E43",
+    "E44",
+    "E45",
+    "E46",
+    "E47",
+    "E48",
+    "E49",
+    "E50",
+    "E51",
+    "E52",
+    "E53",
+    "E54",
+    "E55",
+    "E56",
+    "E57",
+    "E58",
+    "E59",
+    "E60",
+    "E61",
+    "E62",
+    "E63",
+    "E64",
+    "E65",
+    "E66",
+    "E67",
+    "E68",
+    "E69",
+    "E70",
+    "E71",
+    "E72",
+    "E73",
+    "E74",
+    "E75",
+    "E76",
+    "E77",
+    "E78",
+    "E79",
+    "E80",
+    "E81",
+    "E82",
+    "E83"
+   ],
+   "estimates": [
+    "E51_1",
+    "E52_1",
+    "E78_1",
+    "E79_1"
+   ],
+   "attributes": {
+    "level": "team",
+    "unit_size": null,
+    "level_quote": "In this experiment, participants were assigned to different groups, and together with other members of their group, they were asked to assess how likely different defendants would re-offend within 2 years of their most recent charge.",
+    "level_page": 4,
+    "level_check": "page",
+    "study_unit_of_analysis": "team",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_variant"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control",
+      "is_reference": true,
+      "ai_model": "RiskComp",
+      "ai_role": "ai_advice",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants who were able to complete all formal tasks in our experiment within a group",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C2",
+      "label": "Pooled Static",
+      "is_reference": true,
+      "ai_model": "GPT-3.5-turbo",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants who were able to complete all formal tasks in our experiment within a group",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C3",
+      "label": "Pooled Target Majority",
+      "is_reference": true,
+      "ai_model": "GPT-3.5-turbo",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants who were able to complete all formal tasks in our experiment within a group",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Static-Majority",
+      "is_reference": false,
+      "ai_model": "GPT-3.5-turbo",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants who were able to complete all formal tasks in our experiment within a group",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "Static-AI",
+      "is_reference": false,
+      "ai_model": "GPT-3.5-turbo",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants who were able to complete all formal tasks in our experiment within a group",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T3",
+      "label": "Dynamic-Majority",
+      "is_reference": false,
+      "ai_model": "GPT-3.5-turbo",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants who were able to complete all formal tasks in our experiment within a group",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T4",
+      "label": "Dynamic-AI",
+      "is_reference": false,
+      "ai_model": "GPT-3.5-turbo",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants who were able to complete all formal tasks in our experiment within a group",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T5",
+      "label": "Pooled Dynamic",
+      "is_reference": false,
+      "ai_model": "GPT-3.5-turbo",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants who were able to complete all formal tasks in our experiment within a group",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T6",
+      "label": "Pooled Target AI",
+      "is_reference": false,
+      "ai_model": "GPT-3.5-turbo",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants who were able to complete all formal tasks in our experiment within a group",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T4",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O9"
+   ],
+   "estimands": [
+    "E84"
+   ],
+   "estimates": [
+    "E84_1"
+   ],
+   "attributes": {
+    "level": "team",
+    "unit_size": null,
+    "level_quote": "In this experiment, participants were assigned to different groups, and together with other members of their group, they were asked to assess how likely different defendants would re-offend within 2 years of their most recent charge.",
+    "level_page": 4,
+    "level_check": "page",
+    "study_unit_of_analysis": "team",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_variant"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Control",
+      "is_reference": true,
+      "ai_model": "RiskComp",
+      "ai_role": "ai_advice",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants who were able to complete all formal tasks in our experiment within a group",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T4",
+      "label": "Dynamic-AI",
+      "is_reference": false,
+      "ai_model": "GPT-3.5-turbo",
+      "ai_role": "ai_as_counterpart",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants who were able to complete all formal tasks in our experiment within a group",
+      "n_arm": null
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P28",
+    "page": 4,
+    "text": "3.1 Experimental Task In this experiment, participants were assigned to different groups, and together with other members of their group, they were asked to assess how likely different defendants would re-offend within 2 years of their most recent charge. Specifically, in each task, a group of participants was presented with the profile of a criminal defendant consisting of eight attributes, which was drawn from the publicly available COMPAS dataset [ 24]. The attributes in a defendant’s profile included the defendant’s demographic information (e.g., gender, age, and race) and the defendant’s criminal history (e.g., the count of prior non-juvenile crimes, juvenile misdemeanor crimes, and juvenile felony crimes).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification",
+     "resources_context"
+    ],
+    "words": 106
+   },
+   {
+    "chunk": "P29",
+    "page": 4,
+    "text": "Moreover, information regarding the defendant’s most recent charge, including the reason and degree of the charge, was also included in the defendant’s profile. After reviewing the defendant’s profile, each participant first needed to make an independent prediction on whether this defendant would reoffend within 2 years. Then, participants were presented with a recidivism prediction made by an AI model named “RiskComp”, and they were asked to discuss this defendant’s case within their group to deliberate on both each group member’s assessment and the prediction made by RiskComp. During this discussion, an LLM-based devil’s advocate may participate in the deliberation depending on the experimental treatment the participants were assigned (see more details in Section 3.2).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 114
+   },
+   {
+    "chunk": "P30",
+    "page": 4,
+    "text": "Finally, after every member in the group indicated that they did not have any more points to add to the discussion and they were ready to make their final prediction on the defendant, participants would be given the opportunity to update their final prediction. The group’s decision on the defendant was then determined by the majority final prediction made by participants in the group. In order to gain a comprehensive understanding of how the LLMpowered devil’s advocate influences a group’s utilization of AI assistance both when the AI model is operated on the in-distribution data and the out-of-distribution data, the AI model we used in 1Our study was reviewed and approved by the Purdue IRB (IRB-2023-627). the experiment (i.e., RiskComp) was intentionally trained on a biased sample of the COMPAS dataset.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 131
+   },
+   {
+    "chunk": "P33",
+    "page": 4,
+    "text": "3.2 Experimental Treatments In our experiment, we created a total of 5 treatments by varying whether and how LLM-powered devil’s advocate was introduced to the AI-assisted group decision making processes. In particular, in the Control treatment, we did not introduce the LLM-powered devil’s advocate to the group decision making processes, thus participants in each group were asked to discuss the defendant’s case for each task by themselves. However, in the other four treatments, we introduced an LLM-powered devil’s advocate to the group decision making processes, and we arranged them in a 2×2 design by varying the design of the devil’s advocate along the following two dimensions across treatments: • Target of objection : To help groups engage in more indepth deliberation in evaluating defendants’ recidivism risk, the LLM-powered devil’s advocate was designed to present critique questions and comments to argue for a position that is the opposite of either what the majority of the group members initially predicted (i.e., targeted at the Majority) or what the AI model RiskComp predicted (i.e., targeted at AI).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 174
+   },
+   {
+    "chunk": "P36",
+    "page": 5,
+    "text": "• Interactivity: The LLM-powered devil’s advocate was designed to be either Static (i.e., non-interactive) or Dynamic (i.e., interactive). A static LLM-based devil’s advocate would only present its critique questions and comments at the beginning of the discussions to inspire more critical, follow-up discussions from participants. In contrast, a dynamic LLMbased devil’s advocate would participate in the group discussion as an active member and provide critique questions and comments in response to the points made by participants in group discussions. Designing LLM-powered devil’s advocate.The devil’s advocates that we used in our experiment were designed based on OpenAI’s GPT-3.5-turbo model3, utilizing the exceptional conversational capabilities of state-of-the-art large language models.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 108
+   },
+   {
+    "chunk": "P37",
+    "page": 5,
+    "text": "For participants who were in treatments with access to the LLM-powered devil’s advocate, after each participant in a group made their initial prediction on a defendant, we provided a series of prompts to the LLM (i.e., the GPT-3.5-turbo model), instructing it to generate critique questions and comments as needed in the corresponding treatments. Specifically, for treatments with non-interactive devil’s advocate, we first prompted the LLM to imagine itself as an “assistant” participating in a court where a group of “jury” members are assessing the recidivism risk for a defendant, and a textual description of the information in the defendant’s profile was also included in the prompt.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 106
+   },
+   {
+    "chunk": "P38",
+    "page": 5,
+    "text": "Then, for the Static-Majority treatment, we provided another prompt to the LLM summarizing the initial recidivism prediction made by each participant in the group (i.e., each member in the “jury”) and informed the LLM that its goal as an assistant is to help the jury members carefully deliberate on the correctness of their initial majority prediction. We requested the LLM to generate 3 short critiques4 challenging the correctness of the group’s initial majority prediction. Similarly, for theStatic-AItreatment, we used another prompt to inform the LLM about the recidivism prediction made by the AI model RiskComp, and asked it to generate 3 short critiques challenging the correctness of the AI model’s prediction.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 111
+   },
+   {
+    "chunk": "P39",
+    "page": 5,
+    "text": "For these two treatments, the critiques made by the LLM would be presented to participants only at the beginning of the group discussion to provoke thoughtful debate among participants and encourage participants to explore alternative perspectives. That is, the LLM would not provide further critiques to different participants’ opinions as the discussion unfolded. Figure 1A shows an example of the discussion log for participants in a treatment with a non-interactive LLM-based devil’s advocate. In contrast, for the two treatments involving interactive devil’s advocate, the devil’s advocate was designed to actively participate in the group discussions and respond to the arguments made by participants in the group in an online fashion.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 110
+   },
+   {
+    "chunk": "P40",
+    "page": 5,
+    "text": "To make this a reality, we again first set up the scenario for the LLM-powered devil’s advocate through a prompt that described the defendant’s information, the goal of the LLM (i.e., challenge the correctness of the initial majority prediction or the AI model’s prediction through Socratic questioning), and the relevant contextual information (i.e., the initial prediction made by each participant in the group, or 3We set the temperature parameter of the model to be 1 when implementing the LLM-powered devil’s advocates. 4We required each critique generated by the LLM to be less than 20 words so that the devil’s advocate’s arguments would not be overly lengthy. the AI model’s prediction).",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 110
+   },
+   {
+    "chunk": "P41",
+    "page": 5,
+    "text": "To enable the LLM-powered devil’s advocate to actively participate in the discussion, each time after a participant entered a chat message in the discussion, we had the LLM go through a few reasoning steps to determine whether it needed to respond to the message: • Step 1 (Intent classification): We first provided the LLM the chat message that the participant entered, and asked it to classify the intent of the message into one of the three classes— analysis (i.e., the participant was making use of the defendant’s profile information to analyze why or why not the defendant would re-offend within 2 years), question (i.e., the participant was asking a question to their group-mates), or neither.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 115
+   },
+   {
+    "chunk": "P42",
+    "page": 5,
+    "text": "In the latter two cases, the LLM would not need to generate a response to the message. • Step 2 (Stance classification): If in Step 1, the LLM determined that the message entered by the participant reflected their analysis of the defendant’s case, we then had the LLM classify if the stance of the participant regarding the reoffending risk of the defendant was consistent with the position taken by the target that the LLM was supposed to object to (i.e., the majority of group members for the Dynamic- Majority treatment, or the AI model for Dynamic-AI treatment). • Step 3 (Critique generation) : Only if in Step 2, the participant’s stance was found to be in line with the target, we would then instruct the LLM to provide one or two sentences in a conversational style to challenge the correctness of the participant’s reasoning behind their stance.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 147
+   },
+   {
+    "chunk": "P43",
+    "page": 5,
+    "text": "In our prompt, we provided the entire, up-to-date discussion log on this defendant to the LLM to help it better contextualize its argument in the conversation. Figure 1B shows an example of the discussion log for participants in a treatment with an interactive LLM-powered devil’s advocate. For more details about the designs of LLM-powered devil’s advocate, see the supplemental materials. 3.3 Experimental Procedure We conducted our experiment on Prolific, an online experimentation platform, using a two-phase experiment design. Figure 2 shows the overall flow of our experiment. Since our experiment involves AI-assisted group decision making, we need to coordinate the time that participants participate in our experiment to enable the successful formation of groups.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 114
+   },
+   {
+    "chunk": "P44",
+    "page": 5,
+    "text": "To facilitate this, we created a separate Phase 1 of the experiment to recruit a panel of potential participants for our real experiment (i.e., Phase 2 of the experiment). Specifically, in Phase 1, participants were first asked to complete a demographic survey. To help them better understand the type of tasks they would be asked to do if they decided to enroll in our real experiment, they also needed to complete a set of 9 recidivism risk assessment tasks on their own, among which one task was an attention check question in which participants were instructed to select a pre-specified option.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P46",
+    "page": 6,
+    "text": "Figure 1: The task interface used in the formal task interface of our experiment, and (A) an example of the chat log reflecting the discussion in the Static-AI treatment, and (B) an example of the chat log reflecting the discussion in the Dynamic-Majority treatment. (A): In the Static-AI treatment, the LLM-powered devil’s advocate (displayed as a red skull) asked three questions to criticize the AI model’s decision recommendation at the beginning of the discussion. (B): In the Dynamic-Majority treatment, the LLM-powered devil’s advocate actively responds to group members’ arguments and challenges the majority opinion within the group.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P47",
+    "page": 6,
+    "text": "Phase 2 was our real experiment, and it was conducted over a few batches of experimental sessions. For all Phase 1 participants who successfully passed the attention check and expressed interests in participating in the real experiment, we sent email notifications to them each time before we released a new batch of Phase 2 tasks on Prolific. After accepting a Phase 2 task, participants were tasked with completing a total of 17 AI-assisted recidivism risk assessment tasks, including 9 example tasks and 8 formal tasks. The purpose of the example tasks was to help participants familiarize themselves with the performance of the AI model— RiskComp—across different scenarios, which could allow them to develop effective strategies for utilizing the AI model in the subsequent formal tasks.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 125
+   },
+   {
+    "chunk": "P48",
+    "page": 6,
+    "text": "Specifically, in each of the 9 example tasks, participants began by reviewing a defendant’s profile and independently making an initial recidivism prediction for the defendant. Then, they were presented with the prediction made by RiskComp, had the opportunity to update their final prediction, and reviewed the actual recidivism outcome for the defendant. Among these 9 example tasks, one task served as an attention check where participants were asked to select a predefined option. If participants failed to pass the attention check, they would not be allowed to continue participating in the rest of the experiment.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P50",
+    "page": 6,
+    "text": "Upon completing all example tasks, we presented participants with a feedback page. This page summarized how well RiskComp and participants themselves performed in predicting the recidivism outcome in each example task. After reviewing this information, participants were assigned to one of the 5 experimental treatments, and were redirected to the corresponding “lobby” to wait for the arrival of another two participants of the same treatment to form a group; the group was then asked to complete the 8 formal, group decision making tasks together. To protect the participants’ identity in the formal tasks, each participant was asked to pick an avatar to represent themselves.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 104
+   },
+   {
+    "chunk": "P53",
+    "page": 7,
+    "text": "Figure 2: Our experiment had two phases. Phase 1 focused on participant recruiting, while Phase 2 was the actual experiment. During Phase 2, we introduced the LLM-powered devil’s advocate in the group decision making processes of the formal tasks for participants in all but the Control treatment. instances, we carefully chose the defendant profiles that we used in our formal tasks. We started by sampling four sets of defendant profiles from the test subset of the COMPAS dataset, with each set including eight profiles and representing one combination of the defendant’s race and their prior non-juvenile crime count level (i.e., White defendants with high prior crime counts, White defendants with low prior crime counts, Black defendants with high prior crime counts, and Black defendants with low prior crime counts).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 129
+   },
+   {
+    "chunk": "P54",
+    "page": 7,
+    "text": "Note that the set involving Black defendants with low prior crime counts represented the out-of-distribution data that was different from what the RiskComp model had been trained on. Consequently, RiskComp only had an accuracy of 37.5% on this set of defendants, while its accuracy on the other three sets of defendants was 62.5%. To create the eight formal tasks for a group of participants, we then randomly selected two profiles from each of the four sets. Finally, after completing all the formal tasks, each participant was individually asked to fill out an exit survey.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P55",
+    "page": 7,
+    "text": "In this survey, we adapted the NASA Task Load Index [ 31] to assess the workload participants perceived during the group decision-making tasks 6. Following that, we presented three statements regarding the perceived teamwork quality during the discussion in the group decision making processes [25], and participants were asked to indicate their agreement with these statements on a 5-point Likert scale from 1 (strongly disagree) to 5 (strongly agree): 6We modified the original index by excluding unrelated questions (e.g., questions about the physical demand) and focusing instead on the participant’s perceived mental demand, temporal demand, performance, effort, and frustration in completing the decision-making tasks. • (Timeliness) I’m happy with the timeliness of the information from other team members. • (Precision) I’m happy with the precision of the information from other team members. • (Usefulness) I’m happy with the usefulness of the information from other team members.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 146
+   },
+   {
+    "chunk": "P56",
+    "page": 7,
+    "text": "Additionally, if the participants were in a treatment that had access to the LLM-powered devil’s advocate, they were further asked to evaluate a few statements regarding their interactions with the devil’s advocate that were adapted from previous research [81, 113], again on a 5-point Likert scale: • (Collaboration): I feel like I was collaborating with devil’s advocate during the task. • (Satisfaction): I’m satisfied with the assistance provided by devil’s advocate in completing the tasks. • (Quality): I’m pleased with the quality of devil’s advocate in completing the tasks. To mitigate the risk of inadvertently reinforcing or amplifying biases among participants through their interaction withRiskComp, we conducted a debriefing session for each participant after the experiment.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 116
+   },
+   {
+    "chunk": "P57",
+    "page": 7,
+    "text": "In the debrief, we explicitly told participants how the RiskComp model was trained, emphasized that the RiskComp model was biased against Black defendants due to the way it was trained, and cautioned participants that generalizing the bias of the RiskComp model that they observed in our experiment to the real world is inappropriate.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 53
+   },
+   {
+    "chunk": "P58",
+    "page": 8,
+    "text": "Each participant was allowed to take part in our experiment only once. We provided a base payment of $0.2 USD for Phase 1 and $2.4 USD for Phase 2. Additionally, we offered a bonus of $0.25 USD per minute to participants for waiting for other group members in the lobby. Finally, to encourage participants to go through in-depth discussion and deliberation in the formal tasks, we also informed them that they could earn a $0.4 USD bonus on a formal task if their group made a correct final decision on that task.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P67",
+    "page": 8,
+    "text": "However, as the experiment progressed, some groups may have members drop out or get removed due to their inactivity. As such, some groups ended up with only two members in completing some subsets of the formal tasks.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "interdependence"
+    ],
+    "words": 37
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 5,
+    "text": "For more details about the designs of LLM-powered devil’s advocate, see the supplemental materials.",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3"
+    ],
+    "may_hold": "designs of LLM-powered devil's advocate"
+   },
+   {
+    "id": "X2",
+    "page": 11,
+    "text": "For more details of the qualitative analysis results, see the supplemental materials.",
+    "unit_ids": [
+     "U1",
+     "U2",
+     "U3"
+    ],
+    "may_hold": "qualitative analysis results"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   20,
+   43
+  ],
+  "text": " Group decision making plays a crucial role in our complex and interconnected world. The rise of AI technologies has the potential to provide data-driven insights to facilitate group decision making, although it is found that groups do not always utilize AI assistance appropriately. In this paper, we aim to examine whether and how the introduction of a devil’s advocatein the AI-assisted group decision making processes could help groups better utilize AI assistance and change the perceptions of group processes during decision making. Inspired by the exceptional conversational capabilities exhibited by modern large language models (LLMs), we design four different styles of devil’s advocate powered by LLMs, varying their interactivity (i.e., interactive vs. non-interactive) and their target of objection (i.e., challenge the AI recommendation or the majority opinion within the group). Through a randomized human-subject experiment, we find evidence suggesting that LLM-powered devil’s advocates that argue against the AI model’s decision recommendation have the potential to promote groups’ appropriate reliance on AI. Meanwhile, the introduction of LLM-powered devil’s advocate usually does not lead to substantial increases in people’s perceived workload for completing the group decision making tasks, while interactive LLM-powered devil’s advocates are perceived as more collaborating and of higher quality. We conclude by discussing the practical implications of our findings."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Group decision making plays a crucial role in our complex and interconnected world.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "The rise of AI technologies has the potential to provide data-driven insights to facilitate group decision making, although it is found that groups do not always utilize AI assistance appropriately.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "In this paper, we aim to examine whether and how the introduction of a devil’s advocatein the AI-assisted group decision making processes could help groups better utilize AI assistance and change the perceptions of group processes during decision making.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Inspired by the exceptional conversational capabilities exhibited by modern large language models (LLMs), we design four different styles of devil’s advocate powered by LLMs, varying their interactivity (i.e., interactive vs. non-interactive) and their target of objection (i.e., challenge the AI recommendation or the majority opinion within the group).",
+   "kind": "method",
+   "numbers": [
+    "four"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "Through a randomized human-subject experiment, we find evidence suggesting that LLM-powered devil’s advocates that argue against the AI model’s decision recommendation have the potential to promote groups’ appropriate reliance on AI.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I35",
+     "page": 2,
+     "text": "Our experimental results show that when introducing LLMpowered devil’s advocates that challenge the correctness of AI recommendations, the interactive version that dynamically responds to group members’ arguments helps groups significantly increase their appropriate reliance on AI assistance (mainly on in-distribution decision making instances)."
+    },
+    {
+     "id": "I36",
+     "page": 2,
+     "text": "Meanwhile, the non-interactive version results in a marginal decrease in groups’ under-reliance on AI assistance (mainly on out-of-distribution decision making instances)."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E30_1"
+   ],
+   "coverage": "partial",
+   "why": "The record contains the estimate showing the non-interactive version's effect on increasing reliance on correct AI for out-of-distribution tasks, but lacks the estimates for the interactive version's effect on appropriate reliance on AI for in-distribution tasks.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "Meanwhile, the introduction of LLM-powered devil’s advocate usually does not lead to substantial increases in people’s perceived workload for completing the group decision making tasks, while interactive LLM-powered devil’s advocates are perceived as more collaborating and of higher quality.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I38",
+     "page": 2,
+     "text": "In general, interactive devil’s advocates are perceived as more collaborating and of higher quality."
+    },
+    {
+     "id": "I39",
+     "page": 2,
+     "text": "Interestingly, while the incorporation of devil’s advocate in AI-assisted group decision making has minimal impact on most aspects of people’s perceived workload in completing the decision making tasks, those who have interacted with the dynamic devil’s advocate challenging AI have the lowest level of self-perceived decision making performance as well as the lowest perceptions of teamwork quality, despite that their actual decision making performance is the highest."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E4_1",
+    "E51_1",
+    "E52_1",
+    "E78_1",
+    "E79_1"
+   ],
+   "coverage": "partial",
+   "why": "The record supports the claims that interactive devil's advocates are perceived as more collaborating and of higher quality, lower perceived teamwork quality (precision of teammates' information), and higher actual decision making accuracy, but it lacks the estimates for their impact on perceived workload and self-perceived decision making performance.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "We conclude by discussing the practical implications of our findings.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "c1",
+   "sentence_id": "A5",
+   "statement": "Group appropriate reliance on AI for the recidivism risk assessment task: higher when using LLM-powered devil's advocates that argue against the AI model's recommendation.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "devil's advocates arguing against the AI recommendation",
+   "intro_ids": [
+    "I35",
+    "I36"
+   ],
+   "conclusion_ids": [
+    "D3",
+    "D6",
+    "D73",
+    "D74"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I35",
+     "page": 2,
+     "text": "Our experimental results show that when introducing LLMpowered devil’s advocates that challenge the correctness of AI recommendations, the interactive version that dynamically responds to group members’ arguments helps groups significantly increase their appropriate reliance on AI assistance (mainly on in-distribution decision making instances)."
+    },
+    {
+     "id": "I36",
+     "page": 2,
+     "text": "Meanwhile, the non-interactive version results in a marginal decrease in groups’ under-reliance on AI assistance (mainly on out-of-distribution decision making instances)."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 12,
+     "text": "Our findings indicate that incorporating an LLM-powered devil’s advocate, especially one that questions the correctness of AI recommendations, can be helpful for promoting groups’ appropriate utilization of AI assistance."
+    },
+    {
+     "id": "D6",
+     "page": 12,
+     "text": "5.1 Unpacking the impacts of the interactive LLM-powered devil’s advocate challenging AI recommendations One of the key findings of this study is that in the AI-assisted group decision making scenarios, the inclusion of an interactive LLM-powered devil’s advocate that challenges the correctness of AI recommendations (as those used in the Dynamic-AI treatment) can help groups improve their appropriate reliance on AI and increase groups’ decision making accuracy."
+    },
+    {
+     "id": "D73",
+     "page": 14,
+     "text": "We find that when the LLM-powered devil’s advocate opposes the AI model and dynamically responds to the group’s conversation, it improves the group’s appropriate reliance on AI assistance and leads to an increased level of decision accuracy."
+    },
+    {
+     "id": "D74",
+     "page": 14,
+     "text": "When the devil’s advocate opposes the AI model’s recommendations without interactive engagement, it helps people slightly reduce their underreliance on the AI model."
+    }
+   ],
+   "numbers_in_restatements": [
+    "5.1",
+    "one"
+   ]
+  },
+  {
+   "id": "c2",
+   "sentence_id": "A6",
+   "statement": "Perceived workload for the recidivism risk assessment task: no substantial increase with the introduction of the devil's advocate; perceived collaboration and quality of the devil's advocate: higher for interactive ones.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "mixed",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I38",
+    "I39"
+   ],
+   "conclusion_ids": [
+    "D4",
+    "D76"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I38",
+     "page": 2,
+     "text": "In general, interactive devil’s advocates are perceived as more collaborating and of higher quality."
+    },
+    {
+     "id": "I39",
+     "page": 2,
+     "text": "Interestingly, while the incorporation of devil’s advocate in AI-assisted group decision making has minimal impact on most aspects of people’s perceived workload in completing the decision making tasks, those who have interacted with the dynamic devil’s advocate challenging AI have the lowest level of self-perceived decision making performance as well as the lowest perceptions of teamwork quality, despite that their actual decision making performance is the highest."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D4",
+     "page": 12,
+     "text": "Moreover, people have a better experience collaborating with interactive devil’s advocates and consider them as of higher quality."
+    },
+    {
+     "id": "D76",
+     "page": 14,
+     "text": "Moreover, interactive LLM-powered devil’s advocate are generally perceived as more collaborating and of higher quality."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d1",
+   "sentence_id": "D8",
+   "statement": "participants in the Dynamic-AI treatment have significantly longer group discussions compared to participants in the Control treatment.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d2",
+   "sentence_id": "D30",
+   "statement": "when the interactive devil’s advocate challenges the majority opinion within the group, it results in shorter discussions compared to when it challenges the AI model.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "worse",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 12,
+   "text": "5 DISCUSSION In this paper, we make a first attempt to incorporate LLM-powered devil’s advocates in AI-assisted group decision-making processes."
+  },
+  {
+   "id": "D2",
+   "page": 12,
+   "text": "We conduct an experimental study to explore whether and how different designs of LLM-powered devil’s advocates can impact groups’ behavior and performance in AI-assisted decision making, as well as their perceptions of the group processes."
+  },
+  {
+   "id": "D3",
+   "page": 12,
+   "text": "Our findings indicate that incorporating an LLM-powered devil’s advocate, especially one that questions the correctness of AI recommendations, can be helpful for promoting groups’ appropriate utilization of AI assistance."
+  },
+  {
+   "id": "D4",
+   "page": 12,
+   "text": "Moreover, people have a better experience collaborating with interactive devil’s advocates and consider them as of higher quality."
+  },
+  {
+   "id": "D5",
+   "page": 12,
+   "text": "In this section, we discuss the implications and limitations of our study."
+  },
+  {
+   "id": "D6",
+   "page": 12,
+   "text": "5.1 Unpacking the impacts of the interactive LLM-powered devil’s advocate challenging AI recommendations One of the key findings of this study is that in the AI-assisted group decision making scenarios, the inclusion of an interactive LLM-powered devil’s advocate that challenges the correctness of AI recommendations (as those used in the Dynamic-AI treatment) can help groups improve their appropriate reliance on AI and increase groups’ decision making accuracy."
+  },
+  {
+   "id": "D7",
+   "page": 12,
+   "text": "This could be partly caused by the fact that the interactive design of the devil’s advocate catalyzes extended and in-depth discussions within groups, i.e., the devil’s advocate increases the “amount” of deliberation."
+  },
+  {
+   "id": "D8",
+   "page": 12,
+   "text": "This is supported by our observation that participants in the Dynamic-AI treatment have significantly longer group discussions compared to participants in the Control treatment."
+  },
+  {
+   "id": "D9",
+   "page": 12,
+   "text": "In addition, as shown in our exploratory analysis of the chat logs produced during the group discussions, the devil’s advocate used in theDynamic-AI treatment appears to encourage participants to make predictions in a more systematic manner by having them examine a more comprehensive set of factors and constantly reflect on the soundness of their decision arguments."
+  },
+  {
+   "id": "D10",
+   "page": 12,
+   "text": "In other words, the devil’s advocate helps increase the “quality” of deliberation as well."
+  },
+  {
+   "id": "D11",
+   "page": 12,
+   "text": "That said, we notice that the improvement of appropriate reliance brought up by the devil’s advocate used in theDynamic-AI treatment mostly occurs on the in-distribution task instances."
+  },
+  {
+   "id": "D12",
+   "page": 12,
+   "text": "On the out-of-distribution task instances, while the devil’s advocate of the Dynamic-AI treatment shows a tendency to help groups reduce 114"
+  },
+  {
+   "id": "D13",
+   "page": 13,
+   "text": "Enhancing AI-Assisted Group Decision Making through LLM-Powered Devil’s Advocate IUI ’24, March 18–21, 2024, Greenville, SC, USA their over-reliance on incorrect AI recommendations, this reduction is not reliable."
+  },
+  {
+   "id": "D14",
+   "page": 13,
+   "text": "This limited capability in promoting groups’ appropriate reliance on out-of-distribution task instances may be partly attributed to the way that the devil’s advocate is designed— in designing the interactive devil’s advocate to challenge the AI recommendations, we only provide to the LLM the decision recommendations made by the AI model as the context."
+  },
+  {
+   "id": "D15",
+   "page": 13,
+   "text": "Should more information be provided to the LLM, such as the characteristics of the training data of the AI model, it is possible that the LLMpowered devil’s advocate could help groups better identify outof-distribution task instances and determine their reliance on AI assistance on these instances more carefully."
+  },
+  {
+   "id": "D16",
+   "page": 13,
+   "text": "Future research could explore more effective ways to explicitly enhance AI-assisted group decision making on out-of-distribution task instances through the use of devil’s advocate."
+  },
+  {
+   "id": "D17",
+   "page": 13,
+   "text": "Another somewhat puzzling observation regarding the effects of the devil’s advocate used in theDynamic-AI treatment is that despite participants in this treatment having the highest decision accuracy among participants in all treatments, they reported the lowest level of self-perceptions of decision making performance."
+  },
+  {
+   "id": "D18",
+   "page": 13,
+   "text": "In addition, they also had the lowest rating on the perceived teamwork quality within their groups."
+  },
+  {
+   "id": "D19",
+   "page": 13,
+   "text": "We conjecture that this is because the constant argumentation and debate brought up by the devil’s advocate lead to some level of discomfort or discord within the group, even if it may in fact improve group performance [ 69, 70]."
+  },
+  {
+   "id": "D20",
+   "page": 13,
+   "text": "The level of this discomfort or discord may be the highest within the Dynamic-AI treatment, as participants in this treatment engage in the most extensive argumentation."
+  },
+  {
+   "id": "D21",
+   "page": 13,
+   "text": "This observation highlights the potential tension between different design goals, such as increasing group performance and promoting a collaborative group environment and experience."
+  },
+  {
+   "id": "D22",
+   "page": 13,
+   "text": "Future studies should look deeper into how to strike a balance between these goals in designing LLM-powered devil’s advocate."
+  },
+  {
+   "id": "D23",
+   "page": 13,
+   "text": "5.2 Why does devil’s advocates challenging the majority’s opinions have limited impacts?"
+  },
+  {
+   "id": "D24",
+   "page": 13,
+   "text": "An unexpected finding in this study is that the LLM-powered devil’s advocate appears to have limited impacts on groups’ appropriate utilization of AI assistance when its primary goal is to challenge the majority opinions within the group, rather than questioning the AI model’s recommendations."
+  },
+  {
+   "id": "D25",
+   "page": 13,
+   "text": "This result suggests that the LLMpowered devil’s advocate may fall short in presenting convincing arguments that are capable of changing the majority opinion within the group."
+  },
+  {
+   "id": "D26",
+   "page": 13,
+   "text": "Previous research has suggested that the devil’s advocate is less effective than the “authentic dissenter”, likely because it struggles to offer creative and persuasive perspectives that genuinely make a case for the minority opinion [69]."
+  },
+  {
+   "id": "D27",
+   "page": 13,
+   "text": "It’s worth noting that the creative abilities of LLMs still lag behind those of humans and is an area of ongoing development [97], which may partly explain why the devil’s advocate is less effective when it is designed to challenge the majority’s viewpoints."
+  },
+  {
+   "id": "D28",
+   "page": 13,
+   "text": "Another potential reason could be that, when the devil’s advocate challenges the majority opinions, it may decrease people’s confidence and negatively affect the group’s overall climate, thus reducing group members’ willingness to engage in discussions."
+  },
+  {
+   "id": "D29",
+   "page": 13,
+   "text": "Previous research has expressed the significant roles that both confidence and team climate play in the quality of group discussions [44]."
+  },
+  {
+   "id": "D30",
+   "page": 13,
+   "text": "In our experiment, we did observe that when the interactive devil’s advocate challenges the majority opinion within the group, it results in shorter discussions compared to when it challenges the AI model."
+  },
+  {
+   "id": "D31",
+   "page": 13,
+   "text": "Thus, future research should look into how devil’s advocate can be designed to effectively challenge the majority’s viewpoints without creating a sense of threat to group members’ confidence and psychological safety."
+  },
+  {
+   "id": "D32",
+   "page": 13,
+   "text": "5.3 Challenges of utilizing large language models for promoting group collaboration As our study has shown, LLMs hold significant promise for enhancing group collaboration and decision making processes, but they are not without their challenges and constraints."
+  },
+  {
+   "id": "D33",
+   "page": 13,
+   "text": "LLMs like ChatGPT are mainly designed and fine-tuned for one-on-one conversations."
+  },
+  {
+   "id": "D34",
+   "page": 13,
+   "text": "When it comes to multi-person discussions, the traditional design of these LLM-powered conversational agents has limitations that potentially hinder their effectiveness."
+  },
+  {
+   "id": "D35",
+   "page": 13,
+   "text": "For example, one notable difference between one-on-one conversations and group discussions is how the LLMs should handle conversational turns."
+  },
+  {
+   "id": "D36",
+   "page": 13,
+   "text": "In one-onone conversations, LLMs respond to their conversation partner in each turn."
+  },
+  {
+   "id": "D37",
+   "page": 13,
+   "text": "However, this approach becomes less practical in a multi-person setting where many individuals talk simultaneously."
+  },
+  {
+   "id": "D38",
+   "page": 13,
+   "text": "To make LLMs adapt better to group discussions, two key questions need to be addressed—knowing when the LLM should speak, and deciding to whom it speaks to."
+  },
+  {
+   "id": "D39",
+   "page": 13,
+   "text": "In our study, we decomposed this decision process into three reasoning steps and used separate prompts for each step."
+  },
+  {
+   "id": "D40",
+   "page": 13,
+   "text": "This approach helped engage LLMs in ongoing group discussions and tailored their responses based on the conversational context."
+  },
+  {
+   "id": "D41",
+   "page": 13,
+   "text": "While our method showed promising outcomes, in practice, it also exhibited some limitations—for example, as it takes time for LLM to complete all reasoning steps, there is often a time lag between the LLM’s output message and the participant’s input message; new conversation may have taken place during this time, making LLM’s messages sometimes out of context."
+  },
+  {
+   "id": "D42",
+   "page": 13,
+   "text": "Ultimately, the goal is to enable LLMs to autonomously figure out the right timing to join the conversation and identify the most relevant people to respond to in an online fashion."
+  },
+  {
+   "id": "D43",
+   "page": 13,
+   "text": "How to enable LLMs to do this in multi-person conversations is an interesting research area for further study."
+  },
+  {
+   "id": "D44",
+   "page": 13,
+   "text": "Another interesting finding from our research is that participants tended to treat the LLM-powered devil’s advocate as a personified agent, which is consistent with the finding in the previous research [32]."
+  },
+  {
+   "id": "D45",
+   "page": 13,
+   "text": "Unlike their interactions with traditional AI assistants, participants in our study engaged with the devil’s advocate in a manner that reflected the attribution of human-like qualities to LLMs."
+  },
+  {
+   "id": "D46",
+   "page": 13,
+   "text": "This anthropomorphization was evident in their expectations of intelligence from LLMs and emotional responses to LLMs."
+  },
+  {
+   "id": "D47",
+   "page": 13,
+   "text": "In fact, participants not only expected the LLM-powered devil’s advocates to make valid and diverse argumentation points, but also expected them to know whether initiating an argumentation is “meaningful”."
+  },
+  {
+   "id": "D48",
+   "page": 13,
+   "text": "When the devil’s advocate fell short of these expectations, participants expressed emotions such as scoffing or anger, as if interacting with another human."
+  },
+  {
+   "id": "D49",
+   "page": 13,
+   "text": "As an example, for Group 74 in 115"
+  },
+  {
+   "id": "D50",
+   "page": 14,
+   "text": "IUI ’24, March 18–21, 2024, Greenville, SC, USA Chiang et al. the Dynamic-AI treatment, after participants predicted a defendant would reoffend due to their high number of prior crime counts, the devil’s advocate suggested the group to go beyond just the defendant’s criminal history and consider the fact that the current charge is a misdemeanor battery offense before making their final prediction."
+  },
+  {
+   "id": "D51",
+   "page": 14,
+   "text": "One participant, S275, in the group, however, considered this process of critical thinking as unnecessary and complained “devil advocate please relate...he has 19 prior crimes...he is on his late 30s, no time to rethink, probably member of a gang . ” In general, people’s tendency to personify the LLM-powered devil’s advocate highlights a fundamental shift in user expectations and behaviors when engaging with advanced LLMs."
+  },
+  {
+   "id": "D52",
+   "page": 14,
+   "text": "It underscores the pressing need to design LLM-powered agents for promoting group collaboration that strikes a balance between meeting user expectations and not creating false user expectations."
+  },
+  {
+   "id": "D53",
+   "page": 14,
+   "text": "In addition, this dynamic raises important questions about the blurred lines between human and artificial intelligence interactions."
+  },
+  {
+   "id": "D54",
+   "page": 14,
+   "text": "In the past, individuals with strong decision-making abilities might readily discern errors in AI-generated content [ 16]."
+  },
+  {
+   "id": "D55",
+   "page": 14,
+   "text": "However, nowadays, the personalized tones that LLMs take can make “artificial hallucinations” [4] appear more convincing and harder to identify [48, 117], potentially leading to ethical concerns regarding deception and manipulation."
+  },
+  {
+   "id": "D56",
+   "page": 14,
+   "text": "Indeed, as shown in our study, when LLMs participate in group decision making, they may be prone to hallucinating and draw the group’s attention to information that is not provided in the task."
+  },
+  {
+   "id": "D57",
+   "page": 14,
+   "text": "This is particularly concerning as humans often embrace suggestions and comments provided by advanced AI models like LLMs more readily than those made by human experts, yet LLMs can hardly take any responsibility on behalf of humans [14, 99]."
+  },
+  {
+   "id": "D58",
+   "page": 14,
+   "text": "These challenges all highlight the urgent need for a clear ethical framework surrounding the use of LLMs in participating and influencing group collaboration."
+  },
+  {
+   "id": "D59",
+   "page": 14,
+   "text": "5.4 Limitations While our study sheds light on the integration of the devil’s advocate approach in AI-assisted group decision making in an online setting, we acknowledge that our findings may not directly apply to other modes of group collaboration, such as in-person group decision making."
+  },
+  {
+   "id": "D60",
+   "page": 14,
+   "text": "Real-world group decision making encompasses a spectrum of interaction modes, each with its unique dynamics and challenges."
+  },
+  {
+   "id": "D61",
+   "page": 14,
+   "text": "Furthermore, our study had specific characteristics, including the anonymity of participants, one-shot collaborations, and the absence of domain expertise among participants."
+  },
+  {
+   "id": "D62",
+   "page": 14,
+   "text": "Consequently, readers should exercise caution when generalizing our results to scenarios where group members are familiar with each other, engage in long-term interactions, and possess substantial domain expertise."
+  },
+  {
+   "id": "D63",
+   "page": 14,
+   "text": "The dynamics of such settings may differ significantly from those observed in our study."
+  },
+  {
+   "id": "D64",
+   "page": 14,
+   "text": "In addition, our research was conducted within one specific domain of recidivism risk assessment, and caution should be exercised when attempting to extrapolate our findings to decisionmaking processes in entirely different domains."
+  },
+  {
+   "id": "D65",
+   "page": 14,
+   "text": "Future research endeavors should aim to investigate the applicability and adaptability of devil’s advocate interventions across a broader spectrum of decision-making scenarios."
+  },
+  {
+   "id": "D66",
+   "page": 14,
+   "text": "In addition, our study did not collect data on why some participants may decide to drop out of the experiment, thus our results mainly reflect the impacts of LLM-powered devil’s advocate on those participants who completed all the tasks in our experiment."
+  },
+  {
+   "id": "D67",
+   "page": 14,
+   "text": "Understanding the reasons for participants to drop out could have provided insights into how the introduction of devil’s advocate in AI-assisted group decision making may affect participants’ willingness to engage in the decision making activities."
+  },
+  {
+   "id": "D68",
+   "page": 14,
+   "text": "Moreover, in our study, we intentionally employed a specific AI model known to exhibit poor performance on defendants with certain characteristics."
+  },
+  {
+   "id": "D69",
+   "page": 14,
+   "text": "While this decision was deliberate, allowing us to explore the impacts of LLM-powered devil’s advocate on groups on out-of-distribution task instances, it did limit the generalizability of our findings."
+  },
+  {
+   "id": "D70",
+   "page": 14,
+   "text": "The observed effectiveness of devil’s advocate interventions may not hold in situations where AI models exhibit different kinds of biases or operate at a different level of performance."
+  },
+  {
+   "id": "D71",
+   "page": 14,
+   "text": "To achieve a more comprehensive understanding of the efficacy of devil’s advocate approaches, future research endeavors should encompass a broader range of AI models and biases."
+  },
+  {
+   "id": "D72",
+   "page": 14,
+   "text": "6 CONCLUSION In this paper, we conduct an experiment to examine if including an LLM-powered devil’s advocate can improve group discussions and help people better utilize AI assistance in group decision-making scenarios."
+  },
+  {
+   "id": "D73",
+   "page": 14,
+   "text": "We find that when the LLM-powered devil’s advocate opposes the AI model and dynamically responds to the group’s conversation, it improves the group’s appropriate reliance on AI assistance and leads to an increased level of decision accuracy."
+  },
+  {
+   "id": "D74",
+   "page": 14,
+   "text": "When the devil’s advocate opposes the AI model’s recommendations without interactive engagement, it helps people slightly reduce their underreliance on the AI model."
+  },
+  {
+   "id": "D75",
+   "page": 14,
+   "text": "On the other hand, we do not observe significant impacts on the groups’ behavior and performance when the LLM-powered devil’s advocate disputes the majority viewpoints within the group."
+  },
+  {
+   "id": "D76",
+   "page": 14,
+   "text": "Moreover, interactive LLM-powered devil’s advocate are generally perceived as more collaborating and of higher quality."
+  },
+  {
+   "id": "D77",
+   "page": 14,
+   "text": "In conclusion, our study shows the promise of leveraging LLMs to facilitate group collaboration and enhance AI-assisted group decision making, and we hope our work encourages more future studies in this direction."
+  }
+ ],
+ "uncovered_units": [
+  "U3"
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "c1/D3",
+   "number": "one",
+   "unit_id": "U1",
+   "from": "D3",
+   "statement": "Our findings indicate that incorporating an LLM-powered devil’s advocate, especially one that questions the correctness of AI recommendations, can be helpful for promoting groups’ appropriate utilization of AI assistance."
+  },
+  {
+   "claim_id": "c1/D6",
+   "number": "5.1",
+   "unit_id": "U1",
+   "from": "D6",
+   "statement": "5.1 Unpacking the impacts of the interactive LLM-powered devil’s advocate challenging AI recommendations One of the key findings of this study is that in the AI-assisted group decision making scenarios, the inclusion of an interactive LLM-powered devil’s advocate that challenges the correctness of AI recommendations (as those used in the Dynamic-AI treatment) can help groups improve their appropriate reliance on AI and increase groups’ decision making accuracy."
+  },
+  {
+   "claim_id": "c1/D6#2",
+   "number": "one",
+   "unit_id": "U1",
+   "from": "D6",
+   "statement": "5.1 Unpacking the impacts of the interactive LLM-powered devil’s advocate challenging AI recommendations One of the key findings of this study is that in the AI-assisted group decision making scenarios, the inclusion of an interactive LLM-powered devil’s advocate that challenges the correctness of AI recommendations (as those used in the Dynamic-AI treatment) can help groups improve their appropriate reliance on AI and increase groups’ decision making accuracy."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "c1/D3",
+   "number": "one",
+   "estimate_ids": [
+    "E4_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The word 'one' in the claim acts as a pronoun ('especially one that questions...') rather than a reported quantitative estimate.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c1/D6",
+   "number": "5.1",
+   "estimate_ids": [
+    "E4_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number '5.1' refers to the section heading number and is not a quantitative finding derived from the estimates.",
+   "unit_id": "U1",
+   "claimed_value": 5.1,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c1/D6#2",
+   "number": "one",
+   "estimate_ids": [
+    "E4_1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The word 'One' is used grammatically to highlight a single item ('One of the key findings') and does not represent a quantitative estimate.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "c1"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "E4_1",
+    "E6_1",
+    "E16_1",
+    "E30_1",
+    "E37_1",
+    "E42_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit",
+   "aggregate": [
+    "O1: Group's standardized decision accuracy — calculated as the average z-score of the group's decision accuracy across formal tasks",
+    "O2: Group's standardized reliance on correct AI recommendations — average z-score of reliance across formal tasks where the AI recommendation was correct",
+    "O3: Group's standardized reliance on incorrect AI recommendations — average z-score of reliance across formal tasks where the AI recommendation was incorrect"
+   ]
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "c2"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "E51_1",
+    "E52_1",
+    "E78_1",
+    "E79_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "d1",
+    "d2"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: several claims, none numeric → no numbers → results lead",
+   "main": [
+    "E84_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  }
+ ]
+}

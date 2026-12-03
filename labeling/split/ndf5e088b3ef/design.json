@@ -1,0 +1,2791 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "We present results from two large-scale experiments (623 lay people; 153 primary care physicians, PCPs)",
+   "page": 1,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "online_rct",
+   "quote": "We adopted a between-subject factorial design with 4 x 2 conditions",
+   "page": 4,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "random_assignment",
+   "quote": "Each participant was randomly assigned to one condition and went through 12 clinical images.",
+   "page": 4,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "the Human-First condition naturally required participants to make two rounds of decisions (the first round without AI and the second round with AI)",
+   "page": 4,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "Each participant went through 12 clinical images and made two rounds of decisions per image",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "experimental_data"
+   ],
+   "quote": "We designed two complementary large-scale digital studies to evaluate human-AI collaborative diagnostic performance",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2024,
+   "quote": "Study 1 (March 20 - May 1, 2024). In Study 2 (June 10 - Sept 3, 2024)",
+   "page": 30,
+   "_check": "page"
+  },
+  "period_start_month": 3,
+  "period_end_year": {
+   "value": 2024,
+   "quote": "In Study 2 (June 10 - Sept 3, 2024)",
+   "page": 30,
+   "_check": "page"
+  },
+  "period_end_month": 9,
+  "sample_size": {
+   "value": 1096,
+   "quote": "Study 1 engaged 623 subjects... Study 2 involved 153 PCPs... we additionally recruited 320 medical students",
+   "page": 3,
+   "_check": "fragments"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "focus_topic": {
+   "value": "substitute_complement",
+   "quote": "investigate how different XAI methods and human-AI decision paradigms impact diagnostic performance across expertise levels.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [
+    "productivity",
+    "inequality"
+   ],
+   "quote": "investigated the overall effectiveness of XAI assistance in improving dermatological diagnostic accuracy, reducing the disparities across skin tones",
+   "page": 2,
+   "proposed": null,
+   "_check": "near_page"
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "understand how different XAI methods... affect skin disease diagnostic accuracy across both the general public and medical experts",
+   "page": 2,
+   "_check": "fragments"
+  },
+  "study_notes": "The paper comprises essentially three samples (general public, primary care physicians, and medical students) each doing respective skin diagnosis tasks across varying XAI and sequence paradigms.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Experimental details are clearly stated in the methodology section."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Binary classification of skin images",
+   "task_label": {
+    "value": "evaluating_classifying",
+    "quote": "binary classification task to distinguish melanoma vs. nevus",
+    "page": 3,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "29",
+    "quote": "binary classification task to distinguish melanoma vs. nevus",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "binary classification task to distinguish melanoma vs. nevus",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "review clinical images... digital studies",
+    "page": 3,
+    "_check": "not_found"
+   },
+   "knowledge_education": {
+    "value": "Participants without medical background were provided educational content on basic melanoma guidelines.",
+    "quote": "general public without medical backgrounds... provided with educational content and common recognition guidelines about melanoma (ABCDE rules)",
+    "page": 30,
+    "_check": "fragments"
+   },
+   "goal_path_specification": {
+    "value": "Participants examined clinical images to make a binary diagnostic classification between two conditions.",
+    "quote": "binary classification task to distinguish melanoma vs. nevus",
+    "page": 3,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "The participants reviewed 12 independent diagnostic image cases.",
+    "quote": "Each participant went through 12 clinical images and made two rounds of decisions per image",
+    "page": 3,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Participants received digital clinical images and comprehensive tutorial materials.",
+    "quote": "provided comprehensive tutorial materials for each participant group.",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_notes": null,
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "No AI assistance (baseline)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "make unassisted initial diagnoses and report their confidence before receiving AI input at Round 1.",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "general public without medical backgrounds",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "general public participants from Prolific",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "from Prolific (https://www.prolific.com/) and Facebook Groups",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Initial unassisted baseline diagnostic round prior to receiving any AI suggestion.",
+      "quote": "make unassisted initial diagnoses and report their confidence before receiving AI input at Round 1.",
+      "page": 30
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "unassisted initial diagnoses",
+      "page": 30,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described as a pre-AI baseline measure."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Any AI assistance",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "general public without medical backgrounds",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "general public participants from Prolific",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "from Prolific (https://www.prolific.com/) and Facebook Groups",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Participants receiving assistance from any of the evaluated AI methods across the experimental conditions.",
+      "quote": "randomly assigned to one of the eight experimental conditions varying in the four XAI types",
+      "page": 30
+     },
+     "arm_notes": "Aggregated condition.",
+     "ai_model": {
+      "value": "ViT-B/32",
+      "quote": "We trained a deep-learning model ViT-B/32 for the binary classification task in Study 1.",
+      "page": 5,
+      "_check": "near_page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "assigned to one of the eight experimental conditions",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Pooled AI condition explicit in setup."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "Basic AI explanation",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "general public without medical backgrounds",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "general public participants from Prolific",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "from Prolific (https://www.prolific.com/) and Facebook Groups",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Basic AI explanation providing straightforward predictions with model confidence.",
+      "quote": "Basic AI providing straightforward predictions with model confidence",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ViT-B/32",
+      "quote": "We trained a deep-learning model ViT-B/32 for the binary classification task in Study 1.",
+      "page": 5,
+      "_check": "near_page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "Basic AI providing straightforward predictions with model confidence",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Basic AI providing straightforward predictions with model confidence",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "assigned to one of the eight experimental conditions",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Directly supported by interface and design sections."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "GradCAM explanation",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "general public without medical backgrounds",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "general public participants from Prolific",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "from Prolific (https://www.prolific.com/) and Facebook Groups",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "AI predictions with GradCAM heatmaps.",
+      "quote": "GradCAM highlighting relevant image regions",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ViT-B/32",
+      "quote": "We trained a deep-learning model ViT-B/32 for the binary classification task in Study 1.",
+      "page": 5,
+      "_check": "near_page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "assigned to one of the eight experimental conditions",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T4",
+     "arm_label": "CBIR explanation",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "general public without medical backgrounds",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "general public participants from Prolific",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "from Prolific (https://www.prolific.com/) and Facebook Groups",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "AI predictions with Content-Based Image Retrieval examples showing reference cases.",
+      "quote": "CBIR showing similar reference cases",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ViT-B/32",
+      "quote": "We trained a deep-learning model ViT-B/32 for the binary classification task in Study 1.",
+      "page": 5,
+      "_check": "near_page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "assigned to one of the eight experimental conditions",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T5",
+     "arm_label": "LLM explanation",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "general public without medical backgrounds",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "general public participants from Prolific",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "from Prolific (https://www.prolific.com/) and Facebook Groups",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "AI predictions with multimodal LLM semantic explanations.",
+      "quote": "LLM providing natural language explanations",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-4V",
+      "quote": "We used multimodal GPT-4V (a vision-language model) and constructed the prompt to generate explanations",
+      "page": 29,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "assigned to one of the eight experimental conditions",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T6",
+     "arm_label": "Non-LLM explanations",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "general public without medical backgrounds",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "general public participants from Prolific",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "from Prolific (https://www.prolific.com/) and Facebook Groups",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Assistance from Basic, GradCAM, or CBIR AI methods.",
+      "quote": "non-LLM explanations impaired alignment",
+      "page": 10
+     },
+     "arm_notes": "Aggregated condition representing non-semantic explanations.",
+     "ai_model": {
+      "value": "ViT-B/32",
+      "quote": "We trained a deep-learning model ViT-B/32 for the binary classification task in Study 1.",
+      "page": 5,
+      "_check": "near_page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "assigned to one of the eight experimental conditions",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T7",
+     "arm_label": "Human-First paradigm",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "general public without medical backgrounds",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "general public participants from Prolific",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "from Prolific (https://www.prolific.com/) and Facebook Groups",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Participants make an initial diagnosis before seeing AI suggestions.",
+      "quote": "Human-First paradigm, participants made unassisted initial diagnoses and reported their confidence before receiving AI input",
+      "page": 30
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ViT-B/32",
+      "quote": "We trained a deep-learning model ViT-B/32 for the binary classification task in Study 1.",
+      "page": 5,
+      "_check": "near_page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "review the AI suggestions and explanations (depending on their experiment group) and reported Round 2 decision",
+      "page": 30,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "review the AI suggestions and explanations (depending on their experiment group) and reported Round 2 decision",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "assigned to one of the eight experimental conditions",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T8",
+     "arm_label": "AI-First paradigm",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "general public without medical backgrounds",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "general public without medical backgrounds",
+      "page": 30,
+      "_check": "elsewhere"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "general public participants from Prolific",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "from Prolific (https://www.prolific.com/) and Facebook Groups",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Participants view the AI suggestions simultaneously with the first viewing of the image.",
+      "quote": "AI-First paradigm, AI suggestions and explanations were presented alongside the initial image at Round 1.",
+      "page": 30
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ViT-B/32",
+      "quote": "We trained a deep-learning model ViT-B/32 for the binary classification task in Study 1.",
+      "page": 5,
+      "_check": "near_page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "AI suggestions and explanations were presented alongside the initial image",
+      "page": 30,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "AI suggestions and explanations were presented alongside the initial image",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "AI suggestions and explanations were presented alongside the initial image",
+      "page": 30,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "assigned to one of the eight experimental conditions",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Clearly delineated."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Complexity levels inferred closely from tasks described."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "open-ended differential diagnosis of skin diseases",
+   "task_label": {
+    "value": "analytical_problem_solving",
+    "quote": "open-ended differential diagnosis of skin diseases",
+    "page": 4,
+    "proposed": null,
+    "_check": "other_page"
+   },
+   "soc_major_group": {
+    "value": "29",
+    "quote": "primary care physicians",
+    "page": 2,
+    "_check": "other_page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "open-ended differential diagnosis with free-text entry. Participants were asked to enter their top three diagnoses... text entry was assisted by auto-completion based on string matching from a comprehensive list of 445 skin diseases.",
+    "page": 4,
+    "_check": "fragments"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "digital studies",
+    "page": 3,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Task required substantial domain knowledge and dermatological expertise.",
+    "quote": "This task was more challenging and required detailed dermatological knowledge.",
+    "page": 9,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Participants evaluated a clinical image and generated top-three diagnoses from 445 possibilities.",
+    "quote": "Participants were asked to enter their top three diagnoses",
+    "page": 4,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Participants completed multiple independent patient case images sequentially.",
+    "quote": "Each participant evaluated 12 cases",
+    "page": 4,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Participants were provided images and an auto-completing search tool referencing 445 skin diseases.",
+    "quote": "assisted by auto-completion based on string matching from a comprehensive list of 445 skin diseases.",
+    "page": 4,
+    "_check": "page"
+   },
+   "task_notes": null,
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "No AI assistance (baseline)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "make unassisted initial diagnoses and report their confidence before receiving AI input at Round 1.",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "primary care physicians, PCPs",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruit medical experts, including local networks at the Boston Medical Center and Stanford University, Centaur Lab",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Boston Medical Center and Stanford University, Centaur Lab (https://www.centaurlabs.com/), MedShr (https://en.medshr.net/), Pathway (https://www.pathway.md/), and XPC",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Initial baseline round of independent diagnosis before seeing any AI outputs.",
+      "quote": "make unassisted initial diagnoses and report their confidence before receiving AI input at Round 1.",
+      "page": 30
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "unassisted initial diagnoses",
+      "page": 30,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Any AI assistance",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "primary care physicians, PCPs",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruit medical experts, including local networks at the Boston Medical Center and Stanford University, Centaur Lab",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Boston Medical Center and Stanford University, Centaur Lab (https://www.centaurlabs.com/), MedShr (https://en.medshr.net/), Pathway (https://www.pathway.md/), and XPC",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Assistance received from any of the evaluated AI conditions.",
+      "quote": "randomly assigned to one of the eight experimental conditions varying in the four XAI types",
+      "page": 30
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "assigned to one of the eight experimental conditions",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "Basic AI explanation",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "primary care physicians, PCPs",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruit medical experts, including local networks at the Boston Medical Center and Stanford University, Centaur Lab",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Boston Medical Center and Stanford University, Centaur Lab (https://www.centaurlabs.com/), MedShr (https://en.medshr.net/), Pathway (https://www.pathway.md/), and XPC",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Basic AI model predictions and confidence scores.",
+      "quote": "Basic AI providing straightforward predictions with model confidence",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "Basic AI providing straightforward predictions with model confidence",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Basic AI providing straightforward predictions with model confidence",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "assigned to one of the eight experimental conditions",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "GradCAM explanation",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "primary care physicians, PCPs",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruit medical experts, including local networks at the Boston Medical Center and Stanford University, Centaur Lab",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Boston Medical Center and Stanford University, Centaur Lab (https://www.centaurlabs.com/), MedShr (https://en.medshr.net/), Pathway (https://www.pathway.md/), and XPC",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "AI predictions with GradCAM heatmaps to highlight visual features.",
+      "quote": "GradCAM highlighting relevant image regions",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "assigned to one of the eight experimental conditions",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T4",
+     "arm_label": "CBIR explanation",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "primary care physicians, PCPs",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruit medical experts, including local networks at the Boston Medical Center and Stanford University, Centaur Lab",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Boston Medical Center and Stanford University, Centaur Lab (https://www.centaurlabs.com/), MedShr (https://en.medshr.net/), Pathway (https://www.pathway.md/), and XPC",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "AI predictions displaying similar image cases.",
+      "quote": "CBIR showing similar reference cases",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "assigned to one of the eight experimental conditions",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T5",
+     "arm_label": "LLM explanation",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "primary care physicians, PCPs",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruit medical experts, including local networks at the Boston Medical Center and Stanford University, Centaur Lab",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Boston Medical Center and Stanford University, Centaur Lab (https://www.centaurlabs.com/), MedShr (https://en.medshr.net/), Pathway (https://www.pathway.md/), and XPC",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "AI predictions with text-based multimodal LLM rationale explanations.",
+      "quote": "LLM providing natural language explanations",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-4V",
+      "quote": "We used multimodal GPT-4V (a vision-language model) and constructed the prompt to generate explanations",
+      "page": 29,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "assigned to one of the eight experimental conditions",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T6",
+     "arm_label": "Non-LLM explanations",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "primary care physicians, PCPs",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruit medical experts, including local networks at the Boston Medical Center and Stanford University, Centaur Lab",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Boston Medical Center and Stanford University, Centaur Lab (https://www.centaurlabs.com/), MedShr (https://en.medshr.net/), Pathway (https://www.pathway.md/), and XPC",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Assistance from Basic, GradCAM, or CBIR.",
+      "quote": "non-LLM explanations impaired alignment",
+      "page": 10
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "assigned to one of the eight experimental conditions",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T7",
+     "arm_label": "Human-First paradigm",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "primary care physicians, PCPs",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruit medical experts, including local networks at the Boston Medical Center and Stanford University, Centaur Lab",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Boston Medical Center and Stanford University, Centaur Lab (https://www.centaurlabs.com/), MedShr (https://en.medshr.net/), Pathway (https://www.pathway.md/), and XPC",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "User commits to initial diagnosis before viewing AI recommendation.",
+      "quote": "Human-First paradigm, participants made unassisted initial diagnoses and reported their confidence before receiving AI input",
+      "page": 30
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "assigned to one of the eight experimental conditions",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T8",
+     "arm_label": "AI-First paradigm",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "primary care physicians, PCPs",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "primary care physicians, PCPs",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruit medical experts, including local networks at the Boston Medical Center and Stanford University, Centaur Lab",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Boston Medical Center and Stanford University, Centaur Lab (https://www.centaurlabs.com/), MedShr (https://en.medshr.net/), Pathway (https://www.pathway.md/), and XPC",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "AI recommendation presented alongside the case before any human decision.",
+      "quote": "AI-First paradigm, AI suggestions and explanations were presented alongside the initial image at Round 1.",
+      "page": 30
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "AI suggestions and explanations were presented alongside the initial image",
+      "page": 30,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "AI suggestions and explanations were presented alongside the initial image",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "AI suggestions and explanations were presented alongside the initial image",
+      "page": 30,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "assigned to one of the eight experimental conditions",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": ""
+    },
+    "complexity": {
+     "level": "high",
+     "notes": ""
+    }
+   }
+  },
+  {
+   "task_id": "T3",
+   "task_name": "open-ended differential diagnosis of skin diseases",
+   "task_label": {
+    "value": "analytical_problem_solving",
+    "quote": "open-ended differential diagnosis of skin diseases",
+    "page": 4,
+    "proposed": null,
+    "_check": "other_page"
+   },
+   "soc_major_group": {
+    "value": "29",
+    "quote": "medical students",
+    "page": 4,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "open-ended differential diagnosis with free-text entry. Participants were asked to enter their top three diagnoses... text entry was assisted by auto-completion based on string matching from a comprehensive list of 445 skin diseases.",
+    "page": 4,
+    "_check": "fragments"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "digital studies",
+    "page": 3,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Medical student background with limited specific dermatological experience.",
+    "quote": "28±9) with less expertise in dermatology",
+    "page": 4,
+    "model_quote": "medical students with less expertise in dermatology",
+    "_check": "snapped"
+   },
+   "goal_path_specification": {
+    "value": "Formulate up to three differential diagnoses from a comprehensive list upon evaluating an image.",
+    "quote": "Participants were asked to enter their top three diagnoses",
+    "page": 4,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Task involved iterating through a set of independent image evaluations.",
+    "quote": "Each participant evaluated 12 cases",
+    "page": 4,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Clinical images supported by an auto-complete diagnosing interface.",
+    "quote": "assisted by auto-completion based on string matching from a comprehensive list of 445 skin diseases.",
+    "page": 4,
+    "_check": "page"
+   },
+   "task_notes": null,
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "No AI assistance (baseline)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "make unassisted initial diagnoses and report their confidence before receiving AI input at Round 1.",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "medical students",
+      "quote": "medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "medical students",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruit medical experts, including local networks at the Boston Medical Center and Stanford University, Centaur Lab",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Boston Medical Center and Stanford University, Centaur Lab (https://www.centaurlabs.com/), MedShr (https://en.medshr.net/), Pathway (https://www.pathway.md/), and XPC",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Baseline without AI assistance before the intervention.",
+      "quote": "make unassisted initial diagnoses and report their confidence before receiving AI input at Round 1.",
+      "page": 30
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "unassisted initial diagnoses",
+      "page": 30,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Any AI assistance",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "medical students",
+      "quote": "medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "medical students",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruit medical experts, including local networks at the Boston Medical Center and Stanford University, Centaur Lab",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Boston Medical Center and Stanford University, Centaur Lab (https://www.centaurlabs.com/), MedShr (https://en.medshr.net/), Pathway (https://www.pathway.md/), and XPC",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Any format of the deployed AI assistance methods.",
+      "quote": "randomly assigned to one of the eight experimental conditions varying in the four XAI types",
+      "page": 30
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "assigned to one of the eight experimental conditions",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "Basic AI explanation",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "medical students",
+      "quote": "medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "medical students",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruit medical experts, including local networks at the Boston Medical Center and Stanford University, Centaur Lab",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Boston Medical Center and Stanford University, Centaur Lab (https://www.centaurlabs.com/), MedShr (https://en.medshr.net/), Pathway (https://www.pathway.md/), and XPC",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Standard AI predictions with confidence metrics.",
+      "quote": "Basic AI providing straightforward predictions with model confidence",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "Basic AI providing straightforward predictions with model confidence",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Basic AI providing straightforward predictions with model confidence",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "assigned to one of the eight experimental conditions",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "GradCAM explanation",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "medical students",
+      "quote": "medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "medical students",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruit medical experts, including local networks at the Boston Medical Center and Stanford University, Centaur Lab",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Boston Medical Center and Stanford University, Centaur Lab (https://www.centaurlabs.com/), MedShr (https://en.medshr.net/), Pathway (https://www.pathway.md/), and XPC",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "AI predictions alongside a generated attention heatmap.",
+      "quote": "GradCAM highlighting relevant image regions",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "assigned to one of the eight experimental conditions",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T4",
+     "arm_label": "CBIR explanation",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "medical students",
+      "quote": "medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "medical students",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruit medical experts, including local networks at the Boston Medical Center and Stanford University, Centaur Lab",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Boston Medical Center and Stanford University, Centaur Lab (https://www.centaurlabs.com/), MedShr (https://en.medshr.net/), Pathway (https://www.pathway.md/), and XPC",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "AI predictions showing visually and clinically similar cases.",
+      "quote": "CBIR showing similar reference cases",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "assigned to one of the eight experimental conditions",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T5",
+     "arm_label": "LLM explanation",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "medical students",
+      "quote": "medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "medical students",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruit medical experts, including local networks at the Boston Medical Center and Stanford University, Centaur Lab",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Boston Medical Center and Stanford University, Centaur Lab (https://www.centaurlabs.com/), MedShr (https://en.medshr.net/), Pathway (https://www.pathway.md/), and XPC",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "AI predictions with multimodal GPT-4V narrative explanations.",
+      "quote": "LLM providing natural language explanations",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-4V",
+      "quote": "We used multimodal GPT-4V (a vision-language model) and constructed the prompt to generate explanations",
+      "page": 29,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "assigned to one of the eight experimental conditions",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T6",
+     "arm_label": "Non-LLM explanations",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "medical students",
+      "quote": "medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "medical students",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruit medical experts, including local networks at the Boston Medical Center and Stanford University, Centaur Lab",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Boston Medical Center and Stanford University, Centaur Lab (https://www.centaurlabs.com/), MedShr (https://en.medshr.net/), Pathway (https://www.pathway.md/), and XPC",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "Any of the Basic, GradCAM, or CBIR conditions without narrative explanations.",
+      "quote": "non-LLM explanations impaired alignment",
+      "page": 10
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "assigned to one of the eight experimental conditions",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T7",
+     "arm_label": "Human-First paradigm",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "medical students",
+      "quote": "medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "medical students",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruit medical experts, including local networks at the Boston Medical Center and Stanford University, Centaur Lab",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Boston Medical Center and Stanford University, Centaur Lab (https://www.centaurlabs.com/), MedShr (https://en.medshr.net/), Pathway (https://www.pathway.md/), and XPC",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "AI recommendation presented after the first human decision.",
+      "quote": "Human-First paradigm, participants made unassisted initial diagnoses and reported their confidence before receiving AI input",
+      "page": 30
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "review the AI suggestions and explanations",
+      "page": 30,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "assigned to one of the eight experimental conditions",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    },
+    {
+     "arm_id": "T8",
+     "arm_label": "AI-First paradigm",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 30,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "medical students",
+      "quote": "medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "students",
+      "quote": "medical students",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "intermediate",
+      "quote": "medical students",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "recruit medical experts, including local networks at the Boston Medical Center and Stanford University, Centaur Lab",
+      "page": 30,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Boston Medical Center and Stanford University, Centaur Lab (https://www.centaurlabs.com/), MedShr (https://en.medshr.net/), Pathway (https://www.pathway.md/), and XPC",
+      "page": 30,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 30
+     },
+     "arm_description": {
+      "value": "AI recommendation presented alongside the case before any human decision.",
+      "quote": "AI-First paradigm, AI suggestions and explanations were presented alongside the initial image at Round 1.",
+      "page": 30
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "DenseNet-121",
+      "quote": "In Study 2, we trained a DenseNet-121",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "AI suggestions and explanations were presented alongside the initial image",
+      "page": 30,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "AI suggestions and explanations were presented alongside the initial image",
+      "page": 30,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "AI suggestions and explanations were presented alongside the initial image",
+      "page": 30,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "assigned to one of the eight experimental conditions",
+      "page": 30,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": ""
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": ""
+    },
+    "complexity": {
+     "level": "high",
+     "notes": ""
+    }
+   }
+  }
+ ]
+}

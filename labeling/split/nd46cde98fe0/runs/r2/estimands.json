@@ -1,0 +1,537 @@
+{
+ "tasks": [
+  {
+   "quote": "Analysts upload filings, research and spreads; the platform drafts one of 13 memo sections with inline citations; the analyst edits; a guidance-verification step checks the draft against credit-policy items.",
+   "page": 7,
+   "task_id": "T1",
+   "name": "Use Case B: credit-memo drafting",
+   "description": "Preparing the source-of-repayment section of a credit memo for a corporate borrower seeking a revolving credit facility.",
+   "sample": "practitioners",
+   "check": "page"
+  },
+  {
+   "quote": "Ten frequently used procedures were rewritten by two pipeline versions; owners estimated the effort to refine each output to publishable standard and the effort to transform it manually",
+   "page": 7,
+   "task_id": "T2",
+   "name": "Use Case C: procedure transformation",
+   "description": "Rewriting frequently used procedures to standardize them.",
+   "sample": "procedure owners",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Llama 4 has higher guidance recall (95% vs. 80%).",
+   "page": 7,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Llama 4",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "drafted credit-memo sections using Llama 4",
+   "sample": "practitioners",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Gemini 2.5 has higher fidelity (88% CP, 1.6% HR vs. 76%, 3.2%), capture and guidance precision",
+   "page": 7,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Gemini 2.5",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "drafted credit-memo sections using Gemini 2.5",
+   "sample": "practitioners",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Mean estimated manual effort was 27.4 h/document",
+   "page": 7,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Manual",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "manual transformation without AI",
+   "sample": "procedure owners",
+   "n": 10,
+   "n_quote": "Mean (n=10)",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "refinement after v1 was 10.6 h (−61%)",
+   "page": 7,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "pipeline v1",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "rewrite of procedures by pipeline v1",
+   "sample": "procedure owners",
+   "n": 10,
+   "n_quote": "Mean (n=10)",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "and after v2 2.9 h over the seven documents with v2 outputs",
+   "page": 7,
+   "arm_id": "T3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "pipeline v2",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "rewrite of procedures by pipeline v2",
+   "sample": "procedure owners",
+   "n": 7,
+   "n_quote": "Mean (v2 subset, n=7)",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Citation precision is the share of cited chunks actually used by the citing paragraph",
+   "page": 4,
+   "outcome_id": "O1",
+   "measure": "Citation precision (lenient)",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "human graded",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Key-element capture KEC = |K(g) ∩ K(y)|/|K(g)| is a recall measure against expert expectation",
+   "page": 4,
+   "outcome_id": "O2",
+   "measure": "Key-element capture",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "human graded",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Use Case B human-graded results. ↓ lower is better. Gate column applies Eq. 9 to point estimates for illustration; CIs to be added.",
+   "page": 7,
+   "outcome_id": "O3",
+   "measure": "Overall accuracy (composite)",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "human graded",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "irrelevance rate IR = 1 |y| P s 1[s /∈rel(x)] is a precision-like measure",
+   "page": 4,
+   "outcome_id": "O4",
+   "measure": "Irrelevance rate",
+   "unit": "%",
+   "direction": "down",
+   "how_measured": "human graded",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the hallucination rate is the share of assertive sentences unsupported by the permitted sources",
+   "page": 4,
+   "outcome_id": "O5",
+   "measure": "Hallucination rate",
+   "unit": "%",
+   "direction": "down",
+   "how_measured": "human graded",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Precision and recall of a guidance verification step against mandatory policy items",
+   "page": 4,
+   "outcome_id": "O6",
+   "measure": "Guidance precision",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "human graded",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Both models clear every outer threshold. Gemini 2.5 has higher fidelity (88% CP, 1.6% HR vs. 76%, 3.2%), capture and guidance precision; Llama 4 has higher guidance recall (95% vs. 80%).",
+   "page": 7,
+   "outcome_id": "O7",
+   "measure": "Guidance recall",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "human graded",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The normalised view (Figure 6) makes a second point: with equal weights and νmax = 3, EI is 2.45 for Gemini and 2.59 for Llama",
+   "page": 7,
+   "outcome_id": "O8",
+   "measure": "Efficacy Index (equal weights)",
+   "unit": "index",
+   "direction": "up",
+   "how_measured": "computed from threshold-normalised scores",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "with fidelity-weighted weights (0.30 HR, 0.25 CP, 0.15 each remaining) the order reverses to 2.62 vs. 2.37.",
+   "page": 7,
+   "outcome_id": "O9",
+   "measure": "Efficacy Index (fidelity-weighted weights)",
+   "unit": "index",
+   "direction": "up",
+   "how_measured": "computed from threshold-normalised scores",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "owners estimated the effort to refine each output to publishable standard and the effort to transform it manually",
+   "page": 7,
+   "outcome_id": "O10",
+   "measure": "Estimated effort per procedure",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "estimated by owners",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Bar chart comparing Gemini 2.5 and Llama 4 human-graded results.",
+   "page": 7,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 5",
+    "Figure 6"
+   ],
+   "statement": "In Use Case B: credit-memo drafting, Gemini 2.5 versus Llama 4 on Citation precision (lenient).",
+   "check": "not_found"
+  },
+  {
+   "quote": "Table 4. Use Case B human-graded results. ↓ lower is better.",
+   "page": 7,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 5",
+    "Figure 6"
+   ],
+   "statement": "In Use Case B: credit-memo drafting, Gemini 2.5 versus Llama 4 on Key-element capture.",
+   "check": "page"
+  },
+  {
+   "quote": "Gate column applies Eq. 9 to point estimates for illustration; CIs to be added.",
+   "page": 7,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 5"
+   ],
+   "statement": "In Use Case B: credit-memo drafting, Gemini 2.5 versus Llama 4 on Overall accuracy (composite).",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 6. Threshold-normalised scores νj (Use Case B). — Radar chart of threshold-normalised scores.",
+   "page": 8,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 5",
+    "Figure 6"
+   ],
+   "statement": "In Use Case B: credit-memo drafting, Gemini 2.5 versus Llama 4 on Irrelevance rate.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Gemini 2.5 has higher fidelity (88% CP, 1.6% HR vs. 76%, 3.2%)",
+   "page": 7,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 5",
+    "Figure 6"
+   ],
+   "statement": "In Use Case B: credit-memo drafting, Gemini 2.5 versus Llama 4 on Hallucination rate.",
+   "check": "page"
+  },
+  {
+   "quote": "Gemini 2.5 has higher fidelity (88% CP, 1.6% HR vs. 76%, 3.2%), capture and guidance precision",
+   "page": 7,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 5",
+    "Figure 6"
+   ],
+   "statement": "In Use Case B: credit-memo drafting, Gemini 2.5 versus Llama 4 on Guidance precision.",
+   "check": "page"
+  },
+  {
+   "quote": "Llama 4 has higher guidance recall (95% vs. 80%).",
+   "page": 7,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 5",
+    "Figure 6"
+   ],
+   "statement": "In Use Case B: credit-memo drafting, Gemini 2.5 versus Llama 4 on Guidance recall.",
+   "check": "page"
+  },
+  {
+   "quote": "with equal weights and νmax = 3, EI is 2.45 for Gemini and 2.59 for Llama",
+   "page": 7,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Use Case B: credit-memo drafting, Gemini 2.5 versus Llama 4 on Efficacy Index (equal weights).",
+   "check": "page"
+  },
+  {
+   "quote": "with fidelity-weighted weights (0.30 HR, 0.25 CP, 0.15 each remaining) the order reverses to 2.62 vs. 2.37.",
+   "page": 7,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Use Case B: credit-memo drafting, Gemini 2.5 versus Llama 4 on Efficacy Index (fidelity-weighted weights).",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 7. Use Case C estimated effort by document and pipeline version. — Estimated effort reduction by document across pipeline versions.",
+   "page": 8,
+   "estimand_id": "E10",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7",
+    "Figure 7"
+   ],
+   "statement": "In Use Case C: procedure transformation, pipeline v1 versus Manual on Estimated effort per procedure.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Table 7. Estimated effort per procedure (hours). n/a: no v2 output assessed.",
+   "page": 12,
+   "estimand_id": "E11",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "v2 subset",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Use Case C: procedure transformation, pipeline v1 versus Manual on Estimated effort per procedure, for v2 subset.",
+   "check": "page"
+  },
+  {
+   "quote": "−89% against the ten-document manual mean; −88% like-for-like, since the v2 subset’s manual mean is 25.0 h",
+   "page": 7,
+   "estimand_id": "E12",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "v2 subset",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7",
+    "Figure 7"
+   ],
+   "statement": "In Use Case C: procedure transformation, pipeline v2 versus Manual on Estimated effort per procedure, for v2 subset.",
+   "check": "page"
+  },
+  {
+   "quote": "The v1→v2 improvement is consistent within documents, the more credible signal.",
+   "page": 7,
+   "estimand_id": "E13",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O10",
+   "subgroup": "v2 subset",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7",
+    "Figure 7"
+   ],
+   "statement": "In Use Case C: procedure transformation, pipeline v2 versus pipeline v1 on Estimated effort per procedure, for v2 subset.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "Mean (v2 subset, n=7)",
+   "page": 12,
+   "label": "v2 subset",
+   "task_ids": [
+    "Task_2"
+   ],
+   "definition": "the seven documents with v2 outputs",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

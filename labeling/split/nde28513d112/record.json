@@ -1,0 +1,4628 @@
+{
+ "record_id": "nde28513d112",
+ "title": "Building a better lawyer: Experimental evidence that artificial intelligence can increase legal work efficiency",
+ "status": "done",
+ "mode": "split",
+ "model": "gemini-3.1-pro-preview",
+ "prompt_hash": "db533ee319",
+ "run": null,
+ "schema_hash": "2a02427da9",
+ "extracted_at": "2026-12-03 06:29",
+ "rescored": false,
+ "abstract_withheld": true,
+ "n_tasks": 4,
+ "n_arms": 4,
+ "n_results": 31,
+ "quotes_total": 145,
+ "quotes_failed": 0,
+ "issues_fail": 37,
+ "issues_warn": 19,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 10,
+  "referenced": 5,
+  "ratio": 0.5
+ },
+ "unmatched_reasons": {
+  "figure_no_numbers": 35,
+  "text_without_number": 2,
+  "not_estimated": 5
+ },
+ "usage": {
+  "input_tokens": 159744,
+  "output_tokens": 49511,
+  "thinking_tokens": 48213
+ },
+ "record": {
+  "study": {
+   "scale": {
+    "value": "micro",
+    "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students ( N = 206).",
+    "page": 2,
+    "_check": "page"
+   },
+   "research_design": {
+    "value": "online_rct",
+    "quote": "We conducted the experiment online across a variety of law schools",
+    "page": 11,
+    "proposed": null,
+    "_check": "page"
+   },
+   "identification_strategy": {
+    "value": "random_assignment",
+    "quote": "participants were assigned on a between-subjects randomized basis to any of four treatments resulting from a 2 × 2 factorial design",
+    "page": 14,
+    "proposed": null,
+    "_check": "near_page"
+   },
+   "experimental_design": {
+    "value": "across_person",
+    "quote": "We used a between-subject-design so that each participant only saw one.",
+    "page": 19,
+    "_check": "page"
+   },
+   "unit_of_analysis": {
+    "value": "individual",
+    "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students ( N = 206).",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "data_source": {
+    "value": [
+     "experimental_data"
+    ],
+    "quote": "Data was collected via snowball sampling from January to April 21 of 2022, with a total of 206 participants recruited from nine US law schools",
+    "page": 17,
+    "proposed": null,
+    "_check": "page"
+   },
+   "period_start_year": {
+    "value": 2022,
+    "quote": "Data was collected via snowball sampling from January to April 21 of 2022",
+    "page": 17,
+    "_check": "page"
+   },
+   "period_start_month": 1,
+   "period_end_year": {
+    "value": 2022,
+    "quote": "Data was collected via snowball sampling from January to April 21 of 2022",
+    "page": 17,
+    "_check": "page"
+   },
+   "period_end_month": 4,
+   "sample_size": {
+    "value": 206,
+    "quote": "with a total of 206 participants recruited from nine US law schools",
+    "page": 17,
+    "_check": "page"
+   },
+   "preregistered": {
+    "value": "yes",
+    "quote": "In this pre-registered study conducted in an academic-industry collaboration, we measure the effects of legal AI assistance",
+    "page": 11,
+    "_check": "near_page"
+   },
+   "preregistration_id": {
+    "value": "https://osf.io/4nf9q",
+    "quote": "The pre-registration document is available on Open Science at https://osf.io/4nf9q.",
+    "page": 11,
+    "_check": "page"
+   },
+   "also_reported_in": {
+    "value": null,
+    "quote": "",
+    "page": 11
+   },
+   "incentivized": {
+    "value": "no",
+    "quote": "Compensation for participating was $20 for all participants regardless of how quickly or correctly they completed the experiment.",
+    "page": 18,
+    "_check": "page"
+   },
+   "focus_topic": {
+    "value": "productivity",
+    "quote": "we found no change in work quality resulting from the AI interventions. However, we also discovered that AI highlighting makes task completion about 30% faster",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "focus_topic_secondary": {
+    "value": [],
+    "quote": "",
+    "page": 2,
+    "proposed": null
+   },
+   "focus_dimension": {
+    "value": [
+     "supply"
+    ],
+    "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students ( N = 206).",
+    "page": 2,
+    "_check": "page"
+   },
+   "study_notes": "Participants sequentially read three legal complaint documents and answered related questions. The same experimental condition (AI assistance) was applied to a participant for all three texts.",
+   "confidence": {
+    "design": {
+     "level": "high",
+     "notes": "The research design, random assignment, and sample size are clearly stated in the paper."
+    }
+   },
+   "_runs": {
+    "found": 3,
+    "of": 3,
+    "alt": {}
+   }
+  },
+  "tasks": [
+   {
+    "task_id": "T1",
+    "task_name": "Reading Document 1 (Employment Discrimination)",
+    "task_label": {
+     "value": "finding_information",
+     "quote": "reading a complaint, identifying some objective textual details or assertions in that document, and drawing subjective conclusions as to the quality of that complaint document.",
+     "page": 10,
+     "proposed": null,
+     "_check": "page",
+     "source": "task card"
+    },
+    "soc_major_group": {
+     "value": "23",
+     "quote": "reading a complaint, identifying some objective textual details or assertions in that document, and drawing subjective conclusions as to the quality of that complaint document.",
+     "page": 10,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "closed",
+     "quote": "we developed textual questions with clear correct or incorrect answers to gauge participants’ effectiveness at recalling or retrieving information.",
+     "page": 16,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "We conducted the experiment online across a variety of law schools... with students recruited via a snowball sampling methodology and able to participate in the experiment on their own computers",
+     "page": 11,
+     "_check": "fragments"
+    },
+    "knowledge_education": {
+     "value": "Participants were law students, required to read and comprehend a legal complaint document utilizing standard legal terminology.",
+     "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students",
+     "page": 2,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "Participants had to answer specific multiple-choice factual questions and provide a brief assessment of the merits of the case based directly on the provided legal document.",
+     "quote": "identifying some objective textual details or assertions in that document, and drawing subjective conclusions as to the quality of that complaint document.",
+     "page": 11,
+     "_check": "other_page"
+    },
+    "interdependence": {
+     "value": "The task consists of reading a single document and answering a series of independent multiple-choice and short text questions about it.",
+     "quote": "reading a complaint, identifying some objective textual details or assertions in that document, and drawing subjective conclusions",
+     "page": 10,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "Participants were provided with the text of the legal complaint directly within the experimental web interface.",
+     "quote": "The interface, shown in Figure 1, displayed the text of the legal complaint. In a column to the right of the complaint text, the questions about the text were presented.",
+     "page": 12,
+     "_check": "page"
+    },
+    "task_notes": "First of three consecutive documents read and assessed by the participants.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Task nature and characteristics are highly specified in the manuscript."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "The knowledge, goal specification, interdependence, and resources are clear from the task description."
+     }
+    },
+    "outcomes": [],
+    "arms": [],
+    "results": [],
+    "_runs": {
+     "found": 3,
+     "of": 3,
+     "alt": {}
+    },
+    "task_label_d": "finding_information",
+    "entry_type": {
+     "value": "single_task",
+     "source": "task card",
+     "settled_by": "two runs"
+    },
+    "task_label_components": [],
+    "task_label_runs": {
+     "found": 2,
+     "of": 2,
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 0.82
+    }
+   },
+   {
+    "task_id": "T2",
+    "task_name": "Reading Document 2 (Fraud in LLC)",
+    "task_label": {
+     "value": "finding_information",
+     "quote": "reading a complaint, identifying some objective textual details or assertions in that document, and drawing subjective conclusions as to the quality of that complaint document.",
+     "page": 10,
+     "proposed": null,
+     "_check": "page",
+     "source": "task card"
+    },
+    "soc_major_group": {
+     "value": "23",
+     "quote": "reading a complaint, identifying some objective textual details or assertions in that document, and drawing subjective conclusions as to the quality of that complaint document.",
+     "page": 10,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "closed",
+     "quote": "we developed textual questions with clear correct or incorrect answers to gauge participants’ effectiveness at recalling or retrieving information.",
+     "page": 16,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "We conducted the experiment online across a variety of law schools... with students recruited via a snowball sampling methodology and able to participate in the experiment on their own computers",
+     "page": 11,
+     "_check": "fragments"
+    },
+    "knowledge_education": {
+     "value": "Participants were law students, required to read and comprehend a legal complaint document utilizing standard legal terminology.",
+     "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students",
+     "page": 2,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "Participants had to answer specific multiple-choice factual questions and provide a brief assessment of the merits of the case based directly on the provided legal document.",
+     "quote": "identifying some objective textual details or assertions in that document, and drawing subjective conclusions as to the quality of that complaint document.",
+     "page": 11,
+     "_check": "other_page"
+    },
+    "interdependence": {
+     "value": "The task consists of reading a single document and answering a series of independent multiple-choice and short text questions about it.",
+     "quote": "reading a complaint, identifying some objective textual details or assertions in that document, and drawing subjective conclusions",
+     "page": 10,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "Participants were provided with the text of the legal complaint directly within the experimental web interface.",
+     "quote": "The interface, shown in Figure 1, displayed the text of the legal complaint. In a column to the right of the complaint text, the questions about the text were presented.",
+     "page": 12,
+     "_check": "page"
+    },
+    "task_notes": "Second of three consecutive documents read and assessed by the participants.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Task nature and characteristics are highly specified in the manuscript."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "The knowledge, goal specification, interdependence, and resources are clear from the task description."
+     }
+    },
+    "outcomes": [],
+    "arms": [],
+    "results": [],
+    "_runs": {
+     "found": 3,
+     "of": 3,
+     "alt": {}
+    },
+    "task_label_d": "finding_information",
+    "entry_type": {
+     "value": "single_task",
+     "source": "task card",
+     "settled_by": "two runs"
+    },
+    "task_label_components": [],
+    "task_label_runs": {
+     "found": 2,
+     "of": 2,
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 0.8
+    }
+   },
+   {
+    "task_id": "T3",
+    "task_name": "Reading Document 3 (FCRA)",
+    "task_label": {
+     "value": "finding_information",
+     "quote": "reading a complaint, identifying some objective textual details or assertions in that document, and drawing subjective conclusions as to the quality of that complaint document.",
+     "page": 10,
+     "proposed": null,
+     "_check": "page",
+     "source": "task card"
+    },
+    "soc_major_group": {
+     "value": "23",
+     "quote": "reading a complaint, identifying some objective textual details or assertions in that document, and drawing subjective conclusions as to the quality of that complaint document.",
+     "page": 10,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "closed",
+     "quote": "we developed textual questions with clear correct or incorrect answers to gauge participants’ effectiveness at recalling or retrieving information.",
+     "page": 16,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "We conducted the experiment online across a variety of law schools... with students recruited via a snowball sampling methodology and able to participate in the experiment on their own computers",
+     "page": 11,
+     "_check": "fragments"
+    },
+    "knowledge_education": {
+     "value": "Participants were law students, required to read and comprehend a legal complaint document utilizing standard legal terminology.",
+     "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students",
+     "page": 2,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "Participants had to answer specific multiple-choice factual questions and provide a brief assessment of the merits of the case based directly on the provided legal document.",
+     "quote": "identifying some objective textual details or assertions in that document, and drawing subjective conclusions as to the quality of that complaint document.",
+     "page": 11,
+     "_check": "other_page"
+    },
+    "interdependence": {
+     "value": "The task consists of reading a single document and answering a series of independent multiple-choice and short text questions about it.",
+     "quote": "reading a complaint, identifying some objective textual details or assertions in that document, and drawing subjective conclusions",
+     "page": 10,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "Participants were provided with the text of the legal complaint directly within the experimental web interface.",
+     "quote": "The interface, shown in Figure 1, displayed the text of the legal complaint. In a column to the right of the complaint text, the questions about the text were presented.",
+     "page": 12,
+     "_check": "page"
+    },
+    "task_notes": "Third of three consecutive documents read and assessed by the participants.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Task nature and characteristics are highly specified in the manuscript."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "The knowledge, goal specification, interdependence, and resources are clear from the task description."
+     }
+    },
+    "outcomes": [],
+    "arms": [],
+    "results": [],
+    "_runs": {
+     "found": 3,
+     "of": 3,
+     "alt": {}
+    },
+    "task_label_d": "finding_information",
+    "entry_type": {
+     "value": "single_task",
+     "source": "task card",
+     "settled_by": "two runs"
+    },
+    "task_label_components": [],
+    "task_label_runs": {
+     "found": 2,
+     "of": 2,
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 0.8
+    }
+   },
+   {
+    "task_id": "T4",
+    "task_name": "Reading Three Legal Complaints",
+    "task_label": {
+     "value": null,
+     "quote": "",
+     "page": 10,
+     "proposed": null,
+     "source": "task card"
+    },
+    "soc_major_group": {
+     "value": "23",
+     "quote": "reading a complaint, identifying some objective textual details or assertions in that document, and drawing subjective conclusions as to the quality of that complaint document.",
+     "page": 10,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "closed",
+     "quote": "we developed textual questions with clear correct or incorrect answers to gauge participants’ effectiveness at recalling or retrieving information.",
+     "page": 16,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "We conducted the experiment online across a variety of law schools... with students recruited via a snowball sampling methodology and able to participate in the experiment on their own computers",
+     "page": 11,
+     "_check": "fragments"
+    },
+    "knowledge_education": {
+     "value": "Participants were law students, required to read and comprehend a legal complaint document utilizing standard legal terminology.",
+     "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students",
+     "page": 2,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "Participants had to answer specific multiple-choice factual questions and provide a brief assessment of the merits of the case based directly on the provided legal document.",
+     "quote": "identifying some objective textual details or assertions in that document, and drawing subjective conclusions as to the quality of that complaint document.",
+     "page": 11,
+     "_check": "other_page"
+    },
+    "interdependence": {
+     "value": "The task consists of reading a single document and answering a series of independent multiple-choice and short text questions about it.",
+     "quote": "reading a complaint, identifying some objective textual details or assertions in that document, and drawing subjective conclusions",
+     "page": 10,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "Participants were provided with the text of the legal complaint directly within the experimental web interface.",
+     "quote": "The interface, shown in Figure 1, displayed the text of the legal complaint. In a column to the right of the complaint text, the questions about the text were presented.",
+     "page": 12,
+     "_check": "page"
+    },
+    "task_notes": "A pooled task entry capturing the overall performance and time taken to read and assess all three legal complaint documents sequentially.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Task nature and characteristics are highly specified in the manuscript."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "The knowledge, goal specification, interdependence, and resources are clear from the task description."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "time",
+      "outcome_name": "Task completion time",
+      "how_measured": "recorded timestamps of when participants began and ended each task",
+      "outcome_unit": "seconds",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "duration",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "accuracy",
+      "outcome_name": "Accuracy on textual questions",
+      "how_measured": "performance on multiple-choice questions with objective correct answers",
+      "outcome_unit": "percent",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "pass_rate",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "quality_rating",
+      "outcome_name": "Numerical quality rating",
+      "how_measured": "a subjective Likert scale assessing if the plaintiff should prevail on the merits",
+      "outcome_unit": "1-5 scale",
+      "outcome_direction": "neutral",
+      "outcome_type": "subjective",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "char_count",
+      "outcome_name": "Character count",
+      "how_measured": "counting the number of characters in the participant's freeform text explanation",
+      "outcome_unit": "count",
+      "outcome_direction": "neutral",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "complexity",
+      "outcome_name": "Complexity score",
+      "how_measured": "automatic calculation of the Flesch-Kincaid grade level of the written response",
+      "outcome_unit": "grade level",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "rating",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "extractiveness",
+      "outcome_name": "Extractiveness score",
+      "how_measured": "calculation of the ROUGE-1 score comparing the freeform response to the original document",
+      "outcome_unit": "score",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "other",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "scroll",
+      "outcome_name": "Scrolling until end of document",
+      "how_measured": "binary tracking of whether the participant's scrolling reached the end of the text",
+      "outcome_unit": "binary",
+      "outcome_direction": "up",
+      "outcome_type": "behaviour",
+      "outcome_finding": "other",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "subjective_perf",
+      "outcome_name": "Self-reported performance",
+      "how_measured": "self-reported rating in the exit survey",
+      "outcome_unit": "1-5 scale",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "arm_label": "No AI",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_concurrent",
+       "quote": "four experimental treatments: No AI, Full AI, Summary Only, and Highlighting Only.",
+       "page": 14,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "law students",
+       "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students ( N = 206).",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "students",
+       "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students ( N = 206).",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "intermediate",
+       "quote": "Ninety-three percent of participants were pursuing a J.D. degree, with the rest pursuing a master’s degree.",
+       "page": 20,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "Data was collected via snowball sampling from January to April 21 of 2022, with a total of 206 participants recruited from nine US law schools",
+       "page": 17,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "United States"
+       ],
+       "quote": "Data was collected via snowball sampling from January to April 21 of 2022, with a total of 206 participants recruited from nine US law schools",
+       "page": 17,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 206,
+       "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students (N = 206).",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "No AI assistance provided during the task",
+       "quote": "four experimental treatments: No AI, Full AI, Summary Only, and Highlighting Only.",
+       "page": 14,
+       "_check": "page"
+      },
+      "arm_notes": "The control group did not receive any form of AI highlighting or summary assistance while reading the legal document.",
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 14
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "four experimental treatments: No AI, Full AI, Summary Only, and Highlighting Only.",
+       "page": 14,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 14
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 14
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 14
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Arm assignment and lack of AI assistance are clearly stated."
+       }
+      },
+      "_runs": {
+       "found": 3,
+       "of": 3,
+       "alt": {}
+      }
+     },
+     {
+      "arm_id": "T1",
+      "arm_label": "Highlighting Only",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "AI-generated text highlighting within a legal complaint document",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "law students",
+       "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students ( N = 206).",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "students",
+       "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students ( N = 206).",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "intermediate",
+       "quote": "Ninety-three percent of participants were pursuing a J.D. degree, with the rest pursuing a master’s degree.",
+       "page": 20,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "Data was collected via snowball sampling from January to April 21 of 2022, with a total of 206 participants recruited from nine US law schools",
+       "page": 17,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "United States"
+       ],
+       "quote": "Data was collected via snowball sampling from January to April 21 of 2022, with a total of 206 participants recruited from nine US law schools",
+       "page": 17,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "AI-generated text highlighting within a legal complaint document",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "AI-generated text highlighting based on word importance",
+       "quote": "AI-generated text highlighting within a legal complaint document",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_notes": "Received highlighting on the complaint document generated by an AI model, but no summary.",
+      "ai_model": {
+       "value": "Thomson Reuters Labs proprietary tool",
+       "quote": "an industry tool designed to produce one-sentence summaries of legal complaints",
+       "page": 7,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_prepares_inputs",
+       "quote": "The summary was displayed in the upper right-hand corner... The highlighting was displayed directly on the text",
+       "page": 12,
+       "proposed": null,
+       "_check": "fragments"
+      },
+      "ai_use_required": {
+       "value": "required",
+       "quote": "participants always had access to whichever forms of AI assistance they had been experimentally assigned.",
+       "page": 14,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "an industry tool designed to produce one-sentence summaries of legal complaints",
+       "page": 7,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "participants were assigned on a between-subjects randomized basis to any of four treatments",
+       "page": 14,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Treatment specifics and AI features are explicitly detailed in the text."
+       }
+      },
+      "_runs": {
+       "found": 3,
+       "of": 3,
+       "alt": {
+        "ai_model": [
+         [
+          "None",
+          1
+         ],
+         [
+          "proprietary legal editorial tool",
+          1
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "arm_id": "T2",
+      "arm_label": "Summary Only",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "an AI-generated one-sentence summary of the document.",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "law students",
+       "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students ( N = 206).",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "students",
+       "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students ( N = 206).",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "intermediate",
+       "quote": "Ninety-three percent of participants were pursuing a J.D. degree, with the rest pursuing a master’s degree.",
+       "page": 20,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "Data was collected via snowball sampling from January to April 21 of 2022, with a total of 206 participants recruited from nine US law schools",
+       "page": 17,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "United States"
+       ],
+       "quote": "Data was collected via snowball sampling from January to April 21 of 2022, with a total of 206 participants recruited from nine US law schools",
+       "page": 17,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "an AI-generated one-sentence summary of the document.",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "An AI-generated one-sentence summary of the complaint",
+       "quote": "an AI-generated one-sentence summary of the document.",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_notes": "Received an AI-generated one-sentence summary alongside the text, but no highlighting.",
+      "ai_model": {
+       "value": "Thomson Reuters Labs proprietary tool",
+       "quote": "an industry tool designed to produce one-sentence summaries of legal complaints",
+       "page": 7,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_prepares_inputs",
+       "quote": "The summary was displayed in the upper right-hand corner... The highlighting was displayed directly on the text",
+       "page": 12,
+       "proposed": null,
+       "_check": "fragments"
+      },
+      "ai_use_required": {
+       "value": "required",
+       "quote": "participants always had access to whichever forms of AI assistance they had been experimentally assigned.",
+       "page": 14,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "an industry tool designed to produce one-sentence summaries of legal complaints",
+       "page": 7,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "participants were assigned on a between-subjects randomized basis to any of four treatments",
+       "page": 14,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Treatment specifics and AI features are explicitly detailed in the text."
+       }
+      },
+      "_runs": {
+       "found": 3,
+       "of": 3,
+       "alt": {
+        "ai_model": [
+         [
+          "None",
+          1
+         ],
+         [
+          "proprietary legal editorial tool",
+          1
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "arm_id": "T3",
+      "arm_label": "Full AI",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "includes both AI-generated highlighting (shading of text in left window) and AI-generated summary",
+       "page": 13,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "law students",
+       "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students ( N = 206).",
+       "page": 2,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "students",
+       "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students ( N = 206).",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "intermediate",
+       "quote": "Ninety-three percent of participants were pursuing a J.D. degree, with the rest pursuing a master’s degree.",
+       "page": 20,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "Data was collected via snowball sampling from January to April 21 of 2022, with a total of 206 participants recruited from nine US law schools",
+       "page": 17,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "United States"
+       ],
+       "quote": "Data was collected via snowball sampling from January to April 21 of 2022, with a total of 206 participants recruited from nine US law schools",
+       "page": 17,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "includes both AI-generated highlighting (shading of text in left window) and AI-generated summary",
+       "page": 13,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Both the AI-generated highlighting and the AI-generated one-sentence summary",
+       "quote": "includes both AI-generated highlighting (shading of text in left window) and AI-generated summary",
+       "page": 13,
+       "_check": "page"
+      },
+      "arm_notes": "Received both the AI highlighting and the one-sentence summary simultaneously.",
+      "ai_model": {
+       "value": "Thomson Reuters Labs proprietary tool",
+       "quote": "an industry tool designed to produce one-sentence summaries of legal complaints",
+       "page": 7,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_prepares_inputs",
+       "quote": "The summary was displayed in the upper right-hand corner... The highlighting was displayed directly on the text",
+       "page": 12,
+       "proposed": null,
+       "_check": "fragments"
+      },
+      "ai_use_required": {
+       "value": "required",
+       "quote": "participants always had access to whichever forms of AI assistance they had been experimentally assigned.",
+       "page": 14,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "an industry tool designed to produce one-sentence summaries of legal complaints",
+       "page": 7,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "participants were assigned on a between-subjects randomized basis to any of four treatments",
+       "page": 14,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Treatment specifics and AI features are explicitly detailed in the text."
+       }
+      },
+      "_runs": {
+       "found": 3,
+       "of": 3,
+       "alt": {
+        "ai_model": [
+         [
+          "None",
+          1
+         ],
+         [
+          "proprietary legal editorial tool",
+          1
+         ]
+        ]
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Task completion time",
+      "measure_unit": "seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Highlighting, row No ML",
+      "outcome": "time",
+      "estimate": "est_1_table2",
+      "estimand_id": "est_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 1338,
+      "sd": 948,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from Table 2, row No ML, column Mean (SD)",
+      "stats_quote": "No ML | 1338 (948) | <0.01 * (<0.01*) | 1 (0.8) | 0.4 (0.2) |",
+      "stats_page": 21,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_1_table2",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "No ML | 1338 (948) | <0.01 * (<0.01*) | 1 (0.8) | 0.4 (0.2) |",
+        21
+       ]
+      ]
+     },
+     {
+      "measure": "Task completion time",
+      "measure_unit": "seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Highlighting, row No ML",
+      "outcome": "time",
+      "estimate": "est_1_table2",
+      "estimand_id": "est_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 933,
+      "sd": 468,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.01 *",
+      "is_main": true,
+      "_cell_as_printed": "<0.01 * (<0.01*)",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Wilcoxon rank sum test — the results section presents this as the main table for pairwise comparisons",
+      "stats_quote": "No ML | 1338 (948) | <0.01 * (<0.01*) | 1 (0.8) | 0.4 (0.2) |",
+      "stats_page": 21,
+      "effect_quote": "No ML | 1338 (948) | <0.01 * (<0.01*) | 1 (0.8) | 0.4 (0.2) |",
+      "effect_page": 21,
+      "estimate_id": "est_1_table2",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "No ML | 1338 (948) | <0.01 * (<0.01*) | 1 (0.8) | 0.4 (0.2) |",
+        21
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Task completion time",
+      "measure_unit": "seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": true,
+      "source": "text",
+      "outcome": "time",
+      "estimate": "est_1_text",
+      "estimand_id": "est_1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "supporting; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 941,
+      "sd": null,
+      "effect_reported": "29.7%",
+      "effect_value": -29.7,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "supporting: Relative change in mean task completion time — sign corrected: printed +29.7, the means go from 1338 to 941 (-29.7%)",
+      "stats_quote": "The mean times to complete the experiment ranged from under 16 min (941 s) for the Highlighting Only group to over 22 min (1338 s) for the No AI treatment, reflecting a 29.7% reduction in task completion time for the Highlighting Only group.",
+      "stats_page": 20,
+      "effect_quote": "The mean times to complete the experiment ranged from under 16 min (941 s) for the Highlighting Only group to over 22 min (1338 s) for the No AI treatment, reflecting a 29.7% reduction in task completion time for the Highlighting Only group.",
+      "effect_page": 20,
+      "estimate_id": "est_1_text",
+      "role": "supporting",
+      "_quote_parts": [
+       [
+        "The mean times to complete the experiment ranged from under 16 min (941 s) for the Highlighting Only group to over 22 min (1338 s) for the No AI treatment, reflecting a 29.7% reduction in task completion time for the Highlighting Only group.",
+        20
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Task completion time",
+      "measure_unit": "seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Summary, row No ML",
+      "outcome": "time",
+      "estimate": "est_2_table2",
+      "estimand_id": "est_2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 1294,
+      "sd": 818,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "1",
+      "is_main": true,
+      "_cell_as_printed": "1 (0.8)",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Wilcoxon rank sum test — the results section presents this as the main table for pairwise comparisons",
+      "stats_quote": "No ML | 1338 (948) | <0.01 * (<0.01*) | 1 (0.8) | 0.4 (0.2) |",
+      "stats_page": 21,
+      "effect_quote": "No ML | 1338 (948) | <0.01 * (<0.01*) | 1 (0.8) | 0.4 (0.2) |",
+      "effect_page": 21,
+      "estimate_id": "est_2_table2",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "No ML | 1338 (948) | <0.01 * (<0.01*) | 1 (0.8) | 0.4 (0.2) |",
+        21
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Task completion time",
+      "measure_unit": "seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Full ML, row No ML",
+      "outcome": "time",
+      "estimate": "est_3_table2",
+      "estimand_id": "est_3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T3",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 1136,
+      "sd": 580,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "0.4",
+      "is_main": true,
+      "_cell_as_printed": "0.4 (0.2)",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Wilcoxon rank sum test — the results section presents this as the main table for pairwise comparisons",
+      "stats_quote": "No ML | 1338 (948) | <0.01 * (<0.01*) | 1 (0.8) | 0.4 (0.2) |",
+      "stats_page": 21,
+      "effect_quote": "No ML | 1338 (948) | <0.01 * (<0.01*) | 1 (0.8) | 0.4 (0.2) |",
+      "effect_page": 21,
+      "estimate_id": "est_3_table2",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "No ML | 1338 (948) | <0.01 * (<0.01*) | 1 (0.8) | 0.4 (0.2) |",
+        21
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Task completion time",
+      "measure_unit": "seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Summary, row Highlighting",
+      "outcome": "time",
+      "estimate": "est_4_table2",
+      "estimand_id": "est_4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 1294,
+      "sd": 818,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from Table 2, row Summary, column Mean (SD)",
+      "stats_quote": "Highlighting | 933 (468) |  | <0.001 ** | <0.10 | | <0.01* <0.10",
+      "stats_page": 21,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_4_table2",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Highlighting | 933 (468) |  | <0.001 ** | <0.10 |",
+        21
+       ],
+       [
+        "<0.01* <0.10",
+        21
+       ]
+      ]
+     },
+     {
+      "measure": "Task completion time",
+      "measure_unit": "seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Summary, row Highlighting",
+      "outcome": "time",
+      "estimate": "est_4_table2",
+      "estimand_id": "est_4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "T2",
+      "contrast_type": {
+       "value": "ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 933,
+      "sd": 468,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001 **",
+      "is_main": true,
+      "_cell_as_printed": "<0.001 **",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Wilcoxon rank sum test — the results section presents this as the main table for pairwise comparisons",
+      "stats_quote": "Highlighting | 933 (468) |  | <0.001 ** | <0.10 | | <0.01* <0.10",
+      "stats_page": 21,
+      "effect_quote": "Highlighting | 933 (468) |  | <0.001 ** | <0.10 | | <0.01* <0.10",
+      "effect_page": 21,
+      "estimate_id": "est_4_table2",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Highlighting | 933 (468) |  | <0.001 ** | <0.10 |",
+        21
+       ],
+       [
+        "<0.01* <0.10",
+        21
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Task completion time",
+      "measure_unit": "seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Full ML, row Highlighting",
+      "outcome": "time",
+      "estimate": "est_5_table2",
+      "estimand_id": "est_5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T3",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 1136,
+      "sd": 580,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; mean from Table 2, row Full ML, column Mean (SD)",
+      "stats_quote": "Highlighting | 933 (468) |  | <0.001 ** | <0.10 | | <0.01* <0.10",
+      "stats_page": 21,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_5_table2",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Highlighting | 933 (468) |  | <0.001 ** | <0.10 |",
+        21
+       ],
+       [
+        "<0.01* <0.10",
+        21
+       ]
+      ]
+     },
+     {
+      "measure": "Task completion time",
+      "measure_unit": "seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Full ML, row Highlighting",
+      "outcome": "time",
+      "estimate": "est_5_table2",
+      "estimand_id": "est_5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "T3",
+      "contrast_type": {
+       "value": "ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 933,
+      "sd": 468,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.10",
+      "is_main": true,
+      "_cell_as_printed": "<0.10",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Wilcoxon rank sum test — the results section presents this as the main table for pairwise comparisons",
+      "stats_quote": "Highlighting | 933 (468) |  | <0.001 ** | <0.10 | | <0.01* <0.10",
+      "stats_page": 21,
+      "effect_quote": "Highlighting | 933 (468) |  | <0.001 ** | <0.10 | | <0.01* <0.10",
+      "effect_page": 21,
+      "estimate_id": "est_5_table2",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Highlighting | 933 (468) |  | <0.001 ** | <0.10 |",
+        21
+       ],
+       [
+        "<0.01* <0.10",
+        21
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Task completion time",
+      "measure_unit": "seconds",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "Table 2, col Full ML, row Summary",
+      "outcome": "time",
+      "estimate": "est_6_table2",
+      "estimand_id": "est_6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 2"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "T3",
+      "contrast_type": {
+       "value": "ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 1294,
+      "sd": 818,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "0.3",
+      "is_main": true,
+      "_cell_as_printed": "0.3 (0.3)",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Wilcoxon rank sum test — the results section presents this as the main table for pairwise comparisons",
+      "stats_quote": "Summary | 1294 (818) |  |  | 0.3 (0.3) |",
+      "stats_page": 21,
+      "effect_quote": "Summary | 1294 (818) |  |  | 0.3 (0.3) |",
+      "effect_page": 21,
+      "estimate_id": "est_6_table2",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Summary | 1294 (818) |  |  | 0.3 (0.3) |",
+        21
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Accuracy on textual questions",
+      "measure_unit": "percent",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "accuracy",
+      "estimate": "est_12_text",
+      "estimand_id": "est_12",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T3",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 85.4,
+      "sd": 14.6,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "The mean accuracy in responding to the textual questions was strikingly similar (and high) across treatment groups, ranging from M = 85.4% (SD = 14.6%) in the Full AI condition to M = 87.7% (SD = 12.5%) in the Summary Only condition. The difference between the highest and lowest performing groups was not statistically significant (Wilcoxon, p = 0.7; t-test, p = 0.8).",
+      "stats_page": 22,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_12_text",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "The mean accuracy in responding to the textual questions was strikingly similar (and high) across treatment groups, ranging from M = 85.4% (SD = 14.6%) in the Full AI condition to M = 87.7% (SD = 12.5%) in the Summary Only condition. The difference between the highest and lowest performing groups was not statistically significant (Wilcoxon, p = 0.7; t-test, p = 0.8).",
+        22
+       ]
+      ]
+     },
+     {
+      "measure": "Accuracy on textual questions",
+      "measure_unit": "percent",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "accuracy",
+      "estimate": "est_12_text",
+      "estimand_id": "est_12",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "T3",
+      "contrast_type": {
+       "value": "ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 87.7,
+      "sd": 12.5,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.7,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Wilcoxon rank sum test — reported in text as the main test for accuracy differences between extreme groups",
+      "stats_quote": "The mean accuracy in responding to the textual questions was strikingly similar (and high) across treatment groups, ranging from M = 85.4% (SD = 14.6%) in the Full AI condition to M = 87.7% (SD = 12.5%) in the Summary Only condition. The difference between the highest and lowest performing groups was not statistically significant (Wilcoxon, p = 0.7; t-test, p = 0.8).",
+      "stats_page": 22,
+      "effect_quote": "The mean accuracy in responding to the textual questions was strikingly similar (and high) across treatment groups, ranging from M = 85.4% (SD = 14.6%) in the Full AI condition to M = 87.7% (SD = 12.5%) in the Summary Only condition. The difference between the highest and lowest performing groups was not statistically significant (Wilcoxon, p = 0.7; t-test, p = 0.8).",
+      "effect_page": 22,
+      "estimate_id": "est_12_text",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "The mean accuracy in responding to the textual questions was strikingly similar (and high) across treatment groups, ranging from M = 85.4% (SD = 14.6%) in the Full AI condition to M = 87.7% (SD = 12.5%) in the Summary Only condition. The difference between the highest and lowest performing groups was not statistically significant (Wilcoxon, p = 0.7; t-test, p = 0.8).",
+        22
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Numerical quality rating",
+      "measure_unit": "1-5 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "other",
+       "proposed": "professional_judgment"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "participant",
+      "estimated": false,
+      "source": "Table 3, col Quality rating, row Highlighting",
+      "outcome": "quality_rating",
+      "estimate": "est_43_table3",
+      "estimand_id": "est_43",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "four experimental treatments: No AI, Full AI, Summary Only, and Highlighting Only.",
+      "stats_page": 14,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_43_table3",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Numerical quality rating",
+      "measure_unit": "1-5 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "other",
+       "proposed": "professional_judgment"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "participant",
+      "estimated": false,
+      "source": "Table 3, col Quality rating, row Highlighting",
+      "outcome": "quality_rating",
+      "estimate": "est_43_table3",
+      "estimand_id": "est_43",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "/C00.07",
+      "effect_value": -0.07,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "outcome_units",
+      "se": 0.09,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "/C00.07 (0.09)",
+      "_se_cell_as_printed": "/C00.07 (0.09)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Linear regression with document fixed effects — main regression table presented in the text",
+      "stats_quote": "Highlighting | /C00.07 (0.09) | /C06.1 (12.6) | /C00.38 (0.53) | 0.009 (0.01) |",
+      "stats_page": 24,
+      "effect_quote": "Highlighting | /C00.07 (0.09) | /C06.1 (12.6) | /C00.38 (0.53) | 0.009 (0.01) |",
+      "effect_page": 24,
+      "estimate_id": "est_43_table3",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Highlighting | /C00.07 (0.09) | /C06.1 (12.6) | /C00.38 (0.53) | 0.009 (0.01) |",
+        24
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Numerical quality rating",
+      "measure_unit": "1-5 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "other",
+       "proposed": "professional_judgment"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "participant",
+      "estimated": false,
+      "source": "Table A1, col Estimate, row Highlighting",
+      "outcome": "quality_rating",
+      "estimate": "est_43_tablea1",
+      "estimand_id": "est_43",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table A1"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "/C00.13",
+      "effect_value": -0.13,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log odds",
+      "se": 0.22,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": "/C00.13 (0.22)",
+      "_se_cell_as_printed": "/C00.13 (0.22)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "robustness: Logistic ordinal regression",
+      "stats_quote": "Highlighting | /C00.13 (0.22) |",
+      "stats_page": 39,
+      "effect_quote": "Highlighting | /C00.13 (0.22) |",
+      "effect_page": 39,
+      "estimate_id": "est_43_tablea1",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "Highlighting | /C00.13 (0.22) |",
+        39
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Numerical quality rating",
+      "measure_unit": "1-5 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "other",
+       "proposed": "professional_judgment"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "participant",
+      "estimated": false,
+      "source": "Table 3, col Quality rating, row Summary",
+      "outcome": "quality_rating",
+      "estimate": "est_44_table3",
+      "estimand_id": "est_44",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "/C00.09",
+      "effect_value": -0.09,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "outcome_units",
+      "se": 0.1,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "/C00.09 (0.10)",
+      "_se_cell_as_printed": "/C00.09 (0.10)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Linear regression with document fixed effects — main regression table presented in the text",
+      "stats_quote": "Summary | /C00.09 (0.10) | 13.3 (12.9) | /C00.19 (0.55) | 0.002 (0.01) |",
+      "stats_page": 24,
+      "effect_quote": "Summary | /C00.09 (0.10) | 13.3 (12.9) | /C00.19 (0.55) | 0.002 (0.01) |",
+      "effect_page": 24,
+      "estimate_id": "est_44_table3",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Summary | /C00.09 (0.10) | 13.3 (12.9) | /C00.19 (0.55) | 0.002 (0.01) |",
+        24
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Numerical quality rating",
+      "measure_unit": "1-5 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "other",
+       "proposed": "professional_judgment"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "participant",
+      "estimated": false,
+      "source": "Table A1, col Estimate, row Summary",
+      "outcome": "quality_rating",
+      "estimate": "est_44_tablea1",
+      "estimand_id": "est_44",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "robustness; mapped from Table A1"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "/C00.22",
+      "effect_value": -0.22,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log odds",
+      "se": 0.23,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": false,
+      "_cell_as_printed": "/C00.22 (0.23)",
+      "_se_cell_as_printed": "/C00.22 (0.23)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "robustness: Logistic ordinal regression",
+      "stats_quote": "Summary | /C00.22 (0.23) |",
+      "stats_page": 39,
+      "effect_quote": "Summary | /C00.22 (0.23) |",
+      "effect_page": 39,
+      "estimate_id": "est_44_tablea1",
+      "role": "robustness",
+      "_quote_parts": [
+       [
+        "Summary | /C00.22 (0.23) |",
+        39
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Character count",
+      "measure_unit": "count",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "effort"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "participant",
+      "estimated": false,
+      "source": "Table 3, col Character count, row Highlighting",
+      "outcome": "char_count",
+      "estimate": "est_46_table3",
+      "estimand_id": "est_46",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "four experimental treatments: No AI, Full AI, Summary Only, and Highlighting Only.",
+      "stats_page": 14,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_46_table3",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Character count",
+      "measure_unit": "count",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "effort"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "participant",
+      "estimated": false,
+      "source": "Table 3, col Character count, row Highlighting",
+      "outcome": "char_count",
+      "estimate": "est_46_table3",
+      "estimand_id": "est_46",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "/C06.1",
+      "effect_value": -6.1,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "outcome_units",
+      "se": 12.6,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "/C06.1 (12.6)",
+      "_se_cell_as_printed": "/C06.1 (12.6)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Linear regression with document fixed effects — main regression table presented in the text",
+      "stats_quote": "Highlighting | /C00.07 (0.09) | /C06.1 (12.6) | /C00.38 (0.53) | 0.009 (0.01) |",
+      "stats_page": 24,
+      "effect_quote": "Highlighting | /C00.07 (0.09) | /C06.1 (12.6) | /C00.38 (0.53) | 0.009 (0.01) |",
+      "effect_page": 24,
+      "estimate_id": "est_46_table3",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Highlighting | /C00.07 (0.09) | /C06.1 (12.6) | /C00.38 (0.53) | 0.009 (0.01) |",
+        24
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Character count",
+      "measure_unit": "count",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "effort"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "participant",
+      "estimated": false,
+      "source": "Table 3, col Character count, row Summary",
+      "outcome": "char_count",
+      "estimate": "est_47_table3",
+      "estimand_id": "est_47",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "13.3",
+      "effect_value": 13.3,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "outcome_units",
+      "se": 12.9,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "13.3 (12.9)",
+      "_se_cell_as_printed": "13.3 (12.9)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Linear regression with document fixed effects — main regression table presented in the text",
+      "stats_quote": "Summary | /C00.09 (0.10) | 13.3 (12.9) | /C00.19 (0.55) | 0.002 (0.01) |",
+      "stats_page": 24,
+      "effect_quote": "Summary | /C00.09 (0.10) | 13.3 (12.9) | /C00.19 (0.55) | 0.002 (0.01) |",
+      "effect_page": 24,
+      "estimate_id": "est_47_table3",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Summary | /C00.09 (0.10) | 13.3 (12.9) | /C00.19 (0.55) | 0.002 (0.01) |",
+        24
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Complexity score",
+      "measure_unit": "grade level",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "participant",
+      "estimated": false,
+      "source": "Table 3, col Complexity score, row Highlighting",
+      "outcome": "complexity",
+      "estimate": "est_49_table3",
+      "estimand_id": "est_49",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "four experimental treatments: No AI, Full AI, Summary Only, and Highlighting Only.",
+      "stats_page": 14,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_49_table3",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Complexity score",
+      "measure_unit": "grade level",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "participant",
+      "estimated": false,
+      "source": "Table 3, col Complexity score, row Highlighting",
+      "outcome": "complexity",
+      "estimate": "est_49_table3",
+      "estimand_id": "est_49",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "/C00.38",
+      "effect_value": -0.38,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "outcome_units",
+      "se": 0.53,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "/C00.38 (0.53)",
+      "_se_cell_as_printed": "/C00.38 (0.53)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Linear regression with document fixed effects — main regression table presented in the text",
+      "stats_quote": "Highlighting | /C00.07 (0.09) | /C06.1 (12.6) | /C00.38 (0.53) | 0.009 (0.01) |",
+      "stats_page": 24,
+      "effect_quote": "Highlighting | /C00.07 (0.09) | /C06.1 (12.6) | /C00.38 (0.53) | 0.009 (0.01) |",
+      "effect_page": 24,
+      "estimate_id": "est_49_table3",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Highlighting | /C00.07 (0.09) | /C06.1 (12.6) | /C00.38 (0.53) | 0.009 (0.01) |",
+        24
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Complexity score",
+      "measure_unit": "grade level",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "participant",
+      "estimated": false,
+      "source": "Table 3, col Complexity score, row Summary",
+      "outcome": "complexity",
+      "estimate": "est_50_table3",
+      "estimand_id": "est_50",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "/C00.19",
+      "effect_value": -0.19,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "outcome_units",
+      "se": 0.55,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "/C00.19 (0.55)",
+      "_se_cell_as_printed": "/C00.19 (0.55)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Linear regression with document fixed effects — main regression table presented in the text",
+      "stats_quote": "Summary | /C00.09 (0.10) | 13.3 (12.9) | /C00.19 (0.55) | 0.002 (0.01) |",
+      "stats_page": 24,
+      "effect_quote": "Summary | /C00.09 (0.10) | 13.3 (12.9) | /C00.19 (0.55) | 0.002 (0.01) |",
+      "effect_page": 24,
+      "estimate_id": "est_50_table3",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Summary | /C00.09 (0.10) | 13.3 (12.9) | /C00.19 (0.55) | 0.002 (0.01) |",
+        24
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Extractiveness score",
+      "measure_unit": "score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "effort_proxy"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "overlap_score"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "participant",
+      "estimated": false,
+      "source": "Table 3, col Extractiveness score, row Highlighting",
+      "outcome": "extractiveness",
+      "estimate": "est_52_table3",
+      "estimand_id": "est_52",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "four experimental treatments: No AI, Full AI, Summary Only, and Highlighting Only.",
+      "stats_page": 14,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_52_table3",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Extractiveness score",
+      "measure_unit": "score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "effort_proxy"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "overlap_score"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "participant",
+      "estimated": false,
+      "source": "Table 3, col Extractiveness score, row Highlighting",
+      "outcome": "extractiveness",
+      "estimate": "est_52_table3",
+      "estimand_id": "est_52",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.009",
+      "effect_value": 0.009,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "outcome_units",
+      "se": 0.01,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "0.009 (0.01)",
+      "_se_cell_as_printed": "0.009 (0.01)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Linear regression with document fixed effects — main regression table presented in the text",
+      "stats_quote": "Highlighting | /C00.07 (0.09) | /C06.1 (12.6) | /C00.38 (0.53) | 0.009 (0.01) |",
+      "stats_page": 24,
+      "effect_quote": "Highlighting | /C00.07 (0.09) | /C06.1 (12.6) | /C00.38 (0.53) | 0.009 (0.01) |",
+      "effect_page": 24,
+      "estimate_id": "est_52_table3",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Highlighting | /C00.07 (0.09) | /C06.1 (12.6) | /C00.38 (0.53) | 0.009 (0.01) |",
+        24
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Extractiveness score",
+      "measure_unit": "score",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "other",
+       "proposed": "effort_proxy"
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "overlap_score"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": "participant",
+      "estimated": false,
+      "source": "Table 3, col Extractiveness score, row Summary",
+      "outcome": "extractiveness",
+      "estimate": "est_53_table3",
+      "estimand_id": "est_53",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 3"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "0.002",
+      "effect_value": 0.002,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "outcome_units",
+      "se": 0.01,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "0.002 (0.01)",
+      "_se_cell_as_printed": "0.002 (0.01)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Linear regression with document fixed effects — main regression table presented in the text",
+      "stats_quote": "Summary | /C00.09 (0.10) | 13.3 (12.9) | /C00.19 (0.55) | 0.002 (0.01) |",
+      "stats_page": 24,
+      "effect_quote": "Summary | /C00.09 (0.10) | 13.3 (12.9) | /C00.19 (0.55) | 0.002 (0.01) |",
+      "effect_page": 24,
+      "estimate_id": "est_53_table3",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Summary | /C00.09 (0.10) | 13.3 (12.9) | /C00.19 (0.55) | 0.002 (0.01) |",
+        24
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Scrolling until end of document",
+      "measure_unit": "binary",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "professional_responsibility"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "participant",
+      "estimated": false,
+      "source": "Table 4, col Estimate, row Highlighting",
+      "outcome": "scroll",
+      "estimate": "est_55_table4",
+      "estimand_id": "est_55",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "four experimental treatments: No AI, Full AI, Summary Only, and Highlighting Only.",
+      "stats_page": 14,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_55_table4",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Scrolling until end of document",
+      "measure_unit": "binary",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "professional_responsibility"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "participant",
+      "estimated": false,
+      "source": "Table 4, col Estimate, row Highlighting",
+      "outcome": "scroll",
+      "estimate": "est_55_table4",
+      "estimand_id": "est_55",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "/C00.08",
+      "effect_value": -0.08,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log odds",
+      "se": 0.25,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "/C00.08 (0.25)",
+      "_se_cell_as_printed": "/C00.08 (0.25)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Logistic regression — main regression table presented in the text",
+      "stats_quote": "Highlighting | /C00.08 (0.25) |",
+      "stats_page": 25,
+      "effect_quote": "Highlighting | /C00.08 (0.25) |",
+      "effect_page": 25,
+      "estimate_id": "est_55_table4",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Highlighting | /C00.08 (0.25) |",
+        25
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Scrolling until end of document",
+      "measure_unit": "binary",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "other",
+       "proposed": "professional_responsibility"
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": "participant",
+      "estimated": false,
+      "source": "Table 4, col Estimate, row Summary",
+      "outcome": "scroll",
+      "estimate": "est_56_table4",
+      "estimand_id": "est_56",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from Table 4"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "/C00.15",
+      "effect_value": -0.15,
+      "effect_type": {
+       "value": "regression_coefficient",
+       "proposed": null
+      },
+      "effect_units": "log odds",
+      "se": 0.26,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "/C00.15 (0.26)",
+      "_se_cell_as_printed": "/C00.15 (0.26)",
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Logistic regression — main regression table presented in the text",
+      "stats_quote": "Summary | /C00.15 (0.26) |",
+      "stats_page": 25,
+      "effect_quote": "Summary | /C00.15 (0.26) |",
+      "effect_page": 25,
+      "estimate_id": "est_56_table4",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Summary | /C00.15 (0.26) |",
+        25
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     },
+     {
+      "measure": "Self-reported performance",
+      "measure_unit": "1-5 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "subjective_perf",
+      "estimate": "est_60_text",
+      "estimand_id": "est_60",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 3.5,
+      "sd": 1.2,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "In the subjective performance assessments, there was no statistically significant difference in the mean rating among the four treatment groups, which ranged from M = 3.5 (SD = 1.2) in the case of No AI to a mean of M = 4.1 (SD = 1.0) in the case of Full AI (post hoc, W = 171, p = 0.2).",
+      "stats_page": 27,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_60_text",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "In the subjective performance assessments, there was no statistically significant difference in the mean rating among the four treatment groups, which ranged from M = 3.5 (SD = 1.2) in the case of No AI to a mean of M = 4.1 (SD = 1.0) in the case of Full AI (post hoc, W = 171, p = 0.2).",
+        27
+       ]
+      ]
+     },
+     {
+      "measure": "Self-reported performance",
+      "measure_unit": "1-5 scale",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "subjective_perf",
+      "estimate": "est_60_text",
+      "estimand_id": "est_60",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T3",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 4.1,
+      "sd": 1.0,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": 0.2,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Wilcoxon rank sum test — reported in text as the main test for subjective performance",
+      "stats_quote": "In the subjective performance assessments, there was no statistically significant difference in the mean rating among the four treatment groups, which ranged from M = 3.5 (SD = 1.2) in the case of No AI to a mean of M = 4.1 (SD = 1.0) in the case of Full AI (post hoc, W = 171, p = 0.2).",
+      "stats_page": 27,
+      "effect_quote": "In the subjective performance assessments, there was no statistically significant difference in the mean rating among the four treatment groups, which ranged from M = 3.5 (SD = 1.2) in the case of No AI to a mean of M = 4.1 (SD = 1.0) in the case of Full AI (post hoc, W = 171, p = 0.2).",
+      "effect_page": 27,
+      "estimate_id": "est_60_text",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "In the subjective performance assessments, there was no statistically significant difference in the mean rating among the four treatment groups, which ranged from M = 3.5 (SD = 1.2) in the case of No AI to a mean of M = 4.1 (SD = 1.0) in the case of Full AI (post hoc, W = 171, p = 0.2).",
+        27
+       ]
+      ],
+      "_runs": {
+       "found": 2,
+       "of": 2,
+       "alt": {}
+      }
+     }
+    ],
+    "_runs": {
+     "found": 3,
+     "of": 3,
+     "alt": {}
+    },
+    "task_label_d": null,
+    "entry_type": {
+     "value": "pooled",
+     "source": "task card",
+     "settled_by": "two runs"
+    },
+    "task_label_components": [],
+    "task_label_runs": {
+     "found": 2,
+     "of": 2,
+     "alt": {
+      "task_label": []
+     },
+     "settled_by": "two runs",
+     "confidence": 1.0
+    }
+   }
+  ],
+  "_runs": {
+   "found": 2,
+   "of": 2,
+   "alt": {}
+  }
+ },
+ "quotes": [
+  {
+   "path": "study.scale",
+   "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students ( N = 206).",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.research_design",
+   "quote": "We conducted the experiment online across a variety of law schools",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "study.identification_strategy",
+   "quote": "participants were assigned on a between-subjects randomized basis to any of four treatments resulting from a 2 × 2 factorial design",
+   "page": 14,
+   "check": "near_page"
+  },
+  {
+   "path": "study.experimental_design",
+   "quote": "We used a between-subject-design so that each participant only saw one.",
+   "page": 19,
+   "check": "page"
+  },
+  {
+   "path": "study.unit_of_analysis",
+   "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students ( N = 206).",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.data_source",
+   "quote": "Data was collected via snowball sampling from January to April 21 of 2022, with a total of 206 participants recruited from nine US law schools",
+   "page": 17,
+   "check": "page"
+  },
+  {
+   "path": "study.period_start_year",
+   "quote": "Data was collected via snowball sampling from January to April 21 of 2022",
+   "page": 17,
+   "check": "page"
+  },
+  {
+   "path": "study.period_end_year",
+   "quote": "Data was collected via snowball sampling from January to April 21 of 2022",
+   "page": 17,
+   "check": "page"
+  },
+  {
+   "path": "study.sample_size",
+   "quote": "with a total of 206 participants recruited from nine US law schools",
+   "page": 17,
+   "check": "page"
+  },
+  {
+   "path": "study.preregistered",
+   "quote": "In this pre-registered study conducted in an academic-industry collaboration, we measure the effects of legal AI assistance",
+   "page": 11,
+   "check": "near_page"
+  },
+  {
+   "path": "study.preregistration_id",
+   "quote": "The pre-registration document is available on Open Science at https://osf.io/4nf9q.",
+   "page": 11,
+   "check": "page"
+  },
+  {
+   "path": "study.incentivized",
+   "quote": "Compensation for participating was $20 for all participants regardless of how quickly or correctly they completed the experiment.",
+   "page": 18,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic",
+   "quote": "we found no change in work quality resulting from the AI interventions. However, we also discovered that AI highlighting makes task completion about 30% faster",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_dimension",
+   "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students ( N = 206).",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_label",
+   "quote": "reading a complaint, identifying some objective textual details or assertions in that document, and drawing subjective conclusions as to the quality of that complaint document.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].soc_major_group",
+   "quote": "reading a complaint, identifying some objective textual details or assertions in that document, and drawing subjective conclusions as to the quality of that complaint document.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_structure",
+   "quote": "we developed textual questions with clear correct or incorrect answers to gauge participants’ effectiveness at recalling or retrieving information.",
+   "page": 16,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_embodiment",
+   "quote": "We conducted the experiment online across a variety of law schools... with students recruited via a snowball sampling methodology and able to participate in the experiment on their own computers",
+   "page": 11,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].knowledge_education",
+   "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].goal_path_specification",
+   "quote": "identifying some objective textual details or assertions in that document, and drawing subjective conclusions as to the quality of that complaint document.",
+   "page": 11,
+   "check": "other_page"
+  },
+  {
+   "path": "tasks[0].interdependence",
+   "quote": "reading a complaint, identifying some objective textual details or assertions in that document, and drawing subjective conclusions",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].resources_context",
+   "quote": "The interface, shown in Figure 1, displayed the text of the legal complaint. In a column to the right of the complaint text, the questions about the text were presented.",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].task_label",
+   "quote": "reading a complaint, identifying some objective textual details or assertions in that document, and drawing subjective conclusions as to the quality of that complaint document.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].soc_major_group",
+   "quote": "reading a complaint, identifying some objective textual details or assertions in that document, and drawing subjective conclusions as to the quality of that complaint document.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].task_structure",
+   "quote": "we developed textual questions with clear correct or incorrect answers to gauge participants’ effectiveness at recalling or retrieving information.",
+   "page": 16,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].task_embodiment",
+   "quote": "We conducted the experiment online across a variety of law schools... with students recruited via a snowball sampling methodology and able to participate in the experiment on their own computers",
+   "page": 11,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].knowledge_education",
+   "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].goal_path_specification",
+   "quote": "identifying some objective textual details or assertions in that document, and drawing subjective conclusions as to the quality of that complaint document.",
+   "page": 11,
+   "check": "other_page"
+  },
+  {
+   "path": "tasks[1].interdependence",
+   "quote": "reading a complaint, identifying some objective textual details or assertions in that document, and drawing subjective conclusions",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].resources_context",
+   "quote": "The interface, shown in Figure 1, displayed the text of the legal complaint. In a column to the right of the complaint text, the questions about the text were presented.",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].task_label",
+   "quote": "reading a complaint, identifying some objective textual details or assertions in that document, and drawing subjective conclusions as to the quality of that complaint document.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].soc_major_group",
+   "quote": "reading a complaint, identifying some objective textual details or assertions in that document, and drawing subjective conclusions as to the quality of that complaint document.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].task_structure",
+   "quote": "we developed textual questions with clear correct or incorrect answers to gauge participants’ effectiveness at recalling or retrieving information.",
+   "page": 16,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].task_embodiment",
+   "quote": "We conducted the experiment online across a variety of law schools... with students recruited via a snowball sampling methodology and able to participate in the experiment on their own computers",
+   "page": 11,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[2].knowledge_education",
+   "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].goal_path_specification",
+   "quote": "identifying some objective textual details or assertions in that document, and drawing subjective conclusions as to the quality of that complaint document.",
+   "page": 11,
+   "check": "other_page"
+  },
+  {
+   "path": "tasks[2].interdependence",
+   "quote": "reading a complaint, identifying some objective textual details or assertions in that document, and drawing subjective conclusions",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[2].resources_context",
+   "quote": "The interface, shown in Figure 1, displayed the text of the legal complaint. In a column to the right of the complaint text, the questions about the text were presented.",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].soc_major_group",
+   "quote": "reading a complaint, identifying some objective textual details or assertions in that document, and drawing subjective conclusions as to the quality of that complaint document.",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].task_structure",
+   "quote": "we developed textual questions with clear correct or incorrect answers to gauge participants’ effectiveness at recalling or retrieving information.",
+   "page": 16,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].task_embodiment",
+   "quote": "We conducted the experiment online across a variety of law schools... with students recruited via a snowball sampling methodology and able to participate in the experiment on their own computers",
+   "page": 11,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[3].knowledge_education",
+   "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].goal_path_specification",
+   "quote": "identifying some objective textual details or assertions in that document, and drawing subjective conclusions as to the quality of that complaint document.",
+   "page": 11,
+   "check": "other_page"
+  },
+  {
+   "path": "tasks[3].interdependence",
+   "quote": "reading a complaint, identifying some objective textual details or assertions in that document, and drawing subjective conclusions",
+   "page": 10,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].resources_context",
+   "quote": "The interface, shown in Figure 1, displayed the text of the legal complaint. In a column to the right of the complaint text, the questions about the text were presented.",
+   "page": 12,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].control_type",
+   "quote": "four experimental treatments: No AI, Full AI, Summary Only, and Highlighting Only.",
+   "page": 14,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].sample_population",
+   "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students ( N = 206).",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].sample_population_type",
+   "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students ( N = 206).",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].sample_expertise",
+   "quote": "Ninety-three percent of participants were pursuing a J.D. degree, with the rest pursuing a master’s degree.",
+   "page": 20,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].sample_representativeness",
+   "quote": "Data was collected via snowball sampling from January to April 21 of 2022, with a total of 206 participants recruited from nine US law schools",
+   "page": 17,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].countries",
+   "quote": "Data was collected via snowball sampling from January to April 21 of 2022, with a total of 206 participants recruited from nine US law schools",
+   "page": 17,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].n_arm",
+   "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students (N = 206).",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].arm_description",
+   "quote": "four experimental treatments: No AI, Full AI, Summary Only, and Highlighting Only.",
+   "page": 14,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[0].ai_role",
+   "quote": "four experimental treatments: No AI, Full AI, Summary Only, and Highlighting Only.",
+   "page": 14,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].control_type",
+   "quote": "AI-generated text highlighting within a legal complaint document",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].sample_population",
+   "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students ( N = 206).",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].sample_population_type",
+   "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students ( N = 206).",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].sample_expertise",
+   "quote": "Ninety-three percent of participants were pursuing a J.D. degree, with the rest pursuing a master’s degree.",
+   "page": 20,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].sample_representativeness",
+   "quote": "Data was collected via snowball sampling from January to April 21 of 2022, with a total of 206 participants recruited from nine US law schools",
+   "page": 17,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].countries",
+   "quote": "Data was collected via snowball sampling from January to April 21 of 2022, with a total of 206 participants recruited from nine US law schools",
+   "page": 17,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].n_arm",
+   "quote": "AI-generated text highlighting within a legal complaint document",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].arm_description",
+   "quote": "AI-generated text highlighting within a legal complaint document",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].ai_model",
+   "quote": "an industry tool designed to produce one-sentence summaries of legal complaints",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].ai_role",
+   "quote": "The summary was displayed in the upper right-hand corner... The highlighting was displayed directly on the text",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[3].arms[1].ai_use_required",
+   "quote": "participants always had access to whichever forms of AI assistance they had been experimentally assigned.",
+   "page": 14,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].is_agentic",
+   "quote": "an industry tool designed to produce one-sentence summaries of legal complaints",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[1].ai_measure",
+   "quote": "participants were assigned on a between-subjects randomized basis to any of four treatments",
+   "page": 14,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[2].control_type",
+   "quote": "an AI-generated one-sentence summary of the document.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[2].sample_population",
+   "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students ( N = 206).",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[2].sample_population_type",
+   "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students ( N = 206).",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[2].sample_expertise",
+   "quote": "Ninety-three percent of participants were pursuing a J.D. degree, with the rest pursuing a master’s degree.",
+   "page": 20,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[2].sample_representativeness",
+   "quote": "Data was collected via snowball sampling from January to April 21 of 2022, with a total of 206 participants recruited from nine US law schools",
+   "page": 17,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[2].countries",
+   "quote": "Data was collected via snowball sampling from January to April 21 of 2022, with a total of 206 participants recruited from nine US law schools",
+   "page": 17,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[2].n_arm",
+   "quote": "an AI-generated one-sentence summary of the document.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[2].arm_description",
+   "quote": "an AI-generated one-sentence summary of the document.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[2].ai_model",
+   "quote": "an industry tool designed to produce one-sentence summaries of legal complaints",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[2].ai_role",
+   "quote": "The summary was displayed in the upper right-hand corner... The highlighting was displayed directly on the text",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[3].arms[2].ai_use_required",
+   "quote": "participants always had access to whichever forms of AI assistance they had been experimentally assigned.",
+   "page": 14,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[2].is_agentic",
+   "quote": "an industry tool designed to produce one-sentence summaries of legal complaints",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[2].ai_measure",
+   "quote": "participants were assigned on a between-subjects randomized basis to any of four treatments",
+   "page": 14,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[3].control_type",
+   "quote": "includes both AI-generated highlighting (shading of text in left window) and AI-generated summary",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[3].sample_population",
+   "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students ( N = 206).",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[3].sample_population_type",
+   "quote": "We conduct an experiment studying the effect of AI assistance in the hands of law students ( N = 206).",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[3].sample_expertise",
+   "quote": "Ninety-three percent of participants were pursuing a J.D. degree, with the rest pursuing a master’s degree.",
+   "page": 20,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[3].sample_representativeness",
+   "quote": "Data was collected via snowball sampling from January to April 21 of 2022, with a total of 206 participants recruited from nine US law schools",
+   "page": 17,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[3].countries",
+   "quote": "Data was collected via snowball sampling from January to April 21 of 2022, with a total of 206 participants recruited from nine US law schools",
+   "page": 17,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[3].n_arm",
+   "quote": "includes both AI-generated highlighting (shading of text in left window) and AI-generated summary",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[3].arm_description",
+   "quote": "includes both AI-generated highlighting (shading of text in left window) and AI-generated summary",
+   "page": 13,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[3].ai_model",
+   "quote": "an industry tool designed to produce one-sentence summaries of legal complaints",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[3].ai_role",
+   "quote": "The summary was displayed in the upper right-hand corner... The highlighting was displayed directly on the text",
+   "page": 12,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[3].arms[3].ai_use_required",
+   "quote": "participants always had access to whichever forms of AI assistance they had been experimentally assigned.",
+   "page": 14,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[3].is_agentic",
+   "quote": "an industry tool designed to produce one-sentence summaries of legal complaints",
+   "page": 7,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].arms[3].ai_measure",
+   "quote": "participants were assigned on a between-subjects randomized basis to any of four treatments",
+   "page": 14,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[0].stats",
+   "quote": "No ML | 1338 (948) | <0.01 * (<0.01*) | 1 (0.8) | 0.4 (0.2) |",
+   "page": 21,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[1].stats",
+   "quote": "No ML | 1338 (948) | <0.01 * (<0.01*) | 1 (0.8) | 0.4 (0.2) |",
+   "page": 21,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[1].effect",
+   "quote": "No ML | 1338 (948) | <0.01 * (<0.01*) | 1 (0.8) | 0.4 (0.2) |",
+   "page": 21,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[2].stats",
+   "quote": "The mean times to complete the experiment ranged from under 16 min (941 s) for the Highlighting Only group to over 22 min (1338 s) for the No AI treatment, reflecting a 29.7% reduction in task completion time for the Highlighting Only group.",
+   "page": 20,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[2].effect",
+   "quote": "The mean times to complete the experiment ranged from under 16 min (941 s) for the Highlighting Only group to over 22 min (1338 s) for the No AI treatment, reflecting a 29.7% reduction in task completion time for the Highlighting Only group.",
+   "page": 20,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[3].stats",
+   "quote": "No ML | 1338 (948) | <0.01 * (<0.01*) | 1 (0.8) | 0.4 (0.2) |",
+   "page": 21,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[3].effect",
+   "quote": "No ML | 1338 (948) | <0.01 * (<0.01*) | 1 (0.8) | 0.4 (0.2) |",
+   "page": 21,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[4].stats",
+   "quote": "No ML | 1338 (948) | <0.01 * (<0.01*) | 1 (0.8) | 0.4 (0.2) |",
+   "page": 21,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[4].effect",
+   "quote": "No ML | 1338 (948) | <0.01 * (<0.01*) | 1 (0.8) | 0.4 (0.2) |",
+   "page": 21,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[5].stats",
+   "quote": "Highlighting | 933 (468) |  | <0.001 ** | <0.10 | | <0.01* <0.10",
+   "page": 21,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[3].results[6].stats",
+   "quote": "Highlighting | 933 (468) |  | <0.001 ** | <0.10 | | <0.01* <0.10",
+   "page": 21,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[3].results[6].effect",
+   "quote": "Highlighting | 933 (468) |  | <0.001 ** | <0.10 | | <0.01* <0.10",
+   "page": 21,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[3].results[7].stats",
+   "quote": "Highlighting | 933 (468) |  | <0.001 ** | <0.10 | | <0.01* <0.10",
+   "page": 21,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[3].results[8].stats",
+   "quote": "Highlighting | 933 (468) |  | <0.001 ** | <0.10 | | <0.01* <0.10",
+   "page": 21,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[3].results[8].effect",
+   "quote": "Highlighting | 933 (468) |  | <0.001 ** | <0.10 | | <0.01* <0.10",
+   "page": 21,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[3].results[9].stats",
+   "quote": "Summary | 1294 (818) |  |  | 0.3 (0.3) |",
+   "page": 21,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[9].effect",
+   "quote": "Summary | 1294 (818) |  |  | 0.3 (0.3) |",
+   "page": 21,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[10].stats",
+   "quote": "The mean accuracy in responding to the textual questions was strikingly similar (and high) across treatment groups, ranging from M = 85.4% (SD = 14.6%) in the Full AI condition to M = 87.7% (SD = 12.5%) in the Summary Only condition. The difference between the highest and lowest performing groups was not statistically significant (Wilcoxon, p = 0.7; t-test, p = 0.8).",
+   "page": 22,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[3].results[11].stats",
+   "quote": "The mean accuracy in responding to the textual questions was strikingly similar (and high) across treatment groups, ranging from M = 85.4% (SD = 14.6%) in the Full AI condition to M = 87.7% (SD = 12.5%) in the Summary Only condition. The difference between the highest and lowest performing groups was not statistically significant (Wilcoxon, p = 0.7; t-test, p = 0.8).",
+   "page": 22,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[3].results[11].effect",
+   "quote": "The mean accuracy in responding to the textual questions was strikingly similar (and high) across treatment groups, ranging from M = 85.4% (SD = 14.6%) in the Full AI condition to M = 87.7% (SD = 12.5%) in the Summary Only condition. The difference between the highest and lowest performing groups was not statistically significant (Wilcoxon, p = 0.7; t-test, p = 0.8).",
+   "page": 22,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[3].results[12].stats",
+   "quote": "four experimental treatments: No AI, Full AI, Summary Only, and Highlighting Only.",
+   "page": 14,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[13].stats",
+   "quote": "Highlighting | /C00.07 (0.09) | /C06.1 (12.6) | /C00.38 (0.53) | 0.009 (0.01) |",
+   "page": 24,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[13].effect",
+   "quote": "Highlighting | /C00.07 (0.09) | /C06.1 (12.6) | /C00.38 (0.53) | 0.009 (0.01) |",
+   "page": 24,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[14].stats",
+   "quote": "Highlighting | /C00.13 (0.22) |",
+   "page": 39,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[14].effect",
+   "quote": "Highlighting | /C00.13 (0.22) |",
+   "page": 39,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[15].stats",
+   "quote": "Summary | /C00.09 (0.10) | 13.3 (12.9) | /C00.19 (0.55) | 0.002 (0.01) |",
+   "page": 24,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[15].effect",
+   "quote": "Summary | /C00.09 (0.10) | 13.3 (12.9) | /C00.19 (0.55) | 0.002 (0.01) |",
+   "page": 24,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[16].stats",
+   "quote": "Summary | /C00.22 (0.23) |",
+   "page": 39,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[16].effect",
+   "quote": "Summary | /C00.22 (0.23) |",
+   "page": 39,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[17].stats",
+   "quote": "four experimental treatments: No AI, Full AI, Summary Only, and Highlighting Only.",
+   "page": 14,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[18].stats",
+   "quote": "Highlighting | /C00.07 (0.09) | /C06.1 (12.6) | /C00.38 (0.53) | 0.009 (0.01) |",
+   "page": 24,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[18].effect",
+   "quote": "Highlighting | /C00.07 (0.09) | /C06.1 (12.6) | /C00.38 (0.53) | 0.009 (0.01) |",
+   "page": 24,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[19].stats",
+   "quote": "Summary | /C00.09 (0.10) | 13.3 (12.9) | /C00.19 (0.55) | 0.002 (0.01) |",
+   "page": 24,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[19].effect",
+   "quote": "Summary | /C00.09 (0.10) | 13.3 (12.9) | /C00.19 (0.55) | 0.002 (0.01) |",
+   "page": 24,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[20].stats",
+   "quote": "four experimental treatments: No AI, Full AI, Summary Only, and Highlighting Only.",
+   "page": 14,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[21].stats",
+   "quote": "Highlighting | /C00.07 (0.09) | /C06.1 (12.6) | /C00.38 (0.53) | 0.009 (0.01) |",
+   "page": 24,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[21].effect",
+   "quote": "Highlighting | /C00.07 (0.09) | /C06.1 (12.6) | /C00.38 (0.53) | 0.009 (0.01) |",
+   "page": 24,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[22].stats",
+   "quote": "Summary | /C00.09 (0.10) | 13.3 (12.9) | /C00.19 (0.55) | 0.002 (0.01) |",
+   "page": 24,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[22].effect",
+   "quote": "Summary | /C00.09 (0.10) | 13.3 (12.9) | /C00.19 (0.55) | 0.002 (0.01) |",
+   "page": 24,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[23].stats",
+   "quote": "four experimental treatments: No AI, Full AI, Summary Only, and Highlighting Only.",
+   "page": 14,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[24].stats",
+   "quote": "Highlighting | /C00.07 (0.09) | /C06.1 (12.6) | /C00.38 (0.53) | 0.009 (0.01) |",
+   "page": 24,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[24].effect",
+   "quote": "Highlighting | /C00.07 (0.09) | /C06.1 (12.6) | /C00.38 (0.53) | 0.009 (0.01) |",
+   "page": 24,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[25].stats",
+   "quote": "Summary | /C00.09 (0.10) | 13.3 (12.9) | /C00.19 (0.55) | 0.002 (0.01) |",
+   "page": 24,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[25].effect",
+   "quote": "Summary | /C00.09 (0.10) | 13.3 (12.9) | /C00.19 (0.55) | 0.002 (0.01) |",
+   "page": 24,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[26].stats",
+   "quote": "four experimental treatments: No AI, Full AI, Summary Only, and Highlighting Only.",
+   "page": 14,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[27].stats",
+   "quote": "Highlighting | /C00.08 (0.25) |",
+   "page": 25,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[27].effect",
+   "quote": "Highlighting | /C00.08 (0.25) |",
+   "page": 25,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[28].stats",
+   "quote": "Summary | /C00.15 (0.26) |",
+   "page": 25,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[28].effect",
+   "quote": "Summary | /C00.15 (0.26) |",
+   "page": 25,
+   "check": "page"
+  },
+  {
+   "path": "tasks[3].results[29].stats",
+   "quote": "In the subjective performance assessments, there was no statistically significant difference in the mean rating among the four treatment groups, which ranged from M = 3.5 (SD = 1.2) in the case of No AI to a mean of M = 4.1 (SD = 1.0) in the case of Full AI (post hoc, W = 171, p = 0.2).",
+   "page": 27,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[3].results[30].stats",
+   "quote": "In the subjective performance assessments, there was no statistically significant difference in the mean rating among the four treatment groups, which ranged from M = 3.5 (SD = 1.2) in the case of No AI to a mean of M = 4.1 (SD = 1.0) in the case of Full AI (post hoc, W = 171, p = 0.2).",
+   "page": 27,
+   "check": "table_cells"
+  },
+  {
+   "path": "tasks[3].results[30].effect",
+   "quote": "In the subjective performance assessments, there was no statistically significant difference in the mean rating among the four treatment groups, which ranged from M = 3.5 (SD = 1.2) in the case of No AI to a mean of M = 4.1 (SD = 1.0) in the case of Full AI (post hoc, W = 171, p = 0.2).",
+   "page": 27,
+   "check": "table_cells"
+  }
+ ],
+ "issues": [
+  {
+   "path": "tasks[3].results[1].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 933 does not appear in its quote"
+  },
+  {
+   "path": "tasks[3].results[1].stats:sd",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "sd = 468 does not appear in its quote"
+  },
+  {
+   "path": "tasks[3].results[3].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 1294 does not appear in its quote"
+  },
+  {
+   "path": "tasks[3].results[3].stats:sd",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "sd = 818 does not appear in its quote"
+  },
+  {
+   "path": "tasks[3].results[4].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 1136 does not appear in its quote"
+  },
+  {
+   "path": "tasks[3].results[4].stats:sd",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "sd = 580 does not appear in its quote"
+  },
+  {
+   "path": "tasks[3].results[5].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 1294 does not appear in its quote"
+  },
+  {
+   "path": "tasks[3].results[5].stats:sd",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "sd = 818 does not appear in its quote"
+  },
+  {
+   "path": "tasks[3].results[7].stats:mean",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "mean = 1136 does not appear in its quote"
+  },
+  {
+   "path": "tasks[3].results[7].stats:sd",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "sd = 580 does not appear in its quote"
+  },
+  {
+   "path": "tasks[3].results[13].effect:effect_value",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "effect_value = -0.07 does not appear in its quote"
+  },
+  {
+   "path": "tasks[3].results[14].effect:effect_value",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "effect_value = -0.13 does not appear in its quote"
+  },
+  {
+   "path": "tasks[3].results[15].effect:effect_value",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "effect_value = -0.09 does not appear in its quote"
+  },
+  {
+   "path": "tasks[3].results[16].effect:effect_value",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "effect_value = -0.22 does not appear in its quote"
+  },
+  {
+   "path": "tasks[3].results[18].effect:effect_value",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "effect_value = -6.1 does not appear in its quote"
+  },
+  {
+   "path": "tasks[3].results[21].effect:effect_value",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "effect_value = -0.38 does not appear in its quote"
+  },
+  {
+   "path": "tasks[3].results[22].effect:effect_value",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "effect_value = -0.19 does not appear in its quote"
+  },
+  {
+   "path": "tasks[3].results[27].effect:effect_value",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "effect_value = -0.08 does not appear in its quote"
+  },
+  {
+   "path": "tasks[3].results[28].effect:effect_value",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "effect_value = -0.15 does not appear in its quote"
+  },
+  {
+   "path": "tasks[3].results[2].effect_value",
+   "code": "sign_corrected",
+   "severity": "info",
+   "message": "the sign of the percent change was corrected from the two arms' means (see result_notes)"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_1_table2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 933 is not in the cited row “No ML” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_1_table2]",
+   "code": "number_not_in_source_row",
+   "message": "sd_treat = 468 is not in the cited row “No ML” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_2_table2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 1294 is not in the cited row “No ML” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_2_table2]",
+   "code": "number_not_in_source_row",
+   "message": "sd_treat = 818 is not in the cited row “No ML” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_3_table2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_treat = 1136 is not in the cited row “No ML” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_3_table2]",
+   "code": "number_not_in_source_row",
+   "message": "sd_treat = 580 is not in the cited row “No ML” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_4_table2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 1294 is not in the cited row “Highlighting” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_4_table2]",
+   "code": "number_not_in_source_row",
+   "message": "sd_ref = 818 is not in the cited row “Highlighting” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_5_table2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 1136 is not in the cited row “Highlighting” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_5_table2]",
+   "code": "number_not_in_source_row",
+   "message": "sd_ref = 580 is not in the cited row “Highlighting” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_6_table2]",
+   "code": "number_not_in_source_row",
+   "message": "mean_ref = 1136 is not in the cited row “Summary” nor its SE row"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[est_6_table2]",
+   "code": "number_not_in_source_row",
+   "message": "sd_ref = 580 is not in the cited row “Summary” nor its SE row"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_43_table3]",
+   "code": "source_cell_mismatch",
+   "message": "effect -0.07 is not printed in the cited cell “/C00.07 (0.09)” (Table 3, row “Highlighting”, column “Quality rating”)"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_43_tablea1]",
+   "code": "source_cell_mismatch",
+   "message": "effect -0.13 is not printed in the cited cell “/C00.13 (0.22)” (Table A1, row “Highlighting”, column “Estimate”)"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_44_table3]",
+   "code": "source_cell_mismatch",
+   "message": "effect -0.09 is not printed in the cited cell “/C00.09 (0.10)” (Table 3, row “Summary”, column “Quality rating”)"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_44_tablea1]",
+   "code": "source_cell_mismatch",
+   "message": "effect -0.22 is not printed in the cited cell “/C00.22 (0.23)” (Table A1, row “Summary”, column “Estimate”)"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_46_table3]",
+   "code": "source_cell_mismatch",
+   "message": "effect -6.1 is not printed in the cited cell “/C06.1 (12.6)” (Table 3, row “Highlighting”, column “Character count”)"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_49_table3]",
+   "code": "source_cell_mismatch",
+   "message": "effect -0.38 is not printed in the cited cell “/C00.38 (0.53)” (Table 3, row “Highlighting”, column “Complexity score”)"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_50_table3]",
+   "code": "source_cell_mismatch",
+   "message": "effect -0.19 is not printed in the cited cell “/C00.19 (0.55)” (Table 3, row “Summary”, column “Complexity score”)"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_55_table4]",
+   "code": "source_cell_mismatch",
+   "message": "effect -0.08 is not printed in the cited cell “/C00.08 (0.25)” (Table 4, row “Highlighting”, column “Estimate”)"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_56_table4]",
+   "code": "source_cell_mismatch",
+   "message": "effect -0.15 is not printed in the cited cell “/C00.15 (0.26)” (Table 4, row “Summary”, column “Estimate”)"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 2].panels[0].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “” of Table 2 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 2].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Mean (SD)” of Table 2 is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[0]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Document 1” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[1]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Document 2” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 3].panels[0].rows[2]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Document 3” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "info",
+   "path": "exhibits[Table 3].panels[0].rows[5]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Highlighting * Summary” of Table 3 carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table 4]",
+   "code": "exhibit_unverified",
+   "message": "Table 4: 4 of 9 transcribed cells found on the page"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[Table A1]",
+   "code": "exhibit_unverified",
+   "message": "Table A1: 4 of 7 transcribed cells found on the page"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_43_table3]",
+   "code": "effect_reported_mismatch",
+   "message": "effect_value -0.07 is not in effect_reported “/C00.07”"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_43_tablea1]",
+   "code": "effect_reported_mismatch",
+   "message": "effect_value -0.13 is not in effect_reported “/C00.13”"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_44_table3]",
+   "code": "effect_reported_mismatch",
+   "message": "effect_value -0.09 is not in effect_reported “/C00.09”"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_44_tablea1]",
+   "code": "effect_reported_mismatch",
+   "message": "effect_value -0.22 is not in effect_reported “/C00.22”"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_46_table3]",
+   "code": "effect_reported_mismatch",
+   "message": "effect_value -6.1 is not in effect_reported “/C06.1”"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_49_table3]",
+   "code": "effect_reported_mismatch",
+   "message": "effect_value -0.38 is not in effect_reported “/C00.38”"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_50_table3]",
+   "code": "effect_reported_mismatch",
+   "message": "effect_value -0.19 is not in effect_reported “/C00.19”"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_55_table4]",
+   "code": "effect_reported_mismatch",
+   "message": "effect_value -0.08 is not in effect_reported “/C00.08”"
+  },
+  {
+   "severity": "fail",
+   "path": "estimates[est_56_table4]",
+   "code": "effect_reported_mismatch",
+   "message": "effect_value -0.15 is not in effect_reported “/C00.15”"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_43_table3]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_44_table3]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_46_table3]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_47_table3]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_49_table3]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_50_table3]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_52_table3]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "estimates[est_53_table3]",
+   "code": "no_reference_mean",
+   "message": "a difference in the outcome's units with no reference mean printed: no relative change can be read from it"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[3].arms[1].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: Thomson Reuters Labs proprietary tool | None | proprietary legal editorial tool"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[3].arms[2].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: Thomson Reuters Labs proprietary tool | None | proprietary legal editorial tool"
+  },
+  {
+   "severity": "info",
+   "path": "tasks[3].arms[3].ai_model",
+   "code": "runs_wording",
+   "message": "free text worded differently: Thomson Reuters Labs proprietary tool | None | proprietary legal editorial tool"
+  }
+ ],
+ "stability": {
+  "run": "r2",
+  "tasks_primary": 4,
+  "tasks_run": 4,
+  "tasks_matched": 4,
+  "arms_primary": 4,
+  "arms_matched": 4,
+  "outcomes_primary": 8,
+  "outcomes_matched": 8,
+  "estimands_both": 60,
+  "estimands_only_primary": 0,
+  "estimands_only_run": 0,
+  "estimates_primary": 21,
+  "estimates_stable": 21,
+  "estimates_differ": 0,
+  "estimates_missing": 0,
+  "estimates_extra_in_run": 0,
+  "estimates_other_estimand": 0,
+  "share_unstable_estimates": 0.0,
+  "estimands_model_paired": 0,
+  "estimands_run_only_missed": 0,
+  "design_agreement": {
+   "study": [
+    14,
+    14
+   ],
+   "tasks": [
+    16,
+    16
+   ],
+   "arms": [
+    116,
+    128
+   ]
+  },
+  "design_majority": {
+   "runs": [
+    "r2",
+    "r3"
+   ],
+   "agree": 59,
+   "wording": 3
+  }
+ }
+}

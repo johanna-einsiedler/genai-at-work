@@ -1,0 +1,1025 @@
+{
+ "tasks": [
+  {
+   "quote": "During the tracked project members of the teams needed to register their progress in the corporate issue tracker system, Rally.",
+   "page": 5,
+   "task_id": "T1",
+   "name": "Software engineering tasks",
+   "description": "Software engineers developed software over 24 two-week sprints. Their work was tracked in a corporate issue tracker system to measure the time taken to complete tasks and the volume of work delivered.",
+   "sample": "Software engineers across multiple global entities at EPAM Systems.",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "To establish a true control group and minimize selection bias, all selected software engineers, regardless of their AI usage worked on similar products.",
+   "page": 6,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Non-AI users",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "Worked without Generative AI tools.",
+   "sample": "Software engineers who did not use AI tools.",
+   "n": 488,
+   "n_quote": "Among the software engineers with identified seniority levels (680), the breakdown of AI users vs. non-AI users yields subgroups of 192 and 488 software engineers respectively.",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Consequently, software engineers maintaining an active AI license throughout the evaluation window are guaranteed to be regular users of the tools, having also completed mandatory hands-on corporate GenAI training prior to the observation period.",
+   "page": 6,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI users",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Actively used GenAI tools (Copilot) and completed mandatory hands-on training.",
+   "sample": "Software engineers actively using AI tools.",
+   "n": 192,
+   "n_quote": "Among the software engineers with identified seniority levels (680), the breakdown of AI users vs. non-AI users yields subgroups of 192 and 488 software engineers respectively.",
+   "n_page": 6,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Cycle Time is the total elapsed time from when a work item starts being actively worked on until it is completed and ready for delivery.",
+   "page": 3,
+   "outcome_id": "O1",
+   "measure": "Cycle Time",
+   "unit": "days",
+   "direction": "down",
+   "how_measured": "Average elapsed time per engineer from when a work item starts being actively worked on until completion, in a given iteration.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "This metric simply measures the amount of story point values of the tasks delivered by a software engineer in a given iteration/sprint.",
+   "page": 4,
+   "outcome_id": "O2",
+   "measure": "Story Points delivered",
+   "unit": "story points",
+   "direction": "up",
+   "how_measured": "Average amount of story point values of the tasks delivered by a software engineer in a given iteration.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Consequently, no winsorization or trimming techniques were applied to cap upper-bound values; rather, we relied on robust statistical measures such as the median and Median Absolute Deviation (MAD) to naturally mitigate the skewing effect of these extremes.",
+   "page": 7,
+   "outcome_id": "O3",
+   "measure": "Cycle Time Absolute Deviation",
+   "unit": "days",
+   "direction": "neutral",
+   "how_measured": "Calculated as the median absolute deviation (MAD) of the average cycle times across software engineers.",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The MAD clearly decreases for AI users here again, while the medians show only 0.27 story point difference.",
+   "page": 8,
+   "outcome_id": "O4",
+   "measure": "Story Points Absolute Deviation",
+   "unit": "story points",
+   "direction": "neutral",
+   "how_measured": "Calculated as the median absolute deviation (MAD) of the average story points across software engineers.",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "From a statistical perspective, determining whether the expected cycle time of AI-assisted developers is indeed higher than that of developers who do not use AI was performed using a two-sample t-test.",
+   "page": 8,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Cycle Time, for the full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 4 (bottom) presents a similar diagram for the average story points.",
+   "page": 8,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Story Points delivered, for the full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The MAD around the median of AI users (0.95 for CT and 0.98 for SP) is smaller than those who are not using AI (1.90 for CT and 1.47 for SP)",
+   "page": 8,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Cycle Time Absolute Deviation, for the full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "The MAD around the median of AI users (0.95 for CT and 0.98 for SP) is smaller than those who are not using AI (1.90 for CT and 1.47 for SP)",
+   "page": 8,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Story Points Absolute Deviation, for the full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3: Cycle time (CT) and average story point (SP) values for different seniority levels for groups of software engineers not using AI and using AI.",
+   "page": 9,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Junior",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 5"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Cycle Time, for Junior.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3: Cycle time (CT) and average story point (SP) values for different seniority levels for groups of software engineers not using AI and using AI.",
+   "page": 9,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Junior",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 5"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Story Points delivered, for Junior.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3: Cycle time (CT) and average story point (SP) values for different seniority levels for groups of software engineers not using AI and using AI.",
+   "page": 9,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Junior",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Cycle Time Absolute Deviation, for Junior.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3: Cycle time (CT) and average story point (SP) values for different seniority levels for groups of software engineers not using AI and using AI.",
+   "page": 9,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Junior",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Story Points Absolute Deviation, for Junior.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3: Cycle time (CT) and average story point (SP) values for different seniority levels for groups of software engineers not using AI and using AI.",
+   "page": 9,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Medior",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 5"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Cycle Time, for Medior.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3: Cycle time (CT) and average story point (SP) values for different seniority levels for groups of software engineers not using AI and using AI.",
+   "page": 9,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Medior",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 5"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Story Points delivered, for Medior.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3: Cycle time (CT) and average story point (SP) values for different seniority levels for groups of software engineers not using AI and using AI.",
+   "page": 9,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Medior",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Cycle Time Absolute Deviation, for Medior.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3: Cycle time (CT) and average story point (SP) values for different seniority levels for groups of software engineers not using AI and using AI.",
+   "page": 9,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Medior",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Story Points Absolute Deviation, for Medior.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3: Cycle time (CT) and average story point (SP) values for different seniority levels for groups of software engineers not using AI and using AI.",
+   "page": 9,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Senior",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 5"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Cycle Time, for Senior.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3: Cycle time (CT) and average story point (SP) values for different seniority levels for groups of software engineers not using AI and using AI.",
+   "page": 9,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Senior",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 5"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Story Points delivered, for Senior.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3: Cycle time (CT) and average story point (SP) values for different seniority levels for groups of software engineers not using AI and using AI.",
+   "page": 9,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Senior",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Cycle Time Absolute Deviation, for Senior.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3: Cycle time (CT) and average story point (SP) values for different seniority levels for groups of software engineers not using AI and using AI.",
+   "page": 9,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Senior",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Story Points Absolute Deviation, for Senior.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Cycle time (CT) and average story point (SP) values for different subintervals of our measurements.",
+   "page": 11,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Sprints 1-12",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Cycle Time, at Sprints 1-12.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Cycle time (CT) and average story point (SP) values for different subintervals of our measurements.",
+   "page": 11,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Sprints 1-12",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Story Points delivered, at Sprints 1-12.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Cycle time (CT) and average story point (SP) values for different subintervals of our measurements.",
+   "page": 11,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Sprints 1-12",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Cycle Time Absolute Deviation, at Sprints 1-12.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Cycle time (CT) and average story point (SP) values for different subintervals of our measurements.",
+   "page": 11,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Sprints 1-12",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Story Points Absolute Deviation, at Sprints 1-12.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Cycle time (CT) and average story point (SP) values for different subintervals of our measurements.",
+   "page": 11,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "Sprints 13-24",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Cycle Time, at Sprints 13-24.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Cycle time (CT) and average story point (SP) values for different subintervals of our measurements.",
+   "page": 11,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "Sprints 13-24",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 6"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Story Points delivered, at Sprints 13-24.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Cycle time (CT) and average story point (SP) values for different subintervals of our measurements.",
+   "page": 11,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": "Sprints 13-24",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Cycle Time Absolute Deviation, at Sprints 13-24.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 4: Cycle time (CT) and average story point (SP) values for different subintervals of our measurements.",
+   "page": 11,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": "Sprints 13-24",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Story Points Absolute Deviation, at Sprints 13-24.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 7: Cycle Time distributions and boxplots for AI and non-AI software engineers during Sprints 1–12 (left) and Sprints 13–24 (right), stratified by seniority: Junior, Medior, and Senior from top to bottom.",
+   "page": 11,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Junior",
+   "horizon": "Sprints 1-12",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Cycle Time, for Junior, at Sprints 1-12.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 8: The histograms and boxplots of the story points delivered by software engineers for the first 12 sprints (left) and for the last 12 sprints (right).",
+   "page": 12,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Junior",
+   "horizon": "Sprints 1-12",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Story Points delivered, for Junior, at Sprints 1-12.",
+   "check": "page"
+  },
+  {
+   "quote": "AI users show smaller deviations in several panels, but this is not universal: in the late period the AI MAD is higher than the non-AI MAD for juniors",
+   "page": 14,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Junior",
+   "horizon": "Sprints 1-12",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Cycle Time Absolute Deviation, for Junior, at Sprints 1-12.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "MAD patterns vary by seniority; only the junior panels show a clear improvement in AI-versus-control dispersion over time.",
+   "page": 15,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Junior",
+   "horizon": "Sprints 1-12",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Story Points Absolute Deviation, for Junior, at Sprints 1-12.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure 7: Cycle Time distributions and boxplots for AI and non-AI software engineers during Sprints 1–12 (left) and Sprints 13–24 (right), stratified by seniority: Junior, Medior, and Senior from top to bottom.",
+   "page": 11,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Junior",
+   "horizon": "Sprints 13-24",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Cycle Time, for Junior, at Sprints 13-24.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 8: The histograms and boxplots of the story points delivered by software engineers for the first 12 sprints (left) and for the last 12 sprints (right).",
+   "page": 12,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Junior",
+   "horizon": "Sprints 13-24",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Story Points delivered, for Junior, at Sprints 13-24.",
+   "check": "page"
+  },
+  {
+   "quote": "in the late period the AI MAD is higher than the non-AI MAD for juniors (1.90 vs. 1.64) and mediors (5.35 vs. 1.56).",
+   "page": 14,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Junior",
+   "horizon": "Sprints 13-24",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Cycle Time Absolute Deviation, for Junior, at Sprints 13-24.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "MAD patterns vary by seniority; only the junior panels show a clear improvement in AI-versus-control dispersion over time.",
+   "page": 15,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Junior",
+   "horizon": "Sprints 13-24",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Story Points Absolute Deviation, for Junior, at Sprints 13-24.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure 7: Cycle Time distributions and boxplots for AI and non-AI software engineers during Sprints 1–12 (left) and Sprints 13–24 (right), stratified by seniority: Junior, Medior, and Senior from top to bottom.",
+   "page": 11,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Medior",
+   "horizon": "Sprints 1-12",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Cycle Time, for Medior, at Sprints 1-12.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 8: The histograms and boxplots of the story points delivered by software engineers for the first 12 sprints (left) and for the last 12 sprints (right).",
+   "page": 12,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Medior",
+   "horizon": "Sprints 1-12",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Story Points delivered, for Medior, at Sprints 1-12.",
+   "check": "page"
+  },
+  {
+   "quote": "AI users show smaller deviations in several panels, but this is not universal: in the late period the AI MAD is higher than the non-AI MAD for juniors",
+   "page": 14,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Medior",
+   "horizon": "Sprints 1-12",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Cycle Time Absolute Deviation, for Medior, at Sprints 1-12.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "MAD patterns vary by seniority; only the junior panels show a clear improvement in AI-versus-control dispersion over time.",
+   "page": 15,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Medior",
+   "horizon": "Sprints 1-12",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Story Points Absolute Deviation, for Medior, at Sprints 1-12.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure 7: Cycle Time distributions and boxplots for AI and non-AI software engineers during Sprints 1–12 (left) and Sprints 13–24 (right), stratified by seniority: Junior, Medior, and Senior from top to bottom.",
+   "page": 11,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Medior",
+   "horizon": "Sprints 13-24",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Cycle Time, for Medior, at Sprints 13-24.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 8: The histograms and boxplots of the story points delivered by software engineers for the first 12 sprints (left) and for the last 12 sprints (right).",
+   "page": 12,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Medior",
+   "horizon": "Sprints 13-24",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Story Points delivered, for Medior, at Sprints 13-24.",
+   "check": "page"
+  },
+  {
+   "quote": "in the late period the AI MAD is higher than the non-AI MAD for juniors (1.90 vs. 1.64) and mediors (5.35 vs. 1.56).",
+   "page": 14,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Medior",
+   "horizon": "Sprints 13-24",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Cycle Time Absolute Deviation, for Medior, at Sprints 13-24.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "MAD patterns vary by seniority; only the junior panels show a clear improvement in AI-versus-control dispersion over time.",
+   "page": 15,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Medior",
+   "horizon": "Sprints 13-24",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Story Points Absolute Deviation, for Medior, at Sprints 13-24.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure 7: Cycle Time distributions and boxplots for AI and non-AI software engineers during Sprints 1–12 (left) and Sprints 13–24 (right), stratified by seniority: Junior, Medior, and Senior from top to bottom.",
+   "page": 11,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Senior",
+   "horizon": "Sprints 1-12",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Cycle Time, for Senior, at Sprints 1-12.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 8: The histograms and boxplots of the story points delivered by software engineers for the first 12 sprints (left) and for the last 12 sprints (right).",
+   "page": 12,
+   "estimand_id": "E42",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Senior",
+   "horizon": "Sprints 1-12",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Story Points delivered, for Senior, at Sprints 1-12.",
+   "check": "page"
+  },
+  {
+   "quote": "AI users show smaller deviations in several panels, but this is not universal: in the late period the AI MAD is higher than the non-AI MAD for juniors",
+   "page": 14,
+   "estimand_id": "E43",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Senior",
+   "horizon": "Sprints 1-12",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Cycle Time Absolute Deviation, for Senior, at Sprints 1-12.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "MAD patterns vary by seniority; only the junior panels show a clear improvement in AI-versus-control dispersion over time.",
+   "page": 15,
+   "estimand_id": "E44",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Senior",
+   "horizon": "Sprints 1-12",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Story Points Absolute Deviation, for Senior, at Sprints 1-12.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "Figure 7: Cycle Time distributions and boxplots for AI and non-AI software engineers during Sprints 1–12 (left) and Sprints 13–24 (right), stratified by seniority: Junior, Medior, and Senior from top to bottom.",
+   "page": 11,
+   "estimand_id": "E45",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "Senior",
+   "horizon": "Sprints 13-24",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 7"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Cycle Time, for Senior, at Sprints 13-24.",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 8: The histograms and boxplots of the story points delivered by software engineers for the first 12 sprints (left) and for the last 12 sprints (right).",
+   "page": 12,
+   "estimand_id": "E46",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "Senior",
+   "horizon": "Sprints 13-24",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 8"
+   ],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Story Points delivered, for Senior, at Sprints 13-24.",
+   "check": "page"
+  },
+  {
+   "quote": "AI users show smaller deviations in several panels, but this is not universal: in the late period the AI MAD is higher than the non-AI MAD for juniors",
+   "page": 14,
+   "estimand_id": "E47",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "Senior",
+   "horizon": "Sprints 13-24",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Cycle Time Absolute Deviation, for Senior, at Sprints 13-24.",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "MAD patterns vary by seniority; only the junior panels show a clear improvement in AI-versus-control dispersion over time.",
+   "page": 15,
+   "estimand_id": "E48",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "Senior",
+   "horizon": "Sprints 13-24",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Software engineering tasks, AI users versus Non-AI users on Story Points Absolute Deviation, for Senior, at Sprints 13-24.",
+   "check": "elsewhere"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "While junior software engineers achieve a higher initial coding speed when using AI tools, their work requires more refinement.",
+   "page": 10,
+   "label": "Junior",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Software engineers classified with a junior seniority level.",
+   "ordered_by": "seniority",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "Lastly, medior software engineers may be the ones that have sufficient understanding about their tasks while they are just building up their workflows making it is easy to integrate the new tools.",
+   "page": 10,
+   "label": "Medior",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Software engineers classified with a medior seniority level.",
+   "ordered_by": "seniority",
+   "position": "middle",
+   "check": "page"
+  },
+  {
+   "quote": "According to an intuitive narration senior software engineers on the other hand have already built up their effective workflows and the introduction of the new tools often proves to be difficult to apply into these.",
+   "page": 10,
+   "label": "Senior",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Software engineers classified with a senior seniority level.",
+   "ordered_by": "seniority",
+   "position": "high",
+   "check": "page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "The first set contains data from the first 12 sprints of the measurements, while the second contains data from the last 12 sprints.",
+   "page": 10,
+   "label": "Sprints 1-12",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The first 12 iterations (sprints) of the study period.",
+   "check": "page"
+  },
+  {
+   "quote": "As shown, the median cycle time is lower for AI users than for non-AI users in both measurement periods, with the relative difference changing from −9% in Sprints 1–12 to −11% in Sprints 13–24, even while extreme data points substantially affect the averages.",
+   "page": 11,
+   "label": "Sprints 13-24",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "The last 12 iterations (sprints) of the study period.",
+   "check": "near_page"
+  }
+ ]
+}

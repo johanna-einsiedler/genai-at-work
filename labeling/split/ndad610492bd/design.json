@@ -1,0 +1,366 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "Through a set of controlled experiments that varied user expertise and process structure, we observed that AI can substantially accelerate code production",
+   "page": 6,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "quasi_experiment",
+   "quote": "we conducted three experiments: 1) the AI was tasked with generating the final project outcome solely from the initially provided information, 2) development proceeded under the assumption that the user had limited software engineering knowledge, and 3) development adopted a structured software engineering methodology",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "none",
+   "quote": "The success of each project was evaluated based on whether the resulting software product satisfied the requirements specified by the user.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "across_person",
+   "quote": "we conducted three experiments: 1) the AI was tasked with generating the final project outcome solely from the initially provided information, 2) development proceeded under the assumption that the user had limited software engineering knowledge, and 3) development adopted a structured software engineering methodology",
+   "page": 3,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "we asked a non-CS colleague to complete the project",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "experimental_data"
+   ],
+   "quote": "Through a set of controlled experiments that varied user expertise and process structure",
+   "page": 6,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "period_start_month": null,
+  "period_end_year": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "period_end_month": null,
+  "sample_size": {
+   "value": 2,
+   "quote": "we asked a non-CS colleague to complete the project",
+   "page": 3,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 0
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 0
+  },
+  "focus_topic": {
+   "value": "substitute_complement",
+   "quote": "This study has an educational purpose, encouraging students to critically assess whether AI can truly replace developers.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 0,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "The primary objective of this study is to analyze how software engineering knowledge affects the effective use of AI in software development.",
+   "page": 2,
+   "_check": "page"
+  },
+  "study_notes": "The study conducts three demonstrations: AI-alone, a non-CS colleague with AI, and a software developer with AI. The sample size reflects the two human participants in the latter two experiments.",
+  "confidence": {
+   "design": {
+    "level": "medium",
+    "notes": "It is a quasi-experiment / descriptive study with n=2 human subjects testing the tool's effectiveness given different expertise levels."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Server/URL analyzer development",
+   "task_label": {
+    "value": "programming",
+    "quote": "The project is about developing a server/URL analyzer. It is a web-based analysis tool.",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "The project is about developing a server/URL analyzer. It is a web-based analysis tool.",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "The success of each project was evaluated based on whether the resulting software product satisfied the requirements specified by the user.",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "This application must use Java and the Spring framework. It should be three tiered with a separate web server, application server, and database server.",
+    "page": 2,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "The task required professional knowledge of software engineering principles, Java, the Spring framework, three-tier architecture (web, application, database servers), JPA, and REST APIs, to properly guide the AI and integrate its outputs.",
+    "quote": "This application must use Java and the Spring framework. It should be three tiered with a separate web server, application server, and database server.",
+    "page": 2,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "The goal was clearly defined as building a web-based server/URL analyzer. However, the path required breaking down the development process into sequential stages (requirements, design, implementation, testing) and configuring the environment, which was not explicitly detailed.",
+    "quote": "development adopted a structured software engineering methodology in which the development tasks were organized into sequential stages.",
+    "page": 2,
+    "_check": "near_page"
+   },
+   "interdependence": {
+    "value": "The task was highly interdependent, involving a three-tier architecture where the frontend (web server) had to communicate correctly with the backend (application server) via REST APIs, which in turn relied on a database server using JPA.",
+    "quote": "The web server will communicate with the application server via HTTP REST APIs.",
+    "page": 2,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "The task required setting up a development environment using an IDE (IntelliJ IDEA), installing JDK and Maven/Gradle, configuring a database (MySQL or H2), and managing dependencies.",
+    "quote": "unable to perform essential prerequisites such as installing the JDK and Maven, executing the build lifecycle (e.g., mvn clean install), deploying artifacts",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_notes": "The listed task focuses on the developer (expert) condition and the AI-alone baseline.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Monolithic request (AI only)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "ai_alone",
+      "quote": "In the first experiment, the AI was tasked with generating the final project outcome solely from the initially provided information.",
+      "page": 2,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "AI model",
+      "quote": "development of the application using generative AI alone provides an example showing deficiencies and limitations",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "development of the application using generative AI alone provides an example showing deficiencies and limitations",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "development of the application using generative AI alone provides an example showing deficiencies and limitations",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "development of the application using generative AI alone provides an example showing deficiencies and limitations",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "development of the application using generative AI alone provides an example showing deficiencies and limitations",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "In the first experiment, the AI was tasked with generating the final project outcome solely from the initially provided information.",
+      "quote": "In the first experiment, the AI was tasked with generating the final project outcome solely from the initially provided information.",
+      "page": 2
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "development of the application using generative AI alone provides an example showing deficiencies and limitations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "development of the application using generative AI alone provides an example showing deficiencies and limitations",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "The model produced static source text and could not interact with or configure the host operating system.",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "In the first experiment, the AI was tasked with generating the final project outcome solely from the initially provided information.",
+      "page": 2,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described as an AI-only baseline attempt."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Structured SDLC methodology",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "software developer",
+      "quote": "we will complete the project with a software developer who can apply their software engineering knowledge.",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "we will complete the project with a software developer who can apply their software engineering knowledge.",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "we will complete the project with a software developer who can apply their software engineering knowledge.",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we will complete the project with a software developer who can apply their software engineering knowledge.",
+      "page": 4,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "we will complete the project with a software developer who can apply their software engineering knowledge.",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 1,
+      "quote": "we will complete the project with a software developer who can apply their software engineering knowledge.",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "the third experiment adopted a structured software engineering methodology in which the development tasks were organized into sequential stages.",
+      "quote": "the third experiment adopted a structured software engineering methodology in which the development tasks were organized into sequential stages.",
+      "page": 2
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "an AI model was tasked with inferring and refining the requirements.",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "2026, March 11–13, 2026, Honolulu, HI, USA based on the software engineering knowledge required at each step in order to progressively complete the program",
+      "page": 5,
+      "proposed": null,
+      "model_quote": "AI was instructed to perform tasks based on the software engineering knowledge required at each step in order to progressively complete the program.",
+      "_check": "snapped"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "2026, March 11–13, 2026, Honolulu, HI, USA based on the software engineering knowledge required at each step in order to progressively complete the program",
+      "page": 5,
+      "model_quote": "AI was instructed to perform tasks based on the software engineering knowledge required at each step in order to progressively complete the program.",
+      "_check": "snapped"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Since AI is currently unable to generate all files within the program at an executable level when instructed to create the entire project",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "2026, March 11–13, 2026, Honolulu, HI, USA based on the software engineering knowledge required at each step in order to progressively complete the program",
+      "page": 5,
+      "model_quote": "AI was instructed to perform tasks based on the software engineering knowledge required at each step in order to progressively complete the program.",
+      "_check": "snapped"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Expert interaction with the AI tool is detailed."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Programming task is clearly described."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Detailed context is provided on the software architecture and requirements."
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,723 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "6-month controlled study: Baseline (months 1–2, 347 incidents), RAG intervention (months 3–4), comparative analysis (months 5–6) with randomized method assignment.",
+   "page": 4,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "field_rct",
+   "quote": "6-month controlled study: Baseline (months 1–2, 347 incidents), RAG intervention (months 3–4), comparative analysis (months 5–6) with randomized method assignment.",
+   "page": 4,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "random_assignment",
+   "quote": "comparative analysis (months 5–6) with randomized method assignment.",
+   "page": 4,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "Junior engineers particularly benefited from this filtering",
+   "page": 5,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "experimental_data",
+    "private_admin_data"
+   ],
+   "quote": "Synthetic Dataset: Generated 2.3M events... Partner Data: Three organizations under signed DPAs",
+   "page": 4,
+   "proposed": null,
+   "_check": "fragments"
+  },
+  "period_start_year": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "period_start_month": null,
+  "period_end_year": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "period_end_month": null,
+  "sample_size": {
+   "value": -1,
+   "quote": "6-month controlled study: Baseline (months 1–2, 347 incidents)",
+   "page": 4,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 0
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 0
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "These improvements translate to substantial operational cost savings and improved developer productivity",
+   "page": 6,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 0,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "These improvements translate to substantial operational cost savings and improved developer productivity in large-scale enterprise environments.",
+   "page": 6,
+   "_check": "page"
+  },
+  "study_notes": "The study mentions evaluating over 347 incidents initially, and multiple interventions, but does not state the exact number of unique engineers in the analytical sample.",
+  "confidence": {
+   "design": {
+    "level": "medium",
+    "notes": "Experimental details are provided with randomization, but the exact N of humans is not stated explicitly."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Fault diagnosis in enterprise systems",
+   "task_label": {
+    "value": "analytical_problem_solving",
+    "quote": "understand natural language descriptions of problems, reason about code semantics, and generate human-readable explanations.",
+    "page": 1,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "experienced engineers sift through log files, examine code patterns, and correlate performance metrics",
+    "page": 1,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "Diagnostic Accuracy: Percentage where RAG’s top-3 recommendations matched ground truth validated by senior engineers.",
+    "page": 4,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "The user interface is built using FastAPI, providing RESTful endpoints for integration with existing development tools",
+    "page": 3,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Engineers need knowledge of log correlation, code patterns, and distributed system architectures.",
+    "quote": "experienced engineers sift through log files, examine code patterns, and correlate performance metrics with recent changes.",
+    "page": 1,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Identify the root cause of failures from system logs and code.",
+    "quote": "identify root causes.",
+    "page": 1,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "The engineers analyze multiple logs, traces, and metrics to reach a conclusion.",
+    "quote": "correlating disparate data sources application logs, stack traces, code repositories, and performance test results",
+    "page": 1,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Logs, traces, code repositories, and performance metrics from the enterprise system.",
+    "quote": "application logs, stack traces, code repositories, and performance test results",
+    "page": 1,
+    "_check": "page"
+   },
+   "task_notes": "",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Traditional Method",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services",
+      "page": 3,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "engineers",
+      "quote": "validated by senior engineers.",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "validated by senior engineers.",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "validated by senior engineers.",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Partner Data: Three organizations under signed DPAs",
+      "page": 4,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Partner Data: Three organizations under signed DPAs",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Traditional debugging using manual analysis, logs, and performance metrics without AI assistance.",
+      "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services",
+      "page": 3
+     },
+     "arm_notes": "",
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described as a manual traditional process."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "RAG-Based",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "engineers",
+      "quote": "validated by senior engineers.",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "validated by senior engineers.",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "validated by senior engineers.",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Partner Data: Three organizations under signed DPAs",
+      "page": 4,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Partner Data: Three organizations under signed DPAs",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "RAG-based Code Intelligence Framework combining static code analysis, dynamic logs, and performance test data.",
+      "quote": "RAG-based Code Intelligence Framework that combines the reasoning capabilities of LLMs with contextual retrieval",
+      "page": 1
+     },
+     "arm_notes": "",
+     "ai_model": {
+      "value": "Mistral-7B or GPT-4",
+      "quote": "The system supports both OpenAI’s GPT-4 and open-source alternatives like Mistral-7B",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "The system generates structured outputs including root cause analysis, confidence assessments, and prioritized fix recommendations, which are then presented through the developer console interface.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "",
+      "page": 0
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "The system generates structured outputs including root cause analysis, confidence assessments, and prioritized fix recommendations, which are then presented through the developer console interface.",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "comparative analysis (months 5–6) with randomized method assignment.",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "RAG intervention described clearly."
+      }
+     }
+    },
+    {
+     "arm_id": "C2",
+     "arm_label": "RAG without Reranking",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "With vs No Reranking: Reranking improved accuracy by 12% (89% vs 77%).",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "engineers",
+      "quote": "validated by senior engineers.",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "validated by senior engineers.",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "validated by senior engineers.",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Partner Data: Three organizations under signed DPAs",
+      "page": 4,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Partner Data: Three organizations under signed DPAs",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "RAG framework without the reranking component for retrieved context items.",
+      "quote": "With vs No Reranking: Reranking improved accuracy by 12% (89% vs 77%).",
+      "page": 4
+     },
+     "arm_notes": "",
+     "ai_model": {
+      "value": "Mistral-7B or GPT-4",
+      "quote": "The system supports both OpenAI’s GPT-4 and open-source alternatives like Mistral-7B",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "The system generates structured outputs including root cause analysis, confidence assessments, and prioritized fix recommendations, which are then presented through the developer console interface.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "",
+      "page": 0
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "The system generates structured outputs including root cause analysis, confidence assessments, and prioritized fix recommendations, which are then presented through the developer console interface.",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "comparative analysis (months 5–6) with randomized method assignment.",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Ablation study setting."
+      }
+     }
+    },
+    {
+     "arm_id": "C3",
+     "arm_label": "Naive chunking",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "Tree-sitter vs Naive: 30% MTTR improvement from semantic chunking.",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "engineers",
+      "quote": "validated by senior engineers.",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "validated by senior engineers.",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "validated by senior engineers.",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Partner Data: Three organizations under signed DPAs",
+      "page": 4,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Partner Data: Three organizations under signed DPAs",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "RAG framework using naive chunking instead of semantic Tree-sitter parsing.",
+      "quote": "Tree-sitter vs Naive: 30% MTTR improvement from semantic chunking.",
+      "page": 4
+     },
+     "arm_notes": "",
+     "ai_model": {
+      "value": "Mistral-7B or GPT-4",
+      "quote": "The system supports both OpenAI’s GPT-4 and open-source alternatives like Mistral-7B",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "The system generates structured outputs including root cause analysis, confidence assessments, and prioritized fix recommendations, which are then presented through the developer console interface.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "",
+      "page": 0
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "The system generates structured outputs including root cause analysis, confidence assessments, and prioritized fix recommendations, which are then presented through the developer console interface.",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "comparative analysis (months 5–6) with randomized method assignment.",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Ablation study setting."
+      }
+     }
+    },
+    {
+     "arm_id": "C4",
+     "arm_label": "Mistral-7B",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "engineers",
+      "quote": "validated by senior engineers.",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "validated by senior engineers.",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "validated by senior engineers.",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Partner Data: Three organizations under signed DPAs",
+      "page": 4,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Partner Data: Three organizations under signed DPAs",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "RAG framework utilizing the Mistral-7B model as the LLM engine.",
+      "quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost",
+      "page": 4
+     },
+     "arm_notes": "",
+     "ai_model": {
+      "value": "Mistral-7B",
+      "quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "The system generates structured outputs including root cause analysis, confidence assessments, and prioritized fix recommendations, which are then presented through the developer console interface.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "",
+      "page": 0
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "The system generates structured outputs including root cause analysis, confidence assessments, and prioritized fix recommendations, which are then presented through the developer console interface.",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "comparative analysis (months 5–6) with randomized method assignment.",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Ablation study setting."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "GPT-4",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "engineers",
+      "quote": "validated by senior engineers.",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "validated by senior engineers.",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "validated by senior engineers.",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Partner Data: Three organizations under signed DPAs",
+      "page": 4,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Partner Data: Three organizations under signed DPAs",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "RAG framework utilizing the GPT-4 model as the LLM engine.",
+      "quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost",
+      "page": 4
+     },
+     "arm_notes": "",
+     "ai_model": {
+      "value": "GPT-4",
+      "quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "The system generates structured outputs including root cause analysis, confidence assessments, and prioritized fix recommendations, which are then presented through the developer console interface.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "",
+      "page": 0
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "The system generates structured outputs including root cause analysis, confidence assessments, and prioritized fix recommendations, which are then presented through the developer console interface.",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "comparative analysis (months 5–6) with randomized method assignment.",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Ablation study setting."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task and setting are clearly described."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Good details regarding what engineers do."
+    }
+   }
+  }
+ ]
+}

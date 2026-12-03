@@ -1,0 +1,877 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "average number of cases handled per day by cooperating mental health experts increased from 20 to 60",
+   "page": 6,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "quasi_experiment",
+   "quote": "After six months of operation, real online business data was collected and analyzed",
+   "page": 6,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "pre_post",
+   "quote": "After integrating the system, the average number of cases handled per day by cooperating mental health experts increased from 20 to 60",
+   "page": 6,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "After integrating the system, the average number of cases handled per day by cooperating mental health experts increased",
+   "page": 6,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "average number of cases handled per day by cooperating mental health experts",
+   "page": 6,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "private_admin_data"
+   ],
+   "quote": "real online business data was collected and analyzed",
+   "page": 6,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "period_start_month": null,
+  "period_end_year": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "period_end_month": null,
+  "sample_size": {
+   "value": -1,
+   "quote": "monthly service usage consistently exceeding 30,000+ users",
+   "page": 6,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 0
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 0
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 0
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "boosting expert efficiency by 200%. This allowed limited expert resources to cover a broader user base.",
+   "page": 6,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 0,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "boosting expert efficiency by 200%",
+   "page": 6,
+   "_check": "page"
+  },
+  "study_notes": "The paper includes an AI-only benchmarking task (T1) and a real-world pre/post deployment evaluation (T2). Total sample size of the human experts is not explicitly stated.",
+  "confidence": {
+   "design": {
+    "level": "medium",
+    "notes": "Exact start and end dates, as well as the number of experts in the quasi-experiment, are not specified."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Evaluation of different RAG retrieval configurations",
+   "task_label": {
+    "value": null,
+    "quote": "",
+    "page": 0,
+    "proposed": null
+   },
+   "soc_major_group": {
+    "value": "29",
+    "quote": "mental health knowledge base, which contains over 50,000 anonymized psychological Q&A data",
+    "page": 4,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "Top-5 Recall Accuracy (Recall@5): This metric indicates the proportion of correct answers within the top 5 knowledge segments",
+    "page": 5,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "custom-built mental health QA test set",
+    "page": 5,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Clinical mental health and psychology domain knowledge necessary to answer complex crisis intervention and PTSD/depression questions.",
+    "quote": "The test scenarios cover a range of core psychological issues, including suicide intervention, post-traumatic stress disorder (PTSD), anxiety, and depression",
+    "page": 5,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Answer the user's query by retrieving relevant psychological knowledge from the database.",
+    "quote": "This metric indicates the proportion of correct answers within the top 5 knowledge segments retrieved by the system.",
+    "page": 5,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Single QA turns with independent evaluation of retrieved documents.",
+    "quote": "the set of relevant documents corresponding to the i-th query",
+    "page": 5,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "A database of 50,000 anonymized psychological Q&A data and crisis intervention guidelines.",
+    "quote": "mental health knowledge base, which contains over 50,000 anonymized psychological Q&A data... and crisis intervention guidelines",
+    "page": 4,
+    "_check": "fragments"
+   },
+   "task_notes": "This is an AI-only task where the system evaluates different RAG retrieval algorithms on a custom QA dataset. No humans performed the task.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Baseline RAG",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "The baseline RAG recall rate (Top-5 of single-path vector retrieval",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Mental health QA test set",
+      "quote": "custom-built mental health QA test set",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "custom-built mental health QA test set",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "custom-built mental health QA test set",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "custom-built mental health QA test set. This test set contains 2,000 expert-labeled Q&A pairs",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "custom-built mental health QA test set",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Baseline RAG utilizing single-path retrieval",
+      "quote": "baseline RAG recall rate (Top-5 of single-path vector retrieval in AICA-P17 was 79.31%)",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Baseline RAG",
+      "quote": "Baseline RAG",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "Baseline RAG",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "Baseline RAG",
+      "page": 6,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Baseline RAG",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Baseline RAG",
+      "page": 6,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described as an AI-only baseline configuration."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Hybrid Retrieval",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Mental health QA test set",
+      "quote": "custom-built mental health QA test set",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "custom-built mental health QA test set",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "custom-built mental health QA test set",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "custom-built mental health QA test set. This test set contains 2,000 expert-labeled Q&A pairs",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "custom-built mental health QA test set",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Parallel execution of sparse and dense retrieval",
+      "quote": "hybrid retrieval architecture, executing both sparse and dense retrieval in parallel and integrating the complementary signals from each",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Hybrid Retrieval RAG",
+      "quote": "Hybrid Retrieval",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "Hybrid Retrieval",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "Hybrid Retrieval",
+      "page": 6,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Hybrid Retrieval",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Hybrid Retrieval",
+      "page": 6,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described AI-only intermediate configuration."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "Domain-Augmented RAG",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Mental health QA test set",
+      "quote": "custom-built mental health QA test set",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "custom-built mental health QA test set",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "custom-built mental health QA test set",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "custom-built mental health QA test set. This test set contains 2,000 expert-labeled Q&A pairs",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "custom-built mental health QA test set",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Domain-adaptive optimization on top of the hybrid retrieval",
+      "quote": "domain-adaptive optimization on top of the hybrid retrieval. This included three key improvements: (1) Tokenization Optimization... (2) Dynamic Weight Adjustment... (3) Final Re-ranking Model",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Domain-Augmented RAG",
+      "quote": "Domain-Augmented RAG",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "Domain-Augmented RAG",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "Domain-Augmented RAG",
+      "page": 6,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Domain-Augmented RAG",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Domain-Augmented RAG",
+      "page": 6,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described final AI-only configuration."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Straightforward AI benchmarking task without human participants."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Task structure is closed QA based on a dataset."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "Real-world online business deployment",
+   "task_label": {
+    "value": "customer_interaction",
+    "quote": "serving or dealing with customers, clients or other outside parties in a live, two-way exchange",
+    "page": 5,
+    "proposed": null,
+    "_check": "not_found"
+   },
+   "soc_major_group": {
+    "value": "29",
+    "quote": "average number of cases handled per day by cooperating mental health experts",
+    "page": 6,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "average number of cases handled per day by cooperating mental health experts",
+    "page": 6,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "real online business data was collected and analyzed",
+    "page": 6,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Professional mental health expertise and ability to handle online counseling and crisis interventions.",
+    "quote": "average number of cases handled per day by cooperating mental health experts",
+    "page": 6,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Provide emotional support and counseling to users through the online system.",
+    "quote": "focus their energy on the most critical communication and intervention tasks",
+    "page": 5,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Multi-turn conversational counseling with users in distress.",
+    "quote": "interrupts the standard conversation flow, sends predefined comforting phrases, and seamlessly transfers the session to the second-tier human experts",
+    "page": 5,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "User profile metrics, emotion heatmaps, stress source identification, suicide risk scores, and AI summaries.",
+    "quote": "real-time user profile metrics, including emotion heatmaps, stress source identification, and suicide risk scores",
+    "page": 4,
+    "_check": "page"
+   },
+   "task_notes": "Evaluates the quasi-experimental pre/post deployment outcomes for experts handling mental health cases online.",
+   "arms": [
+    {
+     "arm_id": "C2",
+     "arm_label": "Experts before system",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "After integrating the system, the average number of cases handled per day by cooperating mental health experts increased from 20 to 60",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "cooperating mental health experts",
+      "quote": "cooperating mental health experts",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "cooperating mental health experts",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "cooperating mental health experts",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "cooperating mental health experts",
+      "page": 6,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "RMB",
+      "page": 6,
+      "_check": "empty"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Traditional practice of cooperating mental health experts handling cases without the AI system",
+      "quote": "After integrating the system, the average number of cases handled per day by cooperating mental health experts increased from 20 to 60",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "After integrating the system, the average number of cases handled per day by cooperating mental health experts increased",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Exact pre-period expert numbers not reported."
+      }
+     }
+    },
+    {
+     "arm_id": "C3",
+     "arm_label": "Market baseline",
+     "is_baseline": true,
+     "control_type": {
+      "value": "external_norm",
+      "quote": "cost per effective consultation was reduced from approximately 200 RMB in the market",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Market average",
+      "quote": "approximately 200 RMB in the market",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "approximately 200 RMB in the market",
+      "page": 6,
+      "proposed": "Market benchmark",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "approximately 200 RMB in the market",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "approximately 200 RMB in the market",
+      "page": 6,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "RMB",
+      "page": 6,
+      "_check": "empty"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Market baseline cost for an effective mental health consultation",
+      "quote": "approximately 200 RMB in the market",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "approximately 200 RMB in the market",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Market baseline directly quoted."
+      }
+     }
+    },
+    {
+     "arm_id": "C4",
+     "arm_label": "No comparison",
+     "is_baseline": true,
+     "control_type": {
+      "value": "none",
+      "quote": "monthly service usage consistently exceeding 30,000+ users",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "System users",
+      "quote": "monthly service usage consistently exceeding 30,000+ users",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "recipients",
+      "quote": "monthly service usage consistently exceeding 30,000+ users",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "novice",
+      "quote": "monthly service usage consistently exceeding 30,000+ users",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "monthly service usage consistently exceeding 30,000+ users",
+      "page": 6,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "RMB",
+      "page": 6,
+      "_check": "empty"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Descriptive baseline for single arm outcomes",
+      "quote": "monthly service usage consistently exceeding 30,000+ users",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "monthly service usage consistently exceeding 30,000+ users",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Users scale is descriptive baseline with no distinct control group."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "Deployed System",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 0,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "cooperating mental health experts",
+      "quote": "average number of cases handled per day by cooperating mental health experts",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "average number of cases handled per day by cooperating mental health experts",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "average number of cases handled per day by cooperating mental health experts",
+      "page": 6,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "average number of cases handled per day by cooperating mental health experts",
+      "page": 6,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "RMB",
+      "page": 6,
+      "_check": "empty"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 0
+     },
+     "arm_description": {
+      "value": "Use of the AI-driven dual-layer system for screening, preliminary responses, and expert handoff.",
+      "quote": "AI digital agent serves as the user's first point of contact... seamlessly transfers the session to the second-tier human experts' queue",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Xiao Yue Zhi Xin",
+      "quote": "real-world application performance of the \"Xiao Yue Zhi Xin\" system",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_acts_human_oversees",
+      "quote": "AI digital agent serves as the user's first point of contact... seamlessly transfers the session to the second-tier human experts' queue",
+      "page": 5,
+      "proposed": null,
+      "_check": "fragments"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "AI digital agent serves as the user's first point of contact",
+      "page": 5,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": true,
+      "quote": "AI digital agent serves as the user's first point of contact",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "After six months of operation, real online business data was collected and analyzed",
+      "page": 6,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Agentic AI first interacts with users then transfers to expert. Human expert N is not specified."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Customer interaction task where experts provide online counseling after AI triage."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Routine conversational structure is open ended."
+    }
+   }
+  }
+ ]
+}

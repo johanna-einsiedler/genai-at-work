@@ -1,0 +1,2107 @@
+{
+ "record_id": "nd46cde98fe0",
+ "title": "EnterpriseVal: Quantifying the Efficacy, Reliability and Value of Generative AI in the Enterprise",
+ "at": "2026-12-03 16:22",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 26879,
+  "output_tokens": 1809,
+  "thinking_tokens": 8642
+ },
+ "cost": 0.17917,
+ "tasks": [
+  {
+   "quote": "Analysts upload filings, research and spreads; the platform drafts one of 13 memo sections with inline citations; the analyst edits; a guidance-verification step checks the draft against credit-policy items.",
+   "page": 7,
+   "task_id": "T1",
+   "name": "Use Case B: credit-memo drafting",
+   "description": "Preparing the source-of-repayment section of a credit memo for a corporate borrower seeking a revolving credit facility.",
+   "sample": "practitioners",
+   "check": "page"
+  },
+  {
+   "quote": "Ten frequently used procedures were rewritten by two pipeline versions; owners estimated the effort to refine each output to publishable standard and the effort to transform it manually",
+   "page": 7,
+   "task_id": "T2",
+   "name": "Use Case C: procedure transformation",
+   "description": "Rewriting frequently used procedures to standardize them.",
+   "sample": "procedure owners",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Llama 4 has higher guidance recall (95% vs. 80%).",
+   "page": 7,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Llama 4",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "drafted credit-memo sections using Llama 4",
+   "sample": "practitioners",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Gemini 2.5 has higher fidelity (88% CP, 1.6% HR vs. 76%, 3.2%), capture and guidance precision",
+   "page": 7,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Gemini 2.5",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "drafted credit-memo sections using Gemini 2.5",
+   "sample": "practitioners",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Mean estimated manual effort was 27.4 h/document",
+   "page": 7,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Manual",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "manual transformation without AI",
+   "sample": "procedure owners",
+   "n": 10,
+   "n_quote": "Mean (n=10)",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "refinement after v1 was 10.6 h (−61%)",
+   "page": 7,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "pipeline v1",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "rewrite of procedures by pipeline v1",
+   "sample": "procedure owners",
+   "n": 10,
+   "n_quote": "Mean (n=10)",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "table_cells"
+  },
+  {
+   "quote": "and after v2 2.9 h over the seven documents with v2 outputs",
+   "page": 7,
+   "arm_id": "T3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "pipeline v2",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "rewrite of procedures by pipeline v2",
+   "sample": "procedure owners",
+   "n": 7,
+   "n_quote": "Mean (v2 subset, n=7)",
+   "n_page": 12,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Citation precision is the share of cited chunks actually used by the citing paragraph",
+   "page": 4,
+   "outcome_id": "O1",
+   "measure": "Citation precision (lenient)",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "human graded",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Key-element capture KEC = |K(g) ∩ K(y)|/|K(g)| is a recall measure against expert expectation",
+   "page": 4,
+   "outcome_id": "O2",
+   "measure": "Key-element capture",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "human graded",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table 4. Use Case B human-graded results. ↓ lower is better. Gate column applies Eq. 9 to point estimates for illustration; CIs to be added.",
+   "page": 7,
+   "outcome_id": "O3",
+   "measure": "Overall accuracy (composite)",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "human graded",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "irrelevance rate IR = 1 |y| P s 1[s /∈rel(x)] is a precision-like measure",
+   "page": 4,
+   "outcome_id": "O4",
+   "measure": "Irrelevance rate",
+   "unit": "%",
+   "direction": "down",
+   "how_measured": "human graded",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the hallucination rate is the share of assertive sentences unsupported by the permitted sources",
+   "page": 4,
+   "outcome_id": "O5",
+   "measure": "Hallucination rate",
+   "unit": "%",
+   "direction": "down",
+   "how_measured": "human graded",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Precision and recall of a guidance verification step against mandatory policy items",
+   "page": 4,
+   "outcome_id": "O6",
+   "measure": "Guidance precision",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "human graded",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Both models clear every outer threshold. Gemini 2.5 has higher fidelity (88% CP, 1.6% HR vs. 76%, 3.2%), capture and guidance precision; Llama 4 has higher guidance recall (95% vs. 80%).",
+   "page": 7,
+   "outcome_id": "O7",
+   "measure": "Guidance recall",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "human graded",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The normalised view (Figure 6) makes a second point: with equal weights and νmax = 3, EI is 2.45 for Gemini and 2.59 for Llama",
+   "page": 7,
+   "outcome_id": "O8",
+   "measure": "Efficacy Index (equal weights)",
+   "unit": "index",
+   "direction": "up",
+   "how_measured": "computed from threshold-normalised scores",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "with fidelity-weighted weights (0.30 HR, 0.25 CP, 0.15 each remaining) the order reverses to 2.62 vs. 2.37.",
+   "page": 7,
+   "outcome_id": "O9",
+   "measure": "Efficacy Index (fidelity-weighted weights)",
+   "unit": "index",
+   "direction": "up",
+   "how_measured": "computed from threshold-normalised scores",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "owners estimated the effort to refine each output to publishable standard and the effort to transform it manually",
+   "page": 7,
+   "outcome_id": "O10",
+   "measure": "Estimated effort per procedure",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "estimated by owners",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Bar chart comparing Gemini 2.5 and Llama 4 human-graded results.",
+   "page": 7,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 5",
+    "Figure 6"
+   ],
+   "statement": "In Use Case B: credit-memo drafting, Gemini 2.5 versus Llama 4 on Citation precision (lenient).",
+   "check": "not_found"
+  },
+  {
+   "quote": "Table 4. Use Case B human-graded results. ↓ lower is better.",
+   "page": 7,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 5",
+    "Figure 6"
+   ],
+   "statement": "In Use Case B: credit-memo drafting, Gemini 2.5 versus Llama 4 on Key-element capture.",
+   "check": "page"
+  },
+  {
+   "quote": "Gate column applies Eq. 9 to point estimates for illustration; CIs to be added.",
+   "page": 7,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 5"
+   ],
+   "statement": "In Use Case B: credit-memo drafting, Gemini 2.5 versus Llama 4 on Overall accuracy (composite).",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 6. Threshold-normalised scores νj (Use Case B). — Radar chart of threshold-normalised scores.",
+   "page": 8,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 5",
+    "Figure 6"
+   ],
+   "statement": "In Use Case B: credit-memo drafting, Gemini 2.5 versus Llama 4 on Irrelevance rate.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Gemini 2.5 has higher fidelity (88% CP, 1.6% HR vs. 76%, 3.2%)",
+   "page": 7,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 5",
+    "Figure 6"
+   ],
+   "statement": "In Use Case B: credit-memo drafting, Gemini 2.5 versus Llama 4 on Hallucination rate.",
+   "check": "page"
+  },
+  {
+   "quote": "Gemini 2.5 has higher fidelity (88% CP, 1.6% HR vs. 76%, 3.2%), capture and guidance precision",
+   "page": 7,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 5",
+    "Figure 6"
+   ],
+   "statement": "In Use Case B: credit-memo drafting, Gemini 2.5 versus Llama 4 on Guidance precision.",
+   "check": "page"
+  },
+  {
+   "quote": "Llama 4 has higher guidance recall (95% vs. 80%).",
+   "page": 7,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 5",
+    "Figure 6"
+   ],
+   "statement": "In Use Case B: credit-memo drafting, Gemini 2.5 versus Llama 4 on Guidance recall.",
+   "check": "page"
+  },
+  {
+   "quote": "with equal weights and νmax = 3, EI is 2.45 for Gemini and 2.59 for Llama",
+   "page": 7,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Use Case B: credit-memo drafting, Gemini 2.5 versus Llama 4 on Efficacy Index (equal weights).",
+   "check": "page"
+  },
+  {
+   "quote": "with fidelity-weighted weights (0.30 HR, 0.25 CP, 0.15 each remaining) the order reverses to 2.62 vs. 2.37.",
+   "page": 7,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Use Case B: credit-memo drafting, Gemini 2.5 versus Llama 4 on Efficacy Index (fidelity-weighted weights).",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 7. Use Case C estimated effort by document and pipeline version. — Estimated effort reduction by document across pipeline versions.",
+   "page": 8,
+   "estimand_id": "E10",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7",
+    "Figure 7"
+   ],
+   "statement": "In Use Case C: procedure transformation, pipeline v1 versus Manual on Estimated effort per procedure.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Table 7. Estimated effort per procedure (hours). n/a: no v2 output assessed.",
+   "page": 12,
+   "estimand_id": "E11",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "v2 subset",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Use Case C: procedure transformation, pipeline v1 versus Manual on Estimated effort per procedure, for v2 subset.",
+   "check": "page"
+  },
+  {
+   "quote": "−89% against the ten-document manual mean; −88% like-for-like, since the v2 subset’s manual mean is 25.0 h",
+   "page": 7,
+   "estimand_id": "E12",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "v2 subset",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7",
+    "Figure 7"
+   ],
+   "statement": "In Use Case C: procedure transformation, pipeline v2 versus Manual on Estimated effort per procedure, for v2 subset.",
+   "check": "page"
+  },
+  {
+   "quote": "The v1→v2 improvement is consistent within documents, the more credible signal.",
+   "page": 7,
+   "estimand_id": "E13",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "T2",
+   "outcome_id": "O10",
+   "subgroup": "v2 subset",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 7",
+    "Figure 7"
+   ],
+   "statement": "In Use Case C: procedure transformation, pipeline v2 versus pipeline v1 on Estimated effort per procedure, for v2 subset.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "E1_main",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Main results table for Use Case B.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Gemini 2.5, Llama 4",
+    "row": "Citation precision (lenient)",
+    "page": 7
+   },
+   "specification": "Raw score comparison",
+   "n_ref": null,
+   "mean_ref": 76.0,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 88.0,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "| Citation precision (lenient) | >65 | >70 | 88.0 | 76.0 | both SCALE |",
+   "page": 7,
+   "text_quote": "Both models clear every outer threshold. Gemini 2.5 has higher fidelity (88% CP, 1.6% HR vs. 76%, 3.2%), capture and guidance precision;",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E2_main",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Main results table for Use Case B.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Gemini 2.5, Llama 4",
+    "row": "Key-element capture",
+    "page": 7
+   },
+   "specification": "Raw score comparison",
+   "n_ref": null,
+   "mean_ref": 96.0,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 99.0,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "| Key-element capture | >50 | >55 | 99.0 | 96.0 | both SCALE |",
+   "page": 7,
+   "text_quote": "Frontier models wrapped in retrieval and citation scaffolding reached 1.6–3.2% hallucination and 96–99% key-element capture on genuine wholesale-credit documents",
+   "text_page": 8,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E3_main",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Main results table for Use Case B.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Gemini 2.5, Llama 4",
+    "row": "Overall accuracy (composite)",
+    "page": 7
+   },
+   "specification": "Raw score comparison",
+   "n_ref": null,
+   "mean_ref": 86.0,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 93.5,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "| Overall accuracy (composite) | – | – | 93.5 | 86.0 | not gated |",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E4_main",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Main results table for Use Case B.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Gemini 2.5, Llama 4",
+    "row": "Irrelevance rate↓",
+    "page": 7
+   },
+   "specification": "Raw score comparison",
+   "n_ref": null,
+   "mean_ref": 28.0,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 23.0,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "| Irrelevance rate↓ | <50 | <55 | 23.0 | 28.0 | both SCALE |",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E5_main",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Main results table for Use Case B.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Gemini 2.5, Llama 4",
+    "row": "Hallucination rate↓",
+    "page": 7
+   },
+   "specification": "Raw score comparison",
+   "n_ref": null,
+   "mean_ref": 3.2,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 1.6,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "| Hallucination rate↓ | <10 | <5 | 1.6 | 3.2 | both SCALE |",
+   "page": 7,
+   "text_quote": "Both models clear every outer threshold. Gemini 2.5 has higher fidelity (88% CP, 1.6% HR vs. 76%, 3.2%)",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E6_main",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Main results table for Use Case B.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Gemini 2.5, Llama 4",
+    "row": "Guidance precision",
+    "page": 7
+   },
+   "specification": "Raw score comparison",
+   "n_ref": null,
+   "mean_ref": 93.0,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 98.0,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "| Guidance precision | >75 | >80 | 98.0 | 93.0 | both SCALE |",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E7_main",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Main results table for Use Case B.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Gemini 2.5, Llama 4",
+    "row": "Guidance recall",
+    "page": 7
+   },
+   "specification": "Raw score comparison",
+   "n_ref": null,
+   "mean_ref": 95.0,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 80.0,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "| Guidance recall | >75 | >80 | 80.0 | 95.0 | G CONDITIONAL; L SCALE |",
+   "page": 7,
+   "text_quote": "Llama 4 has higher guidance recall (95% vs. 80%).",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E8_main",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Described in the text as the primary equal-weight index.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 8
+   },
+   "specification": "Computed index with equal weights",
+   "n_ref": null,
+   "mean_ref": 2.59,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 2.45,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The normalised view (Figure 6) makes a second point: with equal weights and νmax = 3, EI is 2.45 for Gemini and 2.59 for Llama",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "E9_main",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Presented alongside the equal-weights index in text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 8
+   },
+   "specification": "Computed index with fidelity-weighted weights",
+   "n_ref": null,
+   "mean_ref": 2.37,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 2.62,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "with fidelity-weighted weights (0.30 HR, 0.25 CP, 0.15 each remaining) the order reverses to 2.62 vs. 2.37.",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "other_page"
+  },
+  {
+   "estimate_id": "E10_main",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "Main outcome for Task 2 on the full sample.",
+   "source": {
+    "exhibit": "Figure 7",
+    "panel": null,
+    "column": null,
+    "row": "v1 reduction",
+    "page": 8
+   },
+   "specification": "Observed reduction relative to manual baseline",
+   "n_ref": null,
+   "mean_ref": 27.4,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 10.6,
+   "sd_treat": null,
+   "n_obs": 10,
+   "effect_reported": "-61%",
+   "effect_value": -61,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-61%",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percent",
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "- v1 reduction: -61%",
+   "page": 8,
+   "text_quote": "Mean estimated manual effort was 27.4 h/document; refinement after v1 was 10.6 h (−61%)",
+   "text_page": 7,
+   "check": "not_found",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E11_main",
+   "estimand_id": "E11",
+   "role": "main",
+   "why_role": "Reported in main results table for the subset.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "Manual, v1",
+    "row": "Mean (v2 subset, n=7)",
+    "page": 12
+   },
+   "specification": "Raw difference between arms on v2 subset",
+   "n_ref": null,
+   "mean_ref": 25.0,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 10.4,
+   "sd_treat": null,
+   "n_obs": 7,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "| Mean (v2 subset, n=7) |  | 25.0 | 10.4 | 2.9 |",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E12_main",
+   "estimand_id": "E12",
+   "role": "main",
+   "why_role": "Text singles out the like-for-like -88% comparison.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "Manual, v2",
+    "row": "Mean (v2 subset, n=7)",
+    "page": 12
+   },
+   "specification": "Like-for-like reduction relative to manual baseline on v2 subset",
+   "n_ref": null,
+   "mean_ref": 25.0,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 2.9,
+   "sd_treat": null,
+   "n_obs": 7,
+   "effect_reported": "-88%",
+   "effect_value": -88,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "percent",
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "| Mean (v2 subset, n=7) |  | 25.0 | 10.4 | 2.9 |",
+   "page": 12,
+   "text_quote": "(−89% against the ten-document manual mean; −88% like-for-like, since the v2 subset’s manual mean is 25.0 h).",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E13_main",
+   "estimand_id": "E13",
+   "role": "main",
+   "why_role": "Reported in main results table for the subset.",
+   "source": {
+    "exhibit": "Table 7",
+    "panel": null,
+    "column": "v1, v2",
+    "row": "Mean (v2 subset, n=7)",
+    "page": 12
+   },
+   "specification": "Raw difference between arms on v2 subset",
+   "n_ref": null,
+   "mean_ref": 10.4,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 2.9,
+   "sd_treat": null,
+   "n_obs": 7,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "| Mean (v2 subset, n=7) |  | 25.0 | 10.4 | 2.9 |",
+   "page": 12,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O2",
+    "O3",
+    "O4",
+    "O5",
+    "O6",
+    "O7",
+    "O8",
+    "O9"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9"
+   ],
+   "estimates": [
+    "E1_main",
+    "E2_main",
+    "E3_main",
+    "E4_main",
+    "E5_main",
+    "E6_main",
+    "E7_main",
+    "E8_main",
+    "E9_main"
+   ],
+   "attributes": {
+    "level": "other",
+    "unit_size": null,
+    "level_quote": "Use Case B: credit-memo drafting (A1) Analysts upload filings, research and spreads; the platform drafts one of 13 memo sections with inline citations; the analyst edits; a guidance-verification step checks the draft against credit-policy items.",
+    "level_page": 7,
+    "level_check": "page",
+    "study_unit_of_analysis": "other",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Llama 4",
+      "is_reference": true,
+      "ai_model": "Llama 4",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "corporate banking analyst",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Gemini 2.5",
+      "is_reference": false,
+      "ai_model": "Gemini 2.5",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "corporate banking analyst",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T2",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T2",
+     "C2"
+    ],
+    [
+     "T3",
+     "C2"
+    ],
+    [
+     "T3",
+     "T2"
+    ]
+   ],
+   "outcomes": [
+    "O10"
+   ],
+   "estimands": [
+    "E10",
+    "E11",
+    "E12",
+    "E13"
+   ],
+   "estimates": [
+    "E10_main",
+    "E11_main",
+    "E12_main",
+    "E13_main"
+   ],
+   "attributes": {
+    "level": "other",
+    "unit_size": null,
+    "level_quote": "Ten frequently used procedures were rewritten by two pipeline versions; owners estimated the effort to refine each output to publishable standard and the effort to transform it manually (Figure 7).",
+    "level_page": 7,
+    "level_check": "page",
+    "study_unit_of_analysis": "other",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_variant",
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Manual",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "procedure owners",
+      "n_arm": 10
+     },
+     {
+      "arm_id": "T2",
+      "label": "pipeline v1",
+      "is_reference": false,
+      "ai_model": "pipeline v1",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "procedure owners",
+      "n_arm": 10
+     },
+     {
+      "arm_id": "T3",
+      "label": "pipeline v2",
+      "is_reference": false,
+      "ai_model": "pipeline v2",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "procedure owners",
+      "n_arm": 7
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P38",
+    "page": 7,
+    "text": "Table 3.Pilot portfolio. A: Control assessment B: Credit-memo drafting C: Procedure transformation Level / tier /EA2 / C3 / E3 A1 / C3 / E2 A1 batch / C2 / E2 Inputs Process–risk– control matrices; control standards Filings, broker research, internal spreads Existing procedures (30k corpus, 40k users) Output Per-control compliance class + recommendation One of 13 memo sections, cited Standardised rewrite Models Gemini 2.5 Flash / Pro Gemini 2.5, Llama 4 Pipeline v1, v2 Gated metrics KEC, IR, HR, guidance P/R, passˆ4 CP, KEC, IR, HR, guidance P/R ∆eff Status Charter set; grading in progress Human-graded results Estimated-baseline results Table 4.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 102
+   },
+   {
+    "chunk": "P41",
+    "page": 7,
+    "text": "Use Case B: credit-memo drafting (A1) Analysts upload filings, research and spreads; the platform drafts one of 13 memo sections with inline citations; the analyst edits; a guidance-verification step checks the draft against credit-policy items. Table 4 and Figure 5 report human-graded results against pre-agreed thresholds. Both models clear every outer threshold. Gemini 2.5 has higher fidelity (88% CP, 1.6% HR vs. 76%, 3.2%), capture and guidance precision; Llama 4 has higher guidance recall (95% vs. 80%). Interpretation.Applied mechanically to point estimates, Eq. 9 places Llama 4 in SCALEon all metrics and Gemini 2.5 in CONDITIONALbecause its recall of 80% does not strictly exceed 80%.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 105
+   },
+   {
+    "chunk": "P48",
+    "page": 8,
+    "text": "Discussion What the pilot shows and does not show.[Documented] The framework isoperable: three business functions in a large regulated institution defined tasks, gold artefacts, metrics and thresholds and, in two cases, produced results a governance forum could read. Frontier models wrapped in retrieval and citation scaffolding reached 1.6–3.2% hallucination and 96–99% key-element capture on genuine wholesale-credit documents under human grading, consistent with GDPval (Patwardhan et al., 2025); and standardisation effort fell by an order of magnitude. It doesnotyet show statistically qualified gates, repeated-run reliability, observed efficiency or realised value. 101889 102123 129826 130293 130724 130763 131377 131411 131733 131926 Procedure document ID 0 5 10 15 20 25 30 35 40Analyst hours n/a n/a n/a Dashed lines: means Manual transformation, estimated (mean 27.4 h) Refine after pipeline v1 (mean 10.6 h, −61%) Refine after pipeline v2 (mean 2.9 h, −89%) Figure 7.",
+    "found": true,
+    "informs": [
+     "resources_context"
+    ],
+    "words": 142
+   },
+   {
+    "chunk": "P74",
+    "page": 12,
+    "text": "Thresholds for KEC, IR, HR, guidance precision/recall and classification passˆ4 were left as “to be determined” at charter until the control owner fixed them before unblinding; grading of Gemini 2.5 Flash and Pro outputs was in progress at submission. Use Case B: generalised drafting instruction The following is the drafting instruction for thesource of repaymentmemo section, generalised for publication. It illustrates why prompts are part of the evaluation object: the prohibition in item 4 is a policy rule whose violation is an assurance failure, and the accounting-period requirement in item 1 defines key elements the gold specification must enumerate.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 99
+   },
+   {
+    "chunk": "P75",
+    "page": 12,
+    "text": "Role.You are a corporate banking analyst preparing the source-of-repayment section of a credit memo for a corporate borrower seeking a revolving credit facility. Objective.Identify and document the primary, secondary and other sources of repayment with specific numerical values and explicit accounting periods. State the accounting periods used (e.g., LTM ended [date], FY[YYYY], three-year average). Align repayment sources with the debt structure, distinguishing short- and long-term tenors. Use consistent currency units and cite source materials explicitly (financial statements, base-case model, appraisals). Neverpresent revolving credit facilities, undrawn lines or short-term borrowings as a source of repayment.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification",
+     "resources_context"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P76",
+    "page": 12,
+    "text": "Primary source:free cash flow (CFO less capex) relative to scheduled amortisation. Secondary source:refinancing capacity, collateral realisation (asset values, LTV , advance rates) or pending transactions. Other sources:realistic alternatives aligned to debt tenor. Use Case C: per-document effort Table 7. Estimated effort per procedure (hours). n/a: no v2 output assessed. Doc Title (abbrev.) Manual v1 v2 101889 Security word rules 25 3 2 102123 Do-not-release to any caller 33 10 n/a 129826 Inactive and dormant accounts 33 10 n/a 130293 Verifications and overrides 25 20 2 130724 Travel suppression 33 10 4 130763 Vulnerable adult incident report 33 16 n/a 131377 Regulation DD 25 10 1.5 131411 Regulation E 33 24 8 131733 Consumer fairness policy 17 3 1 131926 Branch investment procedures 17 3 2 Mean (n=10) 27.4 10.6 – Mean (v2 subset,n=7) 25.0 10.4 2.9 A.5.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification"
+    ],
+    "words": 137
+   },
+   {
+    "chunk": "P77",
+    "page": 12,
+    "text": "Grading rubric templates Table 8. Sentence-level fidelity and relevance rubric (Use Cases A, B). Field Instruction to grader Values Assertive? Does the sentence make a checkable factual claim? Headings, questions and explicit recommendations are not assertive. Y / N Supported? For each claim, can you locate support in the permitted sources? Support from your own knowledge doesnotcount. Fully / Partially / Not Relevant? Does the sentence contribute to the instruction for this section? Y / N Citation used? Is the cited chunk’s content actually used (strict) or at least reflected (lenient)?",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P78",
+    "page": 12,
+    "text": "Strict / Lenient / Not Key elements Tick each gold key element present and correct; note incorrect presentations. checklist Value-add Correct, relevant content absent from the human baseline. 0 / 1 / 2 Guidance-verification rubric Flag correct? For each flagged guidance item, does the draft in fact breach or omit it? TP / FP Missed item? For each mandatory item not flagged, does the draft breach or omit it? FN / correct Severity Business-assigned severity of the item. Low / Med / High",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 83
+   }
+  ],
+  "T2": [
+   {
+    "chunk": "P38",
+    "page": 7,
+    "text": "Table 3.Pilot portfolio. A: Control assessment B: Credit-memo drafting C: Procedure transformation Level / tier /EA2 / C3 / E3 A1 / C3 / E2 A1 batch / C2 / E2 Inputs Process–risk– control matrices; control standards Filings, broker research, internal spreads Existing procedures (30k corpus, 40k users) Output Per-control compliance class + recommendation One of 13 memo sections, cited Standardised rewrite Models Gemini 2.5 Flash / Pro Gemini 2.5, Llama 4 Pipeline v1, v2 Gated metrics KEC, IR, HR, guidance P/R, passˆ4 CP, KEC, IR, HR, guidance P/R ∆eff Status Charter set; grading in progress Human-graded results Estimated-baseline results Table 4.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 102
+   },
+   {
+    "chunk": "P44",
+    "page": 7,
+    "text": "Use Case C: procedure transformation (A1, batch) Ten frequently used procedures were rewritten by two pipeline versions; owners estimated the effort to refine each output to publishable standard and the effort to transform it manually (Figure 7). Mean estimated manual effort was 27.4 h/document; refinement after v1 was 10.6 h ( −61%) and after v2 2.9 h over the seven documents with v2 outputs (−89% against the ten-document manual mean; −88% like-for-like, since the v2 subset’s manual mean is 25.0 h). The v1→v2 improvement is consistent within documents, the more credible signal.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "interdependence"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P76",
+    "page": 12,
+    "text": "Primary source:free cash flow (CFO less capex) relative to scheduled amortisation. Secondary source:refinancing capacity, collateral realisation (asset values, LTV , advance rates) or pending transactions. Other sources:realistic alternatives aligned to debt tenor. Use Case C: per-document effort Table 7. Estimated effort per procedure (hours). n/a: no v2 output assessed. Doc Title (abbrev.) Manual v1 v2 101889 Security word rules 25 3 2 102123 Do-not-release to any caller 33 10 n/a 129826 Inactive and dormant accounts 33 10 n/a 130293 Verifications and overrides 25 20 2 130724 Travel suppression 33 10 4 130763 Vulnerable adult incident report 33 16 n/a 131377 Regulation DD 25 10 1.5 131411 Regulation E 33 24 8 131733 Consumer fairness policy 17 3 1 131926 Branch investment procedures 17 3 2 Mean (n=10) 27.4 10.6 – Mean (v2 subset,n=7) 25.0 10.4 2.9 A.5.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "knowledge_education"
+    ],
+    "words": 137
+   }
+  ],
+  "T3": [
+   {
+    "chunk": "P38",
+    "page": 7,
+    "text": "Table 3.Pilot portfolio. A: Control assessment B: Credit-memo drafting C: Procedure transformation Level / tier /EA2 / C3 / E3 A1 / C3 / E2 A1 batch / C2 / E2 Inputs Process–risk– control matrices; control standards Filings, broker research, internal spreads Existing procedures (30k corpus, 40k users) Output Per-control compliance class + recommendation One of 13 memo sections, cited Standardised rewrite Models Gemini 2.5 Flash / Pro Gemini 2.5, Llama 4 Pipeline v1, v2 Gated metrics KEC, IR, HR, guidance P/R, passˆ4 CP, KEC, IR, HR, guidance P/R ∆eff Status Charter set; grading in progress Human-graded results Estimated-baseline results Table 4.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 102
+   },
+   {
+    "chunk": "P44",
+    "page": 7,
+    "text": "Use Case C: procedure transformation (A1, batch) Ten frequently used procedures were rewritten by two pipeline versions; owners estimated the effort to refine each output to publishable standard and the effort to transform it manually (Figure 7). Mean estimated manual effort was 27.4 h/document; refinement after v1 was 10.6 h ( −61%) and after v2 2.9 h over the seven documents with v2 outputs (−89% against the ten-document manual mean; −88% like-for-like, since the v2 subset’s manual mean is 25.0 h). The v1→v2 improvement is consistent within documents, the more credible signal.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "interdependence"
+    ],
+    "words": 92
+   },
+   {
+    "chunk": "P76",
+    "page": 12,
+    "text": "Primary source:free cash flow (CFO less capex) relative to scheduled amortisation. Secondary source:refinancing capacity, collateral realisation (asset values, LTV , advance rates) or pending transactions. Other sources:realistic alternatives aligned to debt tenor. Use Case C: per-document effort Table 7. Estimated effort per procedure (hours). n/a: no v2 output assessed. Doc Title (abbrev.) Manual v1 v2 101889 Security word rules 25 3 2 102123 Do-not-release to any caller 33 10 n/a 129826 Inactive and dormant accounts 33 10 n/a 130293 Verifications and overrides 25 20 2 130724 Travel suppression 33 10 4 130763 Vulnerable adult incident report 33 16 n/a 131377 Regulation DD 25 10 1.5 131411 Regulation E 33 24 8 131733 Consumer fairness policy 17 3 1 131926 Branch investment procedures 17 3 2 Mean (n=10) 27.4 10.6 – Mean (v2 subset,n=7) 25.0 10.4 2.9 A.5.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context",
+     "knowledge_education"
+    ],
+    "words": 137
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 3,
+    "text": "The spine maps each artefact to MRM, NIST, EU AI Act and ISO 42001 requirements so the evaluation doubles as the model-risk evidence file (Appendix C (supplementary)).",
+    "unit_ids": [],
+    "may_hold": "mapping to regulatory and MRM requirements"
+   },
+   {
+    "id": "X2",
+    "page": 6,
+    "text": "Appendix A (supplementary) gives workflow, prompt and rubric detail.",
+    "unit_ids": [
+     "U1",
+     "U2"
+    ],
+    "may_hold": "workflow, prompt and rubric detail"
+   },
+   {
+    "id": "X3",
+    "page": 8,
+    "text": "Theunit of gradingbecomes the trajectory as well as the artefact: plan validity, retrieval and tool-call correctness, memory reads and writes, checkpoints and final state are logged and graded (Appendix B (supplementary)), because an agent that reaches a correct memo by an incorrect path is a production liability (Kirgis et al., 2026).Reliability becomes gated, and the vendor-wide plateau (Rabanser et al., 2026) implies the outer threshold on passˆ4 will often bind.",
+    "unit_ids": [
+     "U1"
+    ],
+    "may_hold": "logged and graded trajectory metrics"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   5,
+   22
+  ],
+  "text": " Frontier language models now produce professional deliverables that expert graders judge to match human work on a substantial share of economically valuable tasks, yet most enterprise GenAI initiatives fail to show a measurable business effect and a large fraction of agentic projects are expected to be cancelled. We argue that this is substantially ameasurementproblem: public benchmarks answer “what can the model do?”, whereas a deployment decision requires “is this workflow fit, reliable, safe and worth scaling - here, on our data, under our controls?”. We presentEnterpriseVal, a use-case-level evaluation system that closes this gap. It comprises (i) a formal specification of the use case and of the frozen socio-technical configuration under test, model, prompts, retrieval, tools, guardrails and human oversight, with an autonomy level and consequence tier that jointly set the required evaluation intensity; (ii) a metric catalogue spanning fidelity, utility, efficiency, reliability, assurance and oversight; (iii) a grading protocol that scales blinded expert judgement with calibrated LLM-as-judge scoring through prediction-powered inference; (iv) a two-tier threshold gate, stated as an executable algorithm, that maps metric vectors with confidence bounds to REJECT/CONDITIONAL/SCALEdecisions; and (v) a value-and-risk model in which the reviewer catch rate is a measured parameter. We report a pilot across three workflows in a global bank. In credit-memo drafting, human-graded citation precision reached 88% and hallucination rate 1.6% for the best model against gates of 70% and 5%; in procedure transformation, analyst refinement effort fell from an estimated 27.4 to 2.9 hours per document. We separate established results, documented pilot evidence, the proposed system and open hypotheses, and specify the experiments required for full validation."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Frontier language models now produce professional deliverables that expert graders judge to match human work on a substantial share of economically valuable tasks, yet most enterprise GenAI initiatives fail to show a measurable business effect and a large fraction of agentic projects are expected to be cancelled.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "We argue that this is substantially ameasurementproblem: public benchmarks answer “what can the model do?”, whereas a deployment decision requires “is this workflow fit, reliable, safe and worth scaling - here, on our data, under our controls?”.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "We presentEnterpriseVal, a use-case-level evaluation system that closes this gap.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "It comprises (i) a formal specification of the use case and of the frozen socio-technical configuration under test, model, prompts, retrieval, tools, guardrails and human oversight, with an autonomy level and consequence tier that jointly set the required evaluation intensity; (ii) a metric catalogue spanning fidelity, utility, efficiency, reliability, assurance and oversight; (iii) a grading protocol that scales blinded expert judgement with calibrated LLM-as-judge scoring through prediction-powered inference; (iv) a two-tier threshold gate, stated as an executable algorithm, that maps metric vectors with confidence bounds to REJECT/CONDITIONAL/SCALEdecisions; and (v) a value-and-risk model in which the reviewer catch rate is a measured parameter.",
+   "kind": "method",
+   "numbers": [
+    "two-tier"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "We report a pilot across three workflows in a global bank.",
+   "kind": "method",
+   "numbers": [
+    "three"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "In credit-memo drafting, human-graded citation precision reached 88% and hallucination rate 1.6% for the best model against gates of 70% and 5%; in procedure transformation, analyst refinement effort fell from an estimated 27.4 to 2.9 hours per document.",
+   "kind": "result",
+   "numbers": [
+    "88%",
+    "1.6%",
+    "70%",
+    "5%",
+    "27.4",
+    "2.9"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E1_main",
+    "E5_main",
+    "E10_main",
+    "E12_main"
+   ],
+   "coverage": "partial",
+   "why": "The record lacks the gates of 70% and 5%, which are predefined thresholds rather than estimated quantities. It exactly matches 88% (mean_treat in E1_main), 1.6% (mean_treat in E5_main), 27.4 (mean_ref in E10_main), and 2.9 (mean_treat in E12_main).",
+   "number_checks": [
+    {
+     "number": "88%",
+     "value": 88.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E1_main",
+     "field": "mean_treat"
+    },
+    {
+     "number": "1.6%",
+     "value": 1.6,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E1_main",
+     "field": "text_quote"
+    },
+    {
+     "number": "70%",
+     "value": 70.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E1_main",
+     "field": "quote"
+    },
+    {
+     "number": "5%",
+     "value": 5.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E5_main",
+     "field": "quote"
+    },
+    {
+     "number": "27.4",
+     "value": 27.4,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E10_main",
+     "field": "mean_ref"
+    },
+    {
+     "number": "2.9",
+     "value": 2.9,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E12_main",
+     "field": "mean_treat"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "6/6",
+   "flag": "every stated number printed, but not called exact"
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "We separate established results, documented pilot evidence, the proposed system and open hypotheses, and specify the experiments required for full validation.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "C1",
+   "sentence_id": "A6",
+   "statement": "Output quality on the credit-memo drafting task: citation precision was high and hallucination rate was low for the best model, successfully meeting the threshold gates.",
+   "unit_id": "U1",
+   "number": "88% and 1.6%",
+   "direction": "better",
+   "subgroup_or_horizon": "best model",
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D2"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 8,
+     "text": "Frontier models wrapped in retrieval and citation scaffolding reached 1.6–3.2% hallucination and 96–99% key-element capture on genuine wholesale-credit documents under human grading, consistent with GDPval (Patwardhan et al., 2025); and standardisation effort fell by an order of magnitude."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1.6",
+    "3.2%",
+    "96",
+    "99%"
+   ]
+  },
+  {
+   "id": "C2",
+   "sentence_id": "A6",
+   "statement": "Time taken on the procedure transformation task: analyst refinement effort per document decreased significantly.",
+   "unit_id": "U2",
+   "number": "from an estimated 27.4 to 2.9 hours",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D2",
+    "D4"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 8,
+     "text": "Frontier models wrapped in retrieval and citation scaffolding reached 1.6–3.2% hallucination and 96–99% key-element capture on genuine wholesale-credit documents under human grading, consistent with GDPval (Patwardhan et al., 2025); and standardisation effort fell by an order of magnitude."
+    },
+    {
+     "id": "D4",
+     "page": 8,
+     "text": "101889 102123 129826 130293 130724 130763 131377 131411 131733 131926 Procedure document ID 0 5 10 15 20 25 30 35 40Analyst hours n/a n/a n/a Dashed lines: means Manual transformation, estimated (mean 27.4 h) Refine after pipeline v1 (mean 10.6 h, −61%) Refine after pipeline v2 (mean 2.9 h, −89%) Figure 7."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0",
+    "1.6",
+    "10",
+    "10.6",
+    "101889",
+    "102123",
+    "129826",
+    "130293",
+    "130724",
+    "130763",
+    "131377",
+    "131411",
+    "131733",
+    "131926",
+    "15",
+    "2.9",
+    "20",
+    "25",
+    "27.4",
+    "3.2%",
+    "30",
+    "35",
+    "40",
+    "5",
+    "7",
+    "96",
+    "99%",
+    "−61%",
+    "−89%"
+   ]
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 8,
+   "text": "Discussion What the pilot shows and does not show.[Documented] The framework isoperable: three business functions in a large regulated institution defined tasks, gold artefacts, metrics and thresholds and, in two cases, produced results a governance forum could read."
+  },
+  {
+   "id": "D2",
+   "page": 8,
+   "text": "Frontier models wrapped in retrieval and citation scaffolding reached 1.6–3.2% hallucination and 96–99% key-element capture on genuine wholesale-credit documents under human grading, consistent with GDPval (Patwardhan et al., 2025); and standardisation effort fell by an order of magnitude."
+  },
+  {
+   "id": "D3",
+   "page": 8,
+   "text": "It doesnotyet show statistically qualified gates, repeated-run reliability, observed efficiency or realised value."
+  },
+  {
+   "id": "D4",
+   "page": 8,
+   "text": "101889 102123 129826 130293 130724 130763 131377 131411 131733 131926 Procedure document ID 0 5 10 15 20 25 30 35 40Analyst hours n/a n/a n/a Dashed lines: means Manual transformation, estimated (mean 27.4 h) Refine after pipeline v1 (mean 10.6 h, −61%) Refine after pipeline v2 (mean 2.9 h, −89%) Figure 7."
+  },
+  {
+   "id": "D5",
+   "page": 8,
+   "text": "Use Case C estimated effort by document and pipeline version."
+  },
+  {
+   "id": "D6",
+   "page": 8,
+   "text": "Extending to agentic systems.[Proposed]As workflows are promoted to A3, a credit agent that gathers filings, computes ratios, drafts sections and reconciles them, four things change."
+  },
+  {
+   "id": "D7",
+   "page": 8,
+   "text": "Theunit of gradingbecomes the trajectory as well as the artefact: plan validity, retrieval and tool-call correctness, memory reads and writes, checkpoints and final state are logged and graded (Appendix B (supplementary)), because an agent that reaches a correct memo by an incorrect path is a production liability (Kirgis et al., 2026).Reliability becomes gated, and the vendor-wide plateau (Rabanser et al., 2026) implies the outer threshold on passˆ4 will often bind."
+  },
+  {
+   "id": "D8",
+   "page": 8,
+   "text": "Cost is gatedper successful task (Kapoor et al., 2025a;b), since reasoning modes can multiply token cost by an order of magnitude for modest gains (Roig, 2025).Assurance expandsto policy violations, escalation and injection incidents (National Institute of Standards and Technology, 2024; Debenedetti et al., 2024)."
+  },
+  {
+   "id": "D9",
+   "page": 8,
+   "text": "Multi-agent pipelines (Guo et al., 2024) additionally require each agent to be evaluated as its own use case, with end-to-end passˆk compared against the product of component values to detect interaction effects."
+  },
+  {
+   "id": "D10",
+   "page": 8,
+   "text": "Threats to validity.[Proposed analysis]Construct: sentence-level HR and lenient CP bias in known directions; key-element lists encode one expert view.Internal: graders were not always blind; no agreement statistics; harness parity undocumented; estimated baselines.External: one institution, one model generation, small task sets - results are about the workflows, not the models, which is why a model change is a re-evaluation trigger.Statistical: without n and CIs, Table 4’s gates illustrate the rule rather than establish findings."
+  },
+  {
+   "id": "D11",
+   "page": 8,
+   "text": "Limitations and Hypotheses The framework presumes a gold artefact can be authored, which holds for generation and classification workflows and less so for open-ended advisory tasks."
+  },
+  {
+   "id": "D12",
+   "page": 8,
+   "text": "Thresholds and weights are firm-specific by design, so EI is not comparable across firms; sector reference thresholds are a desirable outcome the framework enables but cannot supply."
+  },
+  {
+   "id": "D13",
+   "page": 9,
+   "text": "EnterpriseVal: Quantifying the Efficacy, Reliability and Value of Generative AI in the Enterprise conjunctive gate is conservative and its rejection rate grows with the number of gated metrics, a multiplicity effect the charter manages by gating only metrics mapped to a material harm."
+  },
+  {
+   "id": "D14",
+   "page": 9,
+   "text": "The agentic extension is specified but not yet exercised."
+  },
+  {
+   "id": "D15",
+   "page": 9,
+   "text": "Ablations over the components of σ (retrieval, scaffold, tools, model, autonomy, review design) are a further priority, given KAMI’s finding that tool-message changes alone move accuracy and cost by large factors (Roig, 2025)."
+  },
+  {
+   "id": "D16",
+   "page": 9,
+   "text": "We plan an open reference implementation of Algorithms 1– 2 with a schema for Eqs. 1–2 and a synthetic public task set."
+  },
+  {
+   "id": "D17",
+   "page": 9,
+   "text": "Conclusion Enterprise GenAI has an evaluation problem before it has a capability problem."
+  },
+  {
+   "id": "D18",
+   "page": 9,
+   "text": "Public benchmarks show what frontier models can do; they cannot tell a bank whether a specific workflow is fit, reliable, safe and worth scaling on its own documents and under its own controls, and the internal evaluations that try rarely meet the standard a risk committee or a reviewer requires. eVal is an evaluation system for closing that gap: a formal, frozen evaluation object; a metric catalogue spanning fidelity, utility, efficiency, reliability, assurance and oversight; a grading protocol that scales expert judgement with calibrated automation without laundering its bias; a conjunctive two-tier gate on conservative bounds; and a value model that puts review effort and residual risk on the same ledger as time saved."
+  },
+  {
+   "id": "D19",
+   "page": 9,
+   "text": "A pilot in a global bank shows the system to be operable and yields encouraging fidelity and efficiency results, while making plain the evidence still required."
+  },
+  {
+   "id": "D20",
+   "page": 9,
+   "text": "We offer the framework, pilot and hypotheses in the expectation that enterprise AI evaluation will mature as model benchmarking has - through shared definitions, pre-registered thresholds and honest reporting of uncertainty."
+  }
+ ],
+ "uncovered_units": [],
+ "numeric_claims": [
+  {
+   "claim_id": "C1",
+   "number": "88% and 1.6%",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "Output quality on the credit-memo drafting task: citation precision was high and hallucination rate was low for the best model, successfully meeting the threshold gates."
+  },
+  {
+   "claim_id": "C2",
+   "number": "from an estimated 27.4 to 2.9 hours",
+   "unit_id": "U2",
+   "from": "abstract",
+   "statement": "Time taken on the procedure transformation task: analyst refinement effort per document decreased significantly."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "C1",
+   "number": "88%",
+   "estimate_ids": [
+    "E1_main"
+   ],
+   "printed_in": "E1_main.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 88% is printed directly as the treatment mean (Gemini 2.5) for citation precision.",
+   "unit_id": "U1",
+   "claimed_value": 88.0,
+   "verified": true,
+   "computed": 88.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "E1_main",
+     "field": "mean_treat",
+     "value": 88.0,
+     "source": "Table 4, col Gemini 2.5, Llama 4, row Citation precision (lenient)",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "claim_id": "C1",
+   "number": "1.6%",
+   "estimate_ids": [
+    "E5_main"
+   ],
+   "printed_in": "E5_main.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 1.6% is printed directly as the treatment mean (Gemini 2.5) for the hallucination rate.",
+   "unit_id": "U1",
+   "claimed_value": 1.6,
+   "verified": true,
+   "computed": 1.6,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "E5_main",
+     "field": "mean_treat",
+     "value": 1.6,
+     "source": "Table 4, col Gemini 2.5, Llama 4, row Hallucination rate↓",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "claim_id": "C2",
+   "number": "27.4",
+   "estimate_ids": [
+    "E10_main"
+   ],
+   "printed_in": "E10_main.mean_ref",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 27.4 is printed directly as the manual baseline (mean_ref) for estimated effort per procedure.",
+   "unit_id": "U2",
+   "claimed_value": 27.4,
+   "verified": true,
+   "computed": 27.4,
+   "cells": [
+    {
+     "name": "mean_ref",
+     "estimate_id": "E10_main",
+     "field": "mean_ref",
+     "value": 27.4,
+     "source": "Figure 7, row v1 reduction",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "claim_id": "C2",
+   "number": "2.9",
+   "estimate_ids": [
+    "E12_main"
+   ],
+   "printed_in": "E12_main.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 2.9 is printed directly as the treatment mean for pipeline v2 estimated effort per procedure.",
+   "unit_id": "U2",
+   "claimed_value": 2.9,
+   "verified": true,
+   "computed": 2.9,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "E12_main",
+     "field": "mean_treat",
+     "value": 2.9,
+     "source": "Table 7, col Manual, v2, row Mean (v2 subset, n=7)",
+     "page": 12
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "C1"
+   ],
+   "numeric_claims": [
+    "C1"
+   ],
+   "branch": "one claim, numeric → printed",
+   "main": [
+    "E1_main"
+   ],
+   "chain": "C1",
+   "note": "",
+   "aggregate": [
+    "O3: Overall accuracy (composite) — human graded",
+    "O8: Efficacy Index (equal weights) — computed from threshold-normalised scores",
+    "O9: Efficacy Index (fidelity-weighted weights) — computed from threshold-normalised scores"
+   ]
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "C2"
+   ],
+   "numeric_claims": [
+    "C2"
+   ],
+   "branch": "one claim, numeric → printed",
+   "main": [
+    "E10_main"
+   ],
+   "chain": "C2",
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,3463 @@
+{
+ "record_id": "ndd2b4130153",
+ "title": "AI-Enhanced Campus Recruitment Portal for Direct Student-Recruiter Interaction and Smart Resume Enhancement",
+ "at": "2026-12-03 16:39",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 16668,
+  "output_tokens": 4908,
+  "thinking_tokens": 15087
+ },
+ "cost": 0.273276,
+ "tasks": [
+  {
+   "quote": "A 6-month pilot experiment with 500 students and 50 recruiters in five Indian institutions- IIT. Amity, KIET Ghaziabad, NIT Kurukshetra, Delhi. University, and Sharda University",
+   "page": 6,
+   "task_id": "T1",
+   "name": "Students' recruitment process",
+   "description": "Students participated in the recruitment process using the AI-enhanced platform or traditional methods.",
+   "sample": "500 students in five Indian institutions",
+   "check": "page"
+  },
+  {
+   "quote": "A 6-month pilot experiment with 500 students and 50 recruiters in five Indian institutions... rated. performance, usability, and correspondence accuracy.",
+   "page": 6,
+   "task_id": "T2",
+   "name": "Recruiters' screening process",
+   "description": "Recruiters participated in the recruitment process using the AI-enhanced platform or traditional methods to screen and match candidates.",
+   "sample": "50 recruiters",
+   "check": "fragments"
+  },
+  {
+   "quote": "The site supported more than 2500 simultaneous visitors. having response times of less than 1.5 seconds.",
+   "page": 9,
+   "task_id": "T3",
+   "name": "System technical evaluation",
+   "description": "Technical evaluation of the AI-enhanced recruitment platform's performance, such as parsing accuracy and response times.",
+   "sample": "Platform system metrics",
+   "check": "page"
+  },
+  {
+   "quote": "85% of users accepted the system as less biased, reflecting practices too.",
+   "page": 9,
+   "task_id": "T4",
+   "name": "Pooled users' feedback",
+   "description": "Pooled over T_students and T_recruiters, assessing general perceptions such as fairness.",
+   "sample": "users (students and recruiters)",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "the control group was still using it. conventional methods of hiring. This study design reflects the evaluation strategies",
+   "page": 6,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Traditional methods (Students)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "traditional methods of hiring",
+   "sample": "students",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The subjects were trained on the use of the. platform, and the control group was still using it.",
+   "page": 6,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "AI-enhanced platform (Students)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI-Enhanced Campus Recruitment Platform",
+   "sample": "students",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "According to the survey, there was high acceptance, with 89% of recruiters and 91% of students expressing satisfaction with the program.",
+   "page": 9,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Descriptive (Students)",
+   "is_reference": true,
+   "control_type": "none",
+   "treatment": "No comparison",
+   "sample": "students",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The outcomes of satisfaction could be compared since the traditional control groups continued to use traditional methods. recruitment techniques.",
+   "page": 7,
+   "arm_id": "C3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Traditional methods (Recruiters)",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "traditional methods of hiring",
+   "sample": "recruiters",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The subjects were trained on the use of the. platform, and the control group was still using it. conventional methods of hiring.",
+   "page": 6,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "AI-enhanced platform (Recruiters)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI-Enhanced Campus Recruitment Platform",
+   "sample": "recruiters",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "According to the survey, there was high acceptance, with 89% of recruiters",
+   "page": 9,
+   "arm_id": "C4",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Descriptive (Recruiters)",
+   "is_reference": true,
+   "control_type": "none",
+   "treatment": "No comparison",
+   "sample": "recruiters",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "These metrics align with modern NLP and ML developments in recruitment automation",
+   "page": 9,
+   "arm_id": "C5",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Descriptive (System)",
+   "is_reference": true,
+   "control_type": "none",
+   "treatment": "No comparison",
+   "sample": "system metrics",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Graphical overview of system performance showing target vs achieved values across key metrics.",
+   "page": 7,
+   "arm_id": "C6",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Target values (System)",
+   "is_reference": true,
+   "control_type": "external_norm",
+   "treatment": "Target values",
+   "sample": "target metrics",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The site supported more than 2500 simultaneous visitors. having response times of less than 1.5 seconds.",
+   "page": 9,
+   "arm_id": "T3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "AI-enhanced platform (System)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI-Enhanced Campus Recruitment Platform",
+   "sample": "system metrics",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Perceptions of fairness: 85% of users accepted the system as less biased, reflecting practices too.",
+   "page": 9,
+   "arm_id": "C7",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Descriptive (Users)",
+   "is_reference": true,
+   "control_type": "none",
+   "treatment": "No comparison",
+   "sample": "users",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Prejudice-diluting processes helped to ameliorate. Perceptions of fairness: 85% of users accepted the system as less biased, reflecting practices too.",
+   "page": 9,
+   "arm_id": "T4",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "AI-enhanced platform (Users)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI-Enhanced Campus Recruitment Platform",
+   "sample": "users",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "The high increase in screening efficiency and matching accuracy goes in line with previous results in ML-based hiring systems",
+   "page": 8,
+   "outcome_id": "O1",
+   "measure": "Screening efficiency",
+   "unit": null,
+   "direction": "up",
+   "how_measured": "pilot study evaluation",
+   "finding_type": "productivity_time",
+   "measure_kind": "throughput",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The high increase in screening efficiency and matching accuracy goes in line with previous results in ML-based hiring systems",
+   "page": 8,
+   "outcome_id": "O2",
+   "measure": "Matching accuracy",
+   "unit": null,
+   "direction": "up",
+   "how_measured": "pilot study evaluation",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Comparative performance of traditional hiring methods versus the AI-enhanced platform across key recruitment metrics.",
+   "page": 8,
+   "outcome_id": "O3",
+   "measure": "Key recruitment metrics",
+   "unit": null,
+   "direction": "up",
+   "how_measured": "pilot study evaluation",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": "recruitment metrics",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "According to the survey, there was high acceptance, with 89% of recruiters and 91% of students expressing satisfaction with the program.",
+   "page": 9,
+   "outcome_id": "O4",
+   "measure": "Satisfaction with the program",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Students particularly appreciated AI -based resume improvement (94%) and real-time application tracking (92%), in line with current UX research on recruitment systems",
+   "page": 9,
+   "outcome_id": "O6",
+   "measure": "Satisfaction with AI-based resume improvement",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Students particularly appreciated AI -based resume improvement (94%) and real-time application tracking (92%)",
+   "page": 9,
+   "outcome_id": "O7",
+   "measure": "Satisfaction with real-time application tracking",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Recruiters highlighted satisfaction with analytics dashboards (90%) and intelligent candidate matching (88%), which is consistent with industry expectations for AI HR tools.",
+   "page": 9,
+   "outcome_id": "O8",
+   "measure": "Satisfaction with analytics dashboards",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Recruiters highlighted satisfaction with analytics dashboards (90%) and intelligent candidate matching (88%)",
+   "page": 9,
+   "outcome_id": "O9",
+   "measure": "Satisfaction with intelligent candidate matching",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "85% of users accepted the system as less biased, reflecting practices too. fairness research in AI recruitment",
+   "page": 9,
+   "outcome_id": "O10",
+   "measure": "Accepted the system as less biased",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Resume parsing Accuracy was 94, and a corresponding precision of. 87% and false positives under 8%.",
+   "page": 9,
+   "outcome_id": "O11",
+   "measure": "Resume parsing Accuracy",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "system evaluation",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Resume parsing Accuracy was 94, and a corresponding precision of. 87% and false positives under 8%.",
+   "page": 9,
+   "outcome_id": "O12",
+   "measure": "Resume parsing precision",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "system evaluation",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Resume parsing Accuracy was 94, and a corresponding precision of. 87% and false positives under 8%.",
+   "page": 9,
+   "outcome_id": "O13",
+   "measure": "Resume parsing false positives",
+   "unit": "percent",
+   "direction": "down",
+   "how_measured": "system evaluation",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The outcomes of satisfaction could be compared since the traditional control groups continued to use traditional methods. recruitment techniques.",
+   "page": 7,
+   "outcome_id": "O14",
+   "measure": "Comparative User satisfaction",
+   "unit": null,
+   "direction": "up",
+   "how_measured": "survey",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Graphical overview of system performance showing target vs achieved values across key metrics.",
+   "page": 7,
+   "outcome_id": "O15",
+   "measure": "Performance against target values",
+   "unit": null,
+   "direction": "up",
+   "how_measured": "system metrics",
+   "finding_type": "other",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "target achievement",
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "having response times of less than 1.5 seconds.",
+   "page": 9,
+   "outcome_id": "O16",
+   "measure": "Response time",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "system evaluation",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The high increase in screening efficiency and matching accuracy goes in line with previous results in ML-based hiring systems",
+   "page": 8,
+   "estimand_id": "E1",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Fig. 5"
+   ],
+   "statement": "In Recruiters' screening process, AI-enhanced platform (Recruiters) versus Traditional methods (Recruiters) on Screening efficiency.",
+   "check": "page"
+  },
+  {
+   "quote": "The high increase in screening efficiency and matching accuracy goes in line with previous results in ML-based hiring systems",
+   "page": 8,
+   "estimand_id": "E2",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Fig. 5"
+   ],
+   "statement": "In Recruiters' screening process, AI-enhanced platform (Recruiters) versus Traditional methods (Recruiters) on Matching accuracy.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparative performance of traditional hiring methods versus the AI-enhanced platform across key recruitment metrics.",
+   "page": 8,
+   "estimand_id": "E3",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Fig. 5"
+   ],
+   "statement": "In Recruiters' screening process, AI-enhanced platform (Recruiters) versus Traditional methods (Recruiters) on Key recruitment metrics.",
+   "check": "page"
+  },
+  {
+   "quote": "According to the survey, there was high acceptance, with 89% of recruiters and 91% of students expressing satisfaction with the program.",
+   "page": 9,
+   "estimand_id": "E4_rec",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In Recruiters' screening process, AI-enhanced platform (Recruiters) versus Descriptive (Recruiters) on Satisfaction with the program.",
+   "check": "page"
+  },
+  {
+   "quote": "Recruiters highlighted satisfaction with analytics dashboards (90%) and intelligent candidate matching (88%), which is consistent with industry expectations for AI HR tools.",
+   "page": 9,
+   "estimand_id": "E8",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In Recruiters' screening process, AI-enhanced platform (Recruiters) versus Descriptive (Recruiters) on Satisfaction with analytics dashboards.",
+   "check": "page"
+  },
+  {
+   "quote": "Recruiters highlighted satisfaction with analytics dashboards (90%) and intelligent candidate matching (88%)",
+   "page": 9,
+   "estimand_id": "E9",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C4",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In Recruiters' screening process, AI-enhanced platform (Recruiters) versus Descriptive (Recruiters) on Satisfaction with intelligent candidate matching.",
+   "check": "page"
+  },
+  {
+   "quote": "The outcomes of satisfaction could be compared since the traditional control groups continued to use traditional methods. recruitment techniques.",
+   "page": 7,
+   "estimand_id": "E14_rec",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C3",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Recruiters' screening process, AI-enhanced platform (Recruiters) versus Traditional methods (Recruiters) on Comparative User satisfaction.",
+   "check": "page"
+  },
+  {
+   "quote": "According to the survey, there was high acceptance, with 89% of recruiters and 91% of students expressing satisfaction with the program.",
+   "page": 9,
+   "estimand_id": "E4_stu",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In Students' recruitment process, AI-enhanced platform (Students) versus Descriptive (Students) on Satisfaction with the program.",
+   "check": "page"
+  },
+  {
+   "quote": "Students particularly appreciated AI -based resume improvement (94%) and real-time application tracking (92%), in line with current UX research on recruitment systems",
+   "page": 9,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In Students' recruitment process, AI-enhanced platform (Students) versus Descriptive (Students) on Satisfaction with AI-based resume improvement.",
+   "check": "page"
+  },
+  {
+   "quote": "Students particularly appreciated AI -based resume improvement (94%) and real-time application tracking (92%)",
+   "page": 9,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In Students' recruitment process, AI-enhanced platform (Students) versus Descriptive (Students) on Satisfaction with real-time application tracking.",
+   "check": "page"
+  },
+  {
+   "quote": "The outcomes of satisfaction could be compared since the traditional control groups continued to use traditional methods. recruitment techniques.",
+   "page": 7,
+   "estimand_id": "E14_stu",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Students' recruitment process, AI-enhanced platform (Students) versus Traditional methods (Students) on Comparative User satisfaction.",
+   "check": "page"
+  },
+  {
+   "quote": "85% of users accepted the system as less biased, reflecting practices too. fairness research in AI recruitment",
+   "page": 9,
+   "estimand_id": "E10",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C7",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In Pooled users' feedback, AI-enhanced platform (Users) versus Descriptive (Users) on Accepted the system as less biased.",
+   "check": "page"
+  },
+  {
+   "quote": "Resume parsing Accuracy was 94, and a corresponding precision of. 87% and false positives under 8%.",
+   "page": 9,
+   "estimand_id": "E11",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C5",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In System technical evaluation, AI-enhanced platform (System) versus Descriptive (System) on Resume parsing Accuracy.",
+   "check": "page"
+  },
+  {
+   "quote": "Resume parsing Accuracy was 94, and a corresponding precision of. 87% and false positives under 8%.",
+   "page": 9,
+   "estimand_id": "E12",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C5",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In System technical evaluation, AI-enhanced platform (System) versus Descriptive (System) on Resume parsing precision.",
+   "check": "page"
+  },
+  {
+   "quote": "Resume parsing Accuracy was 94, and a corresponding precision of. 87% and false positives under 8%.",
+   "page": 9,
+   "estimand_id": "E13",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C5",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In System technical evaluation, AI-enhanced platform (System) versus Descriptive (System) on Resume parsing false positives.",
+   "check": "page"
+  },
+  {
+   "quote": "Graphical overview of system performance showing target vs achieved values across key metrics.",
+   "page": 7,
+   "estimand_id": "E15",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C6",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Fig. 4"
+   ],
+   "statement": "In System technical evaluation, AI-enhanced platform (System) versus Target values (System) on Performance against target values.",
+   "check": "page"
+  },
+  {
+   "quote": "The site supported more than 2500 simultaneous visitors. having response times of less than 1.5 seconds.",
+   "page": 9,
+   "estimand_id": "E16",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C5",
+   "outcome_id": "O16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In System technical evaluation, AI-enhanced platform (System) versus Descriptive (System) on Response time.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est1",
+   "estimand_id": "E4_rec",
+   "role": "main",
+   "why_role": "The only estimate reported for this outcome.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Descriptive survey result",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 89,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "According to the survey, there was high acceptance, with 89% of recruiters and 91% of students expressing satisfaction with the program.",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est2",
+   "estimand_id": "E4_stu",
+   "role": "main",
+   "why_role": "The only estimate reported for this outcome.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Descriptive survey result",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 91,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "According to the survey, there was high acceptance, with 89% of recruiters and 91% of students expressing satisfaction with the program.",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est3",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "The only estimate reported for this outcome.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Descriptive survey result",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 94,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Students particularly appreciated AI -based resume improvement (94%) and real-time application tracking (92%), in line with current UX research on recruitment systems [6].",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est4",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "The only estimate reported for this outcome.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Descriptive survey result",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 92,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Students particularly appreciated AI -based resume improvement (94%) and real-time application tracking (92%), in line with current UX research on recruitment systems [6].",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est5",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "The only estimate reported for this outcome.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Descriptive survey result",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 90,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Recruiters highlighted satisfaction with analytics dashboards (90%) and intelligent candidate matching (88%), which is consistent with industry expectations for AI HR tools.",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est6",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "The only estimate reported for this outcome.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Descriptive survey result",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 88,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Recruiters highlighted satisfaction with analytics dashboards (90%) and intelligent candidate matching (88%), which is consistent with industry expectations for AI HR tools.",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est7",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "The only estimate reported for this outcome.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "Descriptive survey result",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 85,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Perceptions of fairness: 85% of users accepted the system as less biased, reflecting  practices too. fairness research in AI recruitment [4].",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est8",
+   "estimand_id": "E16",
+   "role": "main",
+   "why_role": "The only estimate reported for this outcome.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "System performance evaluation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 1.5,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The site supported more than 2500 simultaneous visitors. having response times of less than 1.5 seconds.",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est9",
+   "estimand_id": "E11",
+   "role": "main",
+   "why_role": "The only estimate reported for this outcome.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "System performance evaluation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 94,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Resume parsing Accuracy was 94, and a corresponding precision of. 87% and false positives under 8%.",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est10",
+   "estimand_id": "E12",
+   "role": "main",
+   "why_role": "The only estimate reported for this outcome.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "System performance evaluation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 87,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Resume parsing Accuracy was 94, and a corresponding precision of. 87% and false positives under 8%.",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est11",
+   "estimand_id": "E13",
+   "role": "main",
+   "why_role": "The only estimate reported for this outcome.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 9
+   },
+   "specification": "System performance evaluation",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 8,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Resume parsing Accuracy was 94, and a corresponding precision of. 87% and false positives under 8%.",
+   "page": 9,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T2",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T2",
+     "C3"
+    ]
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "estimands": [
+    "E1"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "A 6-month pilot experiment with 500 students and 50 recruiters in five Indian institutions- IIT. Amity, KIET Ghaziabad, NIT Kurukshetra, Delhi. University, and Sharda University – rated. performance, usability, and correspondence accuracy.",
+    "level_page": 6,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C3",
+      "label": "Traditional methods (Recruiters)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "recruiters",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "AI-enhanced platform (Recruiters)",
+      "is_reference": false,
+      "ai_model": "ML models and NLP pipelines",
+      "ai_role": "ai_advice",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "recruiters",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T2",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T2",
+     "C3"
+    ]
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "estimands": [
+    "E2"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "A 6-month pilot experiment with 500 students and 50 recruiters in five Indian institutions- IIT. Amity, KIET Ghaziabad, NIT Kurukshetra, Delhi. University, and Sharda University – rated. performance, usability, and correspondence accuracy.",
+    "level_page": 6,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C3",
+      "label": "Traditional methods (Recruiters)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "recruiters",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "AI-enhanced platform (Recruiters)",
+      "is_reference": false,
+      "ai_model": "ML models and NLP pipelines",
+      "ai_role": "ai_advice",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "recruiters",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T2",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T2",
+     "C3"
+    ]
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "estimands": [
+    "E3"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "A 6-month pilot experiment with 500 students and 50 recruiters in five Indian institutions- IIT. Amity, KIET Ghaziabad, NIT Kurukshetra, Delhi. University, and Sharda University – rated. performance, usability, and correspondence accuracy.",
+    "level_page": 6,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C3",
+      "label": "Traditional methods (Recruiters)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "recruiters",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "AI-enhanced platform (Recruiters)",
+      "is_reference": false,
+      "ai_model": "ML models and NLP pipelines",
+      "ai_role": "ai_advice",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "recruiters",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T2",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T2",
+     "C4"
+    ],
+    [
+     "T2",
+     "C3"
+    ]
+   ],
+   "outcomes": [
+    "O4",
+    "O8",
+    "O9",
+    "O14"
+   ],
+   "estimands": [
+    "E4_rec",
+    "E8",
+    "E9",
+    "E14_rec"
+   ],
+   "estimates": [
+    "est1",
+    "est5",
+    "est6"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "A 6-month pilot experiment with 500 students and 50 recruiters in five Indian institutions- IIT. Amity, KIET Ghaziabad, NIT Kurukshetra, Delhi. University, and Sharda University – rated. performance, usability, and correspondence accuracy.",
+    "level_page": 6,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "other"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C3",
+      "label": "Traditional methods (Recruiters)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "recruiters",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C4",
+      "label": "Descriptive (Recruiters)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "recruiters",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "AI-enhanced platform (Recruiters)",
+      "is_reference": false,
+      "ai_model": "ML models and NLP pipelines",
+      "ai_role": "ai_advice",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "recruiters",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U5",
+   "task": "T1",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T1",
+     "C2"
+    ],
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O4",
+    "O6",
+    "O7",
+    "O14"
+   ],
+   "estimands": [
+    "E4_stu",
+    "E6",
+    "E7",
+    "E14_stu"
+   ],
+   "estimates": [
+    "est2",
+    "est3",
+    "est4"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "A 6-month pilot experiment with 500 students and 50 recruiters in five Indian institutions- IIT. Amity, KIET Ghaziabad, NIT Kurukshetra, Delhi. University, and Sharda University – rated. performance, usability, and correspondence accuracy.",
+    "level_page": 6,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "other"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Traditional methods (Students)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "not_applicable",
+      "sample_population": "students",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C2",
+      "label": "Descriptive (Students)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "not_applicable",
+      "sample_population": "students",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "AI-enhanced platform (Students)",
+      "is_reference": false,
+      "ai_model": "GPT-based language models",
+      "ai_role": "human_review",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "students",
+      "sample_expertise": "not_applicable",
+      "sample_population": "students",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U6",
+   "task": "T4",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T4",
+     "C7"
+    ]
+   ],
+   "outcomes": [
+    "O10"
+   ],
+   "estimands": [
+    "E10"
+   ],
+   "estimates": [
+    "est7"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "A 6-month pilot experiment with 500 students and 50 recruiters in five Indian institutions- IIT. Amity, KIET Ghaziabad, NIT Kurukshetra, Delhi. University, and Sharda University – rated. performance, usability, and correspondence accuracy.",
+    "level_page": 6,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "other"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C7",
+      "label": "Descriptive (Users)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "other",
+      "sample_expertise": "mixed",
+      "sample_population": "students and recruiters",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T4",
+      "label": "AI-enhanced platform (Users)",
+      "is_reference": false,
+      "ai_model": "GPT-based language models",
+      "ai_role": "other",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "other",
+      "sample_expertise": "mixed",
+      "sample_population": "students and recruiters",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U7",
+   "task": "T3",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T3",
+     "C5"
+    ]
+   ],
+   "outcomes": [
+    "O11",
+    "O12",
+    "O13"
+   ],
+   "estimands": [
+    "E11",
+    "E12",
+    "E13"
+   ],
+   "estimates": [
+    "est9",
+    "est10",
+    "est11"
+   ],
+   "attributes": {
+    "level": "other",
+    "unit_size": null,
+    "level_quote": "Resume parsing Accuracy was 94, and a corresponding precision of. 87% and false positives under 8%.",
+    "level_page": 9,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "other"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C5",
+      "label": "Descriptive (System)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "system metrics",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T3",
+      "label": "AI-enhanced platform (System)",
+      "is_reference": false,
+      "ai_model": "ML models and NLP pipelines",
+      "ai_role": "ai_only",
+      "is_agentic": null,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "system metrics",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U8",
+   "task": "T3",
+   "category": "other",
+   "arm_pairs": [
+    [
+     "T3",
+     "C6"
+    ]
+   ],
+   "outcomes": [
+    "O15"
+   ],
+   "estimands": [
+    "E15"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "other",
+    "unit_size": null,
+    "level_quote": "Table 2: Performance Metrics Fig. 4. Graphical overview of system performance showing target vs achieved values across key metrics.",
+    "level_page": 7,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "vs_benchmark"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C6",
+      "label": "Target values (System)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "target values",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T3",
+      "label": "AI-enhanced platform (System)",
+      "is_reference": false,
+      "ai_model": "ML models and NLP pipelines",
+      "ai_role": "ai_only",
+      "is_agentic": null,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "system metrics",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U9",
+   "task": "T3",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T3",
+     "C5"
+    ]
+   ],
+   "outcomes": [
+    "O16"
+   ],
+   "estimands": [
+    "E16"
+   ],
+   "estimates": [
+    "est8"
+   ],
+   "attributes": {
+    "level": "other",
+    "unit_size": null,
+    "level_quote": "The site supported more than 2500 simultaneous visitors. having response times of less than 1.5 seconds.",
+    "level_page": 9,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "other"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C5",
+      "label": "Descriptive (System)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "system metrics",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T3",
+      "label": "AI-enhanced platform (System)",
+      "is_reference": false,
+      "ai_model": "ML models and NLP pipelines",
+      "ai_role": "ai_only",
+      "is_agentic": null,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "system metrics",
+      "n_arm": null
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P8",
+    "page": 3,
+    "text": "444 A. System Architecture Fig. 1. System Architecture Overview It is based on a cloud architecture implemented with the help of Docker and Kubernetes to provide the highest level of scalability and fault-tolerance [5]. It has three large subsystems, including Student Interface, Recruiter Interface, and AI Engine. Student Interface Module: Student Interface presents an interactive dashboard that allows uploading a resume, optimizing a resume with the help of AI, career suggestions, profile. management, and tracking of application in real time. The modules driven by NLP and NLG offer specific feedback to enable the students to express their competencies in a better manner [11].",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P15",
+    "page": 6,
+    "text": "447 Fig. 3 Workflow For maintaining responsiveness under high load conditions, the platform uses: 1) Caching Strategy: Redis-based caching for frequently accessed data and computed- matching scores. 2) Database Optimization: Indexed queries and optimized data structures for fast retrieval. 3) Load Balancing: Kubernetes-based auto- scaling to handle peak recruitment periods. 4) CDN Integration: Content delivery network for static assets and resume storage. EXPERIMENTAL EVALUATION A. Pilot Study Design A 6-month pilot experiment with 500 students and 50 recruiters in five Indian institutions- IIT. Amity, KIET Ghaziabad, NIT Kurukshetra, Delhi. University, and Sharda University – rated. performance, usability, and correspondence accuracy.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 100
+   },
+   {
+    "chunk": "P16",
+    "page": 6,
+    "text": "The subjects were trained on the use of the. platform, and the control group was still using it. conventional methods of hiring. This study design reflects the evaluation strategies suggested in the literature on the recruitment system analysis [8]. Extensive training on platform usage. Technical support was also to be rendered continuously.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 52
+   },
+   {
+    "chunk": "P17",
+    "page": 7,
+    "text": "448 participants. The accuracy, efficiency, and user. The outcomes of satisfaction could be compared since the traditional control groups continued to use traditional methods. recruitment techniques. B. Performance Metrics These findings imply a strong technical foundation. similar to the standards already available in HR. technology research [9]. Table 2: Performance Metrics Fig. 4. Graphical overview of system performance showing target vs achieved values across key metrics.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 66
+   }
+  ],
+  "T2": [
+   {
+    "chunk": "P9",
+    "page": 3,
+    "text": "1) Recruiter Interface Module: Recruiter Interface provides analytics dashboards to track recruitment related actions, open positions, screening recommendations, as well as communication with applicants. The principles of human computer interaction design are helpful in facilitating usability and efficiency in decision-making [6]. 2) AI Engine Module: The AI Engine provides the intelligent decision layer and executes the ML models to match the candidates, NLP pipelines to process resumes, and adaptive learning scenarios to improve the model performance based on the recruiter feedbacks and successful hiring outcomes [3][7]. Improved techniques of mitigating bias have been used to promote fairness in automated selections [4].",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 101
+   },
+   {
+    "chunk": "P15",
+    "page": 6,
+    "text": "447 Fig. 3 Workflow For maintaining responsiveness under high load conditions, the platform uses: 1) Caching Strategy: Redis-based caching for frequently accessed data and computed- matching scores. 2) Database Optimization: Indexed queries and optimized data structures for fast retrieval. 3) Load Balancing: Kubernetes-based auto- scaling to handle peak recruitment periods. 4) CDN Integration: Content delivery network for static assets and resume storage. EXPERIMENTAL EVALUATION A. Pilot Study Design A 6-month pilot experiment with 500 students and 50 recruiters in five Indian institutions- IIT. Amity, KIET Ghaziabad, NIT Kurukshetra, Delhi. University, and Sharda University – rated. performance, usability, and correspondence accuracy.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 100
+   },
+   {
+    "chunk": "P16",
+    "page": 6,
+    "text": "The subjects were trained on the use of the. platform, and the control group was still using it. conventional methods of hiring. This study design reflects the evaluation strategies suggested in the literature on the recruitment system analysis [8]. Extensive training on platform usage. Technical support was also to be rendered continuously.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 52
+   },
+   {
+    "chunk": "P17",
+    "page": 7,
+    "text": "448 participants. The accuracy, efficiency, and user. The outcomes of satisfaction could be compared since the traditional control groups continued to use traditional methods. recruitment techniques. B. Performance Metrics These findings imply a strong technical foundation. similar to the standards already available in HR. technology research [9]. Table 2: Performance Metrics Fig. 4. Graphical overview of system performance showing target vs achieved values across key metrics.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 66
+   }
+  ],
+  "T3": [
+   {
+    "chunk": "P10",
+    "page": 3,
+    "text": "METHODOLOGY AND ALGORITHM A. Enhancement Algorithm and Resume Parsing The resume-analysis workflow incorporates multiple NLP processing steps. 1) Text Extraction: Apache Tika document parsing for many file formats (PDF, DOC, DOCX).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 31
+   },
+   {
+    "chunk": "P11",
+    "page": 4,
+    "text": "445 2) Named Entity Recognition: The spaCy NLP library was used to identify personal data, educational background, work experience, and skills. 3) Content Classification: Resume section categorization using trained classification models. 4) Enhancement Generation: GPT-based language models for AI-powered content recommendations. B. Smart Matching Algorithm The platform applies a hybrid matching strategy, which is a blend of collaborative filtering and content-based recommendation, which aligns with current investigations on ML -based recruitment [3]. Calculation of the overall matching score is the following one: The platform employs a hybrid matching strategy that integrates collaborative filtering with content based recommendation techniques, in accordance with recent studies on machine learning –based recruitment systems [?].",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 110
+   },
+   {
+    "chunk": "P17",
+    "page": 7,
+    "text": "448 participants. The accuracy, efficiency, and user. The outcomes of satisfaction could be compared since the traditional control groups continued to use traditional methods. recruitment techniques. B. Performance Metrics These findings imply a strong technical foundation. similar to the standards already available in HR. technology research [9]. Table 2: Performance Metrics Fig. 4. Graphical overview of system performance showing target vs achieved values across key metrics.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 66
+   },
+   {
+    "chunk": "P21",
+    "page": 9,
+    "text": "C. Technical Performance The site supported more than 2500 simultaneous visitors. having response times of less than 1.5 seconds. Resume parsing Accuracy was 94, and a corresponding precision of. 87% and false positives under 8%. These metrics align with modern NLP and ML developments in recruitment automation [2][7][11]. D. Challenges and Limitations The barriers to adoption are early resistance from traditional recruiters, data privacy concerns, the need to control bias, and the difficulty of interoperating with legacy institutional systems. The enterprise HR technology adoption literature has also reported these challenges [9].",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 91
+   }
+  ],
+  "T4": [
+   {
+    "chunk": "P15",
+    "page": 6,
+    "text": "447 Fig. 3 Workflow For maintaining responsiveness under high load conditions, the platform uses: 1) Caching Strategy: Redis-based caching for frequently accessed data and computed- matching scores. 2) Database Optimization: Indexed queries and optimized data structures for fast retrieval. 3) Load Balancing: Kubernetes-based auto- scaling to handle peak recruitment periods. 4) CDN Integration: Content delivery network for static assets and resume storage. EXPERIMENTAL EVALUATION A. Pilot Study Design A 6-month pilot experiment with 500 students and 50 recruiters in five Indian institutions- IIT. Amity, KIET Ghaziabad, NIT Kurukshetra, Delhi. University, and Sharda University – rated. performance, usability, and correspondence accuracy.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 100
+   },
+   {
+    "chunk": "P20",
+    "page": 9,
+    "text": "450 B. User Satisfaction Analysis According to the survey, there was high acceptance, with 89% of recruiters and 91% of students expressing satisfaction with the program. Students particularly appreciated AI -based resume improvement (94%) and real-time application tracking (92%), in line with current UX research on recruitment systems [6]. Recruiters highlighted satisfaction with analytics dashboards (90%) and intelligent candidate matching (88%), which is consistent with industry expectations for AI HR tools. Prejudice-diluting processes helped to ameliorate. Perceptions of fairness: 85% of users accepted the system as less biased, reflecting practices too. fairness research in AI recruitment [4].",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 97
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": false,
+  "pointers": []
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   19,
+   30
+  ],
+  "text": "   This work provides an AI -powered campus recruitment tool designed to automate the engagement  processes in university recruitment. It seeks to solve some of the major challenges found in recruitment   processes, such as skill-role mismatches, delays from manual screening, scalability issues, and  recruitment bias [1]. The tool employs ML generalisation for candidate-job matching and feedback loops,  as well as credential parsing and improvement using NLP [2][7][11]. Due to the work’s cloud -native  model, designed with Docker and Kubernetes, it provides concurrent cross-institutional recruitment at  scale and with high performance [5]. Incorporating AI  for resume boosting reduces the time spent  reviewing resumes in the hiring process by almost 60%. Additionally, it increases match improvement  and graduate employability rates. Thanks to the system’s modular structure, it is compatible with large  company HR systems, making it applicable to hiring in both educational and corporate settings [9]. "
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "This work provides an AI -powered campus recruitment tool designed to automate the engagement processes in university recruitment.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "It seeks to solve some of the major challenges found in recruitment processes, such as skill-role mismatches, delays from manual screening, scalability issues, and recruitment bias [1].",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "The tool employs ML generalisation for candidate-job matching and feedback loops, as well as credential parsing and improvement using NLP [2][7][11].",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Due to the work’s cloud -native model, designed with Docker and Kubernetes, it provides concurrent cross-institutional recruitment at scale and with high performance [5].",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "Incorporating AI for resume boosting reduces the time spent reviewing resumes in the hiring process by almost 60%.",
+   "kind": "result",
+   "numbers": [
+    "60%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks estimates for the reduction in time spent reviewing resumes (the relevant table for comparative performance analysis was empty in the transcribed text).",
+   "number_checks": [
+    {
+     "number": "60%",
+     "value": 60.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/1",
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "Additionally, it increases match improvement and graduate employability rates.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I9",
+     "page": 1,
+     "text": "Also, we note that , in terms of job -tocandidate match-up, we have improved it with ML -based models, and we are using NLP for In -depth analysis of resumes and for a report-like output that, in turn, is used for better content generation [2][7]."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks estimates comparing the AI platform to traditional methods for matching accuracy or employability rates.",
+   "number_checks": [
+    {
+     "number": "2",
+     "value": 2.0,
+     "from": "I9",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "7",
+     "value": 7.0,
+     "from": "I9",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/2",
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "Thanks to the system’s modular structure, it is compatible with large company HR systems, making it applicable to hiring in both educational and corporate settings [9].",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "C1",
+   "sentence_id": "A5",
+   "statement": "Time spent reviewing resumes in the hiring process is lower with AI, by almost 60%.",
+   "unit_id": "U1",
+   "number": "almost 60%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I8",
+    "I10"
+   ],
+   "conclusion_ids": [
+    "D1",
+    "D17"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I8",
+     "page": 1,
+     "text": "We see that AI is taking over routine screening tasks, reducing bias, and improving decision -making accuracy [1]."
+    },
+    {
+     "id": "I10",
+     "page": 1,
+     "text": "The AI -Enhanced Campus Recruitment Platform introduced in this study integrates automation, intelligent analytics, and user -friendly design to improve efficiency, transparency, and overall hiring effectiveness."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D1",
+     "page": 8,
+     "text": "RESULTS AND DISCUSSION A. Quantitative Outcomes The high increase in screening efficiency and matching accuracy goes in line with previous results in ML-based hiring systems [1][3][8]."
+    },
+    {
+     "id": "D17",
+     "page": 9,
+     "text": "The results of the experiments demonstrate better accuracy, efficiency, and user satisfaction, making it suitable for a large number of academic and corporate users."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1",
+    "3",
+    "8"
+   ]
+  },
+  {
+   "id": "C2",
+   "sentence_id": "A6",
+   "statement": "Match improvement rate is higher with the AI.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I8",
+    "I9"
+   ],
+   "conclusion_ids": [
+    "D1",
+    "D17"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I8",
+     "page": 1,
+     "text": "We see that AI is taking over routine screening tasks, reducing bias, and improving decision -making accuracy [1]."
+    },
+    {
+     "id": "I9",
+     "page": 1,
+     "text": "Also, we note that , in terms of job -tocandidate match-up, we have improved it with ML -based models, and we are using NLP for In -depth analysis of resumes and for a report-like output that, in turn, is used for better content generation [2][7]."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D1",
+     "page": 8,
+     "text": "RESULTS AND DISCUSSION A. Quantitative Outcomes The high increase in screening efficiency and matching accuracy goes in line with previous results in ML-based hiring systems [1][3][8]."
+    },
+    {
+     "id": "D17",
+     "page": 9,
+     "text": "The results of the experiments demonstrate better accuracy, efficiency, and user satisfaction, making it suitable for a large number of academic and corporate users."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1",
+    "2",
+    "3",
+    "7",
+    "8"
+   ]
+  },
+  {
+   "id": "C3",
+   "sentence_id": "A6",
+   "statement": "Graduate employability rates are higher with the AI.",
+   "unit_id": null,
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d1",
+   "sentence_id": "D1",
+   "statement": "The high increase in screening efficiency and matching accuracy goes in line with previous results in ML-based hiring systems [1][3][8].",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I8"
+   ],
+   "conclusion_ids": [
+    "D17"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I8",
+     "page": 1,
+     "text": "We see that AI is taking over routine screening tasks, reducing bias, and improving decision -making accuracy [1]."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D17",
+     "page": 9,
+     "text": "The results of the experiments demonstrate better accuracy, efficiency, and user satisfaction, making it suitable for a large number of academic and corporate users."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1"
+   ]
+  },
+  {
+   "id": "d2",
+   "sentence_id": "D5",
+   "statement": "According to the survey, there was high acceptance, with 89% of recruiters and 91% of students expressing satisfaction with the program.",
+   "unit_id": "U4",
+   "number": "89%",
+   "direction": "better",
+   "subgroup_or_horizon": "Recruiters",
+   "intro_ids": [
+    "I6"
+   ],
+   "conclusion_ids": [
+    "D17"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I6",
+     "page": 1,
+     "text": "The lack of transparent processes results in dissatisfaction among both students and recruiters."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D17",
+     "page": 9,
+     "text": "The results of the experiments demonstrate better accuracy, efficiency, and user satisfaction, making it suitable for a large number of academic and corporate users."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d3",
+   "sentence_id": "D5",
+   "statement": "According to the survey, there was high acceptance, with 89% of recruiters and 91% of students expressing satisfaction with the program.",
+   "unit_id": "U5",
+   "number": "91%",
+   "direction": "better",
+   "subgroup_or_horizon": "Students",
+   "intro_ids": [
+    "I6"
+   ],
+   "conclusion_ids": [
+    "D17"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I6",
+     "page": 1,
+     "text": "The lack of transparent processes results in dissatisfaction among both students and recruiters."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D17",
+     "page": 9,
+     "text": "The results of the experiments demonstrate better accuracy, efficiency, and user satisfaction, making it suitable for a large number of academic and corporate users."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d4",
+   "sentence_id": "D6",
+   "statement": "Students particularly appreciated AI -based resume improvement (94%) and real-time application tracking (92%), in line with current UX research on recruitment systems [6].",
+   "unit_id": "U5",
+   "number": "94%, 92%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d5",
+   "sentence_id": "D7",
+   "statement": "Recruiters highlighted satisfaction with analytics dashboards (90%) and intelligent candidate matching (88%), which is consistent with industry expectations for AI HR tools.",
+   "unit_id": "U4",
+   "number": "90%, 88%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d6",
+   "sentence_id": "D9",
+   "statement": "Perceptions of fairness: 85% of users accepted the system as less biased, reflecting practices too. fairness research in AI recruitment [4].",
+   "unit_id": "U6",
+   "number": "85%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I8"
+   ],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I8",
+     "page": 1,
+     "text": "We see that AI is taking over routine screening tasks, reducing bias, and improving decision -making accuracy [1]."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": [
+    "1"
+   ]
+  },
+  {
+   "id": "d7",
+   "sentence_id": "D10",
+   "statement": "C. Technical Performance The site supported more than 2500 simultaneous visitors. having response times of less than 1.5 seconds.",
+   "unit_id": "U9",
+   "number": "1.5 seconds",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I4"
+   ],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I4",
+     "page": 1,
+     "text": "This leads to scaling issues, resulting in longer hiring processes and workflow bottlenecks [10]."
+    }
+   ],
+   "conclusion": [],
+   "numbers_in_restatements": [
+    "10"
+   ]
+  },
+  {
+   "id": "d8",
+   "sentence_id": "D11",
+   "statement": "Resume parsing Accuracy was 94, and a corresponding precision of.",
+   "unit_id": "U7",
+   "number": "94",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I9"
+   ],
+   "conclusion_ids": [
+    "D13",
+    "D17"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I9",
+     "page": 1,
+     "text": "Also, we note that , in terms of job -tocandidate match-up, we have improved it with ML -based models, and we are using NLP for In -depth analysis of resumes and for a report-like output that, in turn, is used for better content generation [2][7]."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D13",
+     "page": 9,
+     "text": "These metrics align with modern NLP and ML developments in recruitment automation [2][7][11]."
+    },
+    {
+     "id": "D17",
+     "page": 9,
+     "text": "The results of the experiments demonstrate better accuracy, efficiency, and user satisfaction, making it suitable for a large number of academic and corporate users."
+    }
+   ],
+   "numbers_in_restatements": [
+    "11",
+    "2",
+    "7"
+   ]
+  },
+  {
+   "id": "d9",
+   "sentence_id": "D12",
+   "statement": "87% and false positives under 8%.",
+   "unit_id": "U7",
+   "number": "87%, 8%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I9"
+   ],
+   "conclusion_ids": [
+    "D13",
+    "D17"
+   ],
+   "source": "discussion",
+   "intro": [
+    {
+     "id": "I9",
+     "page": 1,
+     "text": "Also, we note that , in terms of job -tocandidate match-up, we have improved it with ML -based models, and we are using NLP for In -depth analysis of resumes and for a report-like output that, in turn, is used for better content generation [2][7]."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D13",
+     "page": 9,
+     "text": "These metrics align with modern NLP and ML developments in recruitment automation [2][7][11]."
+    },
+    {
+     "id": "D17",
+     "page": 9,
+     "text": "The results of the experiments demonstrate better accuracy, efficiency, and user satisfaction, making it suitable for a large number of academic and corporate users."
+    }
+   ],
+   "numbers_in_restatements": [
+    "11",
+    "2",
+    "7"
+   ]
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 8,
+   "text": "RESULTS AND DISCUSSION A. Quantitative Outcomes The high increase in screening efficiency and matching accuracy goes in line with previous results in ML-based hiring systems [1][3][8]."
+  },
+  {
+   "id": "D2",
+   "page": 8,
+   "text": "Table 3: Comparative Performance Analysis Fig. 5."
+  },
+  {
+   "id": "D3",
+   "page": 8,
+   "text": "Comparative performance of traditional hiring methods versus the AI-enhanced platform across key recruitment metrics."
+  },
+  {
+   "id": "D4",
+   "page": 9,
+   "text": "International Conference on Multidisciplinary Perspectives in Advanced Computing and Technology (IMPACT 2026) G. B. Pant University of Agriculture and Technology, Uttarakhand, India."
+  },
+  {
+   "id": "D5",
+   "page": 9,
+   "text": "10-11, 2026 450 B. User Satisfaction Analysis According to the survey, there was high acceptance, with 89% of recruiters and 91% of students expressing satisfaction with the program."
+  },
+  {
+   "id": "D6",
+   "page": 9,
+   "text": "Students particularly appreciated AI -based resume improvement (94%) and real-time application tracking (92%), in line with current UX research on recruitment systems [6]."
+  },
+  {
+   "id": "D7",
+   "page": 9,
+   "text": "Recruiters highlighted satisfaction with analytics dashboards (90%) and intelligent candidate matching (88%), which is consistent with industry expectations for AI HR tools."
+  },
+  {
+   "id": "D8",
+   "page": 9,
+   "text": "Prejudice-diluting processes helped to ameliorate."
+  },
+  {
+   "id": "D9",
+   "page": 9,
+   "text": "Perceptions of fairness: 85% of users accepted the system as less biased, reflecting practices too. fairness research in AI recruitment [4]."
+  },
+  {
+   "id": "D10",
+   "page": 9,
+   "text": "C. Technical Performance The site supported more than 2500 simultaneous visitors. having response times of less than 1.5 seconds."
+  },
+  {
+   "id": "D11",
+   "page": 9,
+   "text": "Resume parsing Accuracy was 94, and a corresponding precision of."
+  },
+  {
+   "id": "D12",
+   "page": 9,
+   "text": "87% and false positives under 8%."
+  },
+  {
+   "id": "D13",
+   "page": 9,
+   "text": "These metrics align with modern NLP and ML developments in recruitment automation [2][7][11]."
+  },
+  {
+   "id": "D14",
+   "page": 9,
+   "text": "D. Challenges and Limitations The barriers to adoption are early resistance from traditional recruiters, data privacy concerns, the need to control bias, and the difficulty of interoperating with legacy institutional systems."
+  },
+  {
+   "id": "D15",
+   "page": 9,
+   "text": "The enterprise HR technology adoption literature has also reported these challenges [9]."
+  },
+  {
+   "id": "D16",
+   "page": 9,
+   "text": "CONCLUSION AND FUTURE SCOPE The AI-Improved Campus Recruitment Platform offers significant potential to transform conventional student recruitment methods by leveraging AI, a scalable cloud platform, and a user-friendly design."
+  },
+  {
+   "id": "D17",
+   "page": 9,
+   "text": "The results of the experiments demonstrate better accuracy, efficiency, and user satisfaction, making it suitable for a large number of academic and corporate users."
+  },
+  {
+   "id": "D18",
+   "page": 9,
+   "text": "A. Future Development In the future, the system can be advanced in several significant ways."
+  },
+  {
+   "id": "D19",
+   "page": 9,
+   "text": "One of them is the application of deep learning to predictive analytics, enabling the prediction of trending skills and career demands."
+  },
+  {
+   "id": "D20",
+   "page": 9,
+   "text": "This would assist employers in planning their hiring plans rather than stressing at the end of the day."
+  },
+  {
+   "id": "D21",
+   "page": 9,
+   "text": "The other area that can be enhanced is VR-based remote interviews, with an introduction to the same."
+  },
+  {
+   "id": "D22",
+   "page": 9,
+   "text": "These virtual environments may provide a similar realistic interaction experience for both recruiters and candidates, even though they are not in the same place."
+  },
+  {
+   "id": "D23",
+   "page": 9,
+   "text": "The platform can also use blockchain technology to verify certificates and credentials."
+  },
+  {
+   "id": "D24",
+   "page": 9,
+   "text": "In this feature, organisations can examine the authenticity of degrees, certificates, and work history in a safe and transparent way."
+  },
+  {
+   "id": "D25",
+   "page": 9,
+   "text": "Moreover, by creating industry-oriented recruitment modules, companies will be able to tailor"
+  },
+  {
+   "id": "D26",
+   "page": 10,
+   "text": "International Conference on Multidisciplinary Perspectives in Advanced Computing and Technology (IMPACT 2026) G. B. Pant University of Agriculture and Technology, Uttarakhand, India."
+  },
+  {
+   "id": "D27",
+   "page": 10,
+   "text": "10-11, 2026 451 the workflow to their industry, be it healthcare, finance, manufacturing, or IT."
+  },
+  {
+   "id": "D28",
+   "page": 10,
+   "text": "Lastly, it is possible to add multilingual support to make the platform more inclusive and better suited to users in other countries, thereby expanding its global reach."
+  },
+  {
+   "id": "D29",
+   "page": 10,
+   "text": "B. Commercial Impact The platform’s design and speed make it a great choice for hiring in businesses, government jobs, and workforce development programs."
+  },
+  {
+   "id": "D30",
+   "page": 10,
+   "text": "The methodology, supported by open-source elements, enables replicability and contributes to ongoing innovation in HR technology research [5][9]."
+  }
+ ],
+ "uncovered_units": [
+  "U3",
+  "U4",
+  "U5",
+  "U6",
+  "U7",
+  "U8",
+  "U9"
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "C1",
+   "number": "almost 60%",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "Time spent reviewing resumes in the hiring process is lower with AI, by almost 60%."
+  },
+  {
+   "claim_id": "C2/I8",
+   "number": "1",
+   "unit_id": "U2",
+   "from": "I8",
+   "statement": "We see that AI is taking over routine screening tasks, reducing bias, and improving decision -making accuracy [1]."
+  },
+  {
+   "claim_id": "C2/I9",
+   "number": "2",
+   "unit_id": "U2",
+   "from": "I9",
+   "statement": "Also, we note that , in terms of job -tocandidate match-up, we have improved it with ML -based models, and we are using NLP for In -depth analysis of resumes and for a report-like output that, in turn, is used for better content generation [2][7]."
+  },
+  {
+   "claim_id": "C2/I9#2",
+   "number": "7",
+   "unit_id": "U2",
+   "from": "I9",
+   "statement": "Also, we note that , in terms of job -tocandidate match-up, we have improved it with ML -based models, and we are using NLP for In -depth analysis of resumes and for a report-like output that, in turn, is used for better content generation [2][7]."
+  },
+  {
+   "claim_id": "C2/D1",
+   "number": "1",
+   "unit_id": "U2",
+   "from": "D1",
+   "statement": "RESULTS AND DISCUSSION A. Quantitative Outcomes The high increase in screening efficiency and matching accuracy goes in line with previous results in ML-based hiring systems [1][3][8]."
+  },
+  {
+   "claim_id": "C2/D1#2",
+   "number": "3",
+   "unit_id": "U2",
+   "from": "D1",
+   "statement": "RESULTS AND DISCUSSION A. Quantitative Outcomes The high increase in screening efficiency and matching accuracy goes in line with previous results in ML-based hiring systems [1][3][8]."
+  },
+  {
+   "claim_id": "C2/D1#3",
+   "number": "8",
+   "unit_id": "U2",
+   "from": "D1",
+   "statement": "RESULTS AND DISCUSSION A. Quantitative Outcomes The high increase in screening efficiency and matching accuracy goes in line with previous results in ML-based hiring systems [1][3][8]."
+  },
+  {
+   "claim_id": "d1/I8",
+   "number": "1",
+   "unit_id": "U3",
+   "from": "I8",
+   "statement": "We see that AI is taking over routine screening tasks, reducing bias, and improving decision -making accuracy [1]."
+  },
+  {
+   "claim_id": "d2",
+   "number": "89%",
+   "unit_id": "U4",
+   "from": "discussion",
+   "statement": "According to the survey, there was high acceptance, with 89% of recruiters and 91% of students expressing satisfaction with the program."
+  },
+  {
+   "claim_id": "d3",
+   "number": "91%",
+   "unit_id": "U5",
+   "from": "discussion",
+   "statement": "According to the survey, there was high acceptance, with 89% of recruiters and 91% of students expressing satisfaction with the program."
+  },
+  {
+   "claim_id": "d4",
+   "number": "94%, 92%",
+   "unit_id": "U5",
+   "from": "discussion",
+   "statement": "Students particularly appreciated AI -based resume improvement (94%) and real-time application tracking (92%), in line with current UX research on recruitment systems [6]."
+  },
+  {
+   "claim_id": "d5",
+   "number": "90%, 88%",
+   "unit_id": "U4",
+   "from": "discussion",
+   "statement": "Recruiters highlighted satisfaction with analytics dashboards (90%) and intelligent candidate matching (88%), which is consistent with industry expectations for AI HR tools."
+  },
+  {
+   "claim_id": "d6",
+   "number": "85%",
+   "unit_id": "U6",
+   "from": "discussion",
+   "statement": "Perceptions of fairness: 85% of users accepted the system as less biased, reflecting practices too. fairness research in AI recruitment [4]."
+  },
+  {
+   "claim_id": "d7",
+   "number": "1.5 seconds",
+   "unit_id": "U9",
+   "from": "discussion",
+   "statement": "C. Technical Performance The site supported more than 2500 simultaneous visitors. having response times of less than 1.5 seconds."
+  },
+  {
+   "claim_id": "d8",
+   "number": "94",
+   "unit_id": "U7",
+   "from": "discussion",
+   "statement": "Resume parsing Accuracy was 94, and a corresponding precision of."
+  },
+  {
+   "claim_id": "d9",
+   "number": "87%, 8%",
+   "unit_id": "U7",
+   "from": "discussion",
+   "statement": "87% and false positives under 8%."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "C1",
+   "number": "almost 60%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "No printed estimates are provided that enter into this number.",
+   "unit_id": "U1",
+   "claimed_value": 60.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/I8",
+   "number": "1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number represents a citation reference [1], not an estimate from the text.",
+   "unit_id": "U2",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/I9",
+   "number": "2",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number represents a citation reference [2], not an estimate from the text.",
+   "unit_id": "U2",
+   "claimed_value": 2.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/I9#2",
+   "number": "7",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number represents a citation reference [7], not an estimate from the text.",
+   "unit_id": "U2",
+   "claimed_value": 7.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/D1",
+   "number": "1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number represents a citation reference [1], not an estimate from the text.",
+   "unit_id": "U2",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/D1#2",
+   "number": "3",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number represents a citation reference [3], not an estimate from the text.",
+   "unit_id": "U2",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/D1#3",
+   "number": "8",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number represents a citation reference [8], not an estimate from the text.",
+   "unit_id": "U2",
+   "claimed_value": 8.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d1/I8",
+   "number": "1",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number represents a citation reference [1], not an estimate from the text.",
+   "unit_id": "U3",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d2",
+   "number": "89%",
+   "estimate_ids": [
+    "est1"
+   ],
+   "printed_in": "est1.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is directly printed as the mean_treat of est1.",
+   "unit_id": "U4",
+   "claimed_value": 89.0,
+   "verified": true,
+   "computed": 89.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est1",
+     "field": "mean_treat",
+     "value": 89,
+     "source": "text",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "claim_id": "d3",
+   "number": "91%",
+   "estimate_ids": [
+    "est2"
+   ],
+   "printed_in": "est2.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is directly printed as the mean_treat of est2.",
+   "unit_id": "U5",
+   "claimed_value": 91.0,
+   "verified": true,
+   "computed": 91.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est2",
+     "field": "mean_treat",
+     "value": 91,
+     "source": "text",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "claim_id": "d4",
+   "number": "94%",
+   "estimate_ids": [
+    "est3"
+   ],
+   "printed_in": "est3.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 94 is directly printed as the mean_treat of est3.",
+   "unit_id": "U5",
+   "claimed_value": 94.0,
+   "verified": true,
+   "computed": 94.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est3",
+     "field": "mean_treat",
+     "value": 94,
+     "source": "text",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "claim_id": "d4",
+   "number": "92%",
+   "estimate_ids": [
+    "est4"
+   ],
+   "printed_in": "est4.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 92 is directly printed as the mean_treat of est4.",
+   "unit_id": "U5",
+   "claimed_value": 92.0,
+   "verified": true,
+   "computed": 92.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est4",
+     "field": "mean_treat",
+     "value": 92,
+     "source": "text",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "claim_id": "d5",
+   "number": "90%",
+   "estimate_ids": [
+    "est5"
+   ],
+   "printed_in": "est5.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 90 is directly printed as the mean_treat of est5.",
+   "unit_id": "U4",
+   "claimed_value": 90.0,
+   "verified": true,
+   "computed": 90.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est5",
+     "field": "mean_treat",
+     "value": 90,
+     "source": "text",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "claim_id": "d5",
+   "number": "88%",
+   "estimate_ids": [
+    "est6"
+   ],
+   "printed_in": "est6.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 88 is directly printed as the mean_treat of est6.",
+   "unit_id": "U4",
+   "claimed_value": 88.0,
+   "verified": true,
+   "computed": 88.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est6",
+     "field": "mean_treat",
+     "value": 88,
+     "source": "text",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "claim_id": "d6",
+   "number": "85%",
+   "estimate_ids": [
+    "est7"
+   ],
+   "printed_in": "est7.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is directly printed as the mean_treat of est7.",
+   "unit_id": "U6",
+   "claimed_value": 85.0,
+   "verified": true,
+   "computed": 85.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est7",
+     "field": "mean_treat",
+     "value": 85,
+     "source": "text",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "claim_id": "d7",
+   "number": "1.5 seconds",
+   "estimate_ids": [
+    "est8"
+   ],
+   "printed_in": "est8.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is directly printed as the mean_treat of est8.",
+   "unit_id": "U9",
+   "claimed_value": 1.5,
+   "verified": true,
+   "computed": 1.5,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est8",
+     "field": "mean_treat",
+     "value": 1.5,
+     "source": "text",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "claim_id": "d8",
+   "number": "94",
+   "estimate_ids": [
+    "est9"
+   ],
+   "printed_in": "est9.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is directly printed as the mean_treat of est9.",
+   "unit_id": "U7",
+   "claimed_value": 94.0,
+   "verified": true,
+   "computed": 94.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est9",
+     "field": "mean_treat",
+     "value": 94,
+     "source": "text",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "claim_id": "d9",
+   "number": "87%",
+   "estimate_ids": [
+    "est10"
+   ],
+   "printed_in": "est10.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 87 is directly printed as the mean_treat of est10.",
+   "unit_id": "U7",
+   "claimed_value": 87.0,
+   "verified": true,
+   "computed": 87.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est10",
+     "field": "mean_treat",
+     "value": 87,
+     "source": "text",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "claim_id": "d9",
+   "number": "8%",
+   "estimate_ids": [
+    "est11"
+   ],
+   "printed_in": "est11.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number 8 is directly printed as the mean_treat of est11.",
+   "unit_id": "U7",
+   "claimed_value": 8.0,
+   "verified": true,
+   "computed": 8.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est11",
+     "field": "mean_treat",
+     "value": 8,
+     "source": "text",
+     "page": 9
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "C1"
+   ],
+   "numeric_claims": [
+    "C1"
+   ],
+   "branch": "one claim, numeric → no chain found → results lead",
+   "main": [],
+   "chain": null,
+   "note": "the claimed number was not traced to an estimate of this unit"
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "C2"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "d1"
+   ],
+   "numeric_claims": [],
+   "branch": "no abstract claim → the discussion's: one claim, not numeric → no number about it anywhere → results lead",
+   "main": [],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U4",
+   "claims": [
+    "d2",
+    "d5"
+   ],
+   "numeric_claims": [
+    "d2",
+    "d5"
+   ],
+   "branch": "no abstract claim → the discussion's: several numeric claims → most mentioned",
+   "main": [
+    "est1"
+   ],
+   "chain": null,
+   "note": "mentions: est1 ×3, est5 ×1, est6 ×1"
+  },
+  {
+   "unit": "U5",
+   "claims": [
+    "d3",
+    "d4"
+   ],
+   "numeric_claims": [
+    "d3",
+    "d4"
+   ],
+   "branch": "no abstract claim → the discussion's: several numeric claims → most mentioned",
+   "main": [
+    "est2"
+   ],
+   "chain": null,
+   "note": "mentions: est2 ×3, est3 ×1, est4 ×1"
+  },
+  {
+   "unit": "U6",
+   "claims": [
+    "d6"
+   ],
+   "numeric_claims": [
+    "d6"
+   ],
+   "branch": "no abstract claim → the discussion's: one claim, numeric → printed",
+   "main": [
+    "est7"
+   ],
+   "chain": "d6",
+   "note": ""
+  },
+  {
+   "unit": "U7",
+   "claims": [
+    "d8",
+    "d9"
+   ],
+   "numeric_claims": [
+    "d8",
+    "d9"
+   ],
+   "branch": "no abstract claim → the discussion's: several numeric claims → most mentioned → tie → tie-break: main-text table first, then the first estimate id",
+   "main": [
+    "est10"
+   ],
+   "chain": null,
+   "note": "mentions: est10 ×4, est11 ×4, est9 ×4"
+  },
+  {
+   "unit": "U8",
+   "claims": [],
+   "numeric_claims": [],
+   "branch": "no claim in the abstract or the discussion → results lead",
+   "main": [],
+   "chain": null,
+   "note": "no headline claim anywhere; the specification the results section leads with"
+  },
+  {
+   "unit": "U9",
+   "claims": [
+    "d7"
+   ],
+   "numeric_claims": [
+    "d7"
+   ],
+   "branch": "no abstract claim → the discussion's: one claim, numeric → printed",
+   "main": [
+    "est8"
+   ],
+   "chain": "d7",
+   "note": ""
+  }
+ ]
+}

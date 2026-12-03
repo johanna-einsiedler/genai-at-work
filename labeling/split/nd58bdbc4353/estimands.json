@@ -1,0 +1,2303 @@
+{
+ "tasks": [
+  {
+   "quote": "We investigate analysts’ company reports to explore whether the ban might have reduced their use of the tool.",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Drafting analyst reports",
+   "description": "Financial analysts write company reports, which are analyzed for AI-generated text footprints and industry information content.",
+   "sample": "602 analysts affiliated with 54 brokerage houses",
+   "check": "other_page"
+  },
+  {
+   "quote": "We construct the second dataset to examine analyst forecast frequency and accuracy.",
+   "page": 13,
+   "task_id": "T2",
+   "name": "Issuing analyst forecasts",
+   "description": "Financial analysts issue earnings forecasts for firms, which are evaluated for frequency and accuracy.",
+   "sample": "155 analysts issuing forecasts for 107 firms",
+   "check": "other_page"
+  },
+  {
+   "quote": "We compile a firm-level dataset comprising firm-level outcomes, such as bid–ask spreads and trading volumes.",
+   "page": 12,
+   "task_id": "T3",
+   "name": "Stock market trading and pricing",
+   "description": "Firms' stock market outcomes, such as reactions to earnings announcements and liquidity measures, are observed over time.",
+   "sample": "228 Italian firms and 228 matched European firms",
+   "check": "other_page"
+  },
+  {
+   "quote": "Specifically, we ask 35 participants to summarize the earnings call transcript on the 2022 results of Prada S.p.A. (PRDSY",
+   "page": 16,
+   "task_id": "T4",
+   "name": "Writing equity reports in a laboratory experiment",
+   "description": "Participants wrote short equity reports based on an earnings call transcript, which were compared against AI-polished and AI-generated versions.",
+   "sample": "35 participants with backgrounds in accounting and finance",
+   "model_quote": "In this experiment, we ask 35 participants to summarize the earnings call transcript on the 2022 results of Prada S.p.A. (PRDSY).",
+   "check": "snapped"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "OpenAI quickly discontinued its service for IP addresses originating from Italy on March 31, 2023.",
+   "page": 8,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Domestic analysts during the ChatGPT ban",
+   "is_reference": true,
+   "control_type": "no_ai_after",
+   "treatment": "ChatGPT access blocked due to the ban",
+   "sample": "Domestic analysts",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "The pre-ban period consists of three consecutive subperiods with 21 working days (January 2 to March 30)",
+   "page": 14,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Domestic analysts before the ChatGPT ban",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "ChatGPT access",
+   "sample": "Domestic analysts",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "January 2023 (s = -3) omitted and used as the benchmark period.",
+   "page": 29,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Domestic analysts in Jan 2023 (s=-3)",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "ChatGPT access",
+   "sample": "Domestic analysts",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "the time period is s months away from April 2023",
+   "page": 29,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Domestic analysts in Feb 2023 (s=-2)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "ChatGPT access",
+   "sample": "Domestic analysts",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "the time period is s months away from April 2023",
+   "page": 29,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Domestic analysts in Mar 2023 (s=-1)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "ChatGPT access",
+   "sample": "Domestic analysts",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "the time period is s months away from April 2023",
+   "page": 29,
+   "arm_id": "T4",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Domestic analysts in May 2023 (s=+1)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "ChatGPT access restored",
+   "sample": "Domestic analysts",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "the time period is s months away from April 2023",
+   "page": 29,
+   "arm_id": "T5",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Domestic analysts in Jun 2023 (s=+2)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "ChatGPT access restored",
+   "sample": "Domestic analysts",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "OpenAI quickly discontinued its service for IP addresses originating from Italy on March 31, 2023.",
+   "page": 8,
+   "arm_id": "C3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Domestic analysts during the ChatGPT ban",
+   "is_reference": true,
+   "control_type": "no_ai_after",
+   "treatment": "ChatGPT access blocked due to the ban",
+   "sample": "Domestic analysts",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "The pre-ban period consists of three consecutive subperiods with 21 working days (January 2 to March 30)",
+   "page": 14,
+   "arm_id": "T6",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Domestic analysts before the ChatGPT ban",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "ChatGPT access",
+   "sample": "Domestic analysts",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "January 2023 (s = -3) omitted and used as the benchmark period.",
+   "page": 29,
+   "arm_id": "C4",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Domestic analysts in Jan 2023 (s=-3)",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "ChatGPT access",
+   "sample": "Domestic analysts",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "the time period is s months away from April 2023",
+   "page": 29,
+   "arm_id": "T7",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Domestic analysts in Feb 2023 (s=-2)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "ChatGPT access",
+   "sample": "Domestic analysts",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "the time period is s months away from April 2023",
+   "page": 29,
+   "arm_id": "T8",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Domestic analysts in Mar 2023 (s=-1)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "ChatGPT access",
+   "sample": "Domestic analysts",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "the time period is s months away from April 2023",
+   "page": 29,
+   "arm_id": "T9",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Domestic analysts in May 2023 (s=+1)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "ChatGPT access restored",
+   "sample": "Domestic analysts",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "the time period is s months away from April 2023",
+   "page": 29,
+   "arm_id": "T10",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Domestic analysts in Jun 2023 (s=+2)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "ChatGPT access restored",
+   "sample": "Domestic analysts",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "foreign analysts covering the same firms.",
+   "page": 4,
+   "arm_id": "C5",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Foreign analysts during the ChatGPT ban",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Uninterrupted ChatGPT access",
+   "sample": "Foreign analysts",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "foreign analysts covering the same firms.",
+   "page": 4,
+   "arm_id": "T11",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Foreign analysts before the ChatGPT ban",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "ChatGPT access",
+   "sample": "Foreign analysts",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "the combined amount of forecasts by domestic and foreign analysts",
+   "page": 21,
+   "arm_id": "C6",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "All analysts during the ChatGPT ban",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "Mixed ChatGPT access",
+   "sample": "All analysts",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "the combined amount of forecasts by domestic and foreign analysts",
+   "page": 21,
+   "arm_id": "T12",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "All analysts before the ChatGPT ban",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "ChatGPT access",
+   "sample": "All analysts",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "OpenAI quickly discontinued its service for IP addresses originating from Italy on March 31, 2023.",
+   "page": 8,
+   "arm_id": "C7",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Italian firms during the ChatGPT ban",
+   "is_reference": true,
+   "control_type": "no_ai_after",
+   "treatment": "Domestic market affected by ChatGPT ban",
+   "sample": "Italian firms",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "The pre-ban period consists of three consecutive subperiods with 21 working days (January 2 to March 30)",
+   "page": 14,
+   "arm_id": "T13",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Italian firms before the ChatGPT ban",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "ChatGPT available",
+   "sample": "Italian firms",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "January 2023 (s = -3) omitted and used as the benchmark period.",
+   "page": 29,
+   "arm_id": "C8",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Italian firms in Jan 2023 (s=-3)",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "ChatGPT available",
+   "sample": "Italian firms",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "the time period is s months away from April 2023",
+   "page": 29,
+   "arm_id": "T14",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Italian firms in Feb 2023 (s=-2)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "ChatGPT available",
+   "sample": "Italian firms",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "the time period is s months away from April 2023",
+   "page": 29,
+   "arm_id": "T15",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Italian firms in Mar 2023 (s=-1)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "ChatGPT available",
+   "sample": "Italian firms",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "the time period is s months away from April 2023",
+   "page": 29,
+   "arm_id": "T16",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Italian firms in May 2023 (s=+1)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "ChatGPT access restored",
+   "sample": "Italian firms",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "the time period is s months away from April 2023",
+   "page": 29,
+   "arm_id": "T17",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Italian firms in Jun 2023 (s=+2)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "ChatGPT access restored",
+   "sample": "Italian firms",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "Starting with human-only written reports, we use ChatGPT 3.5 to generate two additional versions",
+   "page": 15,
+   "arm_id": "C9",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Human-only written reports",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No AI assistance",
+   "sample": "Experiment participants",
+   "n": 35,
+   "n_quote": "We ask 35 participants to summarize the earnings call transcript on the 2022 results of Prada S.p.A. (PRDSY).",
+   "n_page": 15,
+   "check": "other_page",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "AI-polished reports, where the human-written content was refined by the AI",
+   "page": 15,
+   "arm_id": "T18",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "AI-polished reports",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Human-written text refined by ChatGPT 3.5",
+   "sample": "Experiment participants",
+   "n": 35,
+   "n_quote": "We ask 35 participants to summarize the earnings call transcript on the 2022 results of Prada S.p.A. (PRDSY).",
+   "n_page": 15,
+   "check": "other_page",
+   "n_check": "other_page"
+  },
+  {
+   "quote": "AI-only written reports, which was created by prompting ChatGPT 3.5 to summarize raw earnings call transcripts.",
+   "page": 15,
+   "arm_id": "T19",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "AI-only written reports",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Reports entirely generated by ChatGPT 3.5",
+   "sample": "Experiment participants",
+   "n": 35,
+   "n_quote": "We ask 35 participants to summarize the earnings call transcript on the 2022 results of Prada S.p.A. (PRDSY).",
+   "n_page": 15,
+   "check": "other_page",
+   "n_check": "other_page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Perplexity indicates the procedural nature of AI text generation, noting that humans exhibit significant variation",
+   "page": 15,
+   "outcome_id": "O1_perp",
+   "measure": "Perplexity",
+   "unit": "z-score",
+   "direction": "neutral",
+   "how_measured": "Algorithm detecting language predictability",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "text characteristic",
+   "measure_kind_proposed": "text metric",
+   "check": "other_page"
+  },
+  {
+   "quote": "Burstiness measures how much perplexity varies over the entire document",
+   "page": 15,
+   "outcome_id": "O1_burst",
+   "measure": "Burstiness",
+   "unit": "z-score",
+   "direction": "neutral",
+   "how_measured": "Algorithm detecting variance in language predictability",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "text characteristic",
+   "measure_kind_proposed": "text metric",
+   "check": "other_page"
+  },
+  {
+   "quote": "we create a composite score of perplexity and burstiness (Composite Score) by averaging the scores",
+   "page": 16,
+   "outcome_id": "O1_comp",
+   "measure": "Composite Score",
+   "unit": "z-score",
+   "direction": "neutral",
+   "how_measured": "Average of perplexity and burstiness z-scores",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "text characteristic",
+   "measure_kind_proposed": "text metric",
+   "check": "other_page"
+  },
+  {
+   "quote": "To identify the fraction of industry information discussed in analyst reports, we rely on the frequency of industry-related words",
+   "page": 23,
+   "outcome_id": "O1_ind",
+   "measure": "Industry Information",
+   "unit": "percentage",
+   "direction": "neutral",
+   "how_measured": "Percentage of industry-related words in the text",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "text characteristic",
+   "measure_kind_proposed": "text metric",
+   "check": "other_page"
+  },
+  {
+   "quote": "the number of forecasts issued by analyst a on firm i in month t",
+   "page": 19,
+   "outcome_id": "O2_num",
+   "measure": "Number of Forecasts",
+   "unit": "count",
+   "direction": "up",
+   "how_measured": "Count of forecasts issued",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "a dummy variable (Forecast Dummy) to indicate whether an analyst issued at least one forecast during a month",
+   "page": 20,
+   "outcome_id": "O2_dum",
+   "measure": "Forecast Dummy",
+   "unit": "dummy",
+   "direction": "up",
+   "how_measured": "Indicator for issuing at least one forecast",
+   "finding_type": "productivity_time",
+   "measure_kind": "completion_share",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "the absolute value of the difference between the actual and forecasted values of earnings per share deflated by the stock price",
+   "page": 22,
+   "outcome_id": "O2_acc",
+   "measure": "Absolute Forecast Error",
+   "unit": "percentage",
+   "direction": "down",
+   "how_measured": "Difference between actual and forecasted EPS scaled by stock price",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "the cumulative abnormal return for firm i in four different time windows: one, three, five, or seven days centered around the earnings announcement dates.",
+   "page": 26,
+   "outcome_id": "O3_ret0",
+   "measure": "Ret [0]",
+   "unit": "abnormal return",
+   "direction": "neutral",
+   "how_measured": "Cumulative abnormal stock return",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "market reaction",
+   "measure_kind_proposed": "abnormal return",
+   "check": "other_page"
+  },
+  {
+   "quote": "the cumulative abnormal return for firm i in four different time windows: one, three, five, or seven days centered around the earnings announcement dates.",
+   "page": 26,
+   "outcome_id": "O3_ret1",
+   "measure": "Ret [-1, +1]",
+   "unit": "abnormal return",
+   "direction": "neutral",
+   "how_measured": "Cumulative abnormal stock return",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "market reaction",
+   "measure_kind_proposed": "abnormal return",
+   "check": "other_page"
+  },
+  {
+   "quote": "the cumulative abnormal return for firm i in four different time windows: one, three, five, or seven days centered around the earnings announcement dates.",
+   "page": 26,
+   "outcome_id": "O3_ret2",
+   "measure": "Ret [-2, +2]",
+   "unit": "abnormal return",
+   "direction": "neutral",
+   "how_measured": "Cumulative abnormal stock return",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "market reaction",
+   "measure_kind_proposed": "abnormal return",
+   "check": "other_page"
+  },
+  {
+   "quote": "the cumulative abnormal return for firm i in four different time windows: one, three, five, or seven days centered around the earnings announcement dates.",
+   "page": 26,
+   "outcome_id": "O3_ret3",
+   "measure": "Ret [-3, +3]",
+   "unit": "abnormal return",
+   "direction": "neutral",
+   "how_measured": "Cumulative abnormal stock return",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "market reaction",
+   "measure_kind_proposed": "abnormal return",
+   "check": "other_page"
+  },
+  {
+   "quote": "the raw (Column 1) and adjusted (Column 2) bid-ask spreads",
+   "page": 27,
+   "outcome_id": "O3_ba",
+   "measure": "Bid-Ask Spreads",
+   "unit": "ratio",
+   "direction": "down",
+   "how_measured": "Monthly average of the daily bid-ask spreads",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "liquidity",
+   "measure_kind_proposed": "bid-ask spread",
+   "check": "other_page"
+  },
+  {
+   "quote": "the raw (Column 1) and adjusted (Column 2) bid-ask spreads",
+   "page": 27,
+   "outcome_id": "O3_aba",
+   "measure": "Adj. (Bid-Ask Spreads)",
+   "unit": "ratio",
+   "direction": "down",
+   "how_measured": "Monthly average of the daily bid-ask spreads weighted by volume",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "liquidity",
+   "measure_kind_proposed": "bid-ask spread",
+   "check": "other_page"
+  },
+  {
+   "quote": "total volatility of stock return, idiosyncratic volatility, and turnover.",
+   "page": 27,
+   "outcome_id": "O3_vol",
+   "measure": "Volatility",
+   "unit": "standard deviation",
+   "direction": "neutral",
+   "how_measured": "Monthly standard deviation of daily raw return",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "volatility",
+   "measure_kind_proposed": "return standard deviation",
+   "check": "other_page"
+  },
+  {
+   "quote": "total volatility of stock return, idiosyncratic volatility, and turnover.",
+   "page": 27,
+   "outcome_id": "O3_idio",
+   "measure": "Idio_Vol",
+   "unit": "standard deviation",
+   "direction": "neutral",
+   "how_measured": "Volatility of daily abnormal return",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "volatility",
+   "measure_kind_proposed": "return standard deviation",
+   "check": "other_page"
+  },
+  {
+   "quote": "total volatility of stock return, idiosyncratic volatility, and turnover.",
+   "page": 27,
+   "outcome_id": "O3_turn",
+   "measure": "Turnover",
+   "unit": "ratio",
+   "direction": "neutral",
+   "how_measured": "Monthly average of ratio of traded shares to total shares",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "trading volume",
+   "measure_kind_proposed": "share turnover",
+   "check": "other_page"
+  },
+  {
+   "quote": "Perplexity indicates the procedural nature of AI text generation, noting that humans exhibit significant variation",
+   "page": 15,
+   "outcome_id": "O4_perp",
+   "measure": "Perplexity",
+   "unit": "score",
+   "direction": "neutral",
+   "how_measured": "Algorithm detecting language predictability",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "text characteristic",
+   "measure_kind_proposed": "text metric",
+   "check": "other_page"
+  },
+  {
+   "quote": "Burstiness measures how much perplexity varies over the entire document",
+   "page": 15,
+   "outcome_id": "O4_burst",
+   "measure": "Burstiness",
+   "unit": "score",
+   "direction": "neutral",
+   "how_measured": "Algorithm detecting variance in language predictability",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": "text characteristic",
+   "measure_kind_proposed": "text metric",
+   "check": "other_page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The likelihood of domestic analysts’ reports being written by humans significantly increased during the ban across all three proxies compared to foreign analysts.",
+   "page": 17,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_perp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Drafting analyst reports, Domestic analysts before the ChatGPT ban versus Domestic analysts during the ChatGPT ban on Perplexity.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The likelihood of domestic analysts’ reports being written by humans significantly increased during the ban across all three proxies compared to foreign analysts.",
+   "page": 17,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_burst",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Drafting analyst reports, Domestic analysts before the ChatGPT ban versus Domestic analysts during the ChatGPT ban on Burstiness.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The likelihood of domestic analysts’ reports being written by humans significantly increased during the ban across all three proxies compared to foreign analysts.",
+   "page": 17,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_comp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Drafting analyst reports, Domestic analysts before the ChatGPT ban versus Domestic analysts during the ChatGPT ban on Composite Score.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 2, Columns 4 to 6, present our findings. The three-way interaction between Italy Analyst, Ban, and Tech Major is significantly positive for perplexity and the aggregate measure.",
+   "page": 18,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_perp",
+   "subgroup": "Tech Major vs non-Tech Major",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Drafting analyst reports, Domestic analysts before the ChatGPT ban versus Domestic analysts during the ChatGPT ban on Perplexity, for Tech Major vs non-Tech Major.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 2, Columns 4 to 6, present our findings. The three-way interaction between Italy Analyst, Ban, and Tech Major is significantly positive for perplexity and the aggregate measure.",
+   "page": 18,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_burst",
+   "subgroup": "Tech Major vs non-Tech Major",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Drafting analyst reports, Domestic analysts before the ChatGPT ban versus Domestic analysts during the ChatGPT ban on Burstiness, for Tech Major vs non-Tech Major.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 2, Columns 4 to 6, present our findings. The three-way interaction between Italy Analyst, Ban, and Tech Major is significantly positive for perplexity and the aggregate measure.",
+   "page": 18,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_comp",
+   "subgroup": "Tech Major vs non-Tech Major",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Drafting analyst reports, Domestic analysts before the ChatGPT ban versus Domestic analysts during the ChatGPT ban on Composite Score, for Tech Major vs non-Tech Major.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 7, Column 1, indicates a significant increase of 8.43% (relative to the sample mean) in Industry Information for domestic analysts compared to their foreign peers during the ban.",
+   "page": 24,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_ind",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Drafting analyst reports, Domestic analysts before the ChatGPT ban versus Domestic analysts during the ChatGPT ban on Industry Information.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The effect is stronger for domestic analysts with higher ex-ante ChatGPT utilization in the pre-ban period or a technical degree (Columns 2 and 3).",
+   "page": 24,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_ind",
+   "subgroup": "Ex-Ante Prob (AI-Generated Text) vs others",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Drafting analyst reports, Domestic analysts before the ChatGPT ban versus Domestic analysts during the ChatGPT ban on Industry Information, for Ex-Ante Prob (AI-Generated Text) vs others.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The effect is stronger for domestic analysts with higher ex-ante ChatGPT utilization in the pre-ban period or a technical degree (Columns 2 and 3).",
+   "page": 24,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_ind",
+   "subgroup": "Tech Major vs non-Tech Major",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 7"
+   ],
+   "statement": "In Drafting analyst reports, Domestic analysts before the ChatGPT ban versus Domestic analysts during the ChatGPT ban on Industry Information, for Tech Major vs non-Tech Major.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "There is a spike in the probability of human-generated content for domestic analysts during the ban (due to the ChatGPT ban) compared to their international counterparts.",
+   "page": 29,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_perp",
+   "subgroup": "full sample",
+   "horizon": "Jan 2023 (s=-3)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Drafting analyst reports, Domestic analysts in Jan 2023 (s=-3) versus Domestic analysts during the ChatGPT ban on Perplexity, at Jan 2023 (s=-3).",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We find no significant disparities in AI-generated content in the analysts’ reports in the periods leading up to the ban",
+   "page": 29,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_perp",
+   "subgroup": "full sample",
+   "horizon": "Feb 2023 (s=-2)",
+   "contrast_type": "other",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Drafting analyst reports, Domestic analysts in Feb 2023 (s=-2) versus Domestic analysts in Jan 2023 (s=-3) on Perplexity, at Feb 2023 (s=-2).",
+   "check": "other_page"
+  },
+  {
+   "quote": "We find no significant disparities in AI-generated content in the analysts’ reports in the periods leading up to the ban",
+   "page": 29,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_perp",
+   "subgroup": "full sample",
+   "horizon": "Mar 2023 (s=-1)",
+   "contrast_type": "other",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Drafting analyst reports, Domestic analysts in Mar 2023 (s=-1) versus Domestic analysts in Jan 2023 (s=-3) on Perplexity, at Mar 2023 (s=-1).",
+   "check": "other_page"
+  },
+  {
+   "quote": "After ChatGPT was restored, the differences between domestic and foreign analysts’ AI-generated contents disappeared in the two months post-periods.",
+   "page": 29,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_perp",
+   "subgroup": "full sample",
+   "horizon": "May 2023 (s=+1)",
+   "contrast_type": "other",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Drafting analyst reports, Domestic analysts in May 2023 (s=+1) versus Domestic analysts in Jan 2023 (s=-3) on Perplexity, at May 2023 (s=+1).",
+   "check": "other_page"
+  },
+  {
+   "quote": "After ChatGPT was restored, the differences between domestic and foreign analysts’ AI-generated contents disappeared in the two months post-periods.",
+   "page": 29,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_perp",
+   "subgroup": "full sample",
+   "horizon": "Jun 2023 (s=+2)",
+   "contrast_type": "other",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Drafting analyst reports, Domestic analysts in Jun 2023 (s=+2) versus Domestic analysts in Jan 2023 (s=-3) on Perplexity, at Jun 2023 (s=+2).",
+   "check": "other_page"
+  },
+  {
+   "quote": "There is a spike in the probability of human-generated content for domestic analysts during the ban (due to the ChatGPT ban) compared to their international counterparts.",
+   "page": 29,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_burst",
+   "subgroup": "full sample",
+   "horizon": "Jan 2023 (s=-3)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Drafting analyst reports, Domestic analysts in Jan 2023 (s=-3) versus Domestic analysts during the ChatGPT ban on Burstiness, at Jan 2023 (s=-3).",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We find no significant disparities in AI-generated content in the analysts’ reports in the periods leading up to the ban",
+   "page": 29,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_burst",
+   "subgroup": "full sample",
+   "horizon": "Feb 2023 (s=-2)",
+   "contrast_type": "other",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Drafting analyst reports, Domestic analysts in Feb 2023 (s=-2) versus Domestic analysts in Jan 2023 (s=-3) on Burstiness, at Feb 2023 (s=-2).",
+   "check": "other_page"
+  },
+  {
+   "quote": "We find no significant disparities in AI-generated content in the analysts’ reports in the periods leading up to the ban",
+   "page": 29,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_burst",
+   "subgroup": "full sample",
+   "horizon": "Mar 2023 (s=-1)",
+   "contrast_type": "other",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Drafting analyst reports, Domestic analysts in Mar 2023 (s=-1) versus Domestic analysts in Jan 2023 (s=-3) on Burstiness, at Mar 2023 (s=-1).",
+   "check": "other_page"
+  },
+  {
+   "quote": "After ChatGPT was restored, the differences between domestic and foreign analysts’ AI-generated contents disappeared in the two months post-periods.",
+   "page": 29,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_burst",
+   "subgroup": "full sample",
+   "horizon": "May 2023 (s=+1)",
+   "contrast_type": "other",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Drafting analyst reports, Domestic analysts in May 2023 (s=+1) versus Domestic analysts in Jan 2023 (s=-3) on Burstiness, at May 2023 (s=+1).",
+   "check": "other_page"
+  },
+  {
+   "quote": "After ChatGPT was restored, the differences between domestic and foreign analysts’ AI-generated contents disappeared in the two months post-periods.",
+   "page": 29,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_burst",
+   "subgroup": "full sample",
+   "horizon": "Jun 2023 (s=+2)",
+   "contrast_type": "other",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Drafting analyst reports, Domestic analysts in Jun 2023 (s=+2) versus Domestic analysts in Jan 2023 (s=-3) on Burstiness, at Jun 2023 (s=+2).",
+   "check": "other_page"
+  },
+  {
+   "quote": "There is a spike in the probability of human-generated content for domestic analysts during the ban (due to the ChatGPT ban) compared to their international counterparts.",
+   "page": 29,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "C2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1_comp",
+   "subgroup": "full sample",
+   "horizon": "Jan 2023 (s=-3)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Drafting analyst reports, Domestic analysts in Jan 2023 (s=-3) versus Domestic analysts during the ChatGPT ban on Composite Score, at Jan 2023 (s=-3).",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We find no significant disparities in AI-generated content in the analysts’ reports in the periods leading up to the ban",
+   "page": 29,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_comp",
+   "subgroup": "full sample",
+   "horizon": "Feb 2023 (s=-2)",
+   "contrast_type": "other",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Drafting analyst reports, Domestic analysts in Feb 2023 (s=-2) versus Domestic analysts in Jan 2023 (s=-3) on Composite Score, at Feb 2023 (s=-2).",
+   "check": "other_page"
+  },
+  {
+   "quote": "We find no significant disparities in AI-generated content in the analysts’ reports in the periods leading up to the ban",
+   "page": 29,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_comp",
+   "subgroup": "full sample",
+   "horizon": "Mar 2023 (s=-1)",
+   "contrast_type": "other",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Drafting analyst reports, Domestic analysts in Mar 2023 (s=-1) versus Domestic analysts in Jan 2023 (s=-3) on Composite Score, at Mar 2023 (s=-1).",
+   "check": "other_page"
+  },
+  {
+   "quote": "After ChatGPT was restored, the differences between domestic and foreign analysts’ AI-generated contents disappeared in the two months post-periods.",
+   "page": 29,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_comp",
+   "subgroup": "full sample",
+   "horizon": "May 2023 (s=+1)",
+   "contrast_type": "other",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Drafting analyst reports, Domestic analysts in May 2023 (s=+1) versus Domestic analysts in Jan 2023 (s=-3) on Composite Score, at May 2023 (s=+1).",
+   "check": "other_page"
+  },
+  {
+   "quote": "After ChatGPT was restored, the differences between domestic and foreign analysts’ AI-generated contents disappeared in the two months post-periods.",
+   "page": 29,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1_comp",
+   "subgroup": "full sample",
+   "horizon": "Jun 2023 (s=+2)",
+   "contrast_type": "other",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 1"
+   ],
+   "statement": "In Drafting analyst reports, Domestic analysts in Jun 2023 (s=+2) versus Domestic analysts in Jan 2023 (s=-3) on Composite Score, at Jun 2023 (s=+2).",
+   "check": "other_page"
+  },
+  {
+   "quote": "We observe a significant decrease in the number of forecasts by domestic analysts compared to foreign analysts during the ban.",
+   "page": 19,
+   "estimand_id": "E25",
+   "task_id": "T2",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2_num",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3",
+    "Table 4",
+    "Table 5"
+   ],
+   "statement": "In Issuing analyst forecasts, Domestic analysts before the ChatGPT ban versus Domestic analysts during the ChatGPT ban on Number of Forecasts.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The decline in information intermediation during the ban was concentrated among domestic analysts with a technical degree or with a higher chance of using ChatGPT to prepare reports in the pre-ban period.",
+   "page": 20,
+   "estimand_id": "E26",
+   "task_id": "T2",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2_num",
+   "subgroup": "Ex-Ante Prob (AI-Generated Text) vs others",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 4",
+    "Table 5"
+   ],
+   "statement": "In Issuing analyst forecasts, Domestic analysts before the ChatGPT ban versus Domestic analysts during the ChatGPT ban on Number of Forecasts, for Ex-Ante Prob (AI-Generated Text) vs others.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The decline in information intermediation during the ban was concentrated among domestic analysts with a technical degree or with a higher chance of using ChatGPT to prepare reports in the pre-ban period.",
+   "page": 20,
+   "estimand_id": "E27",
+   "task_id": "T2",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2_num",
+   "subgroup": "Tech Major vs non-Tech Major",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 4",
+    "Table 5"
+   ],
+   "statement": "In Issuing analyst forecasts, Domestic analysts before the ChatGPT ban versus Domestic analysts during the ChatGPT ban on Number of Forecasts, for Tech Major vs non-Tech Major.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "turning to the total number of forecasts by domestic and foreign analysts for Italian firms in Column 1, our evidence suggests that net information production was likely to have decreased",
+   "page": 21,
+   "estimand_id": "E28",
+   "task_id": "T2",
+   "arm_id": "T12",
+   "vs_arm_id": "C6",
+   "outcome_id": "O2_num",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "time series comparison",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Issuing analyst forecasts, All analysts before the ChatGPT ban versus All analysts during the ChatGPT ban on Number of Forecasts.",
+   "check": "other_page"
+  },
+  {
+   "quote": "we do not find any significant changes in information production by foreign analysts from the period before the ban to during the ban (Column 5)",
+   "page": 21,
+   "estimand_id": "E29",
+   "task_id": "T2",
+   "arm_id": "T11",
+   "vs_arm_id": "C5",
+   "outcome_id": "O2_num",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": "time series comparison",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Issuing analyst forecasts, Foreign analysts before the ChatGPT ban versus Foreign analysts during the ChatGPT ban on Number of Forecasts.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "there are no significant differential impacts across foreign analysts with different propensities for using ChatGPT (Columns 6 and 7).",
+   "page": 21,
+   "estimand_id": "E30",
+   "task_id": "T2",
+   "arm_id": "T11",
+   "vs_arm_id": "C5",
+   "outcome_id": "O2_num",
+   "subgroup": "Ex-Ante Prob (AI-Generated Text) vs others",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": "time series comparison",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Issuing analyst forecasts, Foreign analysts before the ChatGPT ban versus Foreign analysts during the ChatGPT ban on Number of Forecasts, for Ex-Ante Prob (AI-Generated Text) vs others.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "there are no significant differential impacts across foreign analysts with different propensities for using ChatGPT (Columns 6 and 7).",
+   "page": 21,
+   "estimand_id": "E31",
+   "task_id": "T2",
+   "arm_id": "T11",
+   "vs_arm_id": "C5",
+   "outcome_id": "O2_num",
+   "subgroup": "Tech Major vs non-Tech Major",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": "time series comparison",
+   "exhibits": [
+    "Table 5"
+   ],
+   "statement": "In Issuing analyst forecasts, Foreign analysts before the ChatGPT ban versus Foreign analysts during the ChatGPT ban on Number of Forecasts, for Tech Major vs non-Tech Major.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Column 1 shows a significant increase of 0.95% (8% of the sample standard deviation) in the absolute forecast error by domestic analysts compared to their foreign peers during the ban.",
+   "page": 22,
+   "estimand_id": "E32",
+   "task_id": "T2",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2_acc",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Issuing analyst forecasts, Domestic analysts before the ChatGPT ban versus Domestic analysts during the ChatGPT ban on Absolute Forecast Error.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We find that the decline in forecast accuracy during the ban was more pronounced for domestic analysts with a technical degree or higher ex-ante utilization in the pre-ban period.",
+   "page": 22,
+   "estimand_id": "E33",
+   "task_id": "T2",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2_acc",
+   "subgroup": "Ex-Ante Prob (AI-Generated Text) vs others",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Issuing analyst forecasts, Domestic analysts before the ChatGPT ban versus Domestic analysts during the ChatGPT ban on Absolute Forecast Error, for Ex-Ante Prob (AI-Generated Text) vs others.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We find that the decline in forecast accuracy during the ban was more pronounced for domestic analysts with a technical degree or higher ex-ante utilization in the pre-ban period.",
+   "page": 22,
+   "estimand_id": "E34",
+   "task_id": "T2",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2_acc",
+   "subgroup": "Tech Major vs non-Tech Major",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 6"
+   ],
+   "statement": "In Issuing analyst forecasts, Domestic analysts before the ChatGPT ban versus Domestic analysts during the ChatGPT ban on Absolute Forecast Error, for Tech Major vs non-Tech Major.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we obtain consistent results using a dummy variable (Forecast Dummy) to indicate whether an analyst issued at least one forecast during a month",
+   "page": 20,
+   "estimand_id": "E35",
+   "task_id": "T2",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2_dum",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table OA2",
+    "Table OA3"
+   ],
+   "statement": "In Issuing analyst forecasts, Domestic analysts before the ChatGPT ban versus Domestic analysts during the ChatGPT ban on Forecast Dummy.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we obtain consistent results using a dummy variable (Forecast Dummy) to indicate whether an analyst issued at least one forecast during a month",
+   "page": 20,
+   "estimand_id": "E36",
+   "task_id": "T2",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2_dum",
+   "subgroup": "Ex-Ante Prob (AI-Generated Text) vs others",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table OA2"
+   ],
+   "statement": "In Issuing analyst forecasts, Domestic analysts before the ChatGPT ban versus Domestic analysts during the ChatGPT ban on Forecast Dummy, for Ex-Ante Prob (AI-Generated Text) vs others.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we obtain consistent results using a dummy variable (Forecast Dummy) to indicate whether an analyst issued at least one forecast during a month",
+   "page": 20,
+   "estimand_id": "E37",
+   "task_id": "T2",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2_dum",
+   "subgroup": "Tech Major vs non-Tech Major",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table OA2"
+   ],
+   "statement": "In Issuing analyst forecasts, Domestic analysts before the ChatGPT ban versus Domestic analysts during the ChatGPT ban on Forecast Dummy, for Tech Major vs non-Tech Major.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we conduct placebo tests, as shown in Table OA3, to verify that analyst characteristics other than Tech Major did not drive our results, including the number of connections",
+   "page": 20,
+   "estimand_id": "E38",
+   "task_id": "T2",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2_num",
+   "subgroup": "Low Social Connection vs others",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table OA3"
+   ],
+   "statement": "In Issuing analyst forecasts, Domestic analysts before the ChatGPT ban versus Domestic analysts during the ChatGPT ban on Number of Forecasts, for Low Social Connection vs others.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we conduct placebo tests, as shown in Table OA3, to verify that analyst characteristics other than Tech Major did not drive our results, including the number of connections",
+   "page": 20,
+   "estimand_id": "E39",
+   "task_id": "T2",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2_dum",
+   "subgroup": "Low Social Connection vs others",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table OA3"
+   ],
+   "statement": "In Issuing analyst forecasts, Domestic analysts before the ChatGPT ban versus Domestic analysts during the ChatGPT ban on Forecast Dummy, for Low Social Connection vs others.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we conduct placebo tests, as shown in Table OA3, to verify that analyst characteristics other than Tech Major did not drive our results, including the number of connections and work experience.",
+   "page": 20,
+   "estimand_id": "E40",
+   "task_id": "T2",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2_num",
+   "subgroup": "Low Experience vs others",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table OA3"
+   ],
+   "statement": "In Issuing analyst forecasts, Domestic analysts before the ChatGPT ban versus Domestic analysts during the ChatGPT ban on Number of Forecasts, for Low Experience vs others.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "we conduct placebo tests, as shown in Table OA3, to verify that analyst characteristics other than Tech Major did not drive our results, including the number of connections and work experience.",
+   "page": 20,
+   "estimand_id": "E41",
+   "task_id": "T2",
+   "arm_id": "T6",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2_dum",
+   "subgroup": "Low Experience vs others",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table OA3"
+   ],
+   "statement": "In Issuing analyst forecasts, Domestic analysts before the ChatGPT ban versus Domestic analysts during the ChatGPT ban on Forecast Dummy, for Low Experience vs others.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We find that domestic analysts decreased their forecast frequency during the ban period (s = 0)",
+   "page": 29,
+   "estimand_id": "E42",
+   "task_id": "T2",
+   "arm_id": "C4",
+   "vs_arm_id": "C3",
+   "outcome_id": "O2_num",
+   "subgroup": "full sample",
+   "horizon": "Jan 2023 (s=-3)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Issuing analyst forecasts, Domestic analysts in Jan 2023 (s=-3) versus Domestic analysts during the ChatGPT ban on Number of Forecasts, at Jan 2023 (s=-3).",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Frequency We assess the dynamic treatment effects of the ChatGPT ban on analyst forecast frequency",
+   "page": 39,
+   "estimand_id": "E43",
+   "task_id": "T2",
+   "arm_id": "T7",
+   "vs_arm_id": "C4",
+   "outcome_id": "O2_num",
+   "subgroup": "full sample",
+   "horizon": "Feb 2023 (s=-2)",
+   "contrast_type": "other",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Issuing analyst forecasts, Domestic analysts in Feb 2023 (s=-2) versus Domestic analysts in Jan 2023 (s=-3) on Number of Forecasts, at Feb 2023 (s=-2).",
+   "model_quote": "The figure shows the dynamic treatment effects of the ChatGPT ban on analyst forecast frequency.",
+   "check": "snapped"
+  },
+  {
+   "quote": "Frequency We assess the dynamic treatment effects of the ChatGPT ban on analyst forecast frequency",
+   "page": 39,
+   "estimand_id": "E44",
+   "task_id": "T2",
+   "arm_id": "T8",
+   "vs_arm_id": "C4",
+   "outcome_id": "O2_num",
+   "subgroup": "full sample",
+   "horizon": "Mar 2023 (s=-1)",
+   "contrast_type": "other",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Issuing analyst forecasts, Domestic analysts in Mar 2023 (s=-1) versus Domestic analysts in Jan 2023 (s=-3) on Number of Forecasts, at Mar 2023 (s=-1).",
+   "model_quote": "The figure shows the dynamic treatment effects of the ChatGPT ban on analyst forecast frequency.",
+   "check": "snapped"
+  },
+  {
+   "quote": "the effect reverses in the two months after ChatGPT was restored in Italy (s = +1 to +2).",
+   "page": 29,
+   "estimand_id": "E45",
+   "task_id": "T2",
+   "arm_id": "T9",
+   "vs_arm_id": "C4",
+   "outcome_id": "O2_num",
+   "subgroup": "full sample",
+   "horizon": "May 2023 (s=+1)",
+   "contrast_type": "other",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Issuing analyst forecasts, Domestic analysts in May 2023 (s=+1) versus Domestic analysts in Jan 2023 (s=-3) on Number of Forecasts, at May 2023 (s=+1).",
+   "check": "other_page"
+  },
+  {
+   "quote": "the effect reverses in the two months after ChatGPT was restored in Italy (s = +1 to +2).",
+   "page": 29,
+   "estimand_id": "E46",
+   "task_id": "T2",
+   "arm_id": "T10",
+   "vs_arm_id": "C4",
+   "outcome_id": "O2_num",
+   "subgroup": "full sample",
+   "horizon": "Jun 2023 (s=+2)",
+   "contrast_type": "other",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 2"
+   ],
+   "statement": "In Issuing analyst forecasts, Domestic analysts in Jun 2023 (s=+2) versus Domestic analysts in Jan 2023 (s=-3) on Number of Forecasts, at Jun 2023 (s=+2).",
+   "check": "other_page"
+  },
+  {
+   "quote": "Table 8 shows that the market reaction to earnings announcements is stronger for domestic firms than for comparable foreign firms during the ban period compared to the pre-ban period.",
+   "page": 26,
+   "estimand_id": "E47",
+   "task_id": "T3",
+   "arm_id": "T13",
+   "vs_arm_id": "C7",
+   "outcome_id": "O3_ret0",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences of slopes",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Stock market trading and pricing, Italian firms before the ChatGPT ban versus Italian firms during the ChatGPT ban on Ret [0].",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 8 shows that the market reaction to earnings announcements is stronger for domestic firms than for comparable foreign firms during the ban period compared to the pre-ban period.",
+   "page": 26,
+   "estimand_id": "E48",
+   "task_id": "T3",
+   "arm_id": "T13",
+   "vs_arm_id": "C7",
+   "outcome_id": "O3_ret1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences of slopes",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Stock market trading and pricing, Italian firms before the ChatGPT ban versus Italian firms during the ChatGPT ban on Ret [-1, +1].",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 8 shows that the market reaction to earnings announcements is stronger for domestic firms than for comparable foreign firms during the ban period compared to the pre-ban period.",
+   "page": 26,
+   "estimand_id": "E49",
+   "task_id": "T3",
+   "arm_id": "T13",
+   "vs_arm_id": "C7",
+   "outcome_id": "O3_ret2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences of slopes",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Stock market trading and pricing, Italian firms before the ChatGPT ban versus Italian firms during the ChatGPT ban on Ret [-2, +2].",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 8 shows that the market reaction to earnings announcements is stronger for domestic firms than for comparable foreign firms during the ban period compared to the pre-ban period.",
+   "page": 26,
+   "estimand_id": "E50",
+   "task_id": "T3",
+   "arm_id": "T13",
+   "vs_arm_id": "C7",
+   "outcome_id": "O3_ret3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences of slopes",
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Stock market trading and pricing, Italian firms before the ChatGPT ban versus Italian firms during the ChatGPT ban on Ret [-3, +3].",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 9 shows that both the raw (Column 1) and adjusted (Column 2) bid–ask spreads increased significantly",
+   "page": 27,
+   "estimand_id": "E51",
+   "task_id": "T3",
+   "arm_id": "T13",
+   "vs_arm_id": "C7",
+   "outcome_id": "O3_ba",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Stock market trading and pricing, Italian firms before the ChatGPT ban versus Italian firms during the ChatGPT ban on Bid-Ask Spreads.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Table 9 shows that both the raw (Column 1) and adjusted (Column 2) bid–ask spreads increased significantly",
+   "page": 27,
+   "estimand_id": "E52",
+   "task_id": "T3",
+   "arm_id": "T13",
+   "vs_arm_id": "C7",
+   "outcome_id": "O3_aba",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 9",
+    "Table 10"
+   ],
+   "statement": "In Stock market trading and pricing, Italian firms before the ChatGPT ban versus Italian firms during the ChatGPT ban on Adj. (Bid-Ask Spreads).",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Firms with limited analyst coverage (Column 1) are more prone to information processing constraints and experience decreased liquidity during the ban.",
+   "page": 28,
+   "estimand_id": "E53",
+   "task_id": "T3",
+   "arm_id": "T13",
+   "vs_arm_id": "C7",
+   "outcome_id": "O3_aba",
+   "subgroup": "High Analyst Coverage vs others",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Stock market trading and pricing, Italian firms before the ChatGPT ban versus Italian firms during the ChatGPT ban on Adj. (Bid-Ask Spreads), for High Analyst Coverage vs others.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Firms with higher foreign ownership (Column 2) exhibit a smaller increase in information asymmetry",
+   "page": 28,
+   "estimand_id": "E54",
+   "task_id": "T3",
+   "arm_id": "T13",
+   "vs_arm_id": "C7",
+   "outcome_id": "O3_aba",
+   "subgroup": "High Foreign Investor vs others",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Stock market trading and pricing, Italian firms before the ChatGPT ban versus Italian firms during the ChatGPT ban on Adj. (Bid-Ask Spreads), for High Foreign Investor vs others.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "firms with higher institutional ownership (High Institution, Column 3) tend to exhibit a smaller increase in bid–ask spreads.",
+   "page": 28,
+   "estimand_id": "E55",
+   "task_id": "T3",
+   "arm_id": "T13",
+   "vs_arm_id": "C7",
+   "outcome_id": "O3_aba",
+   "subgroup": "High Institutional Investor vs others",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Stock market trading and pricing, Italian firms before the ChatGPT ban versus Italian firms during the ChatGPT ban on Adj. (Bid-Ask Spreads), for High Institutional Investor vs others.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We show in Table OA 4 similar results on total volatility of stock return, idiosyncratic volatility, and turnover.",
+   "page": 27,
+   "estimand_id": "E56",
+   "task_id": "T3",
+   "arm_id": "T13",
+   "vs_arm_id": "C7",
+   "outcome_id": "O3_vol",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table OA4"
+   ],
+   "statement": "In Stock market trading and pricing, Italian firms before the ChatGPT ban versus Italian firms during the ChatGPT ban on Volatility.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We show in Table OA 4 similar results on total volatility of stock return, idiosyncratic volatility, and turnover.",
+   "page": 27,
+   "estimand_id": "E57",
+   "task_id": "T3",
+   "arm_id": "T13",
+   "vs_arm_id": "C7",
+   "outcome_id": "O3_idio",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table OA4"
+   ],
+   "statement": "In Stock market trading and pricing, Italian firms before the ChatGPT ban versus Italian firms during the ChatGPT ban on Idio_Vol.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We show in Table OA 4 similar results on total volatility of stock return, idiosyncratic volatility, and turnover.",
+   "page": 27,
+   "estimand_id": "E58",
+   "task_id": "T3",
+   "arm_id": "T13",
+   "vs_arm_id": "C7",
+   "outcome_id": "O3_turn",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table OA4"
+   ],
+   "statement": "In Stock market trading and pricing, Italian firms before the ChatGPT ban versus Italian firms during the ChatGPT ban on Turnover.",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "There is a spike in the bid-ask spreads during the ban, consistent with greater information asymmetry among investors.",
+   "page": 30,
+   "estimand_id": "E59",
+   "task_id": "T3",
+   "arm_id": "C8",
+   "vs_arm_id": "C7",
+   "outcome_id": "O3_ba",
+   "subgroup": "full sample",
+   "horizon": "Jan 2023 (s=-3)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Stock market trading and pricing, Italian firms in Jan 2023 (s=-3) versus Italian firms during the ChatGPT ban on Bid-Ask Spreads, at Jan 2023 (s=-3).",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We find no significant disparities in bid–ask spreads (adjusted bid–ask spreads) across domestic and foreign firms during the periods leading up to the ban",
+   "page": 29,
+   "estimand_id": "E60",
+   "task_id": "T3",
+   "arm_id": "T14",
+   "vs_arm_id": "C8",
+   "outcome_id": "O3_ba",
+   "subgroup": "full sample",
+   "horizon": "Feb 2023 (s=-2)",
+   "contrast_type": "other",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Stock market trading and pricing, Italian firms in Feb 2023 (s=-2) versus Italian firms in Jan 2023 (s=-3) on Bid-Ask Spreads, at Feb 2023 (s=-2).",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "We find no significant disparities in bid–ask spreads (adjusted bid–ask spreads) across domestic and foreign firms during the periods leading up to the ban",
+   "page": 29,
+   "estimand_id": "E61",
+   "task_id": "T3",
+   "arm_id": "T15",
+   "vs_arm_id": "C8",
+   "outcome_id": "O3_ba",
+   "subgroup": "full sample",
+   "horizon": "Mar 2023 (s=-1)",
+   "contrast_type": "other",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Stock market trading and pricing, Italian firms in Mar 2023 (s=-1) versus Italian firms in Jan 2023 (s=-3) on Bid-Ask Spreads, at Mar 2023 (s=-1).",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "After ChatGPT is restored, the differences in bid–ask spreads between Italy and matched control firms reverse back to zero over the subsequent two months.",
+   "page": 30,
+   "estimand_id": "E62",
+   "task_id": "T3",
+   "arm_id": "T16",
+   "vs_arm_id": "C8",
+   "outcome_id": "O3_ba",
+   "subgroup": "full sample",
+   "horizon": "May 2023 (s=+1)",
+   "contrast_type": "other",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Stock market trading and pricing, Italian firms in May 2023 (s=+1) versus Italian firms in Jan 2023 (s=-3) on Bid-Ask Spreads, at May 2023 (s=+1).",
+   "check": "other_page"
+  },
+  {
+   "quote": "After ChatGPT is restored, the differences in bid–ask spreads between Italy and matched control firms reverse back to zero over the subsequent two months.",
+   "page": 30,
+   "estimand_id": "E63",
+   "task_id": "T3",
+   "arm_id": "T17",
+   "vs_arm_id": "C8",
+   "outcome_id": "O3_ba",
+   "subgroup": "full sample",
+   "horizon": "Jun 2023 (s=+2)",
+   "contrast_type": "other",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Stock market trading and pricing, Italian firms in Jun 2023 (s=+2) versus Italian firms in Jan 2023 (s=-3) on Bid-Ask Spreads, at Jun 2023 (s=+2).",
+   "check": "other_page"
+  },
+  {
+   "quote": "There is a spike in the bid-ask spreads during the ban, consistent with greater information asymmetry among investors.",
+   "page": 30,
+   "estimand_id": "E64",
+   "task_id": "T3",
+   "arm_id": "C8",
+   "vs_arm_id": "C7",
+   "outcome_id": "O3_aba",
+   "subgroup": "full sample",
+   "horizon": "Jan 2023 (s=-3)",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Stock market trading and pricing, Italian firms in Jan 2023 (s=-3) versus Italian firms during the ChatGPT ban on Adj. (Bid-Ask Spreads), at Jan 2023 (s=-3).",
+   "check": "other_page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "We find no significant disparities in bid–ask spreads (adjusted bid–ask spreads) across domestic and foreign firms during the periods leading up to the ban",
+   "page": 29,
+   "estimand_id": "E65",
+   "task_id": "T3",
+   "arm_id": "T14",
+   "vs_arm_id": "C8",
+   "outcome_id": "O3_aba",
+   "subgroup": "full sample",
+   "horizon": "Feb 2023 (s=-2)",
+   "contrast_type": "other",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Stock market trading and pricing, Italian firms in Feb 2023 (s=-2) versus Italian firms in Jan 2023 (s=-3) on Adj. (Bid-Ask Spreads), at Feb 2023 (s=-2).",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "We find no significant disparities in bid–ask spreads (adjusted bid–ask spreads) across domestic and foreign firms during the periods leading up to the ban",
+   "page": 29,
+   "estimand_id": "E66",
+   "task_id": "T3",
+   "arm_id": "T15",
+   "vs_arm_id": "C8",
+   "outcome_id": "O3_aba",
+   "subgroup": "full sample",
+   "horizon": "Mar 2023 (s=-1)",
+   "contrast_type": "other",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Stock market trading and pricing, Italian firms in Mar 2023 (s=-1) versus Italian firms in Jan 2023 (s=-3) on Adj. (Bid-Ask Spreads), at Mar 2023 (s=-1).",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "After ChatGPT is restored, the differences in bid–ask spreads between Italy and matched control firms reverse back to zero over the subsequent two months.",
+   "page": 30,
+   "estimand_id": "E67",
+   "task_id": "T3",
+   "arm_id": "T16",
+   "vs_arm_id": "C8",
+   "outcome_id": "O3_aba",
+   "subgroup": "full sample",
+   "horizon": "May 2023 (s=+1)",
+   "contrast_type": "other",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Stock market trading and pricing, Italian firms in May 2023 (s=+1) versus Italian firms in Jan 2023 (s=-3) on Adj. (Bid-Ask Spreads), at May 2023 (s=+1).",
+   "check": "other_page"
+  },
+  {
+   "quote": "After ChatGPT is restored, the differences in bid–ask spreads between Italy and matched control firms reverse back to zero over the subsequent two months.",
+   "page": 30,
+   "estimand_id": "E68",
+   "task_id": "T3",
+   "arm_id": "T17",
+   "vs_arm_id": "C8",
+   "outcome_id": "O3_aba",
+   "subgroup": "full sample",
+   "horizon": "Jun 2023 (s=+2)",
+   "contrast_type": "other",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Stock market trading and pricing, Italian firms in Jun 2023 (s=+2) versus Italian firms in Jan 2023 (s=-3) on Adj. (Bid-Ask Spreads), at Jun 2023 (s=+2).",
+   "check": "other_page"
+  },
+  {
+   "quote": "perplexity and burstiness decrease by 14.2% and 25.5%, respectively, in AI-polished reports",
+   "page": 15,
+   "estimand_id": "E69",
+   "task_id": "T4",
+   "arm_id": "T18",
+   "vs_arm_id": "C9",
+   "outcome_id": "O4_perp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Writing equity reports in a laboratory experiment, AI-polished reports versus Human-only written reports on Perplexity.",
+   "check": "other_page"
+  },
+  {
+   "quote": "perplexity and burstiness decrease by 14.2% and 25.5%, respectively, in AI-polished reports",
+   "page": 15,
+   "estimand_id": "E70",
+   "task_id": "T4",
+   "arm_id": "T18",
+   "vs_arm_id": "C9",
+   "outcome_id": "O4_burst",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Writing equity reports in a laboratory experiment, AI-polished reports versus Human-only written reports on Burstiness.",
+   "check": "other_page"
+  },
+  {
+   "quote": "perplexity and burstiness decrease by ... 16.7% and 35.0% in AI-only written reports",
+   "page": 15,
+   "estimand_id": "E71",
+   "task_id": "T4",
+   "arm_id": "T19",
+   "vs_arm_id": "C9",
+   "outcome_id": "O4_perp",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Writing equity reports in a laboratory experiment, AI-only written reports versus Human-only written reports on Perplexity.",
+   "check": "fragments"
+  },
+  {
+   "quote": "perplexity and burstiness decrease by ... 16.7% and 35.0% in AI-only written reports",
+   "page": 15,
+   "estimand_id": "E72",
+   "task_id": "T4",
+   "arm_id": "T19",
+   "vs_arm_id": "C9",
+   "outcome_id": "O4_burst",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Writing equity reports in a laboratory experiment, AI-only written reports versus Human-only written reports on Burstiness.",
+   "check": "fragments"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "analysts as possessing technical skills if they majored in technical subjects during their undergraduate or postgraduate studies (Tech Major).",
+   "page": 17,
+   "label": "Tech Major vs non-Tech Major",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "analysts majoring in technical subjects (e.g., STEM majors) during undergraduate or postgraduate studies",
+   "ordered_by": null,
+   "position": null,
+   "check": "other_page"
+  },
+  {
+   "quote": "a dummy variable, Ex-Ante Prob (AI-Generated Text), which is set to one if the analyst’s reports in the pre-ban period were more likely to be written by AI",
+   "page": 19,
+   "label": "Ex-Ante Prob (AI-Generated Text) vs others",
+   "task_ids": [
+    "T1",
+    "T2"
+   ],
+   "definition": "analysts whose reports in the pre-ban period were more likely to be written by AI (composite score lower than sample median)",
+   "ordered_by": "ex-ante ChatGPT utilization",
+   "position": "high",
+   "check": "elsewhere"
+  },
+  {
+   "quote": "analyst characteristics other than Tech Major did not drive our results, including the number of connections",
+   "page": 20,
+   "label": "Low Social Connection vs others",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "analysts whose number of connections on LinkedIn was below the sample median",
+   "ordered_by": "social connection",
+   "position": "low",
+   "check": "other_page"
+  },
+  {
+   "quote": "analyst characteristics other than Tech Major did not drive our results, including the number of connections and work experience.",
+   "page": 20,
+   "label": "Low Experience vs others",
+   "task_ids": [
+    "T2"
+   ],
+   "definition": "analysts whose career length was below the sample median",
+   "ordered_by": "experience",
+   "position": "low",
+   "check": "other_page"
+  },
+  {
+   "quote": "High Analyst Coverage",
+   "page": 49,
+   "label": "High Analyst Coverage vs others",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "firms with higher-than-sample-median analyst coverage before the ChatGPT ban",
+   "ordered_by": "analyst coverage",
+   "position": "high",
+   "check": "other_page"
+  },
+  {
+   "quote": "Firms with higher foreign ownership (Column 2) exhibit a smaller increase in information asymmetry",
+   "page": 28,
+   "label": "High Foreign Investor vs others",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "firms with a higher percentage of foreign investors than the sample median",
+   "ordered_by": "foreign ownership",
+   "position": "high",
+   "check": "other_page"
+  },
+  {
+   "quote": "firms with higher institutional ownership (High Institution, Column 3) tend to exhibit a smaller increase in bid–ask spreads.",
+   "page": 28,
+   "label": "High Institutional Investor vs others",
+   "task_ids": [
+    "T3"
+   ],
+   "definition": "firms with a higher percentage of institutional investors than the sample median",
+   "ordered_by": "institutional ownership",
+   "position": "high",
+   "check": "other_page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "January 2023 (s = -3) omitted and used as the benchmark period.",
+   "page": 29,
+   "label": "Jan 2023 (s=-3)",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "definition": "January 2023, 3 months before the ban",
+   "check": "other_page"
+  },
+  {
+   "quote": "the time period is s months away from April 2023",
+   "page": 29,
+   "label": "Feb 2023 (s=-2)",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "definition": "February 2023, 2 months before the ban",
+   "check": "other_page"
+  },
+  {
+   "quote": "the time period is s months away from April 2023",
+   "page": 29,
+   "label": "Mar 2023 (s=-1)",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "definition": "March 2023, 1 month before the ban",
+   "check": "other_page"
+  },
+  {
+   "quote": "the time period is s months away from April 2023",
+   "page": 29,
+   "label": "May 2023 (s=+1)",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "definition": "May 2023, 1 month after the ban was lifted",
+   "check": "other_page"
+  },
+  {
+   "quote": "the time period is s months away from April 2023",
+   "page": 29,
+   "label": "Jun 2023 (s=+2)",
+   "task_ids": [
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "definition": "June 2023, 2 months after the ban was lifted",
+   "check": "other_page"
+  }
+ ]
+}

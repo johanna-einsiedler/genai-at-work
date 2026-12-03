@@ -1,0 +1,724 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "Experimental results show a 62% reduction in mean time to resolution (MTTR)",
+   "page": 1,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "field_rct",
+   "quote": "6-month controlled study: Baseline (months 1–2, 347 incidents), RAG intervention (months 3–4), comparative analysis (months 5–6) with randomized method assignment.",
+   "page": 4,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "random_assignment",
+   "quote": "comparative analysis (months 5–6) with randomized method assignment.",
+   "page": 4,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "across_person",
+   "quote": "comparative analysis (months 5–6) with randomized method assignment.",
+   "page": 4,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "other",
+   "quote": "Baseline (months 1–2, 347 incidents)",
+   "page": 4,
+   "proposed": "incident",
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "experimental_data",
+    "private_admin_data"
+   ],
+   "quote": "Synthetic Dataset: Generated 2.3M events... Partner Data: Three organizations under signed DPAs",
+   "page": 4,
+   "proposed": null,
+   "_check": "fragments"
+  },
+  "period_start_year": {
+   "value": null,
+   "quote": "",
+   "page": 4
+  },
+  "period_start_month": null,
+  "period_end_year": {
+   "value": null,
+   "quote": "",
+   "page": 4
+  },
+  "period_end_month": null,
+  "sample_size": {
+   "value": -1,
+   "quote": "87% of participants reporting increased confidence in their diagnostic decisions.",
+   "page": 5,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 4
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 4
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 4
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 4
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "Experimental results show a 62% reduction in mean time to resolution (MTTR)",
+   "page": 1,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 1,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "Experimental results show a 62% reduction in mean time to resolution (MTTR)",
+   "page": 1,
+   "_check": "page"
+  },
+  "study_notes": "The study does not explicitly provide the total number of human participants (engineers), only providing the number of incidents evaluated and percentages of participants responding to surveys.",
+  "confidence": {
+   "design": {
+    "level": "medium",
+    "notes": "Experimental design implies randomized trials based on 'randomized method assignment', but participant sample sizes and full randomization setup details are slightly vague."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Fault diagnosis in enterprise systems",
+   "task_label": {
+    "value": "analytical_problem_solving",
+    "quote": "identify root causes",
+    "page": 1,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "identify root causes",
+    "page": 1,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "matched ground truth validated by senior engineers",
+    "page": 4,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "API failures, test failures, or performance anomalies trigger the diagnosis",
+    "page": 2,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "High level of specialized software engineering knowledge regarding microservice architecture, API failures, memory profiling, and database configurations.",
+    "quote": "sift through log files, examine code patterns, and correlate performance metrics",
+    "page": 1,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "The goal is clear (find the root cause of an anomaly), but the path is complex, involving navigating disparate telemetry data and traces.",
+    "quote": "correlating disparate data sources application logs, stack traces, code repositories, and performance test results",
+    "page": 1,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Highly coupled processes within a distributed microservices environment, where cascading failures make intermediate feedback noisy.",
+    "quote": "cascading failures... intermittent issues or complex system interactions",
+    "page": 1,
+    "_check": "fragments"
+   },
+   "resources_context": {
+    "value": "Participants need access to substantial context including live application logs, stack traces, source code, and historical incidents.",
+    "quote": "application logs, stack traces, code repositories, and performance test results",
+    "page": 1,
+    "_check": "page"
+   },
+   "task_notes": "Participants engaged in diagnosing production incidents using enterprise telemetry data.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Traditional Method",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "6-month controlled study: Baseline (months 1–2, 347 incidents), RAG intervention (months 3–4)",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "experienced engineers",
+      "quote": "experienced engineers sift through log files, examine code patterns",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "experienced engineers sift through log files",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "experienced engineers sift through log files",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Three organizations under signed DPAs",
+      "page": 4,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Three organizations under signed DPAs",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Traditional debugging relying on manual analysis of logs, code patterns, and telemetry metrics without AI.",
+      "quote": "The traditional approach to fault diagnosis relies heavily on manual analysis, where experienced engineers sift through log files",
+      "page": 1
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 4
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "without AI assistance.",
+      "page": 1,
+      "proposed": null,
+      "_check": "not_found"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 4
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 4
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 4
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear descriptions for the traditional control arm."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "RAG-Based",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "experienced engineers",
+      "quote": "experienced engineers sift through log files",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "experienced engineers sift through log files",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "experienced engineers sift through log files",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Three organizations under signed DPAs",
+      "page": 4,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Three organizations under signed DPAs",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Implementation of a RAG-based framework combining static code analysis, dynamic logs, and performance data for fault diagnosis.",
+      "quote": "RAG-based Code Intelligence Framework that combines the reasoning capabilities of LLMs with contextual retrieval from enterprise-specific knowledge bases.",
+      "page": 1
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Mistral-7B or GPT-4",
+      "quote": "state-of-the-art LLMs such as Mistral-7B or GPT-4 as the primary reasoning engine.",
+      "page": 2,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "generate human-readable explanations with actionable recommendations.",
+      "page": 2,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "",
+      "page": 2
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generates structured outputs including root cause analysis, confidence assessments, and prioritized fix recommendations",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "RAG intervention (months 3–4)",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "The primary treatment arm details are explicitly stated."
+      }
+     }
+    },
+    {
+     "arm_id": "C2",
+     "arm_label": "RAG without Reranking",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "With vs No Reranking: Reranking improved accuracy by 12%",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "experienced engineers",
+      "quote": "experienced engineers sift through log files",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "experienced engineers sift through log files",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "experienced engineers sift through log files",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Three organizations under signed DPAs",
+      "page": 4,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Three organizations under signed DPAs",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "An ablation variant using RAG but omitting the context reranking component.",
+      "quote": "With vs No Reranking: Reranking improved accuracy by 12%",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "RAG-Based",
+      "quote": "With vs No Reranking",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "generate human-readable explanations with actionable recommendations.",
+      "page": 2,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "",
+      "page": 4
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generate human-readable explanations with actionable recommendations.",
+      "page": 2,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "With vs No Reranking: Reranking improved accuracy by 12%",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Ablation study details are brief."
+      }
+     }
+    },
+    {
+     "arm_id": "C3",
+     "arm_label": "Naive chunking",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "Tree-sitter vs Naive: 30% MTTR improvement from semantic chunking.",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "experienced engineers",
+      "quote": "experienced engineers sift through log files",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "experienced engineers sift through log files",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "experienced engineers sift through log files",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Three organizations under signed DPAs",
+      "page": 4,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Three organizations under signed DPAs",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "An ablation baseline utilizing naive chunking instead of semantic chunking with Tree-sitter.",
+      "quote": "Tree-sitter vs Naive: 30% MTTR improvement from semantic chunking.",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "RAG-Based",
+      "quote": "Tree-sitter vs Naive",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "generate human-readable explanations with actionable recommendations.",
+      "page": 2,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "",
+      "page": 4
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generate human-readable explanations with actionable recommendations.",
+      "page": 2,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Tree-sitter vs Naive: 30% MTTR improvement",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Ablation specifics are sparse."
+      }
+     }
+    },
+    {
+     "arm_id": "C4",
+     "arm_label": "Mistral-7B",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "experienced engineers",
+      "quote": "experienced engineers sift through log files",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "experienced engineers sift through log files",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "experienced engineers sift through log files",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Three organizations under signed DPAs",
+      "page": 4,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Three organizations under signed DPAs",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Ablation framework operating utilizing the Mistral-7B LLM engine.",
+      "quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Mistral-7B",
+      "quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "generate human-readable explanations with actionable recommendations.",
+      "page": 2,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "",
+      "page": 4
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generate human-readable explanations with actionable recommendations.",
+      "page": 2,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "GPT-4 vs Mistral",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Model comparison reported succinctly in ablation section."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "GPT-4",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "experienced engineers",
+      "quote": "experienced engineers sift through log files",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "experienced engineers sift through log files",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "experienced engineers sift through log files",
+      "page": 1,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Three organizations under signed DPAs",
+      "page": 4,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Three organizations under signed DPAs",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Ablation framework condition employing the GPT-4 LLM engine for reasoning.",
+      "quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GPT-4",
+      "quote": "GPT-4 vs Mistral",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "generate human-readable explanations with actionable recommendations.",
+      "page": 2,
+      "proposed": null,
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "",
+      "page": 4
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "generate human-readable explanations with actionable recommendations.",
+      "page": 2,
+      "_check": "near_page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "GPT-4 vs Mistral",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Explicit comparison detailed."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task structure and goals are very clearly described."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Clear articulation of what domain context involves (logs, telemetry) and what skills the engineers require."
+    }
+   }
+  }
+ ]
+}

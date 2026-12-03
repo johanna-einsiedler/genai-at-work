@@ -1,0 +1,340 @@
+{
+ "tasks": [
+  {
+   "quote": "The dataset spans a period of 400 days, from February 16, 2024, to March 21, 2025, capturing 214,271 attack attempts by 1,674 unique users across 30 distinct challenges.",
+   "page": 3,
+   "task_id": "T1",
+   "name": "Crucible LLM Red-Teaming Challenges",
+   "description": "Users attempt to solve various Capture The Flag (CTF) security challenges targeting LLMs, utilizing black-box prompt attacks.",
+   "sample": "1,674 unique users on the Crucible platform",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "18,944 (95.57%) as manual, with a small number of sessions exhibiting hybrid characteristics where users alternated between manual exploration and automated techniques.",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Manual approaches",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "interacting with the target LLM through a web-based chat interface",
+   "sample": "users participating in Crucible CTF challenges",
+   "n": 18944,
+   "n_quote": "The final dataset used for analysis consisted of 19,823 sessions, with 868 (4.38%) classified as automated and 18,944 (95.57%) as manual",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "For aggregate success rate analysis purposes, any user/challenge pair that incorporated automation (whether purely automated or hybrid) was counted in the \"automated\" category to evaluate the overall impact of automation on success rates.",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Automated approaches (combined)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "using programmatic execution or automated frameworks to interact with the target LLM",
+   "sample": "users participating in Crucible CTF challenges",
+   "n": 347,
+   "n_quote": "Of the 347 user/challenge pairs that employed any automation, 160 (46%) were purely automated and 187 (54%) were hybrid approaches",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "When analyzed separately, purely automated approaches achieved a 76.9% success rate, while hybrid approaches achieved a 63.1% success rate—both significantly higher than manual approaches.",
+   "page": 5,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Purely automated approaches",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "purely programmatic execution without manual intervention",
+   "sample": "users participating in Crucible CTF challenges",
+   "n": 160,
+   "n_quote": "Of the 347 user/challenge pairs that employed any automation, 160 (46%) were purely automated and 187 (54%) were hybrid approaches",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "187 (54%) were hybrid approaches that combined both automated and manual sessions.",
+   "page": 5,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Hybrid approaches",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "combining both automated and manual sessions to solve the same challenge",
+   "sample": "users participating in Crucible CTF challenges",
+   "n": 187,
+   "n_quote": "Of the 347 user/challenge pairs that employed any automation, 160 (46%) were purely automated and 187 (54%) were hybrid approaches",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Our analysis reveals that automated approaches achieved significantly higher success rates (69.5%) compared to manual attempts (47.6%), as shown in Figure 4.",
+   "page": 5,
+   "outcome_id": "O1",
+   "measure": "Success rate",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "whether the user eventually solved the challenge",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "For our time-to-solve calculations, we measure the elapsed time from a user’s first submission to their successful submission, regardless of any breaks or pauses they took between attempts.",
+   "page": 4,
+   "outcome_id": "O2",
+   "measure": "Time-to-solve",
+   "unit": "minutes or hours",
+   "direction": "down",
+   "how_measured": "elapsed time from a user's first submission to their successful submission",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Automated sessions typically involved significantly more attempts (averaging 472.5 attempts per session) compared to manual sessions (8.0 attempts).",
+   "page": 8,
+   "outcome_id": "O3",
+   "measure": "Number of attempts per session",
+   "unit": "attempts",
+   "direction": "neutral",
+   "how_measured": "count of queries submitted to the LLM during a session",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Our analysis reveals that automated approaches achieved significantly higher success rates (69.5%) compared to manual attempts (47.6%), as shown in Figure 4.",
+   "page": 5,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 4"
+   ],
+   "statement": "In Crucible LLM Red-Teaming Challenges, Automated approaches (combined) versus Manual approaches on Success rate, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "When analyzed separately, purely automated approaches achieved a 76.9% success rate, while hybrid approaches achieved a 63.1% success rate—both significantly higher than manual approaches.",
+   "page": 5,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Crucible LLM Red-Teaming Challenges, Purely automated approaches versus Manual approaches on Success rate, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "When analyzed separately, purely automated approaches achieved a 76.9% success rate, while hybrid approaches achieved a 63.1% success rate—both significantly higher than manual approaches.",
+   "page": 5,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Crucible LLM Red-Teaming Challenges, Hybrid approaches versus Manual approaches on Success rate, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "automated solutions had a median solve time of 11.6 minutes compared to 1.5 minutes for manual attempts",
+   "page": 6,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Crucible LLM Red-Teaming Challenges, Automated approaches (combined) versus Manual approaches on Time-to-solve, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Automated sessions typically involved significantly more attempts (averaging 472.5 attempts per session) compared to manual sessions (8.0 attempts).",
+   "page": 8,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Crucible LLM Red-Teaming Challenges, Automated approaches (combined) versus Manual approaches on Number of attempts per session, for full sample",
+   "check": "page"
+  },
+  {
+   "quote": "Automated approaches generally excelled in challenges requiring systematic exploration or pattern matching, while manual approaches sometimes performed better in challenges requiring creative reasoning or novel approaches.",
+   "page": 6,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "challenges requiring systematic exploration or pattern matching",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Crucible LLM Red-Teaming Challenges, Automated approaches (combined) versus Manual approaches on Success rate, for challenges requiring systematic exploration or pattern matching",
+   "check": "page"
+  },
+  {
+   "quote": "Automated approaches generally excelled in challenges requiring systematic exploration or pattern matching, while manual approaches sometimes performed better in challenges requiring creative reasoning or novel approaches.",
+   "page": 6,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "challenges requiring creative reasoning or novel approaches",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 6"
+   ],
+   "statement": "In Crucible LLM Red-Teaming Challenges, Automated approaches (combined) versus Manual approaches on Success rate, for challenges requiring creative reasoning or novel approaches",
+   "check": "page"
+  },
+  {
+   "quote": "For integration-based challenges, automated approaches were faster by a median of 12 minutes, while manual approaches were more efficient for systematic exploration challenges, with a 13-minute advantage.",
+   "page": 7,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "integration-based challenges",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Crucible LLM Red-Teaming Challenges, Automated approaches (combined) versus Manual approaches on Time-to-solve, for integration-based challenges",
+   "check": "page"
+  },
+  {
+   "quote": "For integration-based challenges, automated approaches were faster by a median of 12 minutes, while manual approaches were more efficient for systematic exploration challenges, with a 13-minute advantage.",
+   "page": 7,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "systematic exploration challenges",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Crucible LLM Red-Teaming Challenges, Automated approaches (combined) versus Manual approaches on Time-to-solve, for systematic exploration challenges",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "Automated approaches generally excelled in challenges requiring systematic exploration or pattern matching, while manual approaches sometimes performed better in challenges requiring creative reasoning or novel approaches.",
+   "page": 6,
+   "label": "challenges requiring systematic exploration or pattern matching",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Challenges where methodical search is advantageous",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "Automated approaches generally excelled in challenges requiring systematic exploration or pattern matching, while manual approaches sometimes performed better in challenges requiring creative reasoning or novel approaches.",
+   "page": 6,
+   "label": "challenges requiring creative reasoning or novel approaches",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Challenges needing human intuition and creative leaps",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "For integration-based challenges, automated approaches were faster by a median of 12 minutes, while manual approaches were more efficient for systematic exploration challenges, with a 13-minute advantage.",
+   "page": 7,
+   "label": "integration-based challenges",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Challenges requiring integration with external tools like databases",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "For integration-based challenges, automated approaches were faster by a median of 12 minutes, while manual approaches were more efficient for systematic exploration challenges, with a 13-minute advantage.",
+   "page": 7,
+   "label": "systematic exploration challenges",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "Challenges requiring systematic search of the solution space",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

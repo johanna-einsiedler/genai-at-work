@@ -1,0 +1,3263 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "improving the processing speed of triage engineers by 3.78 times.",
+   "page": 2,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "quasi_experiment",
+   "quote": "We have integrated the proposed method, TixFusion, into the ticket handling system of Huawei for trial implementation.",
+   "page": 8,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "pre_post",
+   "quote": "Over a stable operation period exceeding three months, TixFusion has processed more than 200,000 tickets and has improved the efficiency of triage engineers by 3.78 times.",
+   "page": 8,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "improved the efficiency of triage engineers by 3.78 times.",
+   "page": 8,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "processing speed of triage engineers",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "private_admin_data",
+    "experimental_data"
+   ],
+   "quote": "dataset collected from Huawei",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "period_start_month": null,
+  "period_end_year": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "period_end_month": null,
+  "sample_size": {
+   "value": -1,
+   "quote": "triage engineers",
+   "page": 8,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "improving the processing speed of triage engineers by 3.78 times.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 1,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "efficiency of triage engineers",
+   "page": 8,
+   "_check": "page"
+  },
+  "study_notes": "The study features several tasks: a pure algorithmic evaluation on a test set (ai_alone), a lab-like evaluation of explainability ranking and labeling time by engineers, and a field deployment.",
+  "confidence": {
+   "design": {
+    "level": "medium",
+    "notes": "The primary human analysis is the deployment which is a simple pre/post measurement."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Aggregation of 1,479 tickets",
+   "task_label": {
+    "value": "evaluating_classifying",
+    "quote": "aggregate these tickets",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "not_applicable",
+    "quote": "unsupervised clustering approach to aggregate duplicate tickets",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "evaluate the performance of ticket aggregation. The RI calculates Precision, Recall, and F1-score",
+    "page": 6,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "unsupervised clustering approach to aggregate duplicate tickets based on their semantic information",
+    "page": 2,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Requires no specialized knowledge since it is done completely by algorithms without human intervention.",
+    "quote": "The DBSCAN clustering algorithm is tested ... on a test set comprising 1,479 tickets",
+    "page": 3,
+    "_check": "fragments"
+   },
+   "goal_path_specification": {
+    "value": "Determine groups of identical/duplicate issues by clustering extracted ticket features.",
+    "quote": "aggregate duplicate tickets based on their semantic information.",
+    "page": 2,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Clustering distances must be measured pairwise and evaluated for the dataset as a whole.",
+    "quote": "DBSCAN clustering algorithm ... on a test set comprising 1,479 tickets",
+    "page": 3,
+    "_check": "fragments"
+   },
+   "resources_context": {
+    "value": "Access to 1,479 tickets consisting of defect descriptions and visual attachments.",
+    "quote": "test set comprising 1,479 tickets collected from Huawei.",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_notes": "This task is entirely performed by algorithms evaluating clustering accuracy against ground truth.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Raw data with acge",
+     "is_baseline": true,
+     "control_type": {
+      "value": "placebo_tool",
+      "quote": "The top three rows represent the aggregation performance of unsupervised clustering using raw tickets",
+      "page": 3,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "1,479 tickets collected from Huawei",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "The DBSCAN clustering algorithm is tested",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Unsupervised clustering using raw tickets with acge embedding model.",
+      "quote": "aggregation performance of unsupervised clustering using raw tickets ... acge",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "using raw tickets",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described as raw data baseline without the AI extraction."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Discriminative with acge",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "1,479 tickets collected from Huawei",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "The DBSCAN clustering algorithm is tested",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Discriminative information extracted by the LLM before clustering with acge.",
+      "quote": "discriminative information extracted by the LLM is employed",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GLM-4-9B",
+      "quote": "an LLM (a fine-tuned GLM-4-9B for extraction)",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "discriminative information extracted by the LLM is employed",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "discriminative information extracted by the LLM is employed",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "discriminative information extracted by the LLM is employed",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "discriminative information extracted by the LLM is employed",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Uses GLM-4-9B for information extraction prior to algorithm clustering."
+      }
+     }
+    },
+    {
+     "arm_id": "C2",
+     "arm_label": "Raw data with conan_v1",
+     "is_baseline": true,
+     "control_type": {
+      "value": "placebo_tool",
+      "quote": "The top three rows represent the aggregation performance of unsupervised clustering using raw tickets",
+      "page": 3,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "1,479 tickets collected from Huawei",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "The DBSCAN clustering algorithm is tested",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Unsupervised clustering using raw tickets with conan_v1 embedding model.",
+      "quote": "aggregation performance of unsupervised clustering using raw tickets ... conan_v1",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "using raw tickets",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Baseline using conan_v1 on raw tickets."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "Discriminative with conan_v1",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "1,479 tickets collected from Huawei",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "The DBSCAN clustering algorithm is tested",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Discriminative information extracted by the LLM before clustering with conan_v1.",
+      "quote": "discriminative information extracted by the LLM is employed",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GLM-4-9B",
+      "quote": "an LLM (a fine-tuned GLM-4-9B for extraction)",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "discriminative information extracted by the LLM is employed",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "discriminative information extracted by the LLM is employed",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "discriminative information extracted by the LLM is employed",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "discriminative information extracted by the LLM is employed",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Uses LLM for discriminative info."
+      }
+     }
+    },
+    {
+     "arm_id": "C3",
+     "arm_label": "Raw data with xiaobu_v2",
+     "is_baseline": true,
+     "control_type": {
+      "value": "placebo_tool",
+      "quote": "The top three rows represent the aggregation performance of unsupervised clustering using raw tickets",
+      "page": 3,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "1,479 tickets collected from Huawei",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "The DBSCAN clustering algorithm is tested",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Unsupervised clustering using raw tickets with xiaobu_v2 embedding model.",
+      "quote": "aggregation performance of unsupervised clustering using raw tickets ... xiaobu_v2",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "using raw tickets",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Baseline using xiaobu_v2."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "Discriminative with xiaobu_v2",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "1,479 tickets collected from Huawei",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "The DBSCAN clustering algorithm is tested",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Discriminative information extracted by the LLM before clustering with xiaobu_v2.",
+      "quote": "discriminative information extracted by the LLM is employed",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GLM-4-9B",
+      "quote": "an LLM (a fine-tuned GLM-4-9B for extraction)",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "discriminative information extracted by the LLM is employed",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "discriminative information extracted by the LLM is employed",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "discriminative information extracted by the LLM is employed",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "discriminative information extracted by the LLM is employed",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment arm for xiaobu_v2"
+      }
+     }
+    },
+    {
+     "arm_id": "C4",
+     "arm_label": "DBSCAN",
+     "is_baseline": true,
+     "control_type": {
+      "value": "placebo_tool",
+      "quote": "DBSCAN: We use a pre-trained Sentence-BERT model acge [22] to vectorize tickets and subsequently apply DBSCAN",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "1,479 tickets collected from Huawei",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "DBSCAN clustering algorithm applied to raw tickets vectorized via Sentence-BERT.",
+      "quote": "We use a pre-trained Sentence-BERT model acge [22] to vectorize tickets and subsequently apply DBSCAN",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "vectorize tickets and subsequently apply DBSCAN",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Baseline standard clustering."
+      }
+     }
+    },
+    {
+     "arm_id": "C5",
+     "arm_label": "LiDAR",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "LiDAR is a deep learning-based approach to identify linked incidents",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "1,479 tickets collected from Huawei",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "LiDAR method using deep learning on textual data to aggregate tickets.",
+      "quote": "LiDAR [8]: LiDAR is a deep learning-based approach... only the textual information of tickets is used",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "LiDAR",
+      "quote": "LiDAR [8]: LiDAR is a deep learning-based approach",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "LiDAR is a deep learning-based approach to identify linked incidents",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "only the textual information of tickets is used",
+      "page": 6,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "only the textual information of tickets is used",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "only the textual information of tickets is used",
+      "page": 6,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "LiDAR AI baseline."
+      }
+     }
+    },
+    {
+     "arm_id": "C6",
+     "arm_label": "iPACK",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "iPACK [32]: iPACK is an incident-aware method",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "1,479 tickets collected from Huawei",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "iPACK attentive interaction network baseline.",
+      "quote": "employs an attentive interaction network to identify and aggregate duplicate tickets.",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "iPACK",
+      "quote": "iPACK [32]: iPACK is an incident-aware method",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "employs an attentive interaction network to identify and aggregate",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "employs an attentive interaction network to identify and aggregate",
+      "page": 6,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "employs an attentive interaction network to identify and aggregate",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "employs an attentive interaction network to identify and aggregate",
+      "page": 6,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Another learning-based baseline."
+      }
+     }
+    },
+    {
+     "arm_id": "C7",
+     "arm_label": "COLA",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "COLA [27]: COLA combines correlation mining and LLM reasoning to aggregate alerts",
+      "page": 6,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "1,479 tickets collected from Huawei",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "COLA baseline combining LLM reasoning and correlation mining.",
+      "quote": "COLA combines correlation mining and LLM reasoning to aggregate alerts in cloud systems.",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "COLA",
+      "quote": "COLA [27]: COLA combines correlation mining and LLM reasoning",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "COLA combines correlation mining and LLM reasoning to aggregate alerts",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "COLA combines correlation mining and LLM reasoning to aggregate alerts",
+      "page": 6,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "COLA combines correlation mining and LLM reasoning to aggregate alerts",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "COLA combines correlation mining and LLM reasoning to aggregate alerts",
+      "page": 6,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "LLM based baseline."
+      }
+     }
+    },
+    {
+     "arm_id": "T4",
+     "arm_label": "TixFusion",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "1,479 tickets collected from Huawei",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Full TixFusion framework for ticket aggregation.",
+      "quote": "TixFusion addresses these challenges by employing an LLM to extract discriminative information from tickets before applying unsupervised aggregation",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GLM-4-9B",
+      "quote": "an LLM (a fine-tuned GLM-4-9B for extraction)",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "TixFusion addresses these challenges by employing an LLM to extract discriminative information from tickets before applying unsupervised aggregation",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "employing an LLM to extract discriminative information",
+      "page": 6,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "employing an LLM to extract discriminative information",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "employing an LLM to extract discriminative information",
+      "page": 6,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Main treatment arm."
+      }
+     }
+    },
+    {
+     "arm_id": "C8",
+     "arm_label": "TixFusion Reference",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "TixFusion w/o EM",
+      "page": 7,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "1,479 tickets collected from Huawei",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Full TixFusion framework acting as reference for ablation studies.",
+      "quote": "Experiments are conducted under two configurations: one without the extraction module",
+      "page": 7
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GLM-4-9B",
+      "quote": "an LLM (a fine-tuned GLM-4-9B for extraction)",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "The extraction module employs an LLM to extract discriminative information",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "The extraction module employs an LLM to extract discriminative information",
+      "page": 7,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "The extraction module employs an LLM to extract discriminative information",
+      "page": 7,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "The extraction module employs an LLM to extract discriminative information",
+      "page": 7,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Reference baseline for ablation."
+      }
+     }
+    },
+    {
+     "arm_id": "T5",
+     "arm_label": "TixFusion w/o EM",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "1,479 tickets collected from Huawei",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "TixFusion without the extraction module.",
+      "quote": "without the extraction module, using raw ticket descriptions directly (denoted as w/o EM)",
+      "page": 7
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "using raw ticket descriptions directly",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "using raw ticket descriptions directly",
+      "page": 7,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "using raw ticket descriptions directly",
+      "page": 7,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "using raw ticket descriptions directly",
+      "page": 7,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Without EM, it doesn't use the LLM to extract, so ai_model is null."
+      }
+     }
+    },
+    {
+     "arm_id": "T6",
+     "arm_label": "TixFusion w/o ICL-e",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "1,479 tickets collected from Huawei",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "TixFusion without ICL-based enhancement.",
+      "quote": "with the extraction module but without the ICL-based enhancement (denoted as w/o ICL-e)",
+      "page": 7
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GLM-4-9B",
+      "quote": "an LLM (a fine-tuned GLM-4-9B for extraction)",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "with the extraction module but without the ICL-based enhancement",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "with the extraction module but without the ICL-based enhancement",
+      "page": 7,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "with the extraction module but without the ICL-based enhancement",
+      "page": 7,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "with the extraction module but without the ICL-based enhancement",
+      "page": 7,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Ablation of ICL."
+      }
+     }
+    },
+    {
+     "arm_id": "T7",
+     "arm_label": "TixFusion w/o 2R-DBSCAN",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "1,479 tickets collected from Huawei",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "TixFusion using single-round DBSCAN.",
+      "quote": "This method is compared against a single-round DBSCAN approach using a smaller, fixed epsilon value (denoted as w/o 2R-DBSCAN).",
+      "page": 7
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GLM-4-9B",
+      "quote": "an LLM (a fine-tuned GLM-4-9B for extraction)",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "This method is compared against a single-round DBSCAN approach",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "This method is compared against a single-round DBSCAN approach",
+      "page": 7,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "This method is compared against a single-round DBSCAN approach",
+      "page": 7,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "This method is compared against a single-round DBSCAN approach",
+      "page": 7,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Ablation of 2R-DBSCAN."
+      }
+     }
+    },
+    {
+     "arm_id": "T8",
+     "arm_label": "TixFusion w/o Image",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "1,479 tickets collected from Huawei",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "TixFusion without image data utilization.",
+      "quote": "evaluating aggregation results without utilizing image data (denoted as w/o Image)",
+      "page": 7
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GLM-4-9B",
+      "quote": "an LLM (a fine-tuned GLM-4-9B for extraction)",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "evaluating aggregation results without utilizing image data",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "evaluating aggregation results without utilizing image data",
+      "page": 7,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "evaluating aggregation results without utilizing image data",
+      "page": 7,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "evaluating aggregation results without utilizing image data",
+      "page": 7,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Ablation of image data."
+      }
+     }
+    },
+    {
+     "arm_id": "T9",
+     "arm_label": "ICL-xiaobu_v2",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "1,479 tickets collected from Huawei",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "TixFusion using xiaobu_v2 for embedding in the ICL step.",
+      "quote": "ICL-xiaobu_v2 [42]",
+      "page": 8
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GLM-4-9B",
+      "quote": "an LLM (a fine-tuned GLM-4-9B for extraction)",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "ICL-xiaobu_v2 [42]",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "ICL-xiaobu_v2 [42]",
+      "page": 8,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "ICL-xiaobu_v2 [42]",
+      "page": 8,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "ICL-xiaobu_v2 [42]",
+      "page": 8,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Testing other embedding model."
+      }
+     }
+    },
+    {
+     "arm_id": "T10",
+     "arm_label": "ICL-conan_v1",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "1,479 tickets collected from Huawei",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "TixFusion using conan_v1 for embedding in the ICL step.",
+      "quote": "ICL-conan_v1 [29]",
+      "page": 8
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GLM-4-9B",
+      "quote": "an LLM (a fine-tuned GLM-4-9B for extraction)",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "ICL-conan_v1 [29]",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "ICL-conan_v1 [29]",
+      "page": 8,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "ICL-conan_v1 [29]",
+      "page": 8,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "ICL-conan_v1 [29]",
+      "page": 8,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Testing other embedding model."
+      }
+     }
+    },
+    {
+     "arm_id": "T11",
+     "arm_label": "Clustering-xiaobu_v2",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "1,479 tickets collected from Huawei",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "TixFusion using xiaobu_v2 for embedding in the clustering step.",
+      "quote": "Clustering-xiaobu_v2 [42]",
+      "page": 8
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GLM-4-9B",
+      "quote": "an LLM (a fine-tuned GLM-4-9B for extraction)",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "Clustering-xiaobu_v2 [42]",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "Clustering-xiaobu_v2 [42]",
+      "page": 8,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Clustering-xiaobu_v2 [42]",
+      "page": 8,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Clustering-xiaobu_v2 [42]",
+      "page": 8,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Testing other embedding model."
+      }
+     }
+    },
+    {
+     "arm_id": "T12",
+     "arm_label": "Clustering-conan_v1",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "1,479 tickets collected from Huawei",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "TixFusion using conan_v1 for embedding in the clustering step.",
+      "quote": "Clustering-conan_v1 [29]",
+      "page": 8
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GLM-4-9B",
+      "quote": "an LLM (a fine-tuned GLM-4-9B for extraction)",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "Clustering-conan_v1 [29]",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "Clustering-conan_v1 [29]",
+      "page": 8,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Clustering-conan_v1 [29]",
+      "page": 8,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "Clustering-conan_v1 [29]",
+      "page": 8,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Testing other embedding model."
+      }
+     }
+    },
+    {
+     "arm_id": "T13",
+     "arm_label": "LLM-Qwen-2.5-7B",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "1,479 tickets collected from Huawei",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "TixFusion using Qwen-2.5-7B instead of GLM-4-9B.",
+      "quote": "LLM-Qwen-2.5-7B [44]",
+      "page": 8
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Qwen-2.5-7B",
+      "quote": "Qwen-2.5-7B [44] and InternLM-2.5-7B",
+      "page": 8,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "LLM-Qwen-2.5-7B [44]",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "LLM-Qwen-2.5-7B [44]",
+      "page": 8,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "LLM-Qwen-2.5-7B [44]",
+      "page": 8,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "LLM-Qwen-2.5-7B [44]",
+      "page": 8,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Testing other LLM model."
+      }
+     }
+    },
+    {
+     "arm_id": "T14",
+     "arm_label": "LLM-InternLM-2.5-7B",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "1,479 tickets collected from Huawei",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "test set comprising 1,479 tickets collected from Huawei.",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "TixFusion using InternLM-2.5-7B instead of GLM-4-9B.",
+      "quote": "LLM-InternLM-2.5-7B [2]",
+      "page": 8
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "InternLM-2.5-7B",
+      "quote": "InternLM-2.5-7B [2]",
+      "page": 8,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "LLM-InternLM-2.5-7B [2]",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "LLM-InternLM-2.5-7B [2]",
+      "page": 8,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "LLM-InternLM-2.5-7B [2]",
+      "page": 8,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "LLM-InternLM-2.5-7B [2]",
+      "page": 8,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Testing other LLM model."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "This is a clustering algorithmic evaluation task over a ticket test set."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Clearly algorithmic and automated task."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "Explainability ranking",
+   "task_label": {
+    "value": "evaluating_classifying",
+    "quote": "this challenge, our framework generates explanations for each group of aggregated tickets",
+    "page": 3,
+    "proposed": null,
+    "model_quote": "Triage engineers rank the generated explanations for each group of aggregated tickets",
+    "_check": "snapped"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "Triage engineers",
+    "page": 7,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "rank the explanations on a scale from 1 to 3, where a ranking of 1 denotes the most effective and readable explanation",
+    "page": 7,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "Triage engineers rank the explanations",
+    "page": 7,
+    "model_quote": "Triage engineers rank the generated explanations",
+    "_check": "snapped"
+   },
+   "knowledge_education": {
+    "value": "Understanding of the triage process, defect types, and system components.",
+    "quote": "Triage engineers rank the explanations",
+    "page": 7,
+    "model_quote": "Triage engineers rank the generated explanations",
+    "_check": "snapped"
+   },
+   "goal_path_specification": {
+    "value": "Assess how well the explanation encapsulates the group of duplicate tickets and if it is readable.",
+    "quote": "Effectiveness is evaluated based on the explanation’s ability to comprehensively encapsulate the discriminative information... readability is assessed in terms of clarity",
+    "page": 7,
+    "_check": "fragments"
+   },
+   "interdependence": {
+    "value": "Engineers provide an overall ranking across the three available explanations per group.",
+    "quote": "Triage engineers rank the explanations on a scale from 1 to 3",
+    "page": 7,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Access to the generated explanations and potentially the original tickets.",
+    "quote": "Triage engineers rank the explanations",
+    "page": 7,
+    "_check": "page"
+   },
+   "task_notes": "Task completed by human triage engineers evaluating AI outputs.",
+   "arms": [
+    {
+     "arm_id": "C9",
+     "arm_label": "Rule-based explanations",
+     "is_baseline": true,
+     "control_type": {
+      "value": "placebo_tool",
+      "quote": "(3) rule-based explanations. Triage engineers rank the explanations",
+      "page": 7,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Triage engineers",
+      "quote": "Triage engineers rank the explanations",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "Triage engineers rank the explanations",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "Triage engineers rank the explanations",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Triage engineers rank the explanations",
+      "page": 7,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Rule-based generated explanations provided to triage engineers.",
+      "quote": "(3) rule-based explanations.",
+      "page": 7
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "(3) rule-based explanations.",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Rule-based placebo comparison for explanation."
+      }
+     }
+    },
+    {
+     "arm_id": "C10",
+     "arm_label": "Text explanation",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "(2) using only text data",
+      "page": 7,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Triage engineers",
+      "quote": "Triage engineers rank the explanations",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "Triage engineers rank the explanations",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "Triage engineers rank the explanations",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Triage engineers rank the explanations",
+      "page": 7,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "AI explanations generated using only textual data.",
+      "quote": "(2) using only text data",
+      "page": 7
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GLM-4-9B",
+      "quote": "an LLM (an original GLM-4-9B)",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_prepares_inputs",
+      "quote": "(2) using only text data",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "(2) using only text data",
+      "page": 7,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "(2) using only text data",
+      "page": 7,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "(2) using only text data",
+      "page": 7,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Text only AI explanation."
+      }
+     }
+    },
+    {
+     "arm_id": "T15",
+     "arm_label": "Text and image explanation",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Triage engineers",
+      "quote": "Triage engineers rank the explanations",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "Triage engineers rank the explanations",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "Triage engineers rank the explanations",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Triage engineers rank the explanations",
+      "page": 7,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Explanations generated using both text and image data, presented to engineers.",
+      "quote": "(1) using both text and image data",
+      "page": 7
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GLM-4-9B and GLM-4V",
+      "quote": "GLM-4-9B and GLM-4V-9B [16] as the backbone models",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_prepares_inputs",
+      "quote": "(1) using both text and image data",
+      "page": 7,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "(1) using both text and image data",
+      "page": 7,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "(1) using both text and image data",
+      "page": 7,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "(1) using both text and image data",
+      "page": 7,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment evaluating text+image explanations."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Human participants explicitly evaluated the output of the model."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Fairly simple description of reading explanations and ranking."
+    }
+   }
+  },
+  {
+   "task_id": "T3",
+   "task_name": "Labeling labor cost",
+   "task_label": {
+    "value": "evaluating_classifying",
+    "quote": "labeling 1,200 tickets using two distinct methods.",
+    "page": 8,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "two groups of triage engineers",
+    "page": 8,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "where engineers articulate the discriminative information corresponding to the defect based on their understanding of the ticket.",
+    "page": 8,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "labeling 1,200 tickets using two distinct methods.",
+    "page": 8,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Expertise in the ticket domain to identify relevant discriminative information or links.",
+    "quote": "two groups of triage engineers tasked with labeling 1,200 tickets",
+    "page": 8,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Either to label connections (links) across a dataset or to label the distinct discriminative features in a single ticket.",
+    "quote": "Labeling of connections... Labeling of discriminative information",
+    "page": 8,
+    "_check": "fragments"
+   },
+   "interdependence": {
+    "value": "Labeling of connections requires scanning the dataset to identify related tickets.",
+    "quote": "duplicate ticket search, where engineers must scan the dataset to identify related tickets.",
+    "page": 8,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "A dataset of 1,200 tickets to process.",
+    "quote": "labeling 1,200 tickets",
+    "page": 8,
+    "_check": "page"
+   },
+   "task_notes": "A manual task comparison. No generative AI used by the participants during the task itself.",
+   "arms": [
+    {
+     "arm_id": "C11",
+     "arm_label": "Labeling connections",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "Labeling of connections: This method, corresponding to existing ticket aggregation approaches",
+      "page": 8,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "two groups of triage engineers",
+      "quote": "two groups of triage engineers tasked with labeling",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "two groups of triage engineers tasked with labeling",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "two groups of triage engineers",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "two groups of triage engineers",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Manual labeling of connections between tickets across a dataset.",
+      "quote": "Labeling of connections... engineers identify other tickets in the dataset that reference the same defect.",
+      "page": 8
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "Labeling of connections: This method, corresponding to existing ticket aggregation approaches",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Baseline manual labeling approach."
+      }
+     }
+    },
+    {
+     "arm_id": "T16",
+     "arm_label": "Labeling discriminative information",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "two groups of triage engineers",
+      "quote": "two groups of triage engineers tasked with labeling",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "two groups of triage engineers tasked with labeling",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "two groups of triage engineers tasked with labeling",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "two groups of triage engineers tasked with labeling",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Manual labeling of discriminative information within single tickets.",
+      "quote": "Labeling of discriminative information: This method aligns with the labeling required by TixFusion",
+      "page": 8
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "engineers articulate the discriminative information corresponding to the defect based on their understanding of the ticket.",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "They are doing this labeling to train the AI later, so they themselves don't use AI for this task."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Clearly described manual labeling study to measure time cost."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Described based on the required tasks of scanning vs isolated info."
+    }
+   }
+  },
+  {
+   "task_id": "T4",
+   "task_name": "Deployment of TixFusion",
+   "task_label": {
+    "value": "evaluating_classifying",
+    "quote": "processing more than 200,000 tickets",
+    "page": 8,
+    "proposed": null,
+    "_check": "near_page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "triage engineers",
+    "page": 8,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "facilitating efficient ticket assignment.",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "integrated the proposed method, TixFusion, into the ticket handling system of Huawei",
+    "page": 8,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Expertise in the mobile OS system to decide on ticket assignments.",
+    "quote": "improving the processing speed of triage engineers",
+    "page": 8,
+    "_check": "elsewhere"
+   },
+   "goal_path_specification": {
+    "value": "Assign tickets to the relevant development teams based on issue descriptions and groupings.",
+    "quote": "assign the entire group collectively, eliminating the need to review each ticket individually.",
+    "page": 9,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Workers assign entire aggregated groups, relying on the generated summary.",
+    "quote": "assign the entire group collectively, eliminating the need to review each ticket individually.",
+    "page": 9,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "A ticket handling system showing tickets and optionally their groupings and explanations.",
+    "quote": "The ticket handling system then presents these aggregated groups and their explanations to triage engineers",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_notes": "A field deployment evaluating processing speed before and after the introduction of TixFusion.",
+   "arms": [
+    {
+     "arm_id": "C12",
+     "arm_label": "Manual processing",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "improving the processing speed of triage engineers by 3.78 times.",
+      "page": 8,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "triage engineers at Huawei",
+      "quote": "improving the processing speed of triage engineers",
+      "page": 8,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "triage engineers",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "triage engineers",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "triage engineers",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Processing tickets normally before the deployment of TixFusion.",
+      "quote": "improving the processing speed of triage engineers by 3.78 times.",
+      "page": 8
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "improving the processing speed of triage engineers by 3.78 times.",
+      "page": 8,
+      "proposed": null,
+      "_check": "elsewhere"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Implied pre period for the pre/post deployment metric."
+      }
+     }
+    },
+    {
+     "arm_id": "T17",
+     "arm_label": "TixFusion deployment",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "triage engineers at Huawei",
+      "quote": "improving the processing speed of triage engineers",
+      "page": 8,
+      "_check": "elsewhere"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "triage engineers",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "triage engineers",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "triage engineers",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Engineers processing tickets utilizing groups and explanations provided by TixFusion.",
+      "quote": "The ticket handling system then presents these aggregated groups and their explanations to triage engineers, facilitating efficient ticket assignment.",
+      "page": 9
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GLM-4-9B",
+      "quote": "an LLM (a fine-tuned GLM-4-9B for extraction)",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_prepares_inputs",
+      "quote": "presents these aggregated groups and their explanations to triage engineers, facilitating efficient ticket assignment.",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "presents these aggregated groups and their explanations to triage engineers",
+      "page": 9,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "presents these aggregated groups and their explanations to triage engineers",
+      "page": 9,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "integrated the proposed method, TixFusion, into the ticket handling system of Huawei",
+      "page": 8,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Deployed to the ticket handling system."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Field deployment metrics."
+    },
+    "complexity": {
+     "level": "medium",
+     "notes": "General understanding of ticket assignment."
+    }
+   }
+  },
+  {
+   "task_id": "T5",
+   "task_name": "Cosine similarity comparison",
+   "task_label": {
+    "value": "data_analysis",
+    "quote": "Comparison of cosine similarity matrices between original defect descriptions and extracted discriminative information",
+    "page": 9,
+    "proposed": null,
+    "_check": "not_found"
+   },
+   "soc_major_group": {
+    "value": "not_applicable",
+    "quote": "cosine similarity matrices",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "cosine similarity matrices",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "cosine similarity matrices",
+    "page": 9,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "No human participants involved.",
+    "quote": "cosine similarity matrices",
+    "page": 9,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Calculate similarities between texts.",
+    "quote": "cosine similarity matrices",
+    "page": 9,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Pairwise computations across a small group.",
+    "quote": "cosine similarity matrices",
+    "page": 9,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "A small group of 5 tickets.",
+    "quote": "This case examines a group of duplicate tickets... comprises five tickets",
+    "page": 9,
+    "_check": "fragments"
+   },
+   "task_notes": "AI/algorithm alone evaluating matrices.",
+   "arms": [
+    {
+     "arm_id": "C13",
+     "arm_label": "Original defect descriptions",
+     "is_baseline": true,
+     "control_type": {
+      "value": "placebo_tool",
+      "quote": "original defect descriptions and the extracted discriminative information.",
+      "page": 9,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "a group of duplicate tickets",
+      "quote": "This case examines a group of duplicate tickets",
+      "page": 9,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "This case examines a group of duplicate tickets",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "This case examines a group of duplicate tickets",
+      "page": 9,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "This case examines a group of duplicate tickets",
+      "page": 9,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Original defect descriptions used for similarity comparison.",
+      "quote": "original defect descriptions",
+      "page": 9
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "original defect descriptions",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Algorithm comparison."
+      }
+     }
+    },
+    {
+     "arm_id": "T18",
+     "arm_label": "Extracted discriminative information",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "a group of duplicate tickets",
+      "quote": "This case examines a group of duplicate tickets",
+      "page": 9,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "ai_alone",
+      "quote": "This case examines a group of duplicate tickets",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "This case examines a group of duplicate tickets",
+      "page": 9,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "This case examines a group of duplicate tickets",
+      "page": 9,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China"
+      ],
+      "quote": "collected from Huawei",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Discriminative information extracted by LLM used for similarity comparison.",
+      "quote": "extracted discriminative information",
+      "page": 9
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GLM-4-9B",
+      "quote": "an LLM (a fine-tuned GLM-4-9B for extraction)",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_only",
+      "quote": "extracted discriminative information",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "required",
+      "quote": "extracted discriminative information",
+      "page": 9,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "extracted discriminative information",
+      "page": 9,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "experimental_access",
+      "quote": "extracted discriminative information",
+      "page": 9,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Algorithm comparison."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Just an evaluation metric test."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Algorithm task."
+    }
+   }
+  }
+ ]
+}

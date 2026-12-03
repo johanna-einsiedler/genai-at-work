@@ -23,7 +23,7 @@ WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven"
          "half": 0.5, "twice": 2, "double": 2, "doubled": 2, "doubles": 2, "triple": 3, "tripled": 3, "thrice": 3, "quarter": 0.25}
 COUNTS = {"one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"}
 MODEL_NAME = re.compile(r"\b[A-Za-z]+[-‑]\d[\w.]*")      # GPT-4, Claude-3.5: a name, not a quantity
-RID = re.compile(r"^[0-9a-f]{12}$")
+RID = re.compile(r"^(?:[0-9a-f]{12}|nd[0-9a-f]{10})$")              # a paper of the widened search has an id that starts with nd
 # a sentence scoring below it is marked. Provisional (2 Dec 2026, a dozen answers): sentences that restate the table scored
 # 0.58 to 0.97, true sentences that join several rows 0.31 to 0.44, false or invented ones 0.00 to 0.23; to be set on the test questions
 THRESHOLD = float(os.environ.get("GROUNDING_THRESHOLD", "0.3"))

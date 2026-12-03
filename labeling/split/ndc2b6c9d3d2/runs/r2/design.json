@@ -1,0 +1,604 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "evaluate the quality and safety of LLM-generated clinical advice and its influence on clinician decision-making",
+   "page": 2,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "descriptive",
+   "quote": "We used descriptive statistics to summarize the data.",
+   "page": 10,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "none",
+   "quote": "The observational, retrospective design precludes any definitive conclusions about causality or clinical impact",
+   "page": 8,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "not_applicable",
+   "quote": "we did not have a contemporaneous control group of encounters without AI usage",
+   "page": 8,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "We included patient encounters from a 3-month inclusion period",
+   "page": 9,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "private_admin_data"
+   ],
+   "quote": "All data originated from Penda Health’s EMR system and were extracted from an Azure SQL Server database",
+   "page": 9,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2024,
+   "quote": "We included patient encounters from a 3-month inclusion period (1 July 2024 to 30 September 2024)",
+   "page": 9,
+   "_check": "page"
+  },
+  "period_start_month": 7,
+  "period_end_year": {
+   "value": 2024,
+   "quote": "We included patient encounters from a 3-month inclusion period (1 July 2024 to 30 September 2024)",
+   "page": 9,
+   "_check": "page"
+  },
+  "period_end_month": 9,
+  "sample_size": {
+   "value": 78366,
+   "quote": "The AI-enabled CDSS was used in 36,670 (46.8%) of the 78,366 clinical consultations at the 16 Penda Health facilities over the 3-month study period.",
+   "page": 2,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "focus_topic": {
+   "value": "other",
+   "quote": "We sought to evaluate the quality and safety of LLM-generated clinical advice and its influence on clinician decision-making",
+   "page": 2,
+   "proposed": "safety and quality of care",
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 1,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "We sought to evaluate the quality and safety of LLM-generated clinical advice and its influence on clinician decision-making",
+   "page": 2,
+   "_check": "page"
+  },
+  "study_notes": "The study evaluates an LLM-based CDSS in primary healthcare clinics through a descriptive analysis of patient encounters where the tool was engaged.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "The study explicitly states its descriptive, observational nature with no comparison group."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Evaluation of LLM-generated clinical advice",
+   "task_label": {
+    "value": "analytical_problem_solving",
+    "quote": "suggesting possible diagnoses, investigations and management steps.",
+    "page": 9,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "29",
+    "quote": "Penda Health operates Level 3a and 3b facilities, which are 24/7 outpatient urgent and primary care centres staffed primarily by clinical officers",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "We sought to evaluate the quality and safety of LLM-generated clinical advice",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "co_present",
+    "quote": "clinical consultations at the 16 Penda Health facilities",
+    "page": 2,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Clinicians required medical training to diagnose and prescribe treatments for outpatients.",
+    "quote": "staffed primarily by clinical officers (non-physician healthcare providers licensed to independently diagnose, prescribe, and manage a wide range of outpatient conditions).",
+    "page": 2,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Clinicians must formulate a differential diagnosis and treatment plan based on patient presentation.",
+    "quote": "suggesting possible diagnoses, investigations and management steps.",
+    "page": 9,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Consultations involve multiple steps: history taking, physical examination, diagnostic reasoning, and treatment planning.",
+    "quote": "The task involves taking a history, performing an examination, considering differential diagnoses, and making a treatment plan.",
+    "page": 9,
+    "_check": "not_found"
+   },
+   "resources_context": {
+    "value": "Clinicians utilize the electronic medical record, physical examination, and local guidelines.",
+    "quote": "The system operates by the click of a button, where a prompt instructs the LLM to consider the patient’s symptoms, vital signs and clinical history",
+    "page": 9,
+    "_check": "page"
+   },
+   "task_notes": "Evaluating the clinical reasoning and appropriateness of AI advice, and the resulting clinician changes.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "No comparison (descriptive)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "none",
+      "quote": "we did not have a contemporaneous control group of encounters without AI usage",
+      "page": 8,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Patient encounters at the 16 Penda Health facilities",
+      "quote": "A total of 1,469 patient encounters were included in the evaluation",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "staffed primarily by clinical officers (non-physician healthcare providers licensed to independently diagnose, prescribe, and manage a wide range of outpatient conditions).",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "staffed primarily by clinical officers (non-physician healthcare providers licensed to independently diagnose, prescribe, and manage a wide range of outpatient conditions).",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "16 clinics operated by Penda Health, a private social enterprise",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Kenya"
+      ],
+      "quote": "serving urban communities in Nairobi and Kiambu counties, Kenya.",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 1469,
+      "quote": "A total of 1,469 patient encounters were included in the evaluation",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "No comparison (descriptive)",
+      "quote": "we did not have a contemporaneous control group of encounters without AI usage",
+      "page": 8
+     },
+     "arm_notes": "Descriptive study; no control arm.",
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly stated as a descriptive evaluation with no control."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Patient encounters using the AI Consult tool",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Patient encounters at the 16 Penda Health facilities",
+      "quote": "A total of 1,469 patient encounters were included in the evaluation",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "staffed primarily by clinical officers (non-physician healthcare providers licensed to independently diagnose, prescribe, and manage a wide range of outpatient conditions).",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "staffed primarily by clinical officers (non-physician healthcare providers licensed to independently diagnose, prescribe, and manage a wide range of outpatient conditions).",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "16 clinics operated by Penda Health, a private social enterprise",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Kenya"
+      ],
+      "quote": "serving urban communities in Nairobi and Kiambu counties, Kenya.",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 1469,
+      "quote": "A total of 1,469 patient encounters were included in the evaluation",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "LLM-based CDSS (AI Consult) providing diagnostic and management suggestions",
+      "quote": "Eligible encounters were those in which the attending clinician engaged the AI Consult for the patient’s case using the comprehensive consult prompt.",
+      "page": 9
+     },
+     "arm_notes": "Retrospective observation of patient encounters where clinicians opted to use the tool.",
+     "ai_model": {
+      "value": "GPT-4o",
+      "quote": "The LLM (specifically GPT-4o) is a generative model that was pretrained on a broad medical knowledge base",
+      "page": 9,
+      "_check": "near_page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "Clinicians could review this output in real time during the consultation and decide whether to follow or ignore the advice.",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "Clinicians then had the option to either disregard the LLM output or consider it when making their clinical decisions.",
+      "page": 2,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "The system operates by the click of a button, where a prompt instructs the LLM to consider the patient’s symptoms",
+      "page": 9,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "Eligible encounters were those in which the attending clinician engaged the AI Consult for the patient’s case",
+      "page": 9,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly states the conditions of AI usage and clinician oversight."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "The medical consultation task is straightforward to code."
+    },
+    "complexity": {
+     "level": "medium",
+     "notes": "Descriptive text infers the complexity of primary care clinical practice."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "Observation of AI Consult utilization",
+   "task_label": {
+    "value": null,
+    "quote": "",
+    "page": 1,
+    "proposed": null
+   },
+   "soc_major_group": {
+    "value": "29",
+    "quote": "clinical consultations at the 16 Penda Health facilities",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": null,
+    "quote": "",
+    "page": 1
+   },
+   "task_embodiment": {
+    "value": "co_present",
+    "quote": "clinical consultations at the 16 Penda Health facilities",
+    "page": 2,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Clinicians completed clinical consultations.",
+    "quote": "The AI-enabled CDSS was used in 36,670 (46.8%) of the 78,366 clinical consultations",
+    "page": 2,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Observation of uptake across consultations.",
+    "quote": "The AI-enabled CDSS was used in 36,670 (46.8%) of the 78,366 clinical consultations",
+    "page": 2,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Consultations occur independently over time.",
+    "quote": "clinical consultations at the 16 Penda Health facilities over the 3-month study period.",
+    "page": 2,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Electronic medical record system.",
+    "quote": "Availability of the LLM-based CDSS in the electronic medical record",
+    "page": 2,
+    "_check": "not_found"
+   },
+   "task_notes": "Entry measures uptake/utilization rate over all consultations; no performance task evaluated here.",
+   "arms": [
+    {
+     "arm_id": "C2",
+     "arm_label": "No comparison (descriptive)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "none",
+      "quote": "The AI-enabled CDSS was used in 36,670 (46.8%) of the 78,366 clinical consultations",
+      "page": 2,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Clinical consultations at the 16 Penda Health facilities",
+      "quote": "78,366 clinical consultations at the 16 Penda Health facilities over the 3-month study period.",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "staffed primarily by clinical officers",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "staffed primarily by clinical officers",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "16 clinics operated by Penda Health, a private social enterprise",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Kenya"
+      ],
+      "quote": "serving urban communities in Nairobi and Kiambu counties, Kenya.",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "No comparison (descriptive)",
+      "quote": "The AI-enabled CDSS was used in 36,670 (46.8%) of the 78,366 clinical consultations",
+      "page": 2
+     },
+     "arm_notes": "A descriptive denominator counting task.",
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Descriptive reference."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "All clinical consultations",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Clinical consultations at the 16 Penda Health facilities",
+      "quote": "78,366 clinical consultations at the 16 Penda Health facilities over the 3-month study period.",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "staffed primarily by clinical officers",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "staffed primarily by clinical officers",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "16 clinics operated by Penda Health, a private social enterprise",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "Kenya"
+      ],
+      "quote": "serving urban communities in Nairobi and Kiambu counties, Kenya.",
+      "page": 2,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 78366,
+      "quote": "The AI-enabled CDSS was used in 36,670 (46.8%) of the 78,366 clinical consultations at the 16 Penda Health facilities over the 3-month study period.",
+      "page": 2
+     },
+     "arm_description": {
+      "value": "Availability of the LLM-based CDSS in the electronic medical record",
+      "quote": "The AI-enabled CDSS was used in 36,670 (46.8%) of the 78,366 clinical consultations at the 16 Penda Health facilities over the 3-month study period.",
+      "page": 2
+     },
+     "arm_notes": "Numerator evaluated over total consultations.",
+     "ai_model": {
+      "value": "GPT-4o",
+      "quote": "The LLM (specifically GPT-4o) is a generative model that was pretrained on a broad medical knowledge base",
+      "page": 9,
+      "_check": "near_page"
+     },
+     "ai_role": {
+      "value": "ai_advice",
+      "quote": "Clinicians could review this output in real time during the consultation and decide whether to follow or ignore the advice.",
+      "page": 9,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "Clinicians then had the option to either disregard the LLM output or consider it when making their clinical decisions.",
+      "page": 2,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "The system operates by the click of a button, where a prompt instructs the LLM to consider the patient’s symptoms",
+      "page": 9,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "The AI-enabled CDSS was used in 36,670 (46.8%) of the 78,366 clinical consultations at the 16 Penda Health facilities over the 3-month study period.",
+      "page": 2,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Uptake metrics properly captured."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Simple adoption metric."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Not a cognitive task."
+    }
+   }
+  }
+ ]
+}

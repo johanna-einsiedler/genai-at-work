@@ -1,0 +1,2578 @@
+{
+ "study": {
+  "scale": {
+   "value": "meso",
+   "quote": "Our unit of analysis is at the project-month-level",
+   "page": 3,
+   "_check": "other_page"
+  },
+  "research_design": {
+   "value": "observational",
+   "quote": "projects adopt Copilot at different times after it is available.",
+   "page": 17,
+   "proposed": null,
+   "_check": "other_page"
+  },
+  "identification_strategy": {
+   "value": "other",
+   "quote": "we adopt the Generalized Synthetic Control Method (GSCM)",
+   "page": 17,
+   "proposed": "Generalized Synthetic Control Method (GSCM)",
+   "_check": "other_page"
+  },
+  "experimental_design": {
+   "value": "not_applicable",
+   "quote": "Our unit of analysis is at the project-month-level",
+   "page": 3,
+   "_check": "other_page"
+  },
+  "unit_of_analysis": {
+   "value": "team",
+   "quote": "where multiple distributed developers voluntarily collaborate",
+   "page": 1,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_platform_data",
+    "ai_usage_data"
+   ],
+   "quote": "We use a combination of publicly available data on GitHub projects and proprietary data on Copilot use provided by GitHub organization.",
+   "page": 3,
+   "proposed": null,
+   "_check": "other_page"
+  },
+  "period_start_year": {
+   "value": 2021,
+   "quote": "spanning a two-year timeframe, from January 2021 to December 2022",
+   "page": 15,
+   "_check": "other_page"
+  },
+  "period_start_month": 1,
+  "period_end_year": {
+   "value": 2022,
+   "quote": "spanning a two-year timeframe, from January 2021 to December 2022",
+   "page": 15,
+   "_check": "other_page"
+  },
+  "period_end_month": 12,
+  "sample_size": {
+   "value": -1,
+   "quote": "The final sample includes 7,637 projects, with 4,491 in the treatment group and 3,146 in the control group.",
+   "page": 16,
+   "_check": "other_page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "no",
+   "quote": "OSS development relies on the voluntary participation of geographically dispersed developers without formal hierarchies",
+   "page": 1,
+   "_check": "other_page"
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "RQ1. How do AI pair programmers affect project-level code contributions in OSS development?",
+   "page": 2,
+   "proposed": null,
+   "_check": "other_page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 1,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "RQ1. How do AI pair programmers affect project-level code contributions in OSS development?",
+   "page": 2,
+   "_check": "other_page"
+  },
+  "study_notes": "The study evaluates GitHub Copilot usage on GitHub projects using the Generalized Synthetic Control Method (GSCM).",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Research design and identification strategy clearly stated."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "collaborative open-source software (OSS) development",
+   "task_label": {
+    "value": "programming",
+    "quote": "can swiftly generate code based on developers’ prompts",
+    "page": 1,
+    "proposed": null,
+    "_check": "other_page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "can swiftly generate code based on developers’ prompts",
+    "page": 1,
+    "_check": "other_page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "evaluation by core developers. This evaluation results in either approval, leading to merged PRs, or rejection",
+    "page": 17,
+    "_check": "other_page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "geographically dispersed developers without formal hierarchies or standardized workflows",
+    "page": 1,
+    "_check": "other_page"
+   },
+   "knowledge_education": {
+    "value": "The task requires programming language expertise and contextual knowledge of the codebase, historical evolution and future direction.",
+    "quote": "contextual knowledge of the codebase, historical evolution and future direction.",
+    "page": 3,
+    "_check": "elsewhere"
+   },
+   "goal_path_specification": {
+    "value": "Developers submit pull requests (PRs) which are evaluated and merged by core developers if they meet project requirements.",
+    "quote": "evaluation by core developers. This evaluation results in either approval, leading to merged PRs, or rejection",
+    "page": 17,
+    "_check": "other_page"
+   },
+   "interdependence": {
+    "value": "Code contributions are interdependent; PRs must be integrated into the existing codebase without conflicts, often requiring coordination and discussion.",
+    "quote": "OSS development involves substantial interdependencies among code components and developers",
+    "page": 10,
+    "_check": "other_page"
+   },
+   "resources_context": {
+    "value": "Developers need access to the open-source software repository and a compatible IDE.",
+    "quote": "source code and resource files, along with information related to the project’s evolution history",
+    "page": 15,
+    "_check": "other_page"
+   },
+   "task_notes": "Main analysis sample of GitHub projects with at least three developers.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Control (Main Sample)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "The control group includes projects where Copilot was not used throughout the sample period.",
+      "page": 3,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "projects where Copilot was not used throughout the sample period",
+      "quote": "The control group includes projects where Copilot was not used throughout the sample period.",
+      "page": 3,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we focus on projects with at least three developers contributing each month",
+      "page": 15,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "globally distributed",
+      "page": 8,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": 3146,
+      "quote": "The final sample includes 7,637 projects, with 4,491 in the treatment group and 3,146 in the control group.",
+      "page": 16
+     },
+     "arm_description": {
+      "value": "projects where Copilot was not used throughout the sample period.",
+      "quote": "The control group includes projects where Copilot was not used throughout the sample period.",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "The control group includes projects where Copilot was not used throughout the sample period.",
+      "page": 3,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described as the untreated projects."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Copilot Treatment (Main Sample)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "projects where Copilot was both supported by local coding environments and used by developers to code",
+      "quote": "Our treatment group consists of projects where Copilot was both supported by local coding environments and used by developers to code.",
+      "page": 3,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we focus on projects with at least three developers contributing each month",
+      "page": 15,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "globally distributed",
+      "page": 8,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": 4491,
+      "quote": "The final sample includes 7,637 projects, with 4,491 in the treatment group and 3,146 in the control group.",
+      "page": 16
+     },
+     "arm_description": {
+      "value": "projects where Copilot was both supported by local coding environments and used by developers to code.",
+      "quote": "Our treatment group consists of projects where Copilot was both supported by local coding environments and used by developers to code.",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot, a generative AI pair programmer",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "can swiftly generate code based on developers’ prompts, parameters, and descriptions",
+      "page": 1,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "participation is entirely voluntary",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "can swiftly generate code based on developers’ prompts, parameters, and descriptions",
+      "page": 1,
+      "_check": "other_page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "proprietary aggregated Copilot usage data at the project level. This dataset indicates the monthly proportion of developers contributing code to a given project who used Copilot.",
+      "page": 16,
+      "_check": "other_page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly identified GitHub Copilot tool."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Standard coding task in open-source development."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Derived from the nature of OSS code collaboration."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "collaborative open-source software (OSS) development within supported IDEs",
+   "task_label": {
+    "value": "programming",
+    "quote": "can swiftly generate code based on developers’ prompts",
+    "page": 1,
+    "proposed": null,
+    "_check": "other_page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "can swiftly generate code based on developers’ prompts",
+    "page": 1,
+    "_check": "other_page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "evaluation by core developers. This evaluation results in either approval, leading to merged PRs, or rejection",
+    "page": 17,
+    "_check": "other_page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "geographically dispersed developers without formal hierarchies or standardized workflows",
+    "page": 1,
+    "_check": "other_page"
+   },
+   "knowledge_education": {
+    "value": "The task requires programming language expertise and contextual knowledge of the codebase, historical evolution and future direction.",
+    "quote": "contextual knowledge of the codebase, historical evolution and future direction.",
+    "page": 3,
+    "_check": "elsewhere"
+   },
+   "goal_path_specification": {
+    "value": "Developers submit pull requests (PRs) which are evaluated and merged by core developers if they meet project requirements.",
+    "quote": "evaluation by core developers. This evaluation results in either approval, leading to merged PRs, or rejection",
+    "page": 17,
+    "_check": "other_page"
+   },
+   "interdependence": {
+    "value": "Code contributions are interdependent; PRs must be integrated into the existing codebase without conflicts, often requiring coordination and discussion.",
+    "quote": "OSS development involves substantial interdependencies among code components and developers",
+    "page": 10,
+    "_check": "other_page"
+   },
+   "resources_context": {
+    "value": "Developers need access to the open-source software repository and a compatible IDE.",
+    "quote": "source code and resource files, along with information related to the project’s evolution history",
+    "page": 15,
+    "_check": "other_page"
+   },
+   "task_notes": "Restricted to projects using Copilot-supported IDEs to control for development environments.",
+   "arms": [
+    {
+     "arm_id": "C2",
+     "arm_label": "Control (Within-IDE)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "projects that adopted Copilot after March 2022 can be considered as the control group.",
+      "page": 54,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "projects that adopted Copilot after March 2022 can be considered as the control group",
+      "quote": "projects that adopted Copilot after March 2022 can be considered as the control group.",
+      "page": 54,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we focus on projects with at least three developers contributing each month",
+      "page": 15,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "globally distributed",
+      "page": 8,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": 1247,
+      "quote": "3,215 projects in the treatment group and 1,247 projects in the control group",
+      "page": 54
+     },
+     "arm_description": {
+      "value": "projects that adopted Copilot after March 2022 can be considered as the control group.",
+      "quote": "projects that adopted Copilot after March 2022 can be considered as the control group.",
+      "page": 54
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "projects that adopted Copilot after March 2022 can be considered as the control group.",
+      "page": 54,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Untreated projects in the same IDE."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "Copilot Treatment (Within-IDE)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "projects that adopted Copilot in the first half of the period",
+      "quote": "projects that adopted Copilot in the first half of the period",
+      "page": 54,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we focus on projects with at least three developers contributing each month",
+      "page": 15,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "globally distributed",
+      "page": 8,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": 3215,
+      "quote": "3,215 projects in the treatment group and 1,247 projects in the control group",
+      "page": 54
+     },
+     "arm_description": {
+      "value": "projects that adopted Copilot in the first half of the period",
+      "quote": "projects that adopted Copilot in the first half of the period",
+      "page": 54
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot, a generative AI pair programmer",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "can swiftly generate code based on developers’ prompts, parameters, and descriptions",
+      "page": 1,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "participation is entirely voluntary",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "can swiftly generate code based on developers’ prompts, parameters, and descriptions",
+      "page": 1,
+      "_check": "other_page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "proprietary aggregated Copilot usage data at the project level. This dataset indicates the monthly proportion of developers contributing code to a given project who used Copilot.",
+      "page": 16,
+      "_check": "other_page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described sample."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Same task as main analysis."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Identical structure to T1."
+    }
+   }
+  },
+  {
+   "task_id": "T3",
+   "task_name": "collaborative open-source software (OSS) development (propensity score matched)",
+   "task_label": {
+    "value": "programming",
+    "quote": "can swiftly generate code based on developers’ prompts",
+    "page": 1,
+    "proposed": null,
+    "_check": "other_page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "can swiftly generate code based on developers’ prompts",
+    "page": 1,
+    "_check": "other_page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "evaluation by core developers. This evaluation results in either approval, leading to merged PRs, or rejection",
+    "page": 17,
+    "_check": "other_page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "geographically dispersed developers without formal hierarchies or standardized workflows",
+    "page": 1,
+    "_check": "other_page"
+   },
+   "knowledge_education": {
+    "value": "The task requires programming language expertise and contextual knowledge of the codebase, historical evolution and future direction.",
+    "quote": "contextual knowledge of the codebase, historical evolution and future direction.",
+    "page": 3,
+    "_check": "elsewhere"
+   },
+   "goal_path_specification": {
+    "value": "Developers submit pull requests (PRs) which are evaluated and merged by core developers if they meet project requirements.",
+    "quote": "evaluation by core developers. This evaluation results in either approval, leading to merged PRs, or rejection",
+    "page": 17,
+    "_check": "other_page"
+   },
+   "interdependence": {
+    "value": "Code contributions are interdependent; PRs must be integrated into the existing codebase without conflicts, often requiring coordination and discussion.",
+    "quote": "OSS development involves substantial interdependencies among code components and developers",
+    "page": 10,
+    "_check": "other_page"
+   },
+   "resources_context": {
+    "value": "Developers need access to the open-source software repository and a compatible IDE.",
+    "quote": "source code and resource files, along with information related to the project’s evolution history",
+    "page": 15,
+    "_check": "other_page"
+   },
+   "task_notes": "Propensity score matching combined with difference-in-differences.",
+   "arms": [
+    {
+     "arm_id": "C3",
+     "arm_label": "Control (Matched)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "paired each treated project that adopted Copilot with a single control project that did not use Copilot",
+      "page": 56,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "single control project that did not use Copilot",
+      "quote": "paired each treated project that adopted Copilot with a single control project that did not use Copilot",
+      "page": 56,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we focus on projects with at least three developers contributing each month",
+      "page": 15,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "globally distributed",
+      "page": 8,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": 1061,
+      "quote": "1,061 treatments and 1,061 controls",
+      "page": 56
+     },
+     "arm_description": {
+      "value": "single control project that did not use Copilot",
+      "quote": "paired each treated project that adopted Copilot with a single control project that did not use Copilot",
+      "page": 56
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "paired each treated project that adopted Copilot with a single control project that did not use Copilot",
+      "page": 56,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Matched sample."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "Copilot Treatment (Matched)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "each treated project that adopted Copilot",
+      "quote": "paired each treated project that adopted Copilot with a single control project that did not use Copilot",
+      "page": 56,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we focus on projects with at least three developers contributing each month",
+      "page": 15,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "globally distributed",
+      "page": 8,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": 1061,
+      "quote": "1,061 treatments and 1,061 controls",
+      "page": 56
+     },
+     "arm_description": {
+      "value": "each treated project that adopted Copilot",
+      "quote": "paired each treated project that adopted Copilot with a single control project that did not use Copilot",
+      "page": 56
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot, a generative AI pair programmer",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "can swiftly generate code based on developers’ prompts, parameters, and descriptions",
+      "page": 1,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "participation is entirely voluntary",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "can swiftly generate code based on developers’ prompts, parameters, and descriptions",
+      "page": 1,
+      "_check": "other_page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "proprietary aggregated Copilot usage data at the project level. This dataset indicates the monthly proportion of developers contributing code to a given project who used Copilot.",
+      "page": 16,
+      "_check": "other_page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Matched sample clearly stated."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Same task."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Same complexity."
+    }
+   }
+  },
+  {
+   "task_id": "T4",
+   "task_name": "collaborative open-source software (OSS) development (IV analysis)",
+   "task_label": {
+    "value": "programming",
+    "quote": "can swiftly generate code based on developers’ prompts",
+    "page": 1,
+    "proposed": null,
+    "_check": "other_page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "can swiftly generate code based on developers’ prompts",
+    "page": 1,
+    "_check": "other_page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "evaluation by core developers. This evaluation results in either approval, leading to merged PRs, or rejection",
+    "page": 17,
+    "_check": "other_page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "geographically dispersed developers without formal hierarchies or standardized workflows",
+    "page": 1,
+    "_check": "other_page"
+   },
+   "knowledge_education": {
+    "value": "The task requires programming language expertise and contextual knowledge of the codebase, historical evolution and future direction.",
+    "quote": "contextual knowledge of the codebase, historical evolution and future direction.",
+    "page": 3,
+    "_check": "elsewhere"
+   },
+   "goal_path_specification": {
+    "value": "Developers submit pull requests (PRs) which are evaluated and merged by core developers if they meet project requirements.",
+    "quote": "evaluation by core developers. This evaluation results in either approval, leading to merged PRs, or rejection",
+    "page": 17,
+    "_check": "other_page"
+   },
+   "interdependence": {
+    "value": "Code contributions are interdependent; PRs must be integrated into the existing codebase without conflicts, often requiring coordination and discussion.",
+    "quote": "OSS development involves substantial interdependencies among code components and developers",
+    "page": 10,
+    "_check": "other_page"
+   },
+   "resources_context": {
+    "value": "Developers need access to the open-source software repository and a compatible IDE.",
+    "quote": "source code and resource files, along with information related to the project’s evolution history",
+    "page": 15,
+    "_check": "other_page"
+   },
+   "task_notes": "Instrumental variable analysis based on developers' exposure to early Copilot adopters.",
+   "arms": [
+    {
+     "arm_id": "C4",
+     "arm_label": "Control (IV)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "variation in developers’ exposure to Copilot through their past collaborators outside the focal project.",
+      "page": 60,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "projects lacking early adopter exposure",
+      "quote": "variation in developers’ exposure to Copilot through their past collaborators outside the focal project.",
+      "page": 60,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we focus on projects with at least three developers contributing each month",
+      "page": 15,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "globally distributed",
+      "page": 8,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "projects lacking early adopter exposure",
+      "quote": "variation in developers’ exposure to Copilot through their past collaborators outside the focal project.",
+      "page": 60
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "variation in developers’ exposure to Copilot through their past collaborators outside the focal project.",
+      "page": 60,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Untreated projects in the IV analysis."
+      }
+     }
+    },
+    {
+     "arm_id": "T4",
+     "arm_label": "Copilot Treatment (IV)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "projects adopting Copilot, instrumented by external collaborator exposure",
+      "quote": "variation in developers’ exposure to Copilot through their past collaborators outside the focal project.",
+      "page": 60,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we focus on projects with at least three developers contributing each month",
+      "page": 15,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "globally distributed",
+      "page": 8,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "projects adopting Copilot, instrumented by external collaborator exposure",
+      "quote": "variation in developers’ exposure to Copilot through their past collaborators outside the focal project.",
+      "page": 60
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot, a generative AI pair programmer",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "can swiftly generate code based on developers’ prompts, parameters, and descriptions",
+      "page": 1,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "participation is entirely voluntary",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "can swiftly generate code based on developers’ prompts, parameters, and descriptions",
+      "page": 1,
+      "_check": "other_page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "proprietary aggregated Copilot usage data at the project level. This dataset indicates the monthly proportion of developers contributing code to a given project who used Copilot.",
+      "page": 16,
+      "_check": "other_page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "IV treatment assignment."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Same task."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Same complexity."
+    }
+   }
+  },
+  {
+   "task_id": "T5",
+   "task_name": "collaborative open-source software (OSS) development (Refined Sample Analysis)",
+   "task_label": {
+    "value": "programming",
+    "quote": "can swiftly generate code based on developers’ prompts",
+    "page": 1,
+    "proposed": null,
+    "_check": "other_page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "can swiftly generate code based on developers’ prompts",
+    "page": 1,
+    "_check": "other_page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "evaluation by core developers. This evaluation results in either approval, leading to merged PRs, or rejection",
+    "page": 17,
+    "_check": "other_page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "geographically dispersed developers without formal hierarchies or standardized workflows",
+    "page": 1,
+    "_check": "other_page"
+   },
+   "knowledge_education": {
+    "value": "The task requires programming language expertise and contextual knowledge of the codebase, historical evolution and future direction.",
+    "quote": "contextual knowledge of the codebase, historical evolution and future direction.",
+    "page": 3,
+    "_check": "elsewhere"
+   },
+   "goal_path_specification": {
+    "value": "Developers submit pull requests (PRs) which are evaluated and merged by core developers if they meet project requirements.",
+    "quote": "evaluation by core developers. This evaluation results in either approval, leading to merged PRs, or rejection",
+    "page": 17,
+    "_check": "other_page"
+   },
+   "interdependence": {
+    "value": "Code contributions are interdependent; PRs must be integrated into the existing codebase without conflicts, often requiring coordination and discussion.",
+    "quote": "OSS development involves substantial interdependencies among code components and developers",
+    "page": 10,
+    "_check": "other_page"
+   },
+   "resources_context": {
+    "value": "Developers need access to the open-source software repository and a compatible IDE.",
+    "quote": "source code and resource files, along with information related to the project’s evolution history",
+    "page": 15,
+    "_check": "other_page"
+   },
+   "task_notes": "Refined sample to eliminate developer overlap across groups.",
+   "arms": [
+    {
+     "arm_id": "C5",
+     "arm_label": "Control (Refined)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "projects where no developer is involved in both groups.",
+      "page": 63,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "projects where no developer is involved in both groups",
+      "quote": "projects where no developer is involved in both groups.",
+      "page": 63,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we focus on projects with at least three developers contributing each month",
+      "page": 15,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "globally distributed",
+      "page": 8,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "control projects where no developer is involved in both groups",
+      "quote": "projects where no developer is involved in both groups.",
+      "page": 63
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "projects where no developer is involved in both groups.",
+      "page": 63,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Untreated projects in the refined sample."
+      }
+     }
+    },
+    {
+     "arm_id": "T5",
+     "arm_label": "Copilot Treatment (Refined)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "projects where no developer is involved in both groups",
+      "quote": "projects where no developer is involved in both groups.",
+      "page": 63,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we focus on projects with at least three developers contributing each month",
+      "page": 15,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "globally distributed",
+      "page": 8,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "treated projects where no developer is involved in both groups",
+      "quote": "projects where no developer is involved in both groups.",
+      "page": 63
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot, a generative AI pair programmer",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "can swiftly generate code based on developers’ prompts, parameters, and descriptions",
+      "page": 1,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "participation is entirely voluntary",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "can swiftly generate code based on developers’ prompts, parameters, and descriptions",
+      "page": 1,
+      "_check": "other_page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "proprietary aggregated Copilot usage data at the project level. This dataset indicates the monthly proportion of developers contributing code to a given project who used Copilot.",
+      "page": 16,
+      "_check": "other_page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Treated projects."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Same task."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Same complexity."
+    }
+   }
+  },
+  {
+   "task_id": "T6",
+   "task_name": "collaborative open-source software (OSS) development (Outlier Removal Analysis)",
+   "task_label": {
+    "value": "programming",
+    "quote": "can swiftly generate code based on developers’ prompts",
+    "page": 1,
+    "proposed": null,
+    "_check": "other_page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "can swiftly generate code based on developers’ prompts",
+    "page": 1,
+    "_check": "other_page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "evaluation by core developers. This evaluation results in either approval, leading to merged PRs, or rejection",
+    "page": 17,
+    "_check": "other_page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "geographically dispersed developers without formal hierarchies or standardized workflows",
+    "page": 1,
+    "_check": "other_page"
+   },
+   "knowledge_education": {
+    "value": "The task requires programming language expertise and contextual knowledge of the codebase, historical evolution and future direction.",
+    "quote": "contextual knowledge of the codebase, historical evolution and future direction.",
+    "page": 3,
+    "_check": "elsewhere"
+   },
+   "goal_path_specification": {
+    "value": "Developers submit pull requests (PRs) which are evaluated and merged by core developers if they meet project requirements.",
+    "quote": "evaluation by core developers. This evaluation results in either approval, leading to merged PRs, or rejection",
+    "page": 17,
+    "_check": "other_page"
+   },
+   "interdependence": {
+    "value": "Code contributions are interdependent; PRs must be integrated into the existing codebase without conflicts, often requiring coordination and discussion.",
+    "quote": "OSS development involves substantial interdependencies among code components and developers",
+    "page": 10,
+    "_check": "other_page"
+   },
+   "resources_context": {
+    "value": "Developers need access to the open-source software repository and a compatible IDE.",
+    "quote": "source code and resource files, along with information related to the project’s evolution history",
+    "page": 15,
+    "_check": "other_page"
+   },
+   "task_notes": "Sample excluding extreme outliers.",
+   "arms": [
+    {
+     "arm_id": "C6",
+     "arm_label": "Control (Outlier)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "projects exhibiting unusually high or low values in terms of the number of merged PRs and the average time taken to merge a single PR.",
+      "page": 63,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "projects excluding those exhibiting unusually high or low values",
+      "quote": "projects exhibiting unusually high or low values in terms of the number of merged PRs and the average time taken to merge a single PR.",
+      "page": 63,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we focus on projects with at least three developers contributing each month",
+      "page": 15,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "globally distributed",
+      "page": 8,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "control projects excluding those exhibiting unusually high or low values",
+      "quote": "projects exhibiting unusually high or low values in terms of the number of merged PRs and the average time taken to merge a single PR.",
+      "page": 63
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "projects exhibiting unusually high or low values in terms of the number of merged PRs and the average time taken to merge a single PR.",
+      "page": 63,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Untreated projects in the sample."
+      }
+     }
+    },
+    {
+     "arm_id": "T6",
+     "arm_label": "Copilot Treatment (Outlier)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "projects excluding those exhibiting unusually high or low values",
+      "quote": "projects exhibiting unusually high or low values in terms of the number of merged PRs and the average time taken to merge a single PR.",
+      "page": 63,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we focus on projects with at least three developers contributing each month",
+      "page": 15,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "globally distributed",
+      "page": 8,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "treated projects excluding those exhibiting unusually high or low values",
+      "quote": "projects exhibiting unusually high or low values in terms of the number of merged PRs and the average time taken to merge a single PR.",
+      "page": 63
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot, a generative AI pair programmer",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "can swiftly generate code based on developers’ prompts, parameters, and descriptions",
+      "page": 1,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "participation is entirely voluntary",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "can swiftly generate code based on developers’ prompts, parameters, and descriptions",
+      "page": 1,
+      "_check": "other_page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "proprietary aggregated Copilot usage data at the project level. This dataset indicates the monthly proportion of developers contributing code to a given project who used Copilot.",
+      "page": 16,
+      "_check": "other_page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Treated projects."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Same task."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Same complexity."
+    }
+   }
+  },
+  {
+   "task_id": "T7",
+   "task_name": "collaborative open-source software (OSS) development (Non-AI Topic Projects Analysis)",
+   "task_label": {
+    "value": "programming",
+    "quote": "can swiftly generate code based on developers’ prompts",
+    "page": 1,
+    "proposed": null,
+    "_check": "other_page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "can swiftly generate code based on developers’ prompts",
+    "page": 1,
+    "_check": "other_page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "evaluation by core developers. This evaluation results in either approval, leading to merged PRs, or rejection",
+    "page": 17,
+    "_check": "other_page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "geographically dispersed developers without formal hierarchies or standardized workflows",
+    "page": 1,
+    "_check": "other_page"
+   },
+   "knowledge_education": {
+    "value": "The task requires programming language expertise and contextual knowledge of the codebase, historical evolution and future direction.",
+    "quote": "contextual knowledge of the codebase, historical evolution and future direction.",
+    "page": 3,
+    "_check": "elsewhere"
+   },
+   "goal_path_specification": {
+    "value": "Developers submit pull requests (PRs) which are evaluated and merged by core developers if they meet project requirements.",
+    "quote": "evaluation by core developers. This evaluation results in either approval, leading to merged PRs, or rejection",
+    "page": 17,
+    "_check": "other_page"
+   },
+   "interdependence": {
+    "value": "Code contributions are interdependent; PRs must be integrated into the existing codebase without conflicts, often requiring coordination and discussion.",
+    "quote": "OSS development involves substantial interdependencies among code components and developers",
+    "page": 10,
+    "_check": "other_page"
+   },
+   "resources_context": {
+    "value": "Developers need access to the open-source software repository and a compatible IDE.",
+    "quote": "source code and resource files, along with information related to the project’s evolution history",
+    "page": 15,
+    "_check": "other_page"
+   },
+   "task_notes": "Sample specifically excluding projects associated with artificial intelligence topics.",
+   "arms": [
+    {
+     "arm_id": "C7",
+     "arm_label": "Control (Non-AI)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "projects associated with AI-related topics",
+      "page": 64,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "projects excluding those associated with AI-related topics",
+      "quote": "projects associated with AI-related topics",
+      "page": 64,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we focus on projects with at least three developers contributing each month",
+      "page": 15,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "globally distributed",
+      "page": 8,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "control projects excluding those associated with AI-related topics",
+      "quote": "projects associated with AI-related topics",
+      "page": 64
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "projects associated with AI-related topics",
+      "page": 64,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Untreated projects in the sample."
+      }
+     }
+    },
+    {
+     "arm_id": "T7",
+     "arm_label": "Copilot Treatment (Non-AI)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "projects excluding those associated with AI-related topics",
+      "quote": "projects associated with AI-related topics",
+      "page": 64,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we focus on projects with at least three developers contributing each month",
+      "page": 15,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "globally distributed",
+      "page": 8,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "treated projects excluding those associated with AI-related topics",
+      "quote": "projects associated with AI-related topics",
+      "page": 64
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot, a generative AI pair programmer",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "can swiftly generate code based on developers’ prompts, parameters, and descriptions",
+      "page": 1,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "participation is entirely voluntary",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "can swiftly generate code based on developers’ prompts, parameters, and descriptions",
+      "page": 1,
+      "_check": "other_page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "proprietary aggregated Copilot usage data at the project level. This dataset indicates the monthly proportion of developers contributing code to a given project who used Copilot.",
+      "page": 16,
+      "_check": "other_page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Treated projects."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Same task."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Same complexity."
+    }
+   }
+  },
+  {
+   "task_id": "T8",
+   "task_name": "collaborative open-source software (OSS) development (Full Sample TWFE Analysis)",
+   "task_label": {
+    "value": "programming",
+    "quote": "can swiftly generate code based on developers’ prompts",
+    "page": 1,
+    "proposed": null,
+    "_check": "other_page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "can swiftly generate code based on developers’ prompts",
+    "page": 1,
+    "_check": "other_page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "evaluation by core developers. This evaluation results in either approval, leading to merged PRs, or rejection",
+    "page": 17,
+    "_check": "other_page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "geographically dispersed developers without formal hierarchies or standardized workflows",
+    "page": 1,
+    "_check": "other_page"
+   },
+   "knowledge_education": {
+    "value": "The task requires programming language expertise and contextual knowledge of the codebase, historical evolution and future direction.",
+    "quote": "contextual knowledge of the codebase, historical evolution and future direction.",
+    "page": 3,
+    "_check": "elsewhere"
+   },
+   "goal_path_specification": {
+    "value": "Developers submit pull requests (PRs) which are evaluated and merged by core developers if they meet project requirements.",
+    "quote": "evaluation by core developers. This evaluation results in either approval, leading to merged PRs, or rejection",
+    "page": 17,
+    "_check": "other_page"
+   },
+   "interdependence": {
+    "value": "Code contributions are interdependent; PRs must be integrated into the existing codebase without conflicts, often requiring coordination and discussion.",
+    "quote": "OSS development involves substantial interdependencies among code components and developers",
+    "page": 10,
+    "_check": "other_page"
+   },
+   "resources_context": {
+    "value": "Developers need access to the open-source software repository and a compatible IDE.",
+    "quote": "source code and resource files, along with information related to the project’s evolution history",
+    "page": 15,
+    "_check": "other_page"
+   },
+   "task_notes": "Full initial dataset analyzed using two-way fixed effects without GSCM matching.",
+   "arms": [
+    {
+     "arm_id": "C8",
+     "arm_label": "Control (TWFE)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "two-way fixed effects model applied to the full sample.",
+      "page": 66,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "full sample of active OSS projects",
+      "quote": "two-way fixed effects model applied to the full sample.",
+      "page": 66,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we focus on projects with at least three developers contributing each month",
+      "page": 15,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "globally distributed",
+      "page": 8,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "control projects in the full sample of active OSS projects",
+      "quote": "two-way fixed effects model applied to the full sample.",
+      "page": 66
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "two-way fixed effects model applied to the full sample.",
+      "page": 66,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Untreated projects in the TWFE analysis."
+      }
+     }
+    },
+    {
+     "arm_id": "T8",
+     "arm_label": "Copilot Treatment (TWFE)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "full sample of active OSS projects",
+      "quote": "two-way fixed effects model applied to the full sample.",
+      "page": 66,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we focus on projects with at least three developers contributing each month",
+      "page": 15,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "globally distributed",
+      "page": 8,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "treated projects in the full sample of active OSS projects",
+      "quote": "two-way fixed effects model applied to the full sample.",
+      "page": 66
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot, a generative AI pair programmer",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "can swiftly generate code based on developers’ prompts, parameters, and descriptions",
+      "page": 1,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "participation is entirely voluntary",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "can swiftly generate code based on developers’ prompts, parameters, and descriptions",
+      "page": 1,
+      "_check": "other_page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "proprietary aggregated Copilot usage data at the project level. This dataset indicates the monthly proportion of developers contributing code to a given project who used Copilot.",
+      "page": 16,
+      "_check": "other_page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Treated projects."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Same task."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Same complexity."
+    }
+   }
+  },
+  {
+   "task_id": "T9",
+   "task_name": "collaborative open-source software (OSS) development (Expanded Sample Two Developers)",
+   "task_label": {
+    "value": "programming",
+    "quote": "can swiftly generate code based on developers’ prompts",
+    "page": 1,
+    "proposed": null,
+    "_check": "other_page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "can swiftly generate code based on developers’ prompts",
+    "page": 1,
+    "_check": "other_page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "evaluation by core developers. This evaluation results in either approval, leading to merged PRs, or rejection",
+    "page": 17,
+    "_check": "other_page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "geographically dispersed developers without formal hierarchies or standardized workflows",
+    "page": 1,
+    "_check": "other_page"
+   },
+   "knowledge_education": {
+    "value": "The task requires programming language expertise and contextual knowledge of the codebase, historical evolution and future direction.",
+    "quote": "contextual knowledge of the codebase, historical evolution and future direction.",
+    "page": 3,
+    "_check": "elsewhere"
+   },
+   "goal_path_specification": {
+    "value": "Developers submit pull requests (PRs) which are evaluated and merged by core developers if they meet project requirements.",
+    "quote": "evaluation by core developers. This evaluation results in either approval, leading to merged PRs, or rejection",
+    "page": 17,
+    "_check": "other_page"
+   },
+   "interdependence": {
+    "value": "Code contributions are interdependent; PRs must be integrated into the existing codebase without conflicts, often requiring coordination and discussion.",
+    "quote": "OSS development involves substantial interdependencies among code components and developers",
+    "page": 10,
+    "_check": "other_page"
+   },
+   "resources_context": {
+    "value": "Developers need access to the open-source software repository and a compatible IDE.",
+    "quote": "source code and resource files, along with information related to the project’s evolution history",
+    "page": 15,
+    "_check": "other_page"
+   },
+   "task_notes": "Broader sample expanded to include projects with at least two developers.",
+   "arms": [
+    {
+     "arm_id": "C9",
+     "arm_label": "Control (Two Devs)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "expanded sample that includes projects with two developers.",
+      "page": 66,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "projects with at least two developers",
+      "quote": "expanded sample that includes projects with two developers.",
+      "page": 66,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we focus on projects with at least three developers contributing each month",
+      "page": 15,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "globally distributed",
+      "page": 8,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "control projects with at least two developers",
+      "quote": "expanded sample that includes projects with two developers.",
+      "page": 66
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "expanded sample that includes projects with two developers.",
+      "page": 66,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Untreated projects in the sample."
+      }
+     }
+    },
+    {
+     "arm_id": "T9",
+     "arm_label": "Copilot Treatment (Two Devs)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "projects with at least two developers",
+      "quote": "expanded sample that includes projects with two developers.",
+      "page": 66,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we focus on projects with at least three developers contributing each month",
+      "page": 15,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "globally distributed",
+      "page": 8,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "treated projects with at least two developers",
+      "quote": "expanded sample that includes projects with two developers.",
+      "page": 66
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot, a generative AI pair programmer",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "can swiftly generate code based on developers’ prompts, parameters, and descriptions",
+      "page": 1,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "participation is entirely voluntary",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "can swiftly generate code based on developers’ prompts, parameters, and descriptions",
+      "page": 1,
+      "_check": "other_page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "proprietary aggregated Copilot usage data at the project level. This dataset indicates the monthly proportion of developers contributing code to a given project who used Copilot.",
+      "page": 16,
+      "_check": "other_page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Treated projects."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Same task."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Same complexity."
+    }
+   }
+  },
+  {
+   "task_id": "T10",
+   "task_name": "collaborative open-source software (OSS) development (Expanded Sample Including Zero PRs)",
+   "task_label": {
+    "value": "programming",
+    "quote": "can swiftly generate code based on developers’ prompts",
+    "page": 1,
+    "proposed": null,
+    "_check": "other_page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "can swiftly generate code based on developers’ prompts",
+    "page": 1,
+    "_check": "other_page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "evaluation by core developers. This evaluation results in either approval, leading to merged PRs, or rejection",
+    "page": 17,
+    "_check": "other_page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "geographically dispersed developers without formal hierarchies or standardized workflows",
+    "page": 1,
+    "_check": "other_page"
+   },
+   "knowledge_education": {
+    "value": "The task requires programming language expertise and contextual knowledge of the codebase, historical evolution and future direction.",
+    "quote": "contextual knowledge of the codebase, historical evolution and future direction.",
+    "page": 3,
+    "_check": "elsewhere"
+   },
+   "goal_path_specification": {
+    "value": "Developers submit pull requests (PRs) which are evaluated and merged by core developers if they meet project requirements.",
+    "quote": "evaluation by core developers. This evaluation results in either approval, leading to merged PRs, or rejection",
+    "page": 17,
+    "_check": "other_page"
+   },
+   "interdependence": {
+    "value": "Code contributions are interdependent; PRs must be integrated into the existing codebase without conflicts, often requiring coordination and discussion.",
+    "quote": "OSS development involves substantial interdependencies among code components and developers",
+    "page": 10,
+    "_check": "other_page"
+   },
+   "resources_context": {
+    "value": "Developers need access to the open-source software repository and a compatible IDE.",
+    "quote": "source code and resource files, along with information related to the project’s evolution history",
+    "page": 15,
+    "_check": "other_page"
+   },
+   "task_notes": "Sample that includes all project-month observations, even those with zero merged pull requests.",
+   "arms": [
+    {
+     "arm_id": "C10",
+     "arm_label": "Control (Zero PR)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "all project-month observations, regardless of whether any PRs were merged.",
+      "page": 67,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "all project-month observations, regardless of whether any PRs were merged",
+      "quote": "all project-month observations, regardless of whether any PRs were merged.",
+      "page": 67,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we focus on projects with at least three developers contributing each month",
+      "page": 15,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "globally distributed",
+      "page": 8,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "control projects including all project-month observations, regardless of whether any PRs were merged",
+      "quote": "all project-month observations, regardless of whether any PRs were merged.",
+      "page": 67
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "all project-month observations, regardless of whether any PRs were merged.",
+      "page": 67,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Untreated projects."
+      }
+     }
+    },
+    {
+     "arm_id": "T10",
+     "arm_label": "Copilot Treatment (Zero PR)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "all project-month observations, regardless of whether any PRs were merged",
+      "quote": "all project-month observations, regardless of whether any PRs were merged.",
+      "page": 67,
+      "_check": "other_page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "developers who contribute code to a focal project",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we focus on projects with at least three developers contributing each month",
+      "page": 15,
+      "_check": "not_found"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "globally distributed",
+      "page": 8,
+      "_check": "other_page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "treated projects including all project-month observations, regardless of whether any PRs were merged",
+      "quote": "all project-month observations, regardless of whether any PRs were merged.",
+      "page": 67
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot, a generative AI pair programmer",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "can swiftly generate code based on developers’ prompts, parameters, and descriptions",
+      "page": 1,
+      "proposed": null,
+      "_check": "other_page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "participation is entirely voluntary",
+      "page": 2,
+      "_check": "other_page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "can swiftly generate code based on developers’ prompts, parameters, and descriptions",
+      "page": 1,
+      "_check": "other_page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "proprietary aggregated Copilot usage data at the project level. This dataset indicates the monthly proportion of developers contributing code to a given project who used Copilot.",
+      "page": 16,
+      "_check": "other_page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "medium",
+       "notes": "Treated projects."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Same task."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Same complexity."
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,1829 @@
+{
+ "record_id": "nd6228c5776a",
+ "title": "A Novel Approach in AI-powered IoT-Chatbot Integration: For Real-Time Monitoring and Control of Smart Environment",
+ "at": "2026-12-03 16:20",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 27935,
+  "output_tokens": 2188,
+  "thinking_tokens": 7008
+ },
+ "cost": 0.166222,
+ "tasks": [
+  {
+   "quote": "The usability and efficiency of the system were measured by questionnaires conducted with participants in simulated environments.",
+   "page": 7,
+   "task_id": "T1",
+   "name": "Simulated smart environment evaluation",
+   "description": "Participants interacted with an AI-powered IoT-chatbot system in simulated smart environments to measure user satisfaction, and the system's performance was evaluated against targets and a traditional IoT system.",
+   "sample": "users in simulated environments",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "The system was evaluated on four major performance metrics of the system:",
+   "page": 5,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Target Value",
+   "is_reference": true,
+   "control_type": "external_norm",
+   "treatment": "Predetermined target values acting as performance benchmarks.",
+   "sample": "system target",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Further validation of the results has been done by comparing its performance with traditional IoT systems that lacked integration with AI-powered chatbots.",
+   "page": 8,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Traditional System",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "Traditional IoT systems using a command-based interface.",
+   "sample": "users in simulated environments",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The results confirm that the suggested AI-powered IoT-Chatbot integrated framework was indeed effective with regard to a variety of performance dimensions",
+   "page": 5,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Proposed System",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "An AI-powered IoT-Chatbot integrated framework.",
+   "sample": "users in simulated environments",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "This covers the time difference between a user query and the response of the system, including data retrieval from IoT devices",
+   "page": 5,
+   "outcome_id": "O1",
+   "measure": "Response Time",
+   "unit": "seconds",
+   "direction": "down",
+   "how_measured": "Time taken per query to respond to the user.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "In terms of accuracy, the chatbot was checked to see how well it interprets user queries and performs appropriate actions.",
+   "page": 6,
+   "outcome_id": "O2",
+   "measure": "Accuracy",
+   "unit": "%",
+   "direction": "up",
+   "how_measured": "Percentage of correct responses matched against the ground truth data provided by IoT devices.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Users rated the system on a scale of 1 to 10 for various criteria such as ease of use, relevance of response, and quality of interaction.",
+   "page": 7,
+   "outcome_id": "O3",
+   "measure": "User Satisfaction",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Questionnaires completed by participants on a 1 to 10 scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "scaling tests have been done to assess the system performance as the number of connected devices rises and users interact more at a time.",
+   "page": 6,
+   "outcome_id": "O4",
+   "measure": "Scalability",
+   "unit": "devices/users",
+   "direction": "up",
+   "how_measured": "Number of devices and simultaneous user queries supported without significant performance degradation.",
+   "finding_type": "productivity_time",
+   "measure_kind": "throughput",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "The average response time is 1.85 seconds, which is within the target of ≤ 2 seconds.",
+   "page": 5,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Simulated smart environment evaluation, Proposed System versus Target Value on Response Time.",
+   "check": "page"
+  },
+  {
+   "quote": "Results, tabulated in Table 3, show quite extensive advantages of the proposed framework related to response time, scalability, and user satisfaction.",
+   "page": 8,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Simulated smart environment evaluation, Proposed System versus Traditional System on Response Time.",
+   "check": "page"
+  },
+  {
+   "quote": "It reached an overall accuracy of 96.7%, which is well above the target accuracy of 95%.",
+   "page": 6,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Simulated smart environment evaluation, Proposed System versus Target Value on Accuracy.",
+   "check": "page"
+  },
+  {
+   "quote": "Surveys were also conducted with the end users to gather feedback, which demonstrated a very high level of satisfaction, averaging 8.9 out of a score of 10.",
+   "page": 5,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Simulated smart environment evaluation, Proposed System versus Target Value on User Satisfaction.",
+   "check": "page"
+  },
+  {
+   "quote": "User Experience: Positive user feedback has also demonstrated the usability of the system, with participants expressing an intuitive interface and quick responses to the system.",
+   "page": 8,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Simulated smart environment evaluation, Proposed System versus Traditional System on User Satisfaction.",
+   "check": "page"
+  },
+  {
+   "quote": "The system supported up to 150 IoT devices and 50 simultaneous user queries without any significant performance degradation",
+   "page": 5,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In Simulated smart environment evaluation, Proposed System versus Target Value on Scalability.",
+   "check": "page"
+  },
+  {
+   "quote": "Scalability: It can handle large-scale deployment, thus proving its applicability in domains as large as smart homes and industries for automation.",
+   "page": 8,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Simulated smart environment evaluation, Proposed System versus Traditional System on Scalability.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "E1_1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Text explicitly compares the proposed system to the target value.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Comparison to target",
+   "n_ref": null,
+   "mean_ref": 2,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 1.85,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "target of ≤ 2 seconds",
+   "mean_ref_page": 5,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The average response time is 1.85 seconds, which is within the target of ≤ 2 seconds.",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E3_1",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Text explicitly compares the system accuracy to the target value.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Comparison to target",
+   "n_ref": null,
+   "mean_ref": 95,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 96.7,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "target accuracy of 95%",
+   "mean_ref_page": 6,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "It reached an overall accuracy of 96.7%, which is well above the target accuracy of 95%.",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E5_1",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Table 3 presents the comparison between the traditional and proposed systems.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": null,
+    "row": "User Satisfaction",
+    "page": 8
+   },
+   "specification": "Comparison between traditional and proposed systems",
+   "n_ref": null,
+   "mean_ref": 6.5,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 8.9,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "8.9/10",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "User Satisfaction | 6.5/10 | 8.9/10",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E7_1",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Table 3 compares scalability between traditional and proposed systems.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": null,
+    "row": "Scalability",
+    "page": 8
+   },
+   "specification": "Comparison between traditional and proposed systems",
+   "n_ref": null,
+   "mean_ref": 50,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 150,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "Supports 150+ devices",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Scalability | Limited to 50 devices | Supports 150+ devices",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T1",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O4"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E6",
+    "E7"
+   ],
+   "estimates": [
+    "E1_1",
+    "E7_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": null,
+    "level_page": null,
+    "level_check": null,
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "vs_benchmark"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Target Value",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "other",
+      "sample_expertise": "not_applicable",
+      "sample_population": "Target Value",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C2",
+      "label": "Traditional System",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "participants in simulated environments",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Proposed System",
+      "is_reference": false,
+      "ai_model": "Rasa fine-tuned with pre-trained models like BERT and GPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "participants in simulated environments",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "estimands": [
+    "E3"
+   ],
+   "estimates": [
+    "E3_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": null,
+    "level_page": null,
+    "level_check": null,
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "vs_benchmark"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Target Value",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "other",
+      "sample_expertise": "not_applicable",
+      "sample_population": "Target Value",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Proposed System",
+      "is_reference": false,
+      "ai_model": "Rasa fine-tuned with pre-trained models like BERT and GPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "participants in simulated environments",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T1",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ],
+    [
+     "T1",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "estimands": [
+    "E4",
+    "E5"
+   ],
+   "estimates": [
+    "E5_1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The usability and efficiency of the system were measured by questionnaires conducted with participants in simulated environments.",
+    "level_page": 7,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "vs_benchmark"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Target Value",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "other",
+      "sample_expertise": "not_applicable",
+      "sample_population": "Target Value",
+      "n_arm": null
+     },
+     {
+      "arm_id": "C2",
+      "label": "Traditional System",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "participants in simulated environments",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T1",
+      "label": "Proposed System",
+      "is_reference": false,
+      "ai_model": "Rasa fine-tuned with pre-trained models like BERT and GPT",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "general_population",
+      "sample_expertise": "novice",
+      "sample_population": "participants in simulated environments",
+      "n_arm": null
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P7",
+    "page": 2,
+    "text": "For example, instead of fiddling with complicated application interfaces, users can tell the chatbot in natural language to check the status of a dev ice, turn up or down some settings, or notify them in case of any anomaly in the system. This approach simplifies user interaction and makes the system more accessible to non-technical users. Moreover, this framework seeks to enhance real -time monitoring and decision -making efficiency. AI -powered chatbots can interpret IoT sensor data very quickly to offer the insights needed for actions by the users or the automation of responses in the system .",
+    "found": true,
+    "informs": [
+     "knowledge_education"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P32",
+    "page": 5,
+    "text": "User Satisfaction Surveys were also conducted with the end users to gather feedback, which demonstrated a very high level of satisfaction, averaging 8.9 out of a score of 10. This concurs with what was established by Bhardwaz and Kumar (2023), who argued that any AI solution must be designed for the user. Results The results confirm that the suggested AI -powered IoT- Chatbot integrated framework was indeed effective with regard to a variety of performance dimensions, including response time, accuracy, scalability, and user satisfaction. These evaluation results were informed by thorough tests carried out in simulated smart environments, such as homes, agricultural settings, and industry.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 105
+   },
+   {
+    "chunk": "P33",
+    "page": 5,
+    "text": "System Performance Analysis 8.1.1. Response Time One of the important parameters tested for different operational scenarios was the system’s response time. This covers the time difference between a user query and the response of the system, including data retrieval from IoT devices, processing at cloud-based algorithms, and interaction with the chatbot. The average response time is 1.85 seconds, which is within the target of ≤ 2 seconds. Evaluation metrics Metric Measurement Target Value Response Time Time taken per query (in seconds) ≤ 2 seconds Accuracy % of correct responses ≥ 95% User Satisfaction Survey score (1-10 scale) ≥ 8.0 Scalability Number of devices/users supported 100+ devices/users",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 106
+   },
+   {
+    "chunk": "P38",
+    "page": 7,
+    "text": "200 Fig. 3 Scalability performance under increasing load This figure shows the response time versus the number of connected IoT devices and simultaneous user queries. Case Studies and Real-World Scenarios To prove that the system is applicable to a real-world environment, the framework was then deployed in various simulated real settings that show its flexibility within many domains. Smart Home Automation The system provided an efficient way of managing household devices in a simulated smart home environment. For instance: • There is a user query: “Turn on the living room lights.”",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "resources_context"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P39",
+    "page": 7,
+    "text": "It has spent 1.9 seconds in processing. Response: bot verifies: “The living room light has been turned on”. • As indicated here, anomalous behaviour is detected by an abnormal growth in Indoor_temperature, with the chatbot raising and suggesting, “The temperature rose to 30° degree Celsius. Would you permit me to adjust the thermals?” Findings are again corroborated by the works of Dharwadkar and Deshpande (2018), which determined real time responses as one of the factors that establish user trust in automated systems. Precision Agriculture One agricultural scenario could be when the system monitored the environmental parameters such as soil moisture, humidity, and temperature.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P40",
+    "page": 7,
+    "text": "The temperature, in this case, is 5°C in the greenhouse, which the system then identifies as an anomaly. The chatbot will send an alert to the user. The chatbot, in turn, would go on to state the following actionable insights : The temperature of the motor has risen beyond safe limits to 85°C. Immediately reduce operational load.” This proactive way helped avoid chances of equipment failure and maintained workplace safety. Industrial Monitoring It worked on monitoring the status and operational parameters of machinery in the industry. During a certain overheating on a motor, for example, the chatbot would relay to the operator, “The temperature of the motor has risen beyond safe limits to 85°C. Reduce operational load immediately.”",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 118
+   },
+   {
+    "chunk": "P41",
+    "page": 7,
+    "text": "This proactive way helped avoid the chances of equipment failure and maintained safety in the workplace. This can be seen to agree with observations made by Nirala, Singh, and Purani (2022), who indicated a possibility of AI-powered chatbots improving efficiency at work. User Satisfaction The usability and efficiency of the system were measured by questionnaires conducted with participants in simulated environments. Users rated the system on a scale of 1 to 10 for various criteria such as ease of use, relevance of response, and quality of i nteraction. The overall satisfaction score was 8.9, reflecting positive user experiences.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P43",
+    "page": 8,
+    "text": "201 Table 2. User satisfaction survey results Evaluation Criteria Average Score (Out of 10) Standard Deviation Ease of Use 9.2 0.6 Response Relevance 8.7 0.7 Interaction Quality 8.8 0.8 Overall Satisfaction 8.9 0.7 Table 3. Comparison between traditional and proposed systems Parameter Traditional System Proposed System Response Time 3–5 seconds 1.85 seconds Interaction Interface Command-based Natural language-based Scalability Limited to 50 devices Supports 150+ devices User Satisfaction 6.5/10 8.9/10 8.2. Comparative Analysis with Traditional Systems Further validation of the results has been done by comparing its performance with traditional IoT systems that lacked integration with AI -powered chatbots.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P46",
+    "page": 8,
+    "text": "Quality of Improved Interaction Traditional IoT systems mostly require users to manage complex interfaces or issue technical commands, which can be challenging for individuals who have no technical knowledge (Paliwal, Bharti, & Mishra, 2020). The integration of AI -powered chatbots solves this challenge by enabling natural language interactions. For example, rather than navigating a control panel, users can inquire, “What is the temperature in the greenhouse?” This user -friendly approach enhances accessibility and reduces the learning curve. Improved Real-Time Responsiveness The ability of the system to respond to queries within 1.85 seconds, as illustrated in Figure 2, is critical to real -time applications such as anomaly detection and emergency response.",
+    "found": true,
+    "informs": [
+     "knowledge_education"
+    ],
+    "words": 110
+   },
+   {
+    "chunk": "P56",
+    "page": 10,
+    "text": "This framework can transform human interaction in the era of interconnectedness by providing scalability and being user-friendly. Conclusion The use of AI -powered chatbots integrated with IoT systems is a whole new way of solving real -time monitoring and control challenges in smart environments. This work proposes a new framework using advanced NLP models, cloud-based analytics, and scalable IoT architectures to enable an efficient, user -friendly solution. The results have shown how the system can enhance the quality of interaction, operational efficiency, and scalability. Overview of Key Findings Enhanced User Interaction The simplicity of the NLI developed for the chatbot makes communication easy, particularly for non-technicalminded users.",
+    "found": true,
+    "informs": [
+     "knowledge_education"
+    ],
+    "words": 107
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": false,
+  "pointers": []
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   19,
+   27
+  ],
+  "text": "- AI-IoT integration has made a lot of transformational advancements in the smart environment in order to monitor and control it in real -time. This paper introduces a new approach to integrating AI-powered chatbots into IoT systems for better  operation efficiency and user interaction. This study looks into the technical and functional aspects of such integration, wi th  applications targeted at smart homes, agriculture, and industrial a utomation. The chatbot will use NLP and machine learning  algorithms to enable intuitive interactions between users and IoT devices for seamless data exchange and actionable insights.   The research addresses the present limitations in latency, scalability, and interconnectivity and presents a framework that makes  the system much more responsive. Experimental results demonstrate a remarkable improvement in operational efficiency and  user satisfaction. This paper is one of the necessary steps to take full advantage of the functionalities of AI-powered IoT-chatbot  systems in smart environments. "
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "- AI-IoT integration has made a lot of transformational advancements in the smart environment in order to monitor and control it in real -time.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "This paper introduces a new approach to integrating AI-powered chatbots into IoT systems for better operation efficiency and user interaction.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "This study looks into the technical and functional aspects of such integration, wi th applications targeted at smart homes, agriculture, and industrial a utomation.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "The chatbot will use NLP and machine learning algorithms to enable intuitive interactions between users and IoT devices for seamless data exchange and actionable insights.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "The research addresses the present limitations in latency, scalability, and interconnectivity and presents a framework that makes the system much more responsive.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "Experimental results demonstrate a remarkable improvement in operational efficiency and user satisfaction.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E1_1",
+    "E3_1",
+    "E5_1",
+    "E7_1"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "This paper is one of the necessary steps to take full advantage of the functionalities of AI-powered IoT-chatbot systems in smart environments.",
+   "kind": "other",
+   "numbers": [
+    "one"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "c1",
+   "sentence_id": "A6",
+   "statement": "Operational efficiency was remarkably improved with the proposed AI-powered IoT chatbot system.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I26",
+    "I39",
+    "I60"
+   ],
+   "conclusion_ids": [
+    "D25",
+    "D53"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I26",
+     "page": 2,
+     "text": "The research provides empirical measures of key indicators: response time, user satisfaction, and operational efficiency."
+    },
+    {
+     "id": "I39",
+     "page": 2,
+     "text": "Kar and Haldar (2016) indicated the potential of IoT systems to improve operational efficiency and enabl e various advanced applications in smart environments."
+    },
+    {
+     "id": "I60",
+     "page": 3,
+     "text": "However, these setbacks notwithstanding, potential advantages accruing from such an integration around user experience and operational efficiency turn this area of research into a compelling one."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D25",
+     "page": 9,
+     "text": "Industrial Automation Industrial use of the system will monitor machine status, detect anomalies, and optimize operational efficiency."
+    },
+    {
+     "id": "D53",
+     "page": 10,
+     "text": "The results have shown how the system can enhance the quality of interaction, operational efficiency, and scalability."
+    }
+   ],
+   "numbers_in_restatements": [
+    "one"
+   ]
+  },
+  {
+   "id": "c2",
+   "sentence_id": "A6",
+   "statement": "User satisfaction showed a remarkable improvement when using the proposed system.",
+   "unit_id": "U3",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I26"
+   ],
+   "conclusion_ids": [
+    "D4",
+    "D14",
+    "D61"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I26",
+     "page": 2,
+     "text": "The research provides empirical measures of key indicators: response time, user satisfaction, and operational efficiency."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D4",
+     "page": 8,
+     "text": "The performance metrics demonstrated, such as low response time, high accuracy, and user satisfaction, are indicative of the effectiveness of the proposed framework in bridging the interaction gap between users and IoT devices."
+    },
+    {
+     "id": "D14",
+     "page": 8,
+     "text": "User-Centric Design Positive feedback from the participants, with an average satisfaction score of 8.9, is presented in Table 1, which underlines a design philosophy that emphasizes the need to make systems user -friendly."
+    },
+    {
+     "id": "D61",
+     "page": 10,
+     "text": "Positive User Feedback An average user satisfaction score of 8.9 out of 10 assures the usability and effectiveness of the system to the needs of the intended audience."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1,",
+    "10",
+    "8.9"
+   ]
+  },
+  {
+   "id": "d1",
+   "sentence_id": "D4",
+   "statement": "The performance metrics demonstrated, such as low response time, high accuracy, and user satisfaction, are indicative of the effectiveness of the proposed framework in bridging the interaction gap between users and IoT devices.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D57",
+    "D58"
+   ],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D57",
+     "page": 10,
+     "text": "Enhanced Performance Indicators So far, it has realized 96.7% accuracy in user intent identification and responded accordingly with actionable output."
+    },
+    {
+     "id": "D58",
+     "page": 10,
+     "text": "Its achievements outperform the mainstream/old IoT systems by providing unmatched response times and precision, a ffirmed by Nirala, Singh and Purani, 2022; Artificial intelligence becomes highly important in realigning IoT systems’ ability and effectiveness in decision-making and accuracy."
+    }
+   ],
+   "numbers_in_restatements": [
+    "96.7%"
+   ]
+  },
+  {
+   "id": "d2",
+   "sentence_id": "D57",
+   "statement": "So far, it has realized 96.7% accuracy in user intent identification and responded accordingly with actionable output.",
+   "unit_id": "U2",
+   "number": "96.7%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D4",
+    "D58"
+   ],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D4",
+     "page": 8,
+     "text": "The performance metrics demonstrated, such as low response time, high accuracy, and user satisfaction, are indicative of the effectiveness of the proposed framework in bridging the interaction gap between users and IoT devices."
+    },
+    {
+     "id": "D58",
+     "page": 10,
+     "text": "Its achievements outperform the mainstream/old IoT systems by providing unmatched response times and precision, a ffirmed by Nirala, Singh and Purani, 2022; Artificial intelligence becomes highly important in realigning IoT systems’ ability and effectiveness in decision-making and accuracy."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d3",
+   "sentence_id": "D58",
+   "statement": "Its achievements outperform the mainstream/old IoT systems by providing unmatched response times and precision, a ffirmed by Nirala, Singh and Purani, 2022; Artificial intelligence becomes highly important in realigning IoT systems’ ability and effectiveness in decision-making and accuracy.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D4",
+    "D57"
+   ],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D4",
+     "page": 8,
+     "text": "The performance metrics demonstrated, such as low response time, high accuracy, and user satisfaction, are indicative of the effectiveness of the proposed framework in bridging the interaction gap between users and IoT devices."
+    },
+    {
+     "id": "D57",
+     "page": 10,
+     "text": "Enhanced Performance Indicators So far, it has realized 96.7% accuracy in user intent identification and responded accordingly with actionable output."
+    }
+   ],
+   "numbers_in_restatements": [
+    "96.7%"
+   ]
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 8,
+   "text": "Discussion Discussion is based on the implications of findings, practical applications of the proposed AI-powered IoT-chatbot integration framework, and advantages against traditional systems."
+  },
+  {
+   "id": "D2",
+   "page": 8,
+   "text": "Further, the discussion goes to potential limitations and recommendations for future research."
+  },
+  {
+   "id": "D3",
+   "page": 8,
+   "text": "Implications of Findings The results of this study demonstrate the transformative potential of integrating AI-powered chatbots with IoT systems for real-time monitoring and control in smart environments."
+  },
+  {
+   "id": "D4",
+   "page": 8,
+   "text": "The performance metrics demonstrated, such as low response time, high accuracy, and user satisfaction, are indicative of the effectiveness of the proposed framework in bridging the interaction gap between users and IoT devices."
+  },
+  {
+   "id": "D5",
+   "page": 8,
+   "text": "Quality of Improved Interaction Traditional IoT systems mostly require users to manage complex interfaces or issue technical commands, which can be challenging for individuals who have no technical knowledge (Paliwal, Bharti, & Mishra, 2020)."
+  },
+  {
+   "id": "D6",
+   "page": 8,
+   "text": "The integration of AI -powered chatbots solves this challenge by enabling natural language interactions."
+  },
+  {
+   "id": "D7",
+   "page": 8,
+   "text": "For example, rather than navigating a control panel, users can inquire, “What is the temperature in the greenhouse?”"
+  },
+  {
+   "id": "D8",
+   "page": 8,
+   "text": "This user -friendly approach enhances accessibility and reduces the learning curve."
+  },
+  {
+   "id": "D9",
+   "page": 8,
+   "text": "Improved Real-Time Responsiveness The ability of the system to respond to queries within 1.85 seconds, as illustrated in Figure 2, is critical to real -time applications such as anomaly detection and emergency response."
+  },
+  {
+   "id": "D10",
+   "page": 8,
+   "text": "In this regard, overheating machinery in industrial settings, if immediately detected and attended to, will prevent equipment failure and guarantee safety in the workplace (Okuda & Shoda, 2018)."
+  },
+  {
+   "id": "D11",
+   "page": 8,
+   "text": "Scalability for Large-Scale Applications Scalability automatically becomes the key concern as the IoT ecosystems grow."
+  },
+  {
+   "id": "D12",
+   "page": 8,
+   "text": "Therefore, this system, which can support up to 150 devices and handle simultaneous queries from 50 users, would find its perfect fit into smart cities and industrial automation applications (Hiremath, Hajare, Bhosale, Nanaware, & Wagh, 2018)."
+  },
+  {
+   "id": "D13",
+   "page": 8,
+   "text": "The scalability of the proposed framework allows it to adapt to the ever-evolving demands of interconnected systems."
+  },
+  {
+   "id": "D14",
+   "page": 8,
+   "text": "User-Centric Design Positive feedback from the participants, with an average satisfaction score of 8.9, is presented in Table 1, which underlines a design philosophy that emphasizes the need to make systems user -friendly."
+  },
+  {
+   "id": "D15",
+   "page": 8,
+   "text": "The natural language interface and intuitive responses of the chatbot go a long way in instilling trust and satisfaction in users."
+  },
+  {
+   "id": "D16",
+   "page": 8,
+   "text": "Practical Applications 10.1."
+  },
+  {
+   "id": "D17",
+   "page": 8,
+   "text": "Smart Homes It also provides a smooth solution for managing different household devices, including lighting, thermostats, and security cameras."
+  },
+  {
+   "id": "D18",
+   "page": 8,
+   "text": "The chatbot makes the devices more convenient and secure by sending real-time alerts and granting control over them."
+  },
+  {
+   "id": "D19",
+   "page": 8,
+   "text": "For instance, if there is an anomaly, such as a sudden rise in temperature, it will proactively alert the user and suggest some actionable steps, like adjusting the thermostat."
+  },
+  {
+   "id": "D20",
+   "page": 9,
+   "text": "Siva Parise / IJCTT, 72(12), 194-205, 2024 202 Fig. 4 Chatbot interaction in a smart home scenario Source: Chkroun, M., & Azaria, A. (2021)."
+  },
+  {
+   "id": "D21",
+   "page": 9,
+   "text": "A Safe Collaborative Chatbot for Smart Home Assistants."
+  },
+  {
+   "id": "D22",
+   "page": 9,
+   "text": "This figure illustrates a typical interaction where the chatbot provides actionable insights based on IoT sensor data in a smart home environment."
+  },
+  {
+   "id": "D23",
+   "page": 9,
+   "text": "Agricultural Monitoring Precise agriculture would also involve a system that is capable of environmental monitoring and predictive analytics, vastly improving crop management."
+  },
+  {
+   "id": "D24",
+   "page": 9,
+   "text": "It could, for example, detect a sudden drop in temperature and inform the farmer about immediate remedial measures to save the crops from frost damage , thus preventing yield loss."
+  },
+  {
+   "id": "D25",
+   "page": 9,
+   "text": "Industrial Automation Industrial use of the system will monitor machine status, detect anomalies, and optimize operational efficiency."
+  },
+  {
+   "id": "D26",
+   "page": 9,
+   "text": "Integration with predictive maintenance capabilities within a chatbot will reduce downtime by optimizing resource utilization, as noticed by Dharwadkar & Deshpande, 2018."
+  },
+  {
+   "id": "D27",
+   "page": 9,
+   "text": "Advantages Over Traditional Systems Following Table 3 illustrates the advantages of the proposed framework against conventional IoT systems."
+  },
+  {
+   "id": "D28",
+   "page": 9,
+   "text": "Inbuilt AI-powered chatbots impose several advantages: 10.4.1."
+  },
+  {
+   "id": "D29",
+   "page": 9,
+   "text": "Natural Language Interaction Easy interaction with devices using natural language instead of requiring technical knowledge from users."
+  },
+  {
+   "id": "D30",
+   "page": 9,
+   "text": "Real-Time Insights AI algorithms can support proactive monitoring and provide feedback, which is not available with traditional systems."
+  },
+  {
+   "id": "D31",
+   "page": 9,
+   "text": "Learning state Analyze user comment to Safebot's response \"Is my response not related or offensive?\""
+  },
+  {
+   "id": "D32",
+   "page": 9,
+   "text": "Remove current response Categorize response and user who taught the response as malicious Investigation state Not related Offensive User teaches an alternative response Analyze user sentence Check user inpot against malicious data Notify User Update Data Offensive Not Offensive Interactive state \"I don't know what to say..."
+  },
+  {
+   "id": "D33",
+   "page": 9,
+   "text": "User teaches Safebot a new response No response found Cancel User comments on an inappropriate response An Appropriate Response was found"
+  },
+  {
+   "id": "D34",
+   "page": 10,
+   "text": "Siva Parise / IJCTT, 72(12), 194-205, 2024 203 10.4.3."
+  },
+  {
+   "id": "D35",
+   "page": 10,
+   "text": "Scalability and Flexibility Processing in the cloud guarantees the scalability of the system with high numbers of devices and users without a considerable reduction in performance."
+  },
+  {
+   "id": "D36",
+   "page": 10,
+   "text": "Challenges and Limitations Even with such promising results, the following are some of the identified challenges and limitations: 11.1."
+  },
+  {
+   "id": "D37",
+   "page": 10,
+   "text": "Latency Under High Loads Although the system was performing well with up to 150 devices, a slight increase in response time was observed beyond this threshold."
+  },
+  {
+   "id": "D38",
+   "page": 10,
+   "text": "Future research could investigate the integration of edge computing to reduce reliance on cloud platforms and minimize la tency (Nirala, Singh, & Purani, 2022)."
+  },
+  {
+   "id": "D39",
+   "page": 10,
+   "text": "Domain-Specific Chatbot Training The performance of the chatbot heavily depends on the quality of its training data."
+  },
+  {
+   "id": "D40",
+   "page": 10,
+   "text": "Expansion into handling diverse domains will be extremely cumbersome in terms of dataset curation and fine-tuning of NLP models (Bhardwaz & Kumar, 2023)."
+  },
+  {
+   "id": "D41",
+   "page": 10,
+   "text": "Data Privacy and Security Data privacy and security are also a big concern with data stored and processed on cloud -based platforms."
+  },
+  {
+   "id": "D42",
+   "page": 10,
+   "text": "In addition, strong encryption techniques should be implemented, and data protection regulations like GDPR should be followed to ensure wider adoption."
+  },
+  {
+   "id": "D43",
+   "page": 10,
+   "text": "Recommendations for Future Research 12.1."
+  },
+  {
+   "id": "D44",
+   "page": 10,
+   "text": "Integration of Edge Computing With the integration of edge computing, the system will react more responsively since processing will be nearer to the source."
+  },
+  {
+   "id": "D45",
+   "page": 10,
+   "text": "It can drastically reduce latency and , therefore, allow scalability for real-time applications."
+  },
+  {
+   "id": "D46",
+   "page": 10,
+   "text": "Multilingual Development of the Chatbot Expanding the language capability of the chatbot will make it more inclusive for non-English speakers."
+  },
+  {
+   "id": "D47",
+   "page": 10,
+   "text": "Advanced Predictive Analytics Future developments should focus on more advanced AI models, which would give the system a more accurate predictive capability in finding out potential anomalies for actionable recommendations."
+  },
+  {
+   "id": "D48",
+   "page": 10,
+   "text": "Security Aspects In the future, research will focus on embedding advanced security, such as blockchain-based data integrity, to ensure the privacy of the solution."
+  },
+  {
+   "id": "D49",
+   "page": 10,
+   "text": "Wider Implications The integration of IoT devices and AI -powered chatbots with the proposed system has connotations beyond the realm of smart environments; it might be adapted to healthcare systems, such as remote monitoring of a patient, and educational scenarios, such as smart classrooms, apart from disaster management, with real -time alerts in cases of calamities."
+  },
+  {
+   "id": "D50",
+   "page": 10,
+   "text": "This framework can transform human interaction in the era of interconnectedness by providing scalability and being user-friendly."
+  },
+  {
+   "id": "D51",
+   "page": 10,
+   "text": "Conclusion The use of AI -powered chatbots integrated with IoT systems is a whole new way of solving real -time monitoring and control challenges in smart environments."
+  },
+  {
+   "id": "D52",
+   "page": 10,
+   "text": "This work proposes a new framework using advanced NLP models, cloud-based analytics, and scalable IoT architectures to enable an efficient, user -friendly solution."
+  },
+  {
+   "id": "D53",
+   "page": 10,
+   "text": "The results have shown how the system can enhance the quality of interaction, operational efficiency, and scalability."
+  },
+  {
+   "id": "D54",
+   "page": 10,
+   "text": "Overview of Key Findings Enhanced User Interaction The simplicity of the NLI developed for the chatbot makes communication easy, particularly for non-technicalminded users."
+  },
+  {
+   "id": "D55",
+   "page": 10,
+   "text": "The fact that it can interpret and generate responses against user queries in less than 2 seconds describes its usability in real -time applications."
+  },
+  {
+   "id": "D56",
+   "page": 10,
+   "text": "This also agrees with a similar work by Lalwani et al. (2018), which showed the role of NLP in developing easily usable interfaces for chatbots."
+  },
+  {
+   "id": "D57",
+   "page": 10,
+   "text": "Enhanced Performance Indicators So far, it has realized 96.7% accuracy in user intent identification and responded accordingly with actionable output."
+  },
+  {
+   "id": "D58",
+   "page": 10,
+   "text": "Its achievements outperform the mainstream/old IoT systems by providing unmatched response times and precision, a ffirmed by Nirala, Singh and Purani, 2022; Artificial intelligence becomes highly important in realigning IoT systems’ ability and effectiveness in decision-making and accuracy."
+  },
+  {
+   "id": "D59",
+   "page": 10,
+   "text": "Scalability for Large Deployments Besides that, it can successfully support a total of 150 IoT devices and 50 concurrent user interactions, ensuring it is scalable for various smart homes, industrial automation, and even precision agriculture applications."
+  },
+  {
+   "id": "D60",
+   "page": 10,
+   "text": "Therefore, such performance agrees with the result derived by Hiremath et al. (2018), which states that scalability was the big challenge in the design aspects."
+  },
+  {
+   "id": "D61",
+   "page": 10,
+   "text": "Positive User Feedback An average user satisfaction score of 8.9 out of 10 assures the usability and effectiveness of the system to the needs of the intended audience."
+  },
+  {
+   "id": "D62",
+   "page": 10,
+   "text": "This agrees with the findings by Paliwal, Bharti, and Mishra (2020), who indicated that AI driven solutions should be user-centric."
+  },
+  {
+   "id": "D63",
+   "page": 10,
+   "text": "Contributions to the Field It provides a bridge between IoT systems and AI technologies by offering integrated conversational interfaces using chatbots."
+  },
+  {
+   "id": "D64",
+   "page": 10,
+   "text": "Traditional limitations of IoT systems, such as poor user interaction and limited scalability, are overcome by"
+  },
+  {
+   "id": "D65",
+   "page": 11,
+   "text": "Siva Parise / IJCTT, 72(12), 194-205, 2024 204 this framework, which also shows its applicability within various domains."
+  },
+  {
+   "id": "D66",
+   "page": 11,
+   "text": "In an efficient, intuitive, real -time solution, the proposed system contributes to the emerging body of knowledge in the convergence of IoT -AI (Kar & Haldar, 2016)."
+  },
+  {
+   "id": "D67",
+   "page": 11,
+   "text": "Future Directions While the proposed framework offers much improvement, future research should be done to enhance the capabilities of the framework in addition to addressing the challenges that persist."
+  },
+  {
+   "id": "D68",
+   "page": 11,
+   "text": "Key areas for further investigation include: Integration of Edge Computing This will reduce latency and dependency on cloud platforms in future systems; edge computing should be integrated into the system to process the data closer to the source."
+  },
+  {
+   "id": "D69",
+   "page": 11,
+   "text": "Okuda and Shoda (2018) recommended edge computing for the future to overcome latency issues arising due to AI-powered IoT systems."
+  },
+  {
+   "id": "D70",
+   "page": 11,
+   "text": "Multilingual Chatbots The d evelopment of multilingual NLP models will increase the accessibility and adoption of the system in diverse regions."
+  },
+  {
+   "id": "D71",
+   "page": 11,
+   "text": "This is so , as observed by Bhardwaz and Kumar, 2023."
+  },
+  {
+   "id": "D72",
+   "page": 11,
+   "text": "Advanced Security Mechanisms Incorporating blockchain-based data integrity checks and strong encryption techniques will help resolve the privacy issues related to cloud -based processing."
+  },
+  {
+   "id": "D73",
+   "page": 11,
+   "text": "This also relates to the study conducted by Dharwadkar and Deshpande (2018) , which emphasizes security in AI-driven IoT applications."
+  },
+  {
+   "id": "D74",
+   "page": 11,
+   "text": "Dynamic Domain Adaptation This will further extend the ability to use the chatbot on different domains, from disaster management to healthcare."
+  },
+  {
+   "id": "D75",
+   "page": 11,
+   "text": "According to Bala, Kumar, Hulawale, and Pandita (2017), if any AI system is going to reach its full potential, then it needs to be domain-adaptive."
+  },
+  {
+   "id": "D76",
+   "page": 11,
+   "text": "Broader Implications This framework is potentially going to bring about a revolution in smart environments, making IoT systems accessible, efficient, and scalable."
+  },
+  {
+   "id": "D77",
+   "page": 11,
+   "text": "Apart from its imminent applications in smart homes, agriculture, and industries, the system can be applied in healthcare, education, and town planning."
+  },
+  {
+   "id": "D78",
+   "page": 11,
+   "text": "The approach leads to less complexity in the interaction between humans and technology, therefore fitting into the bigger perspective of creating more inclusive and interlinked systems, as suggested by Nirala et al., 2022."
+  },
+  {
+   "id": "D79",
+   "page": 11,
+   "text": "This research lays the foundation for further innovation in AI-IoT integration."
+  },
+  {
+   "id": "D80",
+   "page": 11,
+   "text": "The knowledge extracted from this study will lead to further, more sophisticated, user -centred systems and eventually pave the way toward the development of truly intelligent environments."
+  }
+ ],
+ "uncovered_units": [
+  "U2"
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "c1/I60",
+   "number": "one",
+   "unit_id": "U1",
+   "from": "I60",
+   "statement": "However, these setbacks notwithstanding, potential advantages accruing from such an integration around user experience and operational efficiency turn this area of research into a compelling one."
+  },
+  {
+   "claim_id": "c2/D14",
+   "number": "8.9",
+   "unit_id": "U3",
+   "from": "D14",
+   "statement": "User-Centric Design Positive feedback from the participants, with an average satisfaction score of 8.9, is presented in Table 1, which underlines a design philosophy that emphasizes the need to make systems user -friendly."
+  },
+  {
+   "claim_id": "c2/D14#2",
+   "number": "1,",
+   "unit_id": "U3",
+   "from": "D14",
+   "statement": "User-Centric Design Positive feedback from the participants, with an average satisfaction score of 8.9, is presented in Table 1, which underlines a design philosophy that emphasizes the need to make systems user -friendly."
+  },
+  {
+   "claim_id": "c2/D61",
+   "number": "8.9",
+   "unit_id": "U3",
+   "from": "D61",
+   "statement": "Positive User Feedback An average user satisfaction score of 8.9 out of 10 assures the usability and effectiveness of the system to the needs of the intended audience."
+  },
+  {
+   "claim_id": "c2/D61#2",
+   "number": "10",
+   "unit_id": "U3",
+   "from": "D61",
+   "statement": "Positive User Feedback An average user satisfaction score of 8.9 out of 10 assures the usability and effectiveness of the system to the needs of the intended audience."
+  },
+  {
+   "claim_id": "d1/D57",
+   "number": "96.7%",
+   "unit_id": "U2",
+   "from": "D57",
+   "statement": "Enhanced Performance Indicators So far, it has realized 96.7% accuracy in user intent identification and responded accordingly with actionable output."
+  },
+  {
+   "claim_id": "d2",
+   "number": "96.7%",
+   "unit_id": "U2",
+   "from": "discussion",
+   "statement": "So far, it has realized 96.7% accuracy in user intent identification and responded accordingly with actionable output."
+  },
+  {
+   "claim_id": "d3/D57",
+   "number": "96.7%",
+   "unit_id": "U2",
+   "from": "D57",
+   "statement": "Enhanced Performance Indicators So far, it has realized 96.7% accuracy in user intent identification and responded accordingly with actionable output."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "c1/I60",
+   "number": "one",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The word 'one' is used as a pronoun to refer to a compelling area of research, not a measured quantitative estimate.",
+   "unit_id": "U1",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c2/D14",
+   "number": "8.9",
+   "estimate_ids": [
+    "E5_1"
+   ],
+   "printed_in": "E5_1.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The average satisfaction score of 8.9 is directly printed as the mean value of the proposed system in E5_1.",
+   "unit_id": "U3",
+   "claimed_value": 8.9,
+   "verified": true,
+   "computed": 8.9,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "E5_1",
+     "field": "mean_treat",
+     "value": 8.9,
+     "source": "Table 3, row User Satisfaction",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "claim_id": "c2/D14#2",
+   "number": "1,",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 1 refers to the table number (Table 1), not to a measured estimate.",
+   "unit_id": "U3",
+   "claimed_value": 1.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c2/D61",
+   "number": "8.9",
+   "estimate_ids": [
+    "E5_1"
+   ],
+   "printed_in": "E5_1.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The average user satisfaction score of 8.9 is exactly the proposed system's mean printed in E5_1.",
+   "unit_id": "U3",
+   "claimed_value": 8.9,
+   "verified": true,
+   "computed": 8.9,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "E5_1",
+     "field": "mean_treat",
+     "value": 8.9,
+     "source": "Table 3, row User Satisfaction",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "claim_id": "c2/D61#2",
+   "number": "10",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number 10 represents the maximum possible score on the satisfaction scale, not an empirical result.",
+   "unit_id": "U3",
+   "claimed_value": 10.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d1/D57",
+   "number": "96.7%",
+   "estimate_ids": [
+    "E3_1"
+   ],
+   "printed_in": "E3_1.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The 96.7% accuracy matches the proposed system's performance (mean_treat) in E3_1.",
+   "unit_id": "U2",
+   "claimed_value": 96.7,
+   "verified": true,
+   "computed": 96.7,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "E3_1",
+     "field": "mean_treat",
+     "value": 96.7,
+     "source": "text",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "claim_id": "d2",
+   "number": "96.7%",
+   "estimate_ids": [
+    "E3_1"
+   ],
+   "printed_in": "E3_1.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The 96.7% accuracy corresponds to the proposed system's accuracy (mean_treat) in E3_1.",
+   "unit_id": "U2",
+   "claimed_value": 96.7,
+   "verified": true,
+   "computed": 96.7,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "E3_1",
+     "field": "mean_treat",
+     "value": 96.7,
+     "source": "text",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "claim_id": "d3/D57",
+   "number": "96.7%",
+   "estimate_ids": [
+    "E3_1"
+   ],
+   "printed_in": "E3_1.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The 96.7% accuracy matches the mean treatment value in E3_1.",
+   "unit_id": "U2",
+   "claimed_value": 96.7,
+   "verified": true,
+   "computed": 96.7,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "E3_1",
+     "field": "mean_treat",
+     "value": 96.7,
+     "source": "text",
+     "page": 6
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "c1"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → no number about it anywhere → results lead",
+   "main": [
+    "E1_1",
+    "E7_1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "numeric_claims": [
+    "d2"
+   ],
+   "branch": "no abstract claim → the discussion's: several claims, one numeric → prefer it → printed",
+   "main": [
+    "E3_1"
+   ],
+   "chain": "d2",
+   "note": ""
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "c2"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → intro/conclusion give one number",
+   "main": [
+    "E5_1"
+   ],
+   "chain": "c2/D14",
+   "note": ""
+  }
+ ]
+}

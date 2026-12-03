@@ -1,0 +1,1544 @@
+{
+ "record_id": "nd05ad1622f4",
+ "title": "The Confidence Cage: How Creative Self-Efficacy Hinders Gen AI-Augmented Ideation",
+ "at": "2026-12-03 16:03",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 17268,
+  "output_tokens": 1108,
+  "thinking_tokens": 5171
+ },
+ "cost": 0.109884,
+ "tasks": [
+  {
+   "quote": "Participants generated creative uses for common household objects within 5-minute time limits. The task was administered at pre-test (fork) and post-test (frisbee) using different objects to avoid practice effects.",
+   "page": 4,
+   "task_id": "T1",
+   "name": "Guilford Alternative Uses Test",
+   "description": "Generating novel and practical uses for a common household object (a frisbee at post-test) within a 5-minute time limit, followed by a self-report questionnaire evaluating the ideation process.",
+   "sample": "Prolific workers residing in the United States or Canada",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Participants in the Human-Search condition used a custom, text-only search engine to complete the Frisbee task.",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Human-Search",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "a custom, text-only search engine for inspiration",
+   "sample": "Prolific workers residing in the United States or Canada",
+   "n": 150,
+   "n_quote": "The final sample included 300 participants, with 150 assigned to each experimental condition.",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The Human-AI condition involved a custom AI chatbot powered by OpenAI's GPT-4o API, which acted as a brainstorming partner rather than an answer provider.",
+   "page": 4,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Human-AI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "a custom AI chatbot powered by OpenAI's GPT-4o API designed to stimulate divergent thinking",
+   "sample": "Prolific workers residing in the United States or Canada",
+   "n": 150,
+   "n_quote": "The final sample included 300 participants, with 150 assigned to each experimental condition.",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Responses were scored using a large language model (LLM)-based automated system that evaluates novelty, usefulness, and divergence from typical applications",
+   "page": 4,
+   "outcome_id": "O1",
+   "measure": "Creativity Rating",
+   "unit": "composite creativity score",
+   "direction": "up",
+   "how_measured": "Evaluated and scored using a large language model (LLM)-based automated system on novelty, usefulness, and divergence.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Ideation was measured at both pre-test and post-test using a shortened three-item version adapted from the Runco Ideational Behavior Scale",
+   "page": 5,
+   "outcome_id": "O2",
+   "measure": "Ideation",
+   "unit": "7-point Likert scale",
+   "direction": "up",
+   "how_measured": "Self-reported ratings on a shortened three-item version of the Runco Ideational Behavior Scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "After controlling for pre-test creativity and demographic covariates, participants in the Human-AI condition demonstrated significantly higher creativity scores",
+   "page": 5,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": "post-test",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 1"
+   ],
+   "statement": "In Task 1, Human-AI versus Human-Search on Creativity Rating, at post-test.",
+   "check": "page"
+  },
+  {
+   "quote": "indicating that participants in the Human-AI condition reported higher ideation than those in the Human-Search condition.",
+   "page": 6,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": "post-test",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Task 1, Human-AI versus Human-Search on Ideation, at post-test.",
+   "check": "page"
+  },
+  {
+   "quote": "The interaction between condition and CSE significantly predicted ideation (B = −0.271, SE = 0.075, z = −3.61, p < .001),",
+   "page": 6,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "high CSE vs low CSE",
+   "horizon": "post-test",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In Task 1, Human-AI versus Human-Search on Ideation, for high CSE vs low CSE, at post-test.",
+   "check": "page"
+  },
+  {
+   "quote": "The index of moderated mediation was also significant (B = −0.008, SE = 0.004, z = −2.05, p = .040), supporting Hypothesis 3.",
+   "page": 6,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "high CSE vs low CSE",
+   "horizon": "post-test",
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Task 1, Human-AI versus Human-Search on Creativity Rating, for high CSE vs low CSE, at post-test.",
+   "check": "page"
+  },
+  {
+   "quote": "The indirect effect of AI on creativity through ideation was strongest for participants with low CSE (−1 SD;",
+   "page": 6,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "At MOD = -1 SD",
+   "horizon": "post-test",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Task 1, Human-AI versus Human-Search on Creativity Rating, for At MOD = -1 SD, at post-test.",
+   "check": "page"
+  },
+  {
+   "quote": "moderate for those with average CSE (B = 0.031, SE = 0.013, z = 2.38, p = .017, 95% CI [0.010, 0.062]),",
+   "page": 6,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "At MOD = Mean",
+   "horizon": "post-test",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Task 1, Human-AI versus Human-Search on Creativity Rating, for At MOD = Mean, at post-test.",
+   "check": "page"
+  },
+  {
+   "quote": "and weakest for those with high CSE (+1 SD; B = 0.021, SE = 0.010, z = 2.18, p = .029, 95% CI [0.006, 0.050]).",
+   "page": 6,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "At MOD = +1 SD",
+   "horizon": "post-test",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Task 1, Human-AI versus Human-Search on Creativity Rating, for At MOD = +1 SD, at post-test.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "E1_est1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "This is the primary total effect of the condition on post-test creativity reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "ANCOVA controlling for pre-test creativity and demographic covariates",
+   "n_ref": 150,
+   "mean_ref": 2.99,
+   "sd_ref": null,
+   "n_treat": 150,
+   "mean_treat": 3.19,
+   "sd_treat": null,
+   "n_obs": 300,
+   "effect_reported": "0.20",
+   "effect_value": 0.2,
+   "effect_type": "mean_difference",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "After controlling for pre -test creativity and demographic covariates, participants in the Human -AI condition demonstrated significantly higher creativity scores ( M = 3.19, SE = 0.02, 95% CI [3.15, 3.24]) than those in the Human -Search condition ( M = 2.99, SE = 0.02, 95% CI [2.95, 3.04]).",
+   "mean_ref_page": 5,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The adjusted mean difference of 0.20 po ints represents a medium -to-large effect size (Cohen's d = 0.77), indicating that AI assistance had a substantially greater effect on creative performance than web search.",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E1_est2",
+   "estimand_id": "E1",
+   "role": "supporting",
+   "why_role": "Standardized version of the main effect.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "ANCOVA controlling for pre-test creativity and demographic covariates",
+   "n_ref": 150,
+   "mean_ref": 2.99,
+   "sd_ref": null,
+   "n_treat": 150,
+   "mean_treat": 3.19,
+   "sd_treat": null,
+   "n_obs": 300,
+   "effect_reported": "0.77",
+   "effect_value": 0.77,
+   "effect_type": "standardized_difference",
+   "effect_units": "SDs",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "After controlling for pre -test creativity and demographic covariates, participants in the Human -AI condition demonstrated significantly higher creativity scores ( M = 3.19, SE = 0.02, 95% CI [3.15, 3.24]) than those in the Human -Search condition ( M = 2.99, SE = 0.02, 95% CI [2.95, 3.04]).",
+   "mean_ref_page": 5,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The adjusted mean difference of 0.20 po ints represents a medium -to-large effect size (Cohen's d = 0.77), indicating that AI assistance had a substantially greater effect on creative performance than web search.",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E1_est3",
+   "estimand_id": "E1",
+   "role": "supporting",
+   "why_role": "Direct effect on creativity after controlling for the mediator.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": "Outcome: Creativity Rating (Y2)",
+    "column": "B",
+    "row": "Condition",
+    "page": 6
+   },
+   "specification": "Regression controlling for ideation, CSE, their interaction, baseline creativity, and demographics",
+   "n_ref": null,
+   "mean_ref": 2.99,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 300,
+   "effect_reported": "0.169 ***",
+   "effect_value": 0.169,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": 0.032,
+   "ci_low": 0.11,
+   "ci_high": 0.232,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": "z = 5.25",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.169 ***",
+   "se_cell_as_printed": "0.032",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "After controlling for pre -test creativity and demographic covariates, participants in the Human -AI condition demonstrated significantly higher creativity scores ( M = 3.19, SE = 0.02, 95% CI [3.15, 3.24]) than those in the Human -Search condition ( M = 2.99, SE = 0.02, 95% CI [2.95, 3.04]).",
+   "mean_ref_page": 5,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Condition | 0.169 *** | 0.032 | [0.110, 0.232]",
+   "page": 6,
+   "text_quote": "The direct effect of condition on creativity remained significant after accounting for ideation (B = 0.169, SE = 0.032, z = 5.25, p < .001), indicating partial rather than full mediation.",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E2_est1",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Main effect of condition on the mediator (ideation).",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": "Outcome: Ideation (M2)",
+    "column": "B",
+    "row": "Condition",
+    "page": 6
+   },
+   "specification": "Regression controlling for CSE, interaction, baseline ideation, and demographics",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 300,
+   "effect_reported": "1.039 ***",
+   "effect_value": 1.039,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": 0.131,
+   "ci_low": 0.772,
+   "ci_high": 1.298,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": "z = 7.93",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "1.039 ***",
+   "se_cell_as_printed": "0.131",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Condition | 1.039 *** | 0.131 | [0.772, 1.298]",
+   "page": 6,
+   "text_quote": "The path from condition to ideation was significant and positive ( B = 1.039, SE = 0.131, z = 7.93, p < .001), indicating that participants in the Human -AI condition reported higher ideation than those in the Human -Search condition.",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E3_est1",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Main interaction effect of condition and CSE on the mediator (ideation).",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": "Outcome: Ideation (M2)",
+    "column": "B",
+    "row": "Condition × MOD",
+    "page": 6
+   },
+   "specification": "Regression controlling for main effects, baseline ideation, and demographics",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 300,
+   "effect_reported": "-0.271 ***",
+   "effect_value": -0.271,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": 0.075,
+   "ci_low": -0.492,
+   "ci_high": -0.025,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": "z = −3.61",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.271 ***",
+   "se_cell_as_printed": "0.075",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": "The interaction between condition and CSE significantly predicted ideation",
+   "placement_page": 6,
+   "quote": "Condition × MOD | -0.271 *** | 0.075 | [-0.492, -0.025]",
+   "page": 6,
+   "text_quote": "The interaction between condition and CSE significantly predicted ideation (B = −0.271, SE = 0.075, z = −3.61, p < .001), indicating that the first stage of the mediation was moderated.",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page",
+   "placement_check": "page"
+  },
+  {
+   "estimate_id": "E4_est1",
+   "estimand_id": "E4",
+   "role": "supporting",
+   "why_role": "Interaction effect on the direct path to creativity.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": "Outcome: Creativity Rating (Y2)",
+    "column": "B",
+    "row": "Condition × MOD",
+    "page": 6
+   },
+   "specification": "Regression controlling for ideation, main effects, baseline creativity, and demographics",
+   "n_ref": null,
+   "mean_ref": 2.99,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 300,
+   "effect_reported": "0.051 **",
+   "effect_value": 0.051,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": 0.016,
+   "ci_low": 0.004,
+   "ci_high": 0.104,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.051 **",
+   "se_cell_as_printed": "0.016",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "After controlling for pre -test creativity and demographic covariates, participants in the Human -AI condition demonstrated significantly higher creativity scores ( M = 3.19, SE = 0.02, 95% CI [3.15, 3.24]) than those in the Human -Search condition ( M = 2.99, SE = 0.02, 95% CI [2.95, 3.04]).",
+   "mean_ref_page": 5,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Condition × MOD | 0.051 ** | 0.016 | [0.004, 0.104]",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E4_est2",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Index directly tests the hypothesis of moderated mediation on the outcome.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": "Index of Moderated Mediation",
+    "column": "B",
+    "row": "Index",
+    "page": 6
+   },
+   "specification": "Index of moderated mediation",
+   "n_ref": null,
+   "mean_ref": 2.99,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 300,
+   "effect_reported": "-0.008 *",
+   "effect_value": -0.008,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": 0.004,
+   "ci_low": -0.021,
+   "ci_high": -0.001,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": "z = −2.05",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.008 *",
+   "se_cell_as_printed": "0.004",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "After controlling for pre -test creativity and demographic covariates, participants in the Human -AI condition demonstrated significantly higher creativity scores ( M = 3.19, SE = 0.02, 95% CI [3.15, 3.24]) than those in the Human -Search condition ( M = 2.99, SE = 0.02, 95% CI [2.95, 3.04]).",
+   "mean_ref_page": 5,
+   "placement_quote": "index of moderated mediation",
+   "placement_page": 6,
+   "quote": "Index | -0.008 * | 0.004 | [-0.021, -0.001]",
+   "page": 6,
+   "text_quote": "The index of moderated mediation was also significant (B = −0.008, SE = 0.004, z = −2.05, p = .040), supporting Hypothesis 3.",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page",
+   "placement_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E4_est3",
+   "estimand_id": "E4",
+   "role": "supporting",
+   "why_role": "Alternative expression of the moderated mediation index.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": "Index of Moderated Mediation",
+    "column": "B",
+    "row": "Difference (High - Low)",
+    "page": 6
+   },
+   "specification": "Difference between conditional indirect effects at +1 SD and -1 SD",
+   "n_ref": null,
+   "mean_ref": 2.99,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 300,
+   "effect_reported": "-0.019 *",
+   "effect_value": -0.019,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": 0.009,
+   "ci_low": -0.048,
+   "ci_high": -0.003,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": "z = −2.05",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "-0.019 *",
+   "se_cell_as_printed": "0.009",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "After controlling for pre -test creativity and demographic covariates, participants in the Human -AI condition demonstrated significantly higher creativity scores ( M = 3.19, SE = 0.02, 95% CI [3.15, 3.24]) than those in the Human -Search condition ( M = 2.99, SE = 0.02, 95% CI [2.95, 3.04]).",
+   "mean_ref_page": 5,
+   "placement_quote": "difference between high and low CSE conditions",
+   "placement_page": 6,
+   "quote": "Difference (High - Low) | -0.019 * | 0.009 | [-0.048, -0.003]",
+   "page": 6,
+   "text_quote": "The difference between high and low CSE conditions was significant ( B = −0.019, SE = 0.009, z = −2.05, p = .041), suggesting that AI assistance enhanced ideation and, in turn, creativity, more effectively among participants with lower CSE.",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page",
+   "placement_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E5_est1",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Conditional indirect effect for low CSE group.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": "Conditional Indirect Effects",
+    "column": "B",
+    "row": "At MOD = -1 SD",
+    "page": 6
+   },
+   "specification": "Conditional indirect effect via ideation at low CSE",
+   "n_ref": null,
+   "mean_ref": 2.99,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 300,
+   "effect_reported": "0.040 *",
+   "effect_value": 0.04,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": 0.017,
+   "ci_low": 0.013,
+   "ci_high": 0.08,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": "z = 2.40",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.040 *",
+   "se_cell_as_printed": "0.017",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "After controlling for pre -test creativity and demographic covariates, participants in the Human -AI condition demonstrated significantly higher creativity scores ( M = 3.19, SE = 0.02, 95% CI [3.15, 3.24]) than those in the Human -Search condition ( M = 2.99, SE = 0.02, 95% CI [2.95, 3.04]).",
+   "mean_ref_page": 5,
+   "placement_quote": "indirect effect of AI on creativity through ideation",
+   "placement_page": 6,
+   "quote": "At MOD = -1 SD | 0.040 * | 0.017 | [0.013, 0.080]",
+   "page": 6,
+   "text_quote": "The indirect effect of AI on creativity through ideation was strongest for participants with low CSE (−1 SD; B = 0.040, SE = 0.017, z = 2.40, p = .016, 95% CI [0.013, 0.080])...",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page",
+   "placement_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E6_est1",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Conditional indirect effect for average CSE group.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": "Conditional Indirect Effects",
+    "column": "B",
+    "row": "At MOD = Mean",
+    "page": 6
+   },
+   "specification": "Conditional indirect effect via ideation at average CSE",
+   "n_ref": null,
+   "mean_ref": 2.99,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 300,
+   "effect_reported": "0.031 *",
+   "effect_value": 0.031,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": 0.013,
+   "ci_low": 0.01,
+   "ci_high": 0.062,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": "z = 2.38",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.031 *",
+   "se_cell_as_printed": "0.013",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "After controlling for pre -test creativity and demographic covariates, participants in the Human -AI condition demonstrated significantly higher creativity scores ( M = 3.19, SE = 0.02, 95% CI [3.15, 3.24]) than those in the Human -Search condition ( M = 2.99, SE = 0.02, 95% CI [2.95, 3.04]).",
+   "mean_ref_page": 5,
+   "placement_quote": "indirect effect of AI on creativity through ideation",
+   "placement_page": 6,
+   "quote": "At MOD = Mean | 0.031 * | 0.013 | [0.010, 0.062]",
+   "page": 6,
+   "text_quote": "...moderate for those with average CSE (B = 0.031, SE = 0.013, z = 2.38, p = .017, 95% CI [0.010, 0.062])...",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page",
+   "placement_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E7_est1",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Conditional indirect effect for high CSE group.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": "Conditional Indirect Effects",
+    "column": "B",
+    "row": "At MOD = +1 SD",
+    "page": 6
+   },
+   "specification": "Conditional indirect effect via ideation at high CSE",
+   "n_ref": null,
+   "mean_ref": 2.99,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 300,
+   "effect_reported": "0.021 *",
+   "effect_value": 0.021,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": 0.01,
+   "ci_low": 0.006,
+   "ci_high": 0.05,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": "z = 2.18",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.021 *",
+   "se_cell_as_printed": "0.010",
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "After controlling for pre -test creativity and demographic covariates, participants in the Human -AI condition demonstrated significantly higher creativity scores ( M = 3.19, SE = 0.02, 95% CI [3.15, 3.24]) than those in the Human -Search condition ( M = 2.99, SE = 0.02, 95% CI [2.95, 3.04]).",
+   "mean_ref_page": 5,
+   "placement_quote": "indirect effect of AI on creativity through ideation",
+   "placement_page": 6,
+   "quote": "At MOD = +1 SD | 0.021 * | 0.010 | [0.006, 0.050]",
+   "page": 6,
+   "text_quote": "...and weakest for those with high CSE (+1 SD; B = 0.021, SE = 0.010, z = 2.18, p = .029, 95% CI [0.006, 0.050]).",
+   "text_page": 6,
+   "check": "page",
+   "text_check": "page",
+   "placement_check": "page",
+   "mean_ref_check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "estimands": [
+    "E1",
+    "E4",
+    "E5",
+    "E6",
+    "E7"
+   ],
+   "estimates": [
+    "E1_est1",
+    "E1_est2",
+    "E1_est3",
+    "E4_est1",
+    "E4_est2",
+    "E4_est3",
+    "E5_est1",
+    "E6_est1",
+    "E7_est1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "A total of 327 participants were recruited through Prolific, an online participant recruitment platform widely used in behavioral research.",
+    "level_page": 4,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Human-Search",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants were recruited through Prolific",
+      "n_arm": 150
+     },
+     {
+      "arm_id": "T1",
+      "label": "Human-AI",
+      "is_reference": false,
+      "ai_model": "OpenAI's GPT-4o API",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants were recruited through Prolific",
+      "n_arm": 150
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "estimands": [
+    "E2",
+    "E3"
+   ],
+   "estimates": [
+    "E2_est1",
+    "E3_est1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "A total of 327 participants were recruited through Prolific, an online participant recruitment platform widely used in behavioral research.",
+    "level_page": 4,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai",
+     "interaction"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Human-Search",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants were recruited through Prolific",
+      "n_arm": 150
+     },
+     {
+      "arm_id": "T1",
+      "label": "Human-AI",
+      "is_reference": false,
+      "ai_model": "OpenAI's GPT-4o API",
+      "ai_role": "open_ended_assistance",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "crowdworkers_online_panel",
+      "sample_expertise": "novice",
+      "sample_population": "participants were recruited through Prolific",
+      "n_arm": 150
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P24",
+    "page": 4,
+    "text": "performance through ideation, such that the positive indirect effect will be stronger for individuals with low CSE than for those with high CSE. Methods 3.1. Design and participants We used a 2 × 2 mixed factorial design to examine how generative AI assistance influences creativity. Participants were randomly assigned to one of two conditions for the post -test task with control. The Human -AI condition (using an AI chatbot) or the Human -Search condition (using a traditional web search). All participants completed creativity assessments at both pre-test and post -test.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P25",
+    "page": 4,
+    "text": "Condition served as the between -subjects factor , and Time (pre vs. post) as the within -subjects factor. A total of 327 participants were recruited through Prolific, an online participant recruitment platform widely used in behavioral research. Participants were required to be at least 18 years old, fluent in English, and currently residing in either the United States or Canada. These criteria ensured participants could effectively engage with the English-language AI interface and creativity tasks. From the initial sample, 27 participants were excluded from analyses due to copying complete responses verbatim from internet resources ( n = 15), failure to follow task instructions ( n = 8), incomplete task completion ( n = 3), or system error where the chatbot did not work as intended (n = 1).",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 128
+   },
+   {
+    "chunk": "P27",
+    "page": 4,
+    "text": "Procedure Total experiments were administered online via Qualtrics and took approximately 25 -30 minutes to complete. After providing informed consent, participants first completed demographic questions and a measure of CSE. This baseline assessment was collected prior to any experimental manipulation to avoid contamination effects. Next, all participants completed a pre -test creativity assessment using the Guilford Alternative Uses Test (Guilford, 1967) . They were given 5 minutes to generate as many creative and unusual uses as possible for a fork. Instructions emphasized generating uses that were both novel and practical, consistent with standard procedures for creativity tasks.",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "interdependence",
+     "knowledge_education",
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 97
+   },
+   {
+    "chunk": "P28",
+    "page": 4,
+    "text": "Participants were then randomly assigned to one of two conditions for the post -test creativity assessment, in which they generated uses for a Frisbee using the Guilford Alternative Uses Test under the same 5-minute time limit. The Human -AI condition involved a custom AI chatbot powered by OpenAI's GPT-4o API , which acted as a brainstorming partner rather than an answer provider. The chatbot was specifically designed to stimulate divergent thinking by asking probing questions and offering new perspectives, w ithout supplying direct solutions for the task. We implemented two key safeguards .",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "knowledge_education",
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P29",
+    "page": 4,
+    "text": "First, copy -paste functionality was disabled to prevent direct transfer of AI -generated content , and second, participants were explicitly instructed to treat the AI as a collaborative thinking tool rather than an information al source. Participants in the Human -Search condition used a custom, text -only search engine to complete the Frisbee task. This format ensured consistency with the chatbot condition by eliminating visual stimuli. As in the AI condition, participants were instructed t o use the tool for inspiration, not direct answers, and were subject to the same copy -paste restriction.",
+    "found": true,
+    "informs": [
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P30",
+    "page": 4,
+    "text": "After completing the pre and post-test, participants rated the effectiveness of their ideation process using items from the Runco Ideational Behavior Scale (Runco et al., 2001) . Participants in both conditions also responded to an open -ended question about how they used the technological tool provided during the task (AI chatbot or search engine), providing a self -reported confirmation of condition assignment. Measures Creativity. Creativity was assessed using the Guilford Alternative Uses Test (AUT; Guilford, 1967), in which participants generated creative uses for common household objects within 5 -minute time limits.",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "resources_context",
+     "what_was_done"
+    ],
+    "words": 91
+   },
+   {
+    "chunk": "P31",
+    "page": 4,
+    "text": "The task was administered at pre -test (fork) and post -test (frisbee) using different objects to avoid practice effects. Responses were scored using a large language model (LLM)-based automated system that evaluates novelty, usefulness, and divergence from typical applications (Organisciak et al., 2023) . This system produces a composite creativity score and has Page 98",
+    "found": true,
+    "informs": [
+     "goal_path_specification",
+     "what_was_done"
+    ],
+    "words": 55
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": false,
+  "pointers": []
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   21,
+   41
+  ],
+  "text": " Drawing on Associative Theory and Threat- Rigidity Theory, we examine why generative AI's  creative benefits are unevenly distributed. We argue  that while AI can enhance creative performance by  expanding associative ideation, this effect is weaker  for individuals with high creative self -efficacy (CSE).   AI can threaten the identity of people with high CSE  (strong belief in their creative abilities), making them  less able to integrate new ideas from AI and more  cognitively rigid. In contrast , p eople with low CSE  tend to feel less threatened, maintain their cognitive  flexibility, and gain more from AI input. Our  moderated mediation model is supported by the results  of a pre - and post-test experiment (N=300), which  demonstrate s that AI support enhances creativity  through improved ideation. For those with low CSE,  this effect was more pronounced. These results reveal  how a psychological strength can become a liability  and suggest strategies  to foster more effective  human - AI collaborations.  "
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Drawing on Associative Theory and Threat- Rigidity Theory, we examine why generative AI's creative benefits are unevenly distributed.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "We argue that while AI can enhance creative performance by expanding associative ideation, this effect is weaker for individuals with high creative self -efficacy (CSE).",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "States a hypothesis/theoretical argument of the paper.",
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "AI can threaten the identity of people with high CSE (strong belief in their creative abilities), making them less able to integrate new ideas from AI and more cognitively rigid.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "Elaborates on the theoretical argument.",
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "In contrast , p eople with low CSE tend to feel less threatened, maintain their cognitive flexibility, and gain more from AI input.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "Elaborates on the theoretical argument.",
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "Our moderated mediation model is supported by the results of a pre - and post-test experiment (N=300), which demonstrate s that AI support enhances creativity through improved ideation.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I39",
+     "page": 2,
+     "text": "Second, our randomized experiment provides rare causal evidence that AI’s influence on associative breadth and creative output depends on individual differences in CSE, enhancing the internal validity of many field studies."
+    }
+   ],
+   "intro_has_number": false,
+   "note": "Mixes method with a finding. '300' is omitted from numbers because it is a sample size.",
+   "estimate_ids": [
+    "E1_est1",
+    "E2_est1",
+    "E4_est2",
+    "E5_est1",
+    "E6_est1",
+    "E7_est1"
+   ],
+   "coverage": "exact",
+   "why": "The stated sample size of 300 exactly matches n_obs in the estimates (e.g., E1_est1); the positive effects on creativity and ideation (E1_est1, E2_est1) along with the significant positive indirect effects via ideation (E5_est1, E6_est1, E7_est1) support the mediation model.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "For those with low CSE, this effect was more pronounced.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I40",
+     "page": 2,
+     "text": "Third, our findings show that low-CSE employees experience the largest creativity gains , while high -CSE individuals may see declines, giving managers clearer direction on training and rollout strategies."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E3_est1",
+    "E4_est3",
+    "E5_est1",
+    "E7_est1"
+   ],
+   "coverage": "partial",
+   "why": "The estimates show a larger indirect effect for low CSE than for high CSE (0.040 in E5_est1 vs 0.021 in E7_est1, and a negative difference in E4_est3), which supports the effect being more pronounced for low CSE; however, there is no estimate in the record showing the stated decline in creativity for high-CSE individuals.",
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "These results reveal how a psychological strength can become a liability and suggest strategies to foster more effective human - AI collaborations.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "A5-1",
+   "sentence_id": "A5",
+   "statement": "AI support enhances output quality in terms of creativity.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I33"
+   ],
+   "conclusion_ids": [
+    "D2"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I33",
+     "page": 2,
+     "text": "Our model, therefore, argues that while AI generally enhances creative performance via ideation, this benefit is moderated by CSE."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 7,
+     "text": "The findings support that while AI can boost creative performance by expanding ideation, its benefits are not uniformly distributed."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "A5-2",
+   "sentence_id": "A5",
+   "statement": "AI support improves the ideation process.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I33"
+   ],
+   "conclusion_ids": [
+    "D2"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I33",
+     "page": 2,
+     "text": "Our model, therefore, argues that while AI generally enhances creative performance via ideation, this benefit is moderated by CSE."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 7,
+     "text": "The findings support that while AI can boost creative performance by expanding ideation, its benefits are not uniformly distributed."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "A6-1",
+   "sentence_id": "A6",
+   "statement": "The enhancement of creativity with AI support is more pronounced for individuals with low creative self-efficacy.",
+   "unit_id": "U1",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "individuals with low CSE",
+   "intro_ids": [
+    "I33",
+    "I34",
+    "I40"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D3",
+    "D4"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I33",
+     "page": 2,
+     "text": "Our model, therefore, argues that while AI generally enhances creative performance via ideation, this benefit is moderated by CSE."
+    },
+    {
+     "id": "I34",
+     "page": 2,
+     "text": "Specifically, those with low CSE are likely to benefit most."
+    },
+    {
+     "id": "I40",
+     "page": 2,
+     "text": "Third, our findings show that low-CSE employees experience the largest creativity gains , while high -CSE individuals may see declines, giving managers clearer direction on training and rollout strategies."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 7,
+     "text": "The findings support that while AI can boost creative performance by expanding ideation, its benefits are not uniformly distributed."
+    },
+    {
+     "id": "D3",
+     "page": 7,
+     "text": "Specifically, individuals with high creative self -efficacy (CSE), typically the most creative, benefit the least."
+    },
+    {
+     "id": "D4",
+     "page": 7,
+     "text": "Their creative confidence can trigger cognitive rigidity when faced with AI, whereas individuals with low CSE feel less threatened, remain more open, and are better abl e to leverage AI as a powerful cognitive extension."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "A6-2",
+   "sentence_id": "A6",
+   "statement": "The improvement of ideation with AI support is more pronounced for individuals with low creative self-efficacy.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": "individuals with low CSE",
+   "intro_ids": [
+    "I33",
+    "I34"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D3",
+    "D4"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I33",
+     "page": 2,
+     "text": "Our model, therefore, argues that while AI generally enhances creative performance via ideation, this benefit is moderated by CSE."
+    },
+    {
+     "id": "I34",
+     "page": 2,
+     "text": "Specifically, those with low CSE are likely to benefit most."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 7,
+     "text": "The findings support that while AI can boost creative performance by expanding ideation, its benefits are not uniformly distributed."
+    },
+    {
+     "id": "D3",
+     "page": 7,
+     "text": "Specifically, individuals with high creative self -efficacy (CSE), typically the most creative, benefit the least."
+    },
+    {
+     "id": "D4",
+     "page": 7,
+     "text": "Their creative confidence can trigger cognitive rigidity when faced with AI, whereas individuals with low CSE feel less threatened, remain more open, and are better abl e to leverage AI as a powerful cognitive extension."
+    }
+   ],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 7,
+   "text": "Discussion Our experiment enriches, and in several ways reorients, the fast -growing literature on human –AI cocreativity, highlighting a paradoxical “confidence cage.”"
+  },
+  {
+   "id": "D2",
+   "page": 7,
+   "text": "The findings support that while AI can boost creative performance by expanding ideation, its benefits are not uniformly distributed."
+  },
+  {
+   "id": "D3",
+   "page": 7,
+   "text": "Specifically, individuals with high creative self -efficacy (CSE), typically the most creative, benefit the least."
+  },
+  {
+   "id": "D4",
+   "page": 7,
+   "text": "Their creative confidence can trigger cognitive rigidity when faced with AI, whereas individuals with low CSE feel less threatened, remain more open, and are better abl e to leverage AI as a powerful cognitive extension."
+  },
+  {
+   "id": "D5",
+   "page": 7,
+   "text": "These findings help clarify the contradictory reports on human -AI creative collaboration (Hwang & Wu, 2025) ."
+  },
+  {
+   "id": "D6",
+   "page": 7,
+   "text": "While some studies herald AI as a democratizing force for creativity (Eapen et al., 2023) , others note it can stifle originality (Sarica & Luo, 2024) ."
+  },
+  {
+   "id": "D7",
+   "page": 7,
+   "text": "Our research helps reconcile these accounts by using threat -rigidity theory (Staw et al., 1981) to explain why and for whom AI’s benefits are realized."
+  },
+  {
+   "id": "D8",
+   "page": 7,
+   "text": "By integrating it with the associative theory of creativity (Mednick, 1962), we propose a specific psychological mechanism, CSE -induced threat, that has been explored in general AI resistance but makes a novel contribution to understanding the creative process itself."
+  },
+  {
+   "id": "D9",
+   "page": 7,
+   "text": "The primary theoretical implication of our study is that it challenges the uniformly positive role of CSE in creativity research."
+  },
+  {
+   "id": "D10",
+   "page": 7,
+   "text": "For decades, CSE has been viewed as a key asset, driving motivation and persistence (Tierney & Farmer, 2002)."
+  },
+  {
+   "id": "D11",
+   "page": 7,
+   "text": "Our findings suggest its function is context -dependent and that i n the presence of a technology perceived as a creative peer or competitor, this psychological strength can become a liability."
+  },
+  {
+   "id": "D12",
+   "page": 7,
+   "text": "High -CSE individuals may feel their autonomy and unique value are undermined, a sentiment echoed in recent qualitative work where creatives express concern over the “diminishing human touch ’ (Tigre Moura & Maw, 2021) ."
+  },
+  {
+   "id": "D13",
+   "page": 7,
+   "text": "This aligns with broader research on automation threats, which finds that while such threats can lead people to value human creativity more, it can also create defensive reactions (Peeters et al., 2021) ."
+  },
+  {
+   "id": "D14",
+   "page": 7,
+   "text": "From a practical standpoint, these findings suggest a one -size-fits-all approach to AI deployment is likely to fail."
+  },
+  {
+   "id": "D15",
+   "page": 7,
+   "text": "Organizations should instead tailor strategies."
+  },
+  {
+   "id": "D16",
+   "page": 7,
+   "text": "For high -CSE individuals, training shoul d mitigate identity threat by framing AI as a non evaluative tool that preserves their sense of autonomy."
+  },
+  {
+   "id": "D17",
+   "page": 7,
+   "text": "For low -CSE employees, the focus should be on building confidence and skills, positioning AI as a supportive scaffold for their creative potential."
+  },
+  {
+   "id": "D18",
+   "page": 7,
+   "text": "This approach aligns with expert advice to treat huma ns and AI as collaborators, not competitors (Seeber et al., 2020) , fostering a productive partnership."
+  },
+  {
+   "id": "D19",
+   "page": 7,
+   "text": "The controlled nature of our experiment offers causal insights but also points to several opportunities for future research."
+  },
+  {
+   "id": "D20",
+   "page": 7,
+   "text": "Our study captured a single interaction; longitudinal work would be valuable to see how CSE and creativity co -evolve with sustained AI use."
+  },
+  {
+   "id": "D21",
+   "page": 7,
+   "text": "For instance, does the identity threat for high - CSE individuals diminish over time, or does their self efficacy erode, a dynamic hinted at in recent work?"
+  },
+  {
+   "id": "D22",
+   "page": 7,
+   "text": "Furthermore, research should test the generalizability of the \"confidence cage\" across diffe rent AI modalities (e.g., text -to-image), creative tasks, and other individual differences like personality or cognitive style (Holzner et al., 2025) ."
+  },
+  {
+   "id": "D23",
+   "page": 7,
+   "text": "Finally, while we conceptualize the identity threat as a plausible explanation for the underlying theoretical model, we could not test this mediated link between creative self efficacy and generative AI interactions."
+  },
+  {
+   "id": "D24",
+   "page": 7,
+   "text": "Future research might benefit from te sting these identity threats, or any others, as part of the threat -rigidity framework with creativity."
+  },
+  {
+   "id": "D25",
+   "page": 7,
+   "text": "Ultimately, realizing the full creative promise of generative AI may involve looking beyond the technology itself."
+  },
+  {
+   "id": "D26",
+   "page": 7,
+   "text": "Our findings suggest that Page 101"
+  },
+  {
+   "id": "D27",
+   "page": 8,
+   "text": "psychological dispositions are an important factor, as the “confidence cage ” illustrates how a creative strength can paradoxically become a barrier to AI augmented ideation."
+  },
+  {
+   "id": "D28",
+   "page": 8,
+   "text": "Unlocking this cage may depend less on developing better AI and more on fostering a deeper understanding of the human creator the AI is designed to assist."
+  },
+  {
+   "id": "D29",
+   "page": 8,
+   "text": "Su ccess in the age of AI may be defined by this human -centered approach to collaboration."
+  }
+ ],
+ "uncovered_units": [],
+ "numeric_claims": [],
+ "chains": [],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "A5-1",
+    "A6-1"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [
+    "E1_est1",
+    "E4_est2",
+    "E5_est1",
+    "E6_est1",
+    "E7_est1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "A5-2",
+    "A6-2"
+   ],
+   "numeric_claims": [],
+   "branch": "several claims, none numeric → no numbers → results lead",
+   "main": [
+    "E2_est1",
+    "E3_est1"
+   ],
+   "chain": null,
+   "note": "the restatements carry no number about this unit"
+  }
+ ]
+}

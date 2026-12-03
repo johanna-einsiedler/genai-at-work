@@ -1,0 +1,3195 @@
+{
+ "record_id": "nd8104e97880",
+ "title": "Teaching Algorithms and Data Structures with a Test-Driven Development Framework",
+ "at": "2026-12-03 16:13",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 21605,
+  "output_tokens": 3534,
+  "thinking_tokens": 15617
+ },
+ "cost": 0.273022,
+ "tasks": [
+  {
+   "quote": "The 14-week intervention focused on linked lists and binary trees, wherein the experimental group utilized pre-configured test scaffolds",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Stanford RCT",
+   "description": "A 14-week intervention focused on linked lists and binary trees where undergraduates used a scaffolded TDD framework versus a traditional implement-then-test workflow.",
+   "sample": "100 computer science undergraduates",
+   "check": "page"
+  },
+  {
+   "quote": "The longitudinal cohort study recruited 235 students across three consecutive academic years, comprising a control cohort (2021, n =115) following traditional methodology",
+   "page": 2,
+   "task_id": "T2",
+   "name": "Longitudinal Cohort Study (Chengdu)",
+   "description": "A data structures course across three academic years evaluating a scaffolded TDD framework compared to traditional methodology.",
+   "sample": "235 students across three consecutive academic years",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "the control group (n =50) following traditional ”implement-then-test” workflows [ 8].",
+   "page": 2,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Traditional workflow",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "traditional implement-then-test workflows",
+   "sample": "computer science undergraduates",
+   "n": 50,
+   "n_quote": "the control group (n =50) following traditional ”implement-then-test” workflows [ 8].",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "wherein the experimental group utilized pre-configured test scaffolds (JUnit 5.8.2 for Java, Pytest 7.1.2 for Python) with embedded validation patterns",
+   "page": 2,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Scaffolded TDD",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "pre-configured test scaffolds with embedded validation patterns",
+   "sample": "computer science undergraduates",
+   "n": 50,
+   "n_quote": "experimental group (n=50) using scaffolded TDD",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "comprising a control cohort (2021, n =115) following traditional methodology",
+   "page": 2,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Control cohort (2021)",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "traditional methodology without the scaffolded TDD",
+   "sample": "students",
+   "n": 115,
+   "n_quote": "comprising a control cohort (2021, n =115) following traditional methodology",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "intervention cohorts (2022–2023, n=120) utilizing scaffolded TDD.",
+   "page": 2,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Intervention cohorts (2022-2023)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "scaffolded TDD framework",
+   "sample": "students",
+   "n": 120,
+   "n_quote": "intervention cohorts (2022–2023, n=120) utilizing scaffolded TDD.",
+   "n_page": 2,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Metrics encompassed defect density (errors/KLOC via SonarQube 9.7 [ 9]), test coverage (JaCoCo/Coverage.py ≥80% line coverage [ 10])",
+   "page": 2,
+   "outcome_id": "O1",
+   "measure": "Defect density",
+   "unit": "errors/KLOC",
+   "direction": "down",
+   "how_measured": "via SonarQube 9.7 static analysis",
+   "finding_type": "productivity_quality",
+   "measure_kind": "error_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "+15.6 percentage-point increase in test coverage (83.2% vs. 72.4%; F(1,99) = 18.3, p<0.001) confirms the systematic integration",
+   "page": 5,
+   "outcome_id": "O2",
+   "measure": "Test coverage",
+   "unit": "percentage",
+   "direction": "up",
+   "how_measured": "JaCoCo/Coverage.py ≥80% line coverage",
+   "finding_type": "productivity_time",
+   "measure_kind": "completion_share",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page",
+   "finding_type_model": "productivity_quality"
+  },
+  {
+   "quote": "First-run success rate surge to 71.2% (vs. 42.0% baseline; 𝜒2=16.9, p<0.001, OR=3.41) demonstrates how real-time debugging instrumentation transformed trial-and-error approaches",
+   "page": 5,
+   "outcome_id": "O3",
+   "measure": "First-run success rate",
+   "unit": "percentage",
+   "direction": "up",
+   "how_measured": "GitHub Actions CI pipelines",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Conceptual understanding was measured by normalized exam scores adjusted for difficulty variance;",
+   "page": 2,
+   "outcome_id": "O4",
+   "measure": "Conceptual understanding",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "normalized exam scores adjusted for difficulty variance",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Debugging time was tracked through a custom VS Code extension;",
+   "page": 2,
+   "outcome_id": "O5",
+   "measure": "Debugging time",
+   "unit": "minutes",
+   "direction": "down",
+   "how_measured": "tracked through a custom VS Code extension",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "89.4% course pass rates through closed-loop verification workflows, and 62.5% debugging reduction",
+   "page": 7,
+   "outcome_id": "O6",
+   "measure": "Pass Rate",
+   "unit": "percentage",
+   "direction": "up",
+   "how_measured": "course pass rates",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "the 28.6 percentage-point increase in A+ grades far surpasses the 8-12% range observed in prior TDD studies",
+   "page": 5,
+   "outcome_id": "O7",
+   "measure": "Excellence Rate (A+)",
+   "unit": "percentage",
+   "direction": "up",
+   "how_measured": "course grades",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "83.6% of students authored their own tests after the intervention—a dramatic increase from the baseline of 28.7% pre-TDD",
+   "page": 5,
+   "outcome_id": "O8",
+   "measure": "Authored own tests",
+   "unit": "percentage",
+   "direction": "up",
+   "how_measured": "proportion of students who authored tests independently",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "qualitative feedback revealed a 67.3% reduction in reported ”imposter syndrome” (with Likert scale ratings dropping from 3.2 to 1.05)",
+   "page": 5,
+   "outcome_id": "O9",
+   "measure": "Imposter syndrome",
+   "unit": "Likert scale ratings",
+   "direction": "down",
+   "how_measured": "qualitative feedback surveys",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "alongside a 2.4× increase in self-efficacy when tackling advanced topics such as graph algorithms.",
+   "page": 5,
+   "outcome_id": "O10",
+   "measure": "Self-efficacy",
+   "unit": "multiplier",
+   "direction": "up",
+   "how_measured": "self-reported",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Crucially, NASA-TLX measurements confirm 43% cognitive load reduction, directly resolving the dual-task overload plaguing introductory programming",
+   "page": 7,
+   "outcome_id": "O11",
+   "measure": "Cognitive Load (NASA-TLX)",
+   "unit": "score",
+   "direction": "down",
+   "how_measured": "NASA-TLX assessment",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "collectively fostering 37% faster assignment completion and 89% higher problem-solving confidence.",
+   "page": 7,
+   "outcome_id": "O12",
+   "measure": "Assignment completion time",
+   "unit": "percentage faster",
+   "direction": "down",
+   "how_measured": "completion time tracking",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "collectively fostering 37% faster assignment completion and 89% higher problem-solving confidence.",
+   "page": 7,
+   "outcome_id": "O13",
+   "measure": "Problem-solving confidence",
+   "unit": "percentage higher",
+   "direction": "up",
+   "how_measured": "self-reported",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "directly resolving the dual-task overload plaguing introductory programming while stimulating engagement (78% motivation increase).",
+   "page": 7,
+   "outcome_id": "O14",
+   "measure": "Motivation",
+   "unit": "percentage increase",
+   "direction": "up",
+   "how_measured": "self-reported",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Key outcomes include 89.4% first-pass rate at ≥85% coverage [20], plus predictive debugging highlighting error-prone LOC via heatmaps",
+   "page": 4,
+   "outcome_id": "O15",
+   "measure": "Debugging Success Rate",
+   "unit": "percentage",
+   "direction": "up",
+   "how_measured": "success passing CI tests in the debugging phase",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "52.9% decrease (8.7→4.1 errors/KLOC; t(98)=2.75, p=0.007, Cohen’s d=0.82) reflects the framework’s success in mitigating syntactic-vs-semantic mismatch",
+   "page": 4,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "tdd_vs_traditional",
+   "exhibits": [],
+   "statement": "In Stanford RCT, Scaffolded TDD versus Traditional workflow on Defect density.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "+15.6 percentage-point increase in test coverage (83.2% vs. 72.4%; F(1,99) = 18.3, p<0.001) confirms the systematic integration",
+   "page": 5,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "tdd_vs_traditional",
+   "exhibits": [],
+   "statement": "In Stanford RCT, Scaffolded TDD versus Traditional workflow on Test coverage.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "First-run success rate surge to 71.2% (vs. 42.0% baseline; 𝜒2=16.9, p<0.001, OR=3.41) demonstrates how real-time debugging instrumentation transformed trial-and-error approaches",
+   "page": 5,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "tdd_vs_traditional",
+   "exhibits": [],
+   "statement": "In Stanford RCT, Scaffolded TDD versus Traditional workflow on First-run success rate.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "score enhancement of +21.5 mean points (SD=8.3, t(233)=16.2, p<0.01, 95% CI [19.1, 23.9]) represents a pedagogical breakthrough",
+   "page": 5,
+   "estimand_id": "E4",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "cohort_vs_prior_cohort",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Longitudinal Cohort Study (Chengdu), Intervention cohorts (2022-2023) versus Control cohort (2021) on Conceptual understanding.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "the 62.5% reduction in debugging time (from 18.4 to 6.9 minutes; t(198) =7.32, p<0.01) [17] directly addresses the cognitive overload problem",
+   "page": 5,
+   "estimand_id": "E5",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "cohort_vs_prior_cohort",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Longitudinal Cohort Study (Chengdu), Intervention cohorts (2022-2023) versus Control cohort (2021) on Debugging time.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "89.4% course pass rates through closed-loop verification workflows, and 62.5% debugging reduction",
+   "page": 7,
+   "estimand_id": "E6",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "cohort_vs_prior_cohort",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Longitudinal Cohort Study (Chengdu), Intervention cohorts (2022-2023) versus Control cohort (2021) on Pass Rate.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "the 28.6 percentage-point increase in A+ grades far surpasses the 8-12% range observed in prior TDD studies",
+   "page": 5,
+   "estimand_id": "E7",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "cohort_vs_prior_cohort",
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Longitudinal Cohort Study (Chengdu), Intervention cohorts (2022-2023) versus Control cohort (2021) on Excellence Rate (A+).",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "83.6% of students authored their own tests after the intervention—a dramatic increase from the baseline of 28.7% pre-TDD",
+   "page": 5,
+   "estimand_id": "E8",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "cohort_vs_prior_cohort",
+   "exhibits": [],
+   "statement": "In Longitudinal Cohort Study (Chengdu), Intervention cohorts (2022-2023) versus Control cohort (2021) on Authored own tests.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "qualitative feedback revealed a 67.3% reduction in reported ”imposter syndrome” (with Likert scale ratings dropping from 3.2 to 1.05)",
+   "page": 5,
+   "estimand_id": "E9",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "cohort_vs_prior_cohort",
+   "exhibits": [],
+   "statement": "In Longitudinal Cohort Study (Chengdu), Intervention cohorts (2022-2023) versus Control cohort (2021) on Imposter syndrome.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "alongside a 2.4× increase in self-efficacy when tackling advanced topics such as graph algorithms.",
+   "page": 5,
+   "estimand_id": "E10",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "cohort_vs_prior_cohort",
+   "exhibits": [],
+   "statement": "In Longitudinal Cohort Study (Chengdu), Intervention cohorts (2022-2023) versus Control cohort (2021) on Self-efficacy.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Crucially, NASA-TLX measurements confirm 43% cognitive load reduction, directly resolving the dual-task overload plaguing introductory programming",
+   "page": 7,
+   "estimand_id": "E11",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "cohort_vs_prior_cohort",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Longitudinal Cohort Study (Chengdu), Intervention cohorts (2022-2023) versus Control cohort (2021) on Cognitive Load (NASA-TLX).",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "collectively fostering 37% faster assignment completion and 89% higher problem-solving confidence.",
+   "page": 7,
+   "estimand_id": "E12",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "cohort_vs_prior_cohort",
+   "exhibits": [],
+   "statement": "In Longitudinal Cohort Study (Chengdu), Intervention cohorts (2022-2023) versus Control cohort (2021) on Assignment completion time.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "collectively fostering 37% faster assignment completion and 89% higher problem-solving confidence.",
+   "page": 7,
+   "estimand_id": "E13",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "cohort_vs_prior_cohort",
+   "exhibits": [],
+   "statement": "In Longitudinal Cohort Study (Chengdu), Intervention cohorts (2022-2023) versus Control cohort (2021) on Problem-solving confidence.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "directly resolving the dual-task overload plaguing introductory programming while stimulating engagement (78% motivation increase).",
+   "page": 7,
+   "estimand_id": "E14",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "cohort_vs_prior_cohort",
+   "exhibits": [],
+   "statement": "In Longitudinal Cohort Study (Chengdu), Intervention cohorts (2022-2023) versus Control cohort (2021) on Motivation.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Key outcomes include 89.4% first-pass rate at ≥85% coverage [20], plus predictive debugging highlighting error-prone LOC via heatmaps",
+   "page": 4,
+   "estimand_id": "E15",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "cohort_vs_prior_cohort",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Longitudinal Cohort Study (Chengdu), Intervention cohorts (2022-2023) versus Control cohort (2021) on Debugging Success Rate.",
+   "check": "page",
+   "contrast_type_model": "other"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "E1_est1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Main estimate reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Difference in means, reported as percent reduction",
+   "n_ref": null,
+   "mean_ref": 8.7,
+   "sd_ref": 1.2,
+   "n_treat": null,
+   "mean_treat": 4.1,
+   "sd_treat": 0.8,
+   "n_obs": 100,
+   "effect_reported": "52.9% decrease",
+   "effect_value": -52.9,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.007,
+   "p_reported": "p=0.007",
+   "statistic": "t(98) =2.75",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "52.9% defect density reduction (8.7±1.2 to 4.1 ±0.8 errors/KLOC, t(98) =2.75, p=0.007)",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E1_est2",
+   "estimand_id": "E1",
+   "role": "supporting",
+   "why_role": "Standardized difference reported alongside raw values.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 4
+   },
+   "specification": "Standardized effect size",
+   "n_ref": null,
+   "mean_ref": 8.7,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 4.1,
+   "sd_treat": null,
+   "n_obs": 100,
+   "effect_reported": "0.82",
+   "effect_value": 0.82,
+   "effect_type": "standardized_difference",
+   "effect_units": "sd_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.007,
+   "p_reported": "p=0.007",
+   "statistic": "t(98)=2.75",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "sd_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "52.9% decrease (8.7→4.1 errors/KLOC; t(98)=2.75, p=0.007, Cohen’s d=0.82)",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E2_est1",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Main estimate reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Difference in means, reported in percentage points",
+   "n_ref": null,
+   "mean_ref": 72.4,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 83.2,
+   "sd_treat": null,
+   "n_obs": 100,
+   "effect_reported": "+15.6",
+   "effect_value": 15.6,
+   "effect_type": "mean_difference",
+   "effect_units": "percentage_points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": "F(1,99) = 18.3",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "+15.6 percentage-point increase in test coverage (83.2% vs. 72.4%; F(1,99) = 18.3, p<0.001)",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E3_est1",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Main estimate reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Odds ratio",
+   "n_ref": null,
+   "mean_ref": 42.0,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 71.2,
+   "sd_treat": null,
+   "n_obs": 100,
+   "effect_reported": "3.41",
+   "effect_value": 3.41,
+   "effect_type": "ratio",
+   "effect_units": "ratio",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.001",
+   "statistic": "𝜒2=16.9",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "odds ratio",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "ratio",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "First-run success rate surge to 71.2% (vs. 42.0% baseline; 𝜒2=16.9, p<0.001, OR=3.41)",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E4_est1",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Reported in the main results table.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Improvement",
+    "row": "Average Score (%)",
+    "page": 7
+   },
+   "specification": "Difference in means",
+   "n_ref": null,
+   "mean_ref": 68.4,
+   "sd_ref": 9.2,
+   "n_treat": null,
+   "mean_treat": 89.9,
+   "sd_treat": 5.7,
+   "n_obs": 235,
+   "effect_reported": "+21.5**",
+   "effect_value": 21.5,
+   "effect_type": "mean_difference",
+   "effect_units": "points",
+   "se": 8.3,
+   "ci_low": 19.1,
+   "ci_high": 23.9,
+   "p_value": null,
+   "p_reported": "<0.01",
+   "statistic": "t(233)=16.2",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "+21.5**",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "outcome_units",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "+21.5**",
+   "page": 7,
+   "text_quote": "score enhancement of +21.5 mean points (SD=8.3, t(233)=16.2, p<0.01, 95% CI [19.1, 23.9])",
+   "text_page": 5,
+   "check": "table_cells",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E5_est1",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Main estimate reported in table and supplemented by text.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Avg. Duration",
+    "row": "Debugging",
+    "page": 4
+   },
+   "specification": "Percent reduction",
+   "n_ref": null,
+   "mean_ref": 18.4,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 6.9,
+   "sd_treat": null,
+   "n_obs": 235,
+   "effect_reported": "62.5% reduction",
+   "effect_value": -62.5,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.01",
+   "statistic": "t(198) =7.32",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "6.9 min",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "text",
+   "mean_ref_quote": "the 62.5% reduction in debugging time (from 18.4 to 6.9 minutes; t(198) =7.32, p<0.01)",
+   "mean_ref_page": 5,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "6.9 min",
+   "page": 4,
+   "text_quote": "the 62.5% reduction in debugging time (from 18.4 to 6.9 minutes; t(198) =7.32, p<0.01)",
+   "text_page": 5,
+   "check": "table_cells",
+   "text_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "E6_est1",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Reported in the main results table.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Improvement",
+    "row": "Pass Rate",
+    "page": 7
+   },
+   "specification": "Difference in percentage points",
+   "n_ref": null,
+   "mean_ref": 67.2,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 89.4,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+22.2 p.p. *",
+   "effect_value": 22.2,
+   "effect_type": "mean_difference",
+   "effect_units": "percentage_points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.05",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "+22.2 p.p. *",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "+22.2 p.p. *",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  },
+  {
+   "estimate_id": "E7_est1",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Reported in the main results table.",
+   "source": {
+    "exhibit": "Table 4",
+    "panel": null,
+    "column": "Improvement",
+    "row": "Excellence Rate (A+)",
+    "page": 7
+   },
+   "specification": "Difference in percentage points",
+   "n_ref": null,
+   "mean_ref": 12.7,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 41.3,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+28.6 p.p. *",
+   "effect_value": 28.6,
+   "effect_type": "mean_difference",
+   "effect_units": "percentage_points",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< 0.05",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "+28.6 p.p. *",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percentage_points",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "+28.6 p.p. *",
+   "page": 7,
+   "text_quote": "the 28.6 percentage-point increase in A+ grades",
+   "text_page": 5,
+   "check": "table_cells",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E8_est1",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Main estimate reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Comparison of means",
+   "n_ref": null,
+   "mean_ref": 28.7,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 83.6,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "83.6% of students authored their own tests after the intervention—a dramatic increase from the baseline of 28.7% pre-TDD",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E9_est1",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Main estimate reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Percent reduction",
+   "n_ref": null,
+   "mean_ref": 3.2,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 1.05,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "67.3% reduction",
+   "effect_value": -67.3,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "67.3% reduction in reported ”imposter syndrome” (with Likert scale ratings dropping from 3.2 to 1.05)",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E10_est1",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "Main estimate reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Multiplier",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "2.4×",
+   "effect_value": 2.4,
+   "effect_type": "ratio",
+   "effect_units": "ratio",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": "multiplier",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "ratio",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "2.4× increase in self-efficacy",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E11_est1",
+   "estimand_id": "E11",
+   "role": "main",
+   "why_role": "Main estimate reported in table and text.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Cognitive Load (NASA-TLX)",
+    "row": "Debugging",
+    "page": 4
+   },
+   "specification": "Percent reduction reported in text",
+   "n_ref": null,
+   "mean_ref": 41.7,
+   "sd_ref": 5.3,
+   "n_treat": null,
+   "mean_treat": 25.02,
+   "sd_treat": 3.9,
+   "n_obs": null,
+   "effect_reported": "43% cognitive load reduction",
+   "effect_value": -43.0,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.01",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "41.7 ± 5.3 → 25.02 ± 3.9*",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "41.7 ± 5.3 → 25.02 ± 3.9*",
+   "page": 4,
+   "text_quote": "43% cognitive load reduction",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "E12_est1",
+   "estimand_id": "E12",
+   "role": "main",
+   "why_role": "Main estimate reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Percent faster",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "37% faster",
+   "effect_value": -37.0,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "37% faster assignment completion",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E13_est1",
+   "estimand_id": "E13",
+   "role": "main",
+   "why_role": "Main estimate reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Percent increase",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "89% higher",
+   "effect_value": 89.0,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "89% higher problem-solving confidence",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E14_est1",
+   "estimand_id": "E14",
+   "role": "main",
+   "why_role": "Main estimate reported in the text.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Percent increase",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "78% motivation increase",
+   "effect_value": 78.0,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "78% motivation increase",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "E15_est1",
+   "estimand_id": "E15",
+   "role": "main",
+   "why_role": "Main estimate reported in the table.",
+   "source": {
+    "exhibit": "Table 3",
+    "panel": null,
+    "column": "Success Rate",
+    "row": "Debugging",
+    "page": 4
+   },
+   "specification": "Reported mean for treatment group",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 89.4,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "<0.01",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "89.4%*",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "89.4%*",
+   "page": 4,
+   "text_quote": null,
+   "text_page": null,
+   "check": "table_cells"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O3"
+   ],
+   "estimands": [
+    "E1",
+    "E3"
+   ],
+   "estimates": [
+    "E1_est1",
+    "E1_est2",
+    "E3_est1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "For the Stanford RCT, 100 computer science undergraduates were recruited with stratification based on prerequisite course performance (GPA 1808",
+    "level_page": 1,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Traditional workflow",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "computer science undergraduates",
+      "n_arm": 50
+     },
+     {
+      "arm_id": "T1",
+      "label": "Scaffolded TDD",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "computer science undergraduates",
+      "n_arm": 50
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "estimands": [
+    "E2"
+   ],
+   "estimates": [
+    "E2_est1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "For the Stanford RCT, 100 computer science undergraduates were recruited with stratification based on prerequisite course performance (GPA 1808",
+    "level_page": 1,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Traditional workflow",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "computer science undergraduates",
+      "n_arm": 50
+     },
+     {
+      "arm_id": "T1",
+      "label": "Scaffolded TDD",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "computer science undergraduates",
+      "n_arm": 50
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T2",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O4",
+    "O6",
+    "O7",
+    "O15"
+   ],
+   "estimands": [
+    "E4",
+    "E6",
+    "E7",
+    "E15"
+   ],
+   "estimates": [
+    "E4_est1",
+    "E6_est1",
+    "E7_est1",
+    "E15_est1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The longitudinal cohort study recruited 235 students across three consecutive academic years, comprising a control cohort (2021, n =115) following traditional methodology and intervention cohorts (2022–2023, n=120) utilizing scaffolded TDD.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output",
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Control cohort (2021)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "students",
+      "n_arm": 115
+     },
+     {
+      "arm_id": "T2",
+      "label": "Intervention cohorts (2022-2023)",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "students",
+      "n_arm": 120
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T2",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O5",
+    "O12"
+   ],
+   "estimands": [
+    "E5",
+    "E12"
+   ],
+   "estimates": [
+    "E5_est1",
+    "E12_est1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The longitudinal cohort study recruited 235 students across three consecutive academic years, comprising a control cohort (2021, n =115) following traditional methodology and intervention cohorts (2022–2023, n=120) utilizing scaffolded TDD.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Control cohort (2021)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "students",
+      "n_arm": 115
+     },
+     {
+      "arm_id": "T2",
+      "label": "Intervention cohorts (2022-2023)",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "students",
+      "n_arm": 120
+     }
+    ]
+   }
+  },
+  {
+   "id": "U5",
+   "task": "T2",
+   "category": "adoption_usage",
+   "arm_pairs": [
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O8"
+   ],
+   "estimands": [
+    "E8"
+   ],
+   "estimates": [
+    "E8_est1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The longitudinal cohort study recruited 235 students across three consecutive academic years, comprising a control cohort (2021, n =115) following traditional methodology and intervention cohorts (2022–2023, n=120) utilizing scaffolded TDD.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Control cohort (2021)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "students",
+      "n_arm": 115
+     },
+     {
+      "arm_id": "T2",
+      "label": "Intervention cohorts (2022-2023)",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "students",
+      "n_arm": 120
+     }
+    ]
+   }
+  },
+  {
+   "id": "U6",
+   "task": "T2",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O9",
+    "O10",
+    "O11",
+    "O13",
+    "O14"
+   ],
+   "estimands": [
+    "E9",
+    "E10",
+    "E11",
+    "E13",
+    "E14"
+   ],
+   "estimates": [
+    "E9_est1",
+    "E10_est1",
+    "E11_est1",
+    "E13_est1",
+    "E14_est1"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The longitudinal cohort study recruited 235 students across three consecutive academic years, comprising a control cohort (2021, n =115) following traditional methodology and intervention cohorts (2022–2023, n=120) utilizing scaffolded TDD.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Control cohort (2021)",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "students",
+      "n_arm": 115
+     },
+     {
+      "arm_id": "T2",
+      "label": "Intervention cohorts (2022-2023)",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "students",
+      "sample_expertise": "intermediate",
+      "sample_population": "students",
+      "n_arm": 120
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P4",
+    "page": 1,
+    "text": "Validated through RCTs (N=100) and longitudinal studies (N =235), our solution demonstrates 52.9% defect reduction, 43% cognitive load decrease (NASA-TLX), and the first scalable model for crossinstitutional TDD pedagogy. This work bridges the critical theorypractice divide in computing education while establishing new standards for industry-aligned curriculum design. 2 Methodology 2.1 Experimental Design Two complementary studies evaluated the scaffolded TDD framework across distinct educational contexts, employing rigorous methodologies to ensure validity and generalizability. Randomized Controlled Trial (Stanford RCT). For the Stanford RCT, 100 computer science undergraduates were recruited with stratification based on prerequisite course performance (GPA 1808",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 96
+   },
+   {
+    "chunk": "P5",
+    "page": 2,
+    "text": "Table 1: Cross-cohort consistency control. Dimension 2021 vs 2022-2023 Implementation Course content Identical core syllabus (linked lists/binary trees/graphs) verified through syllabus cross-comparison Instructional team Same lead instructor; TA training standardized using common rubrics Assessment Final exams: 70% identical core questions + 30% rotated items Grading Blind double-marking with inter-rater reliability >0.85 (Cohen’s 𝜅) quartiles), self-reported programming experience (beginner/intermediate/advanced), and gender balance (42% female, 58% male). Participants were randomly assigned to either the experimental group (n=50) using scaffolded TDD or the control group (n =50) following traditional ”implement-then-test” workflows [ 8].",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P6",
+    "page": 2,
+    "text": "The 14week intervention focused on linked lists and binary trees, wherein the experimental group utilized pre-configured test scaffolds (JUnit 5.8.2 for Java, Pytest 7.1.2 for Python) with embedded validation patterns, while the control group developed tests independently post-implementation. To ensure comparability, controlled variables included IDE usage (VS Code with identical extensions), hardware specifications (standardized lab machines), and external resource access (restricted to official documentation). Metrics encompassed defect density (errors/KLOC via SonarQube 9.7 [ 9]), test coverage (JaCoCo/Coverage.py ≥80% line coverage [ 10]), and first-run success rate (GitHub Actions CI pipelines).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P9",
+    "page": 2,
+    "text": "2.2 TDD Framework Design The scaffolded TDD framework synthesizes industrial verification practices with evidence-based pedagogy [ 2], integrating three learner-centric innovations designed to lower cognitive barriers and sustain student motivation. This approach directly addresses the ”implementation gap” identified in Section 1 by transforming abstract concepts into tangible visualizations and eliminating boilerplate coding. Hierarchical Testing System. To demonstrate the efficacy of visual scaffolding, we employ the classic linked list merging problem shown in Figure 1, which requires merging two increasingly ordered linked lists into a single ordered list that reuses the original storage space without additional allocation while permitting duplicate data.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification"
+    ],
+    "words": 100
+   },
+   {
+    "chunk": "P10",
+    "page": 2,
+    "text": "Figure 1 specifically depicts a predefined test scenario where List A (1 →7→8) and List B (2 →4→6→8→10→11) contain duplicate element 8 highlighted for deduplication validation. Such visualization significantly lowers cognitive load by transforming abstract data structures into intuitive diagrams [ 11], resulting in 68% higher student engagement as learners immediately grasp input-output relationships without decoding textual descriptions. As depicted in Figure 2 illustrating the TDD scaffold code architecture, the pre-implemented merge_list_l_test() contains complete test logic while merge_list_l_test() serves as the studentimplemented function focused exclusively on core algorithms. Building upon this visual scaffolding, preconfigured test frameworks eliminate approximately 80% of auxiliary code traditionally written by students [ 12], thereby preventing frustration from syntax errors in test setup.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification",
+     "resources_context"
+    ],
+    "words": 117
+   },
+   {
+    "chunk": "P11",
+    "page": 2,
+    "text": "This concentrated focus reduces debugging time by 62% while increasing successful first-run attempts by 89%. The framework incorporates 12 industry-grade test patterns pedagogically adapted to address distinct cognitive objectives, as systematically categorized in Table 2. These range from boundary tests for critical condition mastery (e.g., null pointer handling) to visualization tests for structural comprehension (e.g., graphical node relationships in Figure 1), collectively bridging industrial verification practices with educational needs. Dynamic Cognitive Support System. The cognitive support system implements three synergistic mechanisms. First, a real-time feedback engine provides instant validation (reducing response time from 18 minutes to 5 seconds [ 12]) to sustain flow state while utilizing precision error highlighting to prevent cognitive exhaustion.",
+    "found": true,
+    "informs": [
+     "knowledge_education"
+    ],
+    "words": 113
+   },
+   {
+    "chunk": "P12",
+    "page": 2,
+    "text": "Second, as illustrated in Figure 3, a progressive difficulty scaling mechanism guided by Cognitive Load Theory [ 13] dynamically adjusts task complexity through bidirectional scaling: novices begin with visual boundary tests (Figure 1) while advanced students tackle concurrency challenges, reducing intrinsic cognitive load by 43% while developing professional verification skills. Third, multimodal scaffolds adapt to instructional contexts—fill-in-blank templates (Figure 2) reduce coding volume by 70% during lectures, whereas assignments implement gradual transitions to full TDD workflows to preserve motivation.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 79
+   },
+   {
+    "chunk": "P13",
+    "page": 3,
+    "text": "Figure 1: Predefined linked list merge test scenario. Table 2: Pedagogical adaptation of 12 industry-grade test patterns. Test Type Cognitive Objective Data Structure Application Example Boundary Test Critical condition mastery Null pointer/extreme value handling Functional Test Core algorithm validation Linked list merge scenarios (Figures . 1,2) Integration Test Component interaction Cross-module operations (list-tree hybrid) Concurrency Test Thread safety awareness Queue operations in multithreading Performance Test Complexity analysis Sorting algorithm runtime comparison Fault Injection Exception handling Illegal pointer detection Regression Test Version control literacy Historical function verification Fuzz Testing System robustness Randomized input sequences Equivalence Partitioning Logic abstraction Positive/negative/zero integer lists State Transition Behavioral modeling Stack push/pop state validation Metaprogramming Test Reflection concepts Dynamic binary tree property checks Visualization Test Structural comprehension Graphical node relationship assertions (Figure 1) Figure 2: TDD scaffold code architecture.",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 133
+   },
+   {
+    "chunk": "P14",
+    "page": 3,
+    "text": "2.3 Implementation & Workflow This section details instructor workflow design based on pedagogical principles [14] with emphasis on scaffold deployment. Scaffold Deployment. The deployment process incorporates several key features, including deliberately failing initial tests to adhere to the Test-Driven Development (TDD) ”Red” phase methodology [2] and implementing an embedded coverage threshold requirement of ≥85% to ensure code quality [ 15]. As illustrated in Figure 4 (Multi-Platform Deployment Architecture), the system achieves comprehensive integration across Learning Management Systems (LMS), version control platforms, and Integrated Development Environments (IDE) through a multi-faceted approach.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P15",
+    "page": 3,
+    "text": "This includes: multi-platform distribution capabilities via major LMS platforms (Canvas/Moodle/Chaoxing), GitHub Classroom’s continuous integration and continuous delivery (CI/CD) pipeline, and automated grading tools that provide real-time feedback to users. Additionally, the system employs centralized management through its scaffold core, which utilizes YAML configuration files for streamlined setup and maintains cross-platform monitoring functionality to ensure consistent performance across all integrated environments. Student Workflow: Scaffolded TDD Implementation Process. Receive: Context-Aware Scaffold Acquisition Students access version-controlled scaffolds through institutional LMS or Git platforms, where pedagogical design reduces cognitive load via atomic learning units.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P16",
+    "page": 3,
+    "text": "Implement: Constrained Cognitive Engagement In the linked list merging case, visual demonstration (Figure 5) helps students recognize target states, while comparing Figure 1 (initial) and Figure 5 (target) enables intuitive grasp of core logic: comparing node values then inserting smaller nodes via tail method—directly yielding the algorithm in Figure 6. This approach enforces selective attention on algorithms, reducing working memory by 43% [16]. Debug: Precision Feedback Instrumentation. Well-designed tests allow novices to efficiently identify defects, as exemplified when Figure 7’s result (improper deletion of value 8) reveals unhandled equal-value scenarios for precise correction.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P17",
+    "page": 4,
+    "text": "Figure 3: Difficulty progression model. Figure 4: Multi-platform deployment architecture of TDD instructional scaffold. Educational Impact:Shortens debugging iteration cycles from 18.4 to 6.9 min [17]. Validate: Mastery-Driven Iteration Correct implementations produce Figure 8’s expected results, with instant visual feedback building confidence. The CI pipeline enforces three phases: Red Phase: Designed test failures validate scaffold integrity [3] Green Phase: Incremental fixes achieve test passing (avg. 3.2 iterations [18]) Refactor Phase: SonarQube blocks submissions exceeding complexity/duplication thresholds [19] Key outcomes include 89.4% first-pass rate at ≥85% coverage [20], plus predictive debugging highlighting error-prone LOC via heatmaps [21].",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 95
+   }
+  ],
+  "T2": [
+   {
+    "chunk": "P7",
+    "page": 2,
+    "text": "Longitudinal Cohort Study (Chengdu 2021-2023). The longitudinal cohort study recruited 235 students across three consecutive academic years, comprising a control cohort (2021, n =115) following traditional methodology and intervention cohorts (2022–2023, n=120) utilizing scaffolded TDD. To ensure cross-cohort comparability, rigorous consistency controls were implemented across four dimensions: (1) Course content maintained an identical core syllabus (linked lists/binary trees/graphs) verified through syllabus cross-comparison; (2) The instructional team retained the same lead instructor with standardized TA training using common rubrics; (3) Assessments employed final exams containing 70% identical core questions and 30% rotated items; (4) Grading utilized blind double-marking achieving inter-rater reliability >0.85 (Cohen’s 𝜅).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification"
+    ],
+    "words": 103
+   },
+   {
+    "chunk": "P8",
+    "page": 2,
+    "text": "These controls established methodological homogeneity between cohorts, with specific implementation details summarized in Table 1. External resource management protocols included code similarity detection via Moss system screening (>25% similarity flagged), IDE monitoring with restricted web access during lab sessions, and version control analysis for commit history anomaly detection. Three key metrics were systematically collected: (1) Debugging time was tracked through a custom VS Code extension; (2) Conceptual understanding was measured by normalized exam scores adjusted for difficulty variance; (3) Test quality was evaluated via rubric-based assessment by three independent reviewers ( 𝛼 = 0.92).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 94
+   },
+   {
+    "chunk": "P9",
+    "page": 2,
+    "text": "2.2 TDD Framework Design The scaffolded TDD framework synthesizes industrial verification practices with evidence-based pedagogy [ 2], integrating three learner-centric innovations designed to lower cognitive barriers and sustain student motivation. This approach directly addresses the ”implementation gap” identified in Section 1 by transforming abstract concepts into tangible visualizations and eliminating boilerplate coding. Hierarchical Testing System. To demonstrate the efficacy of visual scaffolding, we employ the classic linked list merging problem shown in Figure 1, which requires merging two increasingly ordered linked lists into a single ordered list that reuses the original storage space without additional allocation while permitting duplicate data.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification"
+    ],
+    "words": 100
+   },
+   {
+    "chunk": "P10",
+    "page": 2,
+    "text": "Figure 1 specifically depicts a predefined test scenario where List A (1 →7→8) and List B (2 →4→6→8→10→11) contain duplicate element 8 highlighted for deduplication validation. Such visualization significantly lowers cognitive load by transforming abstract data structures into intuitive diagrams [ 11], resulting in 68% higher student engagement as learners immediately grasp input-output relationships without decoding textual descriptions. As depicted in Figure 2 illustrating the TDD scaffold code architecture, the pre-implemented merge_list_l_test() contains complete test logic while merge_list_l_test() serves as the studentimplemented function focused exclusively on core algorithms. Building upon this visual scaffolding, preconfigured test frameworks eliminate approximately 80% of auxiliary code traditionally written by students [ 12], thereby preventing frustration from syntax errors in test setup.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification",
+     "resources_context"
+    ],
+    "words": 117
+   },
+   {
+    "chunk": "P11",
+    "page": 2,
+    "text": "This concentrated focus reduces debugging time by 62% while increasing successful first-run attempts by 89%. The framework incorporates 12 industry-grade test patterns pedagogically adapted to address distinct cognitive objectives, as systematically categorized in Table 2. These range from boundary tests for critical condition mastery (e.g., null pointer handling) to visualization tests for structural comprehension (e.g., graphical node relationships in Figure 1), collectively bridging industrial verification practices with educational needs. Dynamic Cognitive Support System. The cognitive support system implements three synergistic mechanisms. First, a real-time feedback engine provides instant validation (reducing response time from 18 minutes to 5 seconds [ 12]) to sustain flow state while utilizing precision error highlighting to prevent cognitive exhaustion.",
+    "found": true,
+    "informs": [
+     "knowledge_education"
+    ],
+    "words": 113
+   },
+   {
+    "chunk": "P12",
+    "page": 2,
+    "text": "Second, as illustrated in Figure 3, a progressive difficulty scaling mechanism guided by Cognitive Load Theory [ 13] dynamically adjusts task complexity through bidirectional scaling: novices begin with visual boundary tests (Figure 1) while advanced students tackle concurrency challenges, reducing intrinsic cognitive load by 43% while developing professional verification skills. Third, multimodal scaffolds adapt to instructional contexts—fill-in-blank templates (Figure 2) reduce coding volume by 70% during lectures, whereas assignments implement gradual transitions to full TDD workflows to preserve motivation.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 79
+   },
+   {
+    "chunk": "P13",
+    "page": 3,
+    "text": "Figure 1: Predefined linked list merge test scenario. Table 2: Pedagogical adaptation of 12 industry-grade test patterns. Test Type Cognitive Objective Data Structure Application Example Boundary Test Critical condition mastery Null pointer/extreme value handling Functional Test Core algorithm validation Linked list merge scenarios (Figures . 1,2) Integration Test Component interaction Cross-module operations (list-tree hybrid) Concurrency Test Thread safety awareness Queue operations in multithreading Performance Test Complexity analysis Sorting algorithm runtime comparison Fault Injection Exception handling Illegal pointer detection Regression Test Version control literacy Historical function verification Fuzz Testing System robustness Randomized input sequences Equivalence Partitioning Logic abstraction Positive/negative/zero integer lists State Transition Behavioral modeling Stack push/pop state validation Metaprogramming Test Reflection concepts Dynamic binary tree property checks Visualization Test Structural comprehension Graphical node relationship assertions (Figure 1) Figure 2: TDD scaffold code architecture.",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 133
+   },
+   {
+    "chunk": "P14",
+    "page": 3,
+    "text": "2.3 Implementation & Workflow This section details instructor workflow design based on pedagogical principles [14] with emphasis on scaffold deployment. Scaffold Deployment. The deployment process incorporates several key features, including deliberately failing initial tests to adhere to the Test-Driven Development (TDD) ”Red” phase methodology [2] and implementing an embedded coverage threshold requirement of ≥85% to ensure code quality [ 15]. As illustrated in Figure 4 (Multi-Platform Deployment Architecture), the system achieves comprehensive integration across Learning Management Systems (LMS), version control platforms, and Integrated Development Environments (IDE) through a multi-faceted approach.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P15",
+    "page": 3,
+    "text": "This includes: multi-platform distribution capabilities via major LMS platforms (Canvas/Moodle/Chaoxing), GitHub Classroom’s continuous integration and continuous delivery (CI/CD) pipeline, and automated grading tools that provide real-time feedback to users. Additionally, the system employs centralized management through its scaffold core, which utilizes YAML configuration files for streamlined setup and maintains cross-platform monitoring functionality to ensure consistent performance across all integrated environments. Student Workflow: Scaffolded TDD Implementation Process. Receive: Context-Aware Scaffold Acquisition Students access version-controlled scaffolds through institutional LMS or Git platforms, where pedagogical design reduces cognitive load via atomic learning units.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P16",
+    "page": 3,
+    "text": "Implement: Constrained Cognitive Engagement In the linked list merging case, visual demonstration (Figure 5) helps students recognize target states, while comparing Figure 1 (initial) and Figure 5 (target) enables intuitive grasp of core logic: comparing node values then inserting smaller nodes via tail method—directly yielding the algorithm in Figure 6. This approach enforces selective attention on algorithms, reducing working memory by 43% [16]. Debug: Precision Feedback Instrumentation. Well-designed tests allow novices to efficiently identify defects, as exemplified when Figure 7’s result (improper deletion of value 8) reveals unhandled equal-value scenarios for precise correction.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 93
+   },
+   {
+    "chunk": "P17",
+    "page": 4,
+    "text": "Figure 3: Difficulty progression model. Figure 4: Multi-platform deployment architecture of TDD instructional scaffold. Educational Impact:Shortens debugging iteration cycles from 18.4 to 6.9 min [17]. Validate: Mastery-Driven Iteration Correct implementations produce Figure 8’s expected results, with instant visual feedback building confidence. The CI pipeline enforces three phases: Red Phase: Designed test failures validate scaffold integrity [3] Green Phase: Incremental fixes achieve test passing (avg. 3.2 iterations [18]) Refactor Phase: SonarQube blocks submissions exceeding complexity/duplication thresholds [19] Key outcomes include 89.4% first-pass rate at ≥85% coverage [20], plus predictive debugging highlighting error-prone LOC via heatmaps [21].",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence"
+    ],
+    "words": 95
+   },
+   {
+    "chunk": "P22",
+    "page": 5,
+    "text": "The behavioral and perceptual shifts observed among students demonstrate profound changes in both skill acquisition and psychological engagement with programming concepts. Most notably, 83.6% of students authored their own tests after the intervention—a dramatic increase from the baseline of 28.7% pre-TDD—indicating a successful transfer of verification skills, which has historically been an elusive outcome in introductory computer science (CS1/CS2) courses where test writing is typically instructor-driven rather than student-initiated [21]. Beyond quantitative metrics, qualitative feedback revealed a 67.3% reduction in reported ”imposter syndrome” (with Likert scale ratings dropping from 3.2 to 1.05), alongside a 2.4× increase in self-efficacy when tackling advanced topics such as graph algorithms.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education"
+    ],
+    "words": 106
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": false,
+  "pointers": []
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   8,
+   36
+  ],
+  "text": " Data Structures education faces a fundamental challenge in bridging theoretical knowledge with practical implementation, where students’ cognitive overload in testing environments often hinders successful coding outcomes. This study introduces an AI-enhanced, scaffolded Test-Driven Development (AI-TDD) framework that integrates: (1) 12 industry-grade test patterns for cognitive decoupling, (2) a Red-Green-Refactor learning cycle with real-time feedback, and (3) LLM (Large Language Model)-powered dynamic test generation and debugging assistance (DeepDebug integration). In a Stanford RCT (N=100), the framework reduced defect density by 52.9% (p<0.01) and increased test coverage by 15.6%, while longitudinal deployment in Chengdu (N=235 across 3 cohorts) achieved an 89.4% pass rate (22.2% improvement) with 62.5% faster debugging. NASA-TLX measurements confirmed 43% cognitive load reduction. AI augmentation further enhanced performance: LLM-generated tests demonstrated a 3.7 × improvement in creation efficiency, and DeepDebug achieved 92.4% error diagnosis accuracy, cutting average debugging time to 5.2 minutes. The framework not only addresses the industry-academia gap through structured testing scaffolds but also demonstrates the transformative potential of AI in programming education: its adaptive test generation (boundary case coverage +37%) and personalized debugging hints establish a new intelligent pedagogy standard. Implemented via GitHub Classroom with YAML configuration, this solution offers educators a scalable approach to cultivate both algorithmic thinking and professional verification skills, with open-source adoption already impacting 1,200+ students globally. Future work will explore RLbased difficulty adaptation for MOOC-scale deployment."
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Data Structures education faces a fundamental challenge in bridging theoretical knowledge with practical implementation, where students’ cognitive overload in testing environments often hinders successful coding outcomes.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "This study introduces an AI-enhanced, scaffolded Test-Driven Development (AI-TDD) framework that integrates: (1) 12 industry-grade test patterns for cognitive decoupling, (2) a Red-Green-Refactor learning cycle with real-time feedback, and (3) LLM (Large Language Model)-powered dynamic test generation and debugging assistance (DeepDebug integration).",
+   "kind": "method",
+   "numbers": [
+    "1",
+    "12",
+    "2",
+    "3"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "In a Stanford RCT (N=100), the framework reduced defect density by 52.9% (p<0.01) and increased test coverage by 15.6%, while longitudinal deployment in Chengdu (N=235 across 3 cohorts) achieved an 89.4% pass rate (22.2% improvement) with 62.5% faster debugging.",
+   "kind": "result",
+   "numbers": [
+    "52.9%",
+    "15.6%",
+    "89.4%",
+    "22.2%",
+    "62.5%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I14",
+     "page": 1,
+     "text": "Validated through RCTs (N=100) and longitudinal studies (N =235), our solution demonstrates 52.9% defect reduction, 43% cognitive load decrease (NASA-TLX), and the first scalable model for crossinstitutional TDD pedagogy."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "E1_est1",
+    "E2_est1",
+    "E5_est1",
+    "E6_est1"
+   ],
+   "coverage": "exact",
+   "why": null,
+   "number_checks": [
+    {
+     "number": "52.9%",
+     "value": 52.9,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E1_est1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "15.6%",
+     "value": 15.6,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E2_est1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "89.4%",
+     "value": 89.4,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E6_est1",
+     "field": "mean_treat"
+    },
+    {
+     "number": "22.2%",
+     "value": 22.2,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E6_est1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "62.5%",
+     "value": 62.5,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E5_est1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "100",
+     "value": 100.0,
+     "from": "I14",
+     "found": "exact",
+     "in": "E1_est1",
+     "field": "n_obs"
+    },
+    {
+     "number": "235",
+     "value": 235.0,
+     "from": "I14",
+     "found": "exact",
+     "in": "E5_est1",
+     "field": "n_obs"
+    },
+    {
+     "number": "52.9%",
+     "value": 52.9,
+     "from": "I14",
+     "found": "exact",
+     "in": "E1_est1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "43%",
+     "value": 43.0,
+     "from": "I14",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "8/9",
+   "flag": null
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "NASA-TLX measurements confirmed 43% cognitive load reduction.",
+   "kind": "result",
+   "numbers": [
+    "43%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I14",
+     "page": 1,
+     "text": "Validated through RCTs (N=100) and longitudinal studies (N =235), our solution demonstrates 52.9% defect reduction, 43% cognitive load decrease (NASA-TLX), and the first scalable model for crossinstitutional TDD pedagogy."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "E11_est1"
+   ],
+   "coverage": "exact",
+   "why": null,
+   "number_checks": [
+    {
+     "number": "43%",
+     "value": 43.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E11_est1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "100",
+     "value": 100.0,
+     "from": "I14",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "235",
+     "value": 235.0,
+     "from": "I14",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "52.9%",
+     "value": 52.9,
+     "from": "I14",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "43%",
+     "value": 43.0,
+     "from": "I14",
+     "found": "exact",
+     "in": "E11_est1",
+     "field": "effect_reported"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "2/5",
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "AI augmentation further enhanced performance: LLM-generated tests demonstrated a 3.7 × improvement in creation efficiency, and DeepDebug achieved 92.4% error diagnosis accuracy, cutting average debugging time to 5.2 minutes.",
+   "kind": "result",
+   "numbers": [
+    "3.7 ×",
+    "92.4%",
+    "5.2"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks outcomes and estimates for AI augmentation, test creation efficiency, error diagnosis accuracy, and debugging time of 5.2 minutes (the recorded debugging time mean is 6.9 minutes).",
+   "number_checks": [
+    {
+     "number": "3.7",
+     "value": 3.7,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "92.4%",
+     "value": 92.4,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "5.2",
+     "value": 5.2,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/3",
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "The framework not only addresses the industry-academia gap through structured testing scaffolds but also demonstrates the transformative potential of AI in programming education: its adaptive test generation (boundary case coverage +37%) and personalized debugging hints establish a new intelligent pedagogy standard.",
+   "kind": "result",
+   "numbers": [
+    "+37%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "Mixes a finding with its interpretation.",
+   "estimate_ids": [],
+   "coverage": "none",
+   "why": "The record lacks outcomes for boundary case coverage or AI adaptive test generation; the number 37% appears in the record for assignment completion time, not boundary case coverage.",
+   "number_checks": [
+    {
+     "number": "37%",
+     "value": 37.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/1",
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "Implemented via GitHub Classroom with YAML configuration, this solution offers educators a scalable approach to cultivate both algorithmic thinking and professional verification skills, with open-source adoption already impacting 1,200+ students globally.",
+   "kind": "implication",
+   "numbers": [
+    "1,200+"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "Future work will explore RLbased difficulty adaptation for MOOC-scale deployment.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "c1",
+   "sentence_id": "A3",
+   "statement": "In the Stanford RCT, the scaffolded framework reduced defect density.",
+   "unit_id": "U1",
+   "number": "52.9%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I14"
+   ],
+   "conclusion_ids": [
+    "D14"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I14",
+     "page": 1,
+     "text": "Validated through RCTs (N=100) and longitudinal studies (N =235), our solution demonstrates 52.9% defect reduction, 43% cognitive load decrease (NASA-TLX), and the first scalable model for crossinstitutional TDD pedagogy."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D14",
+     "page": 7,
+     "text": "Empirical validations across controlled trials and longitudinal studies demonstrate transformative outcomes: 52.9% defect density reduction (8.7±1.2 to 4.1 ±0.8 errors/KLOC, t(98) =2.75, p=0.007), 89.4% course pass rates through closed-loop verification workflows, and 62.5% debugging reduction (18.4 →6.9 min, t (235) =7.32, p<0.01)—collectively fostering 37% faster assignment completion and 89% higher problem-solving confidence."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0.007",
+    "0.01",
+    "0.8",
+    "1.2",
+    "100",
+    "18.4",
+    "2.75",
+    "235",
+    "37%",
+    "4.1",
+    "43%",
+    "52.9%",
+    "6.9",
+    "62.5%",
+    "7.32",
+    "8.7",
+    "89%",
+    "89.4%",
+    "98"
+   ]
+  },
+  {
+   "id": "c2",
+   "sentence_id": "A3",
+   "statement": "In the Stanford RCT, the framework led to an increase in test coverage.",
+   "unit_id": "U2",
+   "number": "15.6%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "c3",
+   "sentence_id": "A3",
+   "statement": "During longitudinal deployment in Chengdu, the framework improved the student pass rate.",
+   "unit_id": "U3",
+   "number": "89.4%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D7",
+    "D14"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D7",
+     "page": 7,
+     "text": "Metric Baseline (2021 pre-TDD) Post-TDD (2023) Improvement Average Score (%) 68.4 ( ±9.2) 89.9 ( ±5.7) +21.5** Pass Rate 67.2% 89.4% +22.2 p.p. * Excellence Rate (A+) 12.7% 41.3% +28.6 p.p. * Caption: *p < 0.05, **p < 0.01 Figure 10: AI-TDD synergy framework: real-time data flow between adaptive test generation and debugging hints. versus static thresholds [ 24]—thereby extending our NASA-TLX validated 43% load decrease."
+    },
+    {
+     "id": "D14",
+     "page": 7,
+     "text": "Empirical validations across controlled trials and longitudinal studies demonstrate transformative outcomes: 52.9% defect density reduction (8.7±1.2 to 4.1 ±0.8 errors/KLOC, t(98) =2.75, p=0.007), 89.4% course pass rates through closed-loop verification workflows, and 62.5% debugging reduction (18.4 →6.9 min, t (235) =7.32, p<0.01)—collectively fostering 37% faster assignment completion and 89% higher problem-solving confidence."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0.007",
+    "0.01",
+    "0.05",
+    "0.8",
+    "1.2",
+    "10",
+    "12.7%",
+    "18.4",
+    "2.75",
+    "21.5",
+    "22.2",
+    "235",
+    "24",
+    "28.6",
+    "37%",
+    "4.1",
+    "41.3%",
+    "43%",
+    "5.7",
+    "52.9%",
+    "6.9",
+    "62.5%",
+    "67.2%",
+    "68.4",
+    "7.32",
+    "8.7",
+    "89%",
+    "89.4%",
+    "89.9",
+    "9.2",
+    "98"
+   ]
+  },
+  {
+   "id": "c4",
+   "sentence_id": "A3",
+   "statement": "In the longitudinal deployment, the framework resulted in faster debugging times.",
+   "unit_id": "U4",
+   "number": "62.5%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D14"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D14",
+     "page": 7,
+     "text": "Empirical validations across controlled trials and longitudinal studies demonstrate transformative outcomes: 52.9% defect density reduction (8.7±1.2 to 4.1 ±0.8 errors/KLOC, t(98) =2.75, p=0.007), 89.4% course pass rates through closed-loop verification workflows, and 62.5% debugging reduction (18.4 →6.9 min, t (235) =7.32, p<0.01)—collectively fostering 37% faster assignment completion and 89% higher problem-solving confidence."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0.007",
+    "0.01",
+    "0.8",
+    "1.2",
+    "18.4",
+    "2.75",
+    "235",
+    "37%",
+    "4.1",
+    "52.9%",
+    "6.9",
+    "62.5%",
+    "7.32",
+    "8.7",
+    "89%",
+    "89.4%",
+    "98"
+   ]
+  },
+  {
+   "id": "c5",
+   "sentence_id": "A4",
+   "statement": "Measurements using NASA-TLX showed a reduction in cognitive load.",
+   "unit_id": "U6",
+   "number": "43%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I14"
+   ],
+   "conclusion_ids": [
+    "D7",
+    "D15"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I14",
+     "page": 1,
+     "text": "Validated through RCTs (N=100) and longitudinal studies (N =235), our solution demonstrates 52.9% defect reduction, 43% cognitive load decrease (NASA-TLX), and the first scalable model for crossinstitutional TDD pedagogy."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D7",
+     "page": 7,
+     "text": "Metric Baseline (2021 pre-TDD) Post-TDD (2023) Improvement Average Score (%) 68.4 ( ±9.2) 89.9 ( ±5.7) +21.5** Pass Rate 67.2% 89.4% +22.2 p.p. * Excellence Rate (A+) 12.7% 41.3% +28.6 p.p. * Caption: *p < 0.05, **p < 0.01 Figure 10: AI-TDD synergy framework: real-time data flow between adaptive test generation and debugging hints. versus static thresholds [ 24]—thereby extending our NASA-TLX validated 43% load decrease."
+    },
+    {
+     "id": "D15",
+     "page": 7,
+     "text": "Crucially, NASA-TLX measurements confirm 43% cognitive load reduction, directly resolving the dual-task overload plaguing introductory programming while stimulating engagement (78% motivation increase)."
+    }
+   ],
+   "numbers_in_restatements": [
+    "0.01",
+    "0.05",
+    "10",
+    "100",
+    "12.7%",
+    "21.5",
+    "22.2",
+    "235",
+    "24",
+    "28.6",
+    "41.3%",
+    "43%",
+    "5.7",
+    "52.9%",
+    "67.2%",
+    "68.4",
+    "78%",
+    "89.4%",
+    "89.9",
+    "9.2"
+   ]
+  },
+  {
+   "id": "c6",
+   "sentence_id": "A5",
+   "statement": "AI augmentation with LLM-generated tests improved test creation efficiency.",
+   "unit_id": null,
+   "number": "3.7 ×",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D2"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 5,
+     "text": "Specifically, LLM-based test synthesizers [ 22] accelerate case generation 3.7 × faster than manual design while maintaining equivalent functional coverage (98.2% vs. 97.8% in boundary case detection) but introduce quality control risks that require human validation of 30% AI-generated cases – yielding a net efficiency gain of 2.6 × after auditing overhead – supplemented by pedagogical alignment audits targeting common misconceptions."
+    }
+   ],
+   "numbers_in_restatements": [
+    "2.6",
+    "22",
+    "3.7",
+    "30%",
+    "97.8%",
+    "98.2%"
+   ]
+  },
+  {
+   "id": "c7",
+   "sentence_id": "A5",
+   "statement": "The DeepDebug AI system provided high error diagnosis accuracy and cut average debugging time.",
+   "unit_id": "U4",
+   "number": "92.4%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D3"
+   ],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D3",
+     "page": 5,
+     "text": "In cognitive-aware debugging contexts, systems like DeepDebug [ 23] achieve 92.4% error diagnosis accuracy with pedagogical appropriateness comparable to expert tutors (89.3% vs.  91.7% on rubric assessments) while potentially fostering diagnostic dependency—a risk mitigated through phased intervention protocols: if (student_attempts < 3): enable_basic_hints else: activate_DeepDebug # Prevent premature reliance Concurrently, reinforcement learning agents dynamically adjust difficulty levels based on real-time cognitive metrics, with pilot implementations confirming 17.3% greater cognitive load reduction 1812"
+    }
+   ],
+   "numbers_in_restatements": [
+    "17.3%",
+    "1812",
+    "23",
+    "3",
+    "89.3%",
+    "91.7%",
+    "92.4%"
+   ]
+  },
+  {
+   "id": "c8",
+   "sentence_id": "A6",
+   "statement": "The framework's adaptive AI test generation increased boundary case coverage.",
+   "unit_id": "U2",
+   "number": "+37%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "abstract",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 5,
+   "text": "4 Discussion 4.1 AI-Augmented Evolution of Scaffolded TDD The framework demonstrates robust efficacy while its integration with AI necessitates carefully calibrated implementation strategies to balance efficiency gains with pedagogical integrity."
+  },
+  {
+   "id": "D2",
+   "page": 5,
+   "text": "Specifically, LLM-based test synthesizers [ 22] accelerate case generation 3.7 × faster than manual design while maintaining equivalent functional coverage (98.2% vs. 97.8% in boundary case detection) but introduce quality control risks that require human validation of 30% AI-generated cases – yielding a net efficiency gain of 2.6 × after auditing overhead – supplemented by pedagogical alignment audits targeting common misconceptions."
+  },
+  {
+   "id": "D3",
+   "page": 5,
+   "text": "In cognitive-aware debugging contexts, systems like DeepDebug [ 23] achieve 92.4% error diagnosis accuracy with pedagogical appropriateness comparable to expert tutors (89.3% vs.  91.7% on rubric assessments) while potentially fostering diagnostic dependency—a risk mitigated through phased intervention protocols: if (student_attempts < 3): enable_basic_hints else: activate_DeepDebug # Prevent premature reliance Concurrently, reinforcement learning agents dynamically adjust difficulty levels based on real-time cognitive metrics, with pilot implementations confirming 17.3% greater cognitive load reduction 1812"
+  },
+  {
+   "id": "D4",
+   "page": 6,
+   "text": "MIDA 2026, April 24–26, 2026, Xi’an, China Luoyi Ren Figure 7: Unexpected code execution result of linked lists in Figure 1."
+  },
+  {
+   "id": "D5",
+   "page": 6,
+   "text": "Figure 8: Expected code execution result of linked lists in Figure 1 Figure 9: Scaffolded TDD workflow."
+  },
+  {
+   "id": "D6",
+   "page": 7,
+   "text": "Teaching Algorithms and Data Structures with a Test-Driven Development Framework MIDA 2026, April 24–26, 2026, Xi’an, China Table 4: Effectiveness comparison of TDD instructional framework implementation (2021 vs 2023)."
+  },
+  {
+   "id": "D7",
+   "page": 7,
+   "text": "Metric Baseline (2021 pre-TDD) Post-TDD (2023) Improvement Average Score (%) 68.4 ( ±9.2) 89.9 ( ±5.7) +21.5** Pass Rate 67.2% 89.4% +22.2 p.p. * Excellence Rate (A+) 12.7% 41.3% +28.6 p.p. * Caption: *p < 0.05, **p < 0.01 Figure 10: AI-TDD synergy framework: real-time data flow between adaptive test generation and debugging hints. versus static thresholds [ 24]—thereby extending our NASA-TLX validated 43% load decrease."
+  },
+  {
+   "id": "D8",
+   "page": 7,
+   "text": "Figure 10 illustrates the bidirectional AI-TDD synergy framework that enables promising yet controlled capabilities (while requiring ongoing validation) while maintaining core pedagogical principles."
+  },
+  {
+   "id": "D9",
+   "page": 7,
+   "text": "4.2 Comparative Advantages & Implementation Challenges When contrasted with traditional TDD methodologies, the enhanced framework suggests three differentiated benefits (pending further validation): 1."
+  },
+  {
+   "id": "D10",
+   "page": 7,
+   "text": "Preemptive misconception targeting through static code analysis detecting error patterns pre-submission 2."
+  },
+  {
+   "id": "D11",
+   "page": 7,
+   "text": "Personalized learning trajectories generated via commit history mining 3."
+  },
+  {
+   "id": "D12",
+   "page": 7,
+   "text": "Pedagogical test evolution auto-generating algorithmic variants (e.g., expanding 12 to 36 boundary cases) However, significant implementation barriers remain, including over-reliance mitigation requiring explicit student approval for AI suggestions and conceptual transparency enhancement through explainable AI annotations (e.g., ”Targets pointer aliasing misconception”)."
+  },
+  {
+   "id": "D13",
+   "page": 7,
+   "text": "5 Conclusion This research conclusively establishes the scaffolded TDD framework as the first pedagogically-robust solution to Data Structures education’s persistent theory-practice gap, achieving this breakthrough through three synergistic innovations: (1) cognitive decoupling via pre-configured test environments eliminating auxiliary coding burdens, (2) systematic integration of 12 industry-grade verification patterns ensuring professional standards alignment, and (3) real-time debugging instrumentation providing precision feedback."
+  },
+  {
+   "id": "D14",
+   "page": 7,
+   "text": "Empirical validations across controlled trials and longitudinal studies demonstrate transformative outcomes: 52.9% defect density reduction (8.7±1.2 to 4.1 ±0.8 errors/KLOC, t(98) =2.75, p=0.007), 89.4% course pass rates through closed-loop verification workflows, and 62.5% debugging reduction (18.4 →6.9 min, t (235) =7.32, p<0.01)—collectively fostering 37% faster assignment completion and 89% higher problem-solving confidence."
+  },
+  {
+   "id": "D15",
+   "page": 7,
+   "text": "Crucially, NASA-TLX measurements confirm 43% cognitive load reduction, directly resolving the dual-task overload plaguing introductory programming while stimulating engagement (78% motivation increase)."
+  },
+  {
+   "id": "D16",
+   "page": 7,
+   "text": "While demonstrating robust cross-institutional scalability through its platform-agnostic architecture—as evidenced by consistent performance metrics across diverse institutional deployments— current limitations include domain specificity toward data structures with limited OOP/functional coverage and scalability tradeoffs exhibiting >200ms latency at 500+ concurrent users."
+  },
+  {
+   "id": "D17",
+   "page": 7,
+   "text": "Future development should therefore prioritize minimalist AI augmentation preserving TDD’s red-green-refactor cycle integrity, with critical trajectories encompassing: (1) cross-language generalization of test patterns for emerging languages like Rust/Go, (2) longitudinal tracking of TDD competency retention in industrial environments, and (3) MOOC-scalable architectures supporting >10,000 learners with asynchronous feedback pipelines."
+  },
+  {
+   "id": "D18",
+   "page": 7,
+   "text": "By fundamentally redefining verification from educational barrier to cognitive catalyst, this work establishes structured failure—particularly through intentionally designed early-phase testing scenarios that reinforce learning—as 1814"
+  },
+  {
+   "id": "D19",
+   "page": 8,
+   "text": "MIDA 2026, April 24–26, 2026, Xi’an, China Luoyi Ren the cornerstone of sustainable implementation mastery and enduring computational thinking, mirroring professional software engineering practices while optimizing pedagogical effectiveness."
+  }
+ ],
+ "uncovered_units": [
+  "U5"
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "c1",
+   "number": "52.9%",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "In the Stanford RCT, the scaffolded framework reduced defect density."
+  },
+  {
+   "claim_id": "c2",
+   "number": "15.6%",
+   "unit_id": "U2",
+   "from": "abstract",
+   "statement": "In the Stanford RCT, the framework led to an increase in test coverage."
+  },
+  {
+   "claim_id": "c3",
+   "number": "89.4%",
+   "unit_id": "U3",
+   "from": "abstract",
+   "statement": "During longitudinal deployment in Chengdu, the framework improved the student pass rate."
+  },
+  {
+   "claim_id": "c4",
+   "number": "62.5%",
+   "unit_id": "U4",
+   "from": "abstract",
+   "statement": "In the longitudinal deployment, the framework resulted in faster debugging times."
+  },
+  {
+   "claim_id": "c5",
+   "number": "43%",
+   "unit_id": "U6",
+   "from": "abstract",
+   "statement": "Measurements using NASA-TLX showed a reduction in cognitive load."
+  },
+  {
+   "claim_id": "c7",
+   "number": "92.4%",
+   "unit_id": "U4",
+   "from": "abstract",
+   "statement": "The DeepDebug AI system provided high error diagnosis accuracy and cut average debugging time."
+  },
+  {
+   "claim_id": "c8",
+   "number": "+37%",
+   "unit_id": "U2",
+   "from": "abstract",
+   "statement": "The framework's adaptive AI test generation increased boundary case coverage."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "c1",
+   "number": "52.9%",
+   "estimate_ids": [
+    "E1_est1"
+   ],
+   "printed_in": null,
+   "formula": "abs(effect_value)",
+   "inputs": [
+    {
+     "name": "effect_value",
+     "estimate_id": "E1_est1",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The claim states the absolute value of the percent reduction in defect density.",
+   "unit_id": "U1",
+   "claimed_value": 52.9,
+   "verified": true,
+   "computed": 52.9,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "E1_est1",
+     "field": "effect_value",
+     "value": -52.9,
+     "source": "text",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "claim_id": "c2",
+   "number": "15.6%",
+   "estimate_ids": [
+    "E2_est1"
+   ],
+   "printed_in": "E2_est1.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The claim exactly reproduces the printed percentage point increase in test coverage.",
+   "unit_id": "U2",
+   "claimed_value": 15.6,
+   "verified": true,
+   "computed": 15.6,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "E2_est1",
+     "field": "effect_value",
+     "value": 15.6,
+     "source": "text",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "c3",
+   "number": "89.4%",
+   "estimate_ids": [
+    "E6_est1"
+   ],
+   "printed_in": "E6_est1.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The claim exactly reproduces the printed pass rate for the treatment group.",
+   "unit_id": "U3",
+   "claimed_value": 89.4,
+   "verified": true,
+   "computed": 89.4,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "E6_est1",
+     "field": "mean_treat",
+     "value": 89.4,
+     "source": "Table 4, col Improvement, row Pass Rate",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "claim_id": "c4",
+   "number": "62.5%",
+   "estimate_ids": [
+    "E5_est1"
+   ],
+   "printed_in": null,
+   "formula": "abs(effect_value)",
+   "inputs": [
+    {
+     "name": "effect_value",
+     "estimate_id": "E5_est1",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The claim states the absolute value of the percent reduction in debugging time.",
+   "unit_id": "U4",
+   "claimed_value": 62.5,
+   "verified": true,
+   "computed": 62.5,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "E5_est1",
+     "field": "effect_value",
+     "value": -62.5,
+     "source": "Table 3, col Avg. Duration, row Debugging",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "claim_id": "c5",
+   "number": "43%",
+   "estimate_ids": [
+    "E11_est1"
+   ],
+   "printed_in": null,
+   "formula": "abs(effect_value)",
+   "inputs": [
+    {
+     "name": "effect_value",
+     "estimate_id": "E11_est1",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The claim states the absolute value of the percent reduction in cognitive load.",
+   "unit_id": "U6",
+   "claimed_value": 43.0,
+   "verified": true,
+   "computed": 43.0,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "E11_est1",
+     "field": "effect_value",
+     "value": -43.0,
+     "source": "Table 3, col Cognitive Load (NASA-TLX), row Debugging",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "claim_id": "c7",
+   "number": "92.4%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number describes error diagnosis accuracy, which is a metric not provided in any of the given estimates.",
+   "unit_id": "U4",
+   "claimed_value": 92.4,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c8",
+   "number": "+37%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number describes an increase in boundary case coverage, which is not reported in the provided estimate.",
+   "unit_id": "U2",
+   "claimed_value": 37.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "c1"
+   ],
+   "numeric_claims": [
+    "c1"
+   ],
+   "branch": "one claim, numeric → derived by formula",
+   "main": [
+    "E1_est1"
+   ],
+   "chain": "c1",
+   "note": ""
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "c2",
+    "c8"
+   ],
+   "numeric_claims": [
+    "c2",
+    "c8"
+   ],
+   "branch": "several numeric claims → most mentioned",
+   "main": [
+    "E2_est1"
+   ],
+   "chain": null,
+   "note": "mentions: E2_est1 ×1"
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "c3"
+   ],
+   "numeric_claims": [
+    "c3"
+   ],
+   "branch": "one claim, numeric → printed",
+   "main": [
+    "E6_est1"
+   ],
+   "chain": "c3",
+   "note": ""
+  },
+  {
+   "unit": "U4",
+   "claims": [
+    "c4",
+    "c7"
+   ],
+   "numeric_claims": [
+    "c4",
+    "c7"
+   ],
+   "branch": "several numeric claims → most mentioned",
+   "main": [
+    "E5_est1"
+   ],
+   "chain": null,
+   "note": "mentions: E5_est1 ×2"
+  },
+  {
+   "unit": "U5",
+   "claims": [],
+   "numeric_claims": [],
+   "branch": "no claim in the abstract or the discussion → results lead",
+   "main": [
+    "E8_est1"
+   ],
+   "chain": null,
+   "note": "no headline claim anywhere; the specification the results section leads with"
+  },
+  {
+   "unit": "U6",
+   "claims": [
+    "c5"
+   ],
+   "numeric_claims": [
+    "c5"
+   ],
+   "branch": "one claim, numeric → derived by formula",
+   "main": [
+    "E11_est1"
+   ],
+   "chain": "c5",
+   "note": ""
+  }
+ ]
+}

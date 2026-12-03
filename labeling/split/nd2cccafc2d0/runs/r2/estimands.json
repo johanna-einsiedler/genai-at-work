@@ -1,0 +1,552 @@
+{
+ "tasks": [
+  {
+   "quote": "For study 1, we generated ensembles of 50 effect size forecasts with GPT-3.5 (model gpt-3.5-turbo-0613) and GPT-4 (model gpt-4-0613) under default parameter settings as stand-alone tools.",
+   "page": 3,
+   "task_id": "T1",
+   "name": "LLMs as stand-alone forecasting tools",
+   "description": "Ensembles of 50 effect size forecasts for 24 effects from an anger expression study were generated using GPT-3.5 and GPT-4 as stand-alone tools.",
+   "sample": "GPT-3.5 and GPT-4",
+   "check": "near_page"
+  },
+  {
+   "quote": "In the ‘ChatGPT setting’, participants provided an initial unaided set of forecasts for the 24 effects. They were then provided access to a GPT-4 powered chatbot and allowed to revise their estimates.",
+   "page": 3,
+   "task_id": "T2",
+   "name": "Human/AI collaborative forecasting",
+   "description": "Participants provided initial unaided forecasts for 24 effects, then revised their forecasts with access to either a GPT-4 powered chatbot or Internet searches.",
+   "sample": "participants from a university subject pool",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Forecasts from a cohort of researchers (see (Tierney W, unpublished data)) are shown for comparison.",
+   "page": 4,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Researcher cohort",
+   "is_reference": true,
+   "control_type": "expert_benchmark",
+   "treatment": "Forecasts from a cohort of researchers",
+   "sample": "researchers",
+   "n": 119,
+   "n_quote": "researcher cohort (n = 119)",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "For study 1, we generated ensembles of 50 effect size forecasts with GPT-3.5 (model gpt-3.5-turbo-0613)",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "GPT-3.5",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "GPT-3.5 (model gpt-3.5-turbo-0613) as stand-alone tools",
+   "sample": "GPT-3.5",
+   "n": 43,
+   "n_quote": "GPT-3.5 (43 valid runs)",
+   "n_page": 4,
+   "check": "near_page",
+   "n_check": "page"
+  },
+  {
+   "quote": "and GPT-4 (model gpt-4-0613) under default parameter settings as stand-alone tools.",
+   "page": 3,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "GPT-4",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "GPT-4 (model gpt-4-0613) under default parameter settings as stand-alone tools",
+   "sample": "GPT-4",
+   "n": 50,
+   "n_quote": "GPT-4 (50 runs)",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In the ‘ChatGPT setting’, participants provided an initial unaided set of forecasts for the 24 effects.",
+   "page": 3,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "ChatGPT setting (initial)",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "initial unaided set of forecasts",
+   "sample": "participants from a university subject pool",
+   "n": 116,
+   "n_quote": "Of the remaining 223 participants, 116 were in the ChatGPT setting",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "They were then provided access to a GPT-4 powered chatbot and allowed to revise their estimates.",
+   "page": 3,
+   "arm_id": "T3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "ChatGPT setting (revised)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "access to a GPT-4 powered chatbot and allowed to revise their estimates",
+   "sample": "participants from a university subject pool",
+   "n": 116,
+   "n_quote": "Of the remaining 223 participants, 116 were in the ChatGPT setting",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In the ‘Internet setting’, participants also provided an initial unaided set of forecasts for the 24 effects.",
+   "page": 3,
+   "arm_id": "C3",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Internet setting (initial)",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "initial unaided set of forecasts",
+   "sample": "participants from a university subject pool",
+   "n": 107,
+   "n_quote": "and 107 in the Internet setting.",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "They were then allowed to revise their estimates with the help of information through Internet searches but were not allowed to use AI chatbots.",
+   "page": 3,
+   "arm_id": "C4",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Internet setting (revised)",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "revise their estimates with the help of information through Internet searches",
+   "sample": "participants from a university subject pool",
+   "n": 107,
+   "n_quote": "and 107 in the Internet setting.",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "The average squared error between forecasted and observed effects is well-suited to quantify accuracy for these continuous variables",
+   "page": 9,
+   "outcome_id": "O1",
+   "measure": "Average squared errors of individual forecasts",
+   "unit": null,
+   "direction": "down",
+   "how_measured": "the average squared error over the 24 forecasts an individual made",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "average squared error",
+   "check": "page"
+  },
+  {
+   "quote": "The Pearson correlation between forecasted and observed effects is used as a second accuracy metric because it is robust with respect to participants’ potential difficulties in judging the overall magnitude of experimental effects.",
+   "page": 9,
+   "outcome_id": "O2",
+   "measure": "Correlations with observed effects of individual forecasts",
+   "unit": "Pearson correlation coefficient",
+   "direction": "up",
+   "how_measured": "Pearson correlation coefficient between the 24 forecasted and observed effect sizes",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "correlation",
+   "check": "page"
+  },
+  {
+   "quote": "Table 1. Average squared errors and correlations with observed outcomes for (a) individual forecasts, and (b) aggregated forecasts.",
+   "page": 4,
+   "outcome_id": "O3",
+   "measure": "Average squared error of aggregated forecasts",
+   "unit": null,
+   "direction": "down",
+   "how_measured": "average squared error of the aggregated response",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "average squared error",
+   "check": "page"
+  },
+  {
+   "quote": "(b) aggregated forecasts average squared error correlation with observed effects: columns:  | estimate | 95% CI | estimate | 95% CI",
+   "page": 4,
+   "outcome_id": "O4",
+   "measure": "Correlation of aggregated forecasts",
+   "unit": "Pearson correlation coefficient",
+   "direction": "up",
+   "how_measured": "correlation between the observed effects and aggregated response",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "correlation",
+   "check": "near_page"
+  },
+  {
+   "quote": "In the ChatGPT setting, revised forecasts are more accurate than initial forecasts, both in terms of smaller average squared errors",
+   "page": 6,
+   "outcome_id": "O5",
+   "measure": "Change of accuracies from initial to revised forecasts (average squared errors)",
+   "unit": null,
+   "direction": "down",
+   "how_measured": "reduction of error",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "change in average squared error",
+   "check": "page"
+  },
+  {
+   "quote": "Figure 3. Change of accuracies from initial to revised forecasts. In the ChatGPT setting, revised forecasts are more accurate than initial forecasts",
+   "page": 6,
+   "outcome_id": "O6",
+   "measure": "Change of accuracies from initial to revised forecasts (correlations)",
+   "unit": null,
+   "direction": "up",
+   "how_measured": "increases in correlation",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "change in correlation",
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "For both metrics, the accuracy was lower compared to the forecasts made by researchers with domain expertise (average squared errors: Wilcoxon rank-sum test, p < 0.001",
+   "page": 3,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In LLMs as stand-alone forecasting tools, GPT-3.5 versus Researcher cohort on Average squared errors of individual forecasts.",
+   "check": "page"
+  },
+  {
+   "quote": "correlation coefficients: two-sample t-test, p < 0.001; see also table 1 and the electronic supplementary material, tables ST4 and ST5).",
+   "page": 3,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In LLMs as stand-alone forecasting tools, GPT-3.5 versus Researcher cohort on Correlations with observed effects of individual forecasts.",
+   "check": "page"
+  },
+  {
+   "quote": "not statistically significantly different from the forecasts from the researcher cohort (Wilcoxon 1.0 0.8 0.6 0.4 0.2 0.0 Density 5 4",
+   "page": 4,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In LLMs as stand-alone forecasting tools, GPT-4 versus Researcher cohort on Average squared errors of individual forecasts.",
+   "model_quote": "not statistically significantly different from the forecasts from the researcher cohort (Wilcoxon rank-sum test, p = 0.822; for details see §4",
+   "check": "snapped"
+  },
+  {
+   "quote": "GPT-4 as a stand-alone tool again displays performance in the forecasting task that is comparable to our cohort of researchers with domain expertise",
+   "page": 5,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In LLMs as stand-alone forecasting tools, GPT-4 versus Researcher cohort on Correlations with observed effects of individual forecasts.",
+   "check": "page"
+  },
+  {
+   "quote": "which is smaller compared to the output from GPT-3.5 (Wilcoxon rank-sum test, p < 0.001; for details see §4 and the electronic supplementary material",
+   "page": 5,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In LLMs as stand-alone forecasting tools, GPT-4 versus GPT-3.5 on Average squared errors of individual forecasts.",
+   "check": "other_page"
+  },
+  {
+   "quote": "They were statistically significantly larger when compared to GPT-3.5 (two-sample t-test, p < 0.001; for details see §4 and the electronic supplementary material, table ST5).",
+   "page": 5,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "T1",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 1"
+   ],
+   "statement": "In LLMs as stand-alone forecasting tools, GPT-4 versus GPT-3.5 on Correlations with observed effects of individual forecasts.",
+   "check": "page"
+  },
+  {
+   "quote": "an aggregated response that used the average predictions from GPT-3.5 across the 43 valid responses had an average squared error of 0.1, compared to 0.02",
+   "page": 3,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In LLMs as stand-alone forecasting tools, GPT-3.5 versus Researcher cohort on Average squared error of aggregated forecasts.",
+   "check": "page"
+  },
+  {
+   "quote": "and the correlation between the observed effects and aggregated response was 0.07, compared to 0.87 observed for the aggregated responses from the researcher cohort",
+   "page": 3,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In LLMs as stand-alone forecasting tools, GPT-3.5 versus Researcher cohort on Correlation of aggregated forecasts.",
+   "check": "page"
+  },
+  {
+   "quote": "aggregated response that used the average predictions from GPT-4 across the 50 repetitions had an average squared error of 0.03",
+   "page": 5,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In LLMs as stand-alone forecasting tools, GPT-4 versus Researcher cohort on Average squared error of aggregated forecasts.",
+   "check": "page"
+  },
+  {
+   "quote": "the correlation between the observed effects and an aggregated response that used the average predictions from GPT-4 prediction was 0.89",
+   "page": 5,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1"
+   ],
+   "statement": "In LLMs as stand-alone forecasting tools, GPT-4 versus Researcher cohort on Correlation of aggregated forecasts.",
+   "check": "page"
+  },
+  {
+   "quote": "In the ChatGPT setting, the participants’ average squared forecasting error decreased after revisions (median 0.27 for the initial vs 0.23 for the revised forecasts).",
+   "page": 5,
+   "estimand_id": "E11",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 3"
+   ],
+   "statement": "In Human/AI collaborative forecasting, ChatGPT setting (revised) versus ChatGPT setting (initial) on Average squared errors of individual forecasts.",
+   "check": "page"
+  },
+  {
+   "quote": "Furthermore, in the ChatGPT setting, the participants’ correlations between forecasted and observed effects increased after revisions (mean 0.43 for initial vs 0.48 for revised forecasts)",
+   "page": 5,
+   "estimand_id": "E12",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 3"
+   ],
+   "statement": "In Human/AI collaborative forecasting, ChatGPT setting (revised) versus ChatGPT setting (initial) on Correlations with observed effects of individual forecasts.",
+   "check": "page"
+  },
+  {
+   "quote": "Comparing across the settings, we find suggestive evidence that revised forecasts from the ChatGPT setting had smaller average squared errors than the revised forecasts from the Internet setting",
+   "page": 5,
+   "estimand_id": "E13",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 3"
+   ],
+   "statement": "In Human/AI collaborative forecasting, ChatGPT setting (revised) versus Internet setting (revised) on Average squared errors of individual forecasts.",
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, we find suggestive evidence that the revised forecasts from the ChatGPT setting had higher correlations with observed effects, compared to the revised forecasts from the Internet setting",
+   "page": 5,
+   "estimand_id": "E14",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 1",
+    "Figure 3"
+   ],
+   "statement": "In Human/AI collaborative forecasting, ChatGPT setting (revised) versus Internet setting (revised) on Correlations with observed effects of individual forecasts.",
+   "check": "page"
+  },
+  {
+   "quote": "differ significantly between the settings (rank sum tests on reduction of error: W = 5432, p = 0.11",
+   "page": 6,
+   "estimand_id": "E15",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Human/AI collaborative forecasting, ChatGPT setting (revised) versus Internet setting (revised) on Change of accuracies from initial to revised forecasts (average squared errors).",
+   "model_quote": "the improvements in accuracy do not differ significantly between the settings (rank sum tests on reduction of error: W = 5432, p = 0.11",
+   "check": "snapped"
+  },
+  {
+   "quote": "t-tests for increases in correlation: t207.37= 0.35, p = 0.72; note that these tests were not pre-registered",
+   "page": 6,
+   "estimand_id": "E16",
+   "task_id": "T2",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Figure 3"
+   ],
+   "statement": "In Human/AI collaborative forecasting, ChatGPT setting (revised) versus Internet setting (revised) on Change of accuracies from initial to revised forecasts (correlations).",
+   "check": "page"
+  }
+ ],
+ "subgroups": [],
+ "horizons": []
+}

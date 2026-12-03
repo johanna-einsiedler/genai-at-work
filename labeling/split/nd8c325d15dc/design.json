@@ -1,0 +1,723 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "Our aim was to investigate how the implementation of an ambient clinical documentation tool for emergency clinicians could affect documentation efficiency, clinical throughput, patient experience, and clinician workload.",
+   "page": 2,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "observational",
+   "quote": "We performed a retrospective, within-clinician observational cohort study of a staggered implementation",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "regression_adjustment",
+   "quote": "We used generalized linear models to estimate associations between AI note use and outcomes, with robust Huber–White standard errors",
+   "page": 7,
+   "proposed": null,
+   "_check": "elsewhere"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "The primary efficiency analyses therefore leveraged within-clinician comparisons, contrasting each clinician’s AI-assisted notes with their own usual documentation",
+   "page": 3,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "other",
+   "quote": "The unit of analysis was the individual clinician-authored note.",
+   "page": 3,
+   "proposed": "clinical note",
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "private_admin_data",
+    "worker_household_survey"
+   ],
+   "quote": "Clinician workload surveys were administered 2 weeks of preimplementation... We extracted encounter-, note-, and clinician-level data from the enterprise analytics warehouse.",
+   "page": 4,
+   "proposed": null,
+   "_check": "fragments"
+  },
+  "period_start_year": {
+   "value": 2024,
+   "quote": "May 2024 to June 2025.",
+   "page": 2,
+   "_check": "page"
+  },
+  "period_start_month": 5,
+  "period_end_year": {
+   "value": 2025,
+   "quote": "May 2024 to June 2025.",
+   "page": 2,
+   "_check": "page"
+  },
+  "period_end_month": 6,
+  "sample_size": {
+   "value": 329,
+   "quote": "The primary cohort comprised all ED clinician-authored notes with valid timestamps from May 2024 through June 2025 (315,242 notes; 329 active clinicians).",
+   "page": 7,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "The study was approved by the institutional review board (IRB) number: INOVA-2025-264.",
+   "page": 2,
+   "_check": "page"
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "The study was approved by the institutional review board (IRB) number: INOVA-2025-264.",
+   "page": 2,
+   "_check": "page"
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "The study was approved by the institutional review board (IRB) number: INOVA-2025-264.",
+   "page": 2,
+   "_check": "page"
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "Participation in the pre- and postimplementation clinician surveys was voluntary and anonymous.",
+   "page": 13,
+   "_check": "page"
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "Our aim was to investigate how the implementation of an ambient clinical documentation tool for emergency clinicians could affect documentation efficiency, clinical throughput, patient experience, and clinician workload.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "Our aim was to investigate how the implementation of an ambient clinical documentation tool for emergency clinicians could affect documentation efficiency, clinical throughput, patient experience, and clinician workload.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "Our aim was to investigate how the implementation of an ambient clinical documentation tool for emergency clinicians could affect documentation efficiency, clinical throughput, patient experience, and clinician workload.",
+   "page": 2,
+   "_check": "page"
+  },
+  "study_notes": "The study analyzes EHR logs of clinical note authoring across an integrated health system.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Clear descriptions of the observational cohort design, population, timeline, and statistical modeling."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "ED clinical documentation and patient experience",
+   "task_label": {
+    "value": "writing_editing",
+    "quote": "ambient scribe documentation system (Abridge AI Inc.) that generates context-aware notes",
+    "page": 3,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "29",
+    "quote": "All ED attending physicians and advanced practice providers, hereafter referred to as clinicians, were eligible",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "generates context-aware notes integrated into Epic",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "co_present",
+    "quote": "ambient AI documentation... captures the clinician–patient conversation",
+    "page": 5,
+    "_check": "fragments"
+   },
+   "knowledge_education": {
+    "value": "Extensive medical knowledge required to synthesize a clinical encounter into a structured history, exam, and medical decision-making plan.",
+    "quote": "complex clinical situations and higher acuity... requires incremental cognitive workload and meticulous, sometimes defensive, documentation",
+    "page": 2,
+    "_check": "fragments"
+   },
+   "goal_path_specification": {
+    "value": "Open-ended generation of a clinical narrative based on a patient encounter, adhering to a templated structure but with many possible correct framings.",
+    "quote": "History of Present Illness (HPI), Physical Examination, and Assessment and Plan, to align with the ambient AI output Table",
+    "page": 3,
+    "model_quote": "History of Present Illness (HPI), Physical Examination, and Assessment and Plan, to align with the ambient AI output format",
+    "_check": "snapped"
+   },
+   "interdependence": {
+    "value": "The documentation is tightly coupled to the live patient interaction and medical decision-making process.",
+    "quote": "captures the clinician–patient conversation, potentially enabling more attentive listening behaviors",
+    "page": 5,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Requires access to the patient, EHR system, and prior medical history context.",
+    "quote": "integrated into Epic (Epic Systems Corporation) electronic health record (EHR) and was accessed via mobile and desktop applications.",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_notes": "Clinicians conducted patient encounters and finalized clinical notes. Outcomes span documentation efficiency (time, length) and patient experience surveys.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "Usual documentation (control)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "1 = ambient AI note; 0 = usual documentation",
+      "page": 3,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "ED attending physicians and advanced practice providers",
+      "quote": "All ED attending physicians and advanced practice providers, hereafter referred to as clinicians",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "All ED attending physicians and advanced practice providers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "All ED attending physicians and advanced practice providers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "across 14 EDs in a single integrated health system",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "turnover and reduced clinical hours related to burnout are estimated to cost the US health care system",
+      "page": 1,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 163,
+      "quote": "Control, N = 163",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "conventional manual entry without ambient AI",
+      "quote": "Clinicians who did not adopt the AI system documented using the same updated clinical note template with conventional manual entry.",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "Clinicians who did not adopt the AI system documented using the same updated clinical note template with conventional manual entry.",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "conventional manual entry without ambient AI",
+      "page": 4,
+      "proposed": null,
+      "_check": "not_found"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "Clinicians who did not adopt the AI system documented using the same updated clinical note template with conventional manual entry.",
+      "page": 4,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "Clinicians who did not adopt the AI system documented using the same updated clinical note template with conventional manual entry.",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "Clinicians who did not adopt the AI system documented using the same updated clinical note template with conventional manual entry.",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described concurrent control notes from clinicians."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "Ambient AI documentation",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "The exposure was defined at the clinical note level as the use versus no use of the AI tool (“usual documentation”).",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "ED attending physicians and advanced practice providers",
+      "quote": "All ED attending physicians and advanced practice providers, hereafter referred to as clinicians",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "All ED attending physicians and advanced practice providers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "All ED attending physicians and advanced practice providers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "across 14 EDs in a single integrated health system",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "turnover and reduced clinical hours related to burnout are estimated to cost the US health care system",
+      "page": 1,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 166,
+      "quote": "Ambient AI, N = 166",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "ambient scribe documentation system generating context-aware notes",
+      "quote": "an ambient scribe documentation system (Abridge AI Inc.) that generates context-aware notes integrated into Epic",
+      "page": 3
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Abridge AI Inc.",
+      "quote": "an ambient scribe documentation system (Abridge AI Inc.)",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "human_review",
+      "quote": "The clinician is no longer the sole primary generator of the clinical narrative, but instead becomes a reviewer, editor, and legal signatory of a machine-assisted draft.",
+      "page": 12,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "Because clinicians selectively applied the ambient AI scribe on a note-by-note basis, most contributed both exposed and unexposed notes",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "becomes a reviewer, editor, and legal signatory of a machine-assisted draft.",
+      "page": 12,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "staggered implementation of an ambient documentation system across 14 EDs",
+      "page": 2,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment clearly described as human-in-the-loop review of AI-generated ambient transcripts."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "Additional minute of ambient audio recording",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "Each additional minute of recorded ambient audio was associated with higher odds of a top-box rating",
+      "page": 8,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "ED encounters with ambient recording",
+      "quote": "Among 17,780 encounters with an ambient recording session, the mean audio duration was 5.9 min",
+      "page": 7,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "encounters with an ambient recording session",
+      "page": 7,
+      "proposed": null,
+      "model_quote": "ED encounters with an ambient recording session",
+      "_check": "snapped"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "All ED attending physicians and advanced practice providers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "across 14 EDs in a single integrated health system",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "turnover and reduced clinical hours related to burnout are estimated to cost the US health care system",
+      "page": 1,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "Among 17,780 encounters with an ambient recording session",
+      "page": 7
+     },
+     "arm_description": {
+      "value": "each additional minute of recorded ambient audio",
+      "quote": "Each additional minute of recorded ambient audio was associated with higher odds of a top-box rating",
+      "page": 8
+     },
+     "arm_notes": "Analyzed as a continuous variable for recording intensity.",
+     "ai_model": {
+      "value": "Abridge AI Inc.",
+      "quote": "an ambient scribe documentation system (Abridge AI Inc.)",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "human_review",
+      "quote": "becomes a reviewer, editor, and legal signatory of a machine-assisted draft.",
+      "page": 12,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "Because clinicians selectively applied the ambient AI scribe on a note-by-note basis",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "becomes a reviewer, editor, and legal signatory of a machine-assisted draft.",
+      "page": 12,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "Each additional minute of recorded ambient audio was associated with higher odds of a top-box rating",
+      "page": 8,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "This arm is a continuous dosage analysis of ambient recording length."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task labeling is clear: medical note writing."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Medical documentation requires specialized medical knowledge and handles complex interrelated information."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "NASA-TLX cognitive burden assessment",
+   "task_label": {
+    "value": null,
+    "quote": "Clinician workload surveys were administered 2 weeks of preimplementation and 8 weeks of postimplementation.",
+    "page": 4,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "not_applicable",
+    "quote": "Pre- and postimplementation clinician surveys included the 3-item short form of the NASA-TLX",
+    "page": 4,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": null,
+    "quote": "Pre- and postimplementation clinician surveys included the 3-item short form of the NASA-TLX",
+    "page": 4,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "Surveys were distributed to all active Table 2 Sensitivity",
+    "page": 4,
+    "model_quote": "Surveys were distributed to all active ED clinicians",
+    "_check": "snapped"
+   },
+   "knowledge_education": {
+    "value": "Basic reading comprehension to self-assess workload on a survey.",
+    "quote": "Pre- and postimplementation clinician surveys included the 3-item short form of the NASA-TLX, assessing mental demand, temporal demand, and effort.",
+    "page": 4,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Subjective self-reporting on standard survey items.",
+    "quote": "Pre- and postimplementation clinician surveys included the 3-item short form of the NASA-TLX",
+    "page": 4,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Independent self-report survey questions.",
+    "quote": "assessing mental demand, temporal demand, and effort.",
+    "page": 4,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Survey access.",
+    "quote": "Surveys were distributed to all active ED clinicians (N = 329)",
+    "page": 5,
+    "_check": "table_cells"
+   },
+   "task_notes": "Survey measurement of workload; the task itself is taking the survey, which generated no work product.",
+   "arms": [
+    {
+     "arm_id": "C2",
+     "arm_label": "Preimplementation survey (control)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_prior",
+      "quote": "25 (7.6%) responded preimplementation",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Active ED clinicians",
+      "quote": "Surveys were distributed to all active Table 2 Sensitivity",
+      "page": 4,
+      "model_quote": "Surveys were distributed to all active ED clinicians",
+      "_check": "snapped"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "Surveys were distributed to all active Table 2 Sensitivity",
+      "page": 4,
+      "proposed": null,
+      "model_quote": "Surveys were distributed to all active ED clinicians",
+      "_check": "snapped"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "Surveys were distributed to all active Table 2 Sensitivity",
+      "page": 4,
+      "model_quote": "Surveys were distributed to all active ED clinicians",
+      "_check": "snapped"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "across 14 EDs in a single integrated health system",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "turnover and reduced clinical hours related to burnout are estimated to cost the US health care system",
+      "page": 1,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 25,
+      "quote": "25 (7.6%) responded preimplementation",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "usual clinical workflow before ambient AI rollout",
+      "quote": "Clinician workload surveys were administered 2 weeks of preimplementation",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "Clinician workload surveys were administered 2 weeks of preimplementation",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "Clinician workload surveys were administered 2 weeks of preimplementation",
+      "page": 4,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "Clinician workload surveys were administered 2 weeks of preimplementation",
+      "page": 4,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "Clinician workload surveys were administered 2 weeks of preimplementation",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "Clinician workload surveys were administered 2 weeks of preimplementation",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described pre-implementation survey responses."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "Postimplementation survey",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "and 15 (4.6%) postimplementation",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Active ED clinicians",
+      "quote": "Surveys were distributed to all active Table 2 Sensitivity",
+      "page": 4,
+      "model_quote": "Surveys were distributed to all active ED clinicians",
+      "_check": "snapped"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "Surveys were distributed to all active Table 2 Sensitivity",
+      "page": 4,
+      "proposed": null,
+      "model_quote": "Surveys were distributed to all active ED clinicians",
+      "_check": "snapped"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "Surveys were distributed to all active Table 2 Sensitivity",
+      "page": 4,
+      "model_quote": "Surveys were distributed to all active ED clinicians",
+      "_check": "snapped"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "across 14 EDs in a single integrated health system",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "United States"
+      ],
+      "quote": "turnover and reduced clinical hours related to burnout are estimated to cost the US health care system",
+      "page": 1,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 15,
+      "quote": "and 15 (4.6%) postimplementation",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "active use of ambient AI documentation tool",
+      "quote": "All 15 postimplementation respondents were active users of the ambient AI documentation tool.",
+      "page": 8
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Abridge AI Inc.",
+      "quote": "an ambient scribe documentation system (Abridge AI Inc.)",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "human_review",
+      "quote": "becomes a reviewer, editor, and legal signatory of a machine-assisted draft.",
+      "page": 12,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "Because clinicians selectively applied the ambient AI scribe on a note-by-note basis",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "becomes a reviewer, editor, and legal signatory of a machine-assisted draft.",
+      "page": 12,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "All 15 postimplementation respondents were active users of the ambient AI documentation tool.",
+      "page": 8,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described post-implementation survey respondents."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task is properly coded as a survey entry type with no task label."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Survey completion structure requires minimal descriptive elements."
+    }
+   }
+  }
+ ]
+}

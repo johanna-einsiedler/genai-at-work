@@ -1,0 +1,345 @@
+{
+ "tasks": [
+  {
+   "quote": "College-educated professionals recruited on Prolific, working in marketing, grant writing, consulting, data analysis, human resources, and management, completed two occupation-specific writing tasks under a monetary incentive.",
+   "page": 4,
+   "task_id": "T1",
+   "name": "occupation-specific writing task",
+   "description": "Participants completed an occupation-specific writing task (the second of two tasks) with or without access to ChatGPT, and a follow-up survey two months later.",
+   "sample": "College-educated professionals",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Participants in the comparison condition were instructed to create an account on Overleaf, a document editor, and were not given ChatGPT access for the second task",
+   "page": 12,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Comparison",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "instructed to create an account on Overleaf, a document editor, and were not given ChatGPT access for the second task",
+   "sample": "College-educated professionals",
+   "n": 187,
+   "n_quote": "Primary sample (linear and convex conditions) 172 187",
+   "n_page": 40,
+   "check": "page",
+   "model_n_quote": "Primary sample (linear and convex conditions) [Comparison] 187",
+   "n_check": "snapped"
+  },
+  {
+   "quote": "After the first task, participants in the access condition were instructed to create a ChatGPT account and told they could use it on the second task.",
+   "page": 12,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "ChatGPT access",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "instructed to create a ChatGPT account and told they could use it on the second task",
+   "sample": "College-educated professionals",
+   "n": 172,
+   "n_quote": "Primary sample (linear and convex conditions) 172",
+   "n_page": 40,
+   "check": "page",
+   "model_n_quote": "Primary sample (linear and convex conditions) [ChatGPT access] 172",
+   "n_check": "snapped"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Graders who were not told the writer’s condition rated each essay on a 1–7 scale for overall quality, writing quality, content quality, and originality.",
+   "page": 13,
+   "outcome_id": "O1",
+   "measure": "second-task writing grade",
+   "unit": "1 to 7 scale",
+   "direction": "up",
+   "how_measured": "rated each essay on a 1–7 scale for writing quality",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "For Hypothesis 2, writing and content grades were modeled jointly with a residual correlation; the estimand is the content interaction minus the writing interaction.",
+   "page": 17,
+   "outcome_id": "O2",
+   "measure": "content minus writing interaction",
+   "unit": "difference in standardized interactions",
+   "direction": "neutral",
+   "how_measured": "writing and content grades were modeled jointly with a residual correlation; the estimand is the content interaction minus the writing interaction",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "For Hypothesis 3, a location-scale model let the mean and the standard deviation of each grade differ by condition, with no other predictors",
+   "page": 17,
+   "outcome_id": "O3",
+   "measure": "originality minus writing log standard-deviation ratio",
+   "unit": "difference in log standard-deviation ratios",
+   "direction": "neutral",
+   "how_measured": "a location-scale model let the mean and the standard deviation of each grade differ by condition",
+   "finding_type": "performance_dispersion",
+   "measure_kind": "dispersion",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Two single items, each rated from 1 to 10, ask how skilled or effective the person felt on the task just completed and how much the person enjoyed it.",
+   "page": 14,
+   "outcome_id": "O4",
+   "measure": "felt effectiveness",
+   "unit": "1 to 10 scale",
+   "direction": "up",
+   "how_measured": "single item rated from 1 to 10 asking how skilled or effective the person felt on the task just completed",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Two single items, each rated from 1 to 10, ask how skilled or effective the person felt on the task just completed and how much the person enjoyed it.",
+   "page": 14,
+   "outcome_id": "O5",
+   "measure": "enjoyment",
+   "unit": "1 to 10 scale",
+   "direction": "up",
+   "how_measured": "single item rated from 1 to 10 asking how much the person enjoyed the task",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "At the two-month follow-up, participants reported whether they had used ChatGPT or a similar chatbot in their job in the past week.",
+   "page": 13,
+   "outcome_id": "O6",
+   "measure": "workplace adoption of ChatGPT",
+   "unit": "percentage points",
+   "direction": "up",
+   "how_measured": "self-reported use of ChatGPT or a similar chatbot in their job in the past week",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "In the access group, second-task writing grades depended less on first-task writing grades than in the comparison group: the condition-by-baseline interaction was −0.159",
+   "page": 21,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "first-task writing grade",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on O1, for first-task writing grade.",
+   "check": "page"
+  },
+  {
+   "quote": "The content interaction minus the writing interaction was −0.01 [−0.14, 0.11], with P(direction) = .423, an interval that includes zero",
+   "page": 21,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference of condition-by-baseline interactions",
+   "exhibits": [
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on O2.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The originality-minus-writing difference in log standard-deviation ratios was −0.01 [−0.14, 0.12], with P(direction) = .576",
+   "page": 21,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference of log standard-deviation ratios",
+   "exhibits": [
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on O3.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The condition effect on felt effectiveness on the second task was 0.12 [−0.06, 0.29], with P(direction) = .905",
+   "page": 21,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on O4.",
+   "check": "page"
+  },
+  {
+   "quote": "the condition-by-grade interaction for felt effectiveness was −0.11 [−0.27, 0.06], with P(direction) = .894",
+   "page": 21,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "first-essay overall grade",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on O4, for first-essay overall grade.",
+   "check": "page"
+  },
+  {
+   "quote": "Access was associated with higher enjoyment of the second task, 0.44 [0.29, 0.60], with P(direction) = 1.000",
+   "page": 21,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on O5.",
+   "check": "page"
+  },
+  {
+   "quote": "the condition-by-grade interaction for enjoyment was 0.04 [−0.11, 0.19], with P(direction) = .299",
+   "page": 21,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "first-essay overall grade",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on O5, for first-essay overall grade.",
+   "check": "page"
+  },
+  {
+   "quote": "Two months later, the risk difference in use at work was 13.4 [3.0, 23.5] percentage points, with P(difference > 0) = .994",
+   "page": 24,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": "two-month follow-up",
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 2"
+   ],
+   "statement": "In T1, T1 versus C on O6, at two-month follow-up.",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "For Hypothesis 1, the second-task writing grade was regressed on condition, the centered first-task writing grade, and their product.",
+   "page": 17,
+   "label": "first-task writing grade",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "the centered first-task writing grade",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  },
+  {
+   "quote": "second-task felt effectiveness and enjoyment were regressed on condition, the first-task rating, the centered first-essay overall grade, and the product of condition and that grade.",
+   "page": 17,
+   "label": "first-essay overall grade",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "the centered first-essay overall grade",
+   "ordered_by": null,
+   "position": null,
+   "check": "page"
+  }
+ ],
+ "horizons": [
+  {
+   "quote": "About two months later, participants were invited to a follow-up survey that asked about use of ChatGPT in their jobs",
+   "page": 15,
+   "label": "two-month follow-up",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "about two months later",
+   "check": "page"
+  }
+ ]
+}

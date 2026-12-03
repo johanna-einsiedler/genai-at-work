@@ -1,0 +1,648 @@
+{
+ "tasks": [
+  {
+   "quote": "In each segment, participants were asked to make an initial diagnostic decision about the presented clinical case by choosing one of the four options.",
+   "page": 14,
+   "task_id": "T1",
+   "name": "Clinical Decision Augmentation Task",
+   "description": "Participants diagnosed two clinical cases, making an initial decision, and a final decision after receiving genAI advice.",
+   "sample": "novice physicians",
+   "check": "page"
+  },
+  {
+   "quote": "To validate participants’ perceived anthropomorphism, we conducted a 2 × 2 between-subject manipulation check study with 40 novice physicians from Prolific.",
+   "page": 18,
+   "task_id": "T2",
+   "name": "Manipulation Check Study",
+   "description": "A separate study evaluating perceived anthropomorphism of the generated AI advice.",
+   "sample": "novice physicians",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Similarly, we fine-tuned a third LLM to generate advice in a non-anthropomorphic and concise manner and yet another to generate non-anthropomorphic, elaborate advice.",
+   "page": 14,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Non-anthropomorphic genAI",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Non-anthropomorphic genAI advice",
+   "sample": "novice physicians",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "For the anthropomorphic conditions, we developed prompt templates to generate verbal and non-verbal anthropomorphic cues in both sections.",
+   "page": 15,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Anthropomorphic genAI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Anthropomorphic genAI advice",
+   "sample": "novice physicians",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "while in the concise advice conditions, 25-word advice was generated with minimal use of these argumentative statements.",
+   "page": 15,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Concise advice",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Concise genAI advice",
+   "sample": "novice physicians",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "In the elaborate advice conditions, we used prompt templates to generate approximately 100-word diagnostic advice, including claims, data, and warrants",
+   "page": 15,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Elaborate advice",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Elaborate genAI advice",
+   "sample": "novice physicians",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Prior to receiving diagnostic advice, physicians’ decision accuracy was approximately 55%.",
+   "page": 21,
+   "arm_id": "C3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Pre-advice decision",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Initial decision without AI advice",
+   "sample": "novice physicians",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "When being augmented with incorrect genAI advice, physicians’ decision accuracy decreased by 37%, while their decision accuracy increased by 50% when being augmented with correct genAI advice.",
+   "page": 21,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Post-advice decision (pooled)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Final decision with AI advice (pooled across all AI conditions)",
+   "sample": "novice physicians",
+   "n": 368,
+   "n_quote": "Thus, our main analyses incorporated a sample size of N = 368 participants",
+   "n_page": 16,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "These outcomes can be broadly categorised as AI reliance or self-reliance, based on whether the physicians follow AI advice or rely on themselves",
+   "page": 7,
+   "arm_id": "C4",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "No comparison (descriptive baseline)",
+   "is_reference": true,
+   "control_type": "none",
+   "treatment": "No comparison (descriptive)",
+   "sample": "novice physicians",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Results on analysing anthropomorphism indicate that participants perceived significantly higher levels of anthropomorphism within the anthropomorphic treatment conditions as compared to the non-anthropomorphic condition",
+   "page": 18,
+   "arm_id": "C5",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "MC Non-anthropomorphic genAI",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Non-anthropomorphic genAI advice",
+   "sample": "novice physicians",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "To summarise, our manipulation check study confirms that our anthropomorphic fine-tuned genAI systems elicit significantly higher perceptions of anthropomorphism in participants than our non-anthropomorphic fine-tuned genAI systems.",
+   "page": 18,
+   "arm_id": "T4",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "MC Anthropomorphic genAI",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Anthropomorphic genAI advice",
+   "sample": "novice physicians",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "measured participants’ self-reported trust in the genAI system using a 3-item Likert scale",
+   "page": 16,
+   "outcome_id": "out_trust",
+   "measure": "Trust in the genAI system",
+   "unit": "7-point Likert scale",
+   "direction": "up",
+   "how_measured": "Self-reported using a 3-item Likert scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Participants were asked to rate their perceived cognitive load when using the genAI system on a 7-point Likert scale",
+   "page": 17,
+   "outcome_id": "out_cogload",
+   "measure": "Perceived cognitive load",
+   "unit": "7-point Likert scale",
+   "direction": "down",
+   "how_measured": "Self-reported on a 7-point Likert scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "To make a correct diagnostic decision, both the participants and the clinical genAI systems must use logical reasoning on the presented textual patient information.",
+   "page": 13,
+   "outcome_id": "out_accuracy",
+   "measure": "Decision accuracy",
+   "unit": "Percentage",
+   "direction": "up",
+   "how_measured": "Comparison of participant's diagnostic decision against the correct diagnosis",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We quantified AI reliance as 1 if a participant’s initial decision disagreed with the genAI’s advice and the participant’s final decision agreed with the genAI’s advice.",
+   "page": 16,
+   "outcome_id": "out_reliance",
+   "measure": "AI reliance",
+   "unit": "Switch fraction",
+   "direction": "neutral",
+   "how_measured": "Binary behavioural metric of whether initial decision was adjusted to match AI advice",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Correct AI Reliance occurs when physicians follow correct AI advice after an initial incorrect decision.",
+   "page": 7,
+   "outcome_id": "out_correct_ai_reliance",
+   "measure": "Correct AI Reliance",
+   "unit": "Percentage",
+   "direction": "up",
+   "how_measured": "Binary measure of following correct AI advice after incorrect initial decision",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "failing to follow correct AI advice despite an initial incorrect decision (Underreliance)",
+   "page": 7,
+   "outcome_id": "out_underreliance",
+   "measure": "Underreliance",
+   "unit": "Percentage",
+   "direction": "down",
+   "how_measured": "Binary measure of failing to follow correct AI advice after incorrect initial decision",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "following incorrect AI advice despite an initial correct decision (Overreliance)",
+   "page": 7,
+   "outcome_id": "out_overreliance",
+   "measure": "Overreliance",
+   "unit": "Percentage",
+   "direction": "down",
+   "how_measured": "Binary measure of following incorrect AI advice after a correct initial decision",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Correct Self-Reliance, on the other hand, refers to cases in which the physicians’ initial decision is correct and they neglect incorrect AI advice.",
+   "page": 7,
+   "outcome_id": "out_correct_self_reliance",
+   "measure": "Correct Self-Reliance",
+   "unit": "Percentage",
+   "direction": "up",
+   "how_measured": "Binary measure of neglecting incorrect AI advice when initial decision was correct",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We measured perceived anthropomorphism through a four-item Likert scale, including measures such as the emotional expressiveness of the genAI advice.",
+   "page": 18,
+   "outcome_id": "out_perc_anthro",
+   "measure": "Perceived Anthropomorphism",
+   "unit": "Likert scale",
+   "direction": "up",
+   "how_measured": "Self-reported through a four-item Likert scale",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "A pairwise t-test reveals significant mean differences in trust between non-anthropomorphic and anthropomorphic genAI",
+   "page": 18,
+   "estimand_id": "est_trust_anthro",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_trust",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 4"
+   ],
+   "statement": "In Clinical Decision Augmentation Task, Anthropomorphic genAI versus Non-anthropomorphic genAI on Trust in the genAI system",
+   "check": "page"
+  },
+  {
+   "quote": "a pairwise comparison between elaborate and concise advice shows significant mean differences in trust",
+   "page": 18,
+   "estimand_id": "est_trust_elaboration",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "out_trust",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Figure 4"
+   ],
+   "statement": "In Clinical Decision Augmentation Task, Elaborate advice versus Concise advice on Trust in the genAI system",
+   "check": "page"
+  },
+  {
+   "quote": "anthropomorphic clinical genAI systems significantly induce less cognitive load compared to non-anthropomorphic ones",
+   "page": 19,
+   "estimand_id": "est_cogload_anthro",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_cogload",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table B1",
+    "Table 4"
+   ],
+   "statement": "In Clinical Decision Augmentation Task, Anthropomorphic genAI versus Non-anthropomorphic genAI on Perceived cognitive load",
+   "check": "page"
+  },
+  {
+   "quote": "To test H4, we incorporate advice elaboration in an ordinal regression model, controlling for gender and age.",
+   "page": 19,
+   "estimand_id": "est_cogload_elaboration",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "out_cogload",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4"
+   ],
+   "statement": "In Clinical Decision Augmentation Task, Elaborate advice versus Concise advice on Perceived cognitive load",
+   "check": "page"
+  },
+  {
+   "quote": "The simple slope of advice elaboration on trust is not significant at low levels of need for cognition",
+   "page": 20,
+   "estimand_id": "est_trust_elaboration_lownfc",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "out_trust",
+   "subgroup": "low need for cognition",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C1"
+   ],
+   "statement": "In Clinical Decision Augmentation Task, Elaborate advice versus Concise advice on Trust in the genAI system, for low need for cognition",
+   "check": "page"
+  },
+  {
+   "quote": "but significant at high levels of need for cognition",
+   "page": 20,
+   "estimand_id": "est_trust_elaboration_highnfc",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "out_trust",
+   "subgroup": "high need for cognition",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C1"
+   ],
+   "statement": "In Clinical Decision Augmentation Task, Elaborate advice versus Concise advice on Trust in the genAI system, for high need for cognition",
+   "check": "page"
+  },
+  {
+   "quote": "The results of Model 1 and Model 2 indicate a significant moderating effect (p < 0.05), aligning with H5.",
+   "page": 20,
+   "estimand_id": "est_trust_elaboration_intnfc",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "out_trust",
+   "subgroup": "high need for cognition vs low need for cognition",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table C1",
+    "Figure 5",
+    "Table 4"
+   ],
+   "statement": "In Clinical Decision Augmentation Task, Elaborate advice versus Concise advice on Trust in the genAI system, for high need for cognition vs low need for cognition",
+   "check": "page"
+  },
+  {
+   "quote": "We find no direct effect of anthropomorphism on AI reliance (99% CI: [-0.457, 0.330])",
+   "page": 20,
+   "estimand_id": "est_reliance_anthro",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "out_reliance",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Clinical Decision Augmentation Task, Anthropomorphic genAI versus Non-anthropomorphic genAI on AI reliance",
+   "check": "page"
+  },
+  {
+   "quote": "and no direct effect of advice elaboration on AI reliance (99% CI: [-0.496, 0.309]).",
+   "page": 20,
+   "estimand_id": "est_reliance_elaboration",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "out_reliance",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Clinical Decision Augmentation Task, Elaborate advice versus Concise advice on AI reliance",
+   "check": "page"
+  },
+  {
+   "quote": "When being augmented with diagnostic genAI advice, their augmented decision accuracy improved to 61%.",
+   "page": 21,
+   "estimand_id": "est_accuracy_prepost",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "out_accuracy",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Clinical Decision Augmentation Task, Post-advice decision (pooled) versus Pre-advice decision on Decision accuracy",
+   "check": "page"
+  },
+  {
+   "quote": "In total, physicians relied on the diagnostic advice of the clinical genAI system for their final decision in 375 cases (50.9%).",
+   "page": 21,
+   "estimand_id": "est_reliance_descriptive",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "out_reliance",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [],
+   "statement": "In Clinical Decision Augmentation Task, Post-advice decision (pooled) versus No comparison (descriptive baseline) on AI reliance",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 provides an overview of the respective reliance outcomes.",
+   "page": 21,
+   "estimand_id": "est_correctselfreliance_desc",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "out_correct_self_reliance",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Clinical Decision Augmentation Task, Post-advice decision (pooled) versus No comparison (descriptive baseline) on Correct Self-Reliance",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 provides an overview of the respective reliance outcomes.",
+   "page": 21,
+   "estimand_id": "est_overreliance_desc",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "out_overreliance",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Clinical Decision Augmentation Task, Post-advice decision (pooled) versus No comparison (descriptive baseline) on Overreliance",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 provides an overview of the respective reliance outcomes.",
+   "page": 21,
+   "estimand_id": "est_correctaireliance_desc",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "out_correct_ai_reliance",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Clinical Decision Augmentation Task, Post-advice decision (pooled) versus No comparison (descriptive baseline) on Correct AI Reliance",
+   "check": "page"
+  },
+  {
+   "quote": "Table 3 provides an overview of the respective reliance outcomes.",
+   "page": 21,
+   "estimand_id": "est_underreliance_desc",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C4",
+   "outcome_id": "out_underreliance",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "other",
+   "contrast_type_proposed": "descriptive",
+   "exhibits": [
+    "Table 3"
+   ],
+   "statement": "In Clinical Decision Augmentation Task, Post-advice decision (pooled) versus No comparison (descriptive baseline) on Underreliance",
+   "check": "page"
+  },
+  {
+   "quote": "A two-way analysis of covariance (ANCOVA), controlling for participants’ age and gender, shows a significant main effect for anthropomorphism on participants’ perceived anthropomorphism",
+   "page": 18,
+   "estimand_id": "est_mc_anthro",
+   "task_id": "T2",
+   "arm_id": "T4",
+   "vs_arm_id": "C5",
+   "outcome_id": "out_perc_anthro",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Manipulation Check Study, MC Anthropomorphic genAI versus MC Non-anthropomorphic genAI on Perceived Anthropomorphism",
+   "check": "page"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "We did a median split on the composite index of need for cognition to divide our sample into a low and high need for cognition group.",
+   "page": 19,
+   "label": "low need for cognition",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "median split on the composite index of need for cognition",
+   "ordered_by": "Need for cognition",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "We did a median split on the composite index of need for cognition to divide our sample into a low and high need for cognition group.",
+   "page": 19,
+   "label": "high need for cognition",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "median split on the composite index of need for cognition",
+   "ordered_by": "Need for cognition",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "We did a median split on the composite index of need for cognition to divide our sample into a low and high need for cognition group.",
+   "page": 19,
+   "label": "high need for cognition vs low need for cognition",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "median split on the composite index of need for cognition",
+   "ordered_by": "Need for cognition",
+   "position": "high",
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

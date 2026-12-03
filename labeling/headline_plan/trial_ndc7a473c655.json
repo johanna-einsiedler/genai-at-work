@@ -1,0 +1,1826 @@
+{
+ "record_id": "ndc7a473c655",
+ "title": "WHEN THE MACHINE THINKS IT KNOWS: GENERATIVE AI, PROFESSIONAL SCEPTICISM, AND AUDIT QUALITY – EVIDENCE FROM THE NIGERIAN AUDIT MARKET",
+ "at": "2026-12-03 16:38",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 17030,
+  "output_tokens": 1554,
+  "thinking_tokens": 13807
+ },
+ "cost": 0.218392,
+ "tasks": [
+  {
+   "quote": "Drawing on a stratified survey of 412 auditors registered with the Institute of Chartered Accountants of Nigeria (ICAN)",
+   "page": 2,
+   "task_id": "T1",
+   "name": "Survey on GenAI adoption and audit quality",
+   "description": "A cross-sectional survey of auditors assessing GenAI adoption intensity, professional scepticism, and audit quality, including moderation and mediation analyses.",
+   "sample": "412 auditors registered with ICAN",
+   "check": "page"
+  },
+  {
+   "quote": "all respondents completed a realistic audit scenario (evaluation of a client’s revenue-recognition position) with a GenAI assistant whose recommendation varied randomly",
+   "page": 5,
+   "task_id": "T2",
+   "name": "Scenario-based experiment",
+   "description": "A realistic audit scenario where auditors evaluated a client's revenue-recognition position with a GenAI assistant providing either a correct or a flawed recommendation, under varying accountability frames.",
+   "sample": "412 auditors registered with ICAN",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "GenAI adoption intensity is a composite index (0–10) of tool inventory, usage frequency, and task coverage across the audit cycle.",
+   "page": 5,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Lower GenAI adoption",
+   "is_reference": true,
+   "control_type": "other",
+   "treatment": "Lower scores on the GenAI adoption intensity index (0–10)",
+   "sample": "412 auditors",
+   "n": 412,
+   "n_quote": "412 usable responses remained",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "adoption is real but uneven: international-network firms deploy global platforms while many mid-tier and small firms remain spreadsheet-based.",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Higher GenAI adoption",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Higher scores on the GenAI adoption intensity index (0–10)",
+   "sample": "412 auditors",
+   "n": 412,
+   "n_quote": "412 usable responses remained",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "exposed to the flawed-recommendation condition failed to detect the hallucinated standards citation or the unverified management assertion when GenAI use was framed as team-level and no personal sign-off was required",
+   "page": 8,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Team-level accountability (Flawed recommendation)",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "GenAI assistant with a plausible but flawed recommendation, framed as team-level use with no personal sign-off required.",
+   "sample": "Auditors assigned to the flawed recommendation and team-level accountability condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "versus 34 per cent in the individual-accountability condition",
+   "page": 8,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Individual accountability (Flawed recommendation)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "GenAI assistant with a plausible but flawed recommendation, in an individual-accountability condition.",
+   "sample": "Auditors assigned to the flawed recommendation and individual accountability condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "a behavioural checklist adapted from Hurtt (2010) and Hurtt et al. (2013) – probing of evidence, requests for corroboration, suspension of judgment",
+   "page": 5,
+   "outcome_id": "O1",
+   "measure": "Professional scepticism",
+   "unit": "1-7 scale",
+   "direction": "up",
+   "how_measured": "Rated by the respondent on a behavioural checklist measuring probing of evidence, requests for corroboration, and suspension of judgment.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "proxied by a composite in the DeFond and Zhang (2014) tradition: restatement avoidance, going-concern assessment accuracy, modified-opinion timeliness",
+   "page": 5,
+   "outcome_id": "O2",
+   "measure": "Audit quality proxy",
+   "unit": "1-10 scale",
+   "direction": "up",
+   "how_measured": "Composite index proxying audit quality based on restatement avoidance, going-concern assessment accuracy, and modified-opinion timeliness.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "rating",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "failed to detect the hallucinated standards citation or the unverified management assertion",
+   "page": 8,
+   "outcome_id": "O3",
+   "measure": "Failure to detect flawed recommendation",
+   "unit": "percentage",
+   "direction": "down",
+   "how_measured": "The share of respondents who failed to detect the hallucinated standards citation or the unverified management assertion in the embedded scenario.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "GenAI adoption is positively and significantly associated with the professional scepticism exercised",
+   "page": 6,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Survey on GenAI adoption and audit quality, Higher GenAI adoption versus Lower GenAI adoption on Professional scepticism, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "Simple slopes show adoption’s effect on scepticism more than tripling from low literacy (−1 SD: b = 0.091)",
+   "page": 7,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "-1 SD GenAI literacy",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Survey on GenAI adoption and audit quality, Higher GenAI adoption versus Lower GenAI adoption on Professional scepticism, for -1 SD GenAI literacy.",
+   "check": "page"
+  },
+  {
+   "quote": "to high literacy (+1 SD: b = 0.290).",
+   "page": 7,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "+1 SD GenAI literacy",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Survey on GenAI adoption and audit quality, Higher GenAI adoption versus Lower GenAI adoption on Professional scepticism, for +1 SD GenAI literacy.",
+   "check": "page"
+  },
+  {
+   "quote": "H1 is supported: the adoption × literacy interaction is positive and significant",
+   "page": 7,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "+1 SD vs -1 SD GenAI literacy",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 1"
+   ],
+   "statement": "In Survey on GenAI adoption and audit quality, Higher GenAI adoption versus Lower GenAI adoption on Professional scepticism, for +1 SD vs -1 SD GenAI literacy.",
+   "check": "page"
+  },
+  {
+   "quote": "H2 is supported (b = 0.057, p = .004): grounded, traceable deployments support critical assessment while opaque outputs suppress it.",
+   "page": 7,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "high vs low explainability",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Survey on GenAI adoption and audit quality, Higher GenAI adoption versus Lower GenAI adoption on Professional scepticism, for high vs low explainability.",
+   "check": "page"
+  },
+  {
+   "quote": "routine-task deployment amplifies scepticism (b = 0.071, p = .003)",
+   "page": 7,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "high vs low low-judgment task usage",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 1"
+   ],
+   "statement": "In Survey on GenAI adoption and audit quality, Higher GenAI adoption versus Lower GenAI adoption on Professional scepticism, for high vs low low-judgment task usage.",
+   "check": "page"
+  },
+  {
+   "quote": "whereas high-judgment delegation erodes it (b = −0.050, p = .003)",
+   "page": 7,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "high vs low high-judgment delegation",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Figure 1"
+   ],
+   "statement": "In Survey on GenAI adoption and audit quality, Higher GenAI adoption versus Lower GenAI adoption on Professional scepticism, for high vs low high-judgment delegation.",
+   "check": "page"
+  },
+  {
+   "quote": "H4 is supported (b = 0.044, p = .033): individual, documented accountability attenuates automation bias.",
+   "page": 7,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "high vs low individual accountability",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Survey on GenAI adoption and audit quality, Higher GenAI adoption versus Lower GenAI adoption on Professional scepticism, for high vs low individual accountability.",
+   "check": "page"
+  },
+  {
+   "quote": "H5 is supported (b = 0.052, p = .012): an ISQM 1-aligned quality management culture amplifies the augmentation pathway.",
+   "page": 7,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "high vs low QM culture",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Survey on GenAI adoption and audit quality, Higher GenAI adoption versus Lower GenAI adoption on Professional scepticism, for high vs low QM culture.",
+   "check": "page"
+  },
+  {
+   "quote": "The direct path from adoption to audit quality shrinks from b = 0.133 (p < .001) to b = 0.045",
+   "page": 7,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "association",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Survey on GenAI adoption and audit quality, Higher GenAI adoption versus Lower GenAI adoption on Audit quality proxy, for full sample.",
+   "check": "page"
+  },
+  {
+   "quote": "71 per cent of respondents exposed to the flawed-recommendation condition failed to detect the hallucinated standards citation or the unverified management assertion when GenAI use was framed as team-level and no personal sign-off was required, versus 34 per cent in the individual-accountability condition",
+   "page": 8,
+   "estimand_id": "E11",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Scenario-based experiment, Individual accountability (Flawed recommendation) versus Team-level accountability (Flawed recommendation) on Failure to detect flawed recommendation, for full sample.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_E1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Reported in text as the main effect of adoption on scepticism.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Mediation analysis a-path (full scepticism model)",
+   "n_ref": null,
+   "mean_ref": 3.92,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 412,
+   "effect_reported": "0.168",
+   "effect_value": 0.168,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< .001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "use_intensity",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Professional scepticism (1 7), column Mean",
+   "mean_ref_quote": "Professional scepticism (1 7) | 3.92 | 0.91",
+   "mean_ref_page": 6,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "In the full scepticism model (R² = .673), GenAI adoption significantly predicts scepticism (a-path: b = 0.168, p < .001).",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_E2",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Only estimate reported for this subgroup.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Simple slopes (−1 SD / +1 SD)",
+    "row": "H1:",
+    "page": 7
+   },
+   "specification": "Moderated regression simple slope at -1 SD GenAI literacy",
+   "n_ref": null,
+   "mean_ref": 3.92,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 412,
+   "effect_reported": "0.091",
+   "effect_value": 0.091,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "HC3 standard errors",
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.091 / 0.290",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "use_intensity",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Professional scepticism (1 7), column Mean",
+   "mean_ref_quote": "Professional scepticism (1 7) | 3.92 | 0.91",
+   "mean_ref_page": 6,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "H1: | × GenAI literacy | 0.069 | < .001 | .376 | 0.091 / 0.290",
+   "page": 7,
+   "text_quote": "Simple slopes show adoption’s effect on scepticism more than tripling from low literacy (−1 SD: b = 0.091) to high literacy (+1 SD: b = 0.290).",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_E3",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Only estimate reported for this subgroup.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "Simple slopes (−1 SD / +1 SD)",
+    "row": "H1:",
+    "page": 7
+   },
+   "specification": "Moderated regression simple slope at +1 SD GenAI literacy",
+   "n_ref": null,
+   "mean_ref": 3.92,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 412,
+   "effect_reported": "0.290",
+   "effect_value": 0.29,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": "HC3 standard errors",
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.091 / 0.290",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "use_intensity",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Professional scepticism (1 7), column Mean",
+   "mean_ref_quote": "Professional scepticism (1 7) | 3.92 | 0.91",
+   "mean_ref_page": 6,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "H1: | × GenAI literacy | 0.069 | < .001 | .376 | 0.091 / 0.290",
+   "page": 7,
+   "text_quote": "Simple slopes show adoption’s effect on scepticism more than tripling from low literacy (−1 SD: b = 0.091) to high literacy (+1 SD: b = 0.290).",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_E4",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Main table for interaction results.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "(b)",
+    "row": "H1:",
+    "page": 7
+   },
+   "specification": "Moderated regression interaction term",
+   "n_ref": null,
+   "mean_ref": 3.92,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 412,
+   "effect_reported": "0.069",
+   "effect_value": 0.069,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< .001",
+   "statistic": null,
+   "cluster_level": "HC3 standard errors",
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.069",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Professional scepticism (1 7), column Mean",
+   "mean_ref_quote": "Professional scepticism (1 7) | 3.92 | 0.91",
+   "mean_ref_page": 6,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "H1: | × GenAI literacy | 0.069 | < .001 | .376 | 0.091 / 0.290",
+   "page": 7,
+   "text_quote": "H1 is supported: the adoption × literacy interaction is positive and significant (b = 0.069, p < .001; model R² = .376).",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_E5",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Main table for interaction results.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "(b)",
+    "row": "H2:",
+    "page": 7
+   },
+   "specification": "Moderated regression interaction term",
+   "n_ref": null,
+   "mean_ref": 3.92,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 412,
+   "effect_reported": "0.057",
+   "effect_value": 0.057,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.004,
+   "p_reported": ".004",
+   "statistic": null,
+   "cluster_level": "HC3 standard errors",
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.057",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Professional scepticism (1 7), column Mean",
+   "mean_ref_quote": "Professional scepticism (1 7) | 3.92 | 0.91",
+   "mean_ref_page": 6,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "H2: | × explainability | 0.057 | .004 | .297 |",
+   "page": 7,
+   "text_quote": "H2 is supported (b = 0.057, p = .004): grounded, traceable deployments support critical assessment while opaque outputs suppress it.",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_E6",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Main table for interaction results.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "(b)",
+    "row": "H3a:",
+    "page": 7
+   },
+   "specification": "Moderated regression interaction term",
+   "n_ref": null,
+   "mean_ref": 3.92,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 412,
+   "effect_reported": "0.071",
+   "effect_value": 0.071,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.003,
+   "p_reported": ".003",
+   "statistic": null,
+   "cluster_level": "HC3 standard errors",
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.071",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Professional scepticism (1 7), column Mean",
+   "mean_ref_quote": "Professional scepticism (1 7) | 3.92 | 0.91",
+   "mean_ref_page": 6,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "H3a: | × low-judgment tasks | 0.071 | .003 | .446 |",
+   "page": 7,
+   "text_quote": "H3 is supported in both directions: routine -task deployment amplifies scepticism (b = 0.071, p = .003) whereas high-judgment delegation erodes it (b = −0.050, p = .003; joint model R² = .446, the largest of any hypothesis).",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_E7",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Main table for interaction results.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "(b)",
+    "row": "H3b:",
+    "page": 7
+   },
+   "specification": "Moderated regression interaction term",
+   "n_ref": null,
+   "mean_ref": 3.92,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 412,
+   "effect_reported": "−0.050",
+   "effect_value": -0.05,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.003,
+   "p_reported": ".003",
+   "statistic": null,
+   "cluster_level": "HC3 standard errors",
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "−0.050",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Professional scepticism (1 7), column Mean",
+   "mean_ref_quote": "Professional scepticism (1 7) | 3.92 | 0.91",
+   "mean_ref_page": 6,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "H3b: | × high-judgment delegation | −0.050 | .003 | .446 |",
+   "page": 7,
+   "text_quote": "H3 is supported in both directions: routine -task deployment amplifies scepticism (b = 0.071, p = .003) whereas high-judgment delegation erodes it (b = −0.050, p = .003; joint model R² = .446, the largest of any hypothesis).",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_E8",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Main table for interaction results.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "(b)",
+    "row": "H4:",
+    "page": 7
+   },
+   "specification": "Moderated regression interaction term",
+   "n_ref": null,
+   "mean_ref": 3.92,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 412,
+   "effect_reported": "0.044",
+   "effect_value": 0.044,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.033,
+   "p_reported": ".033",
+   "statistic": null,
+   "cluster_level": "HC3 standard errors",
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.044",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Professional scepticism (1 7), column Mean",
+   "mean_ref_quote": "Professional scepticism (1 7) | 3.92 | 0.91",
+   "mean_ref_page": 6,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "H4: | × individual accountability | 0.044 | .033 | .298 |",
+   "page": 7,
+   "text_quote": "H4 is supported (b = 0.044, p = .033): individual, documented accountability attenuates automation bias.",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_E9",
+   "estimand_id": "E9",
+   "role": "main",
+   "why_role": "Main table for interaction results.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "(b)",
+    "row": "H5:",
+    "page": 7
+   },
+   "specification": "Moderated regression interaction term",
+   "n_ref": null,
+   "mean_ref": 3.92,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 412,
+   "effect_reported": "0.052",
+   "effect_value": 0.052,
+   "effect_type": "interaction",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.012,
+   "p_reported": ".012",
+   "statistic": null,
+   "cluster_level": "HC3 standard errors",
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": "0.052",
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "interaction",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Professional scepticism (1 7), column Mean",
+   "mean_ref_quote": "Professional scepticism (1 7) | 3.92 | 0.91",
+   "mean_ref_page": 6,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "H5: | × QM culture | 0.052 | .012 | .253 |",
+   "page": 7,
+   "text_quote": "H5 is supported (b = 0.052, p = .012): an ISQM 1-aligned quality management culture amplifies the augmentation pathway.",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_E10_1",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "Reported in text as the total effect on audit quality.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Direct path from adoption to audit quality without mediator",
+   "n_ref": null,
+   "mean_ref": 6.02,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 412,
+   "effect_reported": "0.133",
+   "effect_value": 0.133,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< .001",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "use_intensity",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Audit quality proxy (1 10), column Mean",
+   "mean_ref_quote": "Audit quality proxy (1 10) | 6.02 | 0.86",
+   "mean_ref_page": 6,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The direct path from adoption to audit quality shrinks from b = 0.133 (p < .001) to b = 0.045 (p = .048) once scepticism enters...",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_E10_2",
+   "estimand_id": "E10",
+   "role": "supporting",
+   "why_role": "Direct effect reported after introducing mediator.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 7
+   },
+   "specification": "Direct path in mediation analysis controlling for scepticism",
+   "n_ref": null,
+   "mean_ref": 6.02,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 412,
+   "effect_reported": "0.045",
+   "effect_value": 0.045,
+   "effect_type": "regression_coefficient",
+   "effect_units": "outcome_units",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": 0.048,
+   "p_reported": ".048",
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": "outcome_units",
+   "regressor": "use_intensity",
+   "mean_ref_kind": "pooled",
+   "mean_ref_where": "Table 1, row Audit quality proxy (1 10), column Mean",
+   "mean_ref_quote": "Audit quality proxy (1 10) | 6.02 | 0.86",
+   "mean_ref_page": 6,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The direct path from adoption to audit quality shrinks from b = 0.133 (p < .001) to b = 0.045 (p = .048) once scepticism enters...",
+   "page": 7,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page",
+   "mean_ref_check": "page"
+  },
+  {
+   "estimate_id": "est_E11",
+   "estimand_id": "E11",
+   "role": "main",
+   "why_role": "Only estimate for the experimental outcome.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 8
+   },
+   "specification": "Comparison of failure rates by experimental condition",
+   "n_ref": null,
+   "mean_ref": 71.0,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 34.0,
+   "sd_treat": null,
+   "n_obs": 206,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": "< .001",
+   "statistic": "χ² = 58.4",
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "In the embedded experiment, 71 per cent of respondents exposed to the flawed -recommendation condition failed to detect the hallucinated standards citation or the unverified management assertion when GenAI use was framed as team-level and no personal sign-off was required, versus 34 per cent in the individual-accountability condition (χ² = 58.4, p < .001)",
+   "page": 8,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7",
+    "E8",
+    "E9"
+   ],
+   "estimates": [
+    "est_E1",
+    "est_E2",
+    "est_E3",
+    "est_E4",
+    "est_E5",
+    "est_E6",
+    "est_E7",
+    "est_E8",
+    "est_E9"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Drawing on a stratified survey of 412 auditors registered with the Institute of Chartered Accountants of Nigeria (ICAN) deliberately oversampling mid -tier and small firms to correct the Big Four bias of prior evidence together with a scenario -based experiment embedded in the instrument, the study tests the full conditional model: GenAI literacy, explainability, task jud gment intensity, accountability cues, and quality management culture as moderators of the adoption scepticism link, and professional scepticism as the mediator to audit quality.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "association",
+     "interaction"
+    ],
+    "cluster_levels": [
+     "HC3 standard errors"
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Lower GenAI adoption",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "other",
+      "is_agentic": null,
+      "ai_measure": "adoption",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "external auditors in active practice registered with ICAN",
+      "n_arm": 412
+     },
+     {
+      "arm_id": "T1",
+      "label": "Higher GenAI adoption",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "other",
+      "is_agentic": null,
+      "ai_measure": "adoption",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "external auditors in active practice registered with ICAN",
+      "n_arm": 412
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O2"
+   ],
+   "estimands": [
+    "E10"
+   ],
+   "estimates": [
+    "est_E10_1",
+    "est_E10_2"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Drawing on a stratified survey of 412 auditors registered with the Institute of Chartered Accountants of Nigeria (ICAN) deliberately oversampling mid -tier and small firms to correct the Big Four bias of prior evidence together with a scenario -based experiment embedded in the instrument, the study tests the full conditional model: GenAI literacy, explainability, task jud gment intensity, accountability cues, and quality management culture as moderators of the adoption scepticism link, and professional scepticism as the mediator to audit quality.",
+    "level_page": 2,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "association"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Lower GenAI adoption",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "other",
+      "is_agentic": null,
+      "ai_measure": "adoption",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "external auditors in active practice registered with ICAN",
+      "n_arm": 412
+     },
+     {
+      "arm_id": "T1",
+      "label": "Higher GenAI adoption",
+      "is_reference": false,
+      "ai_model": null,
+      "ai_role": "other",
+      "is_agentic": null,
+      "ai_measure": "adoption",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "external auditors in active practice registered with ICAN",
+      "n_arm": 412
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T2",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O3"
+   ],
+   "estimands": [
+    "E11"
+   ],
+   "estimates": [
+    "est_E11"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Embedded in the instrument, all respondents completed a realistic audit scenario (evaluation of a client’s revenue -recognition position) with a GenAI assistant whose recommendation varied randomly: correct and well-grounded (n = 206) versus plausible but flawed, embedding a hallucinated standards citation and an unverified management assertion (n = 206).",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_variant"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Team-level accountability (Flawed recommendation)",
+      "is_reference": true,
+      "ai_model": "GenAI assistant",
+      "ai_role": "ai_advice",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "external auditors in active practice registered with ICAN",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "Individual accountability (Flawed recommendation)",
+      "is_reference": false,
+      "ai_model": "GenAI assistant",
+      "ai_role": "ai_advice",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "external auditors in active practice registered with ICAN",
+      "n_arm": null
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P5",
+    "page": 2,
+    "text": "This study supplies the evidence. Drawing on a stratified survey of 412 auditors registered with the Institute of Chartered Accountants of Nigeria (ICAN) deliberately oversampling mid -tier and small firms to correct the Big Four bias of prior evidence together with a scenario -based experiment embedded in the instrument, the study tests the full conditional model: GenAI literacy, explainability, task jud gment intensity, accountability cues, and quality management culture as moderators of the adoption scepticism link, and professional scepticism as the mediator to audit quality. Nigeria is an instructive laboratory.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P15",
+    "page": 5,
+    "text": "RESEARCH DESIGN 3.1 Sample and data collection The study targets external auditors in active practice registered with ICAN and, where applicable, with the FRCN. A stratified random sample was drawn through ICAN district societies and firm cooperation agreements, with strata defined by firm tier (international network; large indigenous; midtier/small practice) and deliberate oversampling of the third stratum to correct the Big Four bias of prior evidence. Of 1,180 instruments distributed, 486 were returned; after excluding incomplete responses, non -audit staff, and straight -lining on the behavioural checklist, 412 usable responses remained (effective response rate 34.9 per cent): 93 international network (22.6 per cent), 123 large indigenous (29.9 per cent), and 196 mid-tier/small (47.6 per cent).",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "what_was_done"
+    ],
+    "words": 115
+   },
+   {
+    "chunk": "P16",
+    "page": 5,
+    "text": "Respondents averaged 7.4 years of audit experience (SD 4.8); 41 per cent were female; 55 per cent held manager rank or above. Confidentiality and client anonymity were contractual, since willingness to reveal AI -use failures determine data quality. 3.2 Measures GenAI adoption intensity is a composite index (0 10) of tool inventory, usage frequency, and task coverage across the audit cycle. Professional scepticism is measured two ways: (i) a behavioural checklist adapted from Hurtt (2010) and Hurtt et al. (2013) probing of evidence, requests for corroboration, suspension of judgment, resistance to management assertions reported for the respondent’s most recent engagement and rated by the respondent and, for a subsample, cross -rated by a senior; and (ii) the Hurtt scepticism scale as a trait covariate, allowing trait state separation.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 128
+   },
+   {
+    "chunk": "P17",
+    "page": 5,
+    "text": "Moderators are measured on seven -point scales: GenAI literacy (self -assessed plus scenario -based knowledge items); explainability (ability to trace outputs to firm -approved methodology or source documents); individual accountability (personal sign -off requirements on AI -assisted judgments); quality management culture (ISQM 1 -aligned tone, engagement quality review intensity, norms of challenge); and task allocation (share of GenAI use on routine versus high -judgment tasks). Audit quality is proxied by a composite in the DeFond and Zhang (2014) tradition: restatement avoidance, going-concern assessment accuracy, modified -opinion timeli ness, and inspection outcomes where accessible.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification"
+    ],
+    "words": 93
+   }
+  ],
+  "T2": [
+   {
+    "chunk": "P5",
+    "page": 2,
+    "text": "This study supplies the evidence. Drawing on a stratified survey of 412 auditors registered with the Institute of Chartered Accountants of Nigeria (ICAN) deliberately oversampling mid -tier and small firms to correct the Big Four bias of prior evidence together with a scenario -based experiment embedded in the instrument, the study tests the full conditional model: GenAI literacy, explainability, task jud gment intensity, accountability cues, and quality management culture as moderators of the adoption scepticism link, and professional scepticism as the mediator to audit quality. Nigeria is an instructive laboratory.",
+    "found": true,
+    "informs": [
+     "what_was_done"
+    ],
+    "words": 90
+   },
+   {
+    "chunk": "P15",
+    "page": 5,
+    "text": "RESEARCH DESIGN 3.1 Sample and data collection The study targets external auditors in active practice registered with ICAN and, where applicable, with the FRCN. A stratified random sample was drawn through ICAN district societies and firm cooperation agreements, with strata defined by firm tier (international network; large indigenous; midtier/small practice) and deliberate oversampling of the third stratum to correct the Big Four bias of prior evidence. Of 1,180 instruments distributed, 486 were returned; after excluding incomplete responses, non -audit staff, and straight -lining on the behavioural checklist, 412 usable responses remained (effective response rate 34.9 per cent): 93 international network (22.6 per cent), 123 large indigenous (29.9 per cent), and 196 mid-tier/small (47.6 per cent).",
+    "found": true,
+    "informs": [
+     "knowledge_education",
+     "what_was_done"
+    ],
+    "words": 115
+   },
+   {
+    "chunk": "P18",
+    "page": 5,
+    "text": "3.3 Scenario-based experiment Embedded in the instrument, all respondents completed a realistic audit scenario (evaluation of a client’s revenue -recognition position) with a GenAI assistant whose recommendation varied randomly: correct and well-grounded (n = 206) versus plausible but flawed, embedding a hallucinated standards citation and an unverified management assertion (n = 206). Behavioural scepticism in the scenario extent of probing of the GenAI output, requests for corroborating evidence, and resistance to the flawed recommendation provides a manipulation -validated anchor for the field measures and",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "knowledge_education",
+     "goal_path_specification",
+     "interdependence",
+     "resources_context"
+    ],
+    "words": 84
+   },
+   {
+    "chunk": "P27",
+    "page": 8,
+    "text": "4.4 Scenario-experiment validation In the embedded experiment, 71 per cent of respondents exposed to the flawed -recommendation condition failed to detect the hallucinated standards citation or the unverified management assertion when GenAI use was framed as team-level and no personal sign-off was required, versus 34 per cent in the individual-accountability condition (χ² = 58.4, p < .001) direct behavioural evidence for H4 and for the automation-bias mechanism. Scenario-measured scepticism correlates r = .61 with the field behavioural checklist, validating the field instrument. 4.5 Robustness Results are invariant to (i) PLS -SEM re -estimation; (ii) exclusion of international -network respondents; (iii) controls for experience, rank, and client complexity; (iv) winsorising at the 1st and 99th percentiles; and (v) substituting inspection -outcome-only measures of audit quality.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "resources_context"
+    ],
+    "words": 124
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": true,
+  "pointers": [
+   {
+    "id": "X1",
+    "page": 10,
+    "text": "Auditing: A Journal of Practice & Theory, 32(Supplement 1), 45 97.",
+    "unit_ids": [],
+    "may_hold": "Journal supplement"
+   }
+  ]
+ },
+ "abstract": {
+  "source": "pool",
+  "how": "pdf abstract cut short at line 53 (1625 of 1541 characters)",
+  "page": 1,
+  "lines": [
+   37,
+   53
+  ],
+  "text": "Professional scepticism remains the intellectual core of external auditing, yet generative artificial intelligence (GenAI) has reopened the question of whether the technology strengthens or weakens the scepticism exercised by human auditors. This study converts the author’s earlier conceptual framework into an empirically testable conditional model and tests it using a stratified survey of 412 ICAN-registered auditors across international network, large indigenous, and mid-tier/small Nigerian audit firms, complemented by a scenario-based experiment embedded in the instrument. Consistent with a human-automation interaction perspective, GenAI adoption is positively associated with the professional scepticism exercised (b = 0.17 0.26, p < .01), but the relationship is strongly conditional: the effect is amplified by GenAI literacy (interaction b = 0.069, p < .001), explainability of tool outputs (b = 0.057, p = .004), individual accountability cues (b = 0.044, p = .033), and ISQM 1-aligned quality management culture (b = 0.052, p = .012); deployment on routine low-judgment tasks strengthens scepticism (b = 0.071, p = .003) whereas delegation of high-judgment tasks to GenAI erodes it (b = −0.050, p = .003). Scepticism significantly mediates the adoption audit quality relationship (indirect effect = 0.079, bootstrap 95% CI [0.053, 0.108]), with a small significant direct path remaining, indicating partial mediation. The findings reject the simple adoption quality link and support the conditional, mechanism-focused model:"
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Professional scepticism remains the intellectual core of external auditing, yet generative artificial intelligence (GenAI) has reopened the question of whether the technology strengthens or weakens the scepticism exercised by human auditors.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "This study converts the author’s earlier conceptual framework into an empirically testable conditional model and tests it using a stratified survey of 412 ICAN-registered auditors across international network, large indigenous, and mid-tier/small Nigerian audit firms, complemented by a scenario-based experiment embedded in the instrument.",
+   "kind": "method",
+   "numbers": [
+    "412"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "Consistent with a human-automation interaction perspective, GenAI adoption is positively associated with the professional scepticism exercised (b = 0.17 0.26, p < .01), but the relationship is strongly conditional: the effect is amplified by GenAI literacy (interaction b = 0.069, p < .001), explainability of tool outputs (b = 0.057, p = .004), individual accountability cues (b = 0.044, p = .033), and ISQM 1-aligned quality management culture (b = 0.052, p = .012); deployment on routine low-judgment tasks strengthens scepticism (b = 0.071, p = .003) whereas delegation of high-judgment tasks to GenAI erodes it (b = −0.050, p = .003).",
+   "kind": "result",
+   "numbers": [
+    "0.17",
+    "0.26",
+    "0.069",
+    "0.057",
+    "0.044",
+    "0.052",
+    "0.071",
+    "−0.050"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I22",
+     "page": 3,
+     "text": "GenAI adoption is, on average, positively associated with the scepticism exercised by Nigerian auditors; but the association triples in strength for auditors high in GenAI liter acy, is halved where tool outputs are opaque, and reverses sign where high-judgment tasks are delegated to the machine."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_E1",
+    "est_E4",
+    "est_E5",
+    "est_E6",
+    "est_E7",
+    "est_E8",
+    "est_E9"
+   ],
+   "coverage": "partial",
+   "why": "The record contains exact matches for the interaction effects and the main effect (0.168 rounding to 0.17, 0.069, 0.057, 0.044, 0.052, 0.071, and -0.050), but it lacks the stated number 0.26.",
+   "number_checks": [
+    {
+     "number": "0.17",
+     "value": 0.17,
+     "from": "abstract",
+     "found": "rounded",
+     "in": "est_E1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "0.26",
+     "value": 0.26,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "0.069",
+     "value": 0.069,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E4",
+     "field": "effect_reported"
+    },
+    {
+     "number": "0.057",
+     "value": 0.057,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E5",
+     "field": "effect_reported"
+    },
+    {
+     "number": "0.044",
+     "value": 0.044,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E8",
+     "field": "effect_reported"
+    },
+    {
+     "number": "0.052",
+     "value": 0.052,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E9",
+     "field": "effect_reported"
+    },
+    {
+     "number": "0.071",
+     "value": 0.071,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E6",
+     "field": "effect_reported"
+    },
+    {
+     "number": "−0.050",
+     "value": 0.05,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_E6",
+     "field": "text_quote"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "7/8",
+   "flag": null
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Scepticism significantly mediates the adoption audit quality relationship (indirect effect = 0.079, bootstrap 95% CI [0.053, 0.108]), with a small significant direct path remaining, indicating partial mediation.",
+   "kind": "result",
+   "numbers": [
+    "0.079",
+    "0.053",
+    "0.108"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I23",
+     "page": 3,
+     "text": "Scepticism, in turn, carries the effect to audit quality."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_E10_2"
+   ],
+   "coverage": "partial",
+   "why": "The record supports the small significant remaining direct path, but it lacks the estimate for the indirect effect (0.079) and its confidence interval (0.053, 0.108).",
+   "number_checks": [
+    {
+     "number": "0.079",
+     "value": 0.079,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "0.053",
+     "value": 0.053,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "0.108",
+     "value": 0.108,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/3",
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "The findings reject the simple adoption quality link and support the conditional, mechanism-focused model:",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "c1",
+   "sentence_id": "A3",
+   "statement": "Generative AI adoption has an overall positive association with the professional scepticism exercised by auditors, a relationship that is further amplified by GenAI literacy, tool explainability, individual accountability cues, and quality management culture, though delegating high-judgment tasks to GenAI erodes this scepticism.",
+   "unit_id": "U1",
+   "number": "b = 0.17 0.26",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I22"
+   ],
+   "conclusion_ids": [
+    "D2",
+    "D4",
+    "D5"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I22",
+     "page": 3,
+     "text": "GenAI adoption is, on average, positively associated with the scepticism exercised by Nigerian auditors; but the association triples in strength for auditors high in GenAI liter acy, is halved where tool outputs are opaque, and reverses sign where high-judgment tasks are delegated to the machine."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D2",
+     "page": 8,
+     "text": "First, the average effect of GenAI adoption on the scepticism exercised by Nigerian auditors is positive."
+    },
+    {
+     "id": "D4",
+     "page": 8,
+     "text": "Second, the average conceals conditionality of a magnitude that practice cannot ignore."
+    },
+    {
+     "id": "D5",
+     "page": 8,
+     "text": "The adoption scepticism gradient triples across the literacy distribution; high-judgment delegation reverses it; opacity halves it."
+    }
+   ],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "c2",
+   "sentence_id": "A4",
+   "statement": "Professional scepticism acts as a significant partial mediator in the positive relationship between GenAI adoption and audit quality.",
+   "unit_id": "U2",
+   "number": "0.079",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I23"
+   ],
+   "conclusion_ids": [
+    "D7"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I23",
+     "page": 3,
+     "text": "Scepticism, in turn, carries the effect to audit quality."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D7",
+     "page": 8,
+     "text": "Third, scepticism carries the effect to quali ty: where GenAI strengthens scepticism, quality follows; where it weakens it, the efficiency quality decoupling that regulators most fear becomes visible in the data."
+    }
+   ],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 8,
+   "text": "DISCUSSION Three findings carry the paper."
+  },
+  {
+   "id": "D2",
+   "page": 8,
+   "text": "First, the average effect of GenAI adoption on the scepticism exercised by Nigerian auditors is positive."
+  },
+  {
+   "id": "D3",
+   "page": 8,
+   "text": "The fear that GenAI simply erodes professional scepticism is not borne out on average: tools that return time, surface anomalies across full populations, and answer standards questions in seconds give the sceptical auditor more to be sceptical about and more room to pursue it."
+  },
+  {
+   "id": "D4",
+   "page": 8,
+   "text": "Second, the average conceals conditionality of a magnitude that practice cannot ignore."
+  },
+  {
+   "id": "D5",
+   "page": 8,
+   "text": "The adoption scepticism gradient triples across the literacy distribution; high-judgment delegation reverses it; opacity halves it."
+  },
+  {
+   "id": "D6",
+   "page": 8,
+   "text": "The conditional model is not a refinement of the adoption quality story it is the story."
+  },
+  {
+   "id": "D7",
+   "page": 8,
+   "text": "Third, scepticism carries the effect to quali ty: where GenAI strengthens scepticism, quality follows; where it weakens it, the efficiency quality decoupling that regulators most fear becomes visible in the data."
+  },
+  {
+   "id": "D8",
+   "page": 8,
+   "text": "The mid-tier and small-firm stratum where skills, infrastructure, and supervision are thinnest and where adoption is rising fastest sits closest to the erosion boundary, precisely as the conceptual framework predicted."
+  },
+  {
+   "id": "D9",
+   "page": 8,
+   "text": "For Nigeria, the findings cut both ways."
+  },
+  {
+   "id": "D10",
+   "page": 8,
+   "text": "The erosion risk is greatest where it matters most: mid -tier and small firms serving clients with weak controls, where the positive adoption quality association documented in prior surveys is most likely to reverse as tools outpace training and governance."
+  },
+  {
+   "id": "D11",
+   "page": 8,
+   "text": "Yet the same market offers a genuine leapfrogging opportunity: unburdened by legacy audit technology, Nigerian firms that pair adoption with literacy training, grounded and source -citing tools, individual sign-off requirements, and ISQM 1-aligned review can land closer to the augmentation pathway than slower-moving developed markets."
+  },
+  {
+   "id": "D12",
+   "page": 8,
+   "text": "The conditions, not the technology, will decide."
+  },
+  {
+   "id": "D13",
+   "page": 9,
+   "text": "International Journal of Research in Commerce and Management Studies ISSN 2582-2292 Vol. 8, No. 06 Nov-Dec; 2026 Page."
+  },
+  {
+   "id": "D14",
+   "page": 9,
+   "text": "No. 83-92 https://ijrcms.com Page 91 6."
+  },
+  {
+   "id": "D15",
+   "page": 9,
+   "text": "IMPLICATIONS For audit firms: concentrate training on sceptical use of the tool (what to check, how to check it), mandate verification and source -tracing of GenAI outputs before reliance, reserve high -judgment conclusions for human determination, redesign review and EQCR to target the AI-assisted judgments where automation bias concentrates, and ring -fence released hours for judgment work rather than banking GenAI gains entirely as efficiency."
+  },
+  {
+   "id": "D16",
+   "page": 9,
+   "text": "For ICAN: embed GenAI -specific scepticism competencies in the qualifying syll abus and mandatory CPD, issue practice guidance for small and mid-tier firms, and treat uncritical reliance on AI output as a potential ethics violation within the professional conduct framework."
+  },
+  {
+   "id": "D17",
+   "page": 9,
+   "text": "For the FRCN: issue supervisory guidance on GenAI use in aud its, set documentation expectations sufficient for inspectors to evaluate whether scepticism was exercised rather than whether workpapers merely exist, and consider a supervised sandbox through which firmlevel safeguards can be observed before enforcement hardens."
+  },
+  {
+   "id": "D18",
+   "page": 9,
+   "text": "For researchers: longitudinal designs that track whether scepticism erodes gradually, designs that separate trait from state scepticism, and replication across markets the log-based randomised design now running in a Chinese national firm, transplanted to an ICAN FRCN context, would be close to ideal."
+  },
+  {
+   "id": "D19",
+   "page": 9,
+   "text": "CONCLUSION The question this study set out to answer is not whether generative AI is good or bad for auditing."
+  },
+  {
+   "id": "D20",
+   "page": 9,
+   "text": "It is whether, and under what conditions, GenAI strengthens or weakens the professional scepticism exercised by human external auditors."
+  },
+  {
+   "id": "D21",
+   "page": 9,
+   "text": "The evidence from 412 Nigerian auditors is unambiguous: the technology is Janus -faced by design, and which face a firm meet is a measurable function of competence, explainability, task allocation, accountability, and quality management culture."
+  },
+  {
+   "id": "D22",
+   "page": 9,
+   "text": "Audit quality in the GenAI era continues to be manufactured in the mind of the auditor."
+  },
+  {
+   "id": "D23",
+   "page": 9,
+   "text": "The profession’s task is to arrange everything else tools, training, sign -offs, inspections so that the machine serves the sceptic, and never quietly replaces him."
+  }
+ ],
+ "uncovered_units": [
+  "U3"
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "c1",
+   "number": "b = 0.17 0.26",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "Generative AI adoption has an overall positive association with the professional scepticism exercised by auditors, a relationship that is further amplified by GenAI literacy, tool explainability, individual accountability cues, and quality management culture, though delegating high-judgment tasks to GenAI erodes this scepticism."
+  },
+  {
+   "claim_id": "c2",
+   "number": "0.079",
+   "unit_id": "U2",
+   "from": "abstract",
+   "statement": "Professional scepticism acts as a significant partial mediator in the positive relationship between GenAI adoption and audit quality."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "c1",
+   "number": "b = 0.17 0.26",
+   "estimate_ids": [
+    "est_E1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The string 'b = 0.17 0.26' contains multiple values where 0.17 rounds the main effect of 0.168, but 0.26 is not clearly identifiable and an arithmetic formula cannot output a multiple-number string.",
+   "unit_id": "U1",
+   "claimed_value": 0.17,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "c2",
+   "number": "0.079",
+   "estimate_ids": [
+    "est_E10_1",
+    "est_E10_2"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The indirect mediation effect of 0.079 is not explicitly printed and cannot be exactly derived from the printed total (0.133) and direct (0.045) effects, which yield a difference of 0.088.",
+   "unit_id": "U2",
+   "claimed_value": 0.079,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "c1"
+   ],
+   "numeric_claims": [
+    "c1"
+   ],
+   "branch": "one claim, numeric → no chain found → results lead",
+   "main": [
+    "est_E1",
+    "est_E2",
+    "est_E3",
+    "est_E4",
+    "est_E5",
+    "est_E6",
+    "est_E7",
+    "est_E8",
+    "est_E9"
+   ],
+   "chain": null,
+   "note": "the claimed number was not traced to an estimate of this unit"
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "c2"
+   ],
+   "numeric_claims": [
+    "c2"
+   ],
+   "branch": "one claim, numeric → no chain found → results lead",
+   "main": [
+    "est_E10_1"
+   ],
+   "chain": null,
+   "note": "the claimed number was not traced to an estimate of this unit",
+   "aggregate": [
+    "O2: Audit quality proxy — Composite index proxying audit quality based on restatement avoidance, going-concern assessment accuracy, and modified-opinion timeliness."
+   ]
+  },
+  {
+   "unit": "U3",
+   "claims": [],
+   "numeric_claims": [],
+   "branch": "no claim in the abstract or the discussion → results lead",
+   "main": [
+    "est_E11"
+   ],
+   "chain": null,
+   "note": "no headline claim anywhere; the specification the results section leads with"
+  }
+ ]
+}

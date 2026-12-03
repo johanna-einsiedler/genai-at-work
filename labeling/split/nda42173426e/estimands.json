@@ -1,0 +1,780 @@
+{
+ "tasks": [
+  {
+   "quote": "We operationalize developer behavior using 11 metrics across three dimensions, aggregating all measures per developer per period",
+   "page": 4,
+   "task_id": "T1",
+   "name": "Software Development and Code Review",
+   "description": "Developers working in repositories, contributing code through pull requests and reviewing other developers' code over a longitudinal period.",
+   "sample": "669 developers across 103 treatment repositories and 228 developers across 148 control repositories",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "For each treatment repository, we define the adoption point as the timestamp of the first observable agent-authored pull request",
+   "page": 3,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Treatment group before adoption",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Pre-adoption period with no autonomous AI-agent participation",
+   "sample": "Treatment group developers",
+   "n": 669,
+   "n_quote": "Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "first observable agent-authored pull request, representing the earliest repository-level evidence of autonomous AI-agent participation.",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Treatment group after adoption",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Observable adoption of AI coding agents",
+   "sample": "Treatment group developers",
+   "n": 669,
+   "n_quote": "Our final dataset comprises 669 developer–repository pairs from 103 treatment repositories",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "For the control group, we identify 148 repositories with no agent activity and apply the same developer criteria",
+   "page": 3,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control group",
+   "is_reference": true,
+   "control_type": "no_ai_concurrent",
+   "treatment": "No agent activity (post pseudo-adoption period used for DiD)",
+   "sample": "Control group developers",
+   "n": 228,
+   "n_quote": "and 228 pairs from 148 control repositories.",
+   "n_page": 4,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "PR Size. shows no significant change",
+   "page": 5,
+   "outcome_id": "O1",
+   "measure": "PR Size",
+   "unit": "volume",
+   "direction": "neutral",
+   "how_measured": "Median per developer",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Similarly, Files Changed and Commits per PR shows statistically significant within-subject differences",
+   "page": 5,
+   "outcome_id": "O2",
+   "measure": "Files Changed",
+   "unit": "files",
+   "direction": "neutral",
+   "how_measured": "Median per developer",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Coding effort is captured through PR size, files changed, commits per PR, and PR description length.",
+   "page": 4,
+   "outcome_id": "O3",
+   "measure": "Commits per PR",
+   "unit": "commits",
+   "direction": "neutral",
+   "how_measured": "Median per developer",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Additionally, PR Description Length shows the largest effect among all coding effort metrics.",
+   "page": 5,
+   "outcome_id": "O4",
+   "measure": "PR Description Length",
+   "unit": "characters",
+   "direction": "neutral",
+   "how_measured": "Median per developer",
+   "finding_type": "other",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": "documentation effort",
+   "measure_kind_proposed": "character count",
+   "check": "page"
+  },
+  {
+   "quote": "The median test file ratio is zero in both periods, indicating that most developers do not include test files in the majority of their PRs.",
+   "page": 6,
+   "outcome_id": "O5",
+   "measure": "Test File Ratio",
+   "unit": "ratio",
+   "direction": "up",
+   "how_measured": "Mean per developer",
+   "finding_type": "productivity_time",
+   "measure_kind": "completion_share",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page",
+   "finding_type_model": "productivity_quality"
+  },
+  {
+   "quote": "The co-change rate increases from a median of 0.150 to 0.200, corresponding to a 33.3% relative increase",
+   "page": 7,
+   "outcome_id": "O6",
+   "measure": "Co-change Rate",
+   "unit": "ratio",
+   "direction": "up",
+   "how_measured": "Mean per developer",
+   "finding_type": "productivity_time",
+   "measure_kind": "completion_share",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page",
+   "finding_type_model": "productivity_quality"
+  },
+  {
+   "quote": "When restricted to PRs that modify production code, the co-change rate increases from 0.211 to 0.231",
+   "page": 7,
+   "outcome_id": "O7",
+   "measure": "Production-Conditioned Co-change Rate",
+   "unit": "ratio",
+   "direction": "up",
+   "how_measured": "Mean per developer",
+   "finding_type": "productivity_time",
+   "measure_kind": "completion_share",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page",
+   "finding_type_model": "productivity_quality"
+  },
+  {
+   "quote": "The median number of inline comments per review decreases from 5.0 to 4.0",
+   "page": 8,
+   "outcome_id": "O8",
+   "measure": "Inline Comments",
+   "unit": "comments",
+   "direction": "neutral",
+   "how_measured": "Median per developer",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page",
+   "finding_type_model": "productivity_quality"
+  },
+  {
+   "quote": "Median turnaround time decreases from 20.43 to 16.75 hours",
+   "page": 8,
+   "outcome_id": "O9",
+   "measure": "Review Turnaround Time",
+   "unit": "hours",
+   "direction": "down",
+   "how_measured": "Median per developer",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The proportion of reviews requesting changes declines",
+   "page": 8,
+   "outcome_id": "O10",
+   "measure": "Changes-Requested Ratio",
+   "unit": "ratio",
+   "direction": "neutral",
+   "how_measured": "Mean per developer",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "revision request rate",
+   "check": "page"
+  },
+  {
+   "quote": "The approval rate increases from 0.333 to 0.441",
+   "page": 8,
+   "outcome_id": "O11",
+   "measure": "Approval Rate",
+   "unit": "ratio",
+   "direction": "neutral",
+   "how_measured": "Mean per developer",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "shows no significant change",
+   "page": 5,
+   "estimand_id": "E1_ws",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 5",
+    "Figure 2"
+   ],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Treatment group before adoption on PR Size.",
+   "check": "page"
+  },
+  {
+   "quote": "To distinguish agent-related changes from broader ecosystem trends, we evaluate per-developer DiD deltas",
+   "page": 4,
+   "estimand_id": "E1_did",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 2",
+    "Table 5"
+   ],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Control group on PR Size.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "statistically significant within-subject differences",
+   "page": 5,
+   "estimand_id": "E2_ws",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 5",
+    "Figure 2"
+   ],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Treatment group before adoption on Files Changed.",
+   "check": "page"
+  },
+  {
+   "quote": "indicating that it reflects broader ecosystem trends rather than agent-associated effects.",
+   "page": 5,
+   "estimand_id": "E2_did",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 2",
+    "Table 5"
+   ],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Control group on Files Changed.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "statistically significant within-subject differences",
+   "page": 5,
+   "estimand_id": "E3_ws",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 5",
+    "Figure 2"
+   ],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Treatment group before adoption on Commits per PR.",
+   "check": "page"
+  },
+  {
+   "quote": "indicating that it reflects broader ecosystem trends rather than agent-associated effects.",
+   "page": 5,
+   "estimand_id": "E3_did",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 2",
+    "Table 5"
+   ],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Control group on Commits per PR.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "PR Description Length shows the largest effect among all coding effort metrics.",
+   "page": 5,
+   "estimand_id": "E4_ws",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2",
+    "Table 5",
+    "Figure 2"
+   ],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Treatment group before adoption on PR Description Length.",
+   "check": "page"
+  },
+  {
+   "quote": "only PR description length remains significant when compared against the control group.",
+   "page": 5,
+   "estimand_id": "E4_did",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 2",
+    "Table 5"
+   ],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Control group on PR Description Length.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Low-exposure developers increase description length by +67.5%",
+   "page": 6,
+   "estimand_id": "E4_low",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "low exposure",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Treatment group before adoption on PR Description Length, for low exposure.",
+   "check": "page"
+  },
+  {
+   "quote": "while high-exposure developers increase by +107.4%",
+   "page": 6,
+   "estimand_id": "E4_high",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "high exposure",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Treatment group before adoption on PR Description Length, for high exposure.",
+   "check": "page"
+  },
+  {
+   "quote": "The significant difference between low- and high-exposure repositories indicates that the effect scales with agent exposure",
+   "page": 6,
+   "estimand_id": "E4_diff",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "high vs low exposure",
+   "horizon": null,
+   "contrast_type": "interaction",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Treatment group before adoption on PR Description Length, for high vs low exposure.",
+   "check": "page"
+  },
+  {
+   "quote": "Nevertheless, a statistically significant difference is observed",
+   "page": 6,
+   "estimand_id": "E5_ws",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 5",
+    "Figure 3"
+   ],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Treatment group before adoption on Test File Ratio.",
+   "check": "page"
+  },
+  {
+   "quote": "All three testing metrics remain significant after DiD validation",
+   "page": 7,
+   "estimand_id": "E5_did",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3",
+    "Table 5"
+   ],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Control group on Test File Ratio.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "The proportion of PRs that include both production and test changes rises",
+   "page": 7,
+   "estimand_id": "E6_ws",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 5",
+    "Figure 3"
+   ],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Treatment group before adoption on Co-change Rate.",
+   "check": "page"
+  },
+  {
+   "quote": "All three testing metrics remain significant after DiD validation",
+   "page": 7,
+   "estimand_id": "E6_did",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3",
+    "Table 5"
+   ],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Control group on Co-change Rate.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "This provides a more conservative estimate by focusing specifically on scenarios where testing is most relevant.",
+   "page": 7,
+   "estimand_id": "E7_ws",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 3",
+    "Table 5",
+    "Figure 3"
+   ],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Treatment group before adoption on Production-Conditioned Co-change Rate.",
+   "check": "page"
+  },
+  {
+   "quote": "All three testing metrics remain significant after DiD validation",
+   "page": 7,
+   "estimand_id": "E7_did",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 3",
+    "Table 5"
+   ],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Control group on Production-Conditioned Co-change Rate.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Only 34.8% of reviewers increase their commenting activity, indicating a broad reduction in review detail after adoption.",
+   "page": 8,
+   "estimand_id": "E8_ws",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 5",
+    "Figure 4"
+   ],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Treatment group before adoption on Inline Comments.",
+   "check": "page"
+  },
+  {
+   "quote": "None of the four metrics remains significant after DiD validation.",
+   "page": 8,
+   "estimand_id": "E8_did",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 4",
+    "Table 5"
+   ],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Control group on Inline Comments.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "with 57.0% of reviewers completing reviews more quickly.",
+   "page": 8,
+   "estimand_id": "E9_ws",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 5",
+    "Figure 4"
+   ],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Treatment group before adoption on Review Turnaround Time.",
+   "check": "page"
+  },
+  {
+   "quote": "None of the four metrics remains significant after DiD validation.",
+   "page": 8,
+   "estimand_id": "E9_did",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 4",
+    "Table 5"
+   ],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Control group on Review Turnaround Time.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "Only 18.2% of reviewers increase their rate of requesting changes, indicating that most reviewers become less strict in enforcing revisions.",
+   "page": 8,
+   "estimand_id": "E10_ws",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 5",
+    "Figure 4"
+   ],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Treatment group before adoption on Changes-Requested Ratio.",
+   "check": "page"
+  },
+  {
+   "quote": "None of the four metrics remains significant after DiD validation.",
+   "page": 8,
+   "estimand_id": "E10_did",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 4",
+    "Table 5"
+   ],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Control group on Changes-Requested Ratio.",
+   "check": "page",
+   "contrast_type_model": "other"
+  },
+  {
+   "quote": "A majority of reviewers (60.2%) approve a higher proportion of PRs after adoption",
+   "page": 8,
+   "estimand_id": "E11_ws",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 4",
+    "Table 5",
+    "Figure 4"
+   ],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Treatment group before adoption on Approval Rate.",
+   "check": "page"
+  },
+  {
+   "quote": "None of the four metrics remains significant after DiD validation.",
+   "page": 8,
+   "estimand_id": "E11_did",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C2",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": "difference-in-differences",
+   "exhibits": [
+    "Table 4",
+    "Table 5"
+   ],
+   "statement": "In Software Development and Code Review, Treatment group after adoption versus Control group on Approval Rate.",
+   "check": "page",
+   "contrast_type_model": "other"
+  }
+ ],
+ "subgroups": [
+  {
+   "quote": "repositories with lower versus higher levels of agent-authored PR activity (low exposure: ≤14 agent PRs; high exposure: >14)",
+   "page": 6,
+   "label": "low exposure",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": "<=14 agent PRs",
+   "ordered_by": "agent exposure",
+   "position": "low",
+   "check": "page"
+  },
+  {
+   "quote": "repositories with lower versus higher levels of agent-authored PR activity (low exposure: ≤14 agent PRs; high exposure: >14)",
+   "page": 6,
+   "label": "high exposure",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": ">14 agent PRs",
+   "ordered_by": "agent exposure",
+   "position": "high",
+   "check": "page"
+  },
+  {
+   "quote": "The significant difference between low- and high-exposure repositories indicates that the effect scales with agent exposure",
+   "page": 6,
+   "label": "high vs low exposure",
+   "task_ids": [
+    "T1"
+   ],
+   "definition": ">14 agent PRs vs <=14 agent PRs",
+   "ordered_by": "agent exposure",
+   "position": "high",
+   "check": "page"
+  }
+ ],
+ "horizons": []
+}

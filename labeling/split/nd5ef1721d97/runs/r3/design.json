@@ -1,0 +1,367 @@
+{
+ "study": {
+  "scale": {
+   "value": "meso",
+   "quote": "evaluate AI’s causal impact on open-source productivity and newcomer entry",
+   "page": 1,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "natural_experiment",
+   "quote": "We exploit variation in Copilot’s code suggestion quality across programming languages as a natural experiment.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "difference_in_differences",
+   "quote": "We employ a difference-in-differences (DiD) design to evaluate AI’s causal impact",
+   "page": 1,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "not_applicable",
+   "quote": "We examine two primary outcomes at the language-month level",
+   "page": 2,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "other",
+   "quote": "We examine two primary outcomes at the language-month level",
+   "page": 2,
+   "proposed": "language-month",
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_platform_data"
+   ],
+   "quote": "We collected data from GHArchive, a comprehensive record of all public GitHub events.",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2019,
+   "quote": "Our dataset covers the period from January 2019 to December 2023",
+   "page": 2,
+   "_check": "page"
+  },
+  "period_start_month": 1,
+  "period_end_year": {
+   "value": 2023,
+   "quote": "Our dataset covers the period from January 2019 to December 2023",
+   "page": 2,
+   "_check": "page"
+  },
+  "period_end_month": 12,
+  "sample_size": {
+   "value": 54539,
+   "quote": "identifying 54,539 unique contributors and their account creation dates.",
+   "page": 2,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 1
+  },
+  "focus_topic": {
+   "value": "entry_level",
+   "quote": "whether these tools actually facilitate newcomer entry into OSS communities",
+   "page": 1,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [
+    "productivity"
+   ],
+   "quote": "evaluate AI’s causal impact on open-source productivity",
+   "page": 1,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "The health of OSS ecosystems depends critically on a steady inflow of new contributors",
+   "page": 1,
+   "_check": "page"
+  },
+  "study_notes": "The analysis uses difference-in-differences across programming languages rather than individual assignment, treating differential suggestion quality of GitHub Copilot at launch as an exogenous shock.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Clear descriptions of the DiD strategy, natural experiment, timeframe, and unit of analysis."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Open-source development on GitHub",
+   "task_label": {
+    "value": "programming",
+    "quote": "commits represent the fundamental unit of code contribution in Git-based workflows",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "commits to open-source repositories on GitHub in 10 programming languages",
+    "page": 2,
+    "_check": "table_cells"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "capturing both new feature development and maintenance work.",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "comprehensive record of all public GitHub events.",
+    "page": 2,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Requires knowledge of a specific programming language, ability to read and understand existing codebases, and familiarity with Git-based version control workflows.",
+    "quote": "commits to open-source repositories on GitHub in 10 programming languages",
+    "page": 2,
+    "_check": "table_cells"
+   },
+   "goal_path_specification": {
+    "value": "Contributors find issues or features to build, write code that addresses them, and submit commits. The precise route depends heavily on the project and issue.",
+    "quote": "commits represent the fundamental unit of code contribution in Git-based workflows, capturing both new feature development and maintenance work.",
+    "page": 2,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "The task involves interacting with pre-existing complex codebases and typically requires code review and coordination with maintainers.",
+    "quote": "complex codebases, opaque norms, unresponsive maintainers, and steep learning curves deter potential contributors",
+    "page": 1,
+    "_check": "not_found"
+   },
+   "resources_context": {
+    "value": "Requires a development environment setup, reading the project's documentation, and navigating specific repository architecture and community norms.",
+    "quote": "finding a suitable task, setting up the development environment, understanding project architecture, navigating social norms, and surviving code review.",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_notes": "The primary outcome metrics are measured at the language-month level, aggregated from the total number of commits and first-time contributors across 42,000 repositories.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "control group",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other_ai",
+      "quote": "control group is {C, C++, Rust, Julia, Haskell}",
+      "page": 2,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "control group is {C, C++, Rust, Julia, Haskell}",
+      "quote": "control group is {C, C++, Rust, Julia, Haskell}",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers making their first-ever commit to any repository",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "mixed",
+      "quote": "newcomer and veteran alike",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "comprehensive record of all public GitHub events.",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "",
+      "page": 1
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Less-supported languages with sparser or more complex codebases that receive lower quality support from GitHub Copilot.",
+      "quote": "languages with sparser or more complex codebases (Rust, Haskell, Julia)",
+      "page": 2
+     },
+     "arm_notes": "Control languages still received GitHub Copilot but with substantially lower-quality suggestions than the treated languages.",
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot (released June 2022)",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "providing real-time code suggestions, auto-completing boilerplate",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "availability of high-quality AI coding assistance",
+      "page": 2,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "providing real-time code suggestions, auto-completing boilerplate, and translating natural language to code",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "exposure",
+      "quote": "variation in Copilot’s code suggestion quality across programming languages",
+      "page": 2,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "The control group is clearly defined as the set of less-supported programming languages exposed to a lower quality of Copilot suggestions."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "treated group",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 1,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "treated group is {Python, JavaScript, TypeScript, Go, Ruby}",
+      "quote": "treated group is {Python, JavaScript, TypeScript, Go, Ruby}",
+      "page": 2,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "developers making their first-ever commit to any repository",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "mixed",
+      "quote": "newcomer and veteran alike",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "population_wide",
+      "quote": "comprehensive record of all public GitHub events.",
+      "page": 2,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "",
+      "page": 1
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 1
+     },
+     "arm_description": {
+      "value": "Well-supported languages with abundant training data receiving high-quality suggestions from Copilot.",
+      "quote": "Languages with more abundant training data (Python, JavaScript, TypeScript) receive substantially higher-quality suggestions",
+      "page": 2
+     },
+     "arm_notes": "Treated languages received significantly higher-quality support from GitHub Copilot.",
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot (released June 2022)",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "providing real-time code suggestions, auto-completing boilerplate",
+      "page": 1,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "availability of high-quality AI coding assistance",
+      "page": 2,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "providing real-time code suggestions, auto-completing boilerplate, and translating natural language to code",
+      "page": 1,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "exposure",
+      "quote": "variation in Copilot’s code suggestion quality across programming languages",
+      "page": 2,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "The treated group is clearly defined based on programming languages well-supported by Copilot."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "The programming task representing OSS contributions is unambiguous."
+    },
+    "complexity": {
+     "level": "medium",
+     "notes": "The open-source development process is described thoroughly as a highly interdependent and resource-intensive task, though detailed descriptions of the specific steps were abstracted to commits."
+    }
+   }
+  }
+ ]
+}

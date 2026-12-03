@@ -1,0 +1,378 @@
+{
+ "record_id": "nd46cde98fe0",
+ "title": "EnterpriseVal: Quantifying the Efficacy, Reliability and Value of Generative AI in the Enterprise",
+ "status": "done",
+ "at": "2026-12-03 16:04",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 4835,
+  "output_tokens": 546,
+  "thinking_tokens": 3739
+ },
+ "cost": 0.06109,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   5,
+   22
+  ],
+  "text": " Frontier language models now produce professional deliverables that expert graders judge to match human work on a substantial share of economically valuable tasks, yet most enterprise GenAI initiatives fail to show a measurable business effect and a large fraction of agentic projects are expected to be cancelled. We argue that this is substantially ameasurementproblem: public benchmarks answer “what can the model do?”, whereas a deployment decision requires “is this workflow fit, reliable, safe and worth scaling - here, on our data, under our controls?”. We presentEnterpriseVal, a use-case-level evaluation system that closes this gap. It comprises (i) a formal specification of the use case and of the frozen socio-technical configuration under test, model, prompts, retrieval, tools, guardrails and human oversight, with an autonomy level and consequence tier that jointly set the required evaluation intensity; (ii) a metric catalogue spanning fidelity, utility, efficiency, reliability, assurance and oversight; (iii) a grading protocol that scales blinded expert judgement with calibrated LLM-as-judge scoring through prediction-powered inference; (iv) a two-tier threshold gate, stated as an executable algorithm, that maps metric vectors with confidence bounds to REJECT/CONDITIONAL/SCALEdecisions; and (v) a value-and-risk model in which the reviewer catch rate is a measured parameter. We report a pilot across three workflows in a global bank. In credit-memo drafting, human-graded citation precision reached 88% and hallucination rate 1.6% for the best model against gates of 70% and 5%; in procedure transformation, analyst refinement effort fell from an estimated 27.4 to 2.9 hours per document. We separate established results, documented pilot evidence, the proposed system and open hypotheses, and specify the experiments required for full validation."
+ },
+ "intro": {
+  "lines": [
+   23,
+   134
+  ],
+  "pages": [
+   1,
+   2
+  ],
+  "how": "heading: 2. Background and Related Work",
+  "chars": 5537
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Frontier language models now produce professional deliverables that expert graders judge to match human work on a substantial share of economically valuable tasks, yet most enterprise GenAI initiatives fail to show a measurable business effect and a large fraction of agentic projects are expected to be cancelled.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "We argue that this is substantially ameasurementproblem: public benchmarks answer “what can the model do?”, whereas a deployment decision requires “is this workflow fit, reliable, safe and worth scaling - here, on our data, under our controls?”.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "We presentEnterpriseVal, a use-case-level evaluation system that closes this gap.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "It comprises (i) a formal specification of the use case and of the frozen socio-technical configuration under test, model, prompts, retrieval, tools, guardrails and human oversight, with an autonomy level and consequence tier that jointly set the required evaluation intensity; (ii) a metric catalogue spanning fidelity, utility, efficiency, reliability, assurance and oversight; (iii) a grading protocol that scales blinded expert judgement with calibrated LLM-as-judge scoring through prediction-powered inference; (iv) a two-tier threshold gate, stated as an executable algorithm, that maps metric vectors with confidence bounds to REJECT/CONDITIONAL/SCALEdecisions; and (v) a value-and-risk model in which the reviewer catch rate is a measured parameter.",
+   "kind": "method",
+   "numbers": [
+    "two-tier"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "We report a pilot across three workflows in a global bank.",
+   "kind": "method",
+   "numbers": [
+    "three"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "In credit-memo drafting, human-graded citation precision reached 88% and hallucination rate 1.6% for the best model against gates of 70% and 5%; in procedure transformation, analyst refinement effort fell from an estimated 27.4 to 2.9 hours per document.",
+   "kind": "result",
+   "numbers": [
+    "88%",
+    "1.6%",
+    "70%",
+    "5%",
+    "27.4",
+    "2.9"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E1_main",
+    "E5_main",
+    "E10_main",
+    "E12_main"
+   ],
+   "coverage": "partial",
+   "why": "The record lacks the gates of 70% and 5%, which are predefined thresholds rather than estimated quantities. It exactly matches 88% (mean_treat in E1_main), 1.6% (mean_treat in E5_main), 27.4 (mean_ref in E10_main), and 2.9 (mean_treat in E12_main).",
+   "number_checks": [
+    {
+     "number": "88%",
+     "value": 88.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E1_main",
+     "field": "mean_treat"
+    },
+    {
+     "number": "1.6%",
+     "value": 1.6,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E1_main",
+     "field": "text_quote"
+    },
+    {
+     "number": "70%",
+     "value": 70.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E1_main",
+     "field": "quote"
+    },
+    {
+     "number": "5%",
+     "value": 5.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E5_main",
+     "field": "quote"
+    },
+    {
+     "number": "27.4",
+     "value": 27.4,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E10_main",
+     "field": "mean_ref"
+    },
+    {
+     "number": "2.9",
+     "value": 2.9,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E12_main",
+     "field": "mean_treat"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "6/6",
+   "flag": "every stated number printed, but not called exact"
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "We separate established results, documented pilot evidence, the proposed system and open hypotheses, and specify the experiments required for full validation.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "Introduction The central challenge for enterprise AI is no longer whether foundation models can perform valuable professional work, but whether that capability can be translated into reliable, measurable, and economically sustainable enterprise outcomes."
+  },
+  {
+   "id": "I2",
+   "page": 1,
+   "text": "Three developments make this question increasingly urgent."
+  },
+  {
+   "id": "I3",
+   "page": 1,
+   "text": "First, model capability on realistic professional work has risen steeply: on GDPval, 1,320 expert-authored tasks across 44 occupations, the best frontier models in late 2025 produced deliverables rated as good as or better than experienced professionals in just under half of blinded pairwise comparisons, and performance more than tripled between GPT-4o and GPT-5 (Patwardhan et al., 2025)."
+  },
+  {
+   "id": "I4",
+   "page": 1,
+   "text": "Second, realised enterprise value lags far behind: an MIT study of roughly 300 deployments found about 95% of pilots with no measurable P&L impact (Challapally et al., 2025), and McKinsey’s 2025 survey found 88% of organisations using 1Citigroup Inc., London, United Kingdom 2Ernst & Young LLP, London, United Kingdom 3NVIDIA Corporation, London, United Kingdom."
+  },
+  {
+   "id": "I5",
+   "page": 1,
+   "text": "Correspondence to: Abbas Raza Ali <abbas.raza.ali@gmail.com>."
+  },
+  {
+   "id": "I6",
+   "page": 1,
+   "text": "Under review at the Conference on Machine Learning and Systems (MLSys 2027) AI in at least one function but only 39% attributing any EBIT impact to it (Singla et al., 2025)."
+  },
+  {
+   "id": "I7",
+   "page": 1,
+   "text": "Third, agentic systems are arriving before the evaluation discipline needed to operate them: Gartner projects that over 40% of agentic AI projects will be cancelled by 2027 for unclear value or inadequate risk controls (Gartner, 2025), and a survey of 306 practitioners running agents in production finds reliability to be the dominant barrier, with most restricting agents to a few steps before human intervention (Pan et al., 2025)."
+  },
+  {
+   "id": "I8",
+   "page": 1,
+   "text": "We contend that much of the distance between the first fact and the second is a measurement gap with two parts (Figure 1)."
+  },
+  {
+   "id": "I9",
+   "page": 1,
+   "text": "Capability benchmarks are built to be portable across organisations, and that portability is exactly what prevents them from answering the questions that decide a deployment: whether a credit analyst may rely on a generated repayment analysis depends on the firm’s documents, credit policy, citation conventions and reviewer capacity."
+  },
+  {
+   "id": "I10",
+   "page": 1,
+   "text": "Conversely, the metrics that internal teams do compute rarely reach a governance committee in a decision-grade form: thresholds are set after the fact, sample sizes go unreported, LLM-graded scores are presented without calibration, and the link from metric to money is asserted rather than modelled. arXiv:2609.21841v2 [cs.AI] 5 Oct 2026"
+  },
+  {
+   "id": "I11",
+   "page": 2,
+   "text": "MODEL CAPABILITY GDPval · HELM · MMLU τ-bench · SWE-bench · HAL USE-CASE EFFICACY EnterpriseVal fidelity · utility · efficiency reliability · assurance · oversight ENTERPRISE VALUE & RISK P&L impact · control effectiveness regulatory posture Gap 1 - transfer Occupation- or task-level scores do not transfer to a firm's own workflows, documents, policies and ground truth."
+  },
+  {
+   "id": "I12",
+   "page": 2,
+   "text": "Gap 2 - decision Quality metrics alone do not yield a defensible value-and-risk case a governance body can act on."
+  },
+  {
+   "id": "I13",
+   "page": 2,
+   "text": "Public benchmarks ask: what can the model do?"
+  },
+  {
+   "id": "I14",
+   "page": 2,
+   "text": "EnterpriseVal asks: is this use case fit, safe and worth scaling - here, with our data and controls?"
+  },
+  {
+   "id": "I15",
+   "page": 2,
+   "text": "Two gaps between public benchmarks and enterprise decisions.Capability benchmarks measure what a model can do on portable tasks."
+  },
+  {
+   "id": "I16",
+   "page": 2,
+   "text": "Enterprises must also establish transfer to their own workflows and ground truth (Gap 1) and convert quality metrics into a value-and-risk case a governance body can act on (Gap 2)."
+  },
+  {
+   "id": "I17",
+   "page": 2,
+   "text": "EnterpriseVal (eVal) treats evaluation as a systems problem: a repeatable pipeline that takes a frozen workflow configuration and a firm-specific task set and emits an auditable gate decision, an efficacy index and a value estimate with stated uncertainty."
+  },
+  {
+   "id": "I18",
+   "page": 2,
+   "text": "It sits between model benchmarks such as GDPval (Patwardhan et al., 2025), HELM (Liang et al., 2023) and the agent suites τ-bench (Yao et al., 2025; Barres et al., 2025), SWE-bench (Jimenez et al., 2024) and HAL (Kapoor et al., 2025a), and the model-risk-management regimes of regulated industries (Bank of England Prudential Regulation Authority, 2023)."
+  },
+  {
+   "id": "I19",
+   "page": 2,
+   "text": "It borrows GDPval’s blinded expert comparison, the reliability and cost metrics of the agentevaluation literature (Yao et al., 2025; Kapoor et al., 2025b; Rabanser et al., 2026), and the statistical hygiene of survey methodology, and adds decision rules and a value model that a risk committee can act on."
+  },
+  {
+   "id": "I20",
+   "page": 2,
+   "text": "A formal evaluation object, use case U and frozen configuration σ including human oversight, with an autonomy×consequenceevaluation-intensity matrix (§3)."
+  },
+  {
+   "id": "I21",
+   "page": 2,
+   "text": "A six-family metric catalogue with operational definitions, extending pilot fidelity metrics with reliability (passˆk), assurance and oversight metrics (§4)."
+  },
+  {
+   "id": "I22",
+   "page": 2,
+   "text": "A grading and statistical protocol: blinded experts with agreement targets, calibrated LLM-as-judge with prediction-powered correction, sample-size rules, configuration freeze and harness parity (§5)."
+  },
+  {
+   "id": "I23",
+   "page": 2,
+   "text": "A two-tier gate and Efficacy Index, given as algorithms, and a value-and-risk model with the reviewer catch rate as an explicit parameter (§6)."
+  },
+  {
+   "id": "I24",
+   "page": 2,
+   "text": "Documented pilot evidence from three workflows in a global bank, reported with limitations, and the experiments needed to complete validation (§7–§9)."
+  },
+  {
+   "id": "I25",
+   "page": 2,
+   "text": "Throughout we label claims as[Established](cited prior work),[Documented](our pilot),[Proposed](our design) or [Hypothesis]."
+  }
+ ],
+ "estimates_claimed": {
+  "E1_main": [
+   "A6"
+  ],
+  "E5_main": [
+   "A6"
+  ],
+  "E10_main": [
+   "A6"
+  ],
+  "E12_main": [
+   "A6"
+  ]
+ },
+ "main_unclaimed": [
+  "E2_main",
+  "E3_main",
+  "E4_main",
+  "E6_main",
+  "E7_main",
+  "E8_main",
+  "E9_main",
+  "E11_main",
+  "E13_main"
+ ],
+ "counts": {
+  "sentences": 7,
+  "results": 1,
+  "with_number": 1,
+  "without_number": 0,
+  "intro_gives_number": 0,
+  "restated": 0,
+  "exact": 0,
+  "consistent": 0,
+  "partial": 1,
+  "none": 0,
+  "numbers_stated": 6,
+  "numbers_found": 6
+ }
+}

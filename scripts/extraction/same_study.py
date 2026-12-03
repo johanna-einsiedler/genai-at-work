@@ -23,6 +23,17 @@ SAME_STUDY = {
                                       # The 2024 report alone carries lines of code changed and build counts
     "a2b5575a20df": "b63d14fecce9",   # Huang et al. (2026), SSRN "Too Late to Prune": the same 148 teams, task, model and pay; kept: the
                                       # later PsyArXiv version (June 2026); neither is a journal article, the pair is the user's to flip
+    # the widened search (ids nd…), found on 3 Dec 2026 when the papers' DOIs were looked up for the release: the search held the
+    # preprint and the article as two records
+    "nd2cb0fc4738": "nd405aec22a9",   # Hosanagar & Ahn, Designing human and generative AI collaboration: the arXiv record (2024) and the
+                                      # article in PNAS Nexus (10.1093/pnasnexus/pgag353); one PDF serves both records; kept: the article's
+    "nd6647fdbfdf": "ndf5e088b3ef",   # explainable AI in dermatological diagnosis: the arXiv preprint 2512.12500 and the article in Nature
+                                      # Medicine (10.1038/s41591-026-04553-w); kept: the article. The preprint's record holds 62 results, the article's 13
+    "nd38888267b3": "nd073631a5b8",   # arXiv 2403.05911 "Towards Optimizing Human-Centric Objectives in AI-Assisted Decision-Making" and its
+                                      # article in ACM TOCHI (10.1145/3815418); kept: the article. Every arm uses AI in both records
+    "ndc37dc92102": "43d60f4bf29e",   # a wrong file: the record is a Russian article on the consulting market (10.18334/epp.16.6.124921), the
+                                      # PDF placed under it is Dell'Acqua et al., Navigating the Jagged Technological Frontier, which the pool
+                                      # holds; the document check had noted the differing title. The record's own paper has no PDF
 }
 
 # One trial, two reports with different outcomes (the list of 24 Nov 2026): both reports stay in the analysis with their own
@@ -37,6 +48,17 @@ SAME_TRIAL = {
 
 DUPLICATES = frozenset(SAME_STUDY)
 
+# A record of the first search whose file is another paper's. The reference names one paper; the PDF placed under it, which was
+# read, judged and extracted, is a different paper, and the widened search holds that paper under its own reference. The analysis
+# takes the paper under the record named here; the record below leaves the release. Its own paper has not been read, so how the
+# first search's funnel counts it is still open (the user's decision of 3 Dec 2026 covers the release, not the funnel).
+WRONG_FILE = {
+    "0e925a5517f8": "nda42173426e",   # the record is Ragkhitwetsagul et al. (2025), "AIDev: Studying AI Coding Agents on GitHub"
+                                      # (10.4230/lipics.esem.2026.67); the PDF under it is Hamza, Siemon & Awan (2026), "Does Working
+                                      # with AI Agents Change How Developers Code, Test, and Review?" (10.2139/ssrn.7070979), byte for
+                                      # byte the widened record's file. Shown under the wrong name in the releases up to v6
+}
+
 # Excluded on review after the extraction: a human verdict that a paper the judge kept fails a criterion (the exclusion audit's
 # decoys, screening/fulltext/T1/other_criteria/audit/labels_reference.csv).
 EXCLUDED_ON_REVIEW = {
@@ -48,4 +70,4 @@ EXCLUDED_ON_REVIEW = {
     "46a4c264592c": "criterion 1: an agreeing against a disagreeing LLM; no arm without AI (Efendić & Van de Calseyde 2026)",
 }
 
-OUT_OF_ANALYSIS = DUPLICATES | frozenset(EXCLUDED_ON_REVIEW)
+OUT_OF_ANALYSIS = DUPLICATES | frozenset(EXCLUDED_ON_REVIEW) | frozenset(WRONG_FILE)

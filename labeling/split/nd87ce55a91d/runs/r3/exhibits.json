@@ -1,0 +1,256 @@
+{
+ "tables": [
+  {
+   "id": "TABLE I.",
+   "page": 6,
+   "caption": "RESULTS OF DIFFERENT RETRIEVAL CONFIGURATIONS",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Phase",
+      "Recall@5",
+      "Hallucination Rate",
+      "Avg.Response Time"
+     ],
+     "rows": [
+      [
+       "Baseline RAG",
+       "79.31%",
+       "Uncontrolled",
+       "~1.8s"
+      ],
+      [
+       "Hybrid Retrieval",
+       "95.84%",
+       "Partially Controlled",
+       "~2.1s"
+      ],
+      [
+       "Domain-Augmented RAG",
+       "99.35%",
+       "Strictly Controlled",
+       "~2.0s"
+      ]
+     ],
+     "markdown": "| Phase | Recall@5 | Hallucination Rate | Avg.Response Time |\n|---|---|---|---|\n| Baseline RAG | 79.31% | Uncontrolled | ~1.8s |\n| Hybrid Retrieval | 95.84% | Partially Controlled | ~2.1s |\n| Domain-Augmented RAG | 99.35% | Strictly Controlled | ~2.0s |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 6,
+   "cells_found": 6,
+   "check": "table_cells"
+  }
+ ],
+ "figures": [
+  {
+   "id": "Fig. 1.",
+   "page": 2,
+   "caption": "Advantage Radar Chart",
+   "numbers": [],
+   "note": "A radar chart summarizing advantages. No numbers are printed.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Fig. 2.",
+   "page": 3,
+   "caption": "Three stage progressive RAG optimization flowchart",
+   "numbers": [],
+   "note": "A flowchart outlining RAG optimization phases. No printed numbers in the caption.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Fig. 3.",
+   "page": 4,
+   "caption": "System Architecture Diagram",
+   "numbers": [],
+   "note": "A diagram of the system's layered architecture. No numbers are printed.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  }
+ ],
+ "text_numbers": [
+  {
+   "page": 1,
+   "quote": "In China alone, there are approximately 95 million individuals suffering from depression, with over 280,000 suicides annually [1].",
+   "about": "Number of individuals with depression and suicides annually in China.",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "Target pricing ≤20% of tr aditional counseling; our operations show >80% cost reduction.",
+   "about": "Target pricing compared to traditional counseling and observed cost reduction.",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "Two requirements: crisis detection accuracy >95% (e.g., CA+ enhances safety in crisis scenarios [12]); and zero hallucination, enforced by grounding outputs in audited, authoritative knowledge bases.",
+   "about": "Crisis detection accuracy requirement.",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "Our system serves >30,000 users monthly, evidencing robust capacity and headroom for growth.",
+   "about": "Number of users served monthly by the system.",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "Cons: rigid interaction, poor generalization beyond scripts, low personalization; overall accuracy typically <60%, yielding suboptimal user experience.",
+   "about": "Overall accuracy typically yielded by rule-driven systems.",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "However, baseline RAG on counseling corpora often yields Top-k recall accuracy <70%.",
+   "about": "Baseline RAG Top-k recall accuracy on counseling corpora.",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "Baseline experiments confirm that in medical Q&A scenarios, the Top -5 recall accuracy from a single path often falls below 70%, limiting its applicability in high-risk mental health interventions.",
+   "about": "Top-5 recall accuracy from a single path in baseline experiments.",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "Experimental results showed that the Top- 5 recall accuracy for these single -path methods were 63.25% and 60.31%, respectively (referencing AICA-P17), which are insufficient for high-reliability scenarios.",
+   "about": "Top-5 recall accuracy for single-path methods in experiments.",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "This approach resulted in a Top -5 recall accuracy of 94.28% in the experiment (AICA -P17, “Multi- path Retrieval and Re -ranking 1”), significantly outperforming the single -path methods and meeting the clinical usability threshold.",
+   "about": "Top-5 recall accuracy of the hybrid retrieval approach.",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "In the final experiment (AICA -P17, “ Multi-path Retrieval and Re- ranking 3” ), this optimization strategy raised the Top-5 recall accuracy to 99.35%, with a generation accuracy of 88.23%, fully meeting the design goals for high safety and zero hallucination.",
+   "about": "Top-5 recall accuracy and generation accuracy achieved in the final experiment.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "First, the mental health knowledge base, which contains over 50,000 anonymized psychological Q&A data covering typical psychological scenarios such as anxiety, depression, and interpersonal conflicts, providing rich semantic support for upper -layer intelligent components.",
+   "about": "Number of anonymized psychological Q&A data in the mental health knowledge base.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "The AI digital agent module can automatically handle around 70% of routine psychological responses, such as emotional regul ation advice and explanations for common psychological issues, effectively alleviating the workload of human experts.",
+   "about": "Percentage of routine psychological responses handled automatically by the AI digital agent.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "For more complex and high- risk user scenarios, the system is equipped with an expert assistance panel, which displays real -time user profile metrics, including emotion heatmaps, stress source identification, and suicide risk scores (0–100).",
+   "about": "Range for suicide risk scores.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "To ensure the system’s availability and scalability under high concurrency, the project is deployed on the Tencent Cloud TKE platform, utilizing a containerized cluster architecture to handle a peak QPS of 2000.",
+   "about": "Peak QPS handled by the containerized cluster architecture.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "Instant Response: The AI digital agent serves as the user's first point of contact, ensuring an average response time of less th an 2 seconds, providing immediate and uninterrupted support.",
+   "about": "Average response time ensured by the AI digital agent.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "According to the system's operational data (AICA -P11), this model has increased the overall efficiency of human experts by over 200%, allowing experts to focus their energy on the most critical communication and intervention tasks.",
+   "about": "Increase in overall efficiency of human experts.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "This test set contains 2,000 expert -labeled Q&A pairs specifically designed to assess the system's performance in complex and high-risk scenarios.",
+   "about": "Number of expert-labeled Q&A pairs in the custom-built test set.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "This metric indicates the proportion of correct answers within the top 5 knowledge segments retrieved by the system.",
+   "about": "Number of retrieved knowledge segments considered for the recall accuracy metric.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "Average Response Time: Measures the system's real-time performance, with the target being under 2 seconds to ensure a good user experience [39].",
+   "about": "Target average response time.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "User Satisfaction: Measured through the Net Promoter Score (NPS), with the target being an NPS score above 70, indicating a very high level of user recommendation willingness [41].",
+   "about": "Target Net Promoter Score (NPS) for user satisfaction.",
+   "check": "other_page"
+  },
+  {
+   "page": 6,
+   "quote": "The baseline RAG recall rate (Top -5 of single -path vector retrieval in AICA -P17 was 79.31%) fell short of clinical application requirements, with an uncontrollable hallucination rate.",
+   "about": "Baseline RAG Top-5 recall rate.",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "After introducing hybrid retrieval, the recall rate s ignificantly improved to 95.84%, demonstrating the effectiveness of integrating multiple signals.",
+   "about": "Recall rate after the introduction of hybrid retrieval.",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "The final domain-enhanced RAG, through tokenization optimization, dynamic weighting, and the re -ranking model, elevated the recall accuracy to an excellent 99 .35%.",
+   "about": "Recall accuracy after applying final domain-enhanced RAG optimization.",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "The system quickly gained user recognition, with monthly service usage consistently exceeding 30,000+ users (AICA-P11).",
+   "about": "Number of monthly users.",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "User satisfaction (NPS) remained above 75, far surpassing the expected target, indicating a high level of user trust and willingness to recommend this new service model.",
+   "about": "Sustained user satisfaction (NPS) score.",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "After integrating the system, the average number of cases handled per day by cooperating mental health experts increased from 20 to 60 (calculated from the 200% efficiency increase in AICA -P11), boosting expert efficiency by 200%.",
+   "about": "Average number of cases handled per day by experts before and after integration, and percentage efficiency boost.",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "By handling a large number of routine issues through AI, the average cost per effective consultation was reduced from approximately 200 RMB in the market to 40 RMB (calculated from the 80% cost reduction in AICA -P11), cutting costs by 80%.",
+   "about": "Average cost reduction per effective consultation.",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Through a three-stage progressive RAG optimization and expert collaboration mechanism, the system achieved a professional knowledge Top- 5 recall rate of 99.35% on a custom -built complex test set, laying the foundation for clinically safe applications.",
+   "about": "Professional knowledge Top-5 recall rate achieved by the optimized system.",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "The system has been running stably for 6 months with zero incidents, and thousands of high- risk scenarios were promptly transfer red for human expert intervention, validating the robustness of the safety framework.",
+   "about": "Months of stable running and number of incidents recorded.",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Additionally, the system reduced the cost per service by 80%, significantly improved expert efficiency, and achieved both accessibility and depth, forming a sustainable b usiness and social model.",
+   "about": "Percentage reduction in cost per service.",
+   "check": "page"
+  }
+ ]
+}

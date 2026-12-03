@@ -290,3 +290,31 @@ The removed working files are in the git history:
 - the per-round keys, the labelling pages and the intermediate gold files: `git log --diff-filter=D --stat -- screening/`.
 
 `final/` holds an older replication copy that still includes some of them.
+
+## Flagged papers, and the widened search in a release (3 December 2026)
+
+`python3 -m scripts.extraction.review_flagged --page` gathers every included Work experiments paper that is flagged
+for a person, from the first pool and the widened search, into `labeling/review_flagged/flagged.csv` and a local page
+`labeling/review_flagged/review.html` (not committed: it links to the PDFs on this computer). A paper is listed when
+its record contradicts a criterion (no reference arm without AI, no performance outcome, a design that is not
+identified, every size at 200 or under, a sample size neither the gate nor the record settles), when a headline
+estimate scores high on the triage, when the full-text judge flagged it, or when its text cannot be read. The page
+shows the flags, what the record says on them with the quoted passages, and takes one decision per paper; the answers
+stay in the browser and are exported as JSON. On 3 December: 60 papers, 22 of the pool and 38 of the widened search.
+
+The widened search's papers that are in so far went into the dashboard's release the same day, flagged ones included
+(the user's choice): `screening/scopes/no_design/fulltext/to_release_20261203.txt` (92 papers: 59 without a flag, 33
+flagged). `second_reports.csv` beside it lists the records left out as another report of a paper already held, or as
+a wrong file: two other versions of pool papers, three preprints whose article is also in the widened set (found
+through the DOI lookup), and one record whose PDF is a pool paper. Of the 266 widened papers extracted, 135 are
+excluded on sample size by their record and 37 by the document check.
+
+Later on 3 December the last 17 of these went into the release (9 whose PDF lies on the external drive, 8 whose task labels
+were outstanding). One of them, `nda42173426e` (Hamza, Siemon & Awan 2026), turned out to be the paper whose PDF sat under
+the first pool's record `0e925a5517f8` (Ragkhitwetsagul et al., "AIDev"): the two files are the same byte for byte, so the
+pool record had been read, judged and extracted from another paper's file. On the user's decision the widened record
+stands for the paper and the pool record leaves the release (`WRONG_FILE` in `scripts/extraction/same_study.py`, a row in
+`second_reports.csv`). Open: how the first pool's funnel counts the AIDev record, whose own paper has not been read. The
+review page then lists 59 papers (21 of the pool, 38 of the widened search), and gives the same list whether or not the
+drive is connected: an unreadable scan stays on it also where the record found no sample size.
+

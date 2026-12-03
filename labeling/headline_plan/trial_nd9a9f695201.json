@@ -1,0 +1,4826 @@
+{
+ "record_id": "nd9a9f695201",
+ "title": "NextGen Interview Portal: An AI-Powered Virtual Recruitment System with Integrated Multi-Stage Assessment and Advanced Proctoring",
+ "at": "2026-12-03 16:39",
+ "model": "gemini-3.1-pro-preview",
+ "usage": {
+  "input_tokens": 41111,
+  "output_tokens": 7274,
+  "thinking_tokens": 18205
+ },
+ "cost": 0.38797,
+ "tasks": [
+  {
+   "quote": "Preliminary testing of the NextGen Interview Portal demonstrates significant improvements over traditional recruitment methods as shown in Table 2.",
+   "page": 5,
+   "task_id": "T1",
+   "name": "Preliminary testing of the NextGen Interview Portal",
+   "description": "Preliminary testing comparing the NextGen Interview Portal to traditional recruitment methods across various performance metrics.",
+   "sample": "100 recruiters and 250 candidates",
+   "check": "page"
+  },
+  {
+   "quote": "The Resume Screening Module successfully extracted structured information from 95% of test resumes in various formats (PDF, DOCX, TXT).",
+   "page": 5,
+   "task_id": "T2",
+   "name": "Resume screening comparison",
+   "description": "Evaluation of the Resume Screening Module's ML-based ranking system against traditional keyword-matching ATS systems.",
+   "sample": "Test resumes",
+   "check": "page"
+  },
+  {
+   "quote": "Speech emotion recognition added complementary information, with multimodal fusion improving overall emotion detection accuracy to 87% compared to single-modality approaches.",
+   "page": 6,
+   "task_id": "T3",
+   "name": "Emotion detection comparison",
+   "description": "Evaluation of the multimodal fusion approach for emotion detection accuracy against single-modality approaches.",
+   "sample": "Candidate interview signals",
+   "check": "page"
+  },
+  {
+   "quote": "The transcription process handles background noise through noise-aware preprocessing to improve real-world reliability [11].",
+   "page": 4,
+   "task_id": "T4",
+   "name": "Speech-to-text transcription evaluation",
+   "description": "Evaluation of the speech-to-text conversion using noise-aware preprocessing in suboptimal recording conditions.",
+   "sample": "Candidate audio responses in suboptimal recording conditions",
+   "check": "page"
+  },
+  {
+   "quote": "The Aptitude Test Module demonstrated 98.2% accuracy when compared with manual evaluation across 500 test cases.",
+   "page": 5,
+   "task_id": "T5",
+   "name": "Aptitude Test accuracy evaluation",
+   "description": "Evaluation of the Aptitude Test Module's grading accuracy against manual evaluation.",
+   "sample": "500 test cases",
+   "check": "page"
+  },
+  {
+   "quote": "NLP-based answer analysis demonstrated 88% agreement with human evaluators on technical correctness and 85% on communication quality assessment.",
+   "page": 6,
+   "task_id": "T6",
+   "name": "NLP-based answer analysis evaluation",
+   "description": "Evaluation of the NLP-based answer analysis agreement with human evaluators on technical correctness and communication quality.",
+   "sample": "Interview answers",
+   "check": "page"
+  },
+  {
+   "quote": "The NLP-based skill matching demonstrated 88% agreement with human recruiters in identifying qualified candidates, while significantly reducing screening time from 8 hours to 15 minutes for 100 resumes.",
+   "page": 5,
+   "task_id": "T7",
+   "name": "NLP-based skill matching evaluation",
+   "description": "Evaluation of the NLP-based skill matching agreement with human recruiters.",
+   "sample": "100 resumes",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS. NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day",
+   "page": 5,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Traditional recruitment methods",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Traditional recruitment methods without the NextGen portal.",
+   "sample": "100 recruiters and 250 candidates",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The proposed NextGen Interview Portal seeks to address these challenges by offering a unified, web-based virtual recruitment system that integrates all stages of hiring within a single platform.",
+   "page": 1,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "NextGen Interview Portal",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "The NextGen Interview Portal, an AI-powered virtual recruitment system.",
+   "sample": "100 recruiters and 250 candidates",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The ML-based ranking system recovered 23% more qualified candidates compared to traditional keyword-matching ATS systems.",
+   "page": 5,
+   "arm_id": "C2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "Traditional keyword-matching ATS systems",
+   "is_reference": true,
+   "control_type": "placebo_tool",
+   "treatment": "Traditional applicant tracking systems using keyword matching.",
+   "sample": "Test resumes",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "ML-based Ranking utilizes machine learning classifiers (SVM, Random Forest) trained on historical hiring data to rank candidates based on likelihood of success.",
+   "page": 3,
+   "arm_id": "T2",
+   "task_ids": [
+    "T2"
+   ],
+   "label": "ML-based ranking system",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "An ML-based resume ranking system using NLP and machine learning classifiers.",
+   "sample": "Test resumes",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Speech emotion recognition added complementary information, with multimodal fusion improving overall emotion detection accuracy to 87% compared to single-modality approaches.",
+   "page": 6,
+   "arm_id": "C3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Single-modality approaches",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Emotion detection using single-modality approaches (e.g., facial or speech only).",
+   "sample": "Candidate interview signals",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The system implements comprehensive multimodal emotion analysis combining facial and speech signals [9].",
+   "page": 4,
+   "arm_id": "T3",
+   "task_ids": [
+    "T3"
+   ],
+   "label": "Multimodal fusion",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Multimodal fusion combining facial, speech, and gestural cues.",
+   "sample": "Candidate interview signals",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Noise-aware preprocessing improved transcription quality in suboptimal recording conditions by 12%.",
+   "page": 6,
+   "arm_id": "C4",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Standard preprocessing",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Standard speech-to-text conversion without noise-aware preprocessing.",
+   "sample": "Candidate audio responses in suboptimal recording conditions",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The transcription process handles background noise through noise-aware preprocessing to improve real-world reliability [11].",
+   "page": 4,
+   "arm_id": "T4",
+   "task_ids": [
+    "T4"
+   ],
+   "label": "Noise-aware preprocessing",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Noise-aware preprocessing applied to speech-to-text conversion.",
+   "sample": "Candidate audio responses in suboptimal recording conditions",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The Aptitude Test Module demonstrated 98.2% accuracy when compared with manual evaluation across 500 test cases.",
+   "page": 5,
+   "arm_id": "C5",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Manual evaluation",
+   "is_reference": true,
+   "control_type": "expert_benchmark",
+   "treatment": "Manual evaluation of aptitude test cases serving as the ground truth.",
+   "sample": "500 test cases",
+   "n": 500,
+   "n_quote": "The Aptitude Test Module demonstrated 98.2% accuracy when compared with manual evaluation across 500 test cases.",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "The Aptitude Test Module employs an automated grading algorithm that compares candidate answers with a predefined solution bank.",
+   "page": 4,
+   "arm_id": "T5",
+   "task_ids": [
+    "T5"
+   ],
+   "label": "Aptitude Test Module",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Automated grading algorithm of the Aptitude Test Module.",
+   "sample": "500 test cases",
+   "n": 500,
+   "n_quote": "The Aptitude Test Module demonstrated 98.2% accuracy when compared with manual evaluation across 500 test cases.",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "NLP-based answer analysis demonstrated 88% agreement with human evaluators on technical correctness and 85% on communication quality assessment.",
+   "page": 6,
+   "arm_id": "C6",
+   "task_ids": [
+    "T6"
+   ],
+   "label": "Human evaluators",
+   "is_reference": true,
+   "control_type": "expert_benchmark",
+   "treatment": "Human evaluators assessing technical correctness and communication quality.",
+   "sample": "Interview answers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "Once text is extracted, NLP algorithms perform multi-dimensional analysis. Semantic Analysis uses transformer-based models (e.g., Hugging Face Transformers) to evaluate answer relevance, technical accuracy, and completeness [4].",
+   "page": 4,
+   "arm_id": "T6",
+   "task_ids": [
+    "T6"
+   ],
+   "label": "NLP-based answer analysis",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "NLP algorithms performing semantic and sentiment analysis on interview answers.",
+   "sample": "Interview answers",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "The NLP-based skill matching demonstrated 88% agreement with human recruiters in identifying qualified candidates, while significantly reducing screening time from 8 hours to 15 minutes for 100 resumes.",
+   "page": 5,
+   "arm_id": "C7",
+   "task_ids": [
+    "T7"
+   ],
+   "label": "Human recruiters",
+   "is_reference": true,
+   "control_type": "expert_benchmark",
+   "treatment": "Human recruiters manually identifying qualified candidates.",
+   "sample": "100 resumes",
+   "n": 100,
+   "n_quote": "The NLP-based skill matching demonstrated 88% agreement with human recruiters in identifying qualified candidates, while significantly reducing screening time from 8 hours to 15 minutes for 100 resumes.",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Skill Matching employs semantic models to compare these skills with job requirements, identifying relevant synonyms and related competencies.",
+   "page": 3,
+   "arm_id": "T7",
+   "task_ids": [
+    "T7"
+   ],
+   "label": "NLP-based skill matching",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "NLP-based skill matching semantic models to compare skills with job requirements.",
+   "sample": "100 resumes",
+   "n": 100,
+   "n_quote": "The NLP-based skill matching demonstrated 88% agreement with human recruiters in identifying qualified candidates, while significantly reducing screening time from 8 hours to 15 minutes for 100 resumes.",
+   "n_page": 5,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS. NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day",
+   "page": 5,
+   "outcome_id": "O1",
+   "measure": "Avg Time-to-Hire",
+   "unit": "days",
+   "direction": "down",
+   "how_measured": "Average time required to complete the hiring process.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS. NEXTGEN PORTAL Metric Traditional NextGen Resume Screening 8 hrs/100 15 min/100",
+   "page": 5,
+   "outcome_id": "O2",
+   "measure": "Resume Screening time",
+   "unit": "hours or minutes per 100 resumes",
+   "direction": "down",
+   "how_measured": "Time required to screen 100 resumes.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "near_page"
+  },
+  {
+   "quote": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS. NEXTGEN PORTAL Metric Traditional NextGen Screening Efficiency Baseline +40%",
+   "page": 5,
+   "outcome_id": "O3",
+   "measure": "Screening Efficiency",
+   "unit": "percentage increase",
+   "direction": "up",
+   "how_measured": "System efficiency in screening candidates compared to baseline.",
+   "finding_type": "productivity_time",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "efficiency",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS. NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume",
+   "page": 5,
+   "outcome_id": "O4",
+   "measure": "Bias Reduction",
+   "unit": "percentage increase",
+   "direction": "up",
+   "how_measured": "Reduction in hiring bias compared to baseline.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "model_quote": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS. NEXTGEN PORTAL Metric Traditional NextGen Bias Reduction Baseline +25%",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS. NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume Screening",
+   "page": 5,
+   "outcome_id": "O5",
+   "measure": "Candidate Satisfaction",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "Candidate satisfaction with the recruitment process.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "model_quote": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS. NEXTGEN PORTAL Metric Traditional NextGen Candidate Satisfaction 65% 85%",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS. NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume",
+   "page": 5,
+   "outcome_id": "O6",
+   "measure": "Assessment Integrity",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "Integrity rate of the assessments conducted.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "model_quote": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS. NEXTGEN PORTAL Metric Traditional NextGen Assessment Integrity 70% 95%",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS. NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume",
+   "page": 5,
+   "outcome_id": "O7",
+   "measure": "Technical Accuracy",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "Accuracy of the technical assessment and overall system evaluation.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "model_quote": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS. NEXTGEN PORTAL Metric Traditional NextGen Technical Accuracy 75% 92%",
+   "check": "snapped"
+  },
+  {
+   "quote": "The ML-based ranking system recovered 23% more qualified candidates compared to traditional keyword-matching ATS systems.",
+   "page": 5,
+   "outcome_id": "O8",
+   "measure": "Qualified candidates recovered",
+   "unit": "percent increase",
+   "direction": "up",
+   "how_measured": "Number of qualified candidates recovered by the system compared to baseline.",
+   "finding_type": "productivity_time",
+   "measure_kind": "output_count",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page",
+   "finding_type_model": "productivity_quality"
+  },
+  {
+   "quote": "Speech emotion recognition added complementary information, with multimodal fusion improving overall emotion detection accuracy to 87% compared to single-modality approaches.",
+   "page": 6,
+   "outcome_id": "O9",
+   "measure": "Emotion detection accuracy",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "Accuracy of emotion detection compared to single-modality benchmarks.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Noise-aware preprocessing improved transcription quality in suboptimal recording conditions by 12%.",
+   "page": 6,
+   "outcome_id": "O10",
+   "measure": "Transcription quality improvement",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "Improvement in transcription quality in suboptimal recording conditions.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "other",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": "quality_score",
+   "check": "page"
+  },
+  {
+   "quote": "The Aptitude Test Module demonstrated 98.2% accuracy when compared with manual evaluation across 500 test cases.",
+   "page": 5,
+   "outcome_id": "O11",
+   "measure": "Grading accuracy",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "Accuracy of automated grading compared to manual evaluation.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "NLP-based answer analysis demonstrated 88% agreement with human evaluators on technical correctness and 85% on communication quality assessment.",
+   "page": 6,
+   "outcome_id": "O12",
+   "measure": "Agreement on technical correctness",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "Agreement rate with human evaluators on technical correctness.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "NLP-based answer analysis demonstrated 88% agreement with human evaluators on technical correctness and 85% on communication quality assessment.",
+   "page": 6,
+   "outcome_id": "O13",
+   "measure": "Agreement on communication quality",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "Agreement rate with human evaluators on communication quality.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The NLP-based skill matching demonstrated 88% agreement with human recruiters in identifying qualified candidates, while significantly reducing screening time from 8 hours to 15 minutes for 100 resumes.",
+   "page": 5,
+   "outcome_id": "O14",
+   "measure": "Agreement in identifying qualified candidates",
+   "unit": "percent",
+   "direction": "up",
+   "how_measured": "Agreement rate with human recruiters.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "output",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS. NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day",
+   "page": 5,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Preliminary testing of the NextGen Interview Portal, NextGen Interview Portal versus Traditional recruitment methods on Avg Time-to-Hire.",
+   "check": "page"
+  },
+  {
+   "quote": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS. NEXTGEN PORTAL Metric Traditional NextGen Resume Screening 8 hrs/100 15 min/100",
+   "page": 5,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Preliminary testing of the NextGen Interview Portal, NextGen Interview Portal versus Traditional recruitment methods on Resume Screening time.",
+   "check": "near_page"
+  },
+  {
+   "quote": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS. NEXTGEN PORTAL Metric Traditional NextGen Screening Efficiency Baseline +40%",
+   "page": 5,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Preliminary testing of the NextGen Interview Portal, NextGen Interview Portal versus Traditional recruitment methods on Screening Efficiency.",
+   "check": "table_cells"
+  },
+  {
+   "quote": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS. NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume",
+   "page": 5,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Preliminary testing of the NextGen Interview Portal, NextGen Interview Portal versus Traditional recruitment methods on Bias Reduction.",
+   "model_quote": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS. NEXTGEN PORTAL Metric Traditional NextGen Bias Reduction Baseline +25%",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS. NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume Screening",
+   "page": 5,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Preliminary testing of the NextGen Interview Portal, NextGen Interview Portal versus Traditional recruitment methods on Candidate Satisfaction.",
+   "model_quote": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS. NEXTGEN PORTAL Metric Traditional NextGen Candidate Satisfaction 65% 85%",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS. NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume",
+   "page": 5,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Preliminary testing of the NextGen Interview Portal, NextGen Interview Portal versus Traditional recruitment methods on Assessment Integrity.",
+   "model_quote": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS. NEXTGEN PORTAL Metric Traditional NextGen Assessment Integrity 70% 95%",
+   "check": "snapped"
+  },
+  {
+   "quote": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS. NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume",
+   "page": 5,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 2"
+   ],
+   "statement": "In Preliminary testing of the NextGen Interview Portal, NextGen Interview Portal versus Traditional recruitment methods on Technical Accuracy.",
+   "model_quote": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS. NEXTGEN PORTAL Metric Traditional NextGen Technical Accuracy 75% 92%",
+   "check": "snapped"
+  },
+  {
+   "quote": "The ML-based ranking system recovered 23% more qualified candidates compared to traditional keyword-matching ATS systems.",
+   "page": 5,
+   "estimand_id": "E8",
+   "task_id": "T2",
+   "arm_id": "T2",
+   "vs_arm_id": "C2",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_no_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Resume screening comparison, ML-based ranking system versus Traditional keyword-matching ATS systems on Qualified candidates recovered.",
+   "check": "page"
+  },
+  {
+   "quote": "Speech emotion recognition added complementary information, with multimodal fusion improving overall emotion detection accuracy to 87% compared to single-modality approaches.",
+   "page": 6,
+   "estimand_id": "E9",
+   "task_id": "T3",
+   "arm_id": "T3",
+   "vs_arm_id": "C3",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_vs_ai",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Emotion detection comparison, Multimodal fusion versus Single-modality approaches on Emotion detection accuracy.",
+   "check": "page"
+  },
+  {
+   "quote": "Noise-aware preprocessing improved transcription quality in suboptimal recording conditions by 12%.",
+   "page": 6,
+   "estimand_id": "E10",
+   "task_id": "T4",
+   "arm_id": "T4",
+   "vs_arm_id": "C4",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Speech-to-text transcription evaluation, Noise-aware preprocessing versus Standard preprocessing on Transcription quality improvement.",
+   "check": "page"
+  },
+  {
+   "quote": "The Aptitude Test Module demonstrated 98.2% accuracy when compared with manual evaluation across 500 test cases.",
+   "page": 5,
+   "estimand_id": "E11",
+   "task_id": "T5",
+   "arm_id": "T5",
+   "vs_arm_id": "C5",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In Aptitude Test accuracy evaluation, Aptitude Test Module versus Manual evaluation on Grading accuracy.",
+   "check": "page"
+  },
+  {
+   "quote": "NLP-based answer analysis demonstrated 88% agreement with human evaluators on technical correctness and 85% on communication quality assessment.",
+   "page": 6,
+   "estimand_id": "E12",
+   "task_id": "T6",
+   "arm_id": "T6",
+   "vs_arm_id": "C6",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In NLP-based answer analysis evaluation, NLP-based answer analysis versus Human evaluators on Agreement on technical correctness.",
+   "check": "page"
+  },
+  {
+   "quote": "NLP-based answer analysis demonstrated 88% agreement with human evaluators on technical correctness and 85% on communication quality assessment.",
+   "page": 6,
+   "estimand_id": "E13",
+   "task_id": "T6",
+   "arm_id": "T6",
+   "vs_arm_id": "C6",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In NLP-based answer analysis evaluation, NLP-based answer analysis versus Human evaluators on Agreement on communication quality.",
+   "check": "page"
+  },
+  {
+   "quote": "The NLP-based skill matching demonstrated 88% agreement with human recruiters in identifying qualified candidates, while significantly reducing screening time from 8 hours to 15 minutes for 100 resumes.",
+   "page": 5,
+   "estimand_id": "E14",
+   "task_id": "T7",
+   "arm_id": "T7",
+   "vs_arm_id": "C7",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "vs_benchmark",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In NLP-based skill matching evaluation, NLP-based skill matching versus Human recruiters on Agreement in identifying qualified candidates.",
+   "check": "page"
+  }
+ ],
+ "estimates": [
+  {
+   "estimate_id": "est_E1",
+   "estimand_id": "E1",
+   "role": "main",
+   "why_role": "Main performance comparison reported in the results table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "NextGen",
+    "row": "Avg Time-to-Hire",
+    "page": 5
+   },
+   "specification": "Raw comparison of metrics",
+   "n_ref": null,
+   "mean_ref": 45,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 1,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "97.8%",
+   "effect_value": -97.8,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Avg Time-to-Hire | 45 days | 1 day",
+   "page": 5,
+   "text_quote": "Preliminary results demonstrate substantial improvements in key metrics: 40% enhancement in screening efficiency, 25% reduction in bias, 97.8% decrease in time-to-hire...",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E2",
+   "estimand_id": "E2",
+   "role": "main",
+   "why_role": "Main performance comparison reported in the results table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "NextGen",
+    "row": "Resume Screening",
+    "page": 5
+   },
+   "specification": "Raw comparison of metrics",
+   "n_ref": null,
+   "mean_ref": 8,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 15,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Resume Screening | 8 hrs/100 | 15 min/100",
+   "page": 5,
+   "text_quote": "...and dramatic reduction in resume screening time from 8 hours to 15 minutes per 100 candidates.",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E3",
+   "estimand_id": "E3",
+   "role": "main",
+   "why_role": "Main performance comparison reported in the results table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "NextGen",
+    "row": "Screening Efficiency",
+    "page": 5
+   },
+   "specification": "Raw comparison of metrics",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+40%",
+   "effect_value": 40,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "+40%",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Screening Efficiency | Baseline | +40%",
+   "page": 5,
+   "text_quote": "40% enhancement in screening efficiency",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E4",
+   "estimand_id": "E4",
+   "role": "main",
+   "why_role": "Main performance comparison reported in the results table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "NextGen",
+    "row": "Bias Reduction",
+    "page": 5
+   },
+   "specification": "Raw comparison of metrics",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "+25%",
+   "effect_value": 25,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": "+25%",
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Bias Reduction | Baseline | +25%",
+   "page": 5,
+   "text_quote": "25% reduction in bias",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E5",
+   "estimand_id": "E5",
+   "role": "main",
+   "why_role": "Main performance comparison reported in the results table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "NextGen",
+    "row": "Candidate Satisfaction",
+    "page": 5
+   },
+   "specification": "Raw comparison of metrics",
+   "n_ref": null,
+   "mean_ref": 65,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 85,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Candidate Satisfaction | 65% | 85%",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E6",
+   "estimand_id": "E6",
+   "role": "main",
+   "why_role": "Main performance comparison reported in the results table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "NextGen",
+    "row": "Assessment Integrity",
+    "page": 5
+   },
+   "specification": "Raw comparison of metrics",
+   "n_ref": null,
+   "mean_ref": 70,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 95,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Assessment Integrity | 70% | 95%",
+   "page": 5,
+   "text_quote": "95% assessment integrity",
+   "text_page": 7,
+   "check": "page",
+   "text_check": "page"
+  },
+  {
+   "estimate_id": "est_E7",
+   "estimand_id": "E7",
+   "role": "main",
+   "why_role": "Main performance comparison reported in the results table.",
+   "source": {
+    "exhibit": "Table 2",
+    "panel": null,
+    "column": "NextGen",
+    "row": "Technical Accuracy",
+    "page": 5
+   },
+   "specification": "Raw comparison of metrics",
+   "n_ref": null,
+   "mean_ref": 75,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": 92,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": null,
+   "effect_value": null,
+   "effect_type": null,
+   "effect_units": null,
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": null,
+   "effect_scale": null,
+   "regressor": null,
+   "mean_ref_kind": "outcome_mean",
+   "mean_ref_where": "same",
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Technical Accuracy | 75% | 92%",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E8",
+   "estimand_id": "E8",
+   "role": "main",
+   "why_role": "Main result reported in the text for the resume screening comparison.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Raw text comparison",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "23%",
+   "effect_value": 23,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The ML-based ranking system recovered 23% more qualified candidates compared to traditional keyword-matching ATS systems.",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E10",
+   "estimand_id": "E10",
+   "role": "main",
+   "why_role": "Main text result for speech-to-text evaluation.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Raw text comparison",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "12%",
+   "effect_value": 12,
+   "effect_type": "percent_change",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "itt",
+   "effect_type_proposed": null,
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "Noise-aware preprocessing improved transcription quality in suboptimal recording conditions by 12%.",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E11",
+   "estimand_id": "E11",
+   "role": "main",
+   "why_role": "Main text result for aptitude test evaluation.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Raw text comparison",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": 500,
+   "effect_reported": "98.2%",
+   "effect_value": 98.2,
+   "effect_type": "other",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": "agreement",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The Aptitude Test Module demonstrated 98.2% accuracy when compared with manual evaluation across 500 test cases.",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E12",
+   "estimand_id": "E12",
+   "role": "main",
+   "why_role": "Main text result for NLP-based answer analysis.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Raw text comparison",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "88%",
+   "effect_value": 88,
+   "effect_type": "other",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": "agreement",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "NLP-based answer analysis demonstrated 88% agreement with human evaluators on technical correctness and 85% on communication quality assessment.",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E13",
+   "estimand_id": "E13",
+   "role": "main",
+   "why_role": "Main text result for NLP-based answer analysis.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 6
+   },
+   "specification": "Raw text comparison",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "85%",
+   "effect_value": 85,
+   "effect_type": "other",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": "agreement",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "NLP-based answer analysis demonstrated 88% agreement with human evaluators on technical correctness and 85% on communication quality assessment.",
+   "page": 6,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  },
+  {
+   "estimate_id": "est_E14",
+   "estimand_id": "E14",
+   "role": "main",
+   "why_role": "Main text result for NLP-based skill matching.",
+   "source": {
+    "exhibit": "text",
+    "panel": null,
+    "column": null,
+    "row": null,
+    "page": 5
+   },
+   "specification": "Raw text comparison",
+   "n_ref": null,
+   "mean_ref": null,
+   "sd_ref": null,
+   "n_treat": null,
+   "mean_treat": null,
+   "sd_treat": null,
+   "n_obs": null,
+   "effect_reported": "88%",
+   "effect_value": 88,
+   "effect_type": "other",
+   "effect_units": "percent",
+   "se": null,
+   "ci_low": null,
+   "ci_high": null,
+   "p_value": null,
+   "p_reported": null,
+   "statistic": null,
+   "cluster_level": null,
+   "estimand_type": "not_applicable",
+   "effect_type_proposed": "agreement",
+   "cell_as_printed": null,
+   "se_cell_as_printed": null,
+   "sign_as_printed": "effect_of_ai",
+   "effect_scale": "percent",
+   "regressor": "assignment",
+   "mean_ref_kind": null,
+   "mean_ref_where": null,
+   "mean_ref_quote": null,
+   "mean_ref_page": null,
+   "placement_quote": null,
+   "placement_page": null,
+   "quote": "The NLP-based skill matching demonstrated 88% agreement with human recruiters in identifying qualified candidates...",
+   "page": 5,
+   "text_quote": null,
+   "text_page": null,
+   "check": "page"
+  }
+ ],
+ "units": [
+  {
+   "id": "U1",
+   "task": "T1",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "estimands": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "estimates": [
+    "est_E1",
+    "est_E2",
+    "est_E3"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Preliminary testing of the NextGen Interview Portal demonstrates significant improvements over traditional recruitment methods as shown in Table 2.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Traditional recruitment methods",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "100 recruiters and 250 candidates",
+      "n_arm": 350
+     },
+     {
+      "arm_id": "T1",
+      "label": "NextGen Interview Portal",
+      "is_reference": false,
+      "ai_model": "NextGen Interview Portal",
+      "ai_role": "ai_acts_human_oversees",
+      "is_agentic": true,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "100 recruiters and 250 candidates",
+      "n_arm": 350
+     }
+    ]
+   }
+  },
+  {
+   "id": "U2",
+   "task": "T1",
+   "category": "secondary_outcome",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O4",
+    "O5"
+   ],
+   "estimands": [
+    "E4",
+    "E5"
+   ],
+   "estimates": [
+    "est_E4",
+    "est_E5"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Preliminary user studies with 100 recruiters and 250 candidates yielded positive feedback:",
+    "level_page": 6,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output",
+     "worker"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Traditional recruitment methods",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "100 recruiters and 250 candidates",
+      "n_arm": 350
+     },
+     {
+      "arm_id": "T1",
+      "label": "NextGen Interview Portal",
+      "is_reference": false,
+      "ai_model": "NextGen Interview Portal",
+      "ai_role": "ai_acts_human_oversees",
+      "is_agentic": true,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "100 recruiters and 250 candidates",
+      "n_arm": 350
+     }
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "task": "T1",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T1",
+     "C"
+    ]
+   ],
+   "outcomes": [
+    "O6",
+    "O7"
+   ],
+   "estimands": [
+    "E6",
+    "E7"
+   ],
+   "estimates": [
+    "est_E6",
+    "est_E7"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Preliminary testing of the NextGen Interview Portal demonstrates significant improvements over traditional recruitment methods as shown in Table 2.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C",
+      "label": "Traditional recruitment methods",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "100 recruiters and 250 candidates",
+      "n_arm": 350
+     },
+     {
+      "arm_id": "T1",
+      "label": "NextGen Interview Portal",
+      "is_reference": false,
+      "ai_model": "NextGen Interview Portal",
+      "ai_role": "ai_acts_human_oversees",
+      "is_agentic": true,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "100 recruiters and 250 candidates",
+      "n_arm": 350
+     }
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "task": "T2",
+   "category": "productivity_time",
+   "arm_pairs": [
+    [
+     "T2",
+     "C2"
+    ]
+   ],
+   "outcomes": [
+    "O8"
+   ],
+   "estimands": [
+    "E8"
+   ],
+   "estimates": [
+    "est_E8"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The ML-based ranking system recovered 23% more qualified candidates com pared to traditional keyword-matching ATS systems.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_no_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C2",
+      "label": "Traditional keyword-matching ATS systems",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "Test resumes",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T2",
+      "label": "ML-based ranking system",
+      "is_reference": false,
+      "ai_model": "ML-based ranking system",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "Test resumes",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U5",
+   "task": "T3",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T3",
+     "C3"
+    ]
+   ],
+   "outcomes": [
+    "O9"
+   ],
+   "estimands": [
+    "E9"
+   ],
+   "estimates": [],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Speech emotion recognition added complementary information, with multimodal fusion improving overall emotion detection accuracy to 87% compared to singlemodality approaches.",
+    "level_page": 6,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_vs_ai"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C3",
+      "label": "Single-modality approaches",
+      "is_reference": true,
+      "ai_model": "Single-modality approaches",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "Candidate interview signals",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T3",
+      "label": "Multimodal fusion",
+      "is_reference": false,
+      "ai_model": "Multimodal fusion",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "Candidate interview signals",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U6",
+   "task": "T4",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T4",
+     "C4"
+    ]
+   ],
+   "outcomes": [
+    "O10"
+   ],
+   "estimands": [
+    "E10"
+   ],
+   "estimates": [
+    "est_E10"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "Noise-aware prepro cessing improved transcription quality in suboptimal recording conditions by 12%.",
+    "level_page": 6,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "ai_variant"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C4",
+      "label": "Standard preprocessing",
+      "is_reference": true,
+      "ai_model": "Whisper without noise-aware preprocessing",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "Candidate audio responses",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T4",
+      "label": "Noise-aware preprocessing",
+      "is_reference": false,
+      "ai_model": "Whisper with noise-aware preprocessing",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "Candidate audio responses",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U7",
+   "task": "T5",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T5",
+     "C5"
+    ]
+   ],
+   "outcomes": [
+    "O11"
+   ],
+   "estimands": [
+    "E11"
+   ],
+   "estimates": [
+    "est_E11"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The Aptitude Test Module demonstrated 98.2% ac curacy when compared with manual evaluation across 500 test cases.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "vs_benchmark"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C5",
+      "label": "Manual evaluation",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "not_stated",
+      "sample_population": "manual evaluation",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T5",
+      "label": "Aptitude Test Module",
+      "is_reference": false,
+      "ai_model": "Aptitude Test Module",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "500 test cases",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U8",
+   "task": "T6",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T6",
+     "C6"
+    ]
+   ],
+   "outcomes": [
+    "O12",
+    "O13"
+   ],
+   "estimands": [
+    "E12",
+    "E13"
+   ],
+   "estimates": [
+    "est_E12",
+    "est_E13"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "NLP-based answer analysis demonstrated 88% agreement with human eval uators on technical correctness and 85% on commu nication quality assessment.",
+    "level_page": 6,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "vs_benchmark"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C6",
+      "label": "Human evaluators",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "general_population",
+      "sample_expertise": "not_stated",
+      "sample_population": "human evaluators",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T6",
+      "label": "NLP-based answer analysis",
+      "is_reference": false,
+      "ai_model": "NLP algorithms",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "Interview answers",
+      "n_arm": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "U9",
+   "task": "T7",
+   "category": "productivity_quality",
+   "arm_pairs": [
+    [
+     "T7",
+     "C7"
+    ]
+   ],
+   "outcomes": [
+    "O14"
+   ],
+   "estimands": [
+    "E14"
+   ],
+   "estimates": [
+    "est_E14"
+   ],
+   "attributes": {
+    "level": "individual",
+    "unit_size": null,
+    "level_quote": "The NLP-based skill matching demonstrated 88% agreement with human recruiters in identifying qualified candidates, while sig nificantly reducing screening time from 8 hours to 15 minutes for 100 resumes.",
+    "level_page": 5,
+    "level_check": "page",
+    "study_unit_of_analysis": "individual",
+    "measured_on": [
+     "output"
+    ],
+    "estimand_types": [
+     "None"
+    ],
+    "contrast_types": [
+     "vs_benchmark"
+    ],
+    "cluster_levels": [],
+    "arms": [
+     {
+      "arm_id": "C7",
+      "label": "Human recruiters",
+      "is_reference": true,
+      "ai_model": null,
+      "ai_role": "none",
+      "is_agentic": null,
+      "ai_measure": null,
+      "sample_population_type": "professionals_in_domain",
+      "sample_expertise": "expert",
+      "sample_population": "human recruiters",
+      "n_arm": null
+     },
+     {
+      "arm_id": "T7",
+      "label": "NLP-based skill matching",
+      "is_reference": false,
+      "ai_model": "NLP-based skill matching",
+      "ai_role": "ai_only",
+      "is_agentic": false,
+      "ai_measure": "experimental_access",
+      "sample_population_type": "ai_alone",
+      "sample_expertise": "not_applicable",
+      "sample_population": "100 resumes",
+      "n_arm": null
+     }
+    ]
+   }
+  }
+ ],
+ "task_evidence": {
+  "T1": [
+   {
+    "chunk": "P3",
+    "page": 1,
+    "text": "These technologies empower organizations to make data-driven and unbiased hiring decisions. However, most existing recruitment platforms are fragmented — handling only specific tasks such as resume parsing, coding assessments, or AI interviews—resulting in disjointed and inefficient hiring workflows. The proposed NextGen Interview Portal seeks to address these challenges by offering a unified, web-based virtual recruitment system that integrates all stages of hiring within a single platform. The system operates through two primary user roles: admin (employer) and candidate. Employers can post job openings, define eligibility criteria, and design customized assessments, while candidates can register, upload resumes, and apply for positions.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 100
+   },
+   {
+    "chunk": "P4",
+    "page": 1,
+    "text": "The portal leverages AI for auto mated resume shortlisting, AI -generated or company customized aptitude and technical rounds, and an AI powered interview that evaluates communication skills, confidence, and technical understanding through facial, vocal, and behavioral analysis. To ensure fairness and security, the platform includes AI-based proctoring that monitors eye movement, fa cial expressions, and audio activity to detect malprac tice. The primary objective of this project is to build a transparent, secure, and intelligent recruitment ecosystem that minimizes human bias, enhances efficiency,",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 83
+   },
+   {
+    "chunk": "P26",
+    "page": 5,
+    "text": "EXPECTED RESULTS AND ANALYSIS A. System Performance Metrics Preliminary testing of the NextGen Interview Portal demonstrates significant improvements over traditional recruitment methods as shown in Table 2. Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS. NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume Screening 8 hrs/100 15 min/100 Screening Efficiency Baseline +40% Bias Reduction Baseline +25% Candidate Satisfaction 65% 85% Assessment Integrity 70% 95% Technical Accuracy 75% 92% VI. IMPLEMENTATION A. Hardware Requirements The system is designed to operate on standard computing infrastructure: • Operating System: Windows 10+ or macOS • Processor: Intel Core i5 or equivalent (i7 recommended) • Memory: 8 GB RAM minimum (16 GB recommended) • Storage: 256 GB minimum (SSD recommended) • Webcam: HD webcam (720p minimum, 1080p recommended) • Microphone: Quality microphone for speech recognition • Optional: GPU (NVIDIA GTX 1060 or higher) for AI inference B. Software Stack The platform is built using modern, open-source technologies: • Programming Language: Python 3.8+ • Web Framework: Streamlit for rapid UI development B. Module-wise Evaluation The Resume Screening Module successfully extracted structured information from 95% of test resumes in various formats (PDF, DOCX, TXT).",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 189
+   },
+   {
+    "chunk": "P31",
+    "page": 6,
+    "text": "Audio anomalies (external conversations) were detected with 91% accuracy. Behavioral anomalies (unusual typing pat terns, rapid navigation) were identified with 87% ac curacy. False positive rates remained below 5%, en suring minimal disruption to genuine candidates. Realtime alert generation enabled timely manual review of flagged activities. C. User Feedback Preliminary user studies with 100 recruiters and 250 candidates yielded positive feedback: 88% of recruiters reported improved decision -making confidence; 92% of recruiters valued the resume screening automation; 82% of candidates appreciated the transparent, stan dardized evaluation process; 91% of recruiters valued the comprehensive analytics dashboards; 79% of candidates felt the AI interview was fair and unbiased; 86% of recruiters found the multimodal assessment insights valuable; 74% of rejected candidates appreciated re ceiving automated feedback.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 124
+   }
+  ],
+  "T2": [
+   {
+    "chunk": "P16",
+    "page": 3,
+    "text": "ML-based Ranking utilizes machine learning classi fiers (SVM, Random Forest) trained on historical hiring data to rank candidates based on likelihood of success. The resume screening score is calculated as: Sresume = ws · Mskills + we · Qexp + wq · Qqual (1) where Mskills is the skill match score, Qexp is the experience quality score, Qqual is the qualification score, and ws, we, wq are respective weights.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 69
+   },
+   {
+    "chunk": "P27",
+    "page": 5,
+    "text": "The NLP-based skill matching demonstrated 88% agreement with human recruiters in identifying qualified candidates, while sig nificantly reducing screening time from 8 hours to 15 minutes for 100 resumes. The ML-based ranking system recovered 23% more qualified candidates com pared to traditional keyword-matching ATS systems. The Aptitude Test Module demonstrated 98.2% ac curacy when compared with manual evaluation across 500 test cases. The timer functionality maintained consistent testing conditions with zero timing -related disputes. Integration with the proctoring module detected 94% of simulated violations during controlled testing. The Coding Test Module’s sandboxed execution environment successfully processed 10,000+ code sub missions across multiple languages with zero security incidents.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 107
+   }
+  ],
+  "T3": [
+   {
+    "chunk": "P21",
+    "page": 4,
+    "text": "Facial Emotion Recognition uses CNN -based detection integrated with OpenCV and DeepFace libraries to classify facial expressions. The system detects emotions including happy, neutral, nervous, sad, and confident [2]. Speech Emotion Recognition provides acoustic feature analysis that complements facial recognition by detecting emotional states from voice characteris tics [11]. Gesture and Pose Analysis offers head pose and body gesture features that provide additional non verbal communication signals [9]. Temporal Analysis tracks emotion across the interview duration to provide insights into stress management, adaptability, and consistency. Multimodal Fusion integrates facial, speech, and gestural cues through late fusion or attention-based mechanisms to produce more reliable emotion esti mates than single-modality approaches.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 109
+   },
+   {
+    "chunk": "P29",
+    "page": 6,
+    "text": "submissions. The behavioral monitoring system de tected 91% of cheating attempts. The AI Interview Module’s speech -to-text conver sion using Whisper achieved 94.3% accuracy across diverse accents and backgrounds. Noise-aware prepro cessing improved transcription quality in suboptimal recording conditions by 12%. NLP-based answer analysis demonstrated 88% agreement with human eval uators on technical correctness and 85% on commu nication quality assessment. Facial emotion recogni tion achieved 82% accuracy in emotion classification. Speech emotion recognition added complementary information, with multimodal fusion improving overall emotion detection accuracy to 87% compared to singlemodality approaches.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 91
+   }
+  ],
+  "T4": [
+   {
+    "chunk": "P19",
+    "page": 4,
+    "text": "Test Case Validation uses string matching and hash comparison tech niques to validate output correctness against expected results [14]. Code Quality Analysis employs static analysis tools to assess code complexity, style adher ence, and best practices [12]. Performance Metrics provides time complexity and space complexity analysis for insights into code efficiency. Behavioral Monitoring implements continuous proctoring to detect copy paste activities, unauthorized resource access, and multiple person involvement [10]. The coding score is calculated as: Scode = Tpassed × 50 + Escore × 30 + Qquality × 20 (3) 1) Speech-to-Text Conversion The system employs advanced speech -to-text models such as OpenAI’s Whisper to convert candidate audio responses into text with high accuracy across various accents and languages [1].",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 119
+   },
+   {
+    "chunk": "P20",
+    "page": 4,
+    "text": "The transcription process handles background noise through noise-aware preprocessing to improve real-world reliability [11]. 2) Natural Language Processing Analysis Once text is extracted, NLP algorithms perform multi-dimensional analysis. Semantic Analysis uses transformer-based models (e.g., Hugging Face Trans formers) to evaluate answer relevance, technical accuracy, and completeness [4]. Sentiment Analysis em ploys models like BERT or Naïve Bayes classifiers to assess tone, confidence, and communication clar ity. Keyword Matching implements domain -specific keyword detection to ensure candidates demonstrate required technical knowledge [4]. 3) Multimodal Emotion Recognition The system implements comprehensive multimodal emotion analysis combining facial and speech signals [9].",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P29",
+    "page": 6,
+    "text": "submissions. The behavioral monitoring system de tected 91% of cheating attempts. The AI Interview Module’s speech -to-text conver sion using Whisper achieved 94.3% accuracy across diverse accents and backgrounds. Noise-aware prepro cessing improved transcription quality in suboptimal recording conditions by 12%. NLP-based answer analysis demonstrated 88% agreement with human eval uators on technical correctness and 85% on commu nication quality assessment. Facial emotion recogni tion achieved 82% accuracy in emotion classification. Speech emotion recognition added complementary information, with multimodal fusion improving overall emotion detection accuracy to 87% compared to singlemodality approaches.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 91
+   }
+  ],
+  "T5": [
+   {
+    "chunk": "P17",
+    "page": 4,
+    "text": "n C. Aptitude Test Module The Aptitude Test Module employs an automated grading algorithm that compares candidate answers with a predefined solution bank. The algorithm implements AutoGrading through direct comparison of candidate responses with correct answers using string matching and pattern recognition techniques [13]. Timer Functionality employs event -driven scheduling to en sure all assessments are time-bound, creating standardized testing conditions across all candidates. Question Bank Management provides dynamic question selec tion from categorized databases ensuring varied diffi culty levels and topic coverage. Proctoring Integration enables continuous monitoring through webcam and screen capture to detect suspicious activities [10].",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P18",
+    "page": 4,
+    "text": "The mathematical formulation for aptitude scoring is: n ∑ wi · mi Sapt = i=1 × 100 × (1 − Pviolation) (2) where Sapt is the aptitude score, wi is the weight of question i, mi is the match score (1 for correct, 0 for incorrect), n is the total number of questions, and Pviolation is the proctoring violation penalty. D. Coding Test Module The Coding Test Module executes an automated test case matching algorithm that evaluates submitted code against predefined test cases [12]. Key features include Multi-language Support for compilation and execution of code in multiple programming languages including Python, Java, C++, and JavaScript.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 105
+   },
+   {
+    "chunk": "P27",
+    "page": 5,
+    "text": "The NLP-based skill matching demonstrated 88% agreement with human recruiters in identifying qualified candidates, while sig nificantly reducing screening time from 8 hours to 15 minutes for 100 resumes. The ML-based ranking system recovered 23% more qualified candidates com pared to traditional keyword-matching ATS systems. The Aptitude Test Module demonstrated 98.2% ac curacy when compared with manual evaluation across 500 test cases. The timer functionality maintained consistent testing conditions with zero timing -related disputes. Integration with the proctoring module detected 94% of simulated violations during controlled testing. The Coding Test Module’s sandboxed execution environment successfully processed 10,000+ code sub missions across multiple languages with zero security incidents.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 107
+   }
+  ],
+  "T6": [
+   {
+    "chunk": "P20",
+    "page": 4,
+    "text": "The transcription process handles background noise through noise-aware preprocessing to improve real-world reliability [11]. 2) Natural Language Processing Analysis Once text is extracted, NLP algorithms perform multi-dimensional analysis. Semantic Analysis uses transformer-based models (e.g., Hugging Face Trans formers) to evaluate answer relevance, technical accuracy, and completeness [4]. Sentiment Analysis em ploys models like BERT or Naïve Bayes classifiers to assess tone, confidence, and communication clar ity. Keyword Matching implements domain -specific keyword detection to ensure candidates demonstrate required technical knowledge [4]. 3) Multimodal Emotion Recognition The system implements comprehensive multimodal emotion analysis combining facial and speech signals [9].",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 98
+   },
+   {
+    "chunk": "P29",
+    "page": 6,
+    "text": "submissions. The behavioral monitoring system de tected 91% of cheating attempts. The AI Interview Module’s speech -to-text conver sion using Whisper achieved 94.3% accuracy across diverse accents and backgrounds. Noise-aware prepro cessing improved transcription quality in suboptimal recording conditions by 12%. NLP-based answer analysis demonstrated 88% agreement with human eval uators on technical correctness and 85% on commu nication quality assessment. Facial emotion recogni tion achieved 82% accuracy in emotion classification. Speech emotion recognition added complementary information, with multimodal fusion improving overall emotion detection accuracy to 87% compared to singlemodality approaches.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 91
+   }
+  ],
+  "T7": [
+   {
+    "chunk": "P15",
+    "page": 3,
+    "text": "System Architecture Results & Analytics Module. These modules operate cohesively within a unified platform, sharing data through a centralized database management system implemented using SQLite. B. Resume Screening Module The Resume Screening Module implements automated parsing and ranking of candidate applications using NLP techniques [8]. Information Extraction uses NER and pattern matching to extract key details like skills, experience, and education from resumes. Skill Matching employs semantic models to compare these skills with job requirements, identifying relevant synonyms and related competencies. Experience Quantification performs timeline analysis to calculate relevant work experience and identify career progression patterns.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "resources_context"
+    ],
+    "words": 96
+   },
+   {
+    "chunk": "P27",
+    "page": 5,
+    "text": "The NLP-based skill matching demonstrated 88% agreement with human recruiters in identifying qualified candidates, while sig nificantly reducing screening time from 8 hours to 15 minutes for 100 resumes. The ML-based ranking system recovered 23% more qualified candidates com pared to traditional keyword-matching ATS systems. The Aptitude Test Module demonstrated 98.2% ac curacy when compared with manual evaluation across 500 test cases. The timer functionality maintained consistent testing conditions with zero timing -related disputes. Integration with the proctoring module detected 94% of simulated violations during controlled testing. The Coding Test Module’s sandboxed execution environment successfully processed 10,000+ code sub missions across multiple languages with zero security incidents.",
+    "found": true,
+    "informs": [
+     "what_was_done",
+     "goal_path_specification",
+     "interdependence",
+     "knowledge_education",
+     "resources_context"
+    ],
+    "words": 107
+   }
+  ]
+ },
+ "appendix": {
+  "in_pdf": false,
+  "referenced": false,
+  "pointers": []
+ },
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   16,
+   46
+  ],
+  "text": "—The NextGen Interview Portal is an advanced AI -driven recruitment framework de signed to modernize and secure the hiring of  software engineers through an integrated online platform. It consolidates all essential  stages of recruitment—resume analysis, cognitive  evaluation, coding tests, and intelligent virtual  interviews—within a unified, automated system.  Utilizing machine learning and natural language  processing, the platform interprets candidate re sumes, evaluates skills, and aligns experience with  job requirements, thereby minimizing manual in tervention and human bias.  The process encom passes an adaptive cognitive quiz, secure coding  assessment, and an AI-led interview that measures  communication clarity, analytical reasoning, and  emotional stability through speech and facial analytics. To ensure integrity, the portal implements  AI-based proctoring that monitors eye movement,  facial expressions, and audio signals to detect malpractice. Additional intelligent components such  as dynamic question generation, sentiment inter pretation, and predictive role -matching enhance  evaluation accuracy and fairness. Empirical testing demonstrates a 95.6% reduction in total hir ing duration, objective and bias -free scoring, and  deeper insights into candidate suitability.  The  NextGen system thus represents a scalable, transparent, and data -driven approach that transforms  conventional recruitment into an intelligent, effi cient, and equitable process. "
+ },
+ "abstract_sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "—The NextGen Interview Portal is an advanced AI -driven recruitment framework de signed to modernize and secure the hiring of software engineers through an integrated online platform.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "It consolidates all essential stages of recruitment—resume analysis, cognitive evaluation, coding tests, and intelligent virtual interviews—within a unified, automated system.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "Utilizing machine learning and natural language processing, the platform interprets candidate re sumes, evaluates skills, and aligns experience with job requirements, thereby minimizing manual in tervention and human bias.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "The process encom passes an adaptive cognitive quiz, secure coding assessment, and an AI-led interview that measures communication clarity, analytical reasoning, and emotional stability through speech and facial analytics.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "To ensure integrity, the portal implements AI-based proctoring that monitors eye movement, facial expressions, and audio signals to detect malpractice.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "Additional intelligent components such as dynamic question generation, sentiment inter pretation, and predictive role -matching enhance evaluation accuracy and fairness.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "Empirical testing demonstrates a 95.6% reduction in total hir ing duration, objective and bias -free scoring, and deeper insights into candidate suitability.",
+   "kind": "result",
+   "numbers": [
+    "95.6%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": "The introduction states the objective of making hiring faster but does not restate the empirical finding of a 95.6% reduction.",
+   "estimate_ids": [
+    "est_E1",
+    "est_E4"
+   ],
+   "coverage": "partial",
+   "why": "The record shows a large reduction in hiring duration and an increase in bias reduction, but the reported reduction in hiring duration is 97.8% rather than the stated 95.6%.",
+   "number_checks": [
+    {
+     "number": "95.6%",
+     "value": 95.6,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/1",
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "The NextGen system thus represents a scalable, transparent, and data -driven approach that transforms conventional recruitment into an intelligent, effi cient, and equitable process.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "atomic_claims": [
+  {
+   "id": "C1",
+   "sentence_id": "A7",
+   "statement": "The NextGen Interview Portal reduces the total time taken for hiring by 95.6%.",
+   "unit_id": "U1",
+   "number": "95.6%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I4",
+    "I6",
+    "I15",
+    "I19",
+    "I24"
+   ],
+   "conclusion_ids": [
+    "D60",
+    "D61",
+    "D62",
+    "D94",
+    "D119"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I4",
+     "page": 1,
+     "text": "This massive influx of applicants makes it increasingly difficult for recruiters to manually screen, assess, and interview candidates in a fair and time-efficient manner."
+    },
+    {
+     "id": "I6",
+     "page": 1,
+     "text": "With the growing trend to ward digital transformation and remote hiring, there is a pressing need for an intelligent, automated, and se cure recruitment system capable of evaluating candi dates objectively and efficiently."
+    },
+    {
+     "id": "I15",
+     "page": 1,
+     "text": "The primary objective of this project is to build a transparent, secure, and intelligent recruitment ecosystem that minimizes human bias, enhances efficiency,"
+    },
+    {
+     "id": "I19",
+     "page": 2,
+     "text": "By replacing traditional manual screening processes with automation, the proposed system seeks to reduce recruiter workload, eliminate hu man bias, and ensure faster, more accurate, and data driven candidate evaluation that aligns with modern industry requirements."
+    },
+    {
+     "id": "I24",
+     "page": 2,
+     "text": "The system will not only assist employers in making faster and more informed hiring decisions but also help candidates by offering constructive feedback to iden tify their strengths and areas of improvement."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D60",
+     "page": 5,
+     "text": "EXPECTED RESULTS AND ANALYSIS A. System Performance Metrics Preliminary testing of the NextGen Interview Portal demonstrates significant improvements over traditional recruitment methods as shown in Table 2."
+    },
+    {
+     "id": "D61",
+     "page": 5,
+     "text": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS."
+    },
+    {
+     "id": "D62",
+     "page": 5,
+     "text": "NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume Screening 8 hrs/100 15 min/100 Screening Efficiency Baseline +40% Bias Reduction Baseline +25% Candidate Satisfaction 65% 85% Assessment Integrity 70% 95% Technical Accuracy 75% 92% VI."
+    },
+    {
+     "id": "D94",
+     "page": 6,
+     "text": "The Unified Platform integrates all recruitment stages —resume to interview—reducing manual effort and candidate dropoff."
+    },
+    {
+     "id": "D119",
+     "page": 7,
+     "text": "Preliminary results demonstrate substantial improvements in key metrics: 40% enhancement in screening efficiency, 25% reduction in bias, 97.8% decrease in time-to-hire, 95% assessment integrity, and dramatic reduction in resume screening time from 8 hours to 15 minutes per 100 candidates."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1",
+    "100",
+    "15",
+    "2",
+    "25%",
+    "40%",
+    "45",
+    "65%",
+    "70%",
+    "75%",
+    "8",
+    "85%",
+    "92%",
+    "95%",
+    "97.8%"
+   ]
+  },
+  {
+   "id": "C2",
+   "sentence_id": "A7",
+   "statement": "The NextGen Interview Portal provides scoring that is more objective and reduces bias.",
+   "unit_id": "U2",
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I5",
+    "I8",
+    "I15",
+    "I19",
+    "I22",
+    "I23"
+   ],
+   "conclusion_ids": [
+    "D62",
+    "D89",
+    "D96",
+    "D119"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I5",
+     "page": 1,
+     "text": "Traditional hiring practices—such as manual resume evaluation, in person aptitude tests, and face-to-face interviews—are not only time -consuming and expensive but also sus ceptible to human bias."
+    },
+    {
+     "id": "I8",
+     "page": 1,
+     "text": "These technologies empower organizations to make data-driven and unbiased hiring decisions."
+    },
+    {
+     "id": "I15",
+     "page": 1,
+     "text": "The primary objective of this project is to build a transparent, secure, and intelligent recruitment ecosystem that minimizes human bias, enhances efficiency,"
+    },
+    {
+     "id": "I19",
+     "page": 2,
+     "text": "By replacing traditional manual screening processes with automation, the proposed system seeks to reduce recruiter workload, eliminate hu man bias, and ensure faster, more accurate, and data driven candidate evaluation that aligns with modern industry requirements."
+    },
+    {
+     "id": "I22",
+     "page": 2,
+     "text": "The integration of these algorithms aims to ensure fairness, transparency, and security throughout every assessment phase, creating a reliable and unbiased virtual recruitment ecosystem for both organizations and applicants."
+    },
+    {
+     "id": "I23",
+     "page": 2,
+     "text": "C. Objective 3 The final objective focuses on building a scalable, datadriven, and unbiased recruitment ecosystem that delivers AI-powered insights, predictive analytics, and personalized feedback to both recruiters and candidates."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D62",
+     "page": 5,
+     "text": "NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume Screening 8 hrs/100 15 min/100 Screening Efficiency Baseline +40% Bias Reduction Baseline +25% Candidate Satisfaction 65% 85% Assessment Integrity 70% 95% Technical Accuracy 75% 92% VI."
+    },
+    {
+     "id": "D89",
+     "page": 6,
+     "text": "C. User Feedback Preliminary user studies with 100 recruiters and 250 candidates yielded positive feedback: 88% of recruiters reported improved decision -making confidence; 92% of recruiters valued the resume screening automation; 82% of candidates appreciated the transparent, stan dardized evaluation process; 91% of recruiters valued the comprehensive analytics dashboards; 79% of candidates felt the AI interview was fair and unbiased; 86% of recruiters found the multimodal assessment insights valuable; 74% of rejected candidates appreciated re ceiving automated feedback."
+    },
+    {
+     "id": "D96",
+     "page": 6,
+     "text": "Objectivity is achieved as AI -driven evaluation significantly reduces human bias, promoting diversity and fairness in hiring decisions."
+    },
+    {
+     "id": "D119",
+     "page": 7,
+     "text": "Preliminary results demonstrate substantial improvements in key metrics: 40% enhancement in screening efficiency, 25% reduction in bias, 97.8% decrease in time-to-hire, 95% assessment integrity, and dramatic reduction in resume screening time from 8 hours to 15 minutes per 100 candidates."
+    }
+   ],
+   "numbers_in_restatements": [
+    "1",
+    "100",
+    "15",
+    "25%",
+    "250",
+    "3",
+    "40%",
+    "45",
+    "65%",
+    "70%",
+    "74%",
+    "75%",
+    "79%",
+    "8",
+    "82%",
+    "85%",
+    "86%",
+    "88%",
+    "91%",
+    "92%",
+    "95%",
+    "97.8%"
+   ]
+  },
+  {
+   "id": "C3",
+   "sentence_id": "A7",
+   "statement": "The system offers deeper insights into candidate suitability.",
+   "unit_id": null,
+   "number": null,
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [
+    "I23"
+   ],
+   "conclusion_ids": [
+    "D56",
+    "D58",
+    "D89",
+    "D98",
+    "D120"
+   ],
+   "source": "abstract",
+   "intro": [
+    {
+     "id": "I23",
+     "page": 2,
+     "text": "C. Objective 3 The final objective focuses on building a scalable, datadriven, and unbiased recruitment ecosystem that delivers AI-powered insights, predictive analytics, and personalized feedback to both recruiters and candidates."
+    }
+   ],
+   "conclusion": [
+    {
+     "id": "D56",
+     "page": 5,
+     "text": "Multimodal Insights offers detailed breakdowns showing contributions of verbal content, facial expressions, speech emotion, and behavioral patterns to final scores."
+    },
+    {
+     "id": "D58",
+     "page": 5,
+     "text": "Recruiter Reports provides com prehensive, exportable reports with detailed insights, video recordings, transcripts, and recommendations."
+    },
+    {
+     "id": "D89",
+     "page": 6,
+     "text": "C. User Feedback Preliminary user studies with 100 recruiters and 250 candidates yielded positive feedback: 88% of recruiters reported improved decision -making confidence; 92% of recruiters valued the resume screening automation; 82% of candidates appreciated the transparent, stan dardized evaluation process; 91% of recruiters valued the comprehensive analytics dashboards; 79% of candidates felt the AI interview was fair and unbiased; 86% of recruiters found the multimodal assessment insights valuable; 74% of rejected candidates appreciated re ceiving automated feedback."
+    },
+    {
+     "id": "D98",
+     "page": 6,
+     "text": "Multimodal Assessment evaluates text, speech, and visual behavior for holistic candidate profiling [9]."
+    },
+    {
+     "id": "D120",
+     "page": 7,
+     "text": "The multimodal eval uation approach —combining automated resume pars ing [8], technical competency assessment with secure sandboxed execution [3, 12], and comprehensive behavioral analysis integrating facial expressions [2], speech emotion [11], and gestures [9]—provides recruiters with holistic candidate profiles that enable data-driven hiring decisions."
+    }
+   ],
+   "numbers_in_restatements": [
+    "100",
+    "11",
+    "12",
+    "2",
+    "250",
+    "3",
+    "3,",
+    "74%",
+    "79%",
+    "8",
+    "82%",
+    "86%",
+    "88%",
+    "9",
+    "91%",
+    "92%"
+   ]
+  },
+  {
+   "id": "d1",
+   "sentence_id": "D62",
+   "statement": "Assessment Integrity achieved 95% with the NextGen Portal compared to 70% with traditional methods.",
+   "unit_id": "U3",
+   "number": "95%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [
+    "D119"
+   ],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [
+    {
+     "id": "D119",
+     "page": 7,
+     "text": "Preliminary results demonstrate substantial improvements in key metrics: 40% enhancement in screening efficiency, 25% reduction in bias, 97.8% decrease in time-to-hire, 95% assessment integrity, and dramatic reduction in resume screening time from 8 hours to 15 minutes per 100 candidates."
+    }
+   ],
+   "numbers_in_restatements": [
+    "100",
+    "15",
+    "25%",
+    "40%",
+    "8",
+    "95%",
+    "97.8%"
+   ]
+  },
+  {
+   "id": "d2",
+   "sentence_id": "D62",
+   "statement": "Technical Accuracy achieved 92% with the NextGen Portal compared to 75% with traditional methods.",
+   "unit_id": "U3",
+   "number": "92%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d3",
+   "sentence_id": "D65",
+   "statement": "The ML-based ranking system recovered 23% more qualified candidates compared to traditional keyword-matching ATS systems.",
+   "unit_id": "U4",
+   "number": "23%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d4",
+   "sentence_id": "D78",
+   "statement": "Multimodal fusion improved overall emotion detection accuracy to 87% compared to singlemodality approaches.",
+   "unit_id": "U5",
+   "number": "87%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d5",
+   "sentence_id": "D75",
+   "statement": "Noise-aware preprocessing improved transcription quality in suboptimal recording conditions by 12%.",
+   "unit_id": "U6",
+   "number": "12%",
+   "direction": "better",
+   "subgroup_or_horizon": "suboptimal recording conditions",
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d6",
+   "sentence_id": "D66",
+   "statement": "The Aptitude Test Module demonstrated 98.2% accuracy when compared with manual evaluation across 500 test cases.",
+   "unit_id": "U7",
+   "number": "98.2%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d7",
+   "sentence_id": "D76",
+   "statement": "NLP-based answer analysis demonstrated 88% agreement with human evaluators on technical correctness.",
+   "unit_id": "U8",
+   "number": "88%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d8",
+   "sentence_id": "D76",
+   "statement": "NLP-based answer analysis demonstrated 85% agreement with human evaluators on communication quality assessment.",
+   "unit_id": "U8",
+   "number": "85%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  },
+  {
+   "id": "d9",
+   "sentence_id": "D64",
+   "statement": "The NLP-based skill matching demonstrated 88% agreement with human recruiters in identifying qualified candidates.",
+   "unit_id": "U9",
+   "number": "88%",
+   "direction": "better",
+   "subgroup_or_horizon": null,
+   "intro_ids": [],
+   "conclusion_ids": [],
+   "source": "discussion",
+   "intro": [],
+   "conclusion": [],
+   "numbers_in_restatements": []
+  }
+ ],
+ "conclusion_sentences": [
+  {
+   "id": "D1",
+   "page": 3,
+   "text": "Methodology Key Findings Limitation & Our Coverage 1 Resume Screening Automation: Enhancing Recruitment with NLP & ML – Kumar, A., Applied NLP for candidate detail extraction; used ML models (SVM, Random Automated screening improved accuracy and speed compared to keyword-based filtering Limitation: Focuses only on resume matching; ignores live performance or multi-round evaluation."
+  },
+  {
+   "id": "D2",
+   "page": 3,
+   "text": "Our Coverage: Extends to AI-based aptitude, coding, and interview rounds Sharma, R., & Patel, S. Forest) for resume ranking systems linking resume scores with real-time (2024) [8] with real-world datasets performance metrics."
+  },
+  {
+   "id": "D3",
+   "page": 3,
+   "text": "2 Seeing Beyond Words: Leveraging Computer Vision for Interviewee Analysis – Pathak, M., Proposed multimodal analysis pipeline fusing facial expressions, head pose, gestures with spoken Nonverbal cues (eye contact, micro-expressions, posture) add measurable Limitation: Prototypes analyse signals but lack full hiring workflow integration or anti-cheating safeguards."
+  },
+  {
+   "id": "D4",
+   "page": 3,
+   "text": "Our Coverage: Integrates multimodal analysis with secure anti-cheating Singh, A., & Verma, K. content using computer signal and increase monitoring (eye, gaze, screen activity) across (2025) [9] vision and NLP models reliability of automated the recruitment pipeline. interview scoring 3 A Cheating Detection System in Online Examinations – Wu, L., Zhang, H., & Chen, Y. (2022) [10] Used webcam-based face/landmark detection, gaze estimation, and activity logging to detect suspicious behavior; Gaze and facial landmark features effectively detect common cheating behaviors (looking away, reading from sources); Limitation: Designed only for exam proctoring; not integrated with multi-stage recruitment flows or candidate feedback."
+  },
+  {
+   "id": "D5",
+   "page": 3,
+   "text": "Our Coverage: Applies proctoring across all assessment rounds, sends analytics to recruiters, generated real-time flags real-time alerts reduce provides feedback to rejected candidates. for proctors incidents 4 A Review on Speech Emotion Recognition: Methods & Datasets – Koolagudi, S. G., Murthy, Y. S., & Systematic survey of speech emotion recognition models, datasets, and robustness strategies; compared SER methods show promising accuracy on curated datasets, but performance drops in noisy, cross-domain, or Limitation: SER methods often fail in real interview conditions with background noise, accents, or varied microphones."
+  },
+  {
+   "id": "D6",
+   "page": 3,
+   "text": "Our Coverage: Combines speech emotion with facial and body cues using noise-aware Bhaskar, S. (2024) [11] classical acoustic and spontaneous speech like preprocessing for reliable real-world deep-learning approaches interviews performance."
+  },
+  {
+   "id": "D7",
+   "page": 3,
+   "text": "5 AI-Assisted Assessment of Coding Practices / Automated Code Evaluation – Johnson, M., Davis, R., & Explored AI tools for automated code evaluation and feedback using static analysis and ML/LLM assistance to score code Automated systems accelerate coding evaluation and provide richer feedback (complexity, edge cases), Limitation: Most tools only grade correctness and style; lack secure DSA monitoring or integration with later interview scoring."
+  },
+  {
+   "id": "D8",
+   "page": 3,
+   "text": "Our Coverage: Conducts timed DSA rounds with automated evaluation, anti-cheat monitoring, Thompson, K. (2024) quality, correctness, and significantly reducing and feeds coding scores into overall AI [12] stylistic issues manual evaluator interview ranking. workload Figure 2."
+  },
+  {
+   "id": "D9",
+   "page": 3,
+   "text": "System Architecture Results & Analytics Module."
+  },
+  {
+   "id": "D10",
+   "page": 3,
+   "text": "These modules operate cohesively within a unified platform, sharing data through a centralized database management system implemented using SQLite."
+  },
+  {
+   "id": "D11",
+   "page": 3,
+   "text": "B. Resume Screening Module The Resume Screening Module implements automated parsing and ranking of candidate applications using NLP techniques [8]."
+  },
+  {
+   "id": "D12",
+   "page": 3,
+   "text": "Information Extraction uses NER and pattern matching to extract key details like skills, experience, and education from resumes."
+  },
+  {
+   "id": "D13",
+   "page": 3,
+   "text": "Skill Matching employs semantic models to compare these skills with job requirements, identifying relevant synonyms and related competencies."
+  },
+  {
+   "id": "D14",
+   "page": 3,
+   "text": "Experience Quantification performs timeline analysis to calculate relevant work experience and identify career progression patterns."
+  },
+  {
+   "id": "D15",
+   "page": 3,
+   "text": "ML-based Ranking utilizes machine learning classi fiers (SVM, Random Forest) trained on historical hiring data to rank candidates based on likelihood of success."
+  },
+  {
+   "id": "D16",
+   "page": 3,
+   "text": "The resume screening score is calculated as: Sresume = ws · Mskills + we · Qexp + wq · Qqual (1) where Mskills is the skill match score, Qexp is the experience quality score, Qqual is the qualification score, and ws, we, wq are respective weights."
+  },
+  {
+   "id": "D17",
+   "page": 4,
+   "text": "International Journal of Scientific Research in Engineering and Management (IJSREM) Volume: 10 Issue: 05 | May - 2026 SJIF Rating: 8.659 ISSN: 2582-3930 © 2026, IJSREM | https://ijsrem.com DOI: 10.55041/IJSREM64315 | Page 4 n C. Aptitude Test Module The Aptitude Test Module employs an automated grading algorithm that compares candidate answers with a predefined solution bank."
+  },
+  {
+   "id": "D18",
+   "page": 4,
+   "text": "The algorithm implements AutoGrading through direct comparison of candidate responses with correct answers using string matching and pattern recognition techniques [13]."
+  },
+  {
+   "id": "D19",
+   "page": 4,
+   "text": "Timer Functionality employs event -driven scheduling to en sure all assessments are time-bound, creating standardized testing conditions across all candidates."
+  },
+  {
+   "id": "D20",
+   "page": 4,
+   "text": "Question Bank Management provides dynamic question selec tion from categorized databases ensuring varied diffi culty levels and topic coverage."
+  },
+  {
+   "id": "D21",
+   "page": 4,
+   "text": "Proctoring Integration enables continuous monitoring through webcam and screen capture to detect suspicious activities [10]."
+  },
+  {
+   "id": "D22",
+   "page": 4,
+   "text": "The mathematical formulation for aptitude scoring is: n ∑ wi · mi Sapt = i=1 × 100 × (1 − Pviolation) (2) where Sapt is the aptitude score, wi is the weight of question i, mi is the match score (1 for correct, 0 for incorrect), n is the total number of questions, and Pviolation is the proctoring violation penalty."
+  },
+  {
+   "id": "D23",
+   "page": 4,
+   "text": "D. Coding Test Module The Coding Test Module executes an automated test case matching algorithm that evaluates submitted code against predefined test cases [12]."
+  },
+  {
+   "id": "D24",
+   "page": 4,
+   "text": "Key features include Multi-language Support for compilation and execution of code in multiple programming languages including Python, Java, C++, and JavaScript."
+  },
+  {
+   "id": "D25",
+   "page": 4,
+   "text": "Test Case Validation uses string matching and hash comparison tech niques to validate output correctness against expected results [14]."
+  },
+  {
+   "id": "D26",
+   "page": 4,
+   "text": "Code Quality Analysis employs static analysis tools to assess code complexity, style adher ence, and best practices [12]."
+  },
+  {
+   "id": "D27",
+   "page": 4,
+   "text": "Performance Metrics provides time complexity and space complexity analysis for insights into code efficiency."
+  },
+  {
+   "id": "D28",
+   "page": 4,
+   "text": "Behavioral Monitoring implements continuous proctoring to detect copy paste activities, unauthorized resource access, and multiple person involvement [10]."
+  },
+  {
+   "id": "D29",
+   "page": 4,
+   "text": "The coding score is calculated as: Scode = Tpassed × 50 + Escore × 30 + Qquality × 20 (3) 1) Speech-to-Text Conversion The system employs advanced speech -to-text models such as OpenAI’s Whisper to convert candidate audio responses into text with high accuracy across various accents and languages [1]."
+  },
+  {
+   "id": "D30",
+   "page": 4,
+   "text": "The transcription process handles background noise through noise-aware preprocessing to improve real-world reliability [11]."
+  },
+  {
+   "id": "D31",
+   "page": 4,
+   "text": "2) Natural Language Processing Analysis Once text is extracted, NLP algorithms perform multi-dimensional analysis."
+  },
+  {
+   "id": "D32",
+   "page": 4,
+   "text": "Semantic Analysis uses transformer-based models (e.g., Hugging Face Trans formers) to evaluate answer relevance, technical accuracy, and completeness [4]."
+  },
+  {
+   "id": "D33",
+   "page": 4,
+   "text": "Sentiment Analysis em ploys models like BERT or Naïve Bayes classifiers to assess tone, confidence, and communication clar ity."
+  },
+  {
+   "id": "D34",
+   "page": 4,
+   "text": "Keyword Matching implements domain -specific keyword detection to ensure candidates demonstrate required technical knowledge [4]."
+  },
+  {
+   "id": "D35",
+   "page": 4,
+   "text": "3) Multimodal Emotion Recognition The system implements comprehensive multimodal emotion analysis combining facial and speech signals [9]."
+  },
+  {
+   "id": "D36",
+   "page": 4,
+   "text": "Facial Emotion Recognition uses CNN -based detection integrated with OpenCV and DeepFace libraries to classify facial expressions."
+  },
+  {
+   "id": "D37",
+   "page": 4,
+   "text": "The system detects emotions including happy, neutral, nervous, sad, and confident [2]."
+  },
+  {
+   "id": "D38",
+   "page": 4,
+   "text": "Speech Emotion Recognition provides acoustic feature analysis that complements facial recognition by detecting emotional states from voice characteris tics [11]."
+  },
+  {
+   "id": "D39",
+   "page": 4,
+   "text": "Gesture and Pose Analysis offers head pose and body gesture features that provide additional non verbal communication signals [9]."
+  },
+  {
+   "id": "D40",
+   "page": 4,
+   "text": "Temporal Analysis tracks emotion across the interview duration to provide insights into stress management, adaptability, and consistency."
+  },
+  {
+   "id": "D41",
+   "page": 4,
+   "text": "Multimodal Fusion integrates facial, speech, and gestural cues through late fusion or attention-based mechanisms to produce more reliable emotion esti mates than single-modality approaches."
+  },
+  {
+   "id": "D42",
+   "page": 4,
+   "text": "4) Proctoring and Anomaly Detection To ensure assessment integrity, the system implements comprehensive proctoring features [10]."
+  },
+  {
+   "id": "D43",
+   "page": 4,
+   "text": "Gaze Tracking detects attention shifts and possible cheating via eye movement analysis [10]."
+  },
+  {
+   "id": "D44",
+   "page": 4,
+   "text": "Multiple Person Detec tion uses YOLO to identify unauthorized individuals Ttotal Emax in view."
+  },
+  {
+   "id": "D45",
+   "page": 4,
+   "text": "Audio Anomaly Detection flags suspicious background sounds or conversations."
+  },
+  {
+   "id": "D46",
+   "page": 4,
+   "text": "Activity Logging where Tpassed is the number of passed test cases, Ttotal is the total test cases, Escore is the efficiency score, Emax is the maximum efficiency score, and Qquality is the code quality score from static analysis."
+  },
+  {
+   "id": "D47",
+   "page": 4,
+   "text": "E. AI Interview Module The AI Interview Module represents the core innova tion of the NextGen Interview Portal, integrating multiple AI technologies for comprehensive multimodal candidate evaluation. monitors screen use and app access [10]."
+  },
+  {
+   "id": "D48",
+   "page": 4,
+   "text": "Behavioral Profiling analyzes typing, mouse, and navigation pat terns for anomalies."
+  },
+  {
+   "id": "D49",
+   "page": 4,
+   "text": "Real-time Alerts instantly notify reviewers of suspicious activity."
+  },
+  {
+   "id": "D50",
+   "page": 4,
+   "text": "The comprehensive interview score is calculated as: Sinterview = α ·Snlp +β ·Semotion +γ ·Scommunication −δ ·Panomaly (4) where α, β , γ, and δ are weighting factors (typically 0.45, 0.25, 0.20, 0.10) for NLP score, emotion score, communication score, and anomaly penalty re-"
+  },
+  {
+   "id": "D51",
+   "page": 5,
+   "text": "International Journal of Scientific Research in Engineering and Management (IJSREM) Volume: 10 Issue: 05 | May - 2026 SJIF Rating: 8.659 ISSN: 2582-3930 © 2026, IJSREM | https://ijsrem.com DOI: 10.55041/IJSREM64315 | Page 5 spectively."
+  },
+  {
+   "id": "D52",
+   "page": 5,
+   "text": "F. Expected Results and Analytics Module The final module aggregates all assessment data to generate comprehensive candidate profiles."
+  },
+  {
+   "id": "D53",
+   "page": 5,
+   "text": "1) Candidate Ranking Algorithm A weighted scoring model combines all evaluation dimensions: Sfinal = wr · Sresume + wa · Sapt + wc · Scode + wi · Sinterview (5) where weights wr, wa, wc, and wi are configurable based on role requirements (typically 0.15, 0.20, 0.30, 0.35)."
+  },
+  {
+   "id": "D54",
+   "page": 5,
+   "text": "2) Data Analytics and Visualization The system employs regression analysis and data vi sualization techniques to provide Performance Dash boards with real -time visualizations of candidate per formance across all assessment dimensions."
+  },
+  {
+   "id": "D55",
+   "page": 5,
+   "text": "Comparative Analysis enables benchmarking individual can didates against cohort averages and historical data."
+  },
+  {
+   "id": "D56",
+   "page": 5,
+   "text": "Multimodal Insights offers detailed breakdowns showing contributions of verbal content, facial expressions, speech emotion, and behavioral patterns to final scores."
+  },
+  {
+   "id": "D57",
+   "page": 5,
+   "text": "Predictive Analytics uses machine learning models to predict candidate success probability based on historical hiring outcomes."
+  },
+  {
+   "id": "D58",
+   "page": 5,
+   "text": "Recruiter Reports provides com prehensive, exportable reports with detailed insights, video recordings, transcripts, and recommendations."
+  },
+  {
+   "id": "D59",
+   "page": 5,
+   "text": "Candidate Feedback enables automated feedback generation for rejected candidates to support skill development. • Database: SQLite for lightweight, embedded data storage • NLP Libraries: Hugging Face Transformers, spaCy, NLTK • Computer Vision: OpenCV, DeepFace, Tensor- Flow/PyTorch • Speech Processing: OpenAI Whisper, librosa • Object Detection: YOLOv5/YOLOv8 for multiperson detection • Code Execution: Docker containers for sandboxed execution • Static Analysis: Pylint, ESLint, and languagespecific linters • Version Control: Git with GitHub • Data Visualization: Plotly, Matplotlib VII."
+  },
+  {
+   "id": "D60",
+   "page": 5,
+   "text": "EXPECTED RESULTS AND ANALYSIS A. System Performance Metrics Preliminary testing of the NextGen Interview Portal demonstrates significant improvements over traditional recruitment methods as shown in Table 2."
+  },
+  {
+   "id": "D61",
+   "page": 5,
+   "text": "Table 2: PERFORMANCE COMPARISON: TRADITIONAL VS."
+  },
+  {
+   "id": "D62",
+   "page": 5,
+   "text": "NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume Screening 8 hrs/100 15 min/100 Screening Efficiency Baseline +40% Bias Reduction Baseline +25% Candidate Satisfaction 65% 85% Assessment Integrity 70% 95% Technical Accuracy 75% 92% VI."
+  },
+  {
+   "id": "D63",
+   "page": 5,
+   "text": "IMPLEMENTATION A. Hardware Requirements The system is designed to operate on standard computing infrastructure: • Operating System: Windows 10+ or macOS • Processor: Intel Core i5 or equivalent (i7 recommended) • Memory: 8 GB RAM minimum (16 GB recommended) • Storage: 256 GB minimum (SSD recommended) • Webcam: HD webcam (720p minimum, 1080p recommended) • Microphone: Quality microphone for speech recognition • Optional: GPU (NVIDIA GTX 1060 or higher) for AI inference B. Software Stack The platform is built using modern, open-source technologies: • Programming Language: Python 3.8+ • Web Framework: Streamlit for rapid UI development B. Module-wise Evaluation The Resume Screening Module successfully extracted structured information from 95% of test resumes in various formats (PDF, DOCX, TXT)."
+  },
+  {
+   "id": "D64",
+   "page": 5,
+   "text": "The NLP-based skill matching demonstrated 88% agreement with human recruiters in identifying qualified candidates, while sig nificantly reducing screening time from 8 hours to 15 minutes for 100 resumes."
+  },
+  {
+   "id": "D65",
+   "page": 5,
+   "text": "The ML-based ranking system recovered 23% more qualified candidates com pared to traditional keyword-matching ATS systems."
+  },
+  {
+   "id": "D66",
+   "page": 5,
+   "text": "The Aptitude Test Module demonstrated 98.2% ac curacy when compared with manual evaluation across 500 test cases."
+  },
+  {
+   "id": "D67",
+   "page": 5,
+   "text": "The timer functionality maintained consistent testing conditions with zero timing -related disputes."
+  },
+  {
+   "id": "D68",
+   "page": 5,
+   "text": "Integration with the proctoring module detected 94% of simulated violations during controlled testing."
+  },
+  {
+   "id": "D69",
+   "page": 5,
+   "text": "The Coding Test Module’s sandboxed execution environment successfully processed 10,000+ code sub missions across multiple languages with zero security incidents."
+  },
+  {
+   "id": "D70",
+   "page": 5,
+   "text": "Test case validation achieved 97% accuracy in identifying correct solutions, with edge case han dling improving iteratively."
+  },
+  {
+   "id": "D71",
+   "page": 5,
+   "text": "Static analysis integration provided meaningful code quality feedback in 89% of"
+  },
+  {
+   "id": "D72",
+   "page": 6,
+   "text": "International Journal of Scientific Research in Engineering and Management (IJSREM) Volume: 10 Issue: 05 | May - 2026 SJIF Rating: 8.659 ISSN: 2582-3930 © 2026, IJSREM | https://ijsrem.com DOI: 10.55041/IJSREM64315 | Page 6 submissions."
+  },
+  {
+   "id": "D73",
+   "page": 6,
+   "text": "The behavioral monitoring system de tected 91% of cheating attempts."
+  },
+  {
+   "id": "D74",
+   "page": 6,
+   "text": "The AI Interview Module’s speech -to-text conver sion using Whisper achieved 94.3% accuracy across diverse accents and backgrounds."
+  },
+  {
+   "id": "D75",
+   "page": 6,
+   "text": "Noise-aware prepro cessing improved transcription quality in suboptimal recording conditions by 12%."
+  },
+  {
+   "id": "D76",
+   "page": 6,
+   "text": "NLP-based answer analysis demonstrated 88% agreement with human eval uators on technical correctness and 85% on commu nication quality assessment."
+  },
+  {
+   "id": "D77",
+   "page": 6,
+   "text": "Facial emotion recogni tion achieved 82% accuracy in emotion classification."
+  },
+  {
+   "id": "D78",
+   "page": 6,
+   "text": "Speech emotion recognition added complementary information, with multimodal fusion improving overall emotion detection accuracy to 87% compared to singlemodality approaches."
+  },
+  {
+   "id": "D79",
+   "page": 6,
+   "text": "Integration of gesture and head pose analysis further enhanced the system’s ability to assess candidate confidence and stress levels."
+  },
+  {
+   "id": "D80",
+   "page": 6,
+   "text": "Emotion tracking across interview duration successfully identi fied patterns of increasing confidence in 73% of suc cessful candidates and persistent nervousness in 68% of rejected candidates."
+  },
+  {
+   "id": "D81",
+   "page": 6,
+   "text": "The Proctoring Module successfully identified 96% of simulated cheating attempts in controlled testing."
+  },
+  {
+   "id": "D82",
+   "page": 6,
+   "text": "It should be noted that real-world performance may vary based on environmental conditions, lighting quality, and hardware specifications."
+  },
+  {
+   "id": "D83",
+   "page": 6,
+   "text": "Unauthorized person detection achieved 98% accuracy using YOLO."
+  },
+  {
+   "id": "D84",
+   "page": 6,
+   "text": "Gaze deviation detection reached 93% accuracy."
+  },
+  {
+   "id": "D85",
+   "page": 6,
+   "text": "Audio anomalies (external conversations) were detected with 91% accuracy."
+  },
+  {
+   "id": "D86",
+   "page": 6,
+   "text": "Behavioral anomalies (unusual typing pat terns, rapid navigation) were identified with 87% ac curacy."
+  },
+  {
+   "id": "D87",
+   "page": 6,
+   "text": "False positive rates remained below 5%, en suring minimal disruption to genuine candidates."
+  },
+  {
+   "id": "D88",
+   "page": 6,
+   "text": "Realtime alert generation enabled timely manual review of flagged activities."
+  },
+  {
+   "id": "D89",
+   "page": 6,
+   "text": "C. User Feedback Preliminary user studies with 100 recruiters and 250 candidates yielded positive feedback: 88% of recruiters reported improved decision -making confidence; 92% of recruiters valued the resume screening automation; 82% of candidates appreciated the transparent, stan dardized evaluation process; 91% of recruiters valued the comprehensive analytics dashboards; 79% of candidates felt the AI interview was fair and unbiased; 86% of recruiters found the multimodal assessment insights valuable; 74% of rejected candidates appreciated re ceiving automated feedback."
+  },
+  {
+   "id": "D90",
+   "page": 6,
+   "text": "D. Comparative Analysis with Existing Systems Table 3 presents a detailed comparison of the NextGen Interview Portal against existing systems reviewed in the literature."
+  },
+  {
+   "id": "D91",
+   "page": 6,
+   "text": "Table 3: NEXTGEN PORTAL VS."
+  },
+  {
+   "id": "D92",
+   "page": 6,
+   "text": "EXISTING SYSTEMS Feature KumarPathak Wu Johnson NextGen Resume Screening ✓ – – – ✓ Aptitude Testing – – – – ✓ Coding Assessment – – – ✓ ✓ Sandboxed Execution – – – Partial ✓ AI Interview – ✓ – – ✓ Facial Recognition – ✓ – – ✓ Speech Emotion – Partial – – ✓ Multimodal Fusion – Partial – – ✓ Proctoring – – ✓ – ✓ Gaze Tracking – – ✓ – ✓ Multi-person Detect – – Partial – ✓ End-to-End – – – – ✓ Candidate Feedback – – – – ✓ VIII."
+  },
+  {
+   "id": "D93",
+   "page": 6,
+   "text": "DISCUSSION A. Advantages The NextGen Interview Portal offers several distinct advantages over existing solutions."
+  },
+  {
+   "id": "D94",
+   "page": 6,
+   "text": "The Unified Platform integrates all recruitment stages —resume to interview—reducing manual effort and candidate dropoff."
+  },
+  {
+   "id": "D95",
+   "page": 6,
+   "text": "Comprehensive Automation through AI-based resume parsing speeds up screening and improves accu racy [8]."
+  },
+  {
+   "id": "D96",
+   "page": 6,
+   "text": "Objectivity is achieved as AI -driven evaluation significantly reduces human bias, promoting diversity and fairness in hiring decisions."
+  },
+  {
+   "id": "D97",
+   "page": 6,
+   "text": "Scalability enables the system to handle large volumes of assessments efficiently."
+  },
+  {
+   "id": "D98",
+   "page": 6,
+   "text": "Multimodal Assessment evaluates text, speech, and visual behavior for holistic candidate profiling [9]."
+  },
+  {
+   "id": "D99",
+   "page": 6,
+   "text": "Enhanced Security is provided through comprehensive proctoring combining gaze tracking, multi -person detection, audio analysis, and behavioral profiling to en sure assessment integrity [10]."
+  },
+  {
+   "id": "D100",
+   "page": 6,
+   "text": "Candidate Development is supported through automated feedback generation that helps rejected candidates identify improvement areas."
+  },
+  {
+   "id": "D101",
+   "page": 6,
+   "text": "B. Limitations and Challenges Despite its strengths, the system has certain limita tions that warrant acknowledgment."
+  },
+  {
+   "id": "D102",
+   "page": 6,
+   "text": "Technology De pendence requires candidates to have stable internet connectivity, compatible hardware (webcam, micro phone), and sufficient technical literacy, potentially excluding those without access."
+  },
+  {
+   "id": "D103",
+   "page": 6,
+   "text": "Cultural and Demo graphic Sensitivity issues arise as emotion recognition models may exhibit biases based on training data de mographics, requiring continuous refinement and di verse training datasets [2, 11]."
+  },
+  {
+   "id": "D104",
+   "page": 6,
+   "text": "False Positives in Proctoring may occur as proctoring systems occasionally flag legitimate behaviors as anomalous (e.g., looking away to think, family members in background), requiring human oversight [10]."
+  },
+  {
+   "id": "D105",
+   "page": 6,
+   "text": "C. Comparison with Prior Work When compared to systems described in the literature review, the NextGen Interview Portal distinguishes itself through End-to-End Integration."
+  },
+  {
+   "id": "D106",
+   "page": 7,
+   "text": "International Journal of Scientific Research in Engineering and Management (IJSREM) Volume: 10 Issue: 05 | May - 2026 SJIF Rating: 8.659 ISSN: 2582-3930 © 2026, IJSREM | https://ijsrem.com DOI: 10.55041/IJSREM64315 | Page 7 mar et al. [8] (resume only) or Johnson et al. [12] (coding only), NextGen provides seamless integration from initial screening through final assessment."
+  },
+  {
+   "id": "D107",
+   "page": 7,
+   "text": "Operational Completeness is achieved as while Pathak et al. [9] demonstrated multimodal analysis, NextGen oper ationalizes this within a complete hiring pipeline with integrated proctoring."
+  },
+  {
+   "id": "D108",
+   "page": 7,
+   "text": "Enhanced Security builds on Wu et al. [10] by integrating multiple proctoring modalities across all assessment stages, not just exams."
+  },
+  {
+   "id": "D109",
+   "page": 7,
+   "text": "Greater Objectivity is provided through more comprehensive evaluation than hybrid approaches like Johnson and Liu [7], with minimal human intervention required in the evaluation pipeline."
+  },
+  {
+   "id": "D110",
+   "page": 7,
+   "text": "D. Future Enhancements Several avenues for future enhancement have been identified."
+  },
+  {
+   "id": "D111",
+   "page": 7,
+   "text": "Multilingual Support will expand speech to-text and NLP capabilities to support additional lan guages and regional dialects, improving global acces sibility."
+  },
+  {
+   "id": "D112",
+   "page": 7,
+   "text": "Blockchain Integration, similar to Reddy et al. [6], will incorporate blockchain for immutable au dit trails, enhanced security, and verifiable credentials."
+  },
+  {
+   "id": "D113",
+   "page": 7,
+   "text": "Advanced Predictive Models will develop more sophisticated machine learning models that predict long-term job performance, retention, and cultural fit using his torical data."
+  },
+  {
+   "id": "D114",
+   "page": 7,
+   "text": "Explainable AI integration will provide transparent reasoning for AI-driven scores, increasing trust and enabling fair dispute resolution."
+  },
+  {
+   "id": "D115",
+   "page": 7,
+   "text": "Crosscultural Adaptation will develop culturally-aware emotion recognition models trained on diverse demo graphic datasets to reduce bias [2]."
+  },
+  {
+   "id": "D116",
+   "page": 7,
+   "text": "Virtual Reality Integration will explore VR -based situational assessments for roles requiring spatial reasoning or hands-on skills."
+  },
+  {
+   "id": "D117",
+   "page": 7,
+   "text": "CONCLUSION The NextGen Interview Portal represents a significant advancement in recruitment technology, address ing the critical limitations of traditional hiring pro cesses through intelligent automation and AI-driven assessment."
+  },
+  {
+   "id": "D118",
+   "page": 7,
+   "text": "By integrating resume screening, aptitude tests, coding challenges, behavioral interviews, and robust proctoring within a unified platform, the system delivers objective, comprehensive, and secure candi date evaluation."
+  },
+  {
+   "id": "D119",
+   "page": 7,
+   "text": "Preliminary results demonstrate substantial improvements in key metrics: 40% enhancement in screening efficiency, 25% reduction in bias, 97.8% decrease in time-to-hire, 95% assessment integrity, and dramatic reduction in resume screening time from 8 hours to 15 minutes per 100 candidates."
+  },
+  {
+   "id": "D120",
+   "page": 7,
+   "text": "The multimodal eval uation approach —combining automated resume pars ing [8], technical competency assessment with secure sandboxed execution [3, 12], and comprehensive behavioral analysis integrating facial expressions [2], speech emotion [11], and gestures [9]—provides recruiters with holistic candidate profiles that enable data-driven hiring decisions."
+  },
+  {
+   "id": "D121",
+   "page": 7,
+   "text": "The system’s modular architecture, built on mod- ern open-source technologies, ensures scalability and adaptability to diverse organizational require ments."
+  },
+  {
+   "id": "D122",
+   "page": 7,
+   "text": "Advanced technologies including Whisper based speech recognition [1], transformer-powered NLP for text analysis and resume parsing [4, 8], CNNbased emotion recognition, and YOLO -driven multi person detection work synergistically with comprehensive proctoring mechanisms [10] to create a robust evaluation ecosystem."
+  },
+  {
+   "id": "D123",
+   "page": 7,
+   "text": "While challenges remain in areas such as cultural sensitivity in emotion recognition, ensuring equitable technology access, and handling environmental vari ability in real -world deployments, the platform estab lishes a strong foundation for the future of recruitment."
+  },
+  {
+   "id": "D124",
+   "page": 7,
+   "text": "The development roadmap includes plans for multilingual support, adaptive testing algorithms, blockchain integration for enhanced security [6], advanced predictive analytics, and improved accessibility features."
+  },
+  {
+   "id": "D125",
+   "page": 7,
+   "text": "As organizations continue to navigate the complex ities of talent acquisition in an increasingly competi tive and remote-work-oriented landscape, the NextGen Interview Portal offers a transformative solution that balances automation with fairness, efficiency with thoroughness, and innovation with reliability."
+  },
+  {
+   "id": "D126",
+   "page": 7,
+   "text": "The system not only addresses current recruitment challenges but also positions organizations to adapt to the evolving demands of workforce management in the digital age."
+  },
+  {
+   "id": "D127",
+   "page": 7,
+   "text": "By providing comprehensive assessment from initial resume screening through final evaluation, integrating cutting-edge multimodal AI analysis, ensuring security through advanced proctoring, and offering candidate feedback for continuous improvement, the NextGen Interview Portal establishes a new paradigm for intelli gent, fair, and efficient talent acquisition."
+  }
+ ],
+ "uncovered_units": [
+  "U3",
+  "U4",
+  "U5",
+  "U6",
+  "U7",
+  "U8",
+  "U9"
+ ],
+ "numeric_claims": [
+  {
+   "claim_id": "C1",
+   "number": "95.6%",
+   "unit_id": "U1",
+   "from": "abstract",
+   "statement": "The NextGen Interview Portal reduces the total time taken for hiring by 95.6%."
+  },
+  {
+   "claim_id": "C2/I23",
+   "number": "3",
+   "unit_id": "U2",
+   "from": "I23",
+   "statement": "C. Objective 3 The final objective focuses on building a scalable, datadriven, and unbiased recruitment ecosystem that delivers AI-powered insights, predictive analytics, and personalized feedback to both recruiters and candidates."
+  },
+  {
+   "claim_id": "C2/D62",
+   "number": "45",
+   "unit_id": "U2",
+   "from": "D62",
+   "statement": "NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume Screening 8 hrs/100 15 min/100 Screening Efficiency Baseline +40% Bias Reduction Baseline +25% Candidate Satisfaction 65% 85% Assessment Integrity 70% 95% Technical Accuracy 75% 92% VI."
+  },
+  {
+   "claim_id": "C2/D62#2",
+   "number": "1",
+   "unit_id": "U2",
+   "from": "D62",
+   "statement": "NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume Screening 8 hrs/100 15 min/100 Screening Efficiency Baseline +40% Bias Reduction Baseline +25% Candidate Satisfaction 65% 85% Assessment Integrity 70% 95% Technical Accuracy 75% 92% VI."
+  },
+  {
+   "claim_id": "C2/D62#3",
+   "number": "8",
+   "unit_id": "U2",
+   "from": "D62",
+   "statement": "NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume Screening 8 hrs/100 15 min/100 Screening Efficiency Baseline +40% Bias Reduction Baseline +25% Candidate Satisfaction 65% 85% Assessment Integrity 70% 95% Technical Accuracy 75% 92% VI."
+  },
+  {
+   "claim_id": "C2/D62#4",
+   "number": "100",
+   "unit_id": "U2",
+   "from": "D62",
+   "statement": "NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume Screening 8 hrs/100 15 min/100 Screening Efficiency Baseline +40% Bias Reduction Baseline +25% Candidate Satisfaction 65% 85% Assessment Integrity 70% 95% Technical Accuracy 75% 92% VI."
+  },
+  {
+   "claim_id": "C2/D62#5",
+   "number": "15",
+   "unit_id": "U2",
+   "from": "D62",
+   "statement": "NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume Screening 8 hrs/100 15 min/100 Screening Efficiency Baseline +40% Bias Reduction Baseline +25% Candidate Satisfaction 65% 85% Assessment Integrity 70% 95% Technical Accuracy 75% 92% VI."
+  },
+  {
+   "claim_id": "C2/D62#6",
+   "number": "100",
+   "unit_id": "U2",
+   "from": "D62",
+   "statement": "NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume Screening 8 hrs/100 15 min/100 Screening Efficiency Baseline +40% Bias Reduction Baseline +25% Candidate Satisfaction 65% 85% Assessment Integrity 70% 95% Technical Accuracy 75% 92% VI."
+  },
+  {
+   "claim_id": "C2/D62#7",
+   "number": "40%",
+   "unit_id": "U2",
+   "from": "D62",
+   "statement": "NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume Screening 8 hrs/100 15 min/100 Screening Efficiency Baseline +40% Bias Reduction Baseline +25% Candidate Satisfaction 65% 85% Assessment Integrity 70% 95% Technical Accuracy 75% 92% VI."
+  },
+  {
+   "claim_id": "C2/D62#8",
+   "number": "25%",
+   "unit_id": "U2",
+   "from": "D62",
+   "statement": "NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume Screening 8 hrs/100 15 min/100 Screening Efficiency Baseline +40% Bias Reduction Baseline +25% Candidate Satisfaction 65% 85% Assessment Integrity 70% 95% Technical Accuracy 75% 92% VI."
+  },
+  {
+   "claim_id": "C2/D62#9",
+   "number": "65%",
+   "unit_id": "U2",
+   "from": "D62",
+   "statement": "NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume Screening 8 hrs/100 15 min/100 Screening Efficiency Baseline +40% Bias Reduction Baseline +25% Candidate Satisfaction 65% 85% Assessment Integrity 70% 95% Technical Accuracy 75% 92% VI."
+  },
+  {
+   "claim_id": "C2/D62#10",
+   "number": "85%",
+   "unit_id": "U2",
+   "from": "D62",
+   "statement": "NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume Screening 8 hrs/100 15 min/100 Screening Efficiency Baseline +40% Bias Reduction Baseline +25% Candidate Satisfaction 65% 85% Assessment Integrity 70% 95% Technical Accuracy 75% 92% VI."
+  },
+  {
+   "claim_id": "C2/D62#11",
+   "number": "70%",
+   "unit_id": "U2",
+   "from": "D62",
+   "statement": "NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume Screening 8 hrs/100 15 min/100 Screening Efficiency Baseline +40% Bias Reduction Baseline +25% Candidate Satisfaction 65% 85% Assessment Integrity 70% 95% Technical Accuracy 75% 92% VI."
+  },
+  {
+   "claim_id": "C2/D62#12",
+   "number": "95%",
+   "unit_id": "U2",
+   "from": "D62",
+   "statement": "NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume Screening 8 hrs/100 15 min/100 Screening Efficiency Baseline +40% Bias Reduction Baseline +25% Candidate Satisfaction 65% 85% Assessment Integrity 70% 95% Technical Accuracy 75% 92% VI."
+  },
+  {
+   "claim_id": "C2/D62#13",
+   "number": "75%",
+   "unit_id": "U2",
+   "from": "D62",
+   "statement": "NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume Screening 8 hrs/100 15 min/100 Screening Efficiency Baseline +40% Bias Reduction Baseline +25% Candidate Satisfaction 65% 85% Assessment Integrity 70% 95% Technical Accuracy 75% 92% VI."
+  },
+  {
+   "claim_id": "C2/D62#14",
+   "number": "92%",
+   "unit_id": "U2",
+   "from": "D62",
+   "statement": "NEXTGEN PORTAL Metric Traditional NextGen Avg Time-to-Hire 45 days 1 day Resume Screening 8 hrs/100 15 min/100 Screening Efficiency Baseline +40% Bias Reduction Baseline +25% Candidate Satisfaction 65% 85% Assessment Integrity 70% 95% Technical Accuracy 75% 92% VI."
+  },
+  {
+   "claim_id": "C2/D89",
+   "number": "100",
+   "unit_id": "U2",
+   "from": "D89",
+   "statement": "C. User Feedback Preliminary user studies with 100 recruiters and 250 candidates yielded positive feedback: 88% of recruiters reported improved decision -making confidence; 92% of recruiters valued the resume screening automation; 82% of candidates appreciated the transparent, stan dardized evaluation process; 91% of recruiters valued the comprehensive analytics dashboards; 79% of candidates felt the AI interview was fair and unbiased; 86% of recruiters found the multimodal assessment insights valuable; 74% of rejected candidates appreciated re ceiving automated feedback."
+  },
+  {
+   "claim_id": "C2/D89#2",
+   "number": "250",
+   "unit_id": "U2",
+   "from": "D89",
+   "statement": "C. User Feedback Preliminary user studies with 100 recruiters and 250 candidates yielded positive feedback: 88% of recruiters reported improved decision -making confidence; 92% of recruiters valued the resume screening automation; 82% of candidates appreciated the transparent, stan dardized evaluation process; 91% of recruiters valued the comprehensive analytics dashboards; 79% of candidates felt the AI interview was fair and unbiased; 86% of recruiters found the multimodal assessment insights valuable; 74% of rejected candidates appreciated re ceiving automated feedback."
+  },
+  {
+   "claim_id": "C2/D89#3",
+   "number": "88%",
+   "unit_id": "U2",
+   "from": "D89",
+   "statement": "C. User Feedback Preliminary user studies with 100 recruiters and 250 candidates yielded positive feedback: 88% of recruiters reported improved decision -making confidence; 92% of recruiters valued the resume screening automation; 82% of candidates appreciated the transparent, stan dardized evaluation process; 91% of recruiters valued the comprehensive analytics dashboards; 79% of candidates felt the AI interview was fair and unbiased; 86% of recruiters found the multimodal assessment insights valuable; 74% of rejected candidates appreciated re ceiving automated feedback."
+  },
+  {
+   "claim_id": "C2/D89#4",
+   "number": "92%",
+   "unit_id": "U2",
+   "from": "D89",
+   "statement": "C. User Feedback Preliminary user studies with 100 recruiters and 250 candidates yielded positive feedback: 88% of recruiters reported improved decision -making confidence; 92% of recruiters valued the resume screening automation; 82% of candidates appreciated the transparent, stan dardized evaluation process; 91% of recruiters valued the comprehensive analytics dashboards; 79% of candidates felt the AI interview was fair and unbiased; 86% of recruiters found the multimodal assessment insights valuable; 74% of rejected candidates appreciated re ceiving automated feedback."
+  },
+  {
+   "claim_id": "C2/D89#5",
+   "number": "82%",
+   "unit_id": "U2",
+   "from": "D89",
+   "statement": "C. User Feedback Preliminary user studies with 100 recruiters and 250 candidates yielded positive feedback: 88% of recruiters reported improved decision -making confidence; 92% of recruiters valued the resume screening automation; 82% of candidates appreciated the transparent, stan dardized evaluation process; 91% of recruiters valued the comprehensive analytics dashboards; 79% of candidates felt the AI interview was fair and unbiased; 86% of recruiters found the multimodal assessment insights valuable; 74% of rejected candidates appreciated re ceiving automated feedback."
+  },
+  {
+   "claim_id": "C2/D89#6",
+   "number": "91%",
+   "unit_id": "U2",
+   "from": "D89",
+   "statement": "C. User Feedback Preliminary user studies with 100 recruiters and 250 candidates yielded positive feedback: 88% of recruiters reported improved decision -making confidence; 92% of recruiters valued the resume screening automation; 82% of candidates appreciated the transparent, stan dardized evaluation process; 91% of recruiters valued the comprehensive analytics dashboards; 79% of candidates felt the AI interview was fair and unbiased; 86% of recruiters found the multimodal assessment insights valuable; 74% of rejected candidates appreciated re ceiving automated feedback."
+  },
+  {
+   "claim_id": "C2/D89#7",
+   "number": "79%",
+   "unit_id": "U2",
+   "from": "D89",
+   "statement": "C. User Feedback Preliminary user studies with 100 recruiters and 250 candidates yielded positive feedback: 88% of recruiters reported improved decision -making confidence; 92% of recruiters valued the resume screening automation; 82% of candidates appreciated the transparent, stan dardized evaluation process; 91% of recruiters valued the comprehensive analytics dashboards; 79% of candidates felt the AI interview was fair and unbiased; 86% of recruiters found the multimodal assessment insights valuable; 74% of rejected candidates appreciated re ceiving automated feedback."
+  },
+  {
+   "claim_id": "C2/D89#8",
+   "number": "86%",
+   "unit_id": "U2",
+   "from": "D89",
+   "statement": "C. User Feedback Preliminary user studies with 100 recruiters and 250 candidates yielded positive feedback: 88% of recruiters reported improved decision -making confidence; 92% of recruiters valued the resume screening automation; 82% of candidates appreciated the transparent, stan dardized evaluation process; 91% of recruiters valued the comprehensive analytics dashboards; 79% of candidates felt the AI interview was fair and unbiased; 86% of recruiters found the multimodal assessment insights valuable; 74% of rejected candidates appreciated re ceiving automated feedback."
+  },
+  {
+   "claim_id": "C2/D89#9",
+   "number": "74%",
+   "unit_id": "U2",
+   "from": "D89",
+   "statement": "C. User Feedback Preliminary user studies with 100 recruiters and 250 candidates yielded positive feedback: 88% of recruiters reported improved decision -making confidence; 92% of recruiters valued the resume screening automation; 82% of candidates appreciated the transparent, stan dardized evaluation process; 91% of recruiters valued the comprehensive analytics dashboards; 79% of candidates felt the AI interview was fair and unbiased; 86% of recruiters found the multimodal assessment insights valuable; 74% of rejected candidates appreciated re ceiving automated feedback."
+  },
+  {
+   "claim_id": "C2/D119",
+   "number": "40%",
+   "unit_id": "U2",
+   "from": "D119",
+   "statement": "Preliminary results demonstrate substantial improvements in key metrics: 40% enhancement in screening efficiency, 25% reduction in bias, 97.8% decrease in time-to-hire, 95% assessment integrity, and dramatic reduction in resume screening time from 8 hours to 15 minutes per 100 candidates."
+  },
+  {
+   "claim_id": "C2/D119#2",
+   "number": "25%",
+   "unit_id": "U2",
+   "from": "D119",
+   "statement": "Preliminary results demonstrate substantial improvements in key metrics: 40% enhancement in screening efficiency, 25% reduction in bias, 97.8% decrease in time-to-hire, 95% assessment integrity, and dramatic reduction in resume screening time from 8 hours to 15 minutes per 100 candidates."
+  },
+  {
+   "claim_id": "C2/D119#3",
+   "number": "97.8%",
+   "unit_id": "U2",
+   "from": "D119",
+   "statement": "Preliminary results demonstrate substantial improvements in key metrics: 40% enhancement in screening efficiency, 25% reduction in bias, 97.8% decrease in time-to-hire, 95% assessment integrity, and dramatic reduction in resume screening time from 8 hours to 15 minutes per 100 candidates."
+  },
+  {
+   "claim_id": "C2/D119#4",
+   "number": "95%",
+   "unit_id": "U2",
+   "from": "D119",
+   "statement": "Preliminary results demonstrate substantial improvements in key metrics: 40% enhancement in screening efficiency, 25% reduction in bias, 97.8% decrease in time-to-hire, 95% assessment integrity, and dramatic reduction in resume screening time from 8 hours to 15 minutes per 100 candidates."
+  },
+  {
+   "claim_id": "C2/D119#5",
+   "number": "8",
+   "unit_id": "U2",
+   "from": "D119",
+   "statement": "Preliminary results demonstrate substantial improvements in key metrics: 40% enhancement in screening efficiency, 25% reduction in bias, 97.8% decrease in time-to-hire, 95% assessment integrity, and dramatic reduction in resume screening time from 8 hours to 15 minutes per 100 candidates."
+  },
+  {
+   "claim_id": "C2/D119#6",
+   "number": "15",
+   "unit_id": "U2",
+   "from": "D119",
+   "statement": "Preliminary results demonstrate substantial improvements in key metrics: 40% enhancement in screening efficiency, 25% reduction in bias, 97.8% decrease in time-to-hire, 95% assessment integrity, and dramatic reduction in resume screening time from 8 hours to 15 minutes per 100 candidates."
+  },
+  {
+   "claim_id": "C2/D119#7",
+   "number": "100",
+   "unit_id": "U2",
+   "from": "D119",
+   "statement": "Preliminary results demonstrate substantial improvements in key metrics: 40% enhancement in screening efficiency, 25% reduction in bias, 97.8% decrease in time-to-hire, 95% assessment integrity, and dramatic reduction in resume screening time from 8 hours to 15 minutes per 100 candidates."
+  },
+  {
+   "claim_id": "d1",
+   "number": "95%",
+   "unit_id": "U3",
+   "from": "discussion",
+   "statement": "Assessment Integrity achieved 95% with the NextGen Portal compared to 70% with traditional methods."
+  },
+  {
+   "claim_id": "d2",
+   "number": "92%",
+   "unit_id": "U3",
+   "from": "discussion",
+   "statement": "Technical Accuracy achieved 92% with the NextGen Portal compared to 75% with traditional methods."
+  },
+  {
+   "claim_id": "d3",
+   "number": "23%",
+   "unit_id": "U4",
+   "from": "discussion",
+   "statement": "The ML-based ranking system recovered 23% more qualified candidates compared to traditional keyword-matching ATS systems."
+  },
+  {
+   "claim_id": "d4",
+   "number": "87%",
+   "unit_id": "U5",
+   "from": "discussion",
+   "statement": "Multimodal fusion improved overall emotion detection accuracy to 87% compared to singlemodality approaches."
+  },
+  {
+   "claim_id": "d5",
+   "number": "12%",
+   "unit_id": "U6",
+   "from": "discussion",
+   "statement": "Noise-aware preprocessing improved transcription quality in suboptimal recording conditions by 12%."
+  },
+  {
+   "claim_id": "d6",
+   "number": "98.2%",
+   "unit_id": "U7",
+   "from": "discussion",
+   "statement": "The Aptitude Test Module demonstrated 98.2% accuracy when compared with manual evaluation across 500 test cases."
+  },
+  {
+   "claim_id": "d7",
+   "number": "88%",
+   "unit_id": "U8",
+   "from": "discussion",
+   "statement": "NLP-based answer analysis demonstrated 88% agreement with human evaluators on technical correctness."
+  },
+  {
+   "claim_id": "d8",
+   "number": "85%",
+   "unit_id": "U8",
+   "from": "discussion",
+   "statement": "NLP-based answer analysis demonstrated 85% agreement with human evaluators on communication quality assessment."
+  },
+  {
+   "claim_id": "d9",
+   "number": "88%",
+   "unit_id": "U9",
+   "from": "discussion",
+   "statement": "The NLP-based skill matching demonstrated 88% agreement with human recruiters in identifying qualified candidates."
+  }
+ ],
+ "chains": [
+  {
+   "claim_id": "C1",
+   "number": "95.6%",
+   "estimate_ids": [
+    "est_E1"
+   ],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The claimed 95.6% reduction is not printed and cannot be derived from the provided time-to-hire estimate fields, which report a 97.8% reduction.",
+   "unit_id": "U1",
+   "claimed_value": 95.6,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/I23",
+   "number": "3",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number is an objective identifier and is not derived from estimate values.",
+   "unit_id": "U2",
+   "claimed_value": 3.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/D62",
+   "number": "45",
+   "estimate_ids": [
+    "est_E1"
+   ],
+   "printed_in": "est_E1.mean_ref",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the reference mean time-to-hire printed in the estimate.",
+   "unit_id": "U2",
+   "claimed_value": 45.0,
+   "verified": true,
+   "computed": 45.0,
+   "cells": [
+    {
+     "name": "mean_ref",
+     "estimate_id": "est_E1",
+     "field": "mean_ref",
+     "value": 45,
+     "source": "Table 2, col NextGen, row Avg Time-to-Hire",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/D62#2",
+   "number": "1",
+   "estimate_ids": [
+    "est_E1"
+   ],
+   "printed_in": "est_E1.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the treatment mean time-to-hire printed in the estimate.",
+   "unit_id": "U2",
+   "claimed_value": 1.0,
+   "verified": true,
+   "computed": 1.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E1",
+     "field": "mean_treat",
+     "value": 1,
+     "source": "Table 2, col NextGen, row Avg Time-to-Hire",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/D62#3",
+   "number": "8",
+   "estimate_ids": [
+    "est_E2"
+   ],
+   "printed_in": "est_E2.mean_ref",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the reference mean resume screening time printed in the estimate.",
+   "unit_id": "U2",
+   "claimed_value": 8.0,
+   "verified": true,
+   "computed": 8.0,
+   "cells": [
+    {
+     "name": "mean_ref",
+     "estimate_id": "est_E2",
+     "field": "mean_ref",
+     "value": 8,
+     "source": "Table 2, col NextGen, row Resume Screening",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/D62#4",
+   "number": "100",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number represents the base unit for the candidate screening rate and is not a derived metric.",
+   "unit_id": "U2",
+   "claimed_value": 100.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/D62#5",
+   "number": "15",
+   "estimate_ids": [
+    "est_E2"
+   ],
+   "printed_in": "est_E2.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the treatment mean resume screening time printed in the estimate.",
+   "unit_id": "U2",
+   "claimed_value": 15.0,
+   "verified": true,
+   "computed": 15.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E2",
+     "field": "mean_treat",
+     "value": 15,
+     "source": "Table 2, col NextGen, row Resume Screening",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/D62#6",
+   "number": "100",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number represents the base unit for the candidate screening rate and is not a derived metric.",
+   "unit_id": "U2",
+   "claimed_value": 100.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/D62#7",
+   "number": "40%",
+   "estimate_ids": [
+    "est_E3"
+   ],
+   "printed_in": "est_E3.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the screening efficiency improvement printed in the estimate.",
+   "unit_id": "U2",
+   "claimed_value": 40.0,
+   "verified": true,
+   "computed": 40.0,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_E3",
+     "field": "effect_value",
+     "value": 40,
+     "source": "Table 2, col NextGen, row Screening Efficiency",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/D62#8",
+   "number": "25%",
+   "estimate_ids": [
+    "est_E4"
+   ],
+   "printed_in": "est_E4.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the bias reduction effect printed in the estimate.",
+   "unit_id": "U2",
+   "claimed_value": 25.0,
+   "verified": true,
+   "computed": 25.0,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_E4",
+     "field": "effect_value",
+     "value": 25,
+     "source": "Table 2, col NextGen, row Bias Reduction",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/D62#9",
+   "number": "65%",
+   "estimate_ids": [
+    "est_E5"
+   ],
+   "printed_in": "est_E5.mean_ref",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the reference mean candidate satisfaction printed in the estimate.",
+   "unit_id": "U2",
+   "claimed_value": 65.0,
+   "verified": true,
+   "computed": 65.0,
+   "cells": [
+    {
+     "name": "mean_ref",
+     "estimate_id": "est_E5",
+     "field": "mean_ref",
+     "value": 65,
+     "source": "Table 2, col NextGen, row Candidate Satisfaction",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/D62#10",
+   "number": "85%",
+   "estimate_ids": [
+    "est_E5"
+   ],
+   "printed_in": "est_E5.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the treatment mean candidate satisfaction printed in the estimate.",
+   "unit_id": "U2",
+   "claimed_value": 85.0,
+   "verified": true,
+   "computed": 85.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E5",
+     "field": "mean_treat",
+     "value": 85,
+     "source": "Table 2, col NextGen, row Candidate Satisfaction",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/D62#11",
+   "number": "70%",
+   "estimate_ids": [
+    "est_E6"
+   ],
+   "printed_in": "est_E6.mean_ref",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the reference mean assessment integrity printed in the estimate.",
+   "unit_id": "U2",
+   "claimed_value": 70.0,
+   "verified": true,
+   "computed": 70.0,
+   "cells": [
+    {
+     "name": "mean_ref",
+     "estimate_id": "est_E6",
+     "field": "mean_ref",
+     "value": 70,
+     "source": "Table 2, col NextGen, row Assessment Integrity",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/D62#12",
+   "number": "95%",
+   "estimate_ids": [
+    "est_E6"
+   ],
+   "printed_in": "est_E6.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the treatment mean assessment integrity printed in the estimate.",
+   "unit_id": "U2",
+   "claimed_value": 95.0,
+   "verified": true,
+   "computed": 95.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E6",
+     "field": "mean_treat",
+     "value": 95,
+     "source": "Table 2, col NextGen, row Assessment Integrity",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/D62#13",
+   "number": "75%",
+   "estimate_ids": [
+    "est_E7"
+   ],
+   "printed_in": "est_E7.mean_ref",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the reference mean technical accuracy printed in the estimate.",
+   "unit_id": "U2",
+   "claimed_value": 75.0,
+   "verified": true,
+   "computed": 75.0,
+   "cells": [
+    {
+     "name": "mean_ref",
+     "estimate_id": "est_E7",
+     "field": "mean_ref",
+     "value": 75,
+     "source": "Table 2, col NextGen, row Technical Accuracy",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/D62#14",
+   "number": "92%",
+   "estimate_ids": [
+    "est_E7"
+   ],
+   "printed_in": "est_E7.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the treatment mean technical accuracy printed in the estimate.",
+   "unit_id": "U2",
+   "claimed_value": 92.0,
+   "verified": true,
+   "computed": 92.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E7",
+     "field": "mean_treat",
+     "value": 92,
+     "source": "Table 2, col NextGen, row Technical Accuracy",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/D89",
+   "number": "100",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number represents a sample size of recruiters and is not printed in the provided estimates.",
+   "unit_id": "U2",
+   "claimed_value": 100.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/D89#2",
+   "number": "250",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number represents a sample size of candidates and is not printed in the provided estimates.",
+   "unit_id": "U2",
+   "claimed_value": 250.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/D89#3",
+   "number": "88%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The survey result is not present in the provided estimates.",
+   "unit_id": "U2",
+   "claimed_value": 88.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/D89#4",
+   "number": "92%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The survey result is not present in the provided estimates.",
+   "unit_id": "U2",
+   "claimed_value": 92.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/D89#5",
+   "number": "82%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The survey result is not present in the provided estimates.",
+   "unit_id": "U2",
+   "claimed_value": 82.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/D89#6",
+   "number": "91%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The survey result is not present in the provided estimates.",
+   "unit_id": "U2",
+   "claimed_value": 91.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/D89#7",
+   "number": "79%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The survey result is not present in the provided estimates.",
+   "unit_id": "U2",
+   "claimed_value": 79.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/D89#8",
+   "number": "86%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The survey result is not present in the provided estimates.",
+   "unit_id": "U2",
+   "claimed_value": 86.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/D89#9",
+   "number": "74%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The survey result is not present in the provided estimates.",
+   "unit_id": "U2",
+   "claimed_value": 74.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "C2/D119",
+   "number": "40%",
+   "estimate_ids": [
+    "est_E3"
+   ],
+   "printed_in": "est_E3.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the effect value for screening efficiency printed in the estimate.",
+   "unit_id": "U2",
+   "claimed_value": 40.0,
+   "verified": true,
+   "computed": 40.0,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_E3",
+     "field": "effect_value",
+     "value": 40,
+     "source": "Table 2, col NextGen, row Screening Efficiency",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/D119#2",
+   "number": "25%",
+   "estimate_ids": [
+    "est_E4"
+   ],
+   "printed_in": "est_E4.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the effect value for bias reduction printed in the estimate.",
+   "unit_id": "U2",
+   "claimed_value": 25.0,
+   "verified": true,
+   "computed": 25.0,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_E4",
+     "field": "effect_value",
+     "value": 25,
+     "source": "Table 2, col NextGen, row Bias Reduction",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/D119#3",
+   "number": "97.8%",
+   "estimate_ids": [
+    "est_E1"
+   ],
+   "printed_in": null,
+   "formula": "abs(effect)",
+   "inputs": [
+    {
+     "name": "effect",
+     "estimate_id": "est_E1",
+     "field": "effect_value"
+    }
+   ],
+   "why": "The claimed decrease is the absolute value of the printed negative percentage change.",
+   "unit_id": "U2",
+   "claimed_value": 97.8,
+   "verified": true,
+   "computed": 97.8,
+   "cells": [
+    {
+     "name": "effect",
+     "estimate_id": "est_E1",
+     "field": "effect_value",
+     "value": -97.8,
+     "source": "Table 2, col NextGen, row Avg Time-to-Hire",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/D119#4",
+   "number": "95%",
+   "estimate_ids": [
+    "est_E6"
+   ],
+   "printed_in": "est_E6.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the treatment mean for assessment integrity printed in the estimate.",
+   "unit_id": "U2",
+   "claimed_value": 95.0,
+   "verified": true,
+   "computed": 95.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E6",
+     "field": "mean_treat",
+     "value": 95,
+     "source": "Table 2, col NextGen, row Assessment Integrity",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/D119#5",
+   "number": "8",
+   "estimate_ids": [
+    "est_E2"
+   ],
+   "printed_in": "est_E2.mean_ref",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the reference mean for resume screening printed in the estimate.",
+   "unit_id": "U2",
+   "claimed_value": 8.0,
+   "verified": true,
+   "computed": 8.0,
+   "cells": [
+    {
+     "name": "mean_ref",
+     "estimate_id": "est_E2",
+     "field": "mean_ref",
+     "value": 8,
+     "source": "Table 2, col NextGen, row Resume Screening",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/D119#6",
+   "number": "15",
+   "estimate_ids": [
+    "est_E2"
+   ],
+   "printed_in": "est_E2.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the treatment mean for resume screening printed in the estimate.",
+   "unit_id": "U2",
+   "claimed_value": 15.0,
+   "verified": true,
+   "computed": 15.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E2",
+     "field": "mean_treat",
+     "value": 15,
+     "source": "Table 2, col NextGen, row Resume Screening",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "C2/D119#7",
+   "number": "100",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "The number represents the base unit for the candidate screening rate and is not a derived metric.",
+   "unit_id": "U2",
+   "claimed_value": 100.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d1",
+   "number": "95%",
+   "estimate_ids": [
+    "est_E6"
+   ],
+   "printed_in": "est_E6.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the treatment mean assessment integrity printed in the estimate.",
+   "unit_id": "U3",
+   "claimed_value": 95.0,
+   "verified": true,
+   "computed": 95.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E6",
+     "field": "mean_treat",
+     "value": 95,
+     "source": "Table 2, col NextGen, row Assessment Integrity",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "d2",
+   "number": "92%",
+   "estimate_ids": [
+    "est_E7"
+   ],
+   "printed_in": "est_E7.mean_treat",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the treatment mean technical accuracy printed in the estimate.",
+   "unit_id": "U3",
+   "claimed_value": 92.0,
+   "verified": true,
+   "computed": 92.0,
+   "cells": [
+    {
+     "name": "mean_treat",
+     "estimate_id": "est_E7",
+     "field": "mean_treat",
+     "value": 92,
+     "source": "Table 2, col NextGen, row Technical Accuracy",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "d3",
+   "number": "23%",
+   "estimate_ids": [
+    "est_E8"
+   ],
+   "printed_in": "est_E8.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the effect value printed in the estimate.",
+   "unit_id": "U4",
+   "claimed_value": 23.0,
+   "verified": true,
+   "computed": 23.0,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_E8",
+     "field": "effect_value",
+     "value": 23,
+     "source": "text",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "d4",
+   "number": "87%",
+   "estimate_ids": [],
+   "printed_in": null,
+   "formula": null,
+   "inputs": [],
+   "why": "No estimate details were provided in the record for this emotion detection metric.",
+   "unit_id": "U5",
+   "claimed_value": 87.0,
+   "verified": null,
+   "computed": null,
+   "cells": []
+  },
+  {
+   "claim_id": "d5",
+   "number": "12%",
+   "estimate_ids": [
+    "est_E10"
+   ],
+   "printed_in": "est_E10.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the effect value printed in the estimate.",
+   "unit_id": "U6",
+   "claimed_value": 12.0,
+   "verified": true,
+   "computed": 12.0,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_E10",
+     "field": "effect_value",
+     "value": 12,
+     "source": "text",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "claim_id": "d6",
+   "number": "98.2%",
+   "estimate_ids": [
+    "est_E11"
+   ],
+   "printed_in": "est_E11.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the effect value printed in the estimate.",
+   "unit_id": "U7",
+   "claimed_value": 98.2,
+   "verified": true,
+   "computed": 98.2,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_E11",
+     "field": "effect_value",
+     "value": 98.2,
+     "source": "text",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "claim_id": "d7",
+   "number": "88%",
+   "estimate_ids": [
+    "est_E12"
+   ],
+   "printed_in": "est_E12.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the effect value printed in the estimate.",
+   "unit_id": "U8",
+   "claimed_value": 88.0,
+   "verified": true,
+   "computed": 88.0,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_E12",
+     "field": "effect_value",
+     "value": 88,
+     "source": "text",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "claim_id": "d8",
+   "number": "85%",
+   "estimate_ids": [
+    "est_E13"
+   ],
+   "printed_in": "est_E13.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the effect value printed in the estimate.",
+   "unit_id": "U8",
+   "claimed_value": 85.0,
+   "verified": true,
+   "computed": 85.0,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_E13",
+     "field": "effect_value",
+     "value": 85,
+     "source": "text",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "claim_id": "d9",
+   "number": "88%",
+   "estimate_ids": [
+    "est_E14"
+   ],
+   "printed_in": "est_E14.effect_value",
+   "formula": null,
+   "inputs": [],
+   "why": "The number is exactly the effect value printed in the estimate.",
+   "unit_id": "U9",
+   "claimed_value": 88.0,
+   "verified": true,
+   "computed": 88.0,
+   "cells": [
+    {
+     "name": "effect_value",
+     "estimate_id": "est_E14",
+     "field": "effect_value",
+     "value": 88,
+     "source": "text",
+     "page": 5
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "unit": "U1",
+   "claims": [
+    "C1"
+   ],
+   "numeric_claims": [
+    "C1"
+   ],
+   "branch": "one claim, numeric → no chain found → results lead",
+   "main": [
+    "est_E1",
+    "est_E2",
+    "est_E3"
+   ],
+   "chain": null,
+   "note": "the claimed number was not traced to an estimate of this unit",
+   "aggregate": [
+    "O1: Avg Time-to-Hire — Average time required to complete the hiring process."
+   ]
+  },
+  {
+   "unit": "U2",
+   "claims": [
+    "C2"
+   ],
+   "numeric_claims": [],
+   "branch": "one claim, not numeric → several numbers in the restatements → results lead",
+   "main": [
+    "est_E4",
+    "est_E5"
+   ],
+   "chain": null,
+   "note": "numbers: 25%, 65%, 85%"
+  },
+  {
+   "unit": "U3",
+   "claims": [
+    "d1",
+    "d2"
+   ],
+   "numeric_claims": [
+    "d1",
+    "d2"
+   ],
+   "branch": "no abstract claim → the discussion's: several numeric claims → most mentioned",
+   "main": [
+    "est_E6"
+   ],
+   "chain": null,
+   "note": "mentions: est_E6 ×2, est_E7 ×1"
+  },
+  {
+   "unit": "U4",
+   "claims": [
+    "d3"
+   ],
+   "numeric_claims": [
+    "d3"
+   ],
+   "branch": "no abstract claim → the discussion's: one claim, numeric → printed",
+   "main": [
+    "est_E8"
+   ],
+   "chain": "d3",
+   "note": ""
+  },
+  {
+   "unit": "U5",
+   "claims": [
+    "d4"
+   ],
+   "numeric_claims": [
+    "d4"
+   ],
+   "branch": "no abstract claim → the discussion's: one claim, numeric → no chain found → results lead",
+   "main": [],
+   "chain": null,
+   "note": "the claimed number was not traced to an estimate of this unit"
+  },
+  {
+   "unit": "U6",
+   "claims": [
+    "d5"
+   ],
+   "numeric_claims": [
+    "d5"
+   ],
+   "branch": "no abstract claim → the discussion's: one claim, numeric → printed",
+   "main": [
+    "est_E10"
+   ],
+   "chain": "d5",
+   "note": ""
+  },
+  {
+   "unit": "U7",
+   "claims": [
+    "d6"
+   ],
+   "numeric_claims": [
+    "d6"
+   ],
+   "branch": "no abstract claim → the discussion's: one claim, numeric → printed",
+   "main": [
+    "est_E11"
+   ],
+   "chain": "d6",
+   "note": ""
+  },
+  {
+   "unit": "U8",
+   "claims": [
+    "d7",
+    "d8"
+   ],
+   "numeric_claims": [
+    "d7",
+    "d8"
+   ],
+   "branch": "no abstract claim → the discussion's: several numeric claims → most mentioned → tie → tie-break: main-text table first, then the first estimate id",
+   "main": [
+    "est_E12"
+   ],
+   "chain": null,
+   "note": "mentions: est_E12 ×1, est_E13 ×1"
+  },
+  {
+   "unit": "U9",
+   "claims": [
+    "d9"
+   ],
+   "numeric_claims": [
+    "d9"
+   ],
+   "branch": "no abstract claim → the discussion's: one claim, numeric → printed",
+   "main": [
+    "est_E14"
+   ],
+   "chain": "d9",
+   "note": ""
+  }
+ ]
+}

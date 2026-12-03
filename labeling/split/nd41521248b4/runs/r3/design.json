@@ -1,0 +1,2317 @@
+{
+ "study": {
+  "scale": {
+   "value": "meso",
+   "quote": "A project schedule is not the sum of coding minutes; it is",
+   "page": 1,
+   "model_quote": "A project schedule is not the sum of coding minutes; it is the output of a flow system",
+   "_check": "snapped"
+  },
+  "research_design": {
+   "value": "other",
+   "quote": "This is an analytical synthesis plus a computational experiment (Section 4.4) and two real-data analyses (Sections 4.5 and 4.6); it is not a controlled field experiment.",
+   "page": 3,
+   "proposed": "analytical synthesis, simulation and observational data",
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "regression_adjustment",
+   "quote": "The primary model is OLS on log(1 + lead hours) with repository fixed effects and HC3 robust errors ... adjusting for log lines changed, log commit count and quarter.",
+   "page": 8,
+   "proposed": null,
+   "_check": "fragments"
+  },
+  "experimental_design": {
+   "value": "across_person",
+   "quote": "We cloned the public git histories of 13 repositories ... extracted two-parent merge commits",
+   "page": 8,
+   "_check": "fragments"
+  },
+  "unit_of_analysis": {
+   "value": "other",
+   "quote": "project-level schedule effect",
+   "page": 2,
+   "proposed": "project schedule and pull request",
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_platform_data"
+   ],
+   "quote": "We cloned the public git histories of 13 repositories",
+   "page": 8,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2024,
+   "quote": "extracted two-parent merge commits since 1 June 2024.",
+   "page": 8,
+   "_check": "page"
+  },
+  "period_start_month": 6,
+  "period_end_year": {
+   "value": 2026,
+   "quote": "cloned on 6 and 8 October 2026",
+   "page": 14,
+   "_check": "page"
+  },
+  "period_end_month": 10,
+  "sample_size": {
+   "value": -1,
+   "quote": "The analysis set has 8,576 pull requests.",
+   "page": 8,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "no",
+   "quote": "To test the DCM and AADG empirically, we propose a pre-registered, stepped-wedge trial",
+   "page": 12,
+   "_check": "page"
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "The paper does not claim to resolve the disagreement among the anchoring studies.",
+   "page": 2,
+   "_check": "page"
+  },
+  "focus_topic": {
+   "value": "productivity",
+   "quote": "Under what structural conditions does a task-level AI effect translate into a project-level schedule effect?",
+   "page": 2,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 1,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "Under what structural conditions does a task-level AI effect translate into a project-level schedule effect?",
+   "page": 2,
+   "_check": "page"
+  },
+  "study_notes": "The paper is a mix of an analytical model, a simulation, and two real-data observational analyses on GitHub pull requests. No human experimental subjects are analyzed for a treatment effect, so sample size of humans is -1.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Clear study design and mixed methods explicitly stated."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Simulation experiment",
+   "task_label": {
+    "value": "programming",
+    "quote": "ten developers feed two reviewers. Each change takes a mean of 3 days of coding",
+    "page": 5,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "ten developers feed two reviewers.",
+    "page": 5,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "Each change takes a mean of 3 days of coding and 4 days of other individual work",
+    "page": 5,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "ten developers feed two reviewers.",
+    "page": 5,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Simulated parameters.",
+    "quote": "We built a discrete-event simulation in Python",
+    "page": 5,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Simulation rules.",
+    "quote": "Each change takes a mean of 3 days of coding",
+    "page": 5,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Coding followed by review.",
+    "quote": "wait for review, then spends 2 days in post-merge testing",
+    "page": 5,
+    "_check": "near_page"
+   },
+   "resources_context": {
+    "value": "Simulation environment code.",
+    "quote": "We built a discrete-event simulation in Python with SimPy",
+    "page": 5,
+    "_check": "page"
+   },
+   "task_notes": "A discrete-event simulation of developers and reviewers.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "No-AI baseline (simulated)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "Baseline coding share of lead time is 30.4%",
+      "page": 6,
+      "proposed": "simulated baseline"
+     },
+     "sample_population": {
+      "value": "Simulated developers and reviewers",
+      "quote": "ten developers feed two reviewers.",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "We built a discrete-event simulation in Python",
+      "page": 5,
+      "proposed": "simulated workers",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "We built a discrete-event simulation in Python",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "We built a discrete-event simulation in Python",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We built a discrete-event simulation",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "ten developers feed two reviewers.",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "Baseline simulation.",
+      "quote": "Baseline coding share of lead time is 30.4%",
+      "page": 6
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "Baseline coding share of lead time is 30.4%",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "Baseline coding share of lead time is 30.4%",
+      "page": 6,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "Baseline coding share of lead time is 30.4%",
+      "page": 6,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "Baseline coding share of lead time is 30.4%",
+      "page": 6,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "Baseline coding share of lead time is 30.4%",
+      "page": 6,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Simulation baseline condition explicitly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "METR (m = 1.19)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Simulated developers and reviewers",
+      "quote": "ten developers feed two reviewers.",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "We built a discrete-event simulation in Python",
+      "page": 5,
+      "proposed": "simulated workers",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "We built a discrete-event simulation in Python",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "We built a discrete-event simulation in Python",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We built a discrete-event simulation",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "ten developers feed two reviewers.",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "Simulation with coding time scaled.",
+      "quote": "AI scales coding time by m (1.19, 1.00, 0.79 or 0.442, the effects in Table 1)",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "AI scales coding time by m (1.19",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "other",
+      "quote": "AI scales coding time by m (1.19",
+      "page": 5,
+      "proposed": "simulated parameter",
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "AI scales coding time by m",
+      "page": 5,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "AI scales coding time by m",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "other",
+      "quote": "AI scales coding time by m",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Simulation condition explicitly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T2",
+     "arm_label": "No coding effect (m = 1.00)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Simulated developers and reviewers",
+      "quote": "ten developers feed two reviewers.",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "We built a discrete-event simulation in Python",
+      "page": 5,
+      "proposed": "simulated workers",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "We built a discrete-event simulation in Python",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "We built a discrete-event simulation in Python",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We built a discrete-event simulation",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "ten developers feed two reviewers.",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "Simulation with coding time scaled.",
+      "quote": "AI scales coding time by m (1.19, 1.00, 0.79 or 0.442, the effects in Table 1)",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "AI scales coding time by m (1.19, 1.00",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "other",
+      "quote": "AI scales coding time by m (1.19, 1.00",
+      "page": 5,
+      "proposed": "simulated parameter",
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "AI scales coding time by m",
+      "page": 5,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "AI scales coding time by m",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "other",
+      "quote": "AI scales coding time by m",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Simulation condition explicitly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T3",
+     "arm_label": "Google (m = 0.79)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Simulated developers and reviewers",
+      "quote": "ten developers feed two reviewers.",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "We built a discrete-event simulation in Python",
+      "page": 5,
+      "proposed": "simulated workers",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "We built a discrete-event simulation in Python",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "We built a discrete-event simulation in Python",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We built a discrete-event simulation",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "ten developers feed two reviewers.",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "Simulation with coding time scaled.",
+      "quote": "AI scales coding time by m (1.19, 1.00, 0.79 or 0.442, the effects in Table 1)",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "AI scales coding time by m (1.19, 1.00, 0.79",
+      "page": 5,
+      "_check": "near_page"
+     },
+     "ai_role": {
+      "value": "other",
+      "quote": "AI scales coding time by m (1.19, 1.00, 0.79",
+      "page": 5,
+      "proposed": "simulated parameter",
+      "_check": "near_page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "AI scales coding time by m",
+      "page": 5,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "AI scales coding time by m",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "other",
+      "quote": "AI scales coding time by m",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Simulation condition explicitly described."
+      }
+     }
+    },
+    {
+     "arm_id": "T4",
+     "arm_label": "Peng (m = 0.442)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Simulated developers and reviewers",
+      "quote": "ten developers feed two reviewers.",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "We built a discrete-event simulation in Python",
+      "page": 5,
+      "proposed": "simulated workers",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "We built a discrete-event simulation in Python",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "We built a discrete-event simulation in Python",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "We built a discrete-event simulation",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "ten developers feed two reviewers.",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "Simulation with coding time scaled.",
+      "quote": "AI scales coding time by m (1.19, 1.00, 0.79 or 0.442, the effects in Table 1)",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "AI scales coding time by m (1.19, 1.00",
+      "page": 5,
+      "model_quote": "AI scales coding time by m (1.19, 1.00, 0.79 or 0.442",
+      "_check": "snapped"
+     },
+     "ai_role": {
+      "value": "other",
+      "quote": "AI scales coding time by m (1.19, 1.00",
+      "page": 5,
+      "proposed": "simulated parameter",
+      "model_quote": "AI scales coding time by m (1.19, 1.00, 0.79 or 0.442",
+      "_check": "snapped"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "AI scales coding time by m",
+      "page": 5,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "AI scales coding time by m",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "other",
+      "quote": "AI scales coding time by m",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Simulation condition explicitly described."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Simulation task features clearly established."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Simulation nature implies no real human complexity scores apply."
+    }
+   }
+  },
+  {
+   "task_id": "T2",
+   "task_name": "13 open-source repositories",
+   "task_label": {
+    "value": "programming",
+    "quote": "extracted two-parent merge commits",
+    "page": 8,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "open-source repositories",
+    "page": 8,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "lead time runs from the earliest author date on the branch to the merge date",
+    "page": 8,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "public git histories of 13 repositories",
+    "page": 8,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Programming in open source.",
+    "quote": "extracted two-parent merge commits",
+    "page": 8,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Pull request workflow.",
+    "quote": "pull-request-style merges (the merge subject contains a pull-request number)",
+    "page": 8,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Commits to merge.",
+    "quote": "lead time runs from the earliest author date on the branch to the merge date",
+    "page": 8,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Git repositories.",
+    "quote": "We cloned the public git histories of 13 repositories",
+    "page": 8,
+    "_check": "page"
+   },
+   "task_notes": "Observational data of PRs.",
+   "arms": [
+    {
+     "arm_id": "C2",
+     "arm_label": "Other merges",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "All AI-attributed merges were kept and other merges were randomly sampled",
+      "page": 8,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "other merges",
+      "quote": "other merges were randomly sampled to about 1,500 per repository",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "other merges were randomly sampled to about 1,500 per repository",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "public git histories of 13 repositories",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "The repositories were chosen because they merge pull requests with merge commits... they are not a random sample",
+      "page": 8,
+      "_check": "fragments"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "public git histories",
+      "page": 8,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 8385,
+      "quote": "All 8,385",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "Other merges without AI trailers.",
+      "quote": "other merges were randomly sampled to about 1,500 per repository",
+      "page": 8
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "other merges were randomly sampled",
+      "page": 8,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "other merges were randomly sampled",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "other merges were randomly sampled",
+      "page": 8,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "other merges were randomly sampled",
+      "page": 8,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "other merges were randomly sampled",
+      "page": 8,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear baseline established via sampling."
+      }
+     }
+    },
+    {
+     "arm_id": "T5",
+     "arm_label": "AI-attributed pull requests",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 8,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "AI-attributed merges",
+      "quote": "All AI-attributed merges were kept",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "All AI-attributed merges were kept",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "All AI-attributed merges were kept",
+      "page": 8,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "The repositories were chosen because they merge pull requests with merge commits",
+      "page": 8,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "public git histories",
+      "page": 8,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 191,
+      "quote": "191 AI",
+      "page": 8
+     },
+     "arm_description": {
+      "value": "PRs with AI trailers.",
+      "quote": "carries a vendor trailer or generation notice (an Anthropic or Cursor co-author address, a Claude Code or Copilot agent notice, Aider and similar tools)",
+      "page": 8
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "Anthropic or Cursor co-author address, a Claude Code or Copilot agent notice, Aider and similar tools",
+      "page": 8,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "carries a vendor trailer or generation notice (an Anthropic or Cursor co-author address, a Claude Code or Copilot agent notice, Aider and similar tools)",
+      "page": 8,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "carries a vendor trailer or generation notice",
+      "page": 8,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "carries a vendor trailer or generation notice",
+      "page": 8,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "A pull request is AI-attributed only when a commit on its branch, or the merge message, carries a vendor trailer or generation notice",
+      "page": 8,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Observational usage clearly defined."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task and metrics extracted correctly."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Derived from GitHub repositories observational setting."
+    }
+   }
+  },
+  {
+   "task_id": "T3",
+   "task_name": "AIDev agentic pull requests",
+   "task_label": {
+    "value": "programming",
+    "quote": "pull requests opened by five coding agents",
+    "page": 10,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "pull requests opened by five coding agents",
+    "page": 10,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "Turnaround is the time from opening to merge (accepted) or to closing without merge",
+    "page": 10,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "pull requests opened by five coding agents",
+    "page": 10,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Coding agent PRs.",
+    "quote": "pull requests opened by five coding agents",
+    "page": 10,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "PR workflow.",
+    "quote": "Turnaround is the time from opening to merge",
+    "page": 10,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Agent opens, human reviews.",
+    "quote": "agentic changes drew more human review",
+    "page": 11,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "GitHub repos.",
+    "quote": "repositories with more than 100 stars",
+    "page": 10,
+    "_check": "page"
+   },
+   "task_notes": "Secondary dataset analysis.",
+   "arms": [
+    {
+     "arm_id": "C3",
+     "arm_label": "Human (baseline)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "plus 6,618 human pull requests as a baseline.",
+      "page": 10,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Human pull requests",
+      "quote": "plus 6,618 human pull requests as a baseline.",
+      "page": 10,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "repositories with more than 100 stars",
+      "page": 10,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "repositories with more than 100 stars",
+      "page": 10,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "repositories with more than 100 stars",
+      "page": 10,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "repositories with more than 100 stars",
+      "page": 10,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 6618,
+      "quote": "plus 6,618 human pull requests as a baseline.",
+      "page": 10
+     },
+     "arm_description": {
+      "value": "Human PRs.",
+      "quote": "plus 6,618 human pull requests as a baseline.",
+      "page": 10
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "plus 6,618 human pull requests as a baseline.",
+      "page": 10,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "plus 6,618 human pull requests as a baseline.",
+      "page": 10,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "plus 6,618 human pull requests as a baseline.",
+      "page": 10,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "plus 6,618 human pull requests as a baseline.",
+      "page": 10,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "plus 6,618 human pull requests as a baseline.",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear baseline established."
+      }
+     }
+    },
+    {
+     "arm_id": "T6",
+     "arm_label": "OpenAI Codex",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 10,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Codex pull requests",
+      "quote": "pull requests opened by five coding agents (OpenAI Codex",
+      "page": 10,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "agentic changes drew more human review",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "repositories with more than 100 stars",
+      "page": 10,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "repositories with more than 100 stars",
+      "page": 10,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "repositories with more than 100 stars",
+      "page": 10,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "OpenAI Codex 18,004",
+      "page": 10
+     },
+     "arm_description": {
+      "value": "Codex PRs.",
+      "quote": "pull requests opened by five coding agents (OpenAI Codex",
+      "page": 10
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "OpenAI Codex",
+      "quote": "pull requests opened by five coding agents (OpenAI Codex",
+      "page": 10,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_acts_human_oversees",
+      "quote": "pull requests opened by five coding agents... agentic changes drew more human review",
+      "page": 10,
+      "proposed": null,
+      "_check": "fragments"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "pull requests opened by five coding agents",
+      "page": 10,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": true,
+      "quote": "pull requests opened by five coding agents",
+      "page": 10,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "pull requests opened by five coding agents",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Agent PR characteristics mapped."
+      }
+     }
+    },
+    {
+     "arm_id": "T7",
+     "arm_label": "Cursor",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 10,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Cursor pull requests",
+      "quote": "pull requests opened by five coding agents",
+      "page": 10,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "agentic changes drew more human review",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "repositories with more than 100 stars",
+      "page": 10,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "repositories with more than 100 stars",
+      "page": 10,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "repositories with more than 100 stars",
+      "page": 10,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "Cursor 1,005",
+      "page": 10
+     },
+     "arm_description": {
+      "value": "Cursor PRs.",
+      "quote": "pull requests opened by five coding agents",
+      "page": 10
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Cursor",
+      "quote": "Cursor",
+      "page": 10,
+      "_check": "empty"
+     },
+     "ai_role": {
+      "value": "ai_acts_human_oversees",
+      "quote": "pull requests opened by five coding agents",
+      "page": 10,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "pull requests opened by five coding agents",
+      "page": 10,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": true,
+      "quote": "pull requests opened by five coding agents",
+      "page": 10,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "pull requests opened by five coding agents",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Agent PR characteristics mapped."
+      }
+     }
+    },
+    {
+     "arm_id": "T8",
+     "arm_label": "Claude Code",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 10,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Claude Code pull requests",
+      "quote": "pull requests opened by five coding agents",
+      "page": 10,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "agentic changes drew more human review",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "repositories with more than 100 stars",
+      "page": 10,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "repositories with more than 100 stars",
+      "page": 10,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "repositories with more than 100 stars",
+      "page": 10,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "Claude Code 271",
+      "page": 10
+     },
+     "arm_description": {
+      "value": "Claude Code PRs.",
+      "quote": "pull requests opened by five coding agents",
+      "page": 10
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Claude Code",
+      "quote": "Claude Code",
+      "page": 10,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_acts_human_oversees",
+      "quote": "pull requests opened by five coding agents",
+      "page": 10,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "pull requests opened by five coding agents",
+      "page": 10,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": true,
+      "quote": "pull requests opened by five coding agents",
+      "page": 10,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "pull requests opened by five coding agents",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Agent PR characteristics mapped."
+      }
+     }
+    },
+    {
+     "arm_id": "T9",
+     "arm_label": "Devin",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 10,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Devin pull requests",
+      "quote": "pull requests opened by five coding agents",
+      "page": 10,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "agentic changes drew more human review",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "repositories with more than 100 stars",
+      "page": 10,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "repositories with more than 100 stars",
+      "page": 10,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "repositories with more than 100 stars",
+      "page": 10,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "Devin 2,595",
+      "page": 10
+     },
+     "arm_description": {
+      "value": "Devin PRs.",
+      "quote": "pull requests opened by five coding agents",
+      "page": 10
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "Devin",
+      "quote": "Devin",
+      "page": 10,
+      "_check": "empty"
+     },
+     "ai_role": {
+      "value": "ai_acts_human_oversees",
+      "quote": "pull requests opened by five coding agents",
+      "page": 10,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "pull requests opened by five coding agents",
+      "page": 10,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": true,
+      "quote": "pull requests opened by five coding agents",
+      "page": 10,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "pull requests opened by five coding agents",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Agent PR characteristics mapped."
+      }
+     }
+    },
+    {
+     "arm_id": "T10",
+     "arm_label": "GitHub Copilot",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 10,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "GitHub Copilot pull requests",
+      "quote": "pull requests opened by five coding agents",
+      "page": 10,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "agentic changes drew more human review",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "repositories with more than 100 stars",
+      "page": 10,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "repositories with more than 100 stars",
+      "page": 10,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "repositories with more than 100 stars",
+      "page": 10,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "GitHub Copilot 2,139",
+      "page": 10
+     },
+     "arm_description": {
+      "value": "GitHub Copilot PRs.",
+      "quote": "pull requests opened by five coding agents",
+      "page": 10
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "GitHub Copilot",
+      "quote": "GitHub Copilot",
+      "page": 10,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_acts_human_oversees",
+      "quote": "pull requests opened by five coding agents",
+      "page": 10,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "pull requests opened by five coding agents",
+      "page": 10,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": true,
+      "quote": "pull requests opened by five coding agents",
+      "page": 10,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "pull requests opened by five coding agents",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Agent PR characteristics mapped."
+      }
+     }
+    },
+    {
+     "arm_id": "T11",
+     "arm_label": "All agents",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 10,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "All agentic pull requests",
+      "quote": "33,596 agentic pull requests",
+      "page": 10,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "agentic changes drew more human review",
+      "page": 11,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "repositories with more than 100 stars",
+      "page": 10,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "repositories with more than 100 stars",
+      "page": 10,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "repositories with more than 100 stars",
+      "page": 10,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 33596,
+      "quote": "33,596 agentic pull requests",
+      "page": 10
+     },
+     "arm_description": {
+      "value": "All agent PRs.",
+      "quote": "agentic pull requests",
+      "page": 10
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "33,596 agentic pull requests",
+      "page": 10,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "ai_acts_human_oversees",
+      "quote": "agentic pull requests",
+      "page": 10,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "agentic pull requests",
+      "page": 10,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": true,
+      "quote": "33,596 agentic pull requests",
+      "page": 10,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "agentic pull requests",
+      "page": 10,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Agent PR characteristics mapped."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task correctly modeled as agentic PRs."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Repository statistics correctly logged."
+    }
+   }
+  },
+  {
+   "task_id": "T4",
+   "task_name": "Analytical schedule model",
+   "task_label": {
+    "value": "other",
+    "quote": "Combining Part A with the review model gives lead time as a function of the coding multiplier",
+    "page": 5,
+    "proposed": "analytical calculation",
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "not_applicable",
+    "quote": "Combining Part A with the review model",
+    "page": 5,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "gives lead time as a function of the coding multiplier",
+    "page": 5,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "Combining Part A with the review model",
+    "page": 5,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Mathematical derivations.",
+    "quote": "gives lead time as a function of the coding multiplier",
+    "page": 5,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Calculations.",
+    "quote": "gives lead time as a function of the coding multiplier",
+    "page": 5,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Mathematical steps.",
+    "quote": "Combining Part A with the review model gives lead time",
+    "page": 5,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Equations.",
+    "quote": "gives lead time as a function of the coding multiplier",
+    "page": 5,
+    "_check": "page"
+   },
+   "task_notes": "Closed-form calculations.",
+   "arms": [
+    {
+     "arm_id": "C4",
+     "arm_label": "No-AI baseline (analytical)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "other",
+      "quote": "change against the no-AI baseline, by baseline review utilization",
+      "page": 5,
+      "proposed": "analytical baseline"
+     },
+     "sample_population": {
+      "value": "Mathematical scenarios",
+      "quote": "percentage change in lead time against the no-AI baseline",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "percentage change in lead time against the no-AI baseline",
+      "page": 5,
+      "proposed": "analytical scenarios",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "percentage change in lead time against the no-AI baseline",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "percentage change in lead time against the no-AI baseline",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "percentage change in lead time",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "percentage change in lead time against the no-AI baseline",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "Baseline analytical calculation.",
+      "quote": "against the no-AI baseline, by baseline review utilization",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "against the no-AI baseline, by baseline review utilization",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "no-AI baseline",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "no-AI baseline",
+      "page": 5,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "no-AI baseline",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "no-AI baseline",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Mathematical baseline explicitly stated."
+      }
+     }
+    },
+    {
+     "arm_id": "T12",
+     "arm_label": "METR (m = 1.19)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Mathematical scenarios",
+      "quote": "coding-time multiplier",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "coding-time multiplier",
+      "page": 5,
+      "proposed": "analytical scenarios",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "coding-time multiplier",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "coding-time multiplier",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "coding-time multiplier",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "coding-time multiplier",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "Analytical calculation with multiplier.",
+      "quote": "coding-time multiplier m",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "coding-time multiplier m",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "other",
+      "quote": "coding-time multiplier m",
+      "page": 5,
+      "proposed": "analytical parameter",
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "coding-time multiplier m",
+      "page": 5,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "coding-time multiplier m",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "other",
+      "quote": "coding-time multiplier m",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Calculation arm established clearly."
+      }
+     }
+    },
+    {
+     "arm_id": "T13",
+     "arm_label": "Google (m = 0.79)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Mathematical scenarios",
+      "quote": "coding-time multiplier",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "coding-time multiplier",
+      "page": 5,
+      "proposed": "analytical scenarios",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "coding-time multiplier",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "coding-time multiplier",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "coding-time multiplier",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "coding-time multiplier",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "Analytical calculation with multiplier.",
+      "quote": "coding-time multiplier m",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "coding-time multiplier m",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "other",
+      "quote": "coding-time multiplier m",
+      "page": 5,
+      "proposed": "analytical parameter",
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "coding-time multiplier m",
+      "page": 5,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "coding-time multiplier m",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "other",
+      "quote": "coding-time multiplier m",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Calculation arm established clearly."
+      }
+     }
+    },
+    {
+     "arm_id": "T14",
+     "arm_label": "Peng (m = 0.442)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Mathematical scenarios",
+      "quote": "coding-time multiplier",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "coding-time multiplier",
+      "page": 5,
+      "proposed": "analytical scenarios",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "coding-time multiplier",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "coding-time multiplier",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "coding-time multiplier",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "coding-time multiplier",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "Analytical calculation with multiplier.",
+      "quote": "coding-time multiplier m",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "coding-time multiplier m",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "other",
+      "quote": "coding-time multiplier m",
+      "page": 5,
+      "proposed": "analytical parameter",
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "coding-time multiplier m",
+      "page": 5,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "coding-time multiplier m",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "other",
+      "quote": "coding-time multiplier m",
+      "page": 5,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Calculation arm established clearly."
+      }
+     }
+    },
+    {
+     "arm_id": "T15",
+     "arm_label": "+25% volume",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Mathematical scenarios",
+      "quote": "Change-volume increase",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "Change-volume increase",
+      "page": 4,
+      "proposed": "analytical scenarios",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Change-volume increase",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Change-volume increase",
+      "page": 4,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Change-volume increase",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "Change-volume increase",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Analytical calculation with volume change.",
+      "quote": "Change-volume increase",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "Change-volume increase",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "other",
+      "quote": "Change-volume increase",
+      "page": 4,
+      "proposed": "analytical parameter",
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "Change-volume increase",
+      "page": 4,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "Change-volume increase",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "other",
+      "quote": "Change-volume increase",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Calculation arm established clearly."
+      }
+     }
+    },
+    {
+     "arm_id": "T16",
+     "arm_label": "+50% volume",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Mathematical scenarios",
+      "quote": "Change-volume increase",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "Change-volume increase",
+      "page": 4,
+      "proposed": "analytical scenarios",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Change-volume increase",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Change-volume increase",
+      "page": 4,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Change-volume increase",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "Change-volume increase",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Analytical calculation with volume change.",
+      "quote": "Change-volume increase",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "Change-volume increase",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "other",
+      "quote": "Change-volume increase",
+      "page": 4,
+      "proposed": "analytical parameter",
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "Change-volume increase",
+      "page": 4,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "Change-volume increase",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "other",
+      "quote": "Change-volume increase",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Calculation arm established clearly."
+      }
+     }
+    },
+    {
+     "arm_id": "T17",
+     "arm_label": "+66% volume",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 4,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "Mathematical scenarios",
+      "quote": "Change-volume increase",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "other",
+      "quote": "Change-volume increase",
+      "page": 4,
+      "proposed": "analytical scenarios",
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "not_applicable",
+      "quote": "Change-volume increase",
+      "page": 4,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "Change-volume increase",
+      "page": 4,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "Change-volume increase",
+      "page": 4,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "Change-volume increase",
+      "page": 4
+     },
+     "arm_description": {
+      "value": "Analytical calculation with volume change.",
+      "quote": "Change-volume increase",
+      "page": 4
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "Change-volume increase",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "other",
+      "quote": "Change-volume increase",
+      "page": 4,
+      "proposed": "analytical parameter",
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "not_stated",
+      "quote": "Change-volume increase",
+      "page": 4,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "Change-volume increase",
+      "page": 4,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "other",
+      "quote": "Change-volume increase",
+      "page": 4,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Calculation arm established clearly."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Derived directly from text tables and explanations."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Mathematical task easily categorized."
+    }
+   }
+  }
+ ]
+}

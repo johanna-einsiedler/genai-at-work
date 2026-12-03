@@ -1,0 +1,380 @@
+{
+ "tasks": [
+  {
+   "quote": "In the experimental phase, the participant controlled the worker and navigated it toward their intended goal, while the fetcher had to infer the goal based on the worker’s movements.",
+   "page": 3,
+   "task_id": "T1",
+   "name": "Modified tool-fetching domain",
+   "description": "Participants played a collaborative game where they controlled a worker navigating to a goal station, while an AI fetcher inferred the goal and retrieved a tool.",
+   "sample": "279 participants from English-speaking countries",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "NR (No Recognition) : Participants did not receive any access to the agent’s goal recognition beliefs.",
+   "page": 3,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "No Recognition (NR)",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "Participants did not receive any access to the agent's goal recognition beliefs.",
+   "sample": "Participants in the NR condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "VG (Viable Goals) : Participants could see all goals the agent perceived were viable based on the player’s actions at all times.",
+   "page": 3,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Viable Goals (VG)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Participants could see all goals the agent perceived were viable based on the player's actions at all times.",
+   "sample": "Participants in the VG condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  },
+  {
+   "quote": "VGod (Viable Goals On-Demand) : Participants could view the agent’s perceived viable goals when requested by clicking a button.",
+   "page": 3,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Viable Goals On-Demand (VGod)",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Participants could view the agent's perceived viable goals when requested by clicking a button.",
+   "sample": "Participants in the VGod condition",
+   "n": null,
+   "n_quote": null,
+   "n_page": null,
+   "check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "Our primary objective performance metric was the number of steps taken to complete the task",
+   "page": 4,
+   "outcome_id": "O_perf",
+   "measure": "number of game steps",
+   "unit": "steps",
+   "direction": "down",
+   "how_measured": "The number of game steps taken until the fetcher joins the worker at the goal.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "In addition to the number of steps, we compared task completion durations to assess whether access to the agent’s inferred goals affected the speed of task execution.",
+   "page": 4,
+   "outcome_id": "O_dur",
+   "measure": "task completion duration",
+   "unit": "time",
+   "direction": "down",
+   "how_measured": "Duration of participants in each scenario.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Need for cognition, using de Holanda Coelho et al. [20].",
+   "page": 4,
+   "outcome_id": "O_n4c",
+   "measure": "Need for Cognition (N4C) score",
+   "unit": "7-point Likert scale",
+   "direction": "neutral",
+   "how_measured": "Assessed via questionnaire using de Holanda Coelho et al. [20].",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Attitude towards AI (AIAS-4) [21].",
+   "page": 4,
+   "outcome_id": "O_ai_att",
+   "measure": "Attitude towards AI score",
+   "unit": "7-point Likert scale",
+   "direction": "up",
+   "how_measured": "Assessed via questionnaire using AIAS-4.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Explanation satisfaction using Hoffman et al. [19].",
+   "page": 4,
+   "outcome_id": "O_sat",
+   "measure": "Explanation satisfaction",
+   "unit": "7-point Likert scale",
+   "direction": "up",
+   "how_measured": "Assessed via questionnaire using Hoffman et al. [19].",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Cognitive load, using NASA Task Load Index [18].",
+   "page": 3,
+   "outcome_id": "O_cog",
+   "measure": "Cognitive load (NASA-TLX)",
+   "unit": "score",
+   "direction": "up",
+   "how_measured": "Cognitive load, using NASA Task Load Index [18].",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "ANOV A tests confirmed that there were no statistically significant differences between conditions: Performance- F = 0 .036, p = 0 .965",
+   "page": 4,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_perf",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In the modified tool-fetching domain, Viable Goals (VG) versus No Recognition (NR) on number of game steps.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A tests confirmed that there were no statistically significant differences between conditions: Performance- F = 0 .036, p = 0 .965",
+   "page": 4,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_perf",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In the modified tool-fetching domain, Viable Goals On-Demand (VGod) versus No Recognition (NR) on number of game steps.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A tests confirmed that there were no statistically significant differences between conditions: Performance- F = 0 .036, p = 0 .965, Duration- F = 0 .075, p = 0 .928",
+   "page": 4,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_dur",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In the modified tool-fetching domain, Viable Goals (VG) versus No Recognition (NR) on task completion duration.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A tests confirmed that there were no statistically significant differences between conditions: Performance- F = 0 .036, p = 0 .965, Duration- F = 0 .075, p = 0 .928",
+   "page": 4,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_dur",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In the modified tool-fetching domain, Viable Goals On-Demand (VGod) versus No Recognition (NR) on task completion duration.",
+   "check": "page"
+  },
+  {
+   "quote": "N4C Score- F = 0 .411, p = 0 .663, AI Attitude- F = 2.404, p = 0.092.",
+   "page": 4,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_n4c",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In the modified tool-fetching domain, Viable Goals (VG) versus No Recognition (NR) on Need for Cognition (N4C) score.",
+   "check": "page"
+  },
+  {
+   "quote": "N4C Score- F = 0 .411, p = 0 .663, AI Attitude- F = 2.404, p = 0.092.",
+   "page": 4,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_n4c",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In the modified tool-fetching domain, Viable Goals On-Demand (VGod) versus No Recognition (NR) on Need for Cognition (N4C) score.",
+   "check": "page"
+  },
+  {
+   "quote": "N4C Score- F = 0 .411, p = 0 .663, AI Attitude- F = 2.404, p = 0.092.",
+   "page": 4,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ai_att",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In the modified tool-fetching domain, Viable Goals (VG) versus No Recognition (NR) on Attitude towards AI score.",
+   "check": "page"
+  },
+  {
+   "quote": "N4C Score- F = 0 .411, p = 0 .663, AI Attitude- F = 2.404, p = 0.092.",
+   "page": 4,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_ai_att",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 2"
+   ],
+   "statement": "In the modified tool-fetching domain, Viable Goals On-Demand (VGod) versus No Recognition (NR) on Attitude towards AI score.",
+   "check": "page"
+  },
+  {
+   "quote": "The analysis revealed no statistically significant differences between the conditions ( F = 2 .24, p = 0 .11), indicating that the type of explanation provided did not have a meaningful impact on participants’ reported satisfaction.",
+   "page": 4,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_sat",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In the modified tool-fetching domain, Viable Goals (VG) versus No Recognition (NR) on Explanation satisfaction.",
+   "check": "page"
+  },
+  {
+   "quote": "The analysis revealed no statistically significant differences between the conditions ( F = 2 .24, p = 0 .11), indicating that the type of explanation provided did not have a meaningful impact on participants’ reported satisfaction.",
+   "page": 4,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_sat",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [],
+   "statement": "In the modified tool-fetching domain, Viable Goals On-Demand (VGod) versus No Recognition (NR) on Explanation satisfaction.",
+   "check": "page"
+  },
+  {
+   "quote": "An ANOV A conducted on the aggregated scores revealed no statistically significant differences in overall TLX scores across conditions ( F = 1 .455, p = 0 .235)",
+   "page": 5,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O_cog",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In the modified tool-fetching domain, Viable Goals (VG) versus No Recognition (NR) on Cognitive load (NASA-TLX).",
+   "check": "page"
+  },
+  {
+   "quote": "An ANOV A conducted on the aggregated scores revealed no statistically significant differences in overall TLX scores across conditions ( F = 1 .455, p = 0 .235)",
+   "page": 5,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O_cog",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Fig. 3"
+   ],
+   "statement": "In the modified tool-fetching domain, Viable Goals On-Demand (VGod) versus No Recognition (NR) on Cognitive load (NASA-TLX).",
+   "check": "page"
+  }
+ ],
+ "subgroups": [],
+ "horizons": []
+}

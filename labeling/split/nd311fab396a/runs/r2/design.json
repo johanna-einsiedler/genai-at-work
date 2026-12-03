@@ -1,0 +1,364 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "we are interested in investigating the relative impact of GAI vs. humans on voluntary knowledge contribution",
+   "page": 4,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "observational",
+   "quote": "we use OpenAI GPT-2 Output Detector to identify the responses using GAI-ChatGPT",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "matching",
+   "quote": "To address the potential selection to use GAI for a particular answer, we conduct propensity score matching (PSM) and coarse exact matching (CEM) to mitigate the potential biases",
+   "page": 4,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "controlling for answer-level and answer-generator-level fixed effects.",
+   "page": 4,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "other",
+   "quote": "The unit of analysis of this study is an answer level.",
+   "page": 4,
+   "proposed": "answer",
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_platform_data"
+   ],
+   "quote": "we collected data from the SO platform during the period from the launch of ChatGPT on November 30, 2022",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2022,
+   "quote": "from the launch of ChatGPT on November 30, 2022, until December 4, 2022",
+   "page": 3,
+   "_check": "page"
+  },
+  "period_start_month": 11,
+  "period_end_year": {
+   "value": 2022,
+   "quote": "until December 4, 2022",
+   "page": 3,
+   "_check": "page"
+  },
+  "period_end_month": 12,
+  "sample_size": {
+   "value": 14534,
+   "quote": "The collected dataset contains 17,916 questions and 60,668 answers from 14,534 users.",
+   "page": 3,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "The collected dataset contains 17,916 questions and 60,668 answers from 14,534 users.",
+   "page": 3,
+   "_check": "page"
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 1
+  },
+  "incentivized": {
+   "value": "no",
+   "quote": "Voluntary knowledge contribution on Q&A platforms",
+   "page": 1,
+   "_check": "page"
+  },
+  "focus_topic": {
+   "value": "substitute_complement",
+   "quote": "we do not know if GAI can contribute as well as humans to Q&A platforms.",
+   "page": 1,
+   "proposed": null,
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 1,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "investigating the relative impact of GAI vs. humans on voluntary knowledge contribution",
+   "page": 4,
+   "_check": "page"
+  },
+  "study_notes": "The paper uses propensity score and coarsened exact matching combined with user fixed effects to examine observational use of GAI on Stack Overflow.",
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Clear descriptions of the data sources, design, and empirical methods."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "Voluntary knowledge contribution on Stack Overflow",
+   "task_label": {
+    "value": "analytical_problem_solving",
+    "quote": "SO is a question-and-answer (Q&A) platform for developers",
+    "page": 3,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "SO is a question-and-answer (Q&A) platform for developers",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "open_ended",
+    "quote": "we measure the quality from two dimensions: the community acceptance of the answer (answer score) and the textual quality of the answer.",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "SO is a question-and-answer (Q&A) platform for developers that was launched in 2008.",
+    "page": 3,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Participants needed to possess domain-specific technical knowledge relevant to software development in order to understand and answer technical queries.",
+    "quote": "SO is a question-and-answer (Q&A) platform for developers",
+    "page": 3,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "The goal is to provide a helpful and correct technical answer to a posted question. The path involves understanding the problem, formulating a solution, and writing out the response.",
+    "quote": "registered users can voluntarily ask and answer questions on the platform",
+    "page": 3,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "The task consists of independent Q&A interactions. Feedback is received after posting via community upvotes or comments.",
+    "quote": "We measure community acceptance using the number of upvotes received for the answer",
+    "page": 3,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Users may need to consult external technical documentation, use coding environments to test solutions, or rely on their own expertise.",
+    "quote": "answer questions about SO within the developer community",
+    "page": 3,
+    "_check": "page"
+   },
+   "task_notes": "The task is generating answers to posted technical questions on the Stack Overflow platform.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "human responses (control group)",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "responses to the same questions not generated by GAI as human responses (control group).",
+      "page": 3,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "responses to the same questions not generated by GAI as human responses",
+      "quote": "responses to the same questions not generated by GAI as human responses (control group).",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "SO is a question-and-answer (Q&A) platform for developers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "SO is a question-and-answer (Q&A) platform for developers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we collected data from the SO platform during the period from the launch of ChatGPT on November 30, 2022, until December 4, 2022",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "we collected data from the SO platform",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "Answers provided by human developers without the use of generative AI.",
+      "quote": "responses to the same questions not generated by GAI as human responses (control group).",
+      "page": 3
+     },
+     "arm_notes": "The number of unique users contributing to this arm is not explicitly parsed out from the total 14,534 users.",
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "responses to the same questions not generated by GAI as human responses (control group).",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clear description of the human benchmark arm."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "GAI responses (treatment group)",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 3,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "ChatGPT-generated responses as GAI responses",
+      "quote": "We identify ChatGPT-generated responses as GAI responses (treatment group)",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "professionals_in_domain",
+      "quote": "SO is a question-and-answer (Q&A) platform for developers",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "expert",
+      "quote": "SO is a question-and-answer (Q&A) platform for developers",
+      "page": 3,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we collected data from the SO platform during the period from the launch of ChatGPT on November 30, 2022, until December 4, 2022",
+      "page": 3,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "we collected data from the SO platform",
+      "page": 3,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": null,
+      "quote": "",
+      "page": 3
+     },
+     "arm_description": {
+      "value": "Answers provided by developers who utilized ChatGPT to generate their responses.",
+      "quote": "We identify ChatGPT-generated responses as GAI responses (treatment group)",
+      "page": 3
+     },
+     "arm_notes": "The dataset identifies instances of optional ChatGPT use by users submitting answers.",
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "We identify ChatGPT-generated responses as GAI responses (treatment group)",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "many SO users have used it to answer questions.",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "many SO users have used it to answer questions.",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "many SO users have used it to answer questions.",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "observed_usage",
+      "quote": "we use OpenAI GPT-2 Output Detector to identify the responses using GAI-ChatGPT",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Details well documented."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Task correctly identified."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Task domain properties derived from description of SO platform use."
+    }
+   }
+  }
+ ]
+}

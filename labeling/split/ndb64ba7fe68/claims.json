@@ -1,0 +1,443 @@
+{
+ "record_id": "ndb64ba7fe68",
+ "title": "AI IDEs or Autonomous Agents? Measuring the Impact of Coding Agents on Software Development",
+ "status": "done",
+ "at": "2026-12-03 16:04",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 13179,
+  "output_tokens": 682,
+  "thinking_tokens": 5541
+ },
+ "cost": 0.101034,
+ "abstract": {
+  "source": "pdf",
+  "how": "anchored",
+  "page": 1,
+  "lines": [
+   13,
+   38
+  ],
+  "text": " Large language model (LLM) based coding agents increasingly act as autonomous contributors that generate and merge pull requests, yet their real-world effects on software projects are unclear—especially compared with widely adopted IDE-based AI assistants. We present a longitudinal causal study of agent adoption in open-source repositories using staggered difference-in-differences with matched controls. Using the AIDev dataset, we define adoption as the first agentgenerated pull request and analyze monthly repository-level outcomes spanning development velocity (commits, lines added) and software quality (static-analysis warnings, cognitive complexity, duplication, and comment density). Results show large, front-loaded velocity gains only when agents are the first observable AI tool in a project; repositories with prior AI IDE usage experience minimal or short-lived throughput increases. In contrast, quality risks are persistent across settings, with static-analysis warnings and cognitive complexity rising by roughly 18% and 39%, indicating sustained agent-induced technical debt even when velocity advantages fade. These heterogeneous effects suggest diminishing returns to AI assistance and highlight the need for quality safeguards, provenance tracking, and selective deployment of autonomous agents. Our findings establish an empirical basis for understanding how agentic and IDE-based tools interact, and motivate research on balancing acceleration with maintainability in AI-integrated development workflows. The replication package for this study is publicly available at https://github.com/shyamagarwal13/agentic-coding-impact."
+ },
+ "intro": {
+  "lines": [
+   39,
+   139
+  ],
+  "pages": [
+   1,
+   2
+  ],
+  "how": "heading: 2 Related Work",
+  "chars": 6142
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Large language model (LLM) based coding agents increasingly act as autonomous contributors that generate and merge pull requests, yet their real-world effects on software projects are unclear—especially compared with widely adopted IDE-based AI assistants.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "We present a longitudinal causal study of agent adoption in open-source repositories using staggered difference-in-differences with matched controls.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "Using the AIDev dataset, we define adoption as the first agentgenerated pull request and analyze monthly repository-level outcomes spanning development velocity (commits, lines added) and software quality (static-analysis warnings, cognitive complexity, duplication, and comment density).",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Results show large, front-loaded velocity gains only when agents are the first observable AI tool in a project; repositories with prior AI IDE usage experience minimal or short-lived throughput increases.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E1_beta",
+    "E1_pct",
+    "E2_text",
+    "E9_beta",
+    "E9_pct",
+    "E16_text",
+    "E17_beta",
+    "E17_pct",
+    "E18_text",
+    "E25_beta",
+    "E25_pct",
+    "E32_text"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "In contrast, quality risks are persistent across settings, with static-analysis warnings and cognitive complexity rising by roughly 18% and 39%, indicating sustained agent-induced technical debt even when velocity advantages fade.",
+   "kind": "result",
+   "numbers": [
+    "18%",
+    "39%"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "E65_pct",
+    "E73_pct",
+    "E81_pct",
+    "E89_pct"
+   ],
+   "coverage": "partial",
+   "why": "The record provides subgroup estimates for AF and IF on static-analysis warnings (17.73% and 19%) and code complexity (34.85% and 42.87%), but lacks the pooled estimates (roughly 18% and 39%) that the claim refers to, particularly missing any value that rounds to 39%.",
+   "number_checks": [
+    {
+     "number": "18%",
+     "value": 18.0,
+     "from": "abstract",
+     "found": "rounded",
+     "in": "E65_pct",
+     "field": "effect_reported"
+    },
+    {
+     "number": "39%",
+     "value": 39.0,
+     "from": "abstract",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "1/2",
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "These heterogeneous effects suggest diminishing returns to AI assistance and highlight the need for quality safeguards, provenance tracking, and selective deployment of autonomous agents.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "Our findings establish an empirical basis for understanding how agentic and IDE-based tools interact, and motivate research on balancing acceleration with maintainability in AI-integrated development workflows.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "The replication package for this study is publicly available at https://github.com/shyamagarwal13/agentic-coding-impact.",
+   "kind": "other",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "CCS Concepts •Software and its engineering → Development frameworks and environments;•Computing methodologies → Intelligent agents."
+  },
+  {
+   "id": "I2",
+   "page": 1,
+   "text": "Keywords Autonomous coding agents, Agentic AI, AI-assisted programming, Software quality, Longitudinal study, Causal inference ACM Reference Format: Shyam Agarwal, Hao He, and Bogdan Vasilescu."
+  },
+  {
+   "id": "I3",
+   "page": 1,
+   "text": "AI IDEs or Autonomous Agents?"
+  },
+  {
+   "id": "I4",
+   "page": 1,
+   "text": "Measuring the Impact of Coding Agents on Software Development."
+  },
+  {
+   "id": "I5",
+   "page": 1,
+   "text": "In23rd International Conference on Mining Software Repositories (MSR ’26), April 13–14, 2026, Rio de Janeiro, Brazil.ACM, New York, NY, USA, 5 pages. https://doi.org/10.1145/3793302.3793589 This work is licensed under a Creative Commons Attribution 4.0 International License."
+  },
+  {
+   "id": "I6",
+   "page": 1,
+   "text": "MSR ’26, Rio de Janeiro, Brazil ©2026 Copyright held by the owner/author(s)."
+  },
+  {
+   "id": "I7",
+   "page": 1,
+   "text": "ACM ISBN 979-8-4007-2474-9/2026/04 https://doi.org/10.1145/3793302.3793589 1 Introduction The landscape of software development is rapidly changing with the growing use of AI-powered coding tools."
+  },
+  {
+   "id": "I8",
+   "page": 1,
+   "text": "Importantly, AI-assisted development is not uniform: two distinct paradigms have emerged."
+  },
+  {
+   "id": "I9",
+   "page": 1,
+   "text": "The first consists ofpre-agentic IDE-based coding assistants such as early GitHub Copilot and Cursor, which integrate directly into developers’ environments to provide real-time code suggestions and inline assistance [ 21, 23, 33]."
+  },
+  {
+   "id": "I10",
+   "page": 1,
+   "text": "These tools operate synchronously within the editing workflow, offering suggestions that developers can accept, modify, or reject as they type [24, 30]."
+  },
+  {
+   "id": "I11",
+   "page": 1,
+   "text": "The second, more recent paradigm involvesIDE and web-based coding agents—autonomous AI systems that operate at the repository level to generate entire pull requests, implement features, and make substantial code contributions with minimal human intervention."
+  },
+  {
+   "id": "I12",
+   "page": 1,
+   "text": "Tools such as OpenAI Codex [4], Anthropic’s Claude Code Agent [2], Devin [6], and the Cursor Agent [5] exemplify this emerging category, where AI systems act more like autonomous contributors."
+  },
+  {
+   "id": "I13",
+   "page": 1,
+   "text": "Unlike pre-agentic assistants that augment individual coding sessions, coding agents can work asynchronously, potentially completing full features or bug fixes independently [37]."
+  },
+  {
+   "id": "I14",
+   "page": 1,
+   "text": "They differ from traditional assistants in at least four key dimensions: (1)Autonomy—ability to complete tasks without continuous human guidance; (2)Scope—operation across multiple files and entire codebases; (3)Planning—breaking down requirements into subtasks and executing multi-step solutions; and (4)Interaction—primarily contributing through pull requests rather than inline suggestions."
+  },
+  {
+   "id": "I15",
+   "page": 1,
+   "text": "Despite the growing use of agentic coding tools in open-source development, empirical research has largely focused on pre-agentic assistants, in part due to the recency of agentic tools as a technology category."
+  },
+  {
+   "id": "I16",
+   "page": 1,
+   "text": "Existing evaluations of coding agents primarily rely on benchmarks without humans-in-the-loop [16], limiting insight into impacts on user experience and productivity [ 20]."
+  },
+  {
+   "id": "I17",
+   "page": 1,
+   "text": "In contrast, pre-agentic coding assistants like GitHub Copilot have been extensively studied, with work documenting positive effects on perceived productivity [20, 41, 47]."
+  },
+  {
+   "id": "I18",
+   "page": 1,
+   "text": "Research on Copilot spans productivity [22, 39, 48], code quality [32, 36, 46], and developer experience [29, 43], yet the impacts of autonomous, repository-level agents remain largely unexplored."
+  },
+  {
+   "id": "I19",
+   "page": 1,
+   "text": "This gap is concerning given that agentic tools operate with greater autonomy, make larger-scale contributions, and introduce distinct challenges [38]."
+  },
+  {
+   "id": "I20",
+   "page": 1,
+   "text": "Understanding the impact of agentic coding tools is critical for several reasons."
+  },
+  {
+   "id": "I21",
+   "page": 1,
+   "text": "First, these tools are rapidly gaining traction in open-source development, with an increasing number of repositories accepting AI-generated pull requests [ 44]."
+  },
+  {
+   "id": "I22",
+   "page": 1,
+   "text": "Second, the autonomous nature of agentic tools raises unique questions about code quality, maintainability, and technical debt that may not generalize from IDE-based tool studies [25]."
+  },
+  {
+   "id": "I23",
+   "page": 1,
+   "text": "Third, the scale of contributions, arXiv:2601.13597v2 [cs.SE] 27 Jan 2026"
+  },
+  {
+   "id": "I24",
+   "page": 2,
+   "text": "MSR ’26, April 13–14, 2026, Rio de Janeiro, Brazil Agarwal et al. entire features versus individual code snippets, necessitates different evaluation frameworks and metrics [20]."
+  },
+  {
+   "id": "I25",
+   "page": 2,
+   "text": "Finally, as organizations consider adopting these tools, evidence-based understanding of their impact on development velocity and software quality becomes essential for informed decision-making [14, 19]."
+  },
+  {
+   "id": "I26",
+   "page": 2,
+   "text": "In this paper, we use the AIDev dataset [28] to examine how agentic coding tools affect software development velocity and quality at the repository level, reflecting their role as autonomous contributors rather than inline assistants."
+  },
+  {
+   "id": "I27",
+   "page": 2,
+   "text": "Focusing on repository-level outcomes, rather than individual-level, captures the fundamentally different operational model of agentic tools."
+  },
+  {
+   "id": "I28",
+   "page": 2,
+   "text": "Prior work finds shortterm velocity gains but also increased technical debt for repositories adopting the Cursor AI IDE [ 25]."
+  },
+  {
+   "id": "I29",
+   "page": 2,
+   "text": "Using similar causal inference methods [18], we estimate the effects of adopting a wide range of agentic coding tools, comparing the development trajectories of repositories that used pre-agentic coding tools to those that directly adopted coding agents."
+  },
+  {
+   "id": "I30",
+   "page": 2,
+   "text": "Our methodology accounts for staggered adoption, heterogeneous treatment effects, and time-varying confounders, enabling a causal assessment of the marginal impact of autonomous coding agents."
+  },
+  {
+   "id": "I31",
+   "page": 2,
+   "text": "Our research addresses: • RQ1: Development Velocity Impact— How does the adoption of coding agents affect development velocity? • RQ2: Software Quality Impact— How does the adoption of coding agents affect software quality? • RQ3: Prior AI Exposure and Transition Effects— How do the effects of adopting coding agents differ between repositories with and without prior IDE-based AI assistance?"
+  },
+  {
+   "id": "I32",
+   "page": 2,
+   "text": "Our contributions are twofold: (1) We replicate and extend prior results on newer data and a broader ecosystem of autonomous coding agents, providing the first large-scale longitudinal evidence on agentic contributions at the repository level, and (2) We provide the first causal evidence on the differential effects of transitioning from IDE-based AI assistants to autonomous coding agents, showing how prior AI tool adoption affects both velocity and code quality."
+  }
+ ],
+ "estimates_claimed": {
+  "E1_beta": [
+   "A4"
+  ],
+  "E1_pct": [
+   "A4"
+  ],
+  "E2_text": [
+   "A4"
+  ],
+  "E9_beta": [
+   "A4"
+  ],
+  "E9_pct": [
+   "A4"
+  ],
+  "E16_text": [
+   "A4"
+  ],
+  "E17_beta": [
+   "A4"
+  ],
+  "E17_pct": [
+   "A4"
+  ],
+  "E18_text": [
+   "A4"
+  ],
+  "E25_beta": [
+   "A4"
+  ],
+  "E25_pct": [
+   "A4"
+  ],
+  "E32_text": [
+   "A4"
+  ],
+  "E65_pct": [
+   "A5"
+  ],
+  "E73_pct": [
+   "A5"
+  ],
+  "E81_pct": [
+   "A5"
+  ],
+  "E89_pct": [
+   "A5"
+  ]
+ },
+ "main_unclaimed": [
+  "E33_beta",
+  "E41_beta",
+  "E49_beta",
+  "E57_beta",
+  "E65_beta",
+  "E73_beta",
+  "E81_beta",
+  "E89_beta",
+  "E82_text",
+  "E87_text",
+  "E64_text"
+ ],
+ "counts": {
+  "sentences": 8,
+  "results": 2,
+  "with_number": 1,
+  "without_number": 1,
+  "intro_gives_number": 0,
+  "restated": 0,
+  "exact": 0,
+  "consistent": 1,
+  "partial": 1,
+  "none": 0,
+  "numbers_stated": 2,
+  "numbers_found": 1
+ }
+}

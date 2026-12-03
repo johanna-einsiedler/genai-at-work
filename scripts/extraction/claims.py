@@ -47,7 +47,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     __package__ = "scripts.extraction"
 
-from ..screening.common import load_pool  # noqa: E402
+from ..screening.common import load_papers as load_pool  # noqa: E402   (the pool and the widened search's papers of a release)
 from ..screening.fulltext_judge import raw_pages  # noqa: E402
 from ..textnorm import norm  # noqa: E402
 from .extract import titles  # noqa: E402

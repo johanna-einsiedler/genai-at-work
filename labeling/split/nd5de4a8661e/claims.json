@@ -1,0 +1,1385 @@
+{
+ "record_id": "nd5de4a8661e",
+ "title": "The Impact of Generative AI on Collaborative Open-Source Software Development: Evidence from GitHub Copilot",
+ "status": "done",
+ "at": "2026-12-03 16:01",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 32381,
+  "output_tokens": 1255,
+  "thinking_tokens": 7183
+ },
+ "cost": 0.166018,
+ "abstract": {
+  "source": "pool",
+  "how": "pdf abstract cut short at line 2 (2770 of 1641 characters)",
+  "page": 1,
+  "lines": [
+   2,
+   2
+  ],
+  "text": "Generative artificial intelligence (AI) facilitates content production and enhances ideation, with potentially important implications for developer productivity and participation in software development. To explore its impact on collaborative open-source software (OSS) development, we investigate the role of GitHub Copilot, a generative AI pair programmer, in OSS development where multiple distributed developers voluntarily collaborate. Using GitHub's proprietary Copilot usage data, combined with public OSS project data obtained from GitHub, we find that Copilot use increases project-level code contributions by 5.9%. This gain is accompanied by a 3.4% increase in developer coding participation and a 2.1% increase in individual code contributions. However, Copilot use is also associated with an 8% increase in coordination time and more code discussions. This reveals an important tradeoff: While AI expands who can contribute and how much they contribute, it slows coordination in collective development efforts. Despite this tension, the overall effect remains positive, resulting in a net increase in the timely merge of code contributions at the project level. Interestingly, we also find heterogeneous effects across developer roles. Peripheral developers exhibit relatively smaller increases in project-level code contributions and larger increases in coordination time than core developers. Together, our findings highlight the dual effects of AI pair programmers on code contributions and coordination in OSS development and provide implications for how generative AI may reshape the structure of OSS communities over time."
+ },
+ "intro": {
+  "lines": [
+   3,
+   38
+  ],
+  "pages": [
+   2,
+   13
+  ],
+  "how": "cap",
+  "chars": 30394
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Generative artificial intelligence (AI) facilitates content production and enhances ideation, with potentially important implications for developer productivity and participation in software development.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "To explore its impact on collaborative open-source software (OSS) development, we investigate the role of GitHub Copilot, a generative AI pair programmer, in OSS development where multiple distributed developers voluntarily collaborate.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "Using GitHub's proprietary Copilot usage data, combined with public OSS project data obtained from GitHub, we find that Copilot use increases project-level code contributions by 5.9%.",
+   "kind": "result",
+   "numbers": [
+    "5.9%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I49",
+     "page": 4,
+     "text": "Our empirical results show that the use of GitHub Copilot is associated with a 5.9% increase in the number of project-level code contributions but also an 8% increase in coordination time."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "est_T1_PR_main"
+   ],
+   "coverage": "exact",
+   "why": "The claim's 5.9% matches the 0.059 in est_T1_PR_main for the increase in merged pull requests.",
+   "number_checks": [
+    {
+     "number": "5.9%",
+     "value": 5.9,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_T1_PR_main",
+     "field": "text_quote"
+    },
+    {
+     "number": "5.9%",
+     "value": 5.9,
+     "from": "I49",
+     "found": "exact",
+     "in": "est_T1_PR_main",
+     "field": "text_quote"
+    },
+    {
+     "number": "8%",
+     "value": 8.0,
+     "from": "I49",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "2/3",
+   "flag": null
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "This gain is accompanied by a 3.4% increase in developer coding participation and a 2.1% increase in individual code contributions.",
+   "kind": "result",
+   "numbers": [
+    "3.4%",
+    "2.1%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I51",
+     "page": 5,
+     "text": "Further analysis of the underlying mechanism suggests that the observed increase in project-level code contributions is accompanied by a significant increase in both developer participation and individual productivity."
+    }
+   ],
+   "intro_has_number": false,
+   "note": "The introduction restates this finding without providing the percentages.",
+   "estimate_ids": [
+    "est_T1_Devs",
+    "est_T1_PR_per_dev"
+   ],
+   "coverage": "exact",
+   "why": "The claim's 3.4% and 2.1% match 0.034 in est_T1_Devs for developer coding participation and 0.021 in est_T1_PR_per_dev for individual productivity.",
+   "number_checks": [
+    {
+     "number": "3.4%",
+     "value": 3.4,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_T1_Devs",
+     "field": "text_quote"
+    },
+    {
+     "number": "2.1%",
+     "value": 2.1,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_T1_PR_per_dev",
+     "field": "text_quote"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "2/2",
+   "flag": null
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "However, Copilot use is also associated with an 8% increase in coordination time and more code discussions.",
+   "kind": "result",
+   "numbers": [
+    "8%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I49",
+     "page": 4,
+     "text": "Our empirical results show that the use of GitHub Copilot is associated with a 5.9% increase in the number of project-level code contributions but also an 8% increase in coordination time."
+    },
+    {
+     "id": "I52",
+     "page": 5,
+     "text": "At the same time, the increase in coordination time is accompanied by a higher volume of discussions surrounding code contributions, a broader set of developers participating in these discussions, and greater discussion intensity per developer."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "est_T1_Time_main",
+    "est_T1_Comments"
+   ],
+   "coverage": "exact",
+   "why": "The claim's 8% matches the 0.08 in est_T1_Time_main for the increase in average time to accept a PR, and est_T1_Comments shows the positive increase in code discussions.",
+   "number_checks": [
+    {
+     "number": "8%",
+     "value": 8.0,
+     "from": "abstract",
+     "found": "exact",
+     "in": "est_T1_Time_main",
+     "field": "text_quote"
+    },
+    {
+     "number": "5.9%",
+     "value": 5.9,
+     "from": "I49",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "8%",
+     "value": 8.0,
+     "from": "I49",
+     "found": "exact",
+     "in": "est_T1_Time_main",
+     "field": "text_quote"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "2/3",
+   "flag": null
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "This reveals an important tradeoff: While AI expands who can contribute and how much they contribute, it slows coordination in collective development efforts.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I50",
+     "page": 5,
+     "text": "4 indicate a tradeoff between contribution gains and coordination time in the OSS development following the use of Copilot."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "est_T1_Devs",
+    "est_T1_PR_main",
+    "est_T1_Time_main"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [
+    {
+     "number": "4",
+     "value": 4.0,
+     "from": "I50",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/1",
+   "flag": null
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "Despite this tension, the overall effect remains positive, resulting in a net increase in the timely merge of code contributions at the project level.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I53",
+     "page": 5,
+     "text": "Importantly, the combined effect of these two competing forces still yields an overall positive effect on project-level timely merge of code contributions into the codebase."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "est_T1_PR_1D",
+    "est_T1_PR_3D",
+    "est_T1_PR_10D"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [
+    {
+     "number": "two",
+     "value": 2.0,
+     "from": "I53",
+     "found": null,
+     "in": null,
+     "field": null
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "0/1",
+   "flag": null
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "Interestingly, we also find heterogeneous effects across developer roles.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I54",
+     "page": 5,
+     "text": "Furthermore, we find that AI pair programmers lead to a greater increase in project-level code contributions made by core developers than those made by peripheral developers."
+    },
+    {
+     "id": "I56",
+     "page": 5,
+     "text": "We also find that, following the use of AI pair programmers, there is a larger increase in coordination time for integrating code contributed by peripheral developers than core developers."
+    }
+   ],
+   "intro_has_number": false,
+   "note": "This sentence acts as a general introduction to the specific heterogeneous effects detailed in A9.",
+   "estimate_ids": [
+    "est_E_T1_Core_PR_1",
+    "est_E_T1_Peri_PR_1",
+    "est_T1_Peri_time_ratio"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "Peripheral developers exhibit relatively smaller increases in project-level code contributions and larger increases in coordination time than core developers.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I54",
+     "page": 5,
+     "text": "Furthermore, we find that AI pair programmers lead to a greater increase in project-level code contributions made by core developers than those made by peripheral developers."
+    },
+    {
+     "id": "I56",
+     "page": 5,
+     "text": "We also find that, following the use of AI pair programmers, there is a larger increase in coordination time for integrating code contributed by peripheral developers than core developers."
+    }
+   ],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [
+    "est_E_T1_Core_PR_1",
+    "est_E_T1_Peri_PR_1",
+    "est_T1_Peri_time_ratio"
+   ],
+   "coverage": "consistent",
+   "why": null,
+   "number_checks": [],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": null,
+   "flag": null
+  },
+  {
+   "id": "A10",
+   "page": 1,
+   "text": "Together, our findings highlight the dual effects of AI pair programmers on code contributions and coordination in OSS development and provide implications for how generative AI may reshape the structure of OSS communities over time.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 2,
+   "text": "Introduction The continuous advancements in generative artificial intelligence (AI) are transforming content production across a wide range of domains."
+  },
+  {
+   "id": "I2",
+   "page": 2,
+   "text": "Cutting-edge generative AI tools can not only automate mundane tasks but also enhance original content."
+  },
+  {
+   "id": "I3",
+   "page": 2,
+   "text": "In the context of software development, generative AI-powered pair programmers (i.e., AI pair programmers) like GitHub Copilot, Amazon Q Developer, Google Gemini, and Chat GPT can swiftly generate code based on developers’ prompts, parameters, and descriptions (Dakhel et al. 2023)."
+  },
+  {
+   "id": "I4",
+   "page": 2,
+   "text": "By reducing common coding errors and repetitive coding needs, these AI pair programmers hold great potential to reshape the software development process."
+  },
+  {
+   "id": "I5",
+   "page": 2,
+   "text": "A growing body of literature has investigated various impacts of generative AI on comparable, well-defined tasks on individuals, such as writing and customer service tasks (Noy and Zhang 2023, Brynjolfsson et al. 2025)."
+  },
+  {
+   "id": "I6",
+   "page": 2,
+   "text": "However, there is limited understanding on the role of generative AI in complex tasks that involve team collaboration and require rich contextual knowledge, such as software development."
+  },
+  {
+   "id": "I7",
+   "page": 2,
+   "text": "Open-source software (OSS) development has become a critical component of the global software ecosystem, generating substantial economic value."
+  },
+  {
+   "id": "I8",
+   "page": 2,
+   "text": "Recent estimates suggest the demand side value derived from its widespread adoption is approximately $8.8 trillion (Hoffmann et al. 2024)."
+  },
+  {
+   "id": "I9",
+   "page": 2,
+   "text": "OSS development relies on the voluntary participation of geographically dispersed developers without formal hierarchies or standardized workflows (Levine and Prietula 2014, Lindberg et al. 2016)."
+  },
+  {
+   "id": "I10",
+   "page": 2,
+   "text": "Developers choose to participate when the expected benefits of contributing exceed the expected costs."
+  },
+  {
+   "id": "I11",
+   "page": 2,
+   "text": "Expected benefits include signaling skills to the labor market, building reputation within the community, and deriving intrinsic satisfaction and a sense of achievement (Lakhani and Wolf 2003, Roberts et al. 2006, Hann et al. 2013)."
+  },
+  {
+   "id": "I12",
+   "page": 2,
+   "text": "Expected costs primarily consist of the time and effort required to perform development tasks in a focal OSS project (Lerner and Tirole 2002)."
+  },
+  {
+   "id": "I13",
+   "page": 2,
+   "text": "Prior studies show that generative AI can enhance individual developer productivity, measured as the amount of code generated per developer (i.e., intensive margin), and they primarily examine organizational contexts where participation is not voluntary, and the task is well defined (Peng et al. 2023, Cui et al. 2026)."
+  },
+  {
+   "id": "I14",
+   "page": 2,
+   "text": "However, there has been limited understanding on how generative AI affects developer"
+  },
+  {
+   "id": "I15",
+   "page": 3,
+   "text": "2 participation in an OSS project, measured as the number of developers who contribute code to a focal project (i.e., extensive margin)."
+  },
+  {
+   "id": "I16",
+   "page": 3,
+   "text": "In OSS settings where participation is entirely voluntary, ease of development may encourage developer participation."
+  },
+  {
+   "id": "I17",
+   "page": 3,
+   "text": "At the same time, evidence from Q&A online communities suggests that generative AI may reduce voluntary participation by diminishing opportunities for contributors to gain recognition and visibility for their expertise (Burtch et al. 2024)."
+  },
+  {
+   "id": "I18",
+   "page": 3,
+   "text": "However, different from these communities, OSS projects involve collaborative and iterative development processes and are driven by a diverse set of intrinsic and extrinsic motivations for contribution."
+  },
+  {
+   "id": "I19",
+   "page": 3,
+   "text": "Given these unique features, it is not clear how generative AI affects developer participation in OSS development and the resulting project-level code contributions."
+  },
+  {
+   "id": "I20",
+   "page": 3,
+   "text": "To address this gap, we investigate the following research question: RQ1."
+  },
+  {
+   "id": "I21",
+   "page": 3,
+   "text": "How do AI pair programmers affect project-level code contributions in OSS development?"
+  },
+  {
+   "id": "I22",
+   "page": 3,
+   "text": "Beyond project-level code contributions, effective coordination is critical to the success of OSS development (Koushik and Mookerjee 1995, Reagans et al. 2016, Mawdsley et al. 2022)."
+  },
+  {
+   "id": "I23",
+   "page": 3,
+   "text": "However, coordination is often informal and decentralized in OSS settings, shaped by fluid team composition and voluntary participation (Howison and Crowston 2014, Lindberg et al. 2016)."
+  },
+  {
+   "id": "I24",
+   "page": 3,
+   "text": "In our study, we focus on one key aspect of coordination, namely, the coordination time needed to integrate individual code contributions into the codebase of an OSS project (Koushik and Mookerjee 1995, Reagans et al. 2016, Mawdsley et al. 2022)."
+  },
+  {
+   "id": "I25",
+   "page": 3,
+   "text": "Shorter coordination time enables faster software development."
+  },
+  {
+   "id": "I26",
+   "page": 3,
+   "text": "Despite its importance, it remains unclear how AI pair programmers affect coordination time in OSS projects."
+  },
+  {
+   "id": "I27",
+   "page": 3,
+   "text": "Since AI pair programmers can facilitate code comprehension and evaluation, it may reduce the time required to integrate code."
+  },
+  {
+   "id": "I28",
+   "page": 3,
+   "text": "However, coordination time may also depend on the extent of community interactions and discussions among developers."
+  },
+  {
+   "id": "I29",
+   "page": 3,
+   "text": "If AI encourages greater code discussions, it may raise the overall coordination time."
+  },
+  {
+   "id": "I30",
+   "page": 3,
+   "text": "Thus, we investigate the following research question: RQ2."
+  },
+  {
+   "id": "I31",
+   "page": 3,
+   "text": "How do AI pair programmers affect coordination time in OSS development?"
+  },
+  {
+   "id": "I32",
+   "page": 3,
+   "text": "Moreover, OSS development typically involves two types of developers: core and peripheral developers (Setia et al. 2012)."
+  },
+  {
+   "id": "I33",
+   "page": 3,
+   "text": "Core developers primarily design the overall architecture, write code, maintain control over the codebase, and guide the long-term development of the project, whereas peripheral"
+  },
+  {
+   "id": "I34",
+   "page": 4,
+   "text": "3 developers contribute code on a more irregular basis and tend to focus on bug fixes and incremental feature additions (Crowston et al. 2006, Setia et al. 2012, Gousios et al. 2014)."
+  },
+  {
+   "id": "I35",
+   "page": 4,
+   "text": "While there is overlap in activities between these two roles, core and peripheral developers play distinct roles in sustaining OSS development."
+  },
+  {
+   "id": "I36",
+   "page": 4,
+   "text": "Existing research on generative AI primarily examines the differential impacts based on skill levels (e.g., Brynjolfsson et al. 2025, Cui et al. 2026)."
+  },
+  {
+   "id": "I37",
+   "page": 4,
+   "text": "However, these insights do not directly translate into understanding heterogeneous effects between core versus peripheral developers, whose differences are not necessarily driven by technical skills."
+  },
+  {
+   "id": "I38",
+   "page": 4,
+   "text": "Instead, these developers may differ in their expected benefits from OSS contribution and in the level of familiarity with a focal project (Espinosa et al. 2007)."
+  },
+  {
+   "id": "I39",
+   "page": 4,
+   "text": "Project familiarity encompasses developers’ contextual knowledge of the codebase, as well as their understanding of the project’s historical evolution and future direction."
+  },
+  {
+   "id": "I40",
+   "page": 4,
+   "text": "To address this gap, we examine the following research question: RQ3."
+  },
+  {
+   "id": "I41",
+   "page": 4,
+   "text": "How do AI pair programmers affect code contributions and coordination time for core versus peripheral developers differently?"
+  },
+  {
+   "id": "I42",
+   "page": 4,
+   "text": "To investigate these questions, we examine how the AI pair programmer, GitHub Copilot, influences project-level code contributions and coordination time of OSS projects on GitHub, as well as how its effect varies among core versus peripheral developers."
+  },
+  {
+   "id": "I43",
+   "page": 4,
+   "text": "Our unit of analysis is at the project-month-level, with the sample period from January 2021 to December 2022."
+  },
+  {
+   "id": "I44",
+   "page": 4,
+   "text": "We use a combination of publicly available data on GitHub projects and proprietary data on Copilot use provided by GitHub organization."
+  },
+  {
+   "id": "I45",
+   "page": 4,
+   "text": "Our treatment group consists of projects where Copilot was both supported by local coding environments and used by developers to code."
+  },
+  {
+   "id": "I46",
+   "page": 4,
+   "text": "Thus, the post-treatment period includes the months during which Copilot was supported and used in a focal project, and the pre-treatment period includes all other months."
+  },
+  {
+   "id": "I47",
+   "page": 4,
+   "text": "The control group includes projects where Copilot was not used throughout the sample period."
+  },
+  {
+   "id": "I48",
+   "page": 4,
+   "text": "We estimate our model using the Generalized Synthetic Control Method (GSCM) and validate the results through different samples, matching techniques, instrumental variable estimation, alternative estimation and a range of additional robustness checks."
+  },
+  {
+   "id": "I49",
+   "page": 4,
+   "text": "Our empirical results show that the use of GitHub Copilot is associated with a 5.9% increase in the number of project-level code contributions but also an 8% increase in coordination time."
+  },
+  {
+   "id": "I50",
+   "page": 5,
+   "text": "4 indicate a tradeoff between contribution gains and coordination time in the OSS development following the use of Copilot."
+  },
+  {
+   "id": "I51",
+   "page": 5,
+   "text": "Further analysis of the underlying mechanism suggests that the observed increase in project-level code contributions is accompanied by a significant increase in both developer participation and individual productivity."
+  },
+  {
+   "id": "I52",
+   "page": 5,
+   "text": "At the same time, the increase in coordination time is accompanied by a higher volume of discussions surrounding code contributions, a broader set of developers participating in these discussions, and greater discussion intensity per developer."
+  },
+  {
+   "id": "I53",
+   "page": 5,
+   "text": "Importantly, the combined effect of these two competing forces still yields an overall positive effect on project-level timely merge of code contributions into the codebase."
+  },
+  {
+   "id": "I54",
+   "page": 5,
+   "text": "Furthermore, we find that AI pair programmers lead to a greater increase in project-level code contributions made by core developers than those made by peripheral developers."
+  },
+  {
+   "id": "I55",
+   "page": 5,
+   "text": "This finding is consistent with our argument that core developers likely derive greater net benefits from using AI pair programmers, so they are incentivized to contribute more than peripheral developers."
+  },
+  {
+   "id": "I56",
+   "page": 5,
+   "text": "We also find that, following the use of AI pair programmers, there is a larger increase in coordination time for integrating code contributed by peripheral developers than core developers."
+  },
+  {
+   "id": "I57",
+   "page": 5,
+   "text": "This is consistent with our argument that peripheral developers’ limited project familiarity may lead to more discussions on their code contributions."
+  },
+  {
+   "id": "I58",
+   "page": 5,
+   "text": "Our study provides several contributions to literature."
+  },
+  {
+   "id": "I59",
+   "page": 5,
+   "text": "First, it contributes to the literature on generative AI in OSS development."
+  },
+  {
+   "id": "I60",
+   "page": 5,
+   "text": "Prior work has primarily focused on software development in organizational settings (Peng et al. 2023, Hoffmann et al. 2025, Cui et al. 2026) and shows generative AI improves individual developer productivity."
+  },
+  {
+   "id": "I61",
+   "page": 5,
+   "text": "However, less is known about its impact in voluntary participation in collaborative OSS development."
+  },
+  {
+   "id": "I62",
+   "page": 5,
+   "text": "To our knowledge, we are among the first to show generative AI encourages more developer participation in OSS development, including both coding and non-coding participation (i.e., code discussions)."
+  },
+  {
+   "id": "I63",
+   "page": 5,
+   "text": "More importantly, we contribute to the OSS literature grounded in the cost–benefit and expectancy value framework (Lerner and Tirole 2002, Roberts et al. 2006, Stewart et al. 2006) by introducing generative AI as a novel technological factor that reshapes developers’ participation decisions."
+  },
+  {
+   "id": "I64",
+   "page": 5,
+   "text": "Specifically, we argue that AI pair programmers simultaneously increase expected benefits by enhancing ideation capabilities and enabling exploration of alternative solutions, while reducing"
+  },
+  {
+   "id": "I65",
+   "page": 6,
+   "text": "5 expected costs by lowering the time and effort required to complete development tasks."
+  },
+  {
+   "id": "I66",
+   "page": 6,
+   "text": "In doing so, we extend this framework by demonstrating how AI shifts contribution behavior along both the extensive margin, that is whether developers participate, and the intensive margin, that is how much they contribute."
+  },
+  {
+   "id": "I67",
+   "page": 6,
+   "text": "Second, our study contributes to the literature on generative AI in team collaboration (Li et al. 2024, Dell'Acqua et al. 2025)."
+  },
+  {
+   "id": "I68",
+   "page": 6,
+   "text": "While prior work has examined the impact of generative AI within traditional teams characterized by fixed size and formal coordination processes for performing a common task, we extend this work to open collaborative environments, where participation is voluntary and individuals perform distinct tasks that must be integrated."
+  },
+  {
+   "id": "I69",
+   "page": 6,
+   "text": "Importantly, our study uncovers a novel impact of generative AI on non-coding activities."
+  },
+  {
+   "id": "I70",
+   "page": 6,
+   "text": "Specifically, while AI tools may encourage greater developer participation in code discussions, they may also increase coordination time by requiring developers to reconcile a broader set of ideas and perspectives."
+  },
+  {
+   "id": "I71",
+   "page": 6,
+   "text": "Third, our study adds to the literature that explores the heterogeneity in the impact of generative AI among individuals (Dell'Acqua et al. 2023, Demirci et al. 2025)."
+  },
+  {
+   "id": "I72",
+   "page": 6,
+   "text": "Prior studies have focused on how individual skills play a role in shaping the effect of generative AI tools on completing discrete tasks and they found that individuals with lower skills usually obtain greater productivity gain from these tools than highly skilled individuals (e.g., Peng et al. 2023, Cui et al. 2026)."
+  },
+  {
+   "id": "I73",
+   "page": 6,
+   "text": "In contrast, our work focuses on the unique team structure in OSS settings, namely, the existence of both core and peripheral developers, and examines how developers in these two roles may benefit differently from AI pair programmers."
+  },
+  {
+   "id": "I74",
+   "page": 6,
+   "text": "Unlike prior work which mostly examines the effect of AI pair programmers on reducing development costs, our study is among the first to emphasize such AI tools could increase the expected benefits of code contributions."
+  },
+  {
+   "id": "I75",
+   "page": 6,
+   "text": "Our findings have important implications for OSS communities."
+  },
+  {
+   "id": "I76",
+   "page": 6,
+   "text": "Our results suggest that while the use of AI pair programmers can increase developer participation, it may shift the balance of contributions toward core developers, highlighting the need for governance structures that support the participation of peripheral contributors."
+  },
+  {
+   "id": "I77",
+   "page": 6,
+   "text": "Our findings also have implications for software development teams in firms."
+  },
+  {
+   "id": "I78",
+   "page": 6,
+   "text": "Developers who are more central to decision-making and system design are likely to benefit more from AI"
+  },
+  {
+   "id": "I79",
+   "page": 7,
+   "text": "Additionally, as AI tools increasingly automate routine coding activities, coordination and integration may become more important constraints in software development, making organizational processes and team structures critical determinants of the returns to generative AI adoption."
+  },
+  {
+   "id": "I80",
+   "page": 7,
+   "text": "Literature Review 2.1 Generative AI in Software Development A growing body of literature has started to examine the impact of generative AI on software development."
+  },
+  {
+   "id": "I81",
+   "page": 7,
+   "text": "Most studies have focused on the implications of generative AI for individual productivity on specific tasks."
+  },
+  {
+   "id": "I82",
+   "page": 7,
+   "text": "For example, Peng et al. (2023) find that GitHub Copilot enables individual developers to implement an HTTP server 55.8% faster than those not using the tool."
+  },
+  {
+   "id": "I83",
+   "page": 7,
+   "text": "Hoffmann et al. (2025) show that GitHub Copilot causes individual developers to shift focus towards coding tasks and away from project management."
+  },
+  {
+   "id": "I84",
+   "page": 7,
+   "text": "Despite these insights, research on how generative AI influences project-level outcomes for complex tasks involving multiple developers remains limited."
+  },
+  {
+   "id": "I85",
+   "page": 7,
+   "text": "Yeverechyahu et al. (2024) investigate the innovation capabilities of generative AI, particularly its role in extrapolative versus interpolative thinking, and compare its influence on innovation in Python versus R. Different from the existing research and built upon the OSS literature, our hypotheses are motivated by the unique characteristics of OSS, namely, the software development process in an open and collaborative environment."
+  },
+  {
+   "id": "I86",
+   "page": 7,
+   "text": "Because participation is often voluntary and coordination does not follow formal centralized processes in this environment, it remains unclear how generative AI influences open participation in both coding and non-coding activities, as well as team coordination."
+  },
+  {
+   "id": "I87",
+   "page": 7,
+   "text": "In addition, existing research that explored heterogeneity in the roles of generative AI among individuals has mostly focused on understanding the differential effects between workers with high skills against those with low skills for comparable, well-defined tasks (e.g., Brynjolfsson et al. 2025, Cui et al. 2026)."
+  },
+  {
+   "id": "I88",
+   "page": 7,
+   "text": "In contrast, we focus on two important roles in the OSS development: core and peripheral developers, who represent important constituents of the OSS community."
+  },
+  {
+   "id": "I89",
+   "page": 7,
+   "text": "Importantly the distinction between core and peripheral developers lies not in their programming skills, but in their roles, responsibilities, and the resulting level of expected benefits of code contributions and project familiarity (Crowston et al.  2006,"
+  },
+  {
+   "id": "I90",
+   "page": 8,
+   "text": "Therefore, the prediction from prior studies on how individuals with different levels of skills benefit from generative AI provides limited insights on how generative AI influences core and peripheral developers within OSS communities."
+  },
+  {
+   "id": "I91",
+   "page": 8,
+   "text": "2.2 Generative AI and Voluntary Participation Voluntary participation is essential to online communities."
+  },
+  {
+   "id": "I92",
+   "page": 8,
+   "text": "Prior research suggests that individuals contribute to online communities not only to exchange information, but also to derive social benefits (Zhang and Zhu 2011)."
+  },
+  {
+   "id": "I93",
+   "page": 8,
+   "text": "With generative AI tools capable of producing content autonomously, there have been growing concerns that AI tools may crowd out human contributions."
+  },
+  {
+   "id": "I94",
+   "page": 8,
+   "text": "For example, research on platforms such as Stack Overflow finds that generative AI reduces participation by replacing straightforward information exchange (Burtch et al. 2024)."
+  },
+  {
+   "id": "I95",
+   "page": 8,
+   "text": "Similarly, research on freelancer platforms shows a decline in job postings for simple coding tasks (Demirci et al. 2025)."
+  },
+  {
+   "id": "I96",
+   "page": 8,
+   "text": "However, these online communities differ from collaborative environments such as OSS development, so prior studies on the implications of AI for participation in online communities may not be held in the OSS setting."
+  },
+  {
+   "id": "I97",
+   "page": 8,
+   "text": "More specifically, beyond information exchange, developers participate in OSS development to solve complex problems, with the goals of improving skills, enhancing software quality, and building professional reputation (Shah 2006, Kononenko et al. 2018)."
+  },
+  {
+   "id": "I98",
+   "page": 8,
+   "text": "On the one hand, generative AI may reduce the need for deep coding expertise, potentially diminishing developers’ incentives to contribute if they no longer view OSS as a valuable avenue for skill development or reputation building."
+  },
+  {
+   "id": "I99",
+   "page": 8,
+   "text": "On the other hand, by helping developers overcome technical challenges more efficiently, generative AI could lower the expected costs to contribute and support the broader goals of sustaining collaborative progress."
+  },
+  {
+   "id": "I100",
+   "page": 8,
+   "text": "As a result, it is unclear ex ante the overall impact of generative AI on participation in OSS development."
+  },
+  {
+   "id": "I101",
+   "page": 8,
+   "text": "2.3 Generative AI in Team Coordination While team collaboration can improve problem-solving by leveraging diverse perspectives, it also introduces coordination challenges that can hinder team performance (Janardhanan et al. 2020, Mattarelli et al. 2022)."
+  },
+  {
+   "id": "I102",
+   "page": 8,
+   "text": "In software development, collaboration is a core activity as developers jointly design and implement software."
+  },
+  {
+   "id": "I103",
+   "page": 8,
+   "text": "The extent to which developers can effectively coordinate their activities has a direct"
+  },
+  {
+   "id": "I104",
+   "page": 9,
+   "text": "8 impact on software team performance (Koushik and Mookerjee 1995, Reagans et al. 2016, Mawdsley et al. 2022)."
+  },
+  {
+   "id": "I105",
+   "page": 9,
+   "text": "In the OSS setting, team members are often globally distributed, participation is voluntary, and team composition is fluid."
+  },
+  {
+   "id": "I106",
+   "page": 9,
+   "text": "Without centralized task allocation or hierarchical oversight, developers must self-organize and manage interdependent tasks (Lindberg et al. 2024)."
+  },
+  {
+   "id": "I107",
+   "page": 9,
+   "text": "This fluid and decentralized structure makes efficient coordination challenging in the OSS development environment."
+  },
+  {
+   "id": "I108",
+   "page": 9,
+   "text": "Although some research has examined coordination in OSS development (Medappa and Srivastava 2019), little is known about how emerging technologies, such as generative AI, shape coordination in open collaboration."
+  },
+  {
+   "id": "I109",
+   "page": 9,
+   "text": "In other contexts, Li et al. (2024) demonstrate that the use of generative AI does not enhance coordination within teams, largely due to the increased volume and diversity of ideas it introduces, which can hinder convergence."
+  },
+  {
+   "id": "I110",
+   "page": 9,
+   "text": "Conversely, Dell’Acqua et al. (2025) find that generative AI facilitates coordination during idea generation in cross-functional teams by supporting alignment across disciplinary boundaries."
+  },
+  {
+   "id": "I111",
+   "page": 9,
+   "text": "In both studies, team size is fixed, and coordination is operationalized as the collective development of a single, shared solution."
+  },
+  {
+   "id": "I112",
+   "page": 9,
+   "text": "As such, the observed coordination primarily reflects convergence toward a common outcome, rather than the integration of heterogeneous, individual contributions."
+  },
+  {
+   "id": "I113",
+   "page": 9,
+   "text": "To the best of our knowledge, we are among the first to examine the impact of generative AI on team coordination in an open collaboration setting, where team size and composition are fluid and individuals are performing distinct coding tasks in a self-organizing manner."
+  },
+  {
+   "id": "I114",
+   "page": 9,
+   "text": "We focus specifically on coordination time, a key indicator of coordination efficiency that is critical for timely delivery of software."
+  },
+  {
+   "id": "I115",
+   "page": 9,
+   "text": "Theoretical Motivation Compared with traditional software development, OSS development exhibits several distinctive features, including voluntary participation, high developer fluidity, and limited formal authority structure (Mockus et al. 2002, Howison and Crowston 2014, Huang et al. 2026)."
+  },
+  {
+   "id": "I116",
+   "page": 9,
+   "text": "As shown in Figure 1, OSS development usually begins with core developers designing the primary codebase and hosting it for open collaboration (Singh and Phelps 2013)."
+  },
+  {
+   "id": "I117",
+   "page": 9,
+   "text": "Both core and peripheral developers make code contributions."
+  },
+  {
+   "id": "I118",
+   "page": 9,
+   "text": "With the write access and full control over the projects, core developers can submit code and either directly integrate it into the primary codebase, or have it reviewed by other core developers for integrity."
+  },
+  {
+   "id": "I119",
+   "page": 10,
+   "text": "9 the write access to codebases, peripheral developers’ code needs to be reviewed by core developers, who decide whether to accept the code changes, request additional modifications, or reject them (Gousios et al. 2014, Medappa and Srivastava 2019)."
+  },
+  {
+   "id": "I120",
+   "page": 10,
+   "text": "In the sections that follow, drawing on the cost–benefit and expectancy value model widely used in the OSS literature (Lerner and Tirole 2002, Roberts et al. 2006, Stewart et al. 2006) as well as the coordination theory (Malone and Crowston 1994, Pikkarainen et al. 2008), we examine the implications of AI pair programmers for code contributions and coordination time in light of these distinctive characteristics of OSS development."
+  },
+  {
+   "id": "I121",
+   "page": 10,
+   "text": "3.1 AI Pair Programmers and Project-level Code Contributions To understand how AI pair programmers influence code contributions in OSS development, we draw on the cost–benefit and expectancy value model widely used in the OSS literature (Lerner and Tirole 2002, Roberts et al. 2006, Stewart et al. 2006)."
+  },
+  {
+   "id": "I122",
+   "page": 10,
+   "text": "According to this perspective, developers assess both expected benefits and costs they must incur for their decisions of OSS code contributions (Atkinson 1957, Hertel et al. 2003, Setia et al. 2012)."
+  },
+  {
+   "id": "I123",
+   "page": 10,
+   "text": "Expected benefits refer to the rewards developers expect from contributing to an OSS project, including signaling skills to the labor market, building reputation within the community, and deriving intrinsic satisfaction and achievement (Lakhani and Wolf 2003, Roberts et al. 2006, Hann et al. 2013)."
+  },
+  {
+   "id": "I124",
+   "page": 10,
+   "text": "Expected costs refer to the costs faced by developers to participate in a focal OSS project, including the time and effort required to perform OSS development tasks."
+  },
+  {
+   "id": "I125",
+   "page": 10,
+   "text": "These expected benefits and costs exist both at the extensive margin (i.e. developer participation) and intensive margin (i.e. individual productivity) (Lerner and Tirole 2002)."
+  },
+  {
+   "id": "I126",
+   "page": 10,
+   "text": "Because developers have complete discretion over whether, when, and how much to contribute to the OSS development, this voluntary structure makes their decisions highly sensitive to changes in these expected benefits and costs (Wen et al. 2013)."
+  },
+  {
+   "id": "I127",
+   "page": 10,
+   "text": "Within this voluntary and decentralized context, AI pair programmers can shape both expected benefits and costs of code contributions."
+  },
+  {
+   "id": "I128",
+   "page": 10,
+   "text": "By enhancing ideation capabilities (Shaer et al.  2024), such as facilitating the generation of new features, supporting experimentation with alternative solutions, and enabling exploration of novel design approaches, AI pair programmers raise the expected benefits of code contributions, including stronger signaling of technical skills, greater reputation within the OSS community,"
+  },
+  {
+   "id": "I129",
+   "page": 11,
+   "text": "10 and increased intrinsic satisfaction and achievement from producing impactful work (Lakhani and Wolf 2003, Roberts et al. 2006, Hann et al. 2013)."
+  },
+  {
+   "id": "I130",
+   "page": 11,
+   "text": "At the same time, by reducing the time and effort required to make contributions (Peng et al. 2023), AI pair programmers lower the expected costs of contributions and make it easier for developers to allocate effort to a given project."
+  },
+  {
+   "id": "I131",
+   "page": 11,
+   "text": "Consistent with a cost–benefit perspective, higher expected benefits combined with lower expected costs increase the net expected benefits of code contributions."
+  },
+  {
+   "id": "I132",
+   "page": 11,
+   "text": "This encourages more developers to participate in an OSS project (i.e., the extensive margins) and motivates each developer to contribute more (i.e., the intensive margins), thereby leading to an increase in total project-level code contributions to the focal project."
+  },
+  {
+   "id": "I133",
+   "page": 11,
+   "text": "Hypothesis 1 (H1): AI pair programmers lead to an increase in project-level code contributions in OSS development."
+  },
+  {
+   "id": "I134",
+   "page": 11,
+   "text": "3.2 AI Pair Programmers and Coordination Time To understand how AI pair programmers influence coordination in OSS development, we draw on the coordination theory (Malone and Crowston 1994, Pikkarainen et al. 2008)."
+  },
+  {
+   "id": "I135",
+   "page": 11,
+   "text": "Coordination is especially critical in interdependent task environments, where it requires continuous adjustments and information exchange (Srikanth and Puranam 2014, Oliveira and Lumineau 2017, Im and Ahuja 2023)."
+  },
+  {
+   "id": "I136",
+   "page": 11,
+   "text": "In OSS settings, developers often work asynchronously and coordinate without formal managerial structures (Eseryel et al. 2020)."
+  },
+  {
+   "id": "I137",
+   "page": 11,
+   "text": "The OSS development characteristics, such as voluntary participation, high developer fluidity, and limited formal authority structure, make coordination both essential for maintaining coherence and challenging to achieve (Mockus et al. 2002, Howison and Crowston 2014, Huang et al. 2026)."
+  },
+  {
+   "id": "I138",
+   "page": 11,
+   "text": "OSS development involves substantial interdependencies among code components and developers (Lindberg et al. 2016), making it difficult to reconcile differing perspectives during the integration process."
+  },
+  {
+   "id": "I139",
+   "page": 11,
+   "text": "In this study, we focus on coordination time, defined as time spent discussing code to align efforts and resolve conflicts among developers so that individual contributions can be effectively integrated into the existing codebase (Howison and Crowston 2014, Lindberg et al. 2016, Medappa and Srivastava 2019, Shaikh and Vaast 2023)."
+  },
+  {
+   "id": "I140",
+   "page": 12,
+   "text": "11 Coordination theory emphasizes group-based discussion as a key mechanism for supporting essential group functions, including information sharing and the integration of interdependent work (Malone and Crowston 1994, Pikkarainen et al. 2008)."
+  },
+  {
+   "id": "I141",
+   "page": 12,
+   "text": "In OSS settings, online discussions serve as a primary channel to help developers clarify project goals, receive feedback on contributions, and resolve integration conflicts (Tsay et al. 2014)."
+  },
+  {
+   "id": "I142",
+   "page": 12,
+   "text": "Accordingly, we examine developer discussions aimed at reconciling differing views among developers as a key mechanism shaping coordination time."
+  },
+  {
+   "id": "I143",
+   "page": 12,
+   "text": "While encouraging code contributions, AI pair programmers may also increase discussion activities within the focal project due to the following reasons."
+  },
+  {
+   "id": "I144",
+   "page": 12,
+   "text": "First, by automating coding tasks, AI pair programmers free developers’ time (Peng et al. 2023), enabling greater participation in discussions related to implementation and design decisions."
+  },
+  {
+   "id": "I145",
+   "page": 12,
+   "text": "Second, AI pair programmers assist developers in understanding algorithms and exploring alternative solutions (Barke et al. 2023), thereby increasing developers’ capacity to provide feedback."
+  },
+  {
+   "id": "I146",
+   "page": 12,
+   "text": "Third, reductions in expected costs of code contributions may attract more developers with limited project familiarity to contribute to a focal project."
+  },
+  {
+   "id": "I147",
+   "page": 12,
+   "text": "Their code are likely to require more clarification, revision, or explanation, prompting additional discussions during code review."
+  },
+  {
+   "id": "I148",
+   "page": 12,
+   "text": "Overall, such increased code discussions could introduce a broader set of perspectives and a greater volume of input, which makes it more difficult to align viewpoints and reach consensus."
+  },
+  {
+   "id": "I149",
+   "page": 12,
+   "text": "In decentralized OSS environments, where coordination relies heavily on peer discussion rather than formal authority, such increases in discussions can delay team coordination."
+  },
+  {
+   "id": "I150",
+   "page": 12,
+   "text": "As a result, although AI pair programmers may improve the efficiency of individual interactions and help developers respond to feedback, the expansion in discussion volume and diversity is likely to outweigh these efficiency gains."
+  },
+  {
+   "id": "I151",
+   "page": 12,
+   "text": "Therefore, for a given level of code contributions, the use of AI pair programmers is likely to increase coordination time before code is integrated into the project’s codebase."
+  },
+  {
+   "id": "I152",
+   "page": 12,
+   "text": "Hypothesis 2 (H2): AI pair programmers lead to an increase in coordination time for integrating code contributions in OSS development."
+  },
+  {
+   "id": "I153",
+   "page": 12,
+   "text": "3.3 Core and Peripheral Developers"
+  },
+  {
+   "id": "I154",
+   "page": 13,
+   "text": "12 The OSS development process involves two categories of developers: core and peripheral (Setia et al. 2012)."
+  },
+  {
+   "id": "I155",
+   "page": 13,
+   "text": "Core developers, who often include the projects’ administrators and key maintainers, are responsible for defining the overarching objectives and ensuring the delivery of the final software (Crowston et al. 2006)."
+  },
+  {
+   "id": "I156",
+   "page": 13,
+   "text": "On the other hand, peripheral developers introduce additional perspectives shaped by different user needs."
+  },
+  {
+   "id": "I157",
+   "page": 13,
+   "text": "They mainly focus on enhancing the existing codebase such as fixing bugs and adding new features (Setia et al. 2012)."
+  },
+  {
+   "id": "I158",
+   "page": 13,
+   "text": "Given the differences in roles and responsibilities within OSS projects between core and peripheral developers, we expect AI pair programmers to affect these two types of developers differently."
+  },
+  {
+   "id": "I159",
+   "page": 13,
+   "text": "In the following sub-sections, we discuss how the impact of AI pair programmers on project-level code contributions and coordination time may vary between core and peripheral developers."
+  },
+  {
+   "id": "I160",
+   "page": 13,
+   "text": "AI Pair Programmers and Code Contributions for Core vs. Peripheral Developers As discussed above, AI pair programmers could effectively enhance developers’ ideation capabilities and facilitate exploration of novel solutions, which may motivate developers to contribute more due to the increased expected benefits from code contributions."
+  },
+  {
+   "id": "I161",
+   "page": 13,
+   "text": "While there is some overlap in coding activities (such as adding new features and fixing bugs) between core developers and peripheral developers, the expected benefits from using AI for these tasks differ across roles."
+  },
+  {
+   "id": "I162",
+   "page": 13,
+   "text": "We argue that core developers are especially well positioned to realize these benefits due to the following considerations."
+  },
+  {
+   "id": "I163",
+   "page": 13,
+   "text": "First, core developers play a pivotal role in defining project architecture and guiding its evolution (Crowston et al. 2006)."
+  },
+  {
+   "id": "I164",
+   "page": 13,
+   "text": "Because their work directly shapes the trajectory of the project, they have a broader scope and greater authority to implement substantive changes (Crowston et al. 2006, Setia et al. 2012)."
+  },
+  {
+   "id": "I165",
+   "page": 13,
+   "text": "Second, core developers often possess a high level of project familiarity (i.e., contextual knowledge of the codebase, historical evolution and future direction), which allows them to evaluate AI-generated ideas and integrate them into the existing codebase more effectively."
+  },
+  {
+   "id": "I166",
+   "page": 13,
+   "text": "Third, core developers’ contributions are highly visible and closely tied to the project’s success, allowing them to obtain substantial reputational gains and skill signaling benefits (Lakhani and Wolf 2003, Roberts et al. 2006, Hann et al. 2013)."
+  },
+  {
+   "id": "I167",
+   "page": 13,
+   "text": "Therefore, core developers may be more motivated to pursue larger, more innovative changes following the use of AI pair programmers."
+  }
+ ],
+ "estimates_claimed": {
+  "est_T1_PR_main": [
+   "A3",
+   "A6"
+  ],
+  "est_T1_Devs": [
+   "A4",
+   "A6"
+  ],
+  "est_T1_PR_per_dev": [
+   "A4"
+  ],
+  "est_T1_Time_main": [
+   "A5",
+   "A6"
+  ],
+  "est_T1_Comments": [
+   "A5"
+  ],
+  "est_T1_PR_1D": [
+   "A7"
+  ],
+  "est_T1_PR_3D": [
+   "A7"
+  ],
+  "est_T1_PR_10D": [
+   "A7"
+  ],
+  "est_E_T1_Core_PR_1": [
+   "A8",
+   "A9"
+  ],
+  "est_E_T1_Peri_PR_1": [
+   "A8",
+   "A9"
+  ],
+  "est_T1_Peri_time_ratio": [
+   "A8",
+   "A9"
+  ]
+ },
+ "main_unclaimed": [
+  "est_T1_Devs_Comment",
+  "est_T1_Comments_Intensity",
+  "est_T1_Reviews",
+  "est_T1_Reviews_per_core",
+  "est_T1_Core_with_reviews",
+  "est_T1_Issues",
+  "est_T1_Bugs",
+  "est_T1_Issues_PR",
+  "est_T1_Bugs_PR",
+  "est_T1_Stars",
+  "est_T1_Forks",
+  "est_T1_Core_share",
+  "est_T1_Peri_PR_1D",
+  "est_T1_Peri_PR_3D",
+  "est_T1_Peri_PR_10D",
+  "est_T1_Core_dev_share",
+  "est_T1_Core_PR_ratio",
+  "est_T1_Core_feature",
+  "est_T1_Peri_comment_ratio",
+  "est_T1_Peri_comment_dev",
+  "est_T1_Peri_intensity",
+  "est_T2_PR",
+  "est_T2_Time_main",
+  "est_T3_PR",
+  "est_T3_Time_main",
+  "est_T3_PR_Pre4m",
+  "est_T3_PR_Pre3m",
+  "est_T3_PR_Pre2m",
+  "est_T3_PR_Pre1m",
+  "est_T3_PR_Post0m",
+  "est_T3_PR_Post1m",
+  "est_T3_PR_Post2m",
+  "est_T3_PR_Post3m",
+  "est_T3_PR_Post4m",
+  "est_T3_PR_Post5m_plus",
+  "est_T3_Time_Pre4m",
+  "est_T3_Time_Pre3m",
+  "est_T3_Time_Pre2m",
+  "est_T3_Time_Pre1m",
+  "est_T3_Time_Post0m",
+  "est_T3_Time_Post1m",
+  "est_T3_Time_Post2m",
+  "est_T3_Time_Post3m",
+  "est_T3_Time_Post4m",
+  "est_T3_Time_Post5m_plus",
+  "est_T4_PR",
+  "est_T4_Time",
+  "est_T5_PR",
+  "est_T5_Time_main",
+  "est_T6_PR",
+  "est_T6_Time_main",
+  "est_T7_PR",
+  "est_T7_Time_main",
+  "est_T1_Submitted_PRs",
+  "est_T1_Commits",
+  "est_T1_Merge_days",
+  "est_T1_Merge_minutes",
+  "est_T8_PR",
+  "est_T8_Time",
+  "est_T9_PR",
+  "est_T9_Time",
+  "est_T10_PR",
+  "est_T1_Entropy",
+  "est_T1_Topics",
+  "est_T1_Cycles",
+  "est_T1_Simple_PR",
+  "est_T1_Simple_Time",
+  "est_T1_Simple_PR1D",
+  "est_T1_Simple_PR3D",
+  "est_T1_Simple_PR10D",
+  "est_T1_Complex_PR",
+  "est_E_T1_Complex_Time_1",
+  "est_E_T1_Complex_PR1D_1",
+  "est_E_T1_Complex_PR3D_1",
+  "est_E_T1_Complex_PR10D_1",
+  "est_E_T3_Complex_Interaction_PR_1",
+  "est_E_T3_Complex_Interaction_Time_1",
+  "est_E_T1_Core_Time_1",
+  "est_E_T1_Core_PR1D_1",
+  "est_E_T1_Core_PR3D_1",
+  "est_E_T1_Core_PR10D_1",
+  "est_E_T1_Peri_Time_1",
+  "est_E_T1_Peri_Abs_PR1D_1",
+  "est_E_T1_Peri_Abs_PR3D_1",
+  "est_E_T1_Peri_Abs_PR10D_1",
+  "est_E_T1_Core_Devs_1",
+  "est_E_T1_Core_PR_per_dev_1",
+  "est_E_T1_Core_Comments_1",
+  "est_E_T1_Core_Devs_Comment_1",
+  "est_E_T1_Core_Comments_Intensity_1",
+  "est_E_T1_Peri_Devs_1",
+  "est_E_T1_Peri_PR_per_dev_1",
+  "est_E_T1_Peri_Comments_1",
+  "est_E_T1_Peri_Devs_Comment_1",
+  "est_E_T1_Peri_Comments_Intensity_1",
+  "est_E_T1_New_Dev_Pct_1",
+  "est_E_T1_New_Dev_Count_1",
+  "est_E_T1_HighFam_PR_Ratio_1",
+  "est_E_T1_HighFam_Time_Ratio_1",
+  "est_E_T1_Core_Review_Duration_1",
+  "est_E_T1_Peri_Review_Duration_1",
+  "est_E_T1_Peri_Review_Duration_Ratio_1"
+ ],
+ "counts": {
+  "sentences": 10,
+  "results": 7,
+  "with_number": 3,
+  "without_number": 4,
+  "intro_gives_number": 2,
+  "restated": 7,
+  "exact": 3,
+  "consistent": 4,
+  "partial": 0,
+  "none": 0,
+  "numbers_stated": 10,
+  "numbers_found": 6
+ }
+}

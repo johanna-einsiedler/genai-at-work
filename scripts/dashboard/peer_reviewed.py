@@ -31,11 +31,8 @@ def add(folder):
     folder = Path(folder)
     f = folder / "studies.json"
     d = json.loads(f.read_text(encoding="utf-8"))
-    pool = {}
-    for line in (ROOT / "data" / "abstracts" / "pool.jsonl").open(encoding="utf-8"):
-        r = json.loads(line)
-        if r["record_id"] in d["studies"]:
-            pool[r["record_id"]] = r
+    from ..screening.common import load_papers                       # the pool and the widened search's papers of a release
+    pool = {rid: r for rid, r in load_papers().items() if rid in d["studies"]}
     n = Counter()
     for rid, s in d["studies"].items():
         e = pool.get(rid)

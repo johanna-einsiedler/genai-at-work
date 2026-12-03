@@ -1,0 +1,823 @@
+{
+ "record_id": "nd532b6ceec8",
+ "title": "Agentic Coding, Developer Exploration, and Software Security",
+ "status": "done",
+ "at": "2026-12-03 16:01",
+ "model": "gemini-3.1-pro-preview",
+ "hash": "de773e57b5",
+ "usage": {
+  "input_tokens": 14133,
+  "output_tokens": 1170,
+  "thinking_tokens": 9779
+ },
+ "cost": 0.159654,
+ "abstract": {
+  "source": "pdf",
+  "how": "label",
+  "page": 1,
+  "lines": [
+   5,
+   25
+  ],
+  "text": " Agentic coding has shifted artificial intelligence (AI) from an assistant augmenting local changes to delegated agents executing tasks end-to-end. We argue thatagentic coding collapses the cost of exploration but not the judgment that sustains it: delegated construction becomes cheaper, but ongoing maintenance may require judgment agents do not supply and novice developers, whose exploration expands most, least possess. Leveraging Claude Code’s launch and parsing its commit-message trailers in public commit histories, we observe 61,056 treated developers before and after treatment and compare them with 61,056 controls matched on pre-treatment activity, using monthly activity from January 2025 through March 2026. Combining rolling-entry matching with matrix-completion counterfactual estimation, we find agentic coding increases activity: repository initiation rises by 7.4% and push activity by 93.1%. The increase is concentrated in exploration: pushes to original repositories rise by 72.6%, versus 4.5% for pushes to forks, with sharper contrasts for novices. We follow repositories developers create to test whether exploratory expansion compromises security. Using OpenSSF Scorecard measures, we separate securitypractice(construction-bundled setup including security policies or static analysis) from securitystate, a repository’s absence of known code and dependency vulnerabilities, which ongoing maintenance sustains. Repositories show modest practice gains, similar across experience levels, but sizable state declines, steepest among novices. The findings shift evidence on AI coding from task-level productivity to the extensive margin of software production. Agentic coding broadens exploration, especially among novices, while underproviding the sustained judgment needed to keep artifacts secure: the margin on which those developers are most exposed."
+ },
+ "intro": {
+  "lines": [
+   26,
+   175
+  ],
+  "pages": [
+   1,
+   6
+  ],
+  "how": "heading: 2 RELATED LITERATURE",
+  "chars": 12831
+ },
+ "sentences": [
+  {
+   "id": "A1",
+   "page": 1,
+   "text": "Agentic coding has shifted artificial intelligence (AI) from an assistant augmenting local changes to delegated agents executing tasks end-to-end.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A2",
+   "page": 1,
+   "text": "We argue thatagentic coding collapses the cost of exploration but not the judgment that sustains it: delegated construction becomes cheaper, but ongoing maintenance may require judgment agents do not supply and novice developers, whose exploration expands most, least possess.",
+   "kind": "background",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A3",
+   "page": 1,
+   "text": "Leveraging Claude Code’s launch and parsing its commit-message trailers in public commit histories, we observe 61,056 treated developers before and after treatment and compare them with 61,056 controls matched on pre-treatment activity, using monthly activity from January 2025 through March 2026.",
+   "kind": "method",
+   "numbers": [
+    "61,056",
+    "61,056",
+    "2025",
+    "2026"
+   ],
+   "has_number": true,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A4",
+   "page": 1,
+   "text": "Combining rolling-entry matching with matrix-completion counterfactual estimation, we find agentic coding increases activity: repository initiation rises by 7.4% and push activity by 93.1%.",
+   "kind": "result",
+   "numbers": [
+    "7.4%",
+    "93.1%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I34",
+     "page": 4,
+     "text": "First, agentic coding expands public GitHub activity: repository initiation rises by 7.4% and push activity by 93.1%."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "E_O1_Full_null_est1",
+    "E_O2_Full_null_est1"
+   ],
+   "coverage": "partial",
+   "why": "The claim rests on computed quantities: the stated percentage increases of 7.4% and 93.1% are exponentiated from the reported log-point estimates of 0.071 and 0.658.",
+   "number_checks": [
+    {
+     "number": "7.4%",
+     "value": 7.4,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E_O1_Full_null_est1",
+     "field": "text_quote"
+    },
+    {
+     "number": "93.1%",
+     "value": 93.1,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E_O2_Full_null_est1",
+     "field": "text_quote"
+    },
+    {
+     "number": "7.4%",
+     "value": 7.4,
+     "from": "I34",
+     "found": "exact",
+     "in": "E_O1_Full_null_est1",
+     "field": "text_quote"
+    },
+    {
+     "number": "93.1%",
+     "value": 93.1,
+     "from": "I34",
+     "found": "exact",
+     "in": "E_O2_Full_null_est1",
+     "field": "text_quote"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "4/4",
+   "flag": "every stated number printed, but not called exact"
+  },
+  {
+   "id": "A5",
+   "page": 1,
+   "text": "The increase is concentrated in exploration: pushes to original repositories rise by 72.6%, versus 4.5% for pushes to forks, with sharper contrasts for novices.",
+   "kind": "result",
+   "numbers": [
+    "72.6%",
+    "4.5%"
+   ],
+   "has_number": true,
+   "intro": [
+    {
+     "id": "I36",
+     "page": 4,
+     "text": "The expansion concentrates in exploration: pushes to original repositories rise by 72.6%, against 4.5% for pushes to forks, so the added production appears in self-initiated projects rather than in extensions of inherited ones."
+    },
+    {
+     "id": "I38",
+     "page": 4,
+     "text": "Third, both patterns are steepest for the developers furthest from the traditional production threshold: novice developers increase original-repository pushes by 93.3%, against 54.8% for experienced developers, and the decline in security state is sharpest among novice developers (−0.971, against −0.392for experienced developers)—the same group that explored the most."
+    },
+    {
+     "id": "I45",
+     "page": 5,
+     "text": "Production shifts toward exploration (pushes to self-initiated original repositories) relative to exploitation (pushes to forks)."
+    },
+    {
+     "id": "I52",
+     "page": 5,
+     "text": "Novice developers, for whom the trajectory was least complete, raise original-repository work the most."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "E_O5_Full_null_est1",
+    "E_O6_Full_null_est1",
+    "E_O5_Nov_null_est1",
+    "E_O5_Exp_null_est1",
+    "E_O11_Nov_null_est1",
+    "E_O11_Exp_null_est1"
+   ],
+   "coverage": "partial",
+   "why": "While the security state impacts (-0.971 and -0.392) match exactly, the percentage increases for push activity (72.6%, 4.5%, 93.3%, and 54.8%) are quantities computed from the reported log-point estimates (0.546, 0.044, 0.659, and 0.437).",
+   "number_checks": [
+    {
+     "number": "72.6%",
+     "value": 72.6,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E_O5_Full_null_est1",
+     "field": "text_quote"
+    },
+    {
+     "number": "4.5%",
+     "value": 4.5,
+     "from": "abstract",
+     "found": "exact",
+     "in": "E_O6_Full_null_est1",
+     "field": "text_quote"
+    },
+    {
+     "number": "72.6%",
+     "value": 72.6,
+     "from": "I36",
+     "found": "exact",
+     "in": "E_O5_Full_null_est1",
+     "field": "text_quote"
+    },
+    {
+     "number": "4.5%",
+     "value": 4.5,
+     "from": "I36",
+     "found": "exact",
+     "in": "E_O6_Full_null_est1",
+     "field": "text_quote"
+    },
+    {
+     "number": "93.3%",
+     "value": 93.3,
+     "from": "I38",
+     "found": "exact",
+     "in": "E_O5_Nov_null_est1",
+     "field": "text_quote"
+    },
+    {
+     "number": "54.8%",
+     "value": 54.8,
+     "from": "I38",
+     "found": "exact",
+     "in": "E_O5_Exp_null_est1",
+     "field": "text_quote"
+    },
+    {
+     "number": "−0.971",
+     "value": 0.971,
+     "from": "I38",
+     "found": "exact",
+     "in": "E_O11_Nov_null_est1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "−0.392",
+     "value": 0.392,
+     "from": "I38",
+     "found": "exact",
+     "in": "E_O11_Exp_null_est1",
+     "field": "effect_reported"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "8/8",
+   "flag": "every stated number printed, but not called exact"
+  },
+  {
+   "id": "A6",
+   "page": 1,
+   "text": "We follow repositories developers create to test whether exploratory expansion compromises security.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A7",
+   "page": 1,
+   "text": "Using OpenSSF Scorecard measures, we separate securitypractice(construction-bundled setup including security policies or static analysis) from securitystate, a repository’s absence of known code and dependency vulnerabilities, which ongoing maintenance sustains.",
+   "kind": "method",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A8",
+   "page": 1,
+   "text": "Repositories show modest practice gains, similar across experience levels, but sizable state declines, steepest among novices.",
+   "kind": "result",
+   "numbers": [],
+   "has_number": false,
+   "intro": [
+    {
+     "id": "I37",
+     "page": 4,
+     "text": "Second, following the repositories these developers create reveals an asymmetric security pattern: repositories created after developers take up agentic coding score higher on construction-time security practice (security policy+0.042, static analysis+0.057) but lower on security state (the vulnerabilities check,−0.620)."
+    },
+    {
+     "id": "I38",
+     "page": 4,
+     "text": "Third, both patterns are steepest for the developers furthest from the traditional production threshold: novice developers increase original-repository pushes by 93.3%, against 54.8% for experienced developers, and the decline in security state is sharpest among novice developers (−0.971, against −0.392for experienced developers)—the same group that explored the most."
+    },
+    {
+     "id": "I58",
+     "page": 6,
+     "text": "Repositories created after developers begin using an AI coding agent score higher on construction-time practice but lower on the maintained state, i.e., more vulnerabilities."
+    },
+    {
+     "id": "I59",
+     "page": 6,
+     "text": "This differs from the rising complexity and maintenance burden prior work attributes to AI-written code in established and collaborative projects (He et al., 2026; Xu et al., 2026): it is a divergence between security practice and state of the newly created repositories, concentrated among novice developers who explored the most."
+    }
+   ],
+   "intro_has_number": true,
+   "note": null,
+   "estimate_ids": [
+    "E_O9_Full_null_est1",
+    "E_O10_Full_null_est1",
+    "E_O11_Full_null_est1",
+    "E_O9_NovExp_null_est1",
+    "E_O10_NovExp_null_est1",
+    "E_O11_Nov_null_est1",
+    "E_O11_Exp_null_est1"
+   ],
+   "coverage": "exact",
+   "why": "The stated numbers 0.042, 0.057, and -0.620 perfectly match the printed estimates for security policy, SAST check, and vulnerabilities check effects on the full sample, while -0.971 and -0.392 match the vulnerabilities check estimates for novices and experienced developers.",
+   "number_checks": [
+    {
+     "number": "0.042",
+     "value": 0.042,
+     "from": "I37",
+     "found": "exact",
+     "in": "E_O9_Full_null_est1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "0.057",
+     "value": 0.057,
+     "from": "I37",
+     "found": "exact",
+     "in": "E_O10_Full_null_est1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "−0.620",
+     "value": 0.62,
+     "from": "I37",
+     "found": "exact",
+     "in": "E_O11_Full_null_est1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "93.3%",
+     "value": 93.3,
+     "from": "I38",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "54.8%",
+     "value": 54.8,
+     "from": "I38",
+     "found": null,
+     "in": null,
+     "field": null
+    },
+    {
+     "number": "−0.971",
+     "value": 0.971,
+     "from": "I38",
+     "found": "exact",
+     "in": "E_O11_Nov_null_est1",
+     "field": "effect_reported"
+    },
+    {
+     "number": "−0.392",
+     "value": 0.392,
+     "from": "I38",
+     "found": "exact",
+     "in": "E_O11_Exp_null_est1",
+     "field": "effect_reported"
+    }
+   ],
+   "unknown_estimate_ids": [],
+   "from_estimands": [],
+   "numbers_found": "5/7",
+   "flag": null
+  },
+  {
+   "id": "A9",
+   "page": 1,
+   "text": "The findings shift evidence on AI coding from task-level productivity to the extensive margin of software production.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  },
+  {
+   "id": "A10",
+   "page": 1,
+   "text": "Agentic coding broadens exploration, especially among novices, while underproviding the sustained judgment needed to keep artifacts secure: the margin on which those developers are most exposed.",
+   "kind": "implication",
+   "numbers": [],
+   "has_number": false,
+   "intro": [],
+   "intro_has_number": false,
+   "note": null,
+   "estimate_ids": [],
+   "coverage": null,
+   "why": null,
+   "number_checks": []
+  }
+ ],
+ "intro_sentences": [
+  {
+   "id": "I1",
+   "page": 1,
+   "text": "Keywords:Agentic AI Coding; Open-Source Software; Exploration vs Exploitation; Independent Production; Developer Experience; Software Security"
+  },
+  {
+   "id": "I2",
+   "page": 2,
+   "text": "1 INTRODUCTION Agentic coding marks a shift in what developers delegate to machines."
+  },
+  {
+   "id": "I3",
+   "page": 2,
+   "text": "Where earlier AI coding tools augmented a developer’s own local changes—suggesting completions or answering questions inside a task the developer was already performing—an AI coding agent accepts a goal-level instruction and executes the task end to end: it inspects a repository, plans and writes changes across files, runs and debugs them, and iterates under human oversight (Johnston et al., 2026)."
+  },
+  {
+   "id": "I4",
+   "page": 2,
+   "text": "Industry reports and surveys point to the rapid uptake of AI coding agents: developers show growing use of AI and active experimentation with agents, and enterprises now treat coding as one of the largest categories of AI deployment (DeBellis et al., 2025; GitHub, 2025a; Singla et al., 2025)."
+  },
+  {
+   "id": "I5",
+   "page": 2,
+   "text": "Their success and popularity surface a key tension that the productivity framing does not capture: AI-generated code is accumulating faster than the governance, review, and maintenance mechanisms meant to keep it sound can absorb it (GitLab Inc., 2026)."
+  },
+  {
+   "id": "I6",
+   "page": 2,
+   "text": "As production begins to outrun the judgment that sustains it, how delegation on this scale changes who produces public software, what they build, and whether what they build endures remains poorly understood."
+  },
+  {
+   "id": "I7",
+   "page": 2,
+   "text": "Research on AI coding tools has, to date, largely studied assistance within a task the developer has already accepted: a developer receives an assignment, writes code, and uses AI to finish faster or accomplish more within a fixed period (Cui et al., 2025; Peng et al., 2023)."
+  },
+  {
+   "id": "I8",
+   "page": 2,
+   "text": "Valuable as it is, this work takes the set of producers and the set of projects as given and asks how much more gets done within them."
+  },
+  {
+   "id": "I9",
+   "page": 2,
+   "text": "Agentic coding changes the unit of delegation: rather than accelerating a coding action inside a specific and framed task, an AI coding agent can take ondelegated construction—turning a goal into an integrated, publishable artifact, while the developer specifies intent, evaluates the result, and decides whether to release it (Chen et al., 2025; Sarkar, 2026)."
+  },
+  {
+   "id": "I10",
+   "page": 2,
+   "text": "This shift raises a question the task-level literature is not positioned to answer: not whether active developers finish assigned work faster, but whether agentic coding changes what developers can independently produce and publish, the character of what they produce, and whether it endures."
+  },
+  {
+   "id": "I11",
+   "page": 2,
+   "text": "Producing public software requires more than writing an isolated fragment of code."
+  },
+  {
+   "id": "I12",
+   "page": 2,
+   "text": "A developer must turn an intention into files that work together, run the relevant tooling, and place the result in a repository that others can inspect—the coordinated, project-level work that real-world softwareengineering benchmarks capture when they evaluate models on resolving GitHub issues across files 1"
+  },
+  {
+   "id": "I13",
+   "page": 3,
+   "text": "in a project environment rather than on generating standalone snippets (Jimenez et al., 2024)."
+  },
+  {
+   "id": "I14",
+   "page": 3,
+   "text": "We argue that agentic coding lowers this construction barrier but does not supply the judgment that lies beyond construction: deciding what should be built, how components should fit together, which dependencies are appropriate, and whether the result remains sound after release."
+  },
+  {
+   "id": "I15",
+   "page": 3,
+   "text": "Agentic coding thus collapses the cost ofexploration(in our setting, the self-initiated construction of new software), but not the judgment and ongoing maintenance that sustain what exploration produces."
+  },
+  {
+   "id": "I16",
+   "page": 3,
+   "text": "This asymmetry yields two predictions."
+  },
+  {
+   "id": "I17",
+   "page": 3,
+   "text": "First, because construction was the constraint that bound self-initiated creation, agentic coding should expand exploration (work in original repositories a developer initiates) more thanexploitation(work that extends an existing upstream project through forks)."
+  },
+  {
+   "id": "I18",
+   "page": 3,
+   "text": "Second, because an artifact’s security splits into what construction can establish once and what only maintenance sustains, agentic coding should raisesecurity practice(construction-time setup such as publishing a security policy or configuring static analysis) while leaving untouched, or even erodingsecurity state(a repository’s freedom from known open vulnerabilities in its code and dependencies, which only ongoing maintenance sustains)."
+  },
+  {
+   "id": "I19",
+   "page": 3,
+   "text": "Bearing the above in mind, we propose three research questions."
+  },
+  {
+   "id": "I20",
+   "page": 3,
+   "text": "First, does agentic coding expand developer activity in public open-source software production, and is any expansion concentrated in exploration (original repositories developers initiate) or exploitation (forks of existing projects)?"
+  },
+  {
+   "id": "I21",
+   "page": 3,
+   "text": "Second, do the repositories these developers create after beginning to use an AI coding agent show stronger software security, measured in terms of both security practices and security state?"
+  },
+  {
+   "id": "I22",
+   "page": 3,
+   "text": "Third, how do the effects on exploration/exploitation and software security vary by developer experience?"
+  },
+  {
+   "id": "I23",
+   "page": 3,
+   "text": "Answering these questions shifts the study of generative AI in software development from the intensive margin, i.e., how quickly assigned tasks are completed, to the extensive margin: who produces software, whether they explore or exploit, and whether the resulting work persists securely over time."
+  },
+  {
+   "id": "I24",
+   "page": 3,
+   "text": "We study this question on GitHub, the leading platform for open-source software development, with more than 180 million developers and 630 million repositories as of 2025 (GitHub, 2025a)."
+  },
+  {
+   "id": "I25",
+   "page": 3,
+   "text": "Beyond its scale, GitHub is valuable because the conceptual distinctions central to our argument are inscribed in how public software development is organized and recorded."
+  },
+  {
+   "id": "I26",
+   "page": 3,
+   "text": "A developer can contribute to an existing project, fork it into a modifiable copy, or initiate an original repository, and each action leaves a timestamped public trace."
+  },
+  {
+   "id": "I27",
+   "page": 3,
+   "text": "This structure operationalizes the exploration-exploitation 2"
+  },
+  {
+   "id": "I28",
+   "page": 4,
+   "text": "distinction cleanly: an original repository is a self-defined project space, whereas a fork inherits an upstream codebase and purpose."
+  },
+  {
+   "id": "I29",
+   "page": 4,
+   "text": "The same public record renders the maintained quality of what developers build observable, through repository security measures that can be reliably recomputed well after a project is created."
+  },
+  {
+   "id": "I30",
+   "page": 4,
+   "text": "We identify agentic coding from the co-author trailer that Claude Code writes into the commit messages it generates—an observed marker of agent use rather than an inferred or self-reported one."
+  },
+  {
+   "id": "I31",
+   "page": 4,
+   "text": "Because developers who begin using AI coding agents may differ systematically from those who do not, we employ rolling-entry matching: each treated developer is paired, at the month before first observed use, with a control developer drawn from the same calendar period and matched on pre-treatment activity, yielding 61,056 treated and 61,056 control developers observed monthly from January 2025 through March 2026.1 For developer-level outcomes, we estimate the effects with a matrix-completion counterfactual estimator, well suited to sparse and heterogeneous activity panels."
+  },
+  {
+   "id": "I32",
+   "page": 4,
+   "text": "We then follow the repositories these developers create, estimating their security outcomes with the same matrix-completion estimator applied to a collapsed developer-month panel of OpenSSF Scorecard measures."
+  },
+  {
+   "id": "I33",
+   "page": 4,
+   "text": "We report three notable findings."
+  },
+  {
+   "id": "I34",
+   "page": 4,
+   "text": "First, agentic coding expands public GitHub activity: repository initiation rises by 7.4% and push activity by 93.1%."
+  },
+  {
+   "id": "I35",
+   "page": 4,
+   "text": "The more consequential pattern is compositional."
+  },
+  {
+   "id": "I36",
+   "page": 4,
+   "text": "The expansion concentrates in exploration: pushes to original repositories rise by 72.6%, against 4.5% for pushes to forks, so the added production appears in self-initiated projects rather than in extensions of inherited ones."
+  },
+  {
+   "id": "I37",
+   "page": 4,
+   "text": "Second, following the repositories these developers create reveals an asymmetric security pattern: repositories created after developers take up agentic coding score higher on construction-time security practice (security policy+0.042, static analysis+0.057) but lower on security state (the vulnerabilities check,−0.620)."
+  },
+  {
+   "id": "I38",
+   "page": 4,
+   "text": "Third, both patterns are steepest for the developers furthest from the traditional production threshold: novice developers increase original-repository pushes by 93.3%, against 54.8% for experienced developers, and the decline in security state is sharpest among novice developers (−0.971, against −0.392for experienced developers)—the same group that explored the most."
+  },
+  {
+   "id": "I39",
+   "page": 4,
+   "text": "Expanded exploration and a weaker security state are thus two sides of one asymmetry: agentic coding lowers the cost of construction and expands exploration, most for 1 We exclude from the control pool any developer with an observed trailer from another coding agent, so the comparison isolates Claude Code usage from contamination by other identified coding agents."
+  },
+  {
+   "id": "I40",
+   "page": 5,
+   "text": "novice developers, while underproviding the sustained judgment that keeps what they create secure."
+  },
+  {
+   "id": "I41",
+   "page": 5,
+   "text": "This paper makes three contributions on agentic coding and OSS development."
+  },
+  {
+   "id": "I42",
+   "page": 5,
+   "text": "First, we contribute to research on how generative AI shapes developer work."
+  },
+  {
+   "id": "I43",
+   "page": 5,
+   "text": "Extant studies take the set of producers and the set of projects as given, and focus on the AI’s effect on the intensive margin, e.g., faster completion of assigned tasks (Cui et al., 2025; Peng et al., 2023), or the composition of work among contributors who are already active (Hoffmann et al., 2025; Song et al., 2025; Yeverechyahu et al., 2025)."
+  },
+  {
+   "id": "I44",
+   "page": 5,
+   "text": "In contrast, we study the extensive margin: whether agentic coding changes who initiates independent projects and where production appears."
+  },
+  {
+   "id": "I45",
+   "page": 5,
+   "text": "Production shifts toward exploration (pushes to self-initiated original repositories) relative to exploitation (pushes to forks)."
+  },
+  {
+   "id": "I46",
+   "page": 5,
+   "text": "Two key results distinguish this paper from prior work."
+  },
+  {
+   "id": "I47",
+   "page": 5,
+   "text": "The shift operates through entry into independent project creation rather than reallocation within existing projects, and it is durable: whereas Li et al. (2026) find the increase in repository creation under AI assistance to be short-lived, the increase in original-repository push activity we document persists past the initial uptake spike."
+  },
+  {
+   "id": "I48",
+   "page": 5,
+   "text": "Because exploration is a recognized source of innovation, the search that yields new products and variety (Katila and Ahuja, 2002; McGrath, 2001) and stronger technological-innovation performance (He and Wong, 2004), and information technology serves as a means of widening the options available to explore (Sambamurthy et al., 2003), the consequential change is not that assigned work finishes faster but that the exploratory component of production expands."
+  },
+  {
+   "id": "I49",
+   "page": 5,
+   "text": "Second, we contribute to research on how developers acquire the capability to produce opensource software."
+  },
+  {
+   "id": "I50",
+   "page": 5,
+   "text": "This literature models the path to production as situated learning, in which the procedural knowledge to build a project is tacit and accumulated only by participating in existing communities, moving from peripheral roles toward the core (Fang and Neufeld, 2009; Lave and Wenger, 1991); capability is earned through participation (Christian and Vu, 2020; von Krogh et al., 2003)."
+  },
+  {
+   "id": "I51",
+   "page": 5,
+   "text": "We show that agentic coding supplies the procedural component of this capability directly, so a developer can build an original project without the participation history the trajectory required."
+  },
+  {
+   "id": "I52",
+   "page": 5,
+   "text": "Novice developers, for whom the trajectory was least complete, raise original-repository work the most."
+  },
+  {
+   "id": "I53",
+   "page": 5,
+   "text": "This suggests that the apprenticeship bundled separable elements, i.e., the construction capability that agents externalize and substitute for, and the judgment that participation also developed, which agents do not (Tsay et al., 2014)."
+  },
+  {
+   "id": "I54",
+   "page": 5,
+   "text": "Third, we contribute to research on the consequences of AI-assisted code for software quality by 4"
+  },
+  {
+   "id": "I55",
+   "page": 6,
+   "text": "showing where delegated construction outruns the judgment that sustains it."
+  },
+  {
+   "id": "I56",
+   "page": 6,
+   "text": "Repository security has two components that differ in temporal demand: security practice, such as a published security policy or static-analysis configuration, is established at construction; security state, a repository’s freedom from known open vulnerabilities in its code and dependencies, holds under ongoing maintenance (Kula et al., 2017; Tiwana and Safadi, 2024)."
+  },
+  {
+   "id": "I57",
+   "page": 6,
+   "text": "Delegation captures the first but does not extend to the second."
+  },
+  {
+   "id": "I58",
+   "page": 6,
+   "text": "Repositories created after developers begin using an AI coding agent score higher on construction-time practice but lower on the maintained state, i.e., more vulnerabilities."
+  },
+  {
+   "id": "I59",
+   "page": 6,
+   "text": "This differs from the rising complexity and maintenance burden prior work attributes to AI-written code in established and collaborative projects (He et al., 2026; Xu et al., 2026): it is a divergence between security practice and state of the newly created repositories, concentrated among novice developers who explored the most."
+  },
+  {
+   "id": "I60",
+   "page": 6,
+   "text": "Having reached exploratory production through agents rather than the apprenticeship, novice developers lack the maintenance judgment it instilled, and the security-state decline is steepest for them."
+  },
+  {
+   "id": "I61",
+   "page": 6,
+   "text": "Therefore, agentic coding expands the exploratory component of public software production while weakening the maintained quality of what is produced, most for the developers least equipped to sustain it."
+  }
+ ],
+ "estimates_claimed": {
+  "E_O1_Full_null_est1": [
+   "A4"
+  ],
+  "E_O2_Full_null_est1": [
+   "A4"
+  ],
+  "E_O5_Full_null_est1": [
+   "A5"
+  ],
+  "E_O6_Full_null_est1": [
+   "A5"
+  ],
+  "E_O5_Nov_null_est1": [
+   "A5"
+  ],
+  "E_O5_Exp_null_est1": [
+   "A5"
+  ],
+  "E_O11_Nov_null_est1": [
+   "A5",
+   "A8"
+  ],
+  "E_O11_Exp_null_est1": [
+   "A5",
+   "A8"
+  ],
+  "E_O9_Full_null_est1": [
+   "A8"
+  ],
+  "E_O10_Full_null_est1": [
+   "A8"
+  ],
+  "E_O11_Full_null_est1": [
+   "A8"
+  ],
+  "E_O9_NovExp_null_est1": [
+   "A8"
+  ],
+  "E_O10_NovExp_null_est1": [
+   "A8"
+  ]
+ },
+ "main_unclaimed": [
+  "E_O1_Nov_null_est1",
+  "E_O1_Exp_null_est1",
+  "E_O1_NovExp_null_est1",
+  "E_O2_Nov_null_est1",
+  "E_O2_Exp_null_est1",
+  "E_O2_NovExp_null_est1",
+  "E_O3_Full_null_est1",
+  "E_O3_Nov_null_est1",
+  "E_O3_Exp_null_est1",
+  "E_O3_NovExp_null_est1",
+  "E_O4_Full_null_est1",
+  "E_O4_Nov_null_est1",
+  "E_O4_Exp_null_est1",
+  "E_O4_NovExp_null_est1",
+  "E_O5_NovExp_null_est1",
+  "E_O6_Nov_null_est1",
+  "E_O6_Exp_null_est1",
+  "E_O6_NovExp_null_est1",
+  "E_O7_Full_null_est1",
+  "E_O8_Full_null_est1",
+  "E_O9_Nov_null_est1",
+  "E_O9_Exp_null_est1",
+  "E_O10_Nov_null_est1",
+  "E_O10_Exp_null_est1",
+  "E_O11_NovExp_null_est1"
+ ],
+ "counts": {
+  "sentences": 10,
+  "results": 3,
+  "with_number": 2,
+  "without_number": 1,
+  "intro_gives_number": 1,
+  "restated": 3,
+  "exact": 1,
+  "consistent": 0,
+  "partial": 2,
+  "none": 0,
+  "numbers_stated": 19,
+  "numbers_found": 17
+ }
+}

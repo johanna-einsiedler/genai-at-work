@@ -1,0 +1,363 @@
+{
+ "study": {
+  "scale": {
+   "value": "micro",
+   "quote": "How does the GAI shock reshape the practice strategies and signaling investments of OPP users?",
+   "page": 3,
+   "_check": "page"
+  },
+  "research_design": {
+   "value": "natural_experiment",
+   "quote": "we treat the public release of ChatGPT as an exogenous shock and leverage its initial geographic access restrictions to construct a quasi-natural experiment.",
+   "page": 3,
+   "proposed": null,
+   "_check": "page"
+  },
+  "identification_strategy": {
+   "value": "difference_in_differences",
+   "quote": "We employ SDID (Arkhangelsky et al., 2021) as our primary estimator.",
+   "page": 5,
+   "proposed": null,
+   "_check": "page"
+  },
+  "experimental_design": {
+   "value": "within_person",
+   "quote": "we retained all selected users across the entire 27-week window, applying zero-filling for weeks without successful activity.",
+   "page": 5,
+   "_check": "page"
+  },
+  "unit_of_analysis": {
+   "value": "individual",
+   "quote": "for user i in week t",
+   "page": 5,
+   "proposed": null,
+   "_check": "page"
+  },
+  "data_source": {
+   "value": [
+    "online_platform_data"
+   ],
+   "quote": "We obtained a comprehensive dataset of 806,109 users via web scraping from HackerRank.",
+   "page": 5,
+   "proposed": null,
+   "_check": "page"
+  },
+  "period_start_year": {
+   "value": 2022,
+   "quote": "spanning 27 weeks (August 29, 2022, to March 5, 2023)",
+   "page": 5,
+   "_check": "page"
+  },
+  "period_start_month": 8,
+  "period_end_year": {
+   "value": 2023,
+   "quote": "spanning 27 weeks (August 29, 2022, to March 5, 2023)",
+   "page": 5,
+   "_check": "page"
+  },
+  "period_end_month": 3,
+  "sample_size": {
+   "value": 32400,
+   "quote": "The final balanced panel contains 32,400 users and 874,800 observations (32,400 * 27).",
+   "page": 5,
+   "_check": "page"
+  },
+  "preregistered": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 5
+  },
+  "preregistration_id": {
+   "value": null,
+   "quote": "",
+   "page": 5
+  },
+  "also_reported_in": {
+   "value": null,
+   "quote": "",
+   "page": 5
+  },
+  "incentivized": {
+   "value": "not_stated",
+   "quote": "",
+   "page": 5
+  },
+  "focus_topic": {
+   "value": "other",
+   "quote": "How does the GAI shock reshape the practice strategies and signaling investments of OPP users?",
+   "page": 3,
+   "proposed": "signaling",
+   "_check": "page"
+  },
+  "focus_topic_secondary": {
+   "value": [],
+   "quote": "",
+   "page": 3,
+   "proposed": null
+  },
+  "focus_dimension": {
+   "value": [
+    "supply"
+   ],
+   "quote": "How does the GAI shock reshape the practice strategies and signaling investments of OPP users?",
+   "page": 3,
+   "_check": "page"
+  },
+  "study_notes": null,
+  "confidence": {
+   "design": {
+    "level": "high",
+    "notes": "Research design and identification strategy are explicitly stated as a quasi-natural experiment and SDID."
+   }
+  }
+ },
+ "tasks": [
+  {
+   "task_id": "T1",
+   "task_name": "HackerRank algorithm submissions",
+   "task_label": {
+    "value": "programming",
+    "quote": "allow developers to solve algorithmic challenges and build public portfolios that record granular behavioral traces, including submission counts, problem-solving success, and task difficulty.",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "soc_major_group": {
+    "value": "15",
+    "quote": "The recruitment of software engineering talent",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_structure": {
+    "value": "closed",
+    "quote": "We exclusively measured \"accepted submissions,\" as only successful solutions become public reputation signals",
+    "page": 5,
+    "_check": "page"
+   },
+   "task_embodiment": {
+    "value": "remote",
+    "quote": "Online Programming Platforms (OPPs)—such as HackerRank and LeetCode",
+    "page": 2,
+    "_check": "page"
+   },
+   "knowledge_education": {
+    "value": "Requires independent programming and algorithmic knowledge.",
+    "quote": "high cognitive cost and significant time investment required to independently write and debug code",
+    "page": 3,
+    "_check": "page"
+   },
+   "goal_path_specification": {
+    "value": "Solve algorithms successfully to get accepted submissions.",
+    "quote": "solve algorithmic challenges",
+    "page": 2,
+    "_check": "page"
+   },
+   "interdependence": {
+    "value": "Users solve independent algorithmic challenges.",
+    "quote": "submission counts, problem-solving success, and task difficulty",
+    "page": 2,
+    "_check": "page"
+   },
+   "resources_context": {
+    "value": "Requires the HackerRank platform.",
+    "quote": "build public portfolios that record granular behavioral traces",
+    "page": 2,
+    "_check": "page"
+   },
+   "task_notes": "Users solving algorithm challenges on HackerRank.",
+   "arms": [
+    {
+     "arm_id": "C",
+     "arm_label": "users from geo-blocked regions",
+     "is_baseline": true,
+     "control_type": {
+      "value": "no_ai_concurrent",
+      "quote": "The control group comprises users from geo-blocked regions (e.g., China and Russia) based on OpenAI's access list",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "users from geo-blocked regions (e.g., China and Russia)",
+      "quote": "The control group comprises users from geo-blocked regions (e.g., China and Russia) based on OpenAI's access list",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "The recruitment of software engineering talent is characterized by significant information asymmetry",
+      "page": 2,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "mixed",
+      "quote": "Skill Tier as a dummy for the top 25% of users based on pre-shock cumulative difficulty",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we employed stratified random sampling—ensuring baseline skill and geographical representativeness—to select 20,000 treated users to match with all 12,400 control users.",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "China",
+       "Russia"
+      ],
+      "quote": "users from geo-blocked regions (e.g., China and Russia)",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 12400,
+      "quote": "all 12,400 control users",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "The control group comprises users from geo-blocked regions (e.g., China and Russia) based on OpenAI's access list",
+      "quote": "The control group comprises users from geo-blocked regions (e.g., China and Russia) based on OpenAI's access list",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": null,
+      "quote": "",
+      "page": 5
+     },
+     "ai_role": {
+      "value": "none",
+      "quote": "The control group comprises users from geo-blocked regions (e.g., China and Russia) based on OpenAI's access list",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": null,
+      "quote": "",
+      "page": 5
+     },
+     "is_agentic": {
+      "value": null,
+      "quote": "",
+      "page": 5
+     },
+     "ai_measure": {
+      "value": null,
+      "quote": "",
+      "page": 5
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Clearly described as geo-blocked concurrent control."
+      }
+     }
+    },
+    {
+     "arm_id": "T1",
+     "arm_label": "treated group",
+     "is_baseline": false,
+     "control_type": {
+      "value": null,
+      "quote": "",
+      "page": 5,
+      "proposed": null
+     },
+     "sample_population": {
+      "value": "users from GAI-accessible regions",
+      "quote": "the treated group consists of users from GAI-accessible regions.",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_population_type": {
+      "value": "general_population",
+      "quote": "the treated group consists of users from GAI-accessible regions.",
+      "page": 5,
+      "proposed": null,
+      "_check": "page"
+     },
+     "sample_expertise": {
+      "value": "mixed",
+      "quote": "Skill Tier as a dummy for the top 25% of users based on pre-shock cumulative difficulty",
+      "page": 5,
+      "_check": "page"
+     },
+     "sample_representativeness": {
+      "value": "non_representative_sample",
+      "quote": "we employed stratified random sampling—ensuring baseline skill and geographical representativeness—to select 20,000 treated users to match with all 12,400 control users.",
+      "page": 5,
+      "_check": "page"
+     },
+     "countries": {
+      "value": [
+       "online, unspecified"
+      ],
+      "quote": "users from GAI-accessible regions",
+      "page": 5,
+      "_check": "page"
+     },
+     "n_arm": {
+      "value": 20000,
+      "quote": "select 20,000 treated users",
+      "page": 5
+     },
+     "arm_description": {
+      "value": "the treated group consists of users from GAI-accessible regions.",
+      "quote": "the treated group consists of users from GAI-accessible regions.",
+      "page": 5
+     },
+     "arm_notes": null,
+     "ai_model": {
+      "value": "ChatGPT",
+      "quote": "centered around ChatGPT's public release",
+      "page": 5,
+      "_check": "page"
+     },
+     "ai_role": {
+      "value": "open_ended_assistance",
+      "quote": "Tools like ChatGPT have drastically reduced the marginal cost of code generation and debugging",
+      "page": 3,
+      "proposed": null,
+      "_check": "page"
+     },
+     "ai_use_required": {
+      "value": "optional",
+      "quote": "Tools like ChatGPT have drastically reduced the marginal cost of code generation and debugging",
+      "page": 3,
+      "_check": "page"
+     },
+     "is_agentic": {
+      "value": false,
+      "quote": "Tools like ChatGPT have drastically reduced the marginal cost of code generation and debugging",
+      "page": 3,
+      "_check": "page"
+     },
+     "ai_measure": {
+      "value": "adoption",
+      "quote": "we treat the public release of ChatGPT as an exogenous shock and leverage its initial geographic access restrictions to construct a quasi-natural experiment.",
+      "page": 3,
+      "_check": "page"
+     },
+     "confidence": {
+      "arm": {
+       "level": "high",
+       "notes": "Treatment arm defined by natural geographic rollout."
+      }
+     }
+    }
+   ],
+   "confidence": {
+    "task": {
+     "level": "high",
+     "notes": "Tasks are algorithmic challenge submissions, clearly described."
+    },
+    "complexity": {
+     "level": "high",
+     "notes": "Standard online programming platform challenges."
+    }
+   }
+  }
+ ]
+}

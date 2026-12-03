@@ -1,0 +1,2798 @@
+{
+ "record_id": "nd8e387dd432",
+ "title": "Generative AI for User Story Writing and Refinement in Software Engineering Courses",
+ "status": "done",
+ "mode": "split",
+ "model": "gemini-3.1-pro-preview",
+ "prompt_hash": "db533ee319",
+ "run": "r3",
+ "schema_hash": "2a02427da9",
+ "extracted_at": "2026-12-03 05:51",
+ "rescored": false,
+ "abstract_withheld": true,
+ "n_tasks": 2,
+ "n_arms": 6,
+ "n_results": 14,
+ "quotes_total": 117,
+ "quotes_failed": 0,
+ "issues_fail": 1,
+ "issues_warn": 10,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 11,
+  "referenced": 7,
+  "ratio": 0.6363636363636364
+ },
+ "unmatched_reasons": {
+  "text_without_number": 1
+ },
+ "usage": {
+  "input_tokens": 30689,
+  "output_tokens": 6685,
+  "thinking_tokens": 5765
+ },
+ "record": {
+  "study": {
+   "scale": {
+    "value": "micro",
+    "quote": "The participants in this study are mostly sixth-semester Computer Science and Engineering and Business Informatics students",
+    "page": 4,
+    "_check": "page"
+   },
+   "research_design": {
+    "value": "quasi_experiment",
+    "quote": "The milestone the students had to submit is divided into 4 parts.",
+    "page": 4,
+    "proposed": null,
+    "_check": "page"
+   },
+   "identification_strategy": {
+    "value": "pre_post",
+    "quote": "students are tasked to enhance the same set of 50 requirements using an AI agent",
+    "page": 4,
+    "proposed": null,
+    "_check": "page"
+   },
+   "experimental_design": {
+    "value": "within_person",
+    "quote": "enhance the same set of 50 requirements using an AI agent",
+    "page": 4,
+    "_check": "page"
+   },
+   "unit_of_analysis": {
+    "value": "team",
+    "quote": "A total of 120 teams are formed, each consisting of five students.",
+    "page": 4,
+    "proposed": null,
+    "_check": "page"
+   },
+   "data_source": {
+    "value": [
+     "experimental_data"
+    ],
+    "quote": "Before beginning the experiment, participants are given a pre-survey designed to assess their background",
+    "page": 4,
+    "proposed": null,
+    "_check": "page"
+   },
+   "period_start_year": {
+    "value": null,
+    "quote": "",
+    "page": 4
+   },
+   "period_start_month": null,
+   "period_end_year": {
+    "value": null,
+    "quote": "",
+    "page": 4
+   },
+   "period_end_month": null,
+   "sample_size": {
+    "value": 600,
+    "quote": "A total of 120 teams are formed, each consisting of five students.",
+    "page": 4,
+    "_check": "page"
+   },
+   "preregistered": {
+    "value": "not_stated",
+    "quote": "",
+    "page": 4
+   },
+   "preregistration_id": {
+    "value": null,
+    "quote": "",
+    "page": 4
+   },
+   "also_reported_in": {
+    "value": "[19] Retracted for blind review. \"WIP: Augmenting User Stories Writing with GenAI in Students’ Software Engineering\", FIE 2025, 2025",
+    "quote": "This research, which is a continuation of an earlier study [19]",
+    "page": 4,
+    "_check": "page"
+   },
+   "incentivized": {
+    "value": "yes",
+    "quote": "Students are informed that milestone scores are not final... if GenAI tools use is detected in the first round... the milestone score is an automatic zero.",
+    "page": 4,
+    "_check": "fragments"
+   },
+   "focus_topic": {
+    "value": "productivity",
+    "quote": "To investigate how AI-driven tools affect the accuracy, efficiency, and quality of requirements elicitation, specification, analysis, and validation.",
+    "page": 2,
+    "proposed": null,
+    "_check": "page"
+   },
+   "focus_topic_secondary": {
+    "value": [],
+    "quote": "",
+    "page": 2,
+    "proposed": null
+   },
+   "focus_dimension": {
+    "value": [
+     "supply"
+    ],
+    "quote": "To examine how novice engineers can be supported in formulating effective AI prompts",
+    "page": 2,
+    "_check": "page"
+   },
+   "study_notes": "Study involves student teams submitting user stories in 4 phases (submissions), with outcomes evaluated by instructors based on a rubric.",
+   "confidence": {
+    "design": {
+     "level": "high",
+     "notes": "Clear descriptions of the quasi-experimental fixed-order design and team unit."
+    }
+   }
+  },
+  "tasks": [
+   {
+    "task_id": "T1",
+    "task_name": "writing and refining 50 functional requirements in user story format",
+    "task_label": {
+     "value": "analytical_problem_solving",
+     "quote": "translating the imprecise and incomplete needs of potential users into complete, precise, and formal specifications.",
+     "page": 1,
+     "proposed": null,
+     "_check": "page"
+    },
+    "soc_major_group": {
+     "value": "15",
+     "quote": "sixth-semester Computer Science and Engineering and Business Informatics students",
+     "page": 4,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "open_ended",
+     "quote": "The strict binary scoring approach (all ten criteria met = 1 point, any criterion not met = 0 points) was chosen to reflect the reality that requirements engineering demands high-quality specifications",
+     "page": 5,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "written collaboratively through brainstorming, research, and consultation",
+     "page": 4,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "sixth-semester Computer Science and Engineering and Business Informatics students enrolled in a Software Engineering course",
+     "quote": "The participants in this study are mostly sixth-semester Computer Science and Engineering and Business Informatics students enrolled in a Software Engineering course.",
+     "page": 4,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "Writing down 50 functional requirements that meet 10 rigorous quality attributes including being clear, testable, complete and consistent.",
+     "quote": "50 functional requirements in user story format had to be written down. The user stories had to be clear, testable, consistent",
+     "page": 4,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "Identifying duplicates, improving clarity, and correctly mapping dependencies among user stories.",
+     "quote": "identifying duplicates, and improving clarity... adding incorrect dependencies between user stories.",
+     "page": 6,
+     "_check": "fragments"
+    },
+    "resources_context": {
+     "value": "Participants needed to conduct brainstorming, research, and consult with instructors and teaching assistants.",
+     "quote": "written collaboratively through brainstorming, research, and consultation with instructors and TAs.",
+     "page": 4,
+     "_check": "page"
+    },
+    "task_notes": "Participants completed 4 submissions over time for the same milestone: manual draft, AI-refined draft, AI-generated stories, and manually refined AI stories.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "The primary user story authoring and refinement milestone."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Well detailed in the text."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "score",
+      "outcome_name": "Score",
+      "how_measured": "strict binary scoring approach (all ten criteria met = 1 point, any criterion not met = 0 points) ... total scores are summed across user stories",
+      "outcome_unit": "marks",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "rating",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "prompts_per_conv",
+      "outcome_name": "Average prompts per conversation",
+      "how_measured": "total number of conversations, and the script then derives the average number of prompts per conversation",
+      "outcome_unit": "count",
+      "outcome_direction": "neutral",
+      "outcome_type": "behaviour",
+      "outcome_finding": "adoption_usage",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "total_turns",
+      "outcome_name": "Average total turns",
+      "how_measured": "total turns per team",
+      "outcome_unit": "count",
+      "outcome_direction": "neutral",
+      "outcome_type": "behaviour",
+      "outcome_finding": "adoption_usage",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "min_words_prompt",
+      "outcome_name": "Average minimum words per prompt",
+      "how_measured": "minimum number of words per prompt",
+      "outcome_unit": "words",
+      "outcome_direction": "neutral",
+      "outcome_type": "behaviour",
+      "outcome_finding": "adoption_usage",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "max_words_prompt",
+      "outcome_name": "Average maximum words per prompt",
+      "how_measured": "maximum number of words per prompt",
+      "outcome_unit": "words",
+      "outcome_direction": "neutral",
+      "outcome_type": "behaviour",
+      "outcome_finding": "adoption_usage",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "avg_words_prompt",
+      "outcome_name": "Average words per prompt",
+      "how_measured": "average number of words per prompt",
+      "outcome_unit": "words",
+      "outcome_direction": "neutral",
+      "outcome_type": "behaviour",
+      "outcome_finding": "adoption_usage",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "arm_label": "Submission 1 (Manual)",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_prior",
+       "quote": "Milestone Submission 1: Student user stories without GenAI use: Students are informed that milestone scores are not final, and they have the possibility to improve their milestone scores",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "sixth-semester Computer Science and Engineering and Business Informatics students",
+       "quote": "mostly sixth-semester Computer Science and Engineering and Business Informatics students enrolled in a Software Engineering course",
+       "page": 4,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "students",
+       "quote": "students enrolled in a Software Engineering course",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "intermediate",
+       "quote": "mostly sixth-semester Computer Science and Engineering and Business Informatics students",
+       "page": 4,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "120 teams are formed, each consisting of five students",
+       "page": 4,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "students enrolled in a Software Engineering course",
+       "page": 4,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 120,
+       "quote": "A total of 120 teams are formed, each consisting of five students.",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "50 functional requirements in user story format had to be written down... collaboratively through brainstorming, research, and consultation",
+       "quote": "Milestone Submission 1: Student user stories without GenAI use: Students are informed that milestone scores are not final, and they have the possibility to improve their milestone scores",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 4
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "Student user stories without GenAI use",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 4
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 4
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 4
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Clear description of the manual baseline round."
+       }
+      }
+     },
+     {
+      "arm_id": "T1",
+      "arm_label": "Submission 2 (AI-Improved)",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "Milestone Submission 2: Student user stories after GenAI refinement: Here students are tasked to enhance the same set of 50 requirements using an AI agent",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "sixth-semester Computer Science and Engineering and Business Informatics students",
+       "quote": "mostly sixth-semester Computer Science and Engineering and Business Informatics students enrolled in a Software Engineering course",
+       "page": 4,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "students",
+       "quote": "students enrolled in a Software Engineering course",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "intermediate",
+       "quote": "mostly sixth-semester Computer Science and Engineering and Business Informatics students",
+       "page": 4,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "120 teams are formed, each consisting of five students",
+       "page": 4,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "students enrolled in a Software Engineering course",
+       "page": 4,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 120,
+       "quote": "The results showed that 59/120 = 49.17% teams improved their score after using AI",
+       "page": 6,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "enhance the same set of 50 requirements using an AI agent, prompting the AI to improve the clarity, structure, and completeness",
+       "quote": "Milestone Submission 2: Student user stories after GenAI refinement: Here students are tasked to enhance the same set of 50 requirements using an AI agent",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "diverse AI tools such as ChatGPT, DeepSeek, Gemini, and Perplexity",
+       "quote": "Participants used diverse AI tools such as ChatGPT, DeepSeek, Gemini, and Perplexity",
+       "page": 9,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_review",
+       "quote": "enhance the same set of 50 requirements using an AI agent, prompting the AI to improve the clarity, structure, and completeness of each user story.",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "required",
+       "quote": "students are tasked to enhance the same set of 50 requirements using an AI agent",
+       "page": 4,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "prompting the AI to improve the clarity, structure, and completeness",
+       "page": 4,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "students are tasked to enhance the same set of 50 requirements using an AI agent",
+       "page": 4,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Clear setup of the AI refinement condition."
+       }
+      }
+     },
+     {
+      "arm_id": "C2",
+      "arm_label": "Submission 3 (AI-Generated)",
+      "is_baseline": true,
+      "control_type": {
+       "value": "ai_alone",
+       "quote": "Milestone Submission 3: GenAI user stories without human involvement: Students are instructed to follow the provided prompting guidelines to generate a new set of 50 complete and consistent functional requirements",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "AI agents",
+       "quote": "generate a new set of 50 complete and consistent functional requirements for a web application... using only AI agents.",
+       "page": 4,
+       "_check": "fragments"
+      },
+      "sample_population_type": {
+       "value": "ai_alone",
+       "quote": "using only AI agents.",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "not_applicable",
+       "quote": "using only AI agents.",
+       "page": 4,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "using only AI agents.",
+       "page": 4,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "using only AI agents.",
+       "page": 4,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 120,
+       "quote": "A total of 120 teams are formed, each consisting of five students.",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "generate a new set of 50 complete and consistent functional requirements for a web application... using only AI agents.",
+       "quote": "Milestone Submission 3: GenAI user stories without human involvement: Students are instructed to follow the provided prompting guidelines to generate a new set of 50 complete and consistent functional requirements",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "diverse AI tools such as ChatGPT, DeepSeek, Gemini, and Perplexity",
+       "quote": "Participants used diverse AI tools such as ChatGPT, DeepSeek, Gemini, and Perplexity",
+       "page": 9,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_only",
+       "quote": "generate a new set of 50 complete and consistent functional requirements for a web application... using only AI agents.",
+       "page": 4,
+       "proposed": null,
+       "_check": "fragments"
+      },
+      "ai_use_required": {
+       "value": "required",
+       "quote": "using only AI agents",
+       "page": 4,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "using only AI agents.",
+       "page": 4,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "using only AI agents.",
+       "page": 4,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Clear AI-only baseline (generated by students but representing unedited AI output)."
+       }
+      }
+     },
+     {
+      "arm_id": "T2",
+      "arm_label": "Submission 4 (Manually Improved)",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "Milestone Submission 4: GenAI user stories after student refinement: Here, the students review manually to refine the requirements generated by the AI in the previous step.",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "sixth-semester Computer Science and Engineering and Business Informatics students",
+       "quote": "mostly sixth-semester Computer Science and Engineering and Business Informatics students enrolled in a Software Engineering course",
+       "page": 4,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "students",
+       "quote": "students enrolled in a Software Engineering course",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "intermediate",
+       "quote": "mostly sixth-semester Computer Science and Engineering and Business Informatics students",
+       "page": 4,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "120 teams are formed, each consisting of five students",
+       "page": 4,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "students enrolled in a Software Engineering course",
+       "page": 4,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "Milestone Submission 4: GenAI user stories after student refinement: Here, the students review manually to refine the requirements generated by the AI in the previous step.",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "review manually to refine the requirements generated by the AI in the previous step.",
+       "quote": "Milestone Submission 4: GenAI user stories after student refinement: Here, the students review manually to refine the requirements generated by the AI in the previous step.",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "diverse AI tools such as ChatGPT, DeepSeek, Gemini, and Perplexity",
+       "quote": "Participants used diverse AI tools such as ChatGPT, DeepSeek, Gemini, and Perplexity",
+       "page": 9,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "human_review",
+       "quote": "review manually to refine the requirements generated by the AI in the previous step.",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": "required",
+       "quote": "review manually to refine the requirements generated by the AI in the previous step.",
+       "page": 4,
+       "_check": "page"
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "review manually to refine the requirements generated by the AI in the previous step.",
+       "page": 4,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "review manually to refine the requirements generated by the AI in the previous step.",
+       "page": 4,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Clear description of students manually editing AI-drafted outputs."
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Score",
+      "measure_unit": "marks",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col Change, row Average Score",
+      "outcome": "score",
+      "estimate": "est_score_s2_vs_s1",
+      "estimand_id": "estimand_score_s2_vs_s1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 26.56,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Average Score | 26.56/50 | 28.49/50 | +1.93 marks | As shown in Table II, the minimum score without AI was 4/50, excluding teams with no submission, the maximum was 48/50, with an average of 26.56/50. After using AI to improve the same requirements, scores ranged from 6/50, excluding teams with no submission, to 50/50, with an increased average of 28.49/50.",
+      "stats_page": 7,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_score_s2_vs_s1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Average Score | 26.56/50 | 28.49/50 | +1.93 marks",
+        7
+       ],
+       [
+        "As shown in Table II, the minimum score without AI was 4/50, excluding teams with no submission, the maximum was 48/50, with an average of 26.56/50. After using AI to improve the same requirements, scores ranged from 6/50, excluding teams with no submission, to 50/50, with an increased average of 28.49/50.",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Score",
+      "measure_unit": "marks",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col Change, row Average Score",
+      "outcome": "score",
+      "estimate": "est_score_s2_vs_s1",
+      "estimand_id": "estimand_score_s2_vs_s1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "pre_vs_post",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 28.49,
+      "sd": null,
+      "effect_reported": "+1.93 marks",
+      "effect_value": 1.93,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "marks",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "+1.93 marks",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference in average scores — Main table comparing the scores of the manual and AI-improved submissions.",
+      "stats_quote": "Average Score | 26.56/50 | 28.49/50 | +1.93 marks | As shown in Table II, the minimum score without AI was 4/50, excluding teams with no submission, the maximum was 48/50, with an average of 26.56/50. After using AI to improve the same requirements, scores ranged from 6/50, excluding teams with no submission, to 50/50, with an increased average of 28.49/50.",
+      "stats_page": 7,
+      "effect_quote": "Average Score | 26.56/50 | 28.49/50 | +1.93 marks | As shown in Table II, the minimum score without AI was 4/50, excluding teams with no submission, the maximum was 48/50, with an average of 26.56/50. After using AI to improve the same requirements, scores ranged from 6/50, excluding teams with no submission, to 50/50, with an increased average of 28.49/50.",
+      "effect_page": 7,
+      "estimate_id": "est_score_s2_vs_s1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Average Score | 26.56/50 | 28.49/50 | +1.93 marks",
+        7
+       ],
+       [
+        "As shown in Table II, the minimum score without AI was 4/50, excluding teams with no submission, the maximum was 48/50, with an average of 26.56/50. After using AI to improve the same requirements, scores ranged from 6/50, excluding teams with no submission, to 50/50, with an increased average of 28.49/50.",
+        6
+       ]
+      ]
+     },
+     {
+      "measure": "Score",
+      "measure_unit": "marks",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE III, col Change, row Average Score",
+      "outcome": "score",
+      "estimate": "est_score_s4_vs_s3",
+      "estimand_id": "estimand_score_s4_vs_s3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE III"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 25.77,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Average Score | 25.77/50 | 28.73/50 | +2.96 marks | The minimum score in the AI-generated submission was 0/50, the maximum score was 48/50, and the average of 25.77/50, as shown in Table III. After manual improvement, the minimum was 0/50, the maximum was 49/50, and the average was 28.73/50.",
+      "stats_page": 8,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_score_s4_vs_s3",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Average Score | 25.77/50 | 28.73/50 | +2.96 marks",
+        8
+       ],
+       [
+        "The minimum score in the AI-generated submission was 0/50, the maximum score was 48/50, and the average of 25.77/50, as shown in Table III. After manual improvement, the minimum was 0/50, the maximum was 49/50, and the average was 28.73/50.",
+        8
+       ]
+      ]
+     },
+     {
+      "measure": "Score",
+      "measure_unit": "marks",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "rating",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE III, col Change, row Average Score",
+      "outcome": "score",
+      "estimate": "est_score_s4_vs_s3",
+      "estimand_id": "estimand_score_s4_vs_s3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE III"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "human_ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 28.73,
+      "sd": null,
+      "effect_reported": "+2.96 marks",
+      "effect_value": 2.96,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "marks",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "+2.96 marks",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Difference in average scores — Main table comparing the scores of the AI-generated and manually improved submissions.",
+      "stats_quote": "Average Score | 25.77/50 | 28.73/50 | +2.96 marks | The minimum score in the AI-generated submission was 0/50, the maximum score was 48/50, and the average of 25.77/50, as shown in Table III. After manual improvement, the minimum was 0/50, the maximum was 49/50, and the average was 28.73/50.",
+      "stats_page": 8,
+      "effect_quote": "Average Score | 25.77/50 | 28.73/50 | +2.96 marks | The minimum score in the AI-generated submission was 0/50, the maximum score was 48/50, and the average of 25.77/50, as shown in Table III. After manual improvement, the minimum was 0/50, the maximum was 49/50, and the average was 28.73/50.",
+      "effect_page": 8,
+      "estimate_id": "est_score_s4_vs_s3",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Average Score | 25.77/50 | 28.73/50 | +2.96 marks",
+        8
+       ],
+       [
+        "The minimum score in the AI-generated submission was 0/50, the maximum score was 48/50, and the average of 25.77/50, as shown in Table III. After manual improvement, the minimum was 0/50, the maximum was 49/50, and the average was 28.73/50.",
+        8
+       ]
+      ]
+     },
+     {
+      "measure": "Average prompts per conversation",
+      "measure_unit": "count",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE IV, row Average prompts/conversation",
+      "outcome": "prompts_per_conv",
+      "estimate": "est_prompts_s2_vs_s3",
+      "estimand_id": "estimand_prompts_s2_vs_s3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE IV"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 9.46,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Average prompts/conversation | 9.7 | 9.46 | As shown in Table IV, the result of the chat analysis for submission 2 (Student user stories after GenAI refinement) in comparison to submission 3 (GenAI user stories without human involvement) showcased similar average number of prompts and turns, suggesting comparable engagement levels across both approaches.",
+      "stats_page": 9,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_prompts_s2_vs_s3",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Average prompts/conversation | 9.7 | 9.46",
+        9
+       ],
+       [
+        "As shown in Table IV, the result of the chat analysis for submission 2 (Student user stories after GenAI refinement) in comparison to submission 3 (GenAI user stories without human involvement) showcased similar average number of prompts and turns, suggesting comparable engagement levels across both approaches.",
+        9
+       ]
+      ]
+     },
+     {
+      "measure": "Average prompts per conversation",
+      "measure_unit": "count",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE IV, row Average prompts/conversation",
+      "outcome": "prompts_per_conv",
+      "estimate": "est_prompts_s2_vs_s3",
+      "estimand_id": "estimand_prompts_s2_vs_s3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE IV"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "human_ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 9.7,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Descriptive comparison of average prompts — Main table comparing chat analysis metrics between submissions 2 and 3.",
+      "stats_quote": "Average prompts/conversation | 9.7 | 9.46 | As shown in Table IV, the result of the chat analysis for submission 2 (Student user stories after GenAI refinement) in comparison to submission 3 (GenAI user stories without human involvement) showcased similar average number of prompts and turns, suggesting comparable engagement levels across both approaches.",
+      "stats_page": 9,
+      "effect_quote": "Average prompts/conversation | 9.7 | 9.46 | As shown in Table IV, the result of the chat analysis for submission 2 (Student user stories after GenAI refinement) in comparison to submission 3 (GenAI user stories without human involvement) showcased similar average number of prompts and turns, suggesting comparable engagement levels across both approaches.",
+      "effect_page": 9,
+      "estimate_id": "est_prompts_s2_vs_s3",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Average prompts/conversation | 9.7 | 9.46",
+        9
+       ],
+       [
+        "As shown in Table IV, the result of the chat analysis for submission 2 (Student user stories after GenAI refinement) in comparison to submission 3 (GenAI user stories without human involvement) showcased similar average number of prompts and turns, suggesting comparable engagement levels across both approaches.",
+        9
+       ]
+      ]
+     },
+     {
+      "measure": "Average total turns",
+      "measure_unit": "count",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE IV, row Average total turns",
+      "outcome": "total_turns",
+      "estimate": "est_turns_s2_vs_s3",
+      "estimand_id": "estimand_turns_s2_vs_s3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE IV"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 19.5,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Average total turns | 18.71 | 19.5 | As shown in Table IV, the result of the chat analysis for submission 2 (Student user stories after GenAI refinement) in comparison to submission 3 (GenAI user stories without human involvement) showcased similar average number of prompts and turns, suggesting comparable engagement levels across both approaches.",
+      "stats_page": 9,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_turns_s2_vs_s3",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Average total turns | 18.71 | 19.5",
+        9
+       ],
+       [
+        "As shown in Table IV, the result of the chat analysis for submission 2 (Student user stories after GenAI refinement) in comparison to submission 3 (GenAI user stories without human involvement) showcased similar average number of prompts and turns, suggesting comparable engagement levels across both approaches.",
+        9
+       ]
+      ]
+     },
+     {
+      "measure": "Average total turns",
+      "measure_unit": "count",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE IV, row Average total turns",
+      "outcome": "total_turns",
+      "estimate": "est_turns_s2_vs_s3",
+      "estimand_id": "estimand_turns_s2_vs_s3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE IV"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "human_ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 18.71,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Descriptive comparison of total turns — Main table comparing chat analysis metrics between submissions 2 and 3.",
+      "stats_quote": "Average total turns | 18.71 | 19.5 | As shown in Table IV, the result of the chat analysis for submission 2 (Student user stories after GenAI refinement) in comparison to submission 3 (GenAI user stories without human involvement) showcased similar average number of prompts and turns, suggesting comparable engagement levels across both approaches.",
+      "stats_page": 9,
+      "effect_quote": "Average total turns | 18.71 | 19.5 | As shown in Table IV, the result of the chat analysis for submission 2 (Student user stories after GenAI refinement) in comparison to submission 3 (GenAI user stories without human involvement) showcased similar average number of prompts and turns, suggesting comparable engagement levels across both approaches.",
+      "effect_page": 9,
+      "estimate_id": "est_turns_s2_vs_s3",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Average total turns | 18.71 | 19.5",
+        9
+       ],
+       [
+        "As shown in Table IV, the result of the chat analysis for submission 2 (Student user stories after GenAI refinement) in comparison to submission 3 (GenAI user stories without human involvement) showcased similar average number of prompts and turns, suggesting comparable engagement levels across both approaches.",
+        9
+       ]
+      ]
+     },
+     {
+      "measure": "Average minimum words per prompt",
+      "measure_unit": "words",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE IV, row Average min words/prompt",
+      "outcome": "min_words_prompt",
+      "estimate": "est_minwords_s2_vs_s3",
+      "estimand_id": "estimand_minwords_s2_vs_s3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE IV"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 4.73,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Average min words/prompt | 15.10 | 4.73",
+      "stats_page": 9,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_minwords_s2_vs_s3",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Average min words/prompt | 15.10 | 4.73",
+        9
+       ]
+      ]
+     },
+     {
+      "measure": "Average minimum words per prompt",
+      "measure_unit": "words",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE IV, row Average min words/prompt",
+      "outcome": "min_words_prompt",
+      "estimate": "est_minwords_s2_vs_s3",
+      "estimand_id": "estimand_minwords_s2_vs_s3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE IV"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "human_ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 15.1,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Descriptive comparison of average minimum words per prompt — Main table comparing chat analysis metrics between submissions 2 and 3.",
+      "stats_quote": "Average min words/prompt | 15.10 | 4.73",
+      "stats_page": 9,
+      "effect_quote": "Average min words/prompt | 15.10 | 4.73",
+      "effect_page": 9,
+      "estimate_id": "est_minwords_s2_vs_s3",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Average min words/prompt | 15.10 | 4.73",
+        9
+       ]
+      ]
+     },
+     {
+      "measure": "Average maximum words per prompt",
+      "measure_unit": "words",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE IV, row Average max words/prompt",
+      "outcome": "max_words_prompt",
+      "estimate": "est_maxwords_s2_vs_s3",
+      "estimand_id": "estimand_maxwords_s2_vs_s3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE IV"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 1021.19,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Average max words/prompt | 737.16 | 1021.19",
+      "stats_page": 9,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_maxwords_s2_vs_s3",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Average max words/prompt | 737.16 | 1021.19",
+        9
+       ]
+      ]
+     },
+     {
+      "measure": "Average maximum words per prompt",
+      "measure_unit": "words",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE IV, row Average max words/prompt",
+      "outcome": "max_words_prompt",
+      "estimate": "est_maxwords_s2_vs_s3",
+      "estimand_id": "estimand_maxwords_s2_vs_s3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE IV"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "human_ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 737.16,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Descriptive comparison of average maximum words per prompt — Main table comparing chat analysis metrics between submissions 2 and 3.",
+      "stats_quote": "Average max words/prompt | 737.16 | 1021.19",
+      "stats_page": 9,
+      "effect_quote": "Average max words/prompt | 737.16 | 1021.19",
+      "effect_page": 9,
+      "estimate_id": "est_maxwords_s2_vs_s3",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Average max words/prompt | 737.16 | 1021.19",
+        9
+       ]
+      ]
+     },
+     {
+      "measure": "Average words per prompt",
+      "measure_unit": "words",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE IV, row Average words/prompt",
+      "outcome": "avg_words_prompt",
+      "estimate": "est_avgwords_s2_vs_s3",
+      "estimand_id": "estimand_avgwords_s2_vs_s3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE IV"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 188.23,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Average words/prompt | 189.97 | 188.23",
+      "stats_page": 9,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "est_avgwords_s2_vs_s3",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Average words/prompt | 189.97 | 188.23",
+        9
+       ]
+      ]
+     },
+     {
+      "measure": "Average words per prompt",
+      "measure_unit": "words",
+      "outcome_class": "behaviour",
+      "finding_type": {
+       "value": "adoption_usage",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "neutral",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE IV, row Average words/prompt",
+      "outcome": "avg_words_prompt",
+      "estimate": "est_avgwords_s2_vs_s3",
+      "estimand_id": "estimand_avgwords_s2_vs_s3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE IV"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "human_ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 189.97,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Descriptive comparison of average words per prompt — Main table comparing chat analysis metrics between submissions 2 and 3.",
+      "stats_quote": "Average words/prompt | 189.97 | 188.23",
+      "stats_page": 9,
+      "effect_quote": "Average words/prompt | 189.97 | 188.23",
+      "effect_page": 9,
+      "estimate_id": "est_avgwords_s2_vs_s3",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Average words/prompt | 189.97 | 188.23",
+        9
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "task_id": "T2",
+    "task_name": "Automated scoring of user story submissions",
+    "task_label": {
+     "value": "evaluating_classifying",
+     "quote": "Automated scoring of user story submissions... based on predefined quality criteria.",
+     "page": 5,
+     "proposed": null,
+     "_check": "fragments"
+    },
+    "soc_major_group": {
+     "value": "25",
+     "quote": "expert, rubric-based assessment conducted by instructors and teaching assistants",
+     "page": 5,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "open_ended",
+     "quote": "scored binary (1 if all ten criteria are met, 0 if any is not)",
+     "page": 5,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "evaluating requirements based on predefined quality criteria",
+     "page": 5,
+     "_check": "near_page"
+    },
+    "knowledge_education": {
+     "value": "Familiarity with the ISO/IEC/IEEE 29148-2018 quality attributes and requirements engineering expertise.",
+     "quote": "expert, rubric-based assessment conducted by instructors and teaching assistants using the ISO/IEC/IEEE 29148-2018 quality attributes",
+     "page": 5,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "Each user story is assessed in a binary manner on ten specific quality criteria.",
+     "quote": "Each user story is scored binary (1 if all ten criteria are met, 0 if any is not), and total scores are summed across user stories.",
+     "page": 5,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "User stories are scored independently on specific criteria.",
+     "quote": "50 user stories were individually scored on ten criteria",
+     "page": 5,
+     "_check": "page"
+    },
+    "resources_context": {
+     "value": "The ISO/IEC/IEEE 29148-2018 standard.",
+     "quote": "ISO/IEC/IEEE 29148-2018 quality attributes",
+     "page": 5,
+     "_check": "page"
+    },
+    "task_notes": "Scoring task conducted to compare AI assessment reliability with human instructor evaluation.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Secondary evaluation task."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Rubric grading structure clearly described."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "assigned_score",
+      "outcome_name": "Assigned score",
+      "how_measured": "assigned scores out of 50 based on coverage, innovation, and requirement characteristics",
+      "outcome_unit": "marks",
+      "outcome_direction": "neutral",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "rating",
+      "outcome_measured_on": "output"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C3",
+      "arm_label": "Manual Scoring",
+      "is_baseline": true,
+      "control_type": {
+       "value": "expert_benchmark",
+       "quote": "Manual scoring is retained as a benchmark, and the AI is blinded to which stories were manually or AI-generated to avoid bias.",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "instructors and teaching assistants",
+       "quote": "expert, rubric-based assessment conducted by instructors and teaching assistants",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "instructors and teaching assistants",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "expert, rubric-based assessment conducted by instructors and teaching assistants",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "instructors and teaching assistants",
+       "page": 5,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "instructors and teaching assistants",
+       "page": 5,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "Manual scoring is retained as a benchmark, and the AI is blinded to which stories were manually or AI-generated to avoid bias.",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "rubric-based assessment conducted by instructors and teaching assistants using the ISO/IEC/IEEE 29148-2018 quality attributes",
+       "quote": "Manual scoring is retained as a benchmark, and the AI is blinded to which stories were manually or AI-generated to avoid bias.",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 5
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "Manual scoring is retained as a benchmark",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 5
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 5
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 5
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Human grading baseline."
+       }
+      }
+     },
+     {
+      "arm_id": "T3",
+      "arm_label": "AI Scoring",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "Multiple AI models, including ChatGPT 3.5, DeepSeek, Gemini, and Qwen are used to reduce dependency on a single system.",
+       "page": 5,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "Multiple AI models, including ChatGPT 3.5, DeepSeek, Gemini, and Qwen",
+       "quote": "Multiple AI models, including ChatGPT 3.5, DeepSeek, Gemini, and Qwen are used",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "ai_alone",
+       "quote": "Automated scoring of user story submissions... using various AI tools",
+       "page": 5,
+       "proposed": null,
+       "_check": "fragments"
+      },
+      "sample_expertise": {
+       "value": "not_applicable",
+       "quote": "using various AI tools",
+       "page": 5,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "using various AI tools",
+       "page": 5,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "using various AI tools",
+       "page": 5,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "Multiple AI models, including ChatGPT 3.5, DeepSeek, Gemini, and Qwen are used to reduce dependency on a single system.",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Automated scoring of user story submissions... using various AI tools to evaluate requirements based on predefined quality criteria.",
+       "quote": "Multiple AI models, including ChatGPT 3.5, DeepSeek, Gemini, and Qwen are used to reduce dependency on a single system.",
+       "page": 5,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "ChatGPT 3.5, DeepSeek, Gemini, and Qwen",
+       "quote": "Multiple AI models, including ChatGPT 3.5, DeepSeek, Gemini, and Qwen",
+       "page": 5,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_only",
+       "quote": "Automated scoring of user story submissions... using various AI tools",
+       "page": 5,
+       "proposed": null,
+       "_check": "fragments"
+      },
+      "ai_use_required": {
+       "value": "not_stated",
+       "quote": "",
+       "page": 5
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "Automated scoring of user story submissions... using various AI tools",
+       "page": 5,
+       "_check": "fragments"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "Automated scoring of user story submissions... using various AI tools",
+       "page": 5,
+       "_check": "fragments"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Automated evaluation of user stories by AI models."
+       }
+      }
+     }
+    ],
+    "results": []
+   }
+  ]
+ },
+ "quotes": [
+  {
+   "path": "study.scale",
+   "quote": "The participants in this study are mostly sixth-semester Computer Science and Engineering and Business Informatics students",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.research_design",
+   "quote": "The milestone the students had to submit is divided into 4 parts.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.identification_strategy",
+   "quote": "students are tasked to enhance the same set of 50 requirements using an AI agent",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.experimental_design",
+   "quote": "enhance the same set of 50 requirements using an AI agent",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.unit_of_analysis",
+   "quote": "A total of 120 teams are formed, each consisting of five students.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.data_source",
+   "quote": "Before beginning the experiment, participants are given a pre-survey designed to assess their background",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.sample_size",
+   "quote": "A total of 120 teams are formed, each consisting of five students.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.also_reported_in",
+   "quote": "This research, which is a continuation of an earlier study [19]",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.incentivized",
+   "quote": "Students are informed that milestone scores are not final... if GenAI tools use is detected in the first round... the milestone score is an automatic zero.",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "study.focus_topic",
+   "quote": "To investigate how AI-driven tools affect the accuracy, efficiency, and quality of requirements elicitation, specification, analysis, and validation.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_dimension",
+   "quote": "To examine how novice engineers can be supported in formulating effective AI prompts",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_label",
+   "quote": "translating the imprecise and incomplete needs of potential users into complete, precise, and formal specifications.",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].soc_major_group",
+   "quote": "sixth-semester Computer Science and Engineering and Business Informatics students",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_structure",
+   "quote": "The strict binary scoring approach (all ten criteria met = 1 point, any criterion not met = 0 points) was chosen to reflect the reality that requirements engineering demands high-quality specifications",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_embodiment",
+   "quote": "written collaboratively through brainstorming, research, and consultation",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].knowledge_education",
+   "quote": "The participants in this study are mostly sixth-semester Computer Science and Engineering and Business Informatics students enrolled in a Software Engineering course.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].goal_path_specification",
+   "quote": "50 functional requirements in user story format had to be written down. The user stories had to be clear, testable, consistent",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].interdependence",
+   "quote": "identifying duplicates, and improving clarity... adding incorrect dependencies between user stories.",
+   "page": 6,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].resources_context",
+   "quote": "written collaboratively through brainstorming, research, and consultation with instructors and TAs.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].control_type",
+   "quote": "Milestone Submission 1: Student user stories without GenAI use: Students are informed that milestone scores are not final, and they have the possibility to improve their milestone scores",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population",
+   "quote": "mostly sixth-semester Computer Science and Engineering and Business Informatics students enrolled in a Software Engineering course",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population_type",
+   "quote": "students enrolled in a Software Engineering course",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_expertise",
+   "quote": "mostly sixth-semester Computer Science and Engineering and Business Informatics students",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_representativeness",
+   "quote": "120 teams are formed, each consisting of five students",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].countries",
+   "quote": "students enrolled in a Software Engineering course",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].n_arm",
+   "quote": "A total of 120 teams are formed, each consisting of five students.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].arm_description",
+   "quote": "Milestone Submission 1: Student user stories without GenAI use: Students are informed that milestone scores are not final, and they have the possibility to improve their milestone scores",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_role",
+   "quote": "Student user stories without GenAI use",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].control_type",
+   "quote": "Milestone Submission 2: Student user stories after GenAI refinement: Here students are tasked to enhance the same set of 50 requirements using an AI agent",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population",
+   "quote": "mostly sixth-semester Computer Science and Engineering and Business Informatics students enrolled in a Software Engineering course",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population_type",
+   "quote": "students enrolled in a Software Engineering course",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_expertise",
+   "quote": "mostly sixth-semester Computer Science and Engineering and Business Informatics students",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_representativeness",
+   "quote": "120 teams are formed, each consisting of five students",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].countries",
+   "quote": "students enrolled in a Software Engineering course",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].n_arm",
+   "quote": "The results showed that 59/120 = 49.17% teams improved their score after using AI",
+   "page": 6,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].arm_description",
+   "quote": "Milestone Submission 2: Student user stories after GenAI refinement: Here students are tasked to enhance the same set of 50 requirements using an AI agent",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_model",
+   "quote": "Participants used diverse AI tools such as ChatGPT, DeepSeek, Gemini, and Perplexity",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_role",
+   "quote": "enhance the same set of 50 requirements using an AI agent, prompting the AI to improve the clarity, structure, and completeness of each user story.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_use_required",
+   "quote": "students are tasked to enhance the same set of 50 requirements using an AI agent",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].is_agentic",
+   "quote": "prompting the AI to improve the clarity, structure, and completeness",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_measure",
+   "quote": "students are tasked to enhance the same set of 50 requirements using an AI agent",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].control_type",
+   "quote": "Milestone Submission 3: GenAI user stories without human involvement: Students are instructed to follow the provided prompting guidelines to generate a new set of 50 complete and consistent functional requirements",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population",
+   "quote": "generate a new set of 50 complete and consistent functional requirements for a web application... using only AI agents.",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population_type",
+   "quote": "using only AI agents.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_expertise",
+   "quote": "using only AI agents.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_representativeness",
+   "quote": "using only AI agents.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].countries",
+   "quote": "using only AI agents.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].n_arm",
+   "quote": "A total of 120 teams are formed, each consisting of five students.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].arm_description",
+   "quote": "Milestone Submission 3: GenAI user stories without human involvement: Students are instructed to follow the provided prompting guidelines to generate a new set of 50 complete and consistent functional requirements",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_model",
+   "quote": "Participants used diverse AI tools such as ChatGPT, DeepSeek, Gemini, and Perplexity",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_role",
+   "quote": "generate a new set of 50 complete and consistent functional requirements for a web application... using only AI agents.",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_use_required",
+   "quote": "using only AI agents",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].is_agentic",
+   "quote": "using only AI agents.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_measure",
+   "quote": "using only AI agents.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].control_type",
+   "quote": "Milestone Submission 4: GenAI user stories after student refinement: Here, the students review manually to refine the requirements generated by the AI in the previous step.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_population",
+   "quote": "mostly sixth-semester Computer Science and Engineering and Business Informatics students enrolled in a Software Engineering course",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_population_type",
+   "quote": "students enrolled in a Software Engineering course",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_expertise",
+   "quote": "mostly sixth-semester Computer Science and Engineering and Business Informatics students",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_representativeness",
+   "quote": "120 teams are formed, each consisting of five students",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].countries",
+   "quote": "students enrolled in a Software Engineering course",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].n_arm",
+   "quote": "Milestone Submission 4: GenAI user stories after student refinement: Here, the students review manually to refine the requirements generated by the AI in the previous step.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].arm_description",
+   "quote": "Milestone Submission 4: GenAI user stories after student refinement: Here, the students review manually to refine the requirements generated by the AI in the previous step.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].ai_model",
+   "quote": "Participants used diverse AI tools such as ChatGPT, DeepSeek, Gemini, and Perplexity",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].ai_role",
+   "quote": "review manually to refine the requirements generated by the AI in the previous step.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].ai_use_required",
+   "quote": "review manually to refine the requirements generated by the AI in the previous step.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].is_agentic",
+   "quote": "review manually to refine the requirements generated by the AI in the previous step.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].ai_measure",
+   "quote": "review manually to refine the requirements generated by the AI in the previous step.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].task_label",
+   "quote": "Automated scoring of user story submissions... based on predefined quality criteria.",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].soc_major_group",
+   "quote": "expert, rubric-based assessment conducted by instructors and teaching assistants",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].task_structure",
+   "quote": "scored binary (1 if all ten criteria are met, 0 if any is not)",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].task_embodiment",
+   "quote": "evaluating requirements based on predefined quality criteria",
+   "page": 5,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[1].knowledge_education",
+   "quote": "expert, rubric-based assessment conducted by instructors and teaching assistants using the ISO/IEC/IEEE 29148-2018 quality attributes",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].goal_path_specification",
+   "quote": "Each user story is scored binary (1 if all ten criteria are met, 0 if any is not), and total scores are summed across user stories.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].interdependence",
+   "quote": "50 user stories were individually scored on ten criteria",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].resources_context",
+   "quote": "ISO/IEC/IEEE 29148-2018 quality attributes",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].control_type",
+   "quote": "Manual scoring is retained as a benchmark, and the AI is blinded to which stories were manually or AI-generated to avoid bias.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_population",
+   "quote": "expert, rubric-based assessment conducted by instructors and teaching assistants",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_population_type",
+   "quote": "instructors and teaching assistants",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_expertise",
+   "quote": "expert, rubric-based assessment conducted by instructors and teaching assistants",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].sample_representativeness",
+   "quote": "instructors and teaching assistants",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].countries",
+   "quote": "instructors and teaching assistants",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].n_arm",
+   "quote": "Manual scoring is retained as a benchmark, and the AI is blinded to which stories were manually or AI-generated to avoid bias.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].arm_description",
+   "quote": "Manual scoring is retained as a benchmark, and the AI is blinded to which stories were manually or AI-generated to avoid bias.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[0].ai_role",
+   "quote": "Manual scoring is retained as a benchmark",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].control_type",
+   "quote": "Multiple AI models, including ChatGPT 3.5, DeepSeek, Gemini, and Qwen are used to reduce dependency on a single system.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_population",
+   "quote": "Multiple AI models, including ChatGPT 3.5, DeepSeek, Gemini, and Qwen are used",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_population_type",
+   "quote": "Automated scoring of user story submissions... using various AI tools",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_expertise",
+   "quote": "using various AI tools",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].sample_representativeness",
+   "quote": "using various AI tools",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].countries",
+   "quote": "using various AI tools",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].n_arm",
+   "quote": "Multiple AI models, including ChatGPT 3.5, DeepSeek, Gemini, and Qwen are used to reduce dependency on a single system.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].arm_description",
+   "quote": "Multiple AI models, including ChatGPT 3.5, DeepSeek, Gemini, and Qwen are used to reduce dependency on a single system.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_model",
+   "quote": "Multiple AI models, including ChatGPT 3.5, DeepSeek, Gemini, and Qwen",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_role",
+   "quote": "Automated scoring of user story submissions... using various AI tools",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].arms[1].is_agentic",
+   "quote": "Automated scoring of user story submissions... using various AI tools",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[1].arms[1].ai_measure",
+   "quote": "Automated scoring of user story submissions... using various AI tools",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[0].stats",
+   "quote": "Average Score | 26.56/50 | 28.49/50 | +1.93 marks | As shown in Table II, the minimum score without AI was 4/50, excluding teams with no submission, the maximum was 48/50, with an average of 26.56/50. After using AI to improve the same requirements, scores ranged from 6/50, excluding teams with no submission, to 50/50, with an increased average of 28.49/50.",
+   "page": 7,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[1].stats",
+   "quote": "Average Score | 26.56/50 | 28.49/50 | +1.93 marks | As shown in Table II, the minimum score without AI was 4/50, excluding teams with no submission, the maximum was 48/50, with an average of 26.56/50. After using AI to improve the same requirements, scores ranged from 6/50, excluding teams with no submission, to 50/50, with an increased average of 28.49/50.",
+   "page": 7,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[1].effect",
+   "quote": "Average Score | 26.56/50 | 28.49/50 | +1.93 marks | As shown in Table II, the minimum score without AI was 4/50, excluding teams with no submission, the maximum was 48/50, with an average of 26.56/50. After using AI to improve the same requirements, scores ranged from 6/50, excluding teams with no submission, to 50/50, with an increased average of 28.49/50.",
+   "page": 7,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[2].stats",
+   "quote": "Average Score | 25.77/50 | 28.73/50 | +2.96 marks | The minimum score in the AI-generated submission was 0/50, the maximum score was 48/50, and the average of 25.77/50, as shown in Table III. After manual improvement, the minimum was 0/50, the maximum was 49/50, and the average was 28.73/50.",
+   "page": 8,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[3].stats",
+   "quote": "Average Score | 25.77/50 | 28.73/50 | +2.96 marks | The minimum score in the AI-generated submission was 0/50, the maximum score was 48/50, and the average of 25.77/50, as shown in Table III. After manual improvement, the minimum was 0/50, the maximum was 49/50, and the average was 28.73/50.",
+   "page": 8,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[3].effect",
+   "quote": "Average Score | 25.77/50 | 28.73/50 | +2.96 marks | The minimum score in the AI-generated submission was 0/50, the maximum score was 48/50, and the average of 25.77/50, as shown in Table III. After manual improvement, the minimum was 0/50, the maximum was 49/50, and the average was 28.73/50.",
+   "page": 8,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[4].stats",
+   "quote": "Average prompts/conversation | 9.7 | 9.46 | As shown in Table IV, the result of the chat analysis for submission 2 (Student user stories after GenAI refinement) in comparison to submission 3 (GenAI user stories without human involvement) showcased similar average number of prompts and turns, suggesting comparable engagement levels across both approaches.",
+   "page": 9,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[5].stats",
+   "quote": "Average prompts/conversation | 9.7 | 9.46 | As shown in Table IV, the result of the chat analysis for submission 2 (Student user stories after GenAI refinement) in comparison to submission 3 (GenAI user stories without human involvement) showcased similar average number of prompts and turns, suggesting comparable engagement levels across both approaches.",
+   "page": 9,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[5].effect",
+   "quote": "Average prompts/conversation | 9.7 | 9.46 | As shown in Table IV, the result of the chat analysis for submission 2 (Student user stories after GenAI refinement) in comparison to submission 3 (GenAI user stories without human involvement) showcased similar average number of prompts and turns, suggesting comparable engagement levels across both approaches.",
+   "page": 9,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[6].stats",
+   "quote": "Average total turns | 18.71 | 19.5 | As shown in Table IV, the result of the chat analysis for submission 2 (Student user stories after GenAI refinement) in comparison to submission 3 (GenAI user stories without human involvement) showcased similar average number of prompts and turns, suggesting comparable engagement levels across both approaches.",
+   "page": 9,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[7].stats",
+   "quote": "Average total turns | 18.71 | 19.5 | As shown in Table IV, the result of the chat analysis for submission 2 (Student user stories after GenAI refinement) in comparison to submission 3 (GenAI user stories without human involvement) showcased similar average number of prompts and turns, suggesting comparable engagement levels across both approaches.",
+   "page": 9,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[7].effect",
+   "quote": "Average total turns | 18.71 | 19.5 | As shown in Table IV, the result of the chat analysis for submission 2 (Student user stories after GenAI refinement) in comparison to submission 3 (GenAI user stories without human involvement) showcased similar average number of prompts and turns, suggesting comparable engagement levels across both approaches.",
+   "page": 9,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[8].stats",
+   "quote": "Average min words/prompt | 15.10 | 4.73",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[9].stats",
+   "quote": "Average min words/prompt | 15.10 | 4.73",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[9].effect",
+   "quote": "Average min words/prompt | 15.10 | 4.73",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[10].stats",
+   "quote": "Average max words/prompt | 737.16 | 1021.19",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[11].stats",
+   "quote": "Average max words/prompt | 737.16 | 1021.19",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[11].effect",
+   "quote": "Average max words/prompt | 737.16 | 1021.19",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[12].stats",
+   "quote": "Average words/prompt | 189.97 | 188.23",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[13].stats",
+   "quote": "Average words/prompt | 189.97 | 188.23",
+   "page": 9,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[13].effect",
+   "quote": "Average words/prompt | 189.97 | 188.23",
+   "page": 9,
+   "check": "page"
+  }
+ ],
+ "issues": [
+  {
+   "path": "study.sample_size",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "sample_size = 600 does not appear in its quote"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[TABLE II].panels[0].rows[0]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Minimum Score” of TABLE II carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[TABLE II].panels[0].rows[1]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Maximum Score” of TABLE II carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[TABLE II].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Manual Submissions” of TABLE II is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[TABLE II].panels[0].header[2]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “AI-Improved Submissions” of TABLE II is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[TABLE III].panels[0].rows[0]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Minimum Score” of TABLE III carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[TABLE III].panels[0].rows[1]",
+   "code": "exhibit_row_unreferenced",
+   "message": "row “Maximum Score” of TABLE III carries coefficients but no estimate cites it"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[TABLE III].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “AI-Generated” of TABLE III is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[TABLE III].panels[0].header[2]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Manually Improved” of TABLE III is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[TABLE IV].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Chat Analysis S2” of TABLE IV is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[TABLE IV].panels[0].header[2]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Chat Analysis S3” of TABLE IV is never cited although the panel is in use"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on max_words_prompt"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on avg_words_prompt"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on min_words_prompt"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on prompts_per_conv"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C on total_turns"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on score"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on max_words_prompt"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on avg_words_prompt"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on score"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on min_words_prompt"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on prompts_per_conv"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on total_turns"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C2 on max_words_prompt"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C2 on avg_words_prompt"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C2 on min_words_prompt"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C2 on prompts_per_conv"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C2 on total_turns"
+  }
+ ]
+}

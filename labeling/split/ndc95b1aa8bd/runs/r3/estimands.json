@@ -1,0 +1,1783 @@
+{
+ "tasks": [
+  {
+   "quote": "In this task, given an image of a pigmented skin lesion, users are asked to decide whether the shown image depicts a ‘ malignant’ or ‘benign’ skin lesion.",
+   "page": 19,
+   "task_id": "T1",
+   "name": "Skin cancer detection task",
+   "description": "Participants decided whether 14 images of pigmented skin lesions were malignant or benign. In the first stage, they made a decision without AI. In the second stage, they received AI advice with or without different types of explanations and could alter their decision. A post-task questionnaire assessed the learning effect (F1 of learned concepts), which is not listed as an outcome here.",
+   "sample": "280 crowd workers from Prolific",
+   "check": "page"
+  }
+ ],
+ "arms": [
+  {
+   "quote": "Control: no additional explanation.",
+   "page": 21,
+   "arm_id": "C",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Control",
+   "is_reference": true,
+   "control_type": "other_ai",
+   "treatment": "AI advice without any additional explanation.",
+   "sample": "Crowd workers from Prolific",
+   "n": 55,
+   "n_quote": "Participants were distributed in a balanced fashion over the four experimental conditions as follows: 55 (Control), 55 (Concept), 55 (Concept-Imp), 53 (Analogy), 62 (Analogy-OD).",
+   "n_page": 26,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Concept: concept-based explanation from post-hoc Concept Bottleneck Models (Yuksekgonul et al., 2023), similar to ExAID",
+   "page": 21,
+   "arm_id": "T1",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Concept",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI advice with concept-based explanation from post-hoc Concept Bottleneck Models.",
+   "sample": "Crowd workers from Prolific",
+   "n": 55,
+   "n_quote": "Participants were distributed in a balanced fashion over the four experimental conditions as follows: 55 (Control), 55 (Concept), 55 (Concept-Imp), 53 (Analogy), 62 (Analogy-OD).",
+   "n_page": 26,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Concept-Imp: we provide more details about how important each concept is, which is the target domain in our proposed analogy-based explanations",
+   "page": 21,
+   "arm_id": "T2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Concept-Imp",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI advice with details about how important each concept is.",
+   "sample": "Crowd workers from Prolific",
+   "n": 55,
+   "n_quote": "Participants were distributed in a balanced fashion over the four experimental conditions as follows: 55 (Control), 55 (Concept), 55 (Concept-Imp), 53 (Analogy), 62 (Analogy-OD).",
+   "n_page": 26,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Analogy: analogy-based explanation for each concept (see Table 6).",
+   "page": 21,
+   "arm_id": "T3",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Analogy",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI advice with an analogy-based explanation for each concept.",
+   "sample": "Crowd workers from Prolific",
+   "n": 53,
+   "n_quote": "Participants were distributed in a balanced fashion over the four experimental conditions as follows: 55 (Control), 55 (Concept), 55 (Concept-Imp), 53 (Analogy), 62 (Analogy-OD).",
+   "n_page": 26,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "Analogy-OD: We show the same explanations as the Concept-Imp condition. When users require further clarification and indicate this by clicking the Clarify button, we provide an analogy on demand.",
+   "page": 21,
+   "arm_id": "T4",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Analogy-OD",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "AI advice with analogies provided on demand when the user clicks 'Clarify'.",
+   "sample": "Crowd workers from Prolific",
+   "n": 62,
+   "n_quote": "Participants were distributed in a balanced fashion over the four experimental conditions as follows: 55 (Control), 55 (Concept), 55 (Concept-Imp), 53 (Analogy), 62 (Analogy-OD).",
+   "n_page": 26,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In the first stage, participants worked on the task without any extra information (one example shown in Figure 8).",
+   "page": 25,
+   "arm_id": "C2",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Initial decision",
+   "is_reference": true,
+   "control_type": "no_ai_prior",
+   "treatment": "Participants worked on the task without any extra information.",
+   "sample": "Crowd workers from Prolific",
+   "n": 280,
+   "n_quote": "The resulting sample of 280 participants had an average age of 37",
+   "n_page": 24,
+   "check": "page",
+   "n_check": "page"
+  },
+  {
+   "quote": "In the second stage, AI advice and explanations were provided, and participants had a chance to alter their decision",
+   "page": 25,
+   "arm_id": "T5",
+   "task_ids": [
+    "T1"
+   ],
+   "label": "Final decision",
+   "is_reference": false,
+   "control_type": null,
+   "treatment": "Participants received AI advice and could alter their decision (pooled across all conditions).",
+   "sample": "Crowd workers from Prolific",
+   "n": 280,
+   "n_quote": "The resulting sample of 280 participants had an average age of 37",
+   "n_page": 24,
+   "check": "page",
+   "n_check": "page"
+  }
+ ],
+ "outcomes": [
+  {
+   "quote": "we calculated the accuracy and confidence based on all valid participants.",
+   "page": 26,
+   "outcome_id": "O1",
+   "measure": "Accuracy",
+   "unit": "Rate",
+   "direction": "up",
+   "how_measured": "Participant's accuracy on the 14 skin cancer detection tasks after receiving AI advice.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The agreement fraction was found to be 0.79 (SD = 0.16) while the switch fraction was 0.57 (SD = 0.30).",
+   "page": 26,
+   "outcome_id": "O2",
+   "measure": "Agreement Fraction",
+   "unit": "Fraction",
+   "direction": "neutral",
+   "how_measured": "The fraction of decisions where the participant's final decision agreed with the AI's advice.",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "To analyze the impact of analogy-based explanations on user reliance, we adopted the Switch Fraction metrics as reliance measures",
+   "page": 22,
+   "outcome_id": "O3",
+   "measure": "Switch Fraction",
+   "unit": "Fraction",
+   "direction": "neutral",
+   "how_measured": "The fraction of decisions where the participant changed their decision after seeing the AI's advice.",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "To provide an overview of participants’ performance under initial disagreement, we considered Accuracy-wid (i.e., accuracy with initial disagreement).",
+   "page": 22,
+   "outcome_id": "O4",
+   "measure": "Accuracy-wid",
+   "unit": "Rate",
+   "direction": "up",
+   "how_measured": "Accuracy on tasks where the participant initially disagreed with the AI advice.",
+   "finding_type": "productivity_quality",
+   "measure_kind": "pass_rate",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we followed Max et al. (Schemmer et al., 2022) to adopt Relative positive AI reliance (RAIR) and Relative positive self-reliance (RSR) metrics.",
+   "page": 22,
+   "outcome_id": "O5",
+   "measure": "Relative positive AI reliance (RAIR)",
+   "unit": "Rate",
+   "direction": "up",
+   "how_measured": "A metric of appropriate adoption of AI advice.",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "The two measures assessed users’ appropriate reliance from two dimensions (i.e., appropriate adoption of AI advice and insistence on their own decision)",
+   "page": 22,
+   "outcome_id": "O6",
+   "measure": "Relative positive self-reliance (RSR)",
+   "unit": "Rate",
+   "direction": "up",
+   "how_measured": "A metric of appropriate insistence on one's own decision.",
+   "finding_type": "adoption_usage",
+   "measure_kind": null,
+   "outcome_class": "behaviour",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "To analyze the impact of analogy-based explanations on cognitive load (H3), we adopted NASA-TLX questionnaire",
+   "page": 22,
+   "outcome_id": "O7",
+   "measure": "Cognitive Load - Avg",
+   "unit": "Score",
+   "direction": "down",
+   "how_measured": "Average score on the NASA-TLX questionnaire (-7 to 7 scale).",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "For both average cognitive load and mental demand, Control < Concept, Analogy, Concept-Imp, Analogy-OD.",
+   "page": 29,
+   "outcome_id": "O8",
+   "measure": "Cognitive Load - Mental Demand",
+   "unit": "Score",
+   "direction": "down",
+   "how_measured": "Mental demand subscale on the NASA-TLX questionnaire (-7 to 7 scale).",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Physical Demand Likert -7: very low, 7: very high",
+   "page": 23,
+   "outcome_id": "O9",
+   "measure": "Cognitive Load - Physical Demand",
+   "unit": "Score",
+   "direction": "down",
+   "how_measured": "Physical demand subscale on the NASA-TLX questionnaire (-7 to 7 scale).",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Temporal Demand Likert -7: very low, 7: very high",
+   "page": 23,
+   "outcome_id": "O10",
+   "measure": "Cognitive Load - Temporal Demand",
+   "unit": "Score",
+   "direction": "down",
+   "how_measured": "Temporal demand subscale on the NASA-TLX questionnaire (-7 to 7 scale).",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Performance Likert -7: Perfect, 7: Failure",
+   "page": 23,
+   "outcome_id": "O11",
+   "measure": "Cognitive Load - Performance",
+   "unit": "Score",
+   "direction": "down",
+   "how_measured": "Performance subscale on the NASA-TLX questionnaire (-7 to 7 scale).",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Effort Likert -7: very low, 7: very high",
+   "page": 23,
+   "outcome_id": "O12",
+   "measure": "Cognitive Load - Effort",
+   "unit": "Score",
+   "direction": "down",
+   "how_measured": "Effort subscale on the NASA-TLX questionnaire (-7 to 7 scale).",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Frustration Likert -7: very low, 7: very high",
+   "page": 23,
+   "outcome_id": "O13",
+   "measure": "Cognitive Load - Frustration",
+   "unit": "Score",
+   "direction": "down",
+   "how_measured": "Frustration subscale on the NASA-TLX questionnaire (-7 to 7 scale).",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "For the analysis of decision making efficiency (H4), we measured the average time spent on each decision task, which is measured in seconds.",
+   "page": 22,
+   "outcome_id": "O14",
+   "measure": "Time of decision making",
+   "unit": "Seconds",
+   "direction": "down",
+   "how_measured": "The average time spent on each decision task.",
+   "finding_type": "productivity_time",
+   "measure_kind": "duration",
+   "outcome_class": "performance",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "We included six subscales from the TiA questionnaire: Reliability/Competence (TiA-R/C)",
+   "page": 23,
+   "outcome_id": "O15",
+   "measure": "Trust - TiA-R/C",
+   "unit": "Score",
+   "direction": "up",
+   "how_measured": "Reliability/Competence subscale of the Trust in Automation questionnaire.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Understanding/Predictability (TiA-U/P), Propensity to Trust (TiA-PtT)",
+   "page": 23,
+   "outcome_id": "O16",
+   "measure": "Trust - TiA-U/P",
+   "unit": "Score",
+   "direction": "up",
+   "how_measured": "Understanding/Predictability subscale of the Trust in Automation questionnaire.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "Familiarity (TiA-Familiarity), Intention of Developers (TiA-IoD)",
+   "page": 23,
+   "outcome_id": "O17",
+   "measure": "Trust - TiA-IoD",
+   "unit": "Score",
+   "direction": "up",
+   "how_measured": "Intention of Developers subscale of the Trust in Automation questionnaire.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "and Trust in Automation (TiA-Trust).",
+   "page": 23,
+   "outcome_id": "O18",
+   "measure": "Trust - TiA-Trust",
+   "unit": "Score",
+   "direction": "up",
+   "how_measured": "Trust in Automation subscale of the Trust in Automation questionnaire.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "page"
+  },
+  {
+   "quote": "we collected responses from participants regarding their perceived user experience... and confidence (“How confident are you with your decision? ”) on 5-point Likert-scales",
+   "page": 23,
+   "outcome_id": "O19",
+   "measure": "Confidence",
+   "unit": "Score",
+   "direction": "up",
+   "how_measured": "Participant's confidence in their decision on a 5-point Likert scale.",
+   "finding_type": "secondary_outcome",
+   "measure_kind": null,
+   "outcome_class": "subjective",
+   "measured_on": "worker",
+   "finding_type_proposed": null,
+   "measure_kind_proposed": null,
+   "check": "fragments"
+  }
+ ],
+ "estimands": [
+  {
+   "quote": "Kruskal-Wallis H-test results for performance-based and reliance-based dependent variables across five conditions.",
+   "page": 28,
+   "estimand_id": "E1",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Skin cancer detection task, Concept versus Control on Accuracy.",
+   "check": "page"
+  },
+  {
+   "quote": "Kruskal-Wallis H-test results for performance-based and reliance-based dependent variables across five conditions.",
+   "page": 28,
+   "estimand_id": "E2",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Skin cancer detection task, Concept-Imp versus Control on Accuracy.",
+   "check": "page"
+  },
+  {
+   "quote": "Kruskal-Wallis H-test results for performance-based and reliance-based dependent variables across five conditions.",
+   "page": 28,
+   "estimand_id": "E3",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Skin cancer detection task, Analogy versus Control on Accuracy.",
+   "check": "page"
+  },
+  {
+   "quote": "Kruskal-Wallis H-test results for performance-based and reliance-based dependent variables across five conditions.",
+   "page": 28,
+   "estimand_id": "E4",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Skin cancer detection task, Analogy-OD versus Control on Accuracy.",
+   "check": "page"
+  },
+  {
+   "quote": "Kruskal-Wallis H-test results for performance-based and reliance-based dependent variables across five conditions.",
+   "page": 28,
+   "estimand_id": "E5",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Skin cancer detection task, Concept versus Control on Agreement Fraction.",
+   "check": "page"
+  },
+  {
+   "quote": "Kruskal-Wallis H-test results for performance-based and reliance-based dependent variables across five conditions.",
+   "page": 28,
+   "estimand_id": "E6",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Skin cancer detection task, Concept-Imp versus Control on Agreement Fraction.",
+   "check": "page"
+  },
+  {
+   "quote": "Kruskal-Wallis H-test results for performance-based and reliance-based dependent variables across five conditions.",
+   "page": 28,
+   "estimand_id": "E7",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Skin cancer detection task, Analogy versus Control on Agreement Fraction.",
+   "check": "page"
+  },
+  {
+   "quote": "Kruskal-Wallis H-test results for performance-based and reliance-based dependent variables across five conditions.",
+   "page": 28,
+   "estimand_id": "E8",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O2",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Skin cancer detection task, Analogy-OD versus Control on Agreement Fraction.",
+   "check": "page"
+  },
+  {
+   "quote": "Kruskal-Wallis H-test results for performance-based and reliance-based dependent variables across five conditions.",
+   "page": 28,
+   "estimand_id": "E9",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Skin cancer detection task, Concept versus Control on Switch Fraction.",
+   "check": "page"
+  },
+  {
+   "quote": "Kruskal-Wallis H-test results for performance-based and reliance-based dependent variables across five conditions.",
+   "page": 28,
+   "estimand_id": "E10",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Skin cancer detection task, Concept-Imp versus Control on Switch Fraction.",
+   "check": "page"
+  },
+  {
+   "quote": "Kruskal-Wallis H-test results for performance-based and reliance-based dependent variables across five conditions.",
+   "page": 28,
+   "estimand_id": "E11",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Skin cancer detection task, Analogy versus Control on Switch Fraction.",
+   "check": "page"
+  },
+  {
+   "quote": "Kruskal-Wallis H-test results for performance-based and reliance-based dependent variables across five conditions.",
+   "page": 28,
+   "estimand_id": "E12",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O3",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Skin cancer detection task, Analogy-OD versus Control on Switch Fraction.",
+   "check": "page"
+  },
+  {
+   "quote": "Kruskal-Wallis H-test results for performance-based and reliance-based dependent variables across five conditions.",
+   "page": 28,
+   "estimand_id": "E13",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Skin cancer detection task, Concept versus Control on Accuracy-wid.",
+   "check": "page"
+  },
+  {
+   "quote": "Kruskal-Wallis H-test results for performance-based and reliance-based dependent variables across five conditions.",
+   "page": 28,
+   "estimand_id": "E14",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Skin cancer detection task, Concept-Imp versus Control on Accuracy-wid.",
+   "check": "page"
+  },
+  {
+   "quote": "Kruskal-Wallis H-test results for performance-based and reliance-based dependent variables across five conditions.",
+   "page": 28,
+   "estimand_id": "E15",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Skin cancer detection task, Analogy versus Control on Accuracy-wid.",
+   "check": "page"
+  },
+  {
+   "quote": "Kruskal-Wallis H-test results for performance-based and reliance-based dependent variables across five conditions.",
+   "page": 28,
+   "estimand_id": "E16",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O4",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Skin cancer detection task, Analogy-OD versus Control on Accuracy-wid.",
+   "check": "page"
+  },
+  {
+   "quote": "Kruskal-Wallis H-test results for performance-based and reliance-based dependent variables across five conditions.",
+   "page": 28,
+   "estimand_id": "E17",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Skin cancer detection task, Concept versus Control on Relative positive AI reliance (RAIR).",
+   "check": "page"
+  },
+  {
+   "quote": "Kruskal-Wallis H-test results for performance-based and reliance-based dependent variables across five conditions.",
+   "page": 28,
+   "estimand_id": "E18",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Skin cancer detection task, Concept-Imp versus Control on Relative positive AI reliance (RAIR).",
+   "check": "page"
+  },
+  {
+   "quote": "Kruskal-Wallis H-test results for performance-based and reliance-based dependent variables across five conditions.",
+   "page": 28,
+   "estimand_id": "E19",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Skin cancer detection task, Analogy versus Control on Relative positive AI reliance (RAIR).",
+   "check": "page"
+  },
+  {
+   "quote": "Kruskal-Wallis H-test results for performance-based and reliance-based dependent variables across five conditions.",
+   "page": 28,
+   "estimand_id": "E20",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O5",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Skin cancer detection task, Analogy-OD versus Control on Relative positive AI reliance (RAIR).",
+   "check": "page"
+  },
+  {
+   "quote": "Kruskal-Wallis H-test results for performance-based and reliance-based dependent variables across five conditions.",
+   "page": 28,
+   "estimand_id": "E21",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Skin cancer detection task, Concept versus Control on Relative positive self-reliance (RSR).",
+   "check": "page"
+  },
+  {
+   "quote": "Kruskal-Wallis H-test results for performance-based and reliance-based dependent variables across five conditions.",
+   "page": 28,
+   "estimand_id": "E22",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Skin cancer detection task, Concept-Imp versus Control on Relative positive self-reliance (RSR).",
+   "check": "page"
+  },
+  {
+   "quote": "Kruskal-Wallis H-test results for performance-based and reliance-based dependent variables across five conditions.",
+   "page": 28,
+   "estimand_id": "E23",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Skin cancer detection task, Analogy versus Control on Relative positive self-reliance (RSR).",
+   "check": "page"
+  },
+  {
+   "quote": "Kruskal-Wallis H-test results for performance-based and reliance-based dependent variables across five conditions.",
+   "page": 28,
+   "estimand_id": "E24",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O6",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 9"
+   ],
+   "statement": "In Skin cancer detection task, Analogy-OD versus Control on Relative positive self-reliance (RSR).",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E25",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Concept versus Control on Cognitive Load - Avg.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E26",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Concept-Imp versus Control on Cognitive Load - Avg.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E27",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Analogy versus Control on Cognitive Load - Avg.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E28",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O7",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Analogy-OD versus Control on Cognitive Load - Avg.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E29",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Concept versus Control on Cognitive Load - Mental Demand.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E30",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Concept-Imp versus Control on Cognitive Load - Mental Demand.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E31",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Analogy versus Control on Cognitive Load - Mental Demand.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E32",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O8",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Analogy-OD versus Control on Cognitive Load - Mental Demand.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E33",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Concept versus Control on Cognitive Load - Physical Demand.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E34",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Concept-Imp versus Control on Cognitive Load - Physical Demand.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E35",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Analogy versus Control on Cognitive Load - Physical Demand.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E36",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O9",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Analogy-OD versus Control on Cognitive Load - Physical Demand.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E37",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Concept versus Control on Cognitive Load - Temporal Demand.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E38",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Concept-Imp versus Control on Cognitive Load - Temporal Demand.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E39",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Analogy versus Control on Cognitive Load - Temporal Demand.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E40",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O10",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Analogy-OD versus Control on Cognitive Load - Temporal Demand.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E41",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Concept versus Control on Cognitive Load - Performance.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E42",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Concept-Imp versus Control on Cognitive Load - Performance.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E43",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Analogy versus Control on Cognitive Load - Performance.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E44",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O11",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Analogy-OD versus Control on Cognitive Load - Performance.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E45",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Concept versus Control on Cognitive Load - Effort.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E46",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Concept-Imp versus Control on Cognitive Load - Effort.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E47",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Analogy versus Control on Cognitive Load - Effort.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E48",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O12",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Analogy-OD versus Control on Cognitive Load - Effort.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E49",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Concept versus Control on Cognitive Load - Frustration.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E50",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Concept-Imp versus Control on Cognitive Load - Frustration.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E51",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Analogy versus Control on Cognitive Load - Frustration.",
+   "check": "page"
+  },
+  {
+   "quote": "ANOV A test results for user cognitive load across five conditions.",
+   "page": 29,
+   "estimand_id": "E52",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O13",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 10"
+   ],
+   "statement": "In Skin cancer detection task, Analogy-OD versus Control on Cognitive Load - Frustration.",
+   "check": "page"
+  },
+  {
+   "quote": "we compared the average time per correct/wrong decision. The post-hoc Mann-Whitney test results are still consistent with the overall decision making efficiency",
+   "page": 29,
+   "estimand_id": "E53",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 11"
+   ],
+   "statement": "In Skin cancer detection task, Concept versus Control on Time of decision making.",
+   "check": "page"
+  },
+  {
+   "quote": "we compared the average time per correct/wrong decision. The post-hoc Mann-Whitney test results are still consistent with the overall decision making efficiency",
+   "page": 29,
+   "estimand_id": "E54",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 11"
+   ],
+   "statement": "In Skin cancer detection task, Concept-Imp versus Control on Time of decision making.",
+   "check": "page"
+  },
+  {
+   "quote": "we compared the average time per correct/wrong decision. The post-hoc Mann-Whitney test results are still consistent with the overall decision making efficiency",
+   "page": 29,
+   "estimand_id": "E55",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 11"
+   ],
+   "statement": "In Skin cancer detection task, Analogy versus Control on Time of decision making.",
+   "check": "page"
+  },
+  {
+   "quote": "we compared the average time per correct/wrong decision. The post-hoc Mann-Whitney test results are still consistent with the overall decision making efficiency",
+   "page": 29,
+   "estimand_id": "E56",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O14",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 11"
+   ],
+   "statement": "In Skin cancer detection task, Analogy-OD versus Control on Time of decision making.",
+   "check": "page"
+  },
+  {
+   "quote": "ANCOV A test results corresponding to user trust across experimental conditions.",
+   "page": 30,
+   "estimand_id": "E57",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Skin cancer detection task, Concept versus Control on Trust - TiA-R/C.",
+   "check": "page"
+  },
+  {
+   "quote": "ANCOV A test results corresponding to user trust across experimental conditions.",
+   "page": 30,
+   "estimand_id": "E58",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Skin cancer detection task, Concept-Imp versus Control on Trust - TiA-R/C.",
+   "check": "page"
+  },
+  {
+   "quote": "ANCOV A test results corresponding to user trust across experimental conditions.",
+   "page": 30,
+   "estimand_id": "E59",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Skin cancer detection task, Analogy versus Control on Trust - TiA-R/C.",
+   "check": "page"
+  },
+  {
+   "quote": "ANCOV A test results corresponding to user trust across experimental conditions.",
+   "page": 30,
+   "estimand_id": "E60",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O15",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Skin cancer detection task, Analogy-OD versus Control on Trust - TiA-R/C.",
+   "check": "page"
+  },
+  {
+   "quote": "ANCOV A test results corresponding to user trust across experimental conditions.",
+   "page": 30,
+   "estimand_id": "E61",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Skin cancer detection task, Concept versus Control on Trust - TiA-U/P.",
+   "check": "page"
+  },
+  {
+   "quote": "ANCOV A test results corresponding to user trust across experimental conditions.",
+   "page": 30,
+   "estimand_id": "E62",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Skin cancer detection task, Concept-Imp versus Control on Trust - TiA-U/P.",
+   "check": "page"
+  },
+  {
+   "quote": "ANCOV A test results corresponding to user trust across experimental conditions.",
+   "page": 30,
+   "estimand_id": "E63",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Skin cancer detection task, Analogy versus Control on Trust - TiA-U/P.",
+   "check": "page"
+  },
+  {
+   "quote": "ANCOV A test results corresponding to user trust across experimental conditions.",
+   "page": 30,
+   "estimand_id": "E64",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O16",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Skin cancer detection task, Analogy-OD versus Control on Trust - TiA-U/P.",
+   "check": "page"
+  },
+  {
+   "quote": "ANCOV A test results corresponding to user trust across experimental conditions.",
+   "page": 30,
+   "estimand_id": "E65",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Skin cancer detection task, Concept versus Control on Trust - TiA-IoD.",
+   "check": "page"
+  },
+  {
+   "quote": "ANCOV A test results corresponding to user trust across experimental conditions.",
+   "page": 30,
+   "estimand_id": "E66",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Skin cancer detection task, Concept-Imp versus Control on Trust - TiA-IoD.",
+   "check": "page"
+  },
+  {
+   "quote": "ANCOV A test results corresponding to user trust across experimental conditions.",
+   "page": 30,
+   "estimand_id": "E67",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Skin cancer detection task, Analogy versus Control on Trust - TiA-IoD.",
+   "check": "page"
+  },
+  {
+   "quote": "ANCOV A test results corresponding to user trust across experimental conditions.",
+   "page": 30,
+   "estimand_id": "E68",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O17",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Skin cancer detection task, Analogy-OD versus Control on Trust - TiA-IoD.",
+   "check": "page"
+  },
+  {
+   "quote": "ANCOV A test results corresponding to user trust across experimental conditions.",
+   "page": 30,
+   "estimand_id": "E69",
+   "task_id": "T1",
+   "arm_id": "T1",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Skin cancer detection task, Concept versus Control on Trust - TiA-Trust.",
+   "check": "page"
+  },
+  {
+   "quote": "ANCOV A test results corresponding to user trust across experimental conditions.",
+   "page": 30,
+   "estimand_id": "E70",
+   "task_id": "T1",
+   "arm_id": "T2",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Skin cancer detection task, Concept-Imp versus Control on Trust - TiA-Trust.",
+   "check": "page"
+  },
+  {
+   "quote": "ANCOV A test results corresponding to user trust across experimental conditions.",
+   "page": 30,
+   "estimand_id": "E71",
+   "task_id": "T1",
+   "arm_id": "T3",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Skin cancer detection task, Analogy versus Control on Trust - TiA-Trust.",
+   "check": "page"
+  },
+  {
+   "quote": "ANCOV A test results corresponding to user trust across experimental conditions.",
+   "page": 30,
+   "estimand_id": "E72",
+   "task_id": "T1",
+   "arm_id": "T4",
+   "vs_arm_id": "C",
+   "outcome_id": "O18",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "ai_variant",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 12"
+   ],
+   "statement": "In Skin cancer detection task, Analogy-OD versus Control on Trust - TiA-Trust.",
+   "check": "page"
+  },
+  {
+   "quote": "Generally, the accuracy of participants increased after being exposed to correct AI advice and decreased after being exposed to wrong AI advice.",
+   "page": 27,
+   "estimand_id": "E73",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O1",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Skin cancer detection task, Final decision versus Initial decision on Accuracy.",
+   "check": "near_page"
+  },
+  {
+   "quote": "Overall, participants showed higher confidence after being exposed to AI advice.",
+   "page": 28,
+   "estimand_id": "E74",
+   "task_id": "T1",
+   "arm_id": "T5",
+   "vs_arm_id": "C2",
+   "outcome_id": "O19",
+   "subgroup": "full sample",
+   "horizon": null,
+   "contrast_type": "pre_vs_post",
+   "contrast_type_proposed": null,
+   "exhibits": [
+    "Table 8"
+   ],
+   "statement": "In Skin cancer detection task, Final decision versus Initial decision on Confidence.",
+   "check": "other_page"
+  }
+ ],
+ "subgroups": [],
+ "horizons": []
+}

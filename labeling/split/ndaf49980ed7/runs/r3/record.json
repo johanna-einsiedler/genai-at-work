@@ -1,0 +1,5982 @@
+{
+ "record_id": "ndaf49980ed7",
+ "title": "RAG-Based Code Intelligence for Real-Time Fault Diagnosis in Enterprise Systems",
+ "status": "done",
+ "mode": "split",
+ "model": "gemini-3.1-pro-preview",
+ "prompt_hash": "db533ee319",
+ "run": "r3",
+ "schema_hash": "2a02427da9",
+ "extracted_at": "2026-12-03 01:22",
+ "rescored": false,
+ "abstract_withheld": true,
+ "n_tasks": 1,
+ "n_arms": 6,
+ "n_results": 56,
+ "quotes_total": 170,
+ "quotes_failed": 1,
+ "issues_fail": 2,
+ "issues_warn": 4,
+ "exhibit_coverage": {
+  "coefficient_rows_in_use": 15,
+  "referenced": 15,
+  "ratio": 1.0
+ },
+ "unmatched_reasons": {
+  "text_without_number": 1
+ },
+ "usage": {
+  "input_tokens": 25286,
+  "output_tokens": 5555,
+  "thinking_tokens": 3606
+ },
+ "record": {
+  "study": {
+   "scale": {
+    "value": "micro",
+    "quote": "Experimental results show a 62% reduction in mean time to resolution (MTTR)",
+    "page": 1,
+    "_check": "page"
+   },
+   "research_design": {
+    "value": "field_rct",
+    "quote": "6-month controlled study: Baseline (months 1–2, 347 incidents), RAG intervention (months 3–4), comparative analysis (months 5–6) with randomized method assignment.",
+    "page": 4,
+    "proposed": null,
+    "_check": "page"
+   },
+   "identification_strategy": {
+    "value": "random_assignment",
+    "quote": "comparative analysis (months 5–6) with randomized method assignment.",
+    "page": 4,
+    "proposed": null,
+    "_check": "page"
+   },
+   "experimental_design": {
+    "value": "across_person",
+    "quote": "comparative analysis (months 5–6) with randomized method assignment.",
+    "page": 4,
+    "_check": "page"
+   },
+   "unit_of_analysis": {
+    "value": "other",
+    "quote": "Baseline (months 1–2, 347 incidents)",
+    "page": 4,
+    "proposed": "incident",
+    "_check": "page"
+   },
+   "data_source": {
+    "value": [
+     "experimental_data",
+     "private_admin_data"
+    ],
+    "quote": "Synthetic Dataset: Generated 2.3M events... Partner Data: Three organizations under signed DPAs",
+    "page": 4,
+    "proposed": null,
+    "_check": "fragments"
+   },
+   "period_start_year": {
+    "value": null,
+    "quote": "",
+    "page": 4
+   },
+   "period_start_month": null,
+   "period_end_year": {
+    "value": null,
+    "quote": "",
+    "page": 4
+   },
+   "period_end_month": null,
+   "sample_size": {
+    "value": -1,
+    "quote": "87% of participants reporting increased confidence in their diagnostic decisions.",
+    "page": 5,
+    "_check": "page"
+   },
+   "preregistered": {
+    "value": "not_stated",
+    "quote": "",
+    "page": 4
+   },
+   "preregistration_id": {
+    "value": null,
+    "quote": "",
+    "page": 4
+   },
+   "also_reported_in": {
+    "value": null,
+    "quote": "",
+    "page": 4
+   },
+   "incentivized": {
+    "value": "not_stated",
+    "quote": "",
+    "page": 4
+   },
+   "focus_topic": {
+    "value": "productivity",
+    "quote": "Experimental results show a 62% reduction in mean time to resolution (MTTR)",
+    "page": 1,
+    "proposed": null,
+    "_check": "page"
+   },
+   "focus_topic_secondary": {
+    "value": [],
+    "quote": "",
+    "page": 1,
+    "proposed": null
+   },
+   "focus_dimension": {
+    "value": [
+     "supply"
+    ],
+    "quote": "Experimental results show a 62% reduction in mean time to resolution (MTTR)",
+    "page": 1,
+    "_check": "page"
+   },
+   "study_notes": "The study does not explicitly provide the total number of human participants (engineers), only providing the number of incidents evaluated and percentages of participants responding to surveys.",
+   "confidence": {
+    "design": {
+     "level": "medium",
+     "notes": "Experimental design implies randomized trials based on 'randomized method assignment', but participant sample sizes and full randomization setup details are slightly vague."
+    }
+   }
+  },
+  "tasks": [
+   {
+    "task_id": "T1",
+    "task_name": "Fault diagnosis in enterprise systems",
+    "task_label": {
+     "value": "analytical_problem_solving",
+     "quote": "identify root causes",
+     "page": 1,
+     "proposed": null,
+     "_check": "page"
+    },
+    "soc_major_group": {
+     "value": "15",
+     "quote": "identify root causes",
+     "page": 1,
+     "_check": "page"
+    },
+    "task_structure": {
+     "value": "closed",
+     "quote": "matched ground truth validated by senior engineers",
+     "page": 4,
+     "_check": "page"
+    },
+    "task_embodiment": {
+     "value": "remote",
+     "quote": "API failures, test failures, or performance anomalies trigger the diagnosis",
+     "page": 2,
+     "_check": "page"
+    },
+    "knowledge_education": {
+     "value": "High level of specialized software engineering knowledge regarding microservice architecture, API failures, memory profiling, and database configurations.",
+     "quote": "sift through log files, examine code patterns, and correlate performance metrics",
+     "page": 1,
+     "_check": "page"
+    },
+    "goal_path_specification": {
+     "value": "The goal is clear (find the root cause of an anomaly), but the path is complex, involving navigating disparate telemetry data and traces.",
+     "quote": "correlating disparate data sources application logs, stack traces, code repositories, and performance test results",
+     "page": 1,
+     "_check": "page"
+    },
+    "interdependence": {
+     "value": "Highly coupled processes within a distributed microservices environment, where cascading failures make intermediate feedback noisy.",
+     "quote": "cascading failures... intermittent issues or complex system interactions",
+     "page": 1,
+     "_check": "fragments"
+    },
+    "resources_context": {
+     "value": "Participants need access to substantial context including live application logs, stack traces, source code, and historical incidents.",
+     "quote": "application logs, stack traces, code repositories, and performance test results",
+     "page": 1,
+     "_check": "page"
+    },
+    "task_notes": "Participants engaged in diagnosing production incidents using enterprise telemetry data.",
+    "confidence": {
+     "task": {
+      "level": "high",
+      "notes": "Task structure and goals are very clearly described."
+     },
+     "complexity": {
+      "level": "high",
+      "notes": "Clear articulation of what domain context involves (logs, telemetry) and what skills the engineers require."
+     }
+    },
+    "outcomes": [
+     {
+      "outcome_id": "O_MTTR",
+      "outcome_name": "Mean Time to Resolution",
+      "how_measured": "Time taken to successfully resolve a software incident.",
+      "outcome_unit": "hours",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_time",
+      "outcome_measure_kind": "duration",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O_Acc",
+      "outcome_name": "Fix Accuracy",
+      "how_measured": "Percentage of generated top-3 recommendations matching the ground truth resolution, validated by senior engineers.",
+      "outcome_unit": "%",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "pass_rate",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O_Trust",
+      "outcome_name": "Developer Trust Score",
+      "how_measured": "A composite score summarizing confidence, reuse likelihood, and explanation quality on 1 to 10 scales.",
+      "outcome_unit": "1-10",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O_FPR",
+      "outcome_name": "False Positive Rate",
+      "how_measured": "The percentage of retrieved or generated suggestions that were false positives.",
+      "outcome_unit": "%",
+      "outcome_direction": "down",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "other",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O_Context",
+      "outcome_name": "Context Relevance",
+      "how_measured": "The proportion of documents retrieved by the system that were rated at least 3 out of 5 by evaluating engineers.",
+      "outcome_unit": "%",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "pass_rate",
+      "outcome_measured_on": "output"
+     },
+     {
+      "outcome_id": "O_FirstTry",
+      "outcome_name": "First-Try Success Rate",
+      "how_measured": "The percentage of faults successfully diagnosed or fixed on the first attempt.",
+      "outcome_unit": "%",
+      "outcome_direction": "up",
+      "outcome_type": "performance",
+      "outcome_finding": "productivity_quality",
+      "outcome_measure_kind": "pass_rate",
+      "outcome_measured_on": "worker"
+     },
+     {
+      "outcome_id": "O_Knowledge",
+      "outcome_name": "Knowledge Transfer Score",
+      "how_measured": "A score measuring knowledge transfer to the engineers.",
+      "outcome_unit": "1-10",
+      "outcome_direction": "up",
+      "outcome_type": "subjective",
+      "outcome_finding": "secondary_outcome",
+      "outcome_measure_kind": null,
+      "outcome_measured_on": "worker"
+     }
+    ],
+    "arms": [
+     {
+      "arm_id": "C",
+      "arm_label": "Traditional Method",
+      "is_baseline": true,
+      "control_type": {
+       "value": "no_ai_concurrent",
+       "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "experienced engineers",
+       "quote": "experienced engineers sift through log files, examine code patterns",
+       "page": 1,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "experienced engineers sift through log files",
+       "page": 1,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "experienced engineers sift through log files",
+       "page": 1,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "Three organizations under signed DPAs",
+       "page": 4,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "Three organizations under signed DPAs",
+       "page": 4,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": 347,
+       "quote": "6-month controlled study: Baseline (months 1–2, 347 incidents), RAG intervention (months 3-4)",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "Traditional debugging using manual analysis, logs, and performance metrics without AI assistance.",
+       "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": null,
+       "quote": "",
+       "page": 4
+      },
+      "ai_role": {
+       "value": "none",
+       "quote": "without AI assistance.",
+       "page": 1,
+       "proposed": null,
+       "_check": "not_found"
+      },
+      "ai_use_required": {
+       "value": null,
+       "quote": "",
+       "page": 4
+      },
+      "is_agentic": {
+       "value": null,
+       "quote": "",
+       "page": 4
+      },
+      "ai_measure": {
+       "value": null,
+       "quote": "",
+       "page": 4
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Clear descriptions for the traditional control arm."
+       }
+      }
+     },
+     {
+      "arm_id": "T1",
+      "arm_label": "RAG-Based",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "The RAG-based Code Intelligence Framework consists of five core components designed to work synergistically for real-time fault diagnosis",
+       "page": 2,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "experienced engineers",
+       "quote": "experienced engineers sift through log files",
+       "page": 1,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "experienced engineers sift through log files",
+       "page": 1,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "experienced engineers sift through log files",
+       "page": 1,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "Three organizations under signed DPAs",
+       "page": 4,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "Three organizations under signed DPAs",
+       "page": 4,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "The RAG-based Code Intelligence Framework consists of five core components designed to work synergistically for real-time fault diagnosis",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "RAG-based Code Intelligence Framework combining static code analysis, dynamic logs, and performance test data.",
+       "quote": "The RAG-based Code Intelligence Framework consists of five core components designed to work synergistically for real-time fault diagnosis",
+       "page": 2,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "Mistral-7B or GPT-4",
+       "quote": "state-of-the-art LLMs such as Mistral-7B or GPT-4 as the primary reasoning engine.",
+       "page": 2,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_advice",
+       "quote": "generate human-readable explanations with actionable recommendations.",
+       "page": 2,
+       "proposed": null,
+       "_check": "near_page"
+      },
+      "ai_use_required": {
+       "value": "not_stated",
+       "quote": "",
+       "page": 2
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "generates structured outputs including root cause analysis, confidence assessments, and prioritized fix recommendations",
+       "page": 3,
+       "_check": "page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "RAG intervention (months 3–4)",
+       "page": 4,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "The primary treatment arm details are explicitly stated."
+       }
+      }
+     },
+     {
+      "arm_id": "C2",
+      "arm_label": "RAG without Reranking",
+      "is_baseline": true,
+      "control_type": {
+       "value": "other_ai",
+       "quote": "With vs No Reranking: Reranking improved accuracy by 12% (89% vs 77%).",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "experienced engineers",
+       "quote": "experienced engineers sift through log files",
+       "page": 1,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "experienced engineers sift through log files",
+       "page": 1,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "experienced engineers sift through log files",
+       "page": 1,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "Three organizations under signed DPAs",
+       "page": 4,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "Three organizations under signed DPAs",
+       "page": 4,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "With vs No Reranking: Reranking improved accuracy by 12% (89% vs 77%).",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "RAG framework without the reranking component for retrieved context items.",
+       "quote": "With vs No Reranking: Reranking improved accuracy by 12% (89% vs 77%).",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "RAG-Based",
+       "quote": "With vs No Reranking",
+       "page": 4,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_advice",
+       "quote": "generate human-readable explanations with actionable recommendations.",
+       "page": 2,
+       "proposed": null,
+       "_check": "near_page"
+      },
+      "ai_use_required": {
+       "value": "not_stated",
+       "quote": "",
+       "page": 4
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "generate human-readable explanations with actionable recommendations.",
+       "page": 2,
+       "_check": "near_page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "With vs No Reranking: Reranking improved accuracy by 12%",
+       "page": 4,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "medium",
+        "notes": "Ablation study details are brief."
+       }
+      }
+     },
+     {
+      "arm_id": "C3",
+      "arm_label": "Naive chunking",
+      "is_baseline": true,
+      "control_type": {
+       "value": "other_ai",
+       "quote": "Tree-sitter vs Naive: 30% MTTR improvement from semantic chunking.",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "experienced engineers",
+       "quote": "experienced engineers sift through log files",
+       "page": 1,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "experienced engineers sift through log files",
+       "page": 1,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "experienced engineers sift through log files",
+       "page": 1,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "Three organizations under signed DPAs",
+       "page": 4,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "Three organizations under signed DPAs",
+       "page": 4,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "Tree-sitter vs Naive: 30% MTTR improvement from semantic chunking.",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "RAG framework using naive chunking instead of semantic Tree-sitter parsing.",
+       "quote": "Tree-sitter vs Naive: 30% MTTR improvement from semantic chunking.",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "RAG-Based",
+       "quote": "Tree-sitter vs Naive",
+       "page": 4,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_advice",
+       "quote": "generate human-readable explanations with actionable recommendations.",
+       "page": 2,
+       "proposed": null,
+       "_check": "near_page"
+      },
+      "ai_use_required": {
+       "value": "not_stated",
+       "quote": "",
+       "page": 4
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "generate human-readable explanations with actionable recommendations.",
+       "page": 2,
+       "_check": "near_page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "Tree-sitter vs Naive: 30% MTTR improvement",
+       "page": 4,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "medium",
+        "notes": "Ablation specifics are sparse."
+       }
+      }
+     },
+     {
+      "arm_id": "C4",
+      "arm_label": "Mistral-7B",
+      "is_baseline": true,
+      "control_type": {
+       "value": "other_ai",
+       "quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost",
+       "page": 4,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "experienced engineers",
+       "quote": "experienced engineers sift through log files",
+       "page": 1,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "experienced engineers sift through log files",
+       "page": 1,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "experienced engineers sift through log files",
+       "page": 1,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "Three organizations under signed DPAs",
+       "page": 4,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "Three organizations under signed DPAs",
+       "page": 4,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "RAG framework utilizing the Mistral-7B model as the LLM engine.",
+       "quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost",
+       "page": 4,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "Mistral-7B",
+       "quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost",
+       "page": 4,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_advice",
+       "quote": "generate human-readable explanations with actionable recommendations.",
+       "page": 2,
+       "proposed": null,
+       "_check": "near_page"
+      },
+      "ai_use_required": {
+       "value": "not_stated",
+       "quote": "",
+       "page": 4
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "generate human-readable explanations with actionable recommendations.",
+       "page": 2,
+       "_check": "near_page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "GPT-4 vs Mistral",
+       "page": 4,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "medium",
+        "notes": "Model comparison reported succinctly in ablation section."
+       }
+      }
+     },
+     {
+      "arm_id": "T2",
+      "arm_label": "GPT-4",
+      "is_baseline": false,
+      "control_type": {
+       "value": null,
+       "quote": "The system supports both OpenAI’s GPT-4 and open-source alternatives like Mistral-7B, allowing organizations to choose",
+       "page": 3,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_population": {
+       "value": "experienced engineers",
+       "quote": "experienced engineers sift through log files",
+       "page": 1,
+       "_check": "page"
+      },
+      "sample_population_type": {
+       "value": "professionals_in_domain",
+       "quote": "experienced engineers sift through log files",
+       "page": 1,
+       "proposed": null,
+       "_check": "page"
+      },
+      "sample_expertise": {
+       "value": "expert",
+       "quote": "experienced engineers sift through log files",
+       "page": 1,
+       "_check": "page"
+      },
+      "sample_representativeness": {
+       "value": "non_representative_sample",
+       "quote": "Three organizations under signed DPAs",
+       "page": 4,
+       "_check": "page"
+      },
+      "countries": {
+       "value": [
+        "online, unspecified"
+       ],
+       "quote": "Three organizations under signed DPAs",
+       "page": 4,
+       "_check": "page"
+      },
+      "n_arm": {
+       "value": null,
+       "quote": "The system supports both OpenAI’s GPT-4 and open-source alternatives like Mistral-7B, allowing organizations to choose",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_description": {
+       "value": "RAG framework utilizing the GPT-4 model as the LLM engine.",
+       "quote": "The system supports both OpenAI’s GPT-4 and open-source alternatives like Mistral-7B, allowing organizations to choose",
+       "page": 3,
+       "_check": "page"
+      },
+      "arm_notes": null,
+      "ai_model": {
+       "value": "GPT-4",
+       "quote": "GPT-4 vs Mistral",
+       "page": 4,
+       "_check": "page"
+      },
+      "ai_role": {
+       "value": "ai_advice",
+       "quote": "generate human-readable explanations with actionable recommendations.",
+       "page": 2,
+       "proposed": null,
+       "_check": "near_page"
+      },
+      "ai_use_required": {
+       "value": "not_stated",
+       "quote": "",
+       "page": 4
+      },
+      "is_agentic": {
+       "value": false,
+       "quote": "generate human-readable explanations with actionable recommendations.",
+       "page": 2,
+       "_check": "near_page"
+      },
+      "ai_measure": {
+       "value": "experimental_access",
+       "quote": "GPT-4 vs Mistral",
+       "page": 4,
+       "_check": "page"
+      },
+      "confidence": {
+       "arm": {
+        "level": "high",
+        "notes": "Explicit comparison detailed."
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "measure": "Mean Time to Resolution",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE I, col Improvement, row Mean Time to Resolution",
+      "outcome": "O_MTTR",
+      "estimate": "E1_1",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE I"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 4.2,
+      "sd": 1.8,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Mean Time to Resolution | 4.2±1.8 hours | 1.6±0.7 hours | 62% | Statistical analysis using paired t-tests confirmed the significance of this improvement (p<0.001).",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E1_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Mean Time to Resolution | 4.2±1.8 hours | 1.6±0.7 hours | 62%",
+        4
+       ],
+       [
+        "Statistical analysis using paired t-tests confirmed the significance of this improvement (p<0.001).",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Mean Time to Resolution",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": true,
+      "source": "TABLE I, col Improvement, row Mean Time to Resolution",
+      "outcome": "O_MTTR",
+      "estimate": "E1_1",
+      "estimand_id": "E1",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE I"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 1.6,
+      "sd": 0.7,
+      "effect_reported": "62%",
+      "effect_value": -62,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": "<0.001",
+      "is_main": true,
+      "_cell_as_printed": "62%",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Comparison of mean time to resolution between traditional and RAG-based methods over the controlled study — Table I is the main comparative performance results table, and MTTR is the leading metric discussed. — sign corrected: printed +62, the means go from 4.2 to 1.6 (-61.9%)",
+      "stats_quote": "Mean Time to Resolution | 4.2±1.8 hours | 1.6±0.7 hours | 62% | Statistical analysis using paired t-tests confirmed the significance of this improvement (p<0.001).",
+      "stats_page": 4,
+      "effect_quote": "Mean Time to Resolution | 4.2±1.8 hours | 1.6±0.7 hours | 62% | Statistical analysis using paired t-tests confirmed the significance of this improvement (p<0.001).",
+      "effect_page": 4,
+      "estimate_id": "E1_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Mean Time to Resolution | 4.2±1.8 hours | 1.6±0.7 hours | 62%",
+        4
+       ],
+       [
+        "Statistical analysis using paired t-tests confirmed the significance of this improvement (p<0.001).",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Fix Accuracy",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE I, col Improvement, row Fix Accuracy (validated)",
+      "outcome": "O_Acc",
+      "estimate": "E2_1",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE I"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 65,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Fix Accuracy (validated) | 65% | 89% | +24% | The improvement in diagnostic accuracy from 65% to 89% indicates that the RAG-based approach not only works faster but also produces more reliable results",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E2_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Fix Accuracy (validated) | 65% | 89% | +24%",
+        4
+       ],
+       [
+        "The improvement in diagnostic accuracy from 65% to 89% indicates that the RAG-based approach not only works faster but also produces more reliable results",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Fix Accuracy",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE I, col Improvement, row Fix Accuracy (validated)",
+      "outcome": "O_Acc",
+      "estimate": "E2_1",
+      "estimand_id": "E2",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE I"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 89,
+      "sd": null,
+      "effect_reported": "+24%",
+      "effect_value": 24,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "percentage points",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "+24%",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Comparison of diagnostic accuracy between traditional and RAG-based methods — Main performance table in the results section evaluating accuracy.",
+      "stats_quote": "Fix Accuracy (validated) | 65% | 89% | +24% | The improvement in diagnostic accuracy from 65% to 89% indicates that the RAG-based approach not only works faster but also produces more reliable results",
+      "stats_page": 4,
+      "effect_quote": "Fix Accuracy (validated) | 65% | 89% | +24% | The improvement in diagnostic accuracy from 65% to 89% indicates that the RAG-based approach not only works faster but also produces more reliable results",
+      "effect_page": 4,
+      "estimate_id": "E2_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Fix Accuracy (validated) | 65% | 89% | +24%",
+        4
+       ],
+       [
+        "The improvement in diagnostic accuracy from 65% to 89% indicates that the RAG-based approach not only works faster but also produces more reliable results",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Developer Trust Score",
+      "measure_unit": "1-10",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE I, col Improvement, row Developer Trust Score",
+      "outcome": "O_Trust",
+      "estimate": "E3_1",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE I"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 6.3,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Developer Trust Score | 6.3/10 | 8.9/10 | +41%",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E3_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Developer Trust Score | 6.3/10 | 8.9/10 | +41%",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Developer Trust Score",
+      "measure_unit": "1-10",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE I, col Improvement, row Developer Trust Score",
+      "outcome": "O_Trust",
+      "estimate": "E3_1",
+      "estimand_id": "E3",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE I"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 8.9,
+      "sd": null,
+      "effect_reported": "+41%",
+      "effect_value": 41,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "+41%",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Comparison of developer trust score composite metric — Main performance table evaluating subjective trust score.",
+      "stats_quote": "Developer Trust Score | 6.3/10 | 8.9/10 | +41%",
+      "stats_page": 4,
+      "effect_quote": "Developer Trust Score | 6.3/10 | 8.9/10 | +41%",
+      "effect_page": 4,
+      "estimate_id": "E3_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Developer Trust Score | 6.3/10 | 8.9/10 | +41%",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "False Positive Rate",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "error_rate"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE I, col Improvement, row False Positive Rate",
+      "outcome": "O_FPR",
+      "estimate": "E4_1",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE I"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 28,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "False Positive Rate | 28% | 12% | -57%",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E4_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "False Positive Rate | 28% | 12% | -57%",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "False Positive Rate",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "other",
+       "proposed": "error_rate"
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE I, col Improvement, row False Positive Rate",
+      "outcome": "O_FPR",
+      "estimate": "E4_1",
+      "estimand_id": "E4",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE I"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 12,
+      "sd": null,
+      "effect_reported": "-57%",
+      "effect_value": -57,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "-57%",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Comparison of false positive rate between traditional and RAG-based methods — Main performance table evaluating false positive rate.",
+      "stats_quote": "False Positive Rate | 28% | 12% | -57%",
+      "stats_page": 4,
+      "effect_quote": "False Positive Rate | 28% | 12% | -57%",
+      "effect_page": 4,
+      "estimate_id": "E4_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "False Positive Rate | 28% | 12% | -57%",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Context Relevance",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE I, col Improvement, row Context Relevance",
+      "outcome": "O_Context",
+      "estimate": "E5_1",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE I"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 45,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Context Relevance | 45% | 78% | +73%",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E5_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Context Relevance | 45% | 78% | +73%",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Context Relevance",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE I, col Improvement, row Context Relevance",
+      "outcome": "O_Context",
+      "estimate": "E5_1",
+      "estimand_id": "E5",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE I"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 78,
+      "sd": null,
+      "effect_reported": "+73%",
+      "effect_value": 73,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "+73%",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Comparison of context relevance metric between traditional and RAG-based methods — Main performance table evaluating context relevance.",
+      "stats_quote": "Context Relevance | 45% | 78% | +73%",
+      "stats_page": 4,
+      "effect_quote": "Context Relevance | 45% | 78% | +73%",
+      "effect_page": 4,
+      "estimate_id": "E5_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Context Relevance | 45% | 78% | +73%",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "First-Try Success Rate",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE I, col Improvement, row First-Try Success Rate",
+      "outcome": "O_FirstTry",
+      "estimate": "E6_1",
+      "estimand_id": "E6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE I"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 42,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "First-Try Success Rate | 42% | 71% | +69%",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E6_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "First-Try Success Rate | 42% | 71% | +69%",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "First-Try Success Rate",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE I, col Improvement, row First-Try Success Rate",
+      "outcome": "O_FirstTry",
+      "estimate": "E6_1",
+      "estimand_id": "E6",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE I"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 71,
+      "sd": null,
+      "effect_reported": "+69%",
+      "effect_value": 69,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "+69%",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Comparison of first-try success rate between traditional and RAG-based methods — Main performance table evaluating first-try success rate.",
+      "stats_quote": "First-Try Success Rate | 42% | 71% | +69%",
+      "stats_page": 4,
+      "effect_quote": "First-Try Success Rate | 42% | 71% | +69%",
+      "effect_page": 4,
+      "estimate_id": "E6_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "First-Try Success Rate | 42% | 71% | +69%",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Knowledge Transfer Score",
+      "measure_unit": "1-10",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE I, col Improvement, row Knowledge Transfer Score",
+      "outcome": "O_Knowledge",
+      "estimate": "E7_1",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE I"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 5.8,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "Knowledge Transfer Score | 5.8/10 | 8.4/10 | +45%",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E7_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "Knowledge Transfer Score | 5.8/10 | 8.4/10 | +45%",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Knowledge Transfer Score",
+      "measure_unit": "1-10",
+      "outcome_class": "subjective",
+      "finding_type": {
+       "value": "secondary_outcome",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": null,
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE I, col Improvement, row Knowledge Transfer Score",
+      "outcome": "O_Knowledge",
+      "estimate": "E7_1",
+      "estimand_id": "E7",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE I"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 8.4,
+      "sd": null,
+      "effect_reported": "+45%",
+      "effect_value": 45,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "+45%",
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Comparison of subjective knowledge transfer score — Main performance table evaluating knowledge transfer score.",
+      "stats_quote": "Knowledge Transfer Score | 5.8/10 | 8.4/10 | +45%",
+      "stats_page": 4,
+      "effect_quote": "Knowledge Transfer Score | 5.8/10 | 8.4/10 | +45%",
+      "effect_page": 4,
+      "estimate_id": "E7_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Knowledge Transfer Score | 5.8/10 | 8.4/10 | +45%",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Mean Time to Resolution",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Database Issues",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col MTTR Red., row Database Issues",
+      "outcome": "O_MTTR",
+      "estimate": "E8_1",
+      "estimand_id": "E8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E8_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Mean Time to Resolution",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Database Issues",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col MTTR Red., row Database Issues",
+      "outcome": "O_MTTR",
+      "estimate": "E8_1",
+      "estimand_id": "E8",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 47,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "68%",
+      "effect_value": 68,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "68%",
+      "_se_cell_as_printed": null,
+      "_placement_quote": "Table II presents performance metrics segmented by fault categories",
+      "_placement_page": 5,
+      "result_notes": "main: Performance MTTR improvement by fault category subset — Secondary breakdown of performance metrics by fault category in Table II.",
+      "stats_quote": "Database Issues | 47 | 68% | 92% | Notably, the performance for database issues (68%), memory leaks (71%), and microservice communication (59%) directly correspond to the improvements observed in the real-world case studies.",
+      "stats_page": 5,
+      "effect_quote": "Database Issues | 47 | 68% | 92% | Notably, the performance for database issues (68%), memory leaks (71%), and microservice communication (59%) directly correspond to the improvements observed in the real-world case studies.",
+      "effect_page": 5,
+      "estimate_id": "E8_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Database Issues | 47 | 68% | 92%",
+        5
+       ],
+       [
+        "Notably, the performance for database issues (68%), memory leaks (71%), and microservice communication (59%) directly correspond to the improvements observed in the real-world case studies.",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Mean Time to Resolution",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Memory Leaks",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col MTTR Red., row Memory Leaks",
+      "outcome": "O_MTTR",
+      "estimate": "E9_1",
+      "estimand_id": "E9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E9_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Mean Time to Resolution",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Memory Leaks",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col MTTR Red., row Memory Leaks",
+      "outcome": "O_MTTR",
+      "estimate": "E9_1",
+      "estimand_id": "E9",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 32,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "71%",
+      "effect_value": 71,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "71%",
+      "_se_cell_as_printed": null,
+      "_placement_quote": "Table II presents performance metrics segmented by fault categories",
+      "_placement_page": 5,
+      "result_notes": "main: Performance MTTR improvement by fault category subset — Secondary breakdown of performance metrics by fault category in Table II.",
+      "stats_quote": "Memory Leaks | 32 | 71% | 94%",
+      "stats_page": 5,
+      "effect_quote": "Memory Leaks | 32 | 71% | 94%",
+      "effect_page": 5,
+      "estimate_id": "E9_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Memory Leaks | 32 | 71% | 94%",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Mean Time to Resolution",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "API Rate Limiting",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col MTTR Red., row API Rate Limiting",
+      "outcome": "O_MTTR",
+      "estimate": "E10_1",
+      "estimand_id": "E10",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E10_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Mean Time to Resolution",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "API Rate Limiting",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col MTTR Red., row API Rate Limiting",
+      "outcome": "O_MTTR",
+      "estimate": "E10_1",
+      "estimand_id": "E10",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 28,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "55%",
+      "effect_value": 55,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "55%",
+      "_se_cell_as_printed": null,
+      "_placement_quote": "Table II presents performance metrics segmented by fault categories",
+      "_placement_page": 5,
+      "result_notes": "main: Performance MTTR improvement by fault category subset — Secondary breakdown of performance metrics by fault category in Table II.",
+      "stats_quote": "API Rate Limiting | 28 | 55% | 85%",
+      "stats_page": 5,
+      "effect_quote": "API Rate Limiting | 28 | 55% | 85%",
+      "effect_page": 5,
+      "estimate_id": "E10_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "API Rate Limiting | 28 | 55% | 85%",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Mean Time to Resolution",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Microservice Comm.",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col MTTR Red., row Microservice Comm.",
+      "outcome": "O_MTTR",
+      "estimate": "E11_1",
+      "estimand_id": "E11",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E11_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Mean Time to Resolution",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Microservice Comm.",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col MTTR Red., row Microservice Comm.",
+      "outcome": "O_MTTR",
+      "estimate": "E11_1",
+      "estimand_id": "E11",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 41,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "59%",
+      "effect_value": 59,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "59%",
+      "_se_cell_as_printed": null,
+      "_placement_quote": "Table II presents performance metrics segmented by fault categories",
+      "_placement_page": 5,
+      "result_notes": "main: Performance MTTR improvement by fault category subset — Secondary breakdown of performance metrics by fault category in Table II.",
+      "stats_quote": "Microservice Comm. | 41 | 59% | 87%",
+      "stats_page": 5,
+      "effect_quote": "Microservice Comm. | 41 | 59% | 87%",
+      "effect_page": 5,
+      "estimate_id": "E11_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Microservice Comm. | 41 | 59% | 87%",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Mean Time to Resolution",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Deadlocks",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col MTTR Red., row Deadlocks",
+      "outcome": "O_MTTR",
+      "estimate": "E12_1",
+      "estimand_id": "E12",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E12_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Mean Time to Resolution",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Deadlocks",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col MTTR Red., row Deadlocks",
+      "outcome": "O_MTTR",
+      "estimate": "E12_1",
+      "estimand_id": "E12",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 19,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "74%",
+      "effect_value": 74,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "74%",
+      "_se_cell_as_printed": null,
+      "_placement_quote": "Table II presents performance metrics segmented by fault categories",
+      "_placement_page": 5,
+      "result_notes": "main: Performance MTTR improvement by fault category subset — Secondary breakdown of performance metrics by fault category in Table II.",
+      "stats_quote": "Deadlocks | 19 | 74% | 89%",
+      "stats_page": 5,
+      "effect_quote": "Deadlocks | 19 | 74% | 89%",
+      "effect_page": 5,
+      "estimate_id": "E12_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Deadlocks | 19 | 74% | 89%",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Mean Time to Resolution",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Cache Issues",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col MTTR Red., row Cache Issues",
+      "outcome": "O_MTTR",
+      "estimate": "E13_1",
+      "estimand_id": "E13",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E13_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Mean Time to Resolution",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Cache Issues",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col MTTR Red., row Cache Issues",
+      "outcome": "O_MTTR",
+      "estimate": "E13_1",
+      "estimand_id": "E13",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 25,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "49%",
+      "effect_value": 49,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "49%",
+      "_se_cell_as_printed": null,
+      "_placement_quote": "Table II presents performance metrics segmented by fault categories",
+      "_placement_page": 5,
+      "result_notes": "main: Performance MTTR improvement by fault category subset — Secondary breakdown of performance metrics by fault category in Table II.",
+      "stats_quote": "Cache Issues | 25 | 49% | 82%",
+      "stats_page": 5,
+      "effect_quote": "Cache Issues | 25 | 49% | 82%",
+      "effect_page": 5,
+      "estimate_id": "E13_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Cache Issues | 25 | 49% | 82%",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Mean Time to Resolution",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Configuration Drift",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col MTTR Red., row Configuration Drift",
+      "outcome": "O_MTTR",
+      "estimate": "E14_1",
+      "estimand_id": "E14",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E14_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Mean Time to Resolution",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Configuration Drift",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col MTTR Red., row Configuration Drift",
+      "outcome": "O_MTTR",
+      "estimate": "E14_1",
+      "estimand_id": "E14",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 33,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "63%",
+      "effect_value": 63,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "63%",
+      "_se_cell_as_printed": null,
+      "_placement_quote": "Table II presents performance metrics segmented by fault categories",
+      "_placement_page": 5,
+      "result_notes": "main: Performance MTTR improvement by fault category subset — Secondary breakdown of performance metrics by fault category in Table II.",
+      "stats_quote": "Configuration Drift | 33 | 63% | 91%",
+      "stats_page": 5,
+      "effect_quote": "Configuration Drift | 33 | 63% | 91%",
+      "effect_page": 5,
+      "estimate_id": "E14_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Configuration Drift | 33 | 63% | 91%",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Mean Time to Resolution",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Race Conditions",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col MTTR Red., row Race Conditions",
+      "outcome": "O_MTTR",
+      "estimate": "E15_1",
+      "estimand_id": "E15",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E15_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Mean Time to Resolution",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "Race Conditions",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col MTTR Red., row Race Conditions",
+      "outcome": "O_MTTR",
+      "estimate": "E15_1",
+      "estimand_id": "E15",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 21,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "52%",
+      "effect_value": 52,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": "52%",
+      "_se_cell_as_printed": null,
+      "_placement_quote": "Table II presents performance metrics segmented by fault categories",
+      "_placement_page": 5,
+      "result_notes": "main: Performance MTTR improvement by fault category subset — Secondary breakdown of performance metrics by fault category in Table II.",
+      "stats_quote": "Race Conditions | 21 | 52% | 79%",
+      "stats_page": 5,
+      "effect_quote": "Race Conditions | 21 | 52% | 79%",
+      "effect_page": 5,
+      "estimate_id": "E15_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Race Conditions | 21 | 52% | 79%",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Fix Accuracy",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Database Issues",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col Acc., row Database Issues",
+      "outcome": "O_Acc",
+      "estimate": "E16_1",
+      "estimand_id": "E16",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E16_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Fix Accuracy",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Database Issues",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col Acc., row Database Issues",
+      "outcome": "O_Acc",
+      "estimate": "E16_1",
+      "estimand_id": "E16",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 47,
+      "mean": 92,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "Table II presents performance metrics segmented by fault categories",
+      "_placement_page": 5,
+      "result_notes": "main: Accuracy of the RAG framework for Database Issues — Secondary breakdown of performance metrics by fault category in Table II.",
+      "stats_quote": "Database Issues | 47 | 68% | 92%",
+      "stats_page": 5,
+      "effect_quote": "Database Issues | 47 | 68% | 92%",
+      "effect_page": 5,
+      "estimate_id": "E16_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Database Issues | 47 | 68% | 92%",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Fix Accuracy",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Memory Leaks",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col Acc., row Memory Leaks",
+      "outcome": "O_Acc",
+      "estimate": "E17_1",
+      "estimand_id": "E17",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E17_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Fix Accuracy",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Memory Leaks",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col Acc., row Memory Leaks",
+      "outcome": "O_Acc",
+      "estimate": "E17_1",
+      "estimand_id": "E17",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 32,
+      "mean": 94,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "Table II presents performance metrics segmented by fault categories",
+      "_placement_page": 5,
+      "result_notes": "main: Accuracy of the RAG framework for Memory Leaks — Secondary breakdown of performance metrics by fault category in Table II.",
+      "stats_quote": "Memory Leaks | 32 | 71% | 94%",
+      "stats_page": 5,
+      "effect_quote": "Memory Leaks | 32 | 71% | 94%",
+      "effect_page": 5,
+      "estimate_id": "E17_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Memory Leaks | 32 | 71% | 94%",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Fix Accuracy",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "API Rate Limiting",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col Acc., row API Rate Limiting",
+      "outcome": "O_Acc",
+      "estimate": "E18_1",
+      "estimand_id": "E18",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E18_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Fix Accuracy",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "API Rate Limiting",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col Acc., row API Rate Limiting",
+      "outcome": "O_Acc",
+      "estimate": "E18_1",
+      "estimand_id": "E18",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 28,
+      "mean": 85,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "Table II presents performance metrics segmented by fault categories",
+      "_placement_page": 5,
+      "result_notes": "main: Accuracy of the RAG framework for API Rate Limiting — Secondary breakdown of performance metrics by fault category in Table II.",
+      "stats_quote": "API Rate Limiting | 28 | 55% | 85%",
+      "stats_page": 5,
+      "effect_quote": "API Rate Limiting | 28 | 55% | 85%",
+      "effect_page": 5,
+      "estimate_id": "E18_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "API Rate Limiting | 28 | 55% | 85%",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Fix Accuracy",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Microservice Comm.",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col Acc., row Microservice Comm.",
+      "outcome": "O_Acc",
+      "estimate": "E19_1",
+      "estimand_id": "E19",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E19_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Fix Accuracy",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Microservice Comm.",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col Acc., row Microservice Comm.",
+      "outcome": "O_Acc",
+      "estimate": "E19_1",
+      "estimand_id": "E19",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 41,
+      "mean": 87,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "Table II presents performance metrics segmented by fault categories",
+      "_placement_page": 5,
+      "result_notes": "main: Accuracy of the RAG framework for Microservice Comm. — Secondary breakdown of performance metrics by fault category in Table II.",
+      "stats_quote": "Microservice Comm. | 41 | 59% | 87%",
+      "stats_page": 5,
+      "effect_quote": "Microservice Comm. | 41 | 59% | 87%",
+      "effect_page": 5,
+      "estimate_id": "E19_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Microservice Comm. | 41 | 59% | 87%",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Fix Accuracy",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Deadlocks",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col Acc., row Deadlocks",
+      "outcome": "O_Acc",
+      "estimate": "E20_1",
+      "estimand_id": "E20",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E20_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Fix Accuracy",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Deadlocks",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col Acc., row Deadlocks",
+      "outcome": "O_Acc",
+      "estimate": "E20_1",
+      "estimand_id": "E20",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 19,
+      "mean": 89,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "Table II presents performance metrics segmented by fault categories",
+      "_placement_page": 5,
+      "result_notes": "main: Accuracy of the RAG framework for Deadlocks — Secondary breakdown of performance metrics by fault category in Table II.",
+      "stats_quote": "Deadlocks | 19 | 74% | 89%",
+      "stats_page": 5,
+      "effect_quote": "Deadlocks | 19 | 74% | 89%",
+      "effect_page": 5,
+      "estimate_id": "E20_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Deadlocks | 19 | 74% | 89%",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Fix Accuracy",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Cache Issues",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col Acc., row Cache Issues",
+      "outcome": "O_Acc",
+      "estimate": "E21_1",
+      "estimand_id": "E21",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E21_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Fix Accuracy",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Cache Issues",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col Acc., row Cache Issues",
+      "outcome": "O_Acc",
+      "estimate": "E21_1",
+      "estimand_id": "E21",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 25,
+      "mean": 82,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "Table II presents performance metrics segmented by fault categories",
+      "_placement_page": 5,
+      "result_notes": "main: Accuracy of the RAG framework for Cache Issues — Secondary breakdown of performance metrics by fault category in Table II.",
+      "stats_quote": "Cache Issues | 25 | 49% | 82%",
+      "stats_page": 5,
+      "effect_quote": "Cache Issues | 25 | 49% | 82%",
+      "effect_page": 5,
+      "estimate_id": "E21_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Cache Issues | 25 | 49% | 82%",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Fix Accuracy",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Configuration Drift",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col Acc., row Configuration Drift",
+      "outcome": "O_Acc",
+      "estimate": "E22_1",
+      "estimand_id": "E22",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E22_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Fix Accuracy",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Configuration Drift",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col Acc., row Configuration Drift",
+      "outcome": "O_Acc",
+      "estimate": "E22_1",
+      "estimand_id": "E22",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 33,
+      "mean": 91,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "Table II presents performance metrics segmented by fault categories",
+      "_placement_page": 5,
+      "result_notes": "main: Accuracy of the RAG framework for Configuration Drift — Secondary breakdown of performance metrics by fault category in Table II.",
+      "stats_quote": "Configuration Drift | 33 | 63% | 91%",
+      "stats_page": 5,
+      "effect_quote": "Configuration Drift | 33 | 63% | 91%",
+      "effect_page": 5,
+      "estimate_id": "E22_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Configuration Drift | 33 | 63% | 91%",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Fix Accuracy",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Race Conditions",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col Acc., row Race Conditions",
+      "outcome": "O_Acc",
+      "estimate": "E23_1",
+      "estimand_id": "E23",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E23_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Fix Accuracy",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Race Conditions",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "TABLE II, col Acc., row Race Conditions",
+      "outcome": "O_Acc",
+      "estimate": "E23_1",
+      "estimand_id": "E23",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from TABLE II"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": 21,
+      "mean": 79,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "Table II presents performance metrics segmented by fault categories",
+      "_placement_page": 5,
+      "result_notes": "main: Accuracy of the RAG framework for Race Conditions — Secondary breakdown of performance metrics by fault category in Table II.",
+      "stats_quote": "Race Conditions | 21 | 52% | 79%",
+      "stats_page": 5,
+      "effect_quote": "Race Conditions | 21 | 52% | 79%",
+      "effect_page": 5,
+      "estimate_id": "E23_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Race Conditions | 21 | 52% | 79%",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Fix Accuracy",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Junior engineers",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O_Acc",
+      "estimate": "E24_1",
+      "estimand_id": "E24",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E24_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Fix Accuracy",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Junior engineers",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O_Acc",
+      "estimate": "E24_1",
+      "estimand_id": "E24",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "78%",
+      "effect_value": 78,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "Junior engineers particularly benefited from this filtering, showing 78% improvement in diagnostic accuracy compared to 23% for senior engineers.",
+      "_placement_page": 5,
+      "result_notes": "main: Comparison for junior engineers subset — Discussed in the main text qualitative analysis.",
+      "stats_quote": "Junior engineers particularly benefited from this filtering, showing 78% improvement in diagnostic accuracy compared to 23% for senior engineers.",
+      "stats_page": 5,
+      "effect_quote": "Junior engineers particularly benefited from this filtering, showing 78% improvement in diagnostic accuracy compared to 23% for senior engineers.",
+      "effect_page": 5,
+      "estimate_id": "E24_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Junior engineers particularly benefited from this filtering, showing 78% improvement in diagnostic accuracy compared to 23% for senior engineers.",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Fix Accuracy",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Senior engineers",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O_Acc",
+      "estimate": "E25_1",
+      "estimand_id": "E25",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+      "stats_page": 3,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E25_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Fix Accuracy",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "Senior engineers",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O_Acc",
+      "estimate": "E25_1",
+      "estimand_id": "E25",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C",
+      "contrast_type": {
+       "value": "ai_vs_no_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "23%",
+      "effect_value": 23,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": "Junior engineers particularly benefited from this filtering, showing 78% improvement in diagnostic accuracy compared to 23% for senior engineers.",
+      "_placement_page": 5,
+      "result_notes": "main: Comparison for senior engineers subset — Discussed in the main text qualitative analysis.",
+      "stats_quote": "Junior engineers particularly benefited from this filtering, showing 78% improvement in diagnostic accuracy compared to 23% for senior engineers.",
+      "stats_page": 5,
+      "effect_quote": "Junior engineers particularly benefited from this filtering, showing 78% improvement in diagnostic accuracy compared to 23% for senior engineers.",
+      "effect_page": 5,
+      "estimate_id": "E25_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Junior engineers particularly benefited from this filtering, showing 78% improvement in diagnostic accuracy compared to 23% for senior engineers.",
+        5
+       ]
+      ]
+     },
+     {
+      "measure": "Fix Accuracy",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O_Acc",
+      "estimate": "E27_1",
+      "estimand_id": "E27",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C2",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": 77,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm",
+      "stats_quote": "With vs No Reranking: Reranking improved accuracy by 12% (89% vs 77%).",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E27_1",
+      "role": "reference",
+      "_quote_parts": [
+       [
+        "With vs No Reranking: Reranking improved accuracy by 12% (89% vs 77%).",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Fix Accuracy",
+      "measure_unit": "%",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_quality",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "pass_rate",
+       "proposed": null
+      },
+      "direction": "up",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "output",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O_Acc",
+      "estimate": "E27_1",
+      "estimand_id": "E27",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C2",
+      "contrast_type": {
+       "value": "ai_variant",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": 89,
+      "sd": null,
+      "effect_reported": "12%",
+      "effect_value": 12,
+      "effect_type": {
+       "value": "mean_difference",
+       "proposed": null
+      },
+      "effect_units": "percentage points",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Ablation study evaluating the impact of the reranking component — Ablation study reported in text.",
+      "stats_quote": "With vs No Reranking: Reranking improved accuracy by 12% (89% vs 77%).",
+      "stats_page": 4,
+      "effect_quote": "With vs No Reranking: Reranking improved accuracy by 12% (89% vs 77%).",
+      "effect_page": 4,
+      "estimate_id": "E27_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "With vs No Reranking: Reranking improved accuracy by 12% (89% vs 77%).",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Mean Time to Resolution",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O_MTTR",
+      "estimate": "E28_1",
+      "estimand_id": "E28",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C3",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "Tree-sitter vs Naive: 30% MTTR improvement from semantic chunking.",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E28_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Mean Time to Resolution",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O_MTTR",
+      "estimate": "E28_1",
+      "estimand_id": "E28",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T1",
+      "vs_arm": "C3",
+      "contrast_type": {
+       "value": "ai_variant",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "30%",
+      "effect_value": 30,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Ablation study evaluating semantic tree-sitter chunking versus naive chunking — Ablation study reported in text.",
+      "stats_quote": "Tree-sitter vs Naive: 30% MTTR improvement from semantic chunking.",
+      "stats_page": 4,
+      "effect_quote": "Tree-sitter vs Naive: 30% MTTR improvement from semantic chunking.",
+      "effect_page": 4,
+      "estimate_id": "E28_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "Tree-sitter vs Naive: 30% MTTR improvement from semantic chunking.",
+        4
+       ]
+      ]
+     },
+     {
+      "measure": "Mean Time to Resolution",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O_MTTR",
+      "estimate": "E29_1",
+      "estimand_id": "E29",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "C4",
+      "vs_arm": null,
+      "contrast_type": {
+       "value": null,
+       "proposed": null
+      },
+      "estimand_type": null,
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": null,
+      "effect_value": null,
+      "effect_type": {
+       "value": null,
+       "proposed": null
+      },
+      "effect_units": null,
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "result_notes": "reference arm; no reference statistics printed",
+      "stats_quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost",
+      "stats_page": 4,
+      "effect_quote": null,
+      "effect_page": null,
+      "estimate_id": "E29_1",
+      "role": "reference",
+      "_quote_parts": []
+     },
+     {
+      "measure": "Mean Time to Resolution",
+      "measure_unit": "hours",
+      "outcome_class": "performance",
+      "finding_type": {
+       "value": "productivity_time",
+       "proposed": null
+      },
+      "measure_kind": {
+       "value": "duration",
+       "proposed": null
+      },
+      "direction": "down",
+      "subgroup": "full sample",
+      "horizon": null,
+      "measured_on": "worker",
+      "statistic": null,
+      "cluster_level": null,
+      "estimated": false,
+      "source": "text",
+      "outcome": "O_MTTR",
+      "estimate": "E29_1",
+      "estimand_id": "E29",
+      "confidence": {
+       "results": {
+        "level": "medium",
+        "notes": "main; mapped from text"
+       }
+      },
+      "arm": "T2",
+      "vs_arm": "C4",
+      "contrast_type": {
+       "value": "ai_vs_ai",
+       "proposed": null
+      },
+      "estimand_type": "itt",
+      "n": null,
+      "n_obs": null,
+      "mean": null,
+      "sd": null,
+      "effect_reported": "24%",
+      "effect_value": 24,
+      "effect_type": {
+       "value": "percent_change",
+       "proposed": null
+      },
+      "effect_units": "percent",
+      "se": null,
+      "ci_low": null,
+      "ci_high": null,
+      "p_value": null,
+      "p_reported": null,
+      "is_main": true,
+      "_cell_as_printed": null,
+      "_se_cell_as_printed": null,
+      "_placement_quote": null,
+      "_placement_page": null,
+      "result_notes": "main: Comparison of GPT-4 versus Mistral in ablation study — Ablation study reported in text comparing LLM engines.",
+      "stats_quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost ($2.40 vs $0.15/incident).",
+      "stats_page": 4,
+      "effect_quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost ($2.40 vs $0.15/incident).",
+      "effect_page": 4,
+      "estimate_id": "E29_1",
+      "role": "main",
+      "_quote_parts": [
+       [
+        "GPT-4 vs Mistral: 24% faster resolution at 16x cost ($2.40 vs $0.15/incident).",
+        4
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "quotes": [
+  {
+   "path": "study.scale",
+   "quote": "Experimental results show a 62% reduction in mean time to resolution (MTTR)",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "study.research_design",
+   "quote": "6-month controlled study: Baseline (months 1–2, 347 incidents), RAG intervention (months 3–4), comparative analysis (months 5–6) with randomized method assignment.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.identification_strategy",
+   "quote": "comparative analysis (months 5–6) with randomized method assignment.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.experimental_design",
+   "quote": "comparative analysis (months 5–6) with randomized method assignment.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.unit_of_analysis",
+   "quote": "Baseline (months 1–2, 347 incidents)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "study.data_source",
+   "quote": "Synthetic Dataset: Generated 2.3M events... Partner Data: Three organizations under signed DPAs",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "study.sample_size",
+   "quote": "87% of participants reporting increased confidence in their diagnostic decisions.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_topic",
+   "quote": "Experimental results show a 62% reduction in mean time to resolution (MTTR)",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "study.focus_dimension",
+   "quote": "Experimental results show a 62% reduction in mean time to resolution (MTTR)",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_label",
+   "quote": "identify root causes",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].soc_major_group",
+   "quote": "identify root causes",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_structure",
+   "quote": "matched ground truth validated by senior engineers",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].task_embodiment",
+   "quote": "API failures, test failures, or performance anomalies trigger the diagnosis",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].knowledge_education",
+   "quote": "sift through log files, examine code patterns, and correlate performance metrics",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].goal_path_specification",
+   "quote": "correlating disparate data sources application logs, stack traces, code repositories, and performance test results",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].interdependence",
+   "quote": "cascading failures... intermittent issues or complex system interactions",
+   "page": 1,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].resources_context",
+   "quote": "application logs, stack traces, code repositories, and performance test results",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].control_type",
+   "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population",
+   "quote": "experienced engineers sift through log files, examine code patterns",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_population_type",
+   "quote": "experienced engineers sift through log files",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_expertise",
+   "quote": "experienced engineers sift through log files",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].sample_representativeness",
+   "quote": "Three organizations under signed DPAs",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].countries",
+   "quote": "Three organizations under signed DPAs",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].n_arm",
+   "quote": "6-month controlled study: Baseline (months 1–2, 347 incidents), RAG intervention (months 3-4)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].arm_description",
+   "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[0].ai_role",
+   "quote": "without AI assistance.",
+   "page": 1,
+   "check": "not_found"
+  },
+  {
+   "path": "tasks[0].arms[1].control_type",
+   "quote": "The RAG-based Code Intelligence Framework consists of five core components designed to work synergistically for real-time fault diagnosis",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population",
+   "quote": "experienced engineers sift through log files",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_population_type",
+   "quote": "experienced engineers sift through log files",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_expertise",
+   "quote": "experienced engineers sift through log files",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].sample_representativeness",
+   "quote": "Three organizations under signed DPAs",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].countries",
+   "quote": "Three organizations under signed DPAs",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].n_arm",
+   "quote": "The RAG-based Code Intelligence Framework consists of five core components designed to work synergistically for real-time fault diagnosis",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].arm_description",
+   "quote": "The RAG-based Code Intelligence Framework consists of five core components designed to work synergistically for real-time fault diagnosis",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_model",
+   "quote": "state-of-the-art LLMs such as Mistral-7B or GPT-4 as the primary reasoning engine.",
+   "page": 2,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_role",
+   "quote": "generate human-readable explanations with actionable recommendations.",
+   "page": 2,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[0].arms[1].is_agentic",
+   "quote": "generates structured outputs including root cause analysis, confidence assessments, and prioritized fix recommendations",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[1].ai_measure",
+   "quote": "RAG intervention (months 3–4)",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].control_type",
+   "quote": "With vs No Reranking: Reranking improved accuracy by 12% (89% vs 77%).",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population",
+   "quote": "experienced engineers sift through log files",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_population_type",
+   "quote": "experienced engineers sift through log files",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_expertise",
+   "quote": "experienced engineers sift through log files",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].sample_representativeness",
+   "quote": "Three organizations under signed DPAs",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].countries",
+   "quote": "Three organizations under signed DPAs",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].n_arm",
+   "quote": "With vs No Reranking: Reranking improved accuracy by 12% (89% vs 77%).",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].arm_description",
+   "quote": "With vs No Reranking: Reranking improved accuracy by 12% (89% vs 77%).",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_model",
+   "quote": "With vs No Reranking",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_role",
+   "quote": "generate human-readable explanations with actionable recommendations.",
+   "page": 2,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[0].arms[2].is_agentic",
+   "quote": "generate human-readable explanations with actionable recommendations.",
+   "page": 2,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[0].arms[2].ai_measure",
+   "quote": "With vs No Reranking: Reranking improved accuracy by 12%",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].control_type",
+   "quote": "Tree-sitter vs Naive: 30% MTTR improvement from semantic chunking.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_population",
+   "quote": "experienced engineers sift through log files",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_population_type",
+   "quote": "experienced engineers sift through log files",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_expertise",
+   "quote": "experienced engineers sift through log files",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].sample_representativeness",
+   "quote": "Three organizations under signed DPAs",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].countries",
+   "quote": "Three organizations under signed DPAs",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].n_arm",
+   "quote": "Tree-sitter vs Naive: 30% MTTR improvement from semantic chunking.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].arm_description",
+   "quote": "Tree-sitter vs Naive: 30% MTTR improvement from semantic chunking.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].ai_model",
+   "quote": "Tree-sitter vs Naive",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[3].ai_role",
+   "quote": "generate human-readable explanations with actionable recommendations.",
+   "page": 2,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[0].arms[3].is_agentic",
+   "quote": "generate human-readable explanations with actionable recommendations.",
+   "page": 2,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[0].arms[3].ai_measure",
+   "quote": "Tree-sitter vs Naive: 30% MTTR improvement",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].control_type",
+   "quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].sample_population",
+   "quote": "experienced engineers sift through log files",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].sample_population_type",
+   "quote": "experienced engineers sift through log files",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].sample_expertise",
+   "quote": "experienced engineers sift through log files",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].sample_representativeness",
+   "quote": "Three organizations under signed DPAs",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].countries",
+   "quote": "Three organizations under signed DPAs",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].n_arm",
+   "quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].arm_description",
+   "quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].ai_model",
+   "quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[4].ai_role",
+   "quote": "generate human-readable explanations with actionable recommendations.",
+   "page": 2,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[0].arms[4].is_agentic",
+   "quote": "generate human-readable explanations with actionable recommendations.",
+   "page": 2,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[0].arms[4].ai_measure",
+   "quote": "GPT-4 vs Mistral",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].control_type",
+   "quote": "The system supports both OpenAI’s GPT-4 and open-source alternatives like Mistral-7B, allowing organizations to choose",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].sample_population",
+   "quote": "experienced engineers sift through log files",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].sample_population_type",
+   "quote": "experienced engineers sift through log files",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].sample_expertise",
+   "quote": "experienced engineers sift through log files",
+   "page": 1,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].sample_representativeness",
+   "quote": "Three organizations under signed DPAs",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].countries",
+   "quote": "Three organizations under signed DPAs",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].n_arm",
+   "quote": "The system supports both OpenAI’s GPT-4 and open-source alternatives like Mistral-7B, allowing organizations to choose",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].arm_description",
+   "quote": "The system supports both OpenAI’s GPT-4 and open-source alternatives like Mistral-7B, allowing organizations to choose",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].ai_model",
+   "quote": "GPT-4 vs Mistral",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].arms[5].ai_role",
+   "quote": "generate human-readable explanations with actionable recommendations.",
+   "page": 2,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[0].arms[5].is_agentic",
+   "quote": "generate human-readable explanations with actionable recommendations.",
+   "page": 2,
+   "check": "near_page"
+  },
+  {
+   "path": "tasks[0].arms[5].ai_measure",
+   "quote": "GPT-4 vs Mistral",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[0].stats",
+   "quote": "Mean Time to Resolution | 4.2±1.8 hours | 1.6±0.7 hours | 62% | Statistical analysis using paired t-tests confirmed the significance of this improvement (p<0.001).",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[1].stats",
+   "quote": "Mean Time to Resolution | 4.2±1.8 hours | 1.6±0.7 hours | 62% | Statistical analysis using paired t-tests confirmed the significance of this improvement (p<0.001).",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[1].effect",
+   "quote": "Mean Time to Resolution | 4.2±1.8 hours | 1.6±0.7 hours | 62% | Statistical analysis using paired t-tests confirmed the significance of this improvement (p<0.001).",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[2].stats",
+   "quote": "Fix Accuracy (validated) | 65% | 89% | +24% | The improvement in diagnostic accuracy from 65% to 89% indicates that the RAG-based approach not only works faster but also produces more reliable results",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[3].stats",
+   "quote": "Fix Accuracy (validated) | 65% | 89% | +24% | The improvement in diagnostic accuracy from 65% to 89% indicates that the RAG-based approach not only works faster but also produces more reliable results",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[3].effect",
+   "quote": "Fix Accuracy (validated) | 65% | 89% | +24% | The improvement in diagnostic accuracy from 65% to 89% indicates that the RAG-based approach not only works faster but also produces more reliable results",
+   "page": 4,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[4].stats",
+   "quote": "Developer Trust Score | 6.3/10 | 8.9/10 | +41%",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[5].stats",
+   "quote": "Developer Trust Score | 6.3/10 | 8.9/10 | +41%",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[5].effect",
+   "quote": "Developer Trust Score | 6.3/10 | 8.9/10 | +41%",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[6].stats",
+   "quote": "False Positive Rate | 28% | 12% | -57%",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[7].stats",
+   "quote": "False Positive Rate | 28% | 12% | -57%",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[7].effect",
+   "quote": "False Positive Rate | 28% | 12% | -57%",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[8].stats",
+   "quote": "Context Relevance | 45% | 78% | +73%",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[9].stats",
+   "quote": "Context Relevance | 45% | 78% | +73%",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[9].effect",
+   "quote": "Context Relevance | 45% | 78% | +73%",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[10].stats",
+   "quote": "First-Try Success Rate | 42% | 71% | +69%",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[11].stats",
+   "quote": "First-Try Success Rate | 42% | 71% | +69%",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[11].effect",
+   "quote": "First-Try Success Rate | 42% | 71% | +69%",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[12].stats",
+   "quote": "Knowledge Transfer Score | 5.8/10 | 8.4/10 | +45%",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[13].stats",
+   "quote": "Knowledge Transfer Score | 5.8/10 | 8.4/10 | +45%",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[13].effect",
+   "quote": "Knowledge Transfer Score | 5.8/10 | 8.4/10 | +45%",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[14].stats",
+   "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[15].stats",
+   "quote": "Database Issues | 47 | 68% | 92% | Notably, the performance for database issues (68%), memory leaks (71%), and microservice communication (59%) directly correspond to the improvements observed in the real-world case studies.",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[15].effect",
+   "quote": "Database Issues | 47 | 68% | 92% | Notably, the performance for database issues (68%), memory leaks (71%), and microservice communication (59%) directly correspond to the improvements observed in the real-world case studies.",
+   "page": 5,
+   "check": "fragments"
+  },
+  {
+   "path": "tasks[0].results[16].stats",
+   "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[17].stats",
+   "quote": "Memory Leaks | 32 | 71% | 94%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[17].effect",
+   "quote": "Memory Leaks | 32 | 71% | 94%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[18].stats",
+   "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[19].stats",
+   "quote": "API Rate Limiting | 28 | 55% | 85%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[19].effect",
+   "quote": "API Rate Limiting | 28 | 55% | 85%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[20].stats",
+   "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[21].stats",
+   "quote": "Microservice Comm. | 41 | 59% | 87%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[21].effect",
+   "quote": "Microservice Comm. | 41 | 59% | 87%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[22].stats",
+   "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[23].stats",
+   "quote": "Deadlocks | 19 | 74% | 89%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[23].effect",
+   "quote": "Deadlocks | 19 | 74% | 89%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[24].stats",
+   "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[25].stats",
+   "quote": "Cache Issues | 25 | 49% | 82%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[25].effect",
+   "quote": "Cache Issues | 25 | 49% | 82%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[26].stats",
+   "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[27].stats",
+   "quote": "Configuration Drift | 33 | 63% | 91%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[27].effect",
+   "quote": "Configuration Drift | 33 | 63% | 91%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[28].stats",
+   "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[29].stats",
+   "quote": "Race Conditions | 21 | 52% | 79%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[29].effect",
+   "quote": "Race Conditions | 21 | 52% | 79%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[30].stats",
+   "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[31].stats",
+   "quote": "Database Issues | 47 | 68% | 92%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[31].effect",
+   "quote": "Database Issues | 47 | 68% | 92%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[32].stats",
+   "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[33].stats",
+   "quote": "Memory Leaks | 32 | 71% | 94%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[33].effect",
+   "quote": "Memory Leaks | 32 | 71% | 94%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[34].stats",
+   "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[35].stats",
+   "quote": "API Rate Limiting | 28 | 55% | 85%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[35].effect",
+   "quote": "API Rate Limiting | 28 | 55% | 85%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[36].stats",
+   "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[37].stats",
+   "quote": "Microservice Comm. | 41 | 59% | 87%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[37].effect",
+   "quote": "Microservice Comm. | 41 | 59% | 87%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[38].stats",
+   "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[39].stats",
+   "quote": "Deadlocks | 19 | 74% | 89%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[39].effect",
+   "quote": "Deadlocks | 19 | 74% | 89%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[40].stats",
+   "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[41].stats",
+   "quote": "Cache Issues | 25 | 49% | 82%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[41].effect",
+   "quote": "Cache Issues | 25 | 49% | 82%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[42].stats",
+   "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[43].stats",
+   "quote": "Configuration Drift | 33 | 63% | 91%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[43].effect",
+   "quote": "Configuration Drift | 33 | 63% | 91%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[44].stats",
+   "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[45].stats",
+   "quote": "Race Conditions | 21 | 52% | 79%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[45].effect",
+   "quote": "Race Conditions | 21 | 52% | 79%",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[46].stats",
+   "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[47].stats",
+   "quote": "Junior engineers particularly benefited from this filtering, showing 78% improvement in diagnostic accuracy compared to 23% for senior engineers.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[47].effect",
+   "quote": "Junior engineers particularly benefited from this filtering, showing 78% improvement in diagnostic accuracy compared to 23% for senior engineers.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[48].stats",
+   "quote": "Traditional Method: Teams spent 4.8 hours analyzing logs from 12 services, initially focusing on database performance",
+   "page": 3,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[49].stats",
+   "quote": "Junior engineers particularly benefited from this filtering, showing 78% improvement in diagnostic accuracy compared to 23% for senior engineers.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[49].effect",
+   "quote": "Junior engineers particularly benefited from this filtering, showing 78% improvement in diagnostic accuracy compared to 23% for senior engineers.",
+   "page": 5,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[50].stats",
+   "quote": "With vs No Reranking: Reranking improved accuracy by 12% (89% vs 77%).",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[51].stats",
+   "quote": "With vs No Reranking: Reranking improved accuracy by 12% (89% vs 77%).",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[51].effect",
+   "quote": "With vs No Reranking: Reranking improved accuracy by 12% (89% vs 77%).",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[52].stats",
+   "quote": "Tree-sitter vs Naive: 30% MTTR improvement from semantic chunking.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[53].stats",
+   "quote": "Tree-sitter vs Naive: 30% MTTR improvement from semantic chunking.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[53].effect",
+   "quote": "Tree-sitter vs Naive: 30% MTTR improvement from semantic chunking.",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[54].stats",
+   "quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[55].stats",
+   "quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost ($2.40 vs $0.15/incident).",
+   "page": 4,
+   "check": "page"
+  },
+  {
+   "path": "tasks[0].results[55].effect",
+   "quote": "GPT-4 vs Mistral: 24% faster resolution at 16x cost ($2.40 vs $0.15/incident).",
+   "page": 4,
+   "check": "page"
+  }
+ ],
+ "issues": [
+  {
+   "path": "tasks[0].arms[0].ai_role",
+   "code": "quote_not_found",
+   "severity": "fail",
+   "message": "quote not found in the PDF text (p. 1): \"without AI assistance.\""
+  },
+  {
+   "path": "study.sample_size",
+   "code": "number_not_in_quote",
+   "severity": "fail",
+   "message": "sample_size = -1 does not appear in its quote"
+  },
+  {
+   "path": "tasks[0].results[1].effect_value",
+   "code": "sign_corrected",
+   "severity": "info",
+   "message": "the sign of the percent change was corrected from the two arms' means (see result_notes)"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[TABLE I].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Traditional” of TABLE I is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[TABLE I].panels[0].header[2]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “RAG-Based” of TABLE I is never cited although the panel is in use"
+  },
+  {
+   "severity": "warn",
+   "path": "exhibits[TABLE II].panels[0].header[1]",
+   "code": "exhibit_column_unreferenced",
+   "message": "column “Inst.” of TABLE II is never cited although the panel is in use"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O_Knowledge"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O_MTTR"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O_Trust"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O_FPR"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O_FirstTry"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C2 on O_Context"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O_Knowledge"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O_Trust"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O_Acc"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O_FPR"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O_FirstTry"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C3 on O_Context"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C4 on O_Knowledge"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C4 on O_MTTR"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C4 on O_Trust"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C4 on O_Acc"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C4 on O_FPR"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C4 on O_FirstTry"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T1 vs C4 on O_Context"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O_Knowledge"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O_MTTR"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O_Trust"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O_Acc"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O_FPR"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O_FirstTry"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C on O_Context"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C2 on O_Knowledge"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C2 on O_MTTR"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C2 on O_Trust"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C2 on O_Acc"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C2 on O_FPR"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C2 on O_FirstTry"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C2 on O_Context"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C3 on O_Knowledge"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C3 on O_MTTR"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C3 on O_Trust"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C3 on O_Acc"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C3 on O_FPR"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C3 on O_FirstTry"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C3 on O_Context"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C4 on O_Knowledge"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C4 on O_Trust"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C4 on O_Acc"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C4 on O_FPR"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C4 on O_FirstTry"
+  },
+  {
+   "severity": "info",
+   "path": "estimands[T1]",
+   "code": "grid_gap",
+   "message": "task T1: no estimand for T2 vs C4 on O_Context"
+  },
+  {
+   "severity": "warn",
+   "path": "estimates[E1_1]",
+   "code": "pm_unlabelled",
+   "message": "a ± value with no SD or SE label in the table: check which it is before it enters a standardised difference"
+  }
+ ]
+}

@@ -1,0 +1,1158 @@
+{
+ "tables": [
+  {
+   "id": "Table 1",
+   "page": 3,
+   "caption": "Summary of anchoring evidence",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Source",
+      "Design",
+      "Population / task",
+      "Headline effect"
+     ],
+     "rows": [
+      [
+       "Peng et al. (2023)",
+       "Controlled experiment",
+       "Recruited developers; greenfield HTTP server",
+       "55.8% faster"
+      ],
+      [
+       "Paradis et al. (2024)",
+       "Randomized trial, n = 96",
+       "Google engineers; enterprise task",
+       "≈ 21% faster (wide CI)"
+      ],
+      [
+       "Becker et al. (2025)",
+       "RCT, 16 developers, 246 issues",
+       "Experts, mature own repositories",
+       "19% slower"
+      ],
+      [
+       "DORA (2024)",
+       "Survey, n > 39,000",
+       "Global practitioners",
+       "Throughput −1.5%, stability −7.2% per +25% adoption"
+      ]
+     ],
+     "markdown": "| Source | Design | Population / task | Headline effect |\n|---|---|---|---|\n| Peng et al. (2023) | Controlled experiment | Recruited developers; greenfield HTTP server | 55.8% faster |\n| Paradis et al. (2024) | Randomized trial, n = 96 | Google engineers; enterprise task | ≈ 21% faster (wide CI) |\n| Becker et al. (2025) | RCT, 16 developers, 246 issues | Experts, mature own repositories | 19% slower |\n| DORA (2024) | Survey, n > 39,000 | Global practitioners | Throughput −1.5%, stability −7.2% per +25% adoption |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 11,
+   "cells_found": 11,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 2",
+   "page": 4,
+   "caption": "Net lead-time change by coding share and evidence source (Part A)",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Coding share of lead time (p)",
+      "Peng 2023 (m = 0.442)",
+      "Google 2024 (m = 0.79)",
+      "METR 2025 (m = 1.19)"
+     ],
+     "rows": [
+      [
+       "20%",
+       "−11.2%",
+       "−4.2%",
+       "+3.8%"
+      ],
+      [
+       "30%",
+       "−16.7%",
+       "−6.3%",
+       "+5.7%"
+      ],
+      [
+       "40%",
+       "−22.3%",
+       "−8.4%",
+       "+7.6%"
+      ]
+     ],
+     "markdown": "| Coding share of lead time (p) | Peng 2023 (m = 0.442) | Google 2024 (m = 0.79) | METR 2025 (m = 1.19) |\n|---|---|---|---|\n| 20% | −11.2% | −4.2% | +3.8% |\n| 30% | −16.7% | −6.3% | +5.7% |\n| 40% | −22.3% | −8.4% | +7.6% |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 12,
+   "cells_found": 12,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 3",
+   "page": 4,
+   "caption": "Review waiting time under rising change volume (baseline ρ = 0.60, single-server approximation)",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Change-volume increase",
+      "New utilization",
+      "Relative wait factor",
+      "Wait vs baseline"
+     ],
+     "rows": [
+      [
+       "0%",
+       "0.60",
+       "1.5",
+       "1.0×"
+      ],
+      [
+       "+25%",
+       "0.75",
+       "3.0",
+       "2.0×"
+      ],
+      [
+       "+50%",
+       "0.90",
+       "9.0",
+       "6.0×"
+      ],
+      [
+       "+66%",
+       "≈ 1.00",
+       "unbounded",
+       "queue grows without limit"
+      ]
+     ],
+     "markdown": "| Change-volume increase | New utilization | Relative wait factor | Wait vs baseline |\n|---|---|---|---|\n| 0% | 0.60 | 1.5 | 1.0× |\n| +25% | 0.75 | 3.0 | 2.0× |\n| +50% | 0.90 | 9.0 | 6.0× |\n| +66% | ≈ 1.00 | unbounded | queue grows without limit |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 14,
+   "cells_found": 14,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 4",
+   "page": 6,
+   "caption": "Simulated lead-time change versus the no-AI baseline (ungoverned)",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Baseline ρ₀",
+      "Review size s",
+      "METR (m = 1.19)",
+      "No coding effect (m = 1.00)",
+      "Google (m = 0.79)",
+      "Peng (m = 0.442)"
+     ],
+     "rows": [
+      [
+       "0.5",
+       "1.0",
+       "+5.7%",
+       "+0.0%",
+       "−5.8%",
+       "−15.1%"
+      ],
+      [
+       "0.5",
+       "1.2",
+       "+7.8%",
+       "+2.8%",
+       "−2.8%",
+       "−9.7%"
+      ],
+      [
+       "0.6",
+       "1.0",
+       "+4.9%",
+       "+0.0%",
+       "−5.4%",
+       "−12.1%"
+      ],
+      [
+       "0.6",
+       "1.2",
+       "+8.9%",
+       "+5.2%",
+       "+2.3%",
+       "+19.8%†"
+      ],
+      [
+       "0.7",
+       "1.0",
+       "+4.6%",
+       "+0.0%",
+       "−3.7%",
+       "+2.4%†"
+      ],
+      [
+       "0.7",
+       "1.2",
+       "+12.1%",
+       "+11.7%",
+       "+25.4%†",
+       "unbounded"
+      ],
+      [
+       "0.8",
+       "1.0",
+       "+2.2%",
+       "+0.0%",
+       "+2.1%",
+       "unbounded"
+      ],
+      [
+       "0.8",
+       "1.2",
+       "+21.3%",
+       "+41.7%†",
+       "unbounded",
+       "unbounded"
+      ]
+     ],
+     "markdown": "| Baseline ρ₀ | Review size s | METR (m = 1.19) | No coding effect (m = 1.00) | Google (m = 0.79) | Peng (m = 0.442) |\n|---|---|---|---|---|---|\n| 0.5 | 1.0 | +5.7% | +0.0% | −5.8% | −15.1% |\n| 0.5 | 1.2 | +7.8% | +2.8% | −2.8% | −9.7% |\n| 0.6 | 1.0 | +4.9% | +0.0% | −5.4% | −12.1% |\n| 0.6 | 1.2 | +8.9% | +5.2% | +2.3% | +19.8%† |\n| 0.7 | 1.0 | +4.6% | +0.0% | −3.7% | +2.4%† |\n| 0.7 | 1.2 | +12.1% | +11.7% | +25.4%† | unbounded |\n| 0.8 | 1.0 | +2.2% | +0.0% | +2.1% | unbounded |\n| 0.8 | 1.2 | +21.3% | +41.7%† | unbounded | unbounded |"
+    }
+   ],
+   "notes": "† Effective utilization 0.90–0.99, so the value depends on run length. Unbounded: effective utilization of 1 or more, so the queue grows for the whole run and no stable lead time exists. Effective utilization = ρ₀ · s · 7 / (3m + 4).",
+   "cells_checked": 44,
+   "cells_found": 44,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 5",
+   "page": 7,
+   "caption": "Governance options at s = 1.2: lead-time change / throughput change versus the no-AI baseline at the same ρ₀",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "ρ₀",
+      "Effect",
+      "Ungoverned",
+      "Pull gate (6)",
+      "+1 reviewer"
+     ],
+     "rows": [
+      [
+       "0.7",
+       "METR (m = 1.19)",
+       "+11.6% / −8%",
+       "+10.5% / −10%",
+       "+3.4% / −7%"
+      ],
+      [
+       "0.7",
+       "No coding effect",
+       "+12.3% / +0%",
+       "+6.6% / −5%",
+       "−1.9% / −0%"
+      ],
+      [
+       "0.7",
+       "Google (m = 0.79)",
+       "+24.1% / +10%",
+       "+2.6% / +2%",
+       "−7.4% / +10%"
+      ],
+      [
+       "0.7",
+       "Peng (m = 0.442)",
+       "> +100% (saturated) / +19%",
+       "−1.9% / +9%",
+       "−14.9% / +31%"
+      ],
+      [
+       "0.8",
+       "METR (m = 1.19)",
+       "+21.3% / −8%",
+       "+9.2% / −13%",
+       "−1.4% / −7%"
+      ],
+      [
+       "0.8",
+       "No coding effect",
+       "+46.4% / −0%",
+       "+6.5% / −9%",
+       "−5.5% / +0%"
+      ],
+      [
+       "0.8",
+       "Google (m = 0.79)",
+       "> +100% (saturated) / +5%",
+       "+3.4% / −6%",
+       "−9.9% / +10%"
+      ],
+      [
+       "0.8",
+       "Peng (m = 0.442)",
+       "> +100% (saturated) / +4%",
+       "−0.9% / −1%",
+       "−14.0% / +32%"
+      ]
+     ],
+     "markdown": "| ρ₀ | Effect | Ungoverned | Pull gate (6) | +1 reviewer |\n|---|---|---|---|---|\n| 0.7 | METR (m = 1.19) | +11.6% / −8% | +10.5% / −10% | +3.4% / −7% |\n| 0.7 | No coding effect | +12.3% / +0% | +6.6% / −5% | −1.9% / −0% |\n| 0.7 | Google (m = 0.79) | +24.1% / +10% | +2.6% / +2% | −7.4% / +10% |\n| 0.7 | Peng (m = 0.442) | > +100% (saturated) / +19% | −1.9% / +9% | −14.9% / +31% |\n| 0.8 | METR (m = 1.19) | +21.3% / −8% | +9.2% / −13% | −1.4% / −7% |\n| 0.8 | No coding effect | +46.4% / −0% | +6.5% / −9% | −5.5% / +0% |\n| 0.8 | Google (m = 0.79) | > +100% (saturated) / +5% | +3.4% / −6% | −9.9% / +10% |\n| 0.8 | Peng (m = 0.442) | > +100% (saturated) / +4% | −0.9% / −1% | −14.0% / +32% |"
+    }
+   ],
+   "notes": "Baseline throughput is 1.42 merged changes per day. 16 replications per cell; standard errors of lead-time change are below 0.6 points for governed cells and 0.4–42 points for ungoverned cells, the largest where the queue is saturated. Results are in dcm_governance_options.csv.",
+   "cells_checked": 38,
+   "cells_found": 38,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 6",
+   "page": 8,
+   "caption": "Pull requests by repository, 1 June 2024 onward (medians)",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Repository",
+      "Other (n)",
+      "AI (n)",
+      "Lead, other (h)",
+      "Lead, AI (h)",
+      "Size, other (lines)",
+      "Size, AI (lines)"
+     ],
+     "rows": [
+      [
+       "rails/rails",
+       "656",
+       "62",
+       "12.7",
+       "46.8",
+       "17",
+       "28"
+      ],
+      [
+       "PrestaShop/PrestaShop",
+       "1,361",
+       "59",
+       "68.0",
+       "337.1",
+       "56",
+       "138"
+      ],
+      [
+       "moby/moby",
+       "1,454",
+       "29",
+       "20.2",
+       "90.6",
+       "41",
+       "229"
+      ],
+      [
+       "microsoft/vscode",
+       "1,022",
+       "13",
+       "1.9",
+       "19.9",
+       "35",
+       "154"
+      ],
+      [
+       "symfony/symfony",
+       "593",
+       "12",
+       "18.9",
+       "12.4",
+       "42",
+       "28"
+      ],
+      [
+       "opencv/opencv",
+       "682",
+       "8",
+       "22.4",
+       "32.4",
+       "15",
+       "19"
+      ],
+      [
+       "containerd/containerd",
+       "1,449",
+       "5",
+       "37.9",
+       "132.7",
+       "26",
+       "175"
+      ],
+      [
+       "doctrine/orm",
+       "420",
+       "2",
+       "60.9",
+       "225.6",
+       "54",
+       "77"
+      ],
+      [
+       "laravel/framework",
+       "9",
+       "1",
+       "0.1",
+       "906.0",
+       "6",
+       "413"
+      ],
+      [
+       "composer/composer",
+       "24",
+       "0",
+       "143.4",
+       "–",
+       "24",
+       "–"
+      ],
+      [
+       "wordpress-mobile/WordPress-Android",
+       "427",
+       "0",
+       "22.7",
+       "–",
+       "16",
+       "–"
+      ],
+      [
+       "php/php-src",
+       "1",
+       "0",
+       "1,586.3",
+       "–",
+       "68",
+       "–"
+      ],
+      [
+       "hashicorp/terraform",
+       "287",
+       "0",
+       "25.2",
+       "–",
+       "78",
+       "–"
+      ],
+      [
+       "All",
+       "8,385",
+       "191",
+       "22.3",
+       "111.7",
+       "31",
+       "71"
+      ]
+     ],
+     "markdown": "| Repository | Other (n) | AI (n) | Lead, other (h) | Lead, AI (h) | Size, other (lines) | Size, AI (lines) |\n|---|---|---|---|---|---|---|\n| rails/rails | 656 | 62 | 12.7 | 46.8 | 17 | 28 |\n| PrestaShop/PrestaShop | 1,361 | 59 | 68.0 | 337.1 | 56 | 138 |\n| moby/moby | 1,454 | 29 | 20.2 | 90.6 | 41 | 229 |\n| microsoft/vscode | 1,022 | 13 | 1.9 | 19.9 | 35 | 154 |\n| symfony/symfony | 593 | 12 | 18.9 | 12.4 | 42 | 28 |\n| opencv/opencv | 682 | 8 | 22.4 | 32.4 | 15 | 19 |\n| containerd/containerd | 1,449 | 5 | 37.9 | 132.7 | 26 | 175 |\n| doctrine/orm | 420 | 2 | 60.9 | 225.6 | 54 | 77 |\n| laravel/framework | 9 | 1 | 0.1 | 906.0 | 6 | 413 |\n| composer/composer | 24 | 0 | 143.4 | – | 24 | – |\n| wordpress-mobile/WordPress-Android | 427 | 0 | 22.7 | – | 16 | – |\n| php/php-src | 1 | 0 | 1,586.3 | – | 68 | – |\n| hashicorp/terraform | 287 | 0 | 25.2 | – | 78 | – |\n| All | 8,385 | 191 | 22.3 | 111.7 | 31 | 71 |"
+    }
+   ],
+   "notes": "Overall medians mix repositories with different norms (for example, repositories with many AI pull requests also have longer lead times), so the model comparisons below are within repository and quarter.",
+   "cells_checked": 60,
+   "cells_found": 60,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 7",
+   "page": 8,
+   "caption": "Effect of AI attribution on lead time (log-linear models and robustness checks)",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Specification",
+      "Estimate",
+      "95% CI",
+      "p"
+     ],
+     "rows": [
+      [
+       "Unadjusted, repository effects",
+       "+203%",
+       "+128% to +302%",
+       "< 0.001"
+      ],
+      [
+       "Adjusted for size and commit count",
+       "+88%",
+       "+47% to +141%",
+       "< 0.001"
+      ],
+      [
+       "Adjusted, plus quarter effects (primary)",
+       "+93%",
+       "+49% to +150%",
+       "< 0.001"
+      ],
+      [
+       "Randomization test, same model (within repo × quarter): 0 of 1,000 shuffles as extreme",
+       "n/a",
+       "n/a",
+       "< 0.002"
+      ],
+      [
+       "Randomization test, within repository only (no quarter)",
+       "n/a",
+       "n/a",
+       "< 0.002"
+      ],
+      [
+       "Leave out moby (lowest leave-one-out estimate)",
+       "+82%",
+       "+37% to +143%",
+       "< 0.001"
+      ],
+      [
+       "Leave out rails (previously dominant)",
+       "+99%",
+       "+47% to +168%",
+       "< 0.001"
+      ],
+      [
+       "Leave out prestashop",
+       "+98%",
+       "+44% to +173%",
+       "< 0.001"
+      ],
+      [
+       "Leave out vscode",
+       "+89%",
+       "+46% to +146%",
+       "< 0.001"
+      ],
+      [
+       "moby/moby alone (29 AI)",
+       "+158%",
+       "+39% to +378%",
+       "0.003"
+      ],
+      [
+       "PrestaShop/PrestaShop alone (59 AI)",
+       "+42%",
+       "−8% to +120%",
+       "0.112"
+      ],
+      [
+       "rails/rails alone (62 AI)",
+       "+36%",
+       "−19% to +126%",
+       "0.241"
+      ],
+      [
+       "microsoft/vscode alone (13 AI)",
+       "+120%",
+       "−41% to +721%",
+       "0.242"
+      ],
+      [
+       "symfony/symfony alone (12 AI)",
+       "+33%",
+       "−58% to +327%",
+       "0.629"
+      ],
+      [
+       "opencv/opencv alone (8 AI)",
+       "+55%",
+       "−35% to +268%",
+       "0.320"
+      ],
+      [
+       "Random-effects meta-analysis, six repositories",
+       "+60%",
+       "+23% to +108%",
+       "< 0.001"
+      ],
+      [
+       "  same, t-interval with 5 degrees of freedom",
+       "+60%",
+       "+13% to +126%",
+       "0.017"
+      ],
+      [
+       "Coarsened exact matching (54 cells, 191 AI matched)",
+       "+158%",
+       "+94% to +249%",
+       "< 0.001"
+      ],
+      [
+       "Lead time ≤ 90 days only (sensitivity)",
+       "+135%",
+       "+82% to +205%",
+       "< 0.001"
+      ],
+      [
+       "Change size (lines), adjusted, AI vs other",
+       "−7%",
+       "−26% to +18%",
+       "0.550"
+      ]
+     ],
+     "markdown": "| Specification | Estimate | 95% CI | p |\n|---|---|---|---|\n| Unadjusted, repository effects | +203% | +128% to +302% | < 0.001 |\n| Adjusted for size and commit count | +88% | +47% to +141% | < 0.001 |\n| Adjusted, plus quarter effects (primary) | +93% | +49% to +150% | < 0.001 |\n| Randomization test, same model (within repo × quarter): 0 of 1,000 shuffles as extreme | n/a | n/a | < 0.002 |\n| Randomization test, within repository only (no quarter) | n/a | n/a | < 0.002 |\n| Leave out moby (lowest leave-one-out estimate) | +82% | +37% to +143% | < 0.001 |\n| Leave out rails (previously dominant) | +99% | +47% to +168% | < 0.001 |\n| Leave out prestashop | +98% | +44% to +173% | < 0.001 |\n| Leave out vscode | +89% | +46% to +146% | < 0.001 |\n| moby/moby alone (29 AI) | +158% | +39% to +378% | 0.003 |\n| PrestaShop/PrestaShop alone (59 AI) | +42% | −8% to +120% | 0.112 |\n| rails/rails alone (62 AI) | +36% | −19% to +126% | 0.241 |\n| microsoft/vscode alone (13 AI) | +120% | −41% to +721% | 0.242 |\n| symfony/symfony alone (12 AI) | +33% | −58% to +327% | 0.629 |\n| opencv/opencv alone (8 AI) | +55% | −35% to +268% | 0.320 |\n| Random-effects meta-analysis, six repositories | +60% | +23% to +108% | < 0.001 |\n| same, t-interval with 5 degrees of freedom | +60% | +13% to +126% | 0.017 |\n| Coarsened exact matching (54 cells, 191 AI matched) | +158% | +94% to +249% | < 0.001 |\n| Lead time ≤ 90 days only (sensitivity) | +135% | +82% to +205% | < 0.001 |\n| Change size (lines), adjusted, AI vs other | −7% | −26% to +18% | 0.550 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 60,
+   "cells_found": 60,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 8",
+   "page": 10,
+   "caption": "Turnaround and outcome by agent, AIDev-pop (repositories with more than 100 stars)",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Agent",
+      "Accepted PRs (n)",
+      "Median hours to accept",
+      "Merged share",
+      "Rejected PRs (n)",
+      "Median hours to reject",
+      "Closed-unmerged share",
+      "Accept time vs human (Cliff’s δ)"
+     ],
+     "rows": [
+      [
+       "Human (baseline)",
+       "5,081",
+       "3.89",
+       "76.8%",
+       "1,068",
+       "27.55",
+       "16.1%",
+       "baseline"
+      ],
+      [
+       "OpenAI Codex",
+       "18,004",
+       "0.014",
+       "82.6%",
+       "2,989",
+       "1.65",
+       "13.7%",
+       "−0.72 large"
+      ],
+      [
+       "Cursor",
+       "1,005",
+       "0.64",
+       "65.2%",
+       "342",
+       "5.80",
+       "22.2%",
+       "−0.28 small"
+      ],
+      [
+       "Claude Code",
+       "271",
+       "1.47",
+       "59.0%",
+       "109",
+       "8.26",
+       "23.8%",
+       "−0.13 negligible"
+      ],
+      [
+       "Devin",
+       "2,595",
+       "2.27",
+       "53.8%",
+       "2,078",
+       "94.04",
+       "43.0%",
+       "−0.06 negligible"
+      ],
+      [
+       "GitHub Copilot",
+       "2,139",
+       "17.65",
+       "43.0%",
+       "1,752",
+       "7.33",
+       "35.2%",
+       "+0.25 small"
+      ]
+     ],
+     "markdown": "| Agent | Accepted PRs (n) | Median hours to accept | Merged share | Rejected PRs (n) | Median hours to reject | Closed-unmerged share | Accept time vs human (Cliff’s δ) |\n|---|---|---|---|---|---|---|---|\n| Human (baseline) | 5,081 | 3.89 | 76.8% | 1,068 | 27.55 | 16.1% | baseline |\n| OpenAI Codex | 18,004 | 0.014 | 82.6% | 2,989 | 1.65 | 13.7% | −0.72 large |\n| Cursor | 1,005 | 0.64 | 65.2% | 342 | 5.80 | 22.2% | −0.28 small |\n| Claude Code | 271 | 1.47 | 59.0% | 109 | 8.26 | 23.8% | −0.13 negligible |\n| Devin | 2,595 | 2.27 | 53.8% | 2,078 | 94.04 | 43.0% | −0.06 negligible |\n| GitHub Copilot | 2,139 | 17.65 | 43.0% | 1,752 | 7.33 | 35.2% | +0.25 small |"
+    }
+   ],
+   "notes": "Shares are of all pull requests by that agent, so agentic shares exclude pull requests still open. Positive δ means accepted pull requests took longer than the human baseline; all accept-time differences are significant at p < 0.05 (Mann–Whitney U). Source: productivity.ipynb (Li, Zhang & Hassan, 2025); the human baseline is not star-filtered.",
+   "cells_checked": 41,
+   "cells_found": 41,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 9",
+   "page": 10,
+   "caption": "Who reviewed the pull requests (share of PRs, %)",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "Agent",
+      "No explicit review",
+      "Human only",
+      "Bot only",
+      "Human and bot",
+      "Any human review"
+     ],
+     "rows": [
+      [
+       "Human (baseline)",
+       "75.3",
+       "14.7",
+       "6.4",
+       "3.6",
+       "18.3"
+      ],
+      [
+       "OpenAI Codex",
+       "66.8",
+       "12.8",
+       "15.0",
+       "5.4",
+       "18.2"
+      ],
+      [
+       "Claude Code",
+       "53.5",
+       "23.8",
+       "12.9",
+       "9.9",
+       "33.7"
+      ],
+      [
+       "Devin",
+       "58.3",
+       "33.2",
+       "6.1",
+       "2.5",
+       "35.7"
+      ],
+      [
+       "Cursor",
+       "42.4",
+       "32.6",
+       "18.1",
+       "6.9",
+       "39.5"
+      ],
+      [
+       "GitHub Copilot",
+       "44.0",
+       "15.7",
+       "2.9",
+       "37.4",
+       "53.1"
+      ],
+      [
+       "All agents",
+       "58.2",
+       "21.8",
+       "9.1",
+       "11.0",
+       "32.8"
+      ]
+     ],
+     "markdown": "| Agent | No explicit review | Human only | Bot only | Human and bot | Any human review |\n|---|---|---|---|---|---|\n| Human (baseline) | 75.3 | 14.7 | 6.4 | 3.6 | 18.3 |\n| OpenAI Codex | 66.8 | 12.8 | 15.0 | 5.4 | 18.2 |\n| Claude Code | 53.5 | 23.8 | 12.9 | 9.9 | 33.7 |\n| Devin | 58.3 | 33.2 | 6.1 | 2.5 | 35.7 |\n| Cursor | 42.4 | 32.6 | 18.1 | 6.9 | 39.5 |\n| GitHub Copilot | 44.0 | 15.7 | 2.9 | 37.4 | 53.1 |\n| All agents | 58.2 | 21.8 | 9.1 | 11.0 | 32.8 |"
+    }
+   ],
+   "notes": "",
+   "cells_checked": 35,
+   "cells_found": 35,
+   "check": "table_cells"
+  },
+  {
+   "id": "Table 10",
+   "page": 12,
+   "caption": "AADG controls",
+   "panels": [
+    {
+     "panel": null,
+     "header": [
+      "#",
+      "Control",
+      "PM knowledge area",
+      "Metric",
+      "Trigger for action"
+     ],
+     "rows": [
+      [
+       "1",
+       "Constraint mapping before rollout: measure stage-level lead time to estimate p, baseline ρ₀ and the review-size multiplier s; compute ρ′ and m_sat",
+       "Schedule, scope",
+       "Share of lead time in coding; review utilization; ρ′",
+       "ρ′ > 0.85, or ρ₀ > 0.70 before rollout: fix review capacity first"
+      ],
+      [
+       "2",
+       "Batch-size cap: limit lines changed or files touched per change regardless of how the code was produced; optionally a pull gate on review WIP",
+       "Quality, scope",
+       "Median change size; change-fail rate; review WIP",
+       "Median size grows > 20% after adoption"
+      ],
+      [
+       "3",
+       "Measured, not felt, benefits: A/B or staggered rollout with objective lead-time data",
+       "Schedule, stakeholders",
+       "PRG; cycle time; deployment frequency",
+       "PRG > 15 points: re-baseline forecasts"
+      ],
+      [
+       "4",
+       "Verification budget: explicit effort allocation for reviewing, testing and understanding generated code",
+       "Resources, risk",
+       "Review hours per change; escaped defects",
+       "Escaped defects rise while velocity rises"
+      ],
+      [
+       "5",
+       "Differentiated rollout by expertise and task type: guided use for juniors and unfamiliar code, opt-in for experts on mature systems",
+       "Resources, stakeholders",
+       "Effect by cohort",
+       "Negative effect in any cohort"
+      ]
+     ],
+     "markdown": "| # | Control | PM knowledge area | Metric | Trigger for action |\n|---|---|---|---|---|\n| 1 | Constraint mapping before rollout: measure stage-level lead time to estimate p, baseline ρ₀ and the review-size multiplier s; compute ρ′ and m_sat | Schedule, scope | Share of lead time in coding; review utilization; ρ′ | ρ′ > 0.85, or ρ₀ > 0.70 before rollout: fix review capacity first |\n| 2 | Batch-size cap: limit lines changed or files touched per change regardless of how the code was produced; optionally a pull gate on review WIP | Quality, scope | Median change size; change-fail rate; review WIP | Median size grows > 20% after adoption |\n| 3 | Measured, not felt, benefits: A/B or staggered rollout with objective lead-time data | Schedule, stakeholders | PRG; cycle time; deployment frequency | PRG > 15 points: re-baseline forecasts |\n| 4 | Verification budget: explicit effort allocation for reviewing, testing and understanding generated code | Resources, risk | Review hours per change; escaped defects | Escaped defects rise while velocity rises |\n| 5 | Differentiated rollout by expertise and task type: guided use for juniors and unfamiliar code, opt-in for experts on mature systems | Resources, stakeholders | Effect by cohort | Negative effect in any cohort |"
+    }
+   ],
+   "notes": "The numeric triggers (0.70, 0.85, 20%, 15 points) are starting values for calibration, not validated thresholds; Section 7 proposes how to calibrate them.",
+   "cells_checked": 8,
+   "cells_found": 8,
+   "check": "table_cells"
+  }
+ ],
+ "figures": [
+  {
+   "id": "Figure 1",
+   "page": 5,
+   "caption": "Closed-form lead-time change against the no-AI baseline, by baseline review utilization ρ₀ and coding-time multiplier m. Left: AI-assisted changes are reviewed at the same cost (s = 1.0). Right: AI-assisted changes cost 20% more review time (s = 1.2). Red is slower; blue is faster; white at lower right is saturated. Dotted lines mark the effects in Table 1.",
+   "numbers": [],
+   "note": "Shows break-even map.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 2",
+   "page": 6,
+   "caption": "Closed-form versus simulated lead-time change, 23 ungoverned conditions with effective utilization below 0.88. The line is y = x.",
+   "numbers": [],
+   "note": "Shows closed-form versus simulated lead-time change.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 3",
+   "page": 7,
+   "caption": "Lead-time change under four governance options (s = 1.2). Bars are capped at +60%; the ungoverned Peng bars (ρ₀ = 0.7 and 0.8) and Google (ρ₀ = 0.8) bars are saturated queues.",
+   "numbers": [],
+   "note": "Shows lead-time change under four governance options.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  },
+  {
+   "id": "Figure 4",
+   "page": 9,
+   "caption": "Estimated effect of AI attribution on lead time across specifications (percentage change in lead time, 95% CI). Every point estimate is positive; the single-repository estimates are noisy but share the same sign.",
+   "numbers": [],
+   "note": "Shows estimated effect of AI attribution on lead time.",
+   "numbers_checked": 0,
+   "numbers_found": 0
+  }
+ ],
+ "text_numbers": [
+  {
+   "page": 1,
+   "quote": "The business case is usually a single headline number, such as “developers are 55% faster”, transplanted from a benchmark task into a project plan.",
+   "about": "Example of a single headline number in AI adoption mandates.",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "The group with GitHub Copilot finished 55.8% faster (95% CI 21–89%).",
+   "about": "Speed increase for developers using GitHub Copilot in a controlled experiment.",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "Becker et al. (METR, 2025) ran a randomized controlled trial with 16 experienced open-source developers working on 246 real issues in their own mature repositories (over one million lines of code; on average five years of prior experience on the project).",
+   "about": "Details of the randomized controlled trial by Becker et al.",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "Developers forecast a 24% speed-up beforehand and estimated a 20% speed-up afterwards, yet AI-allowed issues took 19% longer.",
+   "about": "Forecasted vs actual effects of AI adoption in issues handled by experienced developers.",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "Paradis et al. (Google, 2024) ran a randomized trial with 96 engineers on an enterprise-grade task and estimated a time reduction of about 21% with a large confidence interval (ICSE 2025, SEIP track).",
+   "about": "Details and results of the randomized trial by Paradis et al.",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "DORA (Google Cloud, 2024) surveyed more than 39,000 professionals, building on the delivery-performance metrics of Forsgren, Humble and Kim (2018).",
+   "about": "Survey details of DORA.",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "Modeling associated a 25% increase in AI adoption with an estimated 1.5% decrease in delivery throughput and 7.2% decrease in delivery stability, alongside individual-level gains in perceived productivity.",
+   "about": "Modeled effects of a 25% increase in AI adoption on throughput and stability.",
+   "check": "page"
+  },
+  {
+   "page": 2,
+   "quote": "The 2025 edition (about 5,000 respondents), retitled State of AI-assisted Software Development , reports that AI adoption is now positively associated with throughput but still with higher delivery instability, and itself describes AI as an amplifier of an organization’s existing strengths and weaknesses.",
+   "about": "Respondent count and findings of the 2025 DORA report.",
+   "check": "page"
+  },
+  {
+   "page": 3,
+   "quote": "Let p be the share of end-to-end lead time spent in the AI-affected activity (code authoring), and m the time multiplier on that activity ( m = 0.442 for a 55.8% reduction; m = 1.19 for a 19% increase).",
+   "about": "Definitions of multiplier m corresponding to published percentage effects.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "With q = 3/7, a team at ρ₀ = 0.7 whose AI-assisted changes are 20% larger (s = 1.2) saturates when coding time falls by more than 37%; at ρ₀ = 0.8 and s = 1.2 the threshold is only 9%.",
+   "about": "Coding time reduction thresholds that saturate review given specific parameters.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "In Becker et al., the forecast was a 24% reduction (−24) and the measurement a 19% increase (+19), so PRG = 43 points.",
+   "about": "Calculation of the Perception-Reality Gap for the Becker et al. study.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "Even the most optimistic published effect delivers roughly an 11–22% project-level gain under these assumptions, not 55.8%.",
+   "about": "Project-level gain range under Amdahl-type schedule assumptions.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "A plan that books the task-level headline as a schedule saving overstates the benefit by a factor of 2.5 to 5.",
+   "about": "Factor by which project-level benefit is overstated when directly booking the headline rate.",
+   "check": "page"
+  },
+  {
+   "page": 4,
+   "quote": "A 25% rise in change volume doubles review wait, and a 50% rise multiplies it sixfold.",
+   "about": "Effect of increased change volume on review wait times.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "First, the benefit of a large coding speed-up disappears at moderate review load: with s = 1.0 the Google-sized effect (m = 0.79) stops paying at ρ₀ ≈ 0.77 and the Peng-sized effect (m = 0.442) at ρ₀ ≈ 0.68; with s = 1.2 the thresholds fall to ρ₀ ≈ 0.57 and 0.55.",
+   "about": "Baseline review utilizations where lead-time benefits disappear.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "Second, review-size inflation is a cheap way to lose the benefit: at ρ₀ = 0.5 the Google-sized effect is cancelled once reviews become about 30% costlier (s ≈ 1.30), at ρ₀ = 0.6 once they become about 16% costlier, and at ρ₀ = 0.7 once they become about 5% costlier.",
+   "about": "Cost inflation thresholds in review size that cancel out the Google-sized effect.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "A team at ρ₀ = 0.7 plans on a Google-sized effect (m = 0.79).",
+   "about": "Assumed team metrics for a worked example.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "If review cost per change is unchanged (s = 1.0) the closed form predicts a 3.3% shorter lead time.",
+   "about": "Predicted shorter lead time with unchanged review cost.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "If AI-assisted changes cost 10% more to review (s = 1.1) it predicts a 4.7% longer lead time, and at s = 1.2 review utilization reaches 0.92 and the schedule is at risk.",
+   "about": "Predicted lead time increases and utilization at higher review costs.",
+   "check": "page"
+  },
+  {
+   "page": 5,
+   "quote": "Each change takes a mean of 3 days of coding and 4 days of other individual work, then waits for review, then spends 2 days in post-merge testing, all with lognormal variation (σ = 0.5).",
+   "about": "Time definitions and variability for individual work stages in the simulation.",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Each of the 64 conditions ran 8 replications of 1,500 simulated days after a 150-day warm-up.",
+   "about": "Simulation conditions and durations.",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Baseline coding share of lead time is 30.4% (3.0 of 9.87 days at ρ₀ = 0.5).",
+   "about": "Baseline coding share and days for simulated scenarios.",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Across the 23 ungoverned conditions with effective utilization below 0.88, its predicted lead-time change differs from the simulated change by 0.31 percentage points on average (maximum 1.68), and it predicts the sign correctly in all 28 conditions with effective utilization below 1 (Figure 2).",
+   "about": "Discrepancies and accuracy of lead-time predictions against simulated changes.",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Without the variability correction (plain M/M/2) the mean error is 2.2 points (maximum 7.7), so the correction matters.",
+   "about": "Mean error of the model when running without the variability correction.",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "Larger reviews alone, with no coding speed-up, lengthen lead time by 2.8% at ρ₀ = 0.5 and by 11.7% at ρ₀ = 0.7.",
+   "about": "Lengthening of lead time resulting from larger reviews alone at different utilization baselines.",
+   "check": "page"
+  },
+  {
+   "page": 6,
+   "quote": "The Google effect shortens lead time by 5.8% at ρ₀ = 0.5 with s = 1.0 but lengthens it by 25.4% at ρ₀ = 0.7 with s = 1.2.",
+   "about": "Impact of the Google effect on lead time at specific ρ₀ and s values.",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "The pull gate turns saturated or near-saturated queues into lead-time changes between −1.9% and +10.5%, at a throughput cost of 2% to 10% relative to the same ungoverned system (the ungoverned system’s throughput is flattered by work piling up in its queue).",
+   "about": "Effects of a pull gate on lead-time and throughput under saturation.",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "An extra reviewer does better on both measures (lead time −14.9% to +3.4%, throughput −7% to +32% against the no-AI baseline), which supports control 1, but it costs one more reviewer; the gate is the option when capacity cannot be added.",
+   "about": "Lead time and throughput outcomes of adding an extra reviewer.",
+   "check": "page"
+  },
+  {
+   "page": 7,
+   "quote": "The gate size was not tuned; at gates of 4, 6, 8 and 12 (ρ₀ = 0.7 and 0.8, s = 1.2) a tighter gate always lowers lead time and always lowers throughput, and at ρ₀ = 0.8 with the Google effect a gate of 4 cuts throughput to 1.25 changes per day, below the 1.42 no-AI baseline (dcm_gate_sensitivity.csv).",
+   "about": "Sensitivity behavior of the gate size across evaluated thresholds.",
+   "check": "page"
+  },
+  {
+   "page": 8,
+   "quote": "All AI-attributed merges were kept and other merges were randomly sampled to about 1,500 per repository (seed 42), so the 2.2% AI share is not a population rate.",
+   "about": "Sampling strategy applied to the repositories for analysis.",
+   "check": "page"
+  },
+  {
+   "page": 9,
+   "quote": "After adjusting for size, commit count, repository and quarter, AI-attributed pull requests took 93% longer to merge (95% CI +49% to +150%; randomization p < 0.002).",
+   "about": "Effect size of AI attribution on pull-request merge time.",
+   "check": "page"
+  },
+  {
+   "page": 9,
+   "quote": "The estimate is positive in every specification, including the unadjusted (+203%) and the size-and-commit-adjusted (+88%) models.",
+   "about": "Robustness of the estimated effect size across specific unadjusted and adjusted models.",
+   "check": "page"
+  },
+  {
+   "page": 9,
+   "quote": "Dropping each repository in turn leaves the estimate between +82% (without moby) and +99% (without rails), all with intervals excluding zero.",
+   "about": "Range of the estimate when applying a leave-one-out sensitivity analysis across repositories.",
+   "check": "page"
+  },
+  {
+   "page": 9,
+   "quote": "In the six repositories with at least eight AI pull requests, the estimate is positive in every one (+33% to +158% when each is analysed alone, individually imprecise), heterogeneity is undetectable (I² = 0%, though six repositories carry limited information), and the pooled random-effects estimate is +60% (95% CI +23% to +108%; +13% to +126% with a t-interval on five degrees of freedom).",
+   "about": "Estimate of effect and heterogeneity when analyzing the six repositories with the most AI pull requests.",
+   "check": "page"
+  },
+  {
+   "page": 9,
+   "quote": "Coarsened exact matching gives a larger estimate (+158%, 95% CI +94% to +249%).",
+   "about": "Estimate derived using coarsened exact matching.",
+   "check": "page"
+  },
+  {
+   "page": 9,
+   "quote": "Within repository and quarter, AI pull requests were not larger than others (−7%, interval −26% to +18%).",
+   "about": "Difference in size of AI pull requests compared to non-AI pull requests.",
+   "check": "page"
+  },
+  {
+   "page": 10,
+   "quote": "Restricting to branches of at most 90 days gives +135%, and at most 30 days gives +136%, so very long-lived branches are not driving the result.",
+   "about": "Results of sensitivity checks analyzing time restrictions for branch longevity.",
+   "check": "page"
+  },
+  {
+   "page": 10,
+   "quote": "In these 13 repositories, pull requests that disclose AI assistance take roughly one-and-a-half to two times as long, from first commit to merge, as comparable pull requests in the same repository and quarter, and the gap is consistent across repositories and specifications.",
+   "about": "Summary of the observed lead time delay for disclosed AI-assisted pull requests.",
+   "check": "page"
+  },
+  {
+   "page": 10,
+   "quote": "Its AIDev-pop subset covers 33,596 agentic pull requests in 2,807 repositories with more than 100 stars, plus 6,618 human pull requests as a baseline.",
+   "about": "Count of agentic and human pull requests and repositories within the AIDev-pop subset.",
+   "check": "page"
+  },
+  {
+   "page": 11,
+   "quote": "Accepted Copilot pull requests took a median 17.7 hours, 4.5 times the human 3.9 hours, and only 43% were merged; Devin pull requests were closed unmerged 43% of the time, taking a median 94 hours to reject.",
+   "about": "Turnaround time and outcomes for GitHub Copilot and Devin pull requests.",
+   "check": "page"
+  },
+  {
+   "page": 11,
+   "quote": "Codex pull requests were accepted in a median of about 50 seconds, which is consistent with merging without a separate reviewer, but the data cannot confirm it.",
+   "about": "Acceptance turnaround time specifically observed for OpenAI Codex.",
+   "check": "page"
+  },
+  {
+   "page": 11,
+   "quote": "Agentic changes drew more human review: 32.8% of agentic pull requests received any human review against 18.3% of human ones, a factor of 1.8, and 53.1% for Copilot.",
+   "about": "Proportion of human review generated by agentic pull requests compared to humans.",
+   "check": "page"
+  },
+  {
+   "page": 11,
+   "quote": "Review volume alone does not set turnaround, since Cursor drew 39.5% human review yet was accepted in a median 0.64 hours.",
+   "about": "Human review rate and median acceptance time specifically for Cursor.",
+   "check": "page"
+  },
+  {
+   "page": 11,
+   "quote": "Between repositories with 100 to 500 stars and those with 500 or more, the merged share fell for all five agents (Claude Code from 77% to 47%, Codex from 87% to 66%), and the Codex median time to accept rose from about 0.5 minutes to about 20 minutes.",
+   "about": "Effect of repository size (stars) on merged shares and acceptance times for agents.",
+   "check": "page"
+  },
+  {
+   "page": 13,
+   "quote": "Project-level lead-time change is predicted by the DCM closed form within ±5 percentage points when p, ρ₀ and s are measured at baseline.",
+   "about": "Accuracy hypothesis of DCM closed-form predictions for lead-time change.",
+   "check": "page"
+  },
+  {
+   "page": 13,
+   "quote": "Teams with baseline ρ₀ > 0.70 show higher post-adoption review wait than teams with ρ₀ < 0.60.",
+   "about": "Hypothesized effect of pre-adoption utilization on post-adoption review wait times.",
+   "check": "page"
+  },
+  {
+   "page": 14,
+   "quote": "A closed-form approximation agrees with a simulation to within a third of a percentage point on average, and in the simulation adding review capacity or gating review work in progress keeps lead time bounded.",
+   "about": "Average agreement between the simulated performance and closed-form estimation.",
+   "check": "page"
+  },
+  {
+   "page": 14,
+   "quote": "Data from 8,576 real merged pull requests in 13 repositories point the same way: AI-attributed changes took about 90% longer to merge after adjustment, consistently across repositories and specifications, although the data cannot show that review is the bottleneck.",
+   "about": "Summary finding regarding merged time for AI-attributed changes from repository data mining.",
+   "check": "page"
+  }
+ ]
+}
