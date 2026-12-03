@@ -96,15 +96,14 @@
     elDim: "data_source",
     elGroup: "entry_level_junior",
     elUnit: "findings",
-    search: "",
     activeFilter: null,
-    limit: 15,
   };
 
   let DATA = null;
   let PAPER_MAP = new Map();
   let FINDINGS_BY_PID = new Map();
   let ENTRY_PIDS = new Set();
+  let DB = null;              // the study list of the last section (window.T3DB.mount)
   // One data source per study (the source of its main outcomes), so data-type charts count each study once.
   const primarySource = (p) => p.primary_data_source || p.data_source[0] || "other";
   let PINNED_SEG = null;
@@ -183,17 +182,8 @@
       });
     });
 
-    const searchEl = document.getElementById("lm-search");
-    searchEl.addEventListener("input", () => {
-      state.search = searchEl.value.trim().toLowerCase();
-      state.limit = 15;
-      renderExplorer();
-    });
-
-    document.getElementById("lm-show-more").addEventListener("click", () => {
-      state.limit += 20;
-      renderExplorer();
-    });
+    // the last section: the studies as on the Database page (js/papers-t3.js); the charts above narrow it through renderExplorer
+    DB = window.T3DB ? window.T3DB.mount(document.getElementById("lm-db")) : null;
 
     document.addEventListener("click", (ev) => {
       const tt = document.getElementById("lm-tooltip");
@@ -364,7 +354,7 @@
       </div>
       ${defText ? `<div class="lm-tt-def">${esc(defText)}</div>` : ""}
       ${body}
-      <div class="lm-tt-hint">Click row to filter studies in Section 03</div>`;
+      <div class="lm-tt-hint">Click the row to list its studies in Section 04</div>`;
   }
 
   function positionTooltip(tt, ev) {
@@ -500,7 +490,6 @@
         } else {
           state.activeFilter = { field: f, value: v, label: l };
         }
-        state.limit = 15;
         renderGrid3();
         renderExplorer();
         if (state.activeFilter) {
@@ -587,7 +576,6 @@
         tt.style.display = "none";
         const s = b.dataset.shock, i = b.dataset.int;
         state.activeFilter = { field: "shock_int", value: s + "|" + i, label: `${lbl(s)} × ${lbl(i)}` };
-        state.limit = 15;
         renderGrid3();
         renderExplorer();
         document.getElementById("explorer").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -839,7 +827,6 @@
           filterBtn.addEventListener("click", (e2) => {
             e2.stopPropagation();
             state.activeFilter = { field: "pid_set", value: new Set(built.matchedPids), label: `${args[0].label} — ${args[2]}` };
-            state.limit = 15;
             unpinTooltip();
             renderGrid3();
             renderExplorer();
@@ -882,80 +869,15 @@
         if (p[af.field] !== af.value) return false;
       }
     }
-    if (state.search) {
-      const hay = [
-        p.title, p.authors, p.countries.join(" "), p.providers.join(" "),
-        p.exposure_measure, p.treatment_intensity_detail,
-        ...pFindings.map((f) => f.outcome + " " + f.population)
-      ].join(" ").toLowerCase();
-      if (!hay.includes(state.search)) return false;
-    }
     return true;
   }
 
+  // the clicked row, bubble or bar of the sections above narrows the study list of the last section to the studies behind it
   function renderExplorer() {
-    const chips = document.getElementById("lm-active-chips");
-    if (state.activeFilter) {
-      chips.innerHTML = `<span class="lm-chip">${esc(state.activeFilter.label)} <button id="lm-clear-chip" aria-label="Clear filter">×</button></span>`;
-      document.getElementById("lm-clear-chip").addEventListener("click", () => {
-        state.activeFilter = null;
-        renderGrid3();
-        renderExplorer();
-      });
-    } else {
-      chips.innerHTML = `<span class="meta">Click any row in the 3×3 grid or bubble in the matrix above to filter studies.</span>`;
-    }
-
-    const matched = DATA.papers.filter((p) => paperMatchesFilter(p, FINDINGS_BY_PID.get(p.id) || []));
-    document.getElementById("lm-explorer-count").textContent = `Showing ${Math.min(state.limit, matched.length)} of ${matched.length} studies`;
-
-    const list = document.getElementById("lm-study-list");
-    list.innerHTML = matched.slice(0, state.limit).map((p) => {
-      const pF = FINDINGS_BY_PID.get(p.id) || [];
-      const period = p.period_start && p.period_end ? `${p.period_start}–${p.period_end}` : "";
-      const fHtml = pF.map((f) => {
-        const dCls = f.econ_dir === "contraction_or_loss" ? "loss" : f.econ_dir === "expansion_or_gain" ? "gain" : f.econ_dir === "no_clear_change" ? "null" : "";
-        const csTag = f.career_stage !== "all_workers" ? `<span class="lm-tag">${esc(lbl(f.career_stage))}${f.seniority_cutoff && f.seniority_cutoff !== "needs_full_text" ? " · " + esc(f.seniority_cutoff) : ""}</span>` : "";
-        const est = f.estimate ? `<strong>${esc(f.estimate)}</strong> (${esc(f.unit)})` : "";
-        return `
-          <div class="lm-f-item">
-            <div>
-              <span class="lm-tag ${dCls}">${esc(f.econ_dir.replace(/_/g, " "))}</span>
-              <span class="lm-tag">${esc(lbl(f.type))}</span>
-              ${csTag}
-              ${est ? `<span style="margin-left:6px">${est}</span>` : ""}
-            </div>
-            <div style="margin-top:4px"><strong>${esc(f.outcome)}</strong> — ${esc(f.population)}</div>
-            ${f.quote ? `<div class="lm-quote">“${esc(f.quote)}” (p. ${esc(f.page)})</div>` : ""}
-          </div>`;
-      }).join("");
-
-      return `
-        <div class="lm-study">
-          <div class="lm-study-head">
-            <div>
-              <h4 class="lm-study-title">${esc(p.title)}</h4>
-              <div class="meta">${p.authors ? esc(p.authors) + " · " : ""}${esc(p.countries.join(", "))}${period ? " · " + period : ""} · ${esc(p.scale)}</div>
-            </div>
-          </div>
-          <div class="lm-tags">
-            <span class="lm-tag">${esc(lbl(p.id_strategy, { none: "Descriptive" }))}</span>
-            <span class="lm-tag">Shock: ${esc(lbl(p.shock_event))}</span>
-            <span class="lm-tag">Intensity: ${esc(lbl(p.treatment_intensity_type))}</span>
-            <span class="lm-tag">${esc(lbl(p.sector_focus))}</span>
-            ${(p.controls_confounders || []).filter((c) => c !== "needs_full_text" && c !== "none_applicable_descriptive").map((c) => `<span class="lm-tag" style="background:var(--cream);border-color:var(--stroke);color:var(--ink)">Control: ${esc(lbl(c))}</span>`).join("")}
-            ${["yes_supported", "yes_violated_or_mixed", "yes_mentioned"].includes(p.pre_trends_tested) ? `<span class="lm-tag" style="background:var(--green);border-color:var(--stroke);color:var(--ink)">Pre-trends: ${esc(p.pre_trends_tested.replace("yes_", ""))}</span>` : ""}
-            ${p.providers.filter((x) => x !== "Other / custom").slice(0, 3).map((pr) => `<span class="lm-tag">${esc(pr)}</span>`).join("")}
-          </div>
-          <details class="table" style="margin-top:8px">
-            <summary>Inspect ${pF.length} main finding${pF.length === 1 ? "" : "s"}</summary>
-            <div class="lm-findings-list">${fHtml}</div>
-          </details>
-        </div>`;
-    }).join("");
-
-    const btn = document.getElementById("lm-show-more");
-    btn.style.display = matched.length > state.limit ? "inline-block" : "none";
+    if (!DB) return;
+    if (!state.activeFilter) { DB.setExternal(null); return; }
+    const ids = new Set(DATA.papers.filter((p) => paperMatchesFilter(p, FINDINGS_BY_PID.get(p.id) || [])).map((p) => p.id));
+    DB.setExternal(ids, state.activeFilter.label, () => { state.activeFilter = null; renderGrid3(); });
   }
 
   function renderEntryLevelDeepDive() {

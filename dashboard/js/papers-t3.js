@@ -3,6 +3,8 @@
 // is under each) or A–Z, and a card per study. Within a filter any of the ticked options will do; the "Features" filter is the
 // exception, where every ticked feature must hold. Counts beside the options follow the search and the other filters.
 // Data: data/labor_market/t3_genai.json (scripts/dashboard/build_labor_market_data.py), labels from js/labor_shared.js.
+// window.T3DB.mount(host) draws it into any element: the Database page (#t3-db, drawn by itself) and the last section of the
+// labour-market page, whose charts narrow it to the studies behind a clicked row or bar through api.setExternal(ids, label, onClear).
 (() => {
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -33,8 +35,14 @@
     { key: "scale", label: "Scale" },
   ];
 
-  async function main() {
-    const host = $("#t3-db"); if (!host) return;
+  function mount(host) {
+    let impl = null, pending = null;
+    const api = { setExternal: (ids, label, onClear) => { pending = { ids, label, onClear }; if (impl) impl(pending); } };
+    build(host, (f) => { impl = f; if (pending) f(pending); }).catch((e) => { host.innerHTML = `<div class="err">Could not load the labour-market studies (${esc(e.message)}).</div>`; });
+    return api;
+  }
+
+  async function build(host, ready) {
     const d = await (await fetch("data/labor_market/t3_genai.json", { cache: "no-cache" })).json();
     const byPid = new Map();
     d.findings.forEach((f) => { if (!byPid.has(f.pid)) byPid.set(f.pid, []); byPid.get(f.pid).push(f); });
@@ -114,13 +122,14 @@
             <button type="button" class="seg on" data-view="outcome" aria-pressed="true">By outcome</button><button type="button" class="seg" data-view="az" aria-pressed="false">A–Z</button>
           </div>
         </div>
-        <div class="db-bar"><span class="db-count t3-count" aria-live="polite"></span></div>
+        <div class="db-bar"><span class="db-count t3-count" aria-live="polite"></span><span class="t3-ext"></span></div>
         <div class="db-tiles t3-tiles"></div>
         <div class="t3-panels"></div>
       </div></div>`;
 
-    const state = { q: "", view: "outcome", sel: Object.fromEntries(FILTERS.map((x) => [x.key, new Set()])), open: { outcome: new Set(), az: new Set() } };
+    const state = { ext: null, q: "", view: "outcome", sel: Object.fromEntries(FILTERS.map((x) => [x.key, new Set()])), open: { outcome: new Set(), az: new Set() } };
     const passes = (s, skip) => {
+      if (state.ext && !state.ext.ids.has(s.p.id)) return false;
       if (state.q) for (const w of state.q.split(/\s+/)) if (w && !s.text.includes(w)) return false;
       for (const { key, all } of FILTERS) {
         const sel = state.sel[key];
@@ -137,6 +146,7 @@
       render();
     });
     reset.addEventListener("click", () => {
+      if (state.ext) { const cb = state.ext.onClear; state.ext = null; if (cb) cb(); }
       for (const k in state.sel) state.sel[k].clear();
       state.q = ""; host.querySelector(".t3-q").value = "";
       host.querySelectorAll(".db-side input").forEach((b) => { b.checked = false; });
@@ -170,7 +180,7 @@
 
     function render() {
       const shown = studies.filter((s) => passes(s));
-      const filtering = !!state.q || FILTERS.some(({ key }) => state.sel[key].size);
+      const filtering = !!state.ext || !!state.q || FILTERS.some(({ key }) => state.sel[key].size);
       reset.hidden = !filtering;
       const nSel = FILTERS.reduce((n, { key }) => n + state.sel[key].size, 0);
       host.querySelector(".t3-nsel").textContent = nSel ? `(${nSel})` : "";
@@ -189,7 +199,12 @@
         }
       }
       const groups = groupsOf(shown), open = state.open[state.view];
-      const isOpen = (g) => g.studies.length && (open.has(g.id) || (state.q && filtering));
+      // a search opens every group it finds something in, and so does a click on a chart of the page when it leaves 15 studies
+      // or fewer (more would unfold most of the list); groups opened by hand stay open
+      const isOpen = (g) => g.studies.length && (open.has(g.id) || (state.ext && shown.length <= 15) || (state.q && filtering));
+      const ext = host.querySelector(".t3-ext");
+      ext.innerHTML = state.ext ? ` <span class="chip">From the charts: ${esc(state.ext.label)} <button type="button" aria-label="Clear this filter">×</button></span>` : "";
+      if (state.ext) ext.querySelector("button").addEventListener("click", () => { const cb = state.ext.onClear; state.ext = null; render(); if (cb) cb(); });
       tiles.className = `db-tiles t3-tiles ${state.view === "az" ? "az" : "task"}`;
       tiles.innerHTML = groups.map((g) => {
         const n = g.studies.length, on = isOpen(g);
@@ -206,7 +221,9 @@
     }
     render();
     const n = $("#t3-db-n"); if (n) n.textContent = studies.length;
+    ready((x) => { state.ext = x && x.ids ? x : null; render(); });
   }
 
-  main().catch((e) => { const h = $("#t3-db"); if (h) h.innerHTML = `<div class="err">Could not load the labour-market studies (${esc(e.message)}).</div>`; });
+  window.T3DB = { mount };
+  const auto = $("#t3-db"); if (auto) mount(auto);
 })();
