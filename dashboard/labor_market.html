@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex, nofollow">
 <title>Labor Market Impacts — AI and Work Research Observatory</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script src="js/gate.js"></script>
 <style>
   .lm-note {
     background: var(--surface-2);
@@ -307,12 +310,13 @@
     <div class="tiles" id="lm-kpis">
       <div class="tile blue"><div class="v" data-kpi="papers">—</div><div class="l">Primary empirical GenAI studies</div></div>
       <div class="tile pink"><div class="v" data-kpi="findings">—</div><div class="l">Main findings extracted</div></div>
-      <div class="tile green"><div class="v" data-kpi="countries">—</div><div class="l">Named countries (+ multi-country)</div></div>
-      <div class="tile grey"><div class="v" data-kpi="quotes">—</div><div class="l">Quotes verified in full text</div></div>
+      <div class="tile green"><div class="v" data-kpi="countries">—</div><div class="l">Countries named in the studies</div></div>
+      <div class="tile grey"><div class="v" data-kpi="quotes">—</div><div class="l">Quotes found on the cited page</div></div>
     </div>
 
-    <div class="lm-note">
-      <strong>Scope &amp; caveat:</strong> This prototype covers the <strong data-kpi="papers">—</strong> primary empirical Generative AI studies from the Track 3 screening pool (1 systematic review excluded; 664 kept abstracts still await PDFs). Hover over any dot in Section 01 for definitions, datasets, indices, and country details.
+    <!-- filled from the data file by js/labor_market.js (hydrateMeta): the records it starts from, what was left out and why, what is held back for a check -->
+    <div class="lm-note" id="lm-scope-note">
+      <strong>Scope &amp; caveat:</strong> This prototype covers primary empirical Generative AI studies from the Track 3 screening pool. The counts load with the data.
     </div>
   </section>
 
@@ -333,14 +337,9 @@
   <!-- SECTION 02: HEADLINE FINDINGS -->
   <section id="directions">
     <h2><span class="num">02</span>What do the studies find?</h2>
-    <p class="lead">Polarity-adjusted direction of main findings: higher layoffs, exits, or labor-market slack are coded as <em>contraction / loss</em>, and AI-skill-mention postings can be separated from general hiring demand.</p>
+    <p class="lead">Polarity-adjusted direction of main findings: higher layoffs, exits, or labor-market slack are coded as <em>contraction / loss</em>, and AI-skill-mention postings can be separated from general hiring demand. Every bar counts studies: within a row a study is counted once, by the direction of its main findings there, and as <em>mixed</em> when they point different ways.</p>
 
     <div class="lm-filterbar" id="lm-controls">
-      <div class="lm-fgroup" data-filter="unit">
-        <span class="lm-flabel">Count by</span>
-        <button class="seg on" data-val="findings">Findings</button>
-        <button class="seg" data-val="papers">Unique papers</button>
-      </div>
       <div class="lm-fgroup" data-filter="scale">
         <span class="lm-flabel">Scale</span>
         <button class="seg on" data-val="all">All</button>
@@ -403,16 +402,11 @@
         <button class="seg on" data-val="entry_level_junior">Entry-level / junior</button>
         <button class="seg" data-val="senior_experienced">Senior / experienced</button>
       </div>
-      <div class="lm-fgroup" data-elfilter="unit">
-        <span class="lm-flabel">Count by</span>
-        <button class="seg on" data-val="findings">Findings</button>
-        <button class="seg" data-val="papers">Unique papers</button>
-      </div>
     </div>
 
     <div class="card">
-      <h3 id="lm-el-title">Entry-level / junior findings by data type</h3>
-      <p class="caption" id="lm-el-caption">Hover over any color segment to inspect those specific findings and printed estimates.</p>
+      <h3 id="lm-el-title">Entry-level / junior: studies by data type</h3>
+      <p class="caption" id="lm-el-caption">Hover over any color segment to inspect the studies behind it.</p>
       <div id="lm-el-chart"></div>
     </div>
   </section>

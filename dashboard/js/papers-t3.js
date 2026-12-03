@@ -104,7 +104,7 @@
         ${feats.length ? `<div class="db-card-foot">${feats.map((x) => `<span class="db-pr">${esc(x)}</span>`).join("")}</div>` : ""}
         <details class="t3-db-findings"><summary>${fs.length} main finding${fs.length === 1 ? "" : "s"}</summary><ul>${fs.map((f) =>
           `<li${f.quote ? ` title="${esc(`p. ${f.page}: “${f.quote}”`)}"` : ""}><b>${esc(lbl(f.type))}</b>: ${esc(f.outcome)}${f.population ? ` <span class="muted">(${esc(f.population)})</span>` : ""}`
-          + ` — ${esc(DIR[f.econ_dir] || f.econ_dir || "")}${f.estimate ? `, ${esc(f.estimate)}` : ""}</li>`).join("")}</ul></details>`;
+          + ` — ${esc(DIR[f.econ_dir] || f.econ_dir || "")}${f.estimate ? `, ${esc(f.estimate)}` : f.number_held ? ` <span class="muted">(number held for a check)</span>` : ""}</li>`).join("")}</ul></details>`;
     };
     for (const s of studies) s.html = card(s);
 

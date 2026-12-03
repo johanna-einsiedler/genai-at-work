@@ -4,6 +4,7 @@
 import csv
 import json
 import os
+import re
 import collections
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -14,6 +15,43 @@ REVIEW_CSV = os.path.join(ROOT, "labeling", "t3", "genai_review.csv")
 # Agent pass over the v2 quotes: ai_role and the one data source the main outcomes come from.
 ROLE_CSV = os.path.join(ROOT, "labeling", "t3", "genai_ai_role.csv")
 SMALL_SAMPLE_MAX = 200
+# What the page holds back until a person has looked (3 Dec 2026): a finding whose quote is not found in the paper's text, and
+# the number of a finding whose quote does not contain it. Both are listed here for review; the build writes the file anew.
+EVIDENCE_REVIEW_CSV = os.path.join(ROOT, "labeling", "t3", "genai_evidence_review.csv")
+QUOTE_MISSING = ("not_found", "empty", "")
+# Coded under countries but no country: left out of the count of named countries (a study on them still counts as multi-country
+# or under its own tag in the charts).
+NOT_A_COUNTRY = ("Multi-country", "Not stated", "Europe", "European Union")
+_NUM = re.compile(r"\d+(?:[.,]\d+)*")
+
+
+def _numbers(text):
+    """The numbers of a text as floats; thousands separators dropped, a decimal comma read as a point."""
+    out = []
+    for m in _NUM.findall(str(text or "").replace("\u2212", "-")):
+        s = m
+        if re.fullmatch(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?", s):
+            s = s.replace(",", "")
+        else:
+            s = s.replace(",", ".")
+        if s.count(".") > 1:
+            continue
+        try:
+            out.append(float(s))
+        except ValueError:
+            pass
+    return out
+
+
+def number_in_quote(estimate, quote):
+    """True when every number of the estimate stands in the quote, as printed or as the same value in percent (0.041 and
+    4.1). An estimate without a number has nothing to check."""
+    want = _numbers(estimate)
+    if not want:
+        return True
+    have = _numbers(quote)
+    same = lambda a, b: abs(a - b) <= 1e-9 + 1e-6 * max(abs(a), abs(b))
+    return all(any(same(w, h) or same(w * 100, h) or same(w, h * 100) for h in have) for w in want)
 
 
 def load_review():
@@ -107,8 +145,23 @@ def main():
             "document_type": p["document_type"],
         })
 
+    title_of = {p["record_id"]: p["title"] for p in primary_papers}
+    review_rows = []          # what a person should look at: findings left off the page, and numbers held back
     findings_out = []
     for x in primary_findings:
+        held = ""
+        if x["quote_check"] in QUOTE_MISSING:
+            review_rows.append({"record_id": x["record_id"], "finding": x["finding"], "reason": "quote_not_found",
+                                "on_the_page": "finding left out", "estimate": x["estimate"], "estimate_unit": x["estimate_unit"],
+                                "page": x["page"], "quote_check": x["quote_check"], "quote": x["quote"], "title": title_of[x["record_id"]]})
+            continue
+        if x["estimate"].strip() and not number_in_quote(x["estimate"], x["quote"]):
+            held = "number_not_in_quote"
+            review_rows.append({"record_id": x["record_id"], "finding": x["finding"], "reason": held,
+                                "on_the_page": "finding shown without its number", "estimate": x["estimate"], "estimate_unit": x["estimate_unit"],
+                                "page": x["page"], "quote_check": x["quote_check"], "quote": x["quote"], "title": title_of[x["record_id"]]})
+        if held:
+            x = {**x, "estimate": "", "estimate_unit": "none", "uncertainty": ""}
         findings_out.append({
             "pid": x["record_id"],
             "idx": int(x["finding"]),
@@ -133,13 +186,17 @@ def main():
             "effect_scope": x["effect_scope"],
             "channel": x["finding_channel"],
             "stat_sig": x["stat_sig"],
+            "number_held": bool(held),
         })
 
     unique_countries = sorted({
         c for p in papers_out for c in p["countries"]
-        if c not in ("Multi-country", "Not stated")
+        if c not in NOT_A_COUNTRY
     })
-    quote_verified = sum(1 for x in findings_out if x["quote_check"] not in ("not_found", "empty", ""))
+    on_page = sum(1 for x in findings_out if x["quote_check"] == "page")
+    n_left_out = sum(1 for r in review_rows if r["reason"] == "quote_not_found")
+    n_held = sum(1 for r in review_rows if r["reason"] == "number_not_in_quote")
+    by_category = collections.Counter(e["category"] for e in excluded_on_review)
 
     payload = {
         "meta": {
@@ -148,9 +205,15 @@ def main():
             "n_papers": len(papers_out),
             "n_findings": len(findings_out),
             "n_countries": len(unique_countries),
-            "quote_verified_pct": round(100.0 * quote_verified / max(1, len(findings_out)), 1),
+            # every finding on the page has its quote in the paper's text; this is the share found on the page the record cites
+            "quote_on_page_pct": round(100.0 * on_page / max(1, len(findings_out)), 1),
+            "n_quotes_on_page": on_page,
+            "n_findings_left_out": n_left_out,           # quote not found in the text: off the page, listed for review
+            "n_numbers_held": n_held,                    # number not in its quote: finding shown without it, listed for review
+            "n_genai_records": len(all_papers),          # the records this page starts from
             "excluded_non_primary": excluded_reviews,
             "excluded_on_review": excluded_on_review,
+            "excluded_by_category": dict(by_category.most_common()),
         },
         "papers": papers_out,
         "findings": findings_out,
@@ -159,7 +222,16 @@ def main():
     os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
     with open(OUT_JSON, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+    cols = ["record_id", "finding", "reason", "on_the_page", "estimate", "estimate_unit", "page", "quote_check", "quote", "title",
+            "decision", "corrected_estimate", "note"]                      # the last three are the reviewer's
+    with open(EVIDENCE_REVIEW_CSV, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=cols)
+        w.writeheader()
+        for r in sorted(review_rows, key=lambda r: (r["reason"], r["record_id"], int(r["finding"]))):
+            w.writerow({**r, "decision": "", "corrected_estimate": "", "note": ""})
     print(f"Wrote {OUT_JSON} ({os.path.getsize(OUT_JSON)//1024} KB): {len(papers_out)} papers, {len(findings_out)} main findings, {len(unique_countries)} countries")
+    print(f"  for review -> {os.path.relpath(EVIDENCE_REVIEW_CSV, ROOT)}: {n_left_out} findings left out (quote not found in the text), "
+          f"{n_held} numbers held back (not in the quote); {on_page} of {len(findings_out)} quotes on the cited page")
 
 
 if __name__ == "__main__":

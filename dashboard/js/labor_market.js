@@ -89,13 +89,11 @@
   ];
 
   const state = {
-    unit: "findings",
     scale: "all",
     aiskill: "exclude",
     sig: "all",
     elDim: "data_source",
     elGroup: "entry_level_junior",
-    elUnit: "findings",
     activeFilter: null,
   };
 
@@ -150,9 +148,32 @@
     document.querySelectorAll('[data-kpi="papers"]').forEach((el) => (el.textContent = m.n_papers));
     document.querySelectorAll('[data-kpi="findings"]').forEach((el) => (el.textContent = m.n_findings));
     document.querySelectorAll('[data-kpi="countries"]').forEach((el) => (el.textContent = m.n_countries));
-    document.querySelectorAll('[data-kpi="quotes"]').forEach((el) => (el.textContent = m.quote_verified_pct + "%"));
+    document.querySelectorAll('[data-kpi="quotes"]').forEach((el) => (el.textContent = m.quote_on_page_pct + "%"));
     document.getElementById("lm-hero-meta").textContent =
-      `${m.n_papers} primary empirical GenAI studies · ${m.n_findings} main findings · ${m.n_countries} named countries`;
+      `${m.n_papers} primary empirical GenAI studies · ${m.n_findings} main findings · ${m.n_countries} countries`;
+    // what was left out on the way to these studies, and what is held back for a human check, counted from the data file
+    const WHY = {                                         // phrases that read after a count of one or of many
+      adoption_or_use_only: "on the adoption or use of AI only",
+      no_labour_market_outcome: "with no labour-market outcome",
+      applicant_side_ai: "on AI used by job applicants",
+      employer_hiring_tool: "on an employer's hiring tool",
+      not_ai_in_work: "not about AI in work",
+      small_descriptive_sample: "with a small descriptive sample",
+      small_sample: "with 200 or fewer individuals",
+    };
+    const note = document.getElementById("lm-scope-note");
+    if (note) {
+      const nRev = (m.excluded_non_primary || []).length, nOut = (m.excluded_on_review || []).length;
+      const why = Object.entries(m.excluded_by_category || {}).map(([k, n]) => `${n} ${WHY[k] || lbl(k).toLowerCase()}`).join(", ");
+      const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+      note.innerHTML = `<strong>Scope &amp; caveat:</strong> This prototype starts from the ${esc(m.n_genai_records)} generative-AI records of the Track 3 screening pool `
+        + `that have a full text. ${esc(nRev + nOut)} are left out: ${esc(plural(nRev, "review article", "review articles"))}, and ${esc(nOut)} studies after a scope review`
+        + `${why ? ` (${esc(why)})` : ""}. That leaves the <strong>${esc(m.n_papers)}</strong> primary empirical studies shown here; 664 kept abstracts still await PDFs. `
+        + `Every finding shown has its quote in the paper's text, ${esc(m.quote_on_page_pct)}% of them on the page the record cites. `
+        + `${esc(plural(m.n_findings_left_out, "finding whose quote was not found is", "findings whose quote was not found are"))} left out, and `
+        + `${esc(plural(m.n_numbers_held, "finding is", "findings are"))} shown without the number because the quote does not contain it; both lists wait for a human check. `
+        + `Hover over any dot in Section 01 for definitions, datasets, indices, and country details.`;
+    }
   }
 
   function wireControls() {
@@ -176,7 +197,6 @@
           btn.classList.add("on");
           if (key === "dim") state.elDim = btn.dataset.val;
           else if (key === "group") state.elGroup = btn.dataset.val;
-          else if (key === "unit") state.elUnit = btn.dataset.val;
           renderEntryLevelDeepDive();
         });
       });
@@ -247,7 +267,7 @@
         : `Primary empirical GenAI studies covering ${key} (${Math.round((100 * subPapers.length) / papers.length)}% of corpus).`;
     }
 
-    const unitWord = field === "seniority_def" ? "findings" : "studies";
+    const unitWord = count === 1 ? "study" : "studies";
     let body = "";
 
     if (field === "finding_type") {
@@ -372,7 +392,6 @@
 
   function renderGrid3() {
     const papers = DATA.papers;
-    const findings = DATA.findings;
 
     const panels = [
       {
@@ -435,7 +454,7 @@
         title: "How entry-level is defined",
         caption: "Hover for exact cutoffs printed in papers",
         field: "seniority_def",
-        entries: countBy(findings.filter((f) => f.career_stage !== "all_workers"), (f) => f.seniority_def).slice(0, 7),
+        entries: countBy(papers, (p) => [...new Set((FINDINGS_BY_PID.get(p.id) || []).filter((f) => f.career_stage !== "all_workers").map((f) => f.seniority_def))]).slice(0, 7),
       },
     ];
 
@@ -594,36 +613,30 @@
     });
   }
 
+  // Every chart counts studies (3 Dec 2026): within a row a study is placed once, by the direction of its main findings there,
+  // and as mixed when they point different ways (loss with no clear change, or loss with gain). Map of study id -> bucket.
+  function studyBuckets(rows) {
+    const byP = new Map();
+    rows.forEach((f) => {
+      if (!byP.has(f.pid)) byP.set(f.pid, new Set());
+      byP.get(f.pid).add(f.econ_dir);
+    });
+    const out = new Map();
+    byP.forEach((dirs, pid) => {
+      const hasLoss = dirs.has("contraction_or_loss");
+      const hasGain = dirs.has("expansion_or_gain");
+      const hasNull = dirs.has("no_clear_change");
+      const nDistinct = (hasLoss ? 1 : 0) + (hasGain ? 1 : 0) + (hasNull ? 1 : 0);
+      out.set(pid, nDistinct > 1 ? "other" : hasLoss ? "loss" : hasGain ? "gain" : hasNull ? "null" : "other");
+    });
+    return out;
+  }
+
   function bucketCounts(rows) {
-    if (state.unit === "findings") {
-      const c = { loss: 0, null: 0, gain: 0, other: 0 };
-      rows.forEach((f) => {
-        if (f.econ_dir === "contraction_or_loss") c.loss++;
-        else if (f.econ_dir === "no_clear_change") c.null++;
-        else if (f.econ_dir === "expansion_or_gain") c.gain++;
-        else c.other++;
-      });
-      return { ...c, total: rows.length };
-    } else {
-      const byP = new Map();
-      rows.forEach((f) => {
-        if (!byP.has(f.pid)) byP.set(f.pid, new Set());
-        byP.get(f.pid).add(f.econ_dir);
-      });
-      const c = { loss: 0, null: 0, gain: 0, other: 0 };
-      byP.forEach((dirs) => {
-        const hasLoss = dirs.has("contraction_or_loss");
-        const hasGain = dirs.has("expansion_or_gain");
-        const hasNull = dirs.has("no_clear_change");
-        const nDistinct = (hasLoss ? 1 : 0) + (hasGain ? 1 : 0) + (hasNull ? 1 : 0);
-        if (nDistinct > 1) c.other++;          // mixed (e.g. loss + null, or loss + gain) — never erase null!
-        else if (hasLoss) c.loss++;
-        else if (hasGain) c.gain++;
-        else if (hasNull) c.null++;
-        else c.other++;
-      });
-      return { ...c, total: byP.size };
-    }
+    const c = { loss: 0, null: 0, gain: 0, other: 0 };
+    const b = studyBuckets(rows);
+    b.forEach((k) => c[k]++);
+    return { ...c, total: b.size };
   }
 
   function formatEst(f) {
@@ -636,46 +649,13 @@
   }
 
   function filterRowsBySeg(rows, segCls) {
-    if (segCls === "loss") return rows.filter((f) => f.econ_dir === "contraction_or_loss");
-    if (segCls === "null") return rows.filter((f) => f.econ_dir === "no_clear_change");
-    if (segCls === "gain") return rows.filter((f) => f.econ_dir === "expansion_or_gain");
-    return rows.filter((f) => !["contraction_or_loss", "no_clear_change", "expansion_or_gain"].includes(f.econ_dir));
+    const b = studyBuckets(rows);
+    return rows.filter((f) => b.get(f.pid) === segCls);
   }
 
-  function parseNum(est) {
-    if (!est) return null;
-    const s = String(est).replace(/,/g, "").replace(/−/g, "-").trim();
-    const m = s.match(/^-?\d+(?:\.\d+)?/);
-    if (!m) return null;
-    const v = parseFloat(m[0]);
-    return Number.isFinite(v) ? v : null;
-  }
-
-  function buildRangeHtml(matchedF, segCls) {
-    if (segCls !== "loss" && segCls !== "gain") return "";
-    const buckets = [
-      { key: "percent", label: "Percent (%)", fmt: (v) => `${v > 0 ? "+" : ""}${v.toFixed(Math.abs(v) < 10 ? 1 : 0)}%` },
-      { key: "percentage_points", label: "Percentage pts", fmt: (v) => `${v > 0 ? "+" : ""}${v.toFixed(1)} pp` },
-      { key: "log_points", label: "Log points", fmt: (v) => `${v > 0 ? "+" : ""}${v.toFixed(2)} log pts` },
-    ];
-    const lines = [];
-    buckets.forEach((b) => {
-      const vals = matchedF
-        .filter((f) => f.unit === b.key)
-        .map((f) => parseNum(f.estimate))
-        .filter((v) => v !== null && Math.abs(v) < 500)
-        .sort((a, b2) => a - b2);
-      if (vals.length >= 2) {
-        const lo = vals[0], hi = vals[vals.length - 1];
-        const med = vals[Math.floor(vals.length / 2)];
-        lines.push(`<div><strong>${b.label}:</strong> ${b.fmt(lo)} to ${b.fmt(hi)} <span class="meta">(median ${b.fmt(med)}, ${vals.length} est.)</span></div>`);
-      } else if (vals.length === 1) {
-        lines.push(`<div><strong>${b.label}:</strong> ${b.fmt(vals[0])} <span class="meta">(1 est.)</span></div>`);
-      }
-    });
-    if (!lines.length) return "";
-    return `<div class="lm-tt-range">${lines.join("")}</div>`;
-  }
+  // The range of the printed estimates is not shown for now (3 Dec 2026): it read "36-67" as 36 and set numbers of different
+  // sign conventions and kinds (an effect, a share of firms) side by side. It comes back when the records carry a parsed value,
+  // its kind and its sign convention per finding.
 
   function buildSegPopoverHtml(sp, segCls, segName, nVal, pct, unitWord, isPinned) {
     const matchedF = filterRowsBySeg(sp.rows, segCls);
@@ -687,18 +667,18 @@
     const topCtryStr = topCtry.slice(0, 2).map(([k]) => k).join(" and ") || "multiple regions";
     const topDataStr = topData.slice(0, 2).map(([k]) => lbl(k).toLowerCase()).join(" and ") || "various datasets";
 
+    const nS = matchedPapers.length, sWord = nS === 1 ? "study" : "studies", whose = "whose main findings here all point";
     let summary = "";
     if (segCls === "loss") {
-      summary = `${matchedF.length} contraction findings across ${matchedPapers.length} ${matchedPapers.length === 1 ? "study" : "studies"}, drawn primarily from ${topDataStr} covering ${topCtryStr}.`;
+      summary = `${nS} ${sWord} ${whose} to contraction or loss, drawn primarily from ${topDataStr} covering ${topCtryStr}.`;
     } else if (segCls === "gain") {
-      summary = `${matchedF.length} expansion/gain findings across ${matchedPapers.length} ${matchedPapers.length === 1 ? "study" : "studies"}, drawn primarily from ${topDataStr} covering ${topCtryStr}.`;
+      summary = `${nS} ${sWord} ${whose} to expansion or gain, drawn primarily from ${topDataStr} covering ${topCtryStr}.`;
     } else if (segCls === "null") {
-      summary = `${matchedF.length} findings with no statistically clear change across ${matchedPapers.length} ${matchedPapers.length === 1 ? "study" : "studies"}, mainly using ${topDataStr} (${topCtryStr}).`;
+      summary = `${nS} ${sWord} whose main findings here show no statistically clear change, mainly using ${topDataStr} (${topCtryStr}).`;
     } else {
-      summary = `${matchedF.length} descriptive shares/levels or mixed-direction findings across ${matchedPapers.length} ${matchedPapers.length === 1 ? "study" : "studies"} (${topDataStr}).`;
+      summary = `${nS} ${sWord} whose main findings here point different ways, or give descriptive shares or levels (${topDataStr}).`;
     }
 
-    const rangeHtml = buildRangeHtml(matchedF, segCls);
     // Deduplicate illustrative examples by paper (at most 1 per unique study, preferring printed estimates)
     const ordered = [...matchedF].sort((a, b) => (b.estimate ? 1 : 0) - (a.estimate ? 1 : 0));
     const seenPid = new Set();
@@ -729,12 +709,11 @@
         <div class="lm-tt-head">
           <span class="lm-tt-title">${esc(sp.label)} — ${esc(segName)}</span>
           <span style="display:inline-flex;align-items:center;gap:6px">
-            <span class="lm-tt-n">${nVal} ${unitWord} (${pct}%)</span>
+            <span class="lm-tt-n">${nVal} ${nVal === 1 ? "study" : unitWord} (${pct}%)</span>
             ${closeBtn}
           </span>
         </div>
         <div class="lm-tt-def">${esc(summary)}</div>
-        ${rangeHtml}
         <div class="lm-tt-sec"><div class="lm-tt-sec-label">Countries covered</div>${pillsHtml(topCtry, 4)}</div>
         <div class="lm-tt-sec"><div class="lm-tt-sec-label">Data types used</div>${pillsHtml(topData, 4)}</div>
         <div class="lm-tt-sec"><div class="lm-tt-sec-label">Illustrative findings</div>${exHtml || '<span class="meta">—</span>'}</div>
@@ -742,18 +721,14 @@
     };
   }
 
-  function renderDirBars(containerId, specs, unitMode) {
+  function renderDirBars(containerId, specs) {
     const el = document.getElementById(containerId);
     const tt = document.getElementById("lm-tooltip");
-    const mode = unitMode || state.unit;
-    const unitWord = mode === "findings" ? "findings" : "papers";
+    const unitWord = "studies";
     unpinTooltip();
 
     el.innerHTML = specs.map((sp, rIdx) => {
-      const saved = state.unit;
-      state.unit = mode;
       const c = bucketCounts(sp.rows);
-      state.unit = saved;
       if (c.total === 0) {
         return `<div class="lm-dir-row"><div class="lm-dir-label">${esc(sp.label)}</div><div class="meta">No matching ${unitWord}</div><div class="lm-dir-n">0</div></div>`;
       }
@@ -903,12 +878,12 @@
       senior_experienced: "Senior / experienced",
     };
     const nPapers = new Set(rows.map((r) => r.pid)).size;
-    document.getElementById("lm-el-title").textContent = `${groupLabels[state.elGroup]} findings by ${dimLabels[state.elDim]}`;
+    document.getElementById("lm-el-title").textContent = `${groupLabels[state.elGroup]}: studies by ${dimLabels[state.elDim]}`;
     const ctryNote = state.elDim === "country"
       ? " Single-country studies are shown under their country; studies covering 2+ countries are grouped under Multi-country so no study is double-counted."
       : "";
     document.getElementById("lm-el-caption").textContent =
-      `${rows.length} core labor-market main findings across ${nPapers} studies (employment, hiring, labor demand, wages; excl. AI-skill-only postings).${ctryNote} Click any color block to pin summary & filter studies.`;
+      `${nPapers} ${nPapers === 1 ? "study" : "studies"} with a core labor-market main finding for this group (employment, hiring, labor demand, wages; excl. AI-skill-only postings), each counted once per row by the direction of its findings there.${ctryNote} Click any color block to pin summary & filter studies.`;
 
     const byKey = new Map();
     rows.forEach((f) => {
@@ -949,7 +924,7 @@
     const idMap = { none: "Descriptive / none" };
 
     if (!sorted.length) {
-      document.getElementById("lm-el-chart").innerHTML = `<p class="meta">No matching findings for this combination.</p>`;
+      document.getElementById("lm-el-chart").innerHTML = `<p class="meta">No matching studies for this combination.</p>`;
       return;
     }
 
@@ -962,7 +937,7 @@
         rows: kRows,
       };
     });
-    renderDirBars("lm-el-chart", specs, state.elUnit);
+    renderDirBars("lm-el-chart", specs);
   }
 
   function renderAll() {
