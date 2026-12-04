@@ -8,11 +8,11 @@ import { esc, day } from "../lib/metalens-dash.js";
 import { describeEstimate } from "./charts/shared.js";
 
 const d3 = window.d3;
-const SECTION_EL = { covered: "#covered", effects: "#effects", overtime: "#over-time", subgroups: "#subgroups", complexity: "#complexity", expertise: "#expertise" };
+const SECTION_EL = { covered: "#covered", effects: "#effects", overtime: "#over-time", subgroups: "#subgroups", expertise: "#expertise", complexity: "#complexity" };
 const RID = /^(?:[0-9a-f]{12}|nd[0-9a-f]{10})$/, EST = /^([0-9a-f]{12}|nd[0-9a-f]{10}):(.+)$/;      // a paper of the widened search has an id that starts with nd
 const FIG_LABEL = {
   "covered.tasks_roles": "tasks × AI role", "covered.sample_population_type": "who did the tasks", "covered.sample_expertise": "expertise",
-  "effects.percent": "percent strip", "effects.over_time": "over time", "effects.pooled": "pooled estimates",
+  "effects.percent": "percent strip", "effects.over_time": "size by year", "effects.over_time_counts": "count by year", "effects.pooled": "pooled estimates",
   "subgroups.skill": "skill & experience", "subgroups.occupation": "occupation / role", "subgroups.other": "other splits",
 };
 const figLabel = (k) => FIG_LABEL[k] || (k.startsWith("effects.direction.") ? `direction: ${k.slice(18).replace(/_/g, " ").replace("productivity ", "")}` : k);
@@ -56,7 +56,7 @@ export async function drawSynthesis(ctx, { tips }) {
   for (const d of model.rows) if (d.role !== "reference") byEst.set(`${ridOfTitle.get(d.title)}:${d.row.get("estimate")}`, d);
 
   for (const [sec, rec] of Object.entries(syn.sections)) {
-    const host = document.querySelector(SECTION_EL[sec]); if (!host || !rec || !rec.sentences) continue;
+    const host = document.querySelector(SECTION_EL[sec]); if (!host || !rec || !rec.sentences || host.dataset.synthesis === "none") continue;   // a section can do without it (The corpus, 3 Dec 2026)
     const lead = host.querySelector(".wrap > .lead") || host.querySelector("h2");
     const card = document.createElement("div"); card.className = "synth"; card.id = `synth-${sec}`;
     const figs = rec.figures || {};

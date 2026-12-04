@@ -20,7 +20,7 @@
   <div class="wrap hero-grid">
     <div class="hero-text">
       <div class="eyebrow">A Living Literature Review · AI and Work</div>
-      <h1>Generative AI at work: experimental evidence.</h1>
+      <h1>Experimental evidence on AI and work</h1>
       <p class="lede">What happens when people do their work with a generative AI tool? Every estimate the included experiments report, each traceable to the passage it was read from.</p>
       <div class="status" id="status"><span class="badge">loading the release…</span></div>
       <p class="meta" id="counts"></p>
@@ -61,35 +61,53 @@
 </nav>
 <main>
 
-  <!-- one paragraph on the whole page, computed from the release (js/main.js overview(); the user, 3 Dec 2026) -->
-  <div class="wrap"><p class="overview" id="overview"></p></div>
+  <div class="wrap jump-bar">
+    <span class="meta">Jump to:</span>
+    <div class="jump-pills" aria-label="Jump to section">
+      <a class="jump-pill p1" href="#covered"><span class="jump-num">1</span>The corpus</a>
+      <a class="jump-pill p2" href="#effects"><span class="jump-num">2</span>Effects on performance</a>
+      <a class="jump-pill p3" href="#over-time"><span class="jump-num">3</span>Effects over time</a>
+      <a class="jump-pill p4" href="#subgroups"><span class="jump-num">4</span>Who benefits</a>
+      <a class="jump-pill p5" href="#expertise"><span class="jump-num">5</span>Expertise</a>
+      <a class="jump-pill p6" href="#complexity"><span class="jump-num">6</span>Task complexity</a>
+    </div>
+  </div>
 
-  <section id="covered" data-findings="none"><div class="wrap">
+  <!-- one paragraph on the whole page, computed from the release (js/main.js overview(); the user, 3 Dec 2026) -->
+  <div class="wrap"><h2 class="overview-head">Experimental evidence on AI and work</h2><p class="overview" id="overview"></p></div>
+
+  <section id="covered" data-findings="none" data-synthesis="none"><div class="wrap">
     <h2><span class="num">01</span>The corpus</h2>
-    <!-- a section's explanation sits at the top of one figure's "How to read this figure" fold; the section overview takes its place under the heading (the user, 26 Nov 2026) -->
-    <template class="howto" data-card="#bars > .card:first-child">Who did the work and how the studies were designed. A kind with fewer than two studies is counted under Other. Hover a bar for the studies behind it. A click on a bar keeps only those studies in the chart of tasks below and in the charts beside it; the figures of the later sections always show every study. The studies themselves, with their designs and results per arm, are on <a href="papers.html">their own pages</a>.</template>
-    <p class="pick"><b>Choose a group to filter.</b> Click a bar in one of the three charts to keep only those studies in the chart of tasks below; click it again to release.</p>
-    <div id="filters" class="chips"></div>
-    <div class="grid3" id="bars"></div>
-    <div class="card" id="matrix"></div>
+    <!-- the Home page's chart, counted in studies, in place of the written section overview (the user, 3 Dec 2026) -->
+    <div class="card"><h3>What has been studied</h3><div id="corpus-overview"></div></div>
+    <!-- trial plots (the user, 3 Dec 2026): where the studies ran, how large they are, which models they used and how long from model to paper -->
+    <div class="card" id="corpus-map"></div>
+    <div class="card" id="corpus-samples"></div>
+    <div class="card" id="corpus-jobs"></div>
+    <div class="card" id="corpus-developers"></div>
+    <div class="card" id="corpus-models-b"></div>
+    <div class="card" id="corpus-models-a"></div>
+    <!-- the three bar charts, the filters and the tasks × AI-role chart left The corpus on 3 Dec 2026 (the user); charts/corpus.js keeps them -->
     <div id="ov-panel" class="side"></div>
   </div></section>
 
-  <!-- effects over time, a section of its own (the user, 27 Nov 2026), second on the page since 3 Dec 2026 -->
-  <section id="over-time"><div class="wrap">
-    <h2><span class="num">02</span>Effects over time</h2>
-    <div class="card" id="fx-time"></div>
-    <div id="time-panel" class="side"></div>
-  </div></section>
-
   <section id="effects"><div class="wrap">
-    <h2><span class="num">03</span>Effects on performance</h2>
+    <h2><span class="num">02</span>Effects on performance</h2>
     <template class="howto" data-card="#fx-radial">People working with the AI against people working without it: an AI arm against a no-AI reference arm, or the same people before they had the AI. Positive always means the AI arm did better. The figure counts each study once, or each headline estimate: one per outcome kind, task and arm pair, picked by a fixed rule (a composite measure first, the full sample, an intention-to-treat estimate; the abstract’s claim where it names one). Comparisons that are not AI against no AI — one AI version against another, two AIs, more against less use — are left out of this section.</template>
     <!-- the count figure, then the pooled estimates, then the percent strip (the user, 27 Nov 2026) -->
     <div class="card" id="fx-radial"></div>
     <div class="card" id="fx-meta"></div>
     <div class="card" id="fx-pct"></div>
     <div id="fx-panel" class="side"></div>
+  </div></section>
+
+  <!-- effects over time, a section of its own (the user, 27 Nov 2026), second on the page on 3 Dec 2026 and third, after the effects on performance, later that day (the user) -->
+  <section id="over-time"><div class="wrap">
+    <h2><span class="num">03</span>Effects over time</h2>
+    <!-- the size of the effect year by year, the count by direction behind a switch (the user, 3 Dec 2026); the cumulative line
+         figure (#fx-time, charts/over-time.js) left the page the same day -->
+    <div class="card" id="fx-time-bars"></div>
+    <div id="time-panel" class="side"></div>
   </div></section>
 
   <section id="subgroups"><div class="wrap">
@@ -99,22 +117,23 @@
     <div id="sub-panel" class="side"></div>
   </div></section>
 
-  <!-- task complexity (the user, 27 Nov 2026): the dimensions, the spread, two at a time, the ranking within a task type -->
-  <section id="complexity"><div class="wrap">
-    <h2><span class="num">05</span>Task complexity</h2>
-    <div class="card" id="cx-defs"></div>
-    <div class="card" id="cx-dist"></div>
-    <div class="card" id="cx-quad"></div>
-    <div class="card" id="cx-rank"></div>
-    <div id="cx-panel" class="side"></div>
-  </div></section>
-
-  <!-- expertise (the user, 30 Nov 2026 as a static pilot picture; a figure of the page since 1 Dec 2026): what expertise
-       changes, within a study and across studies (js/calc/expertise.js, js/charts/expertise.js) -->
+  <!-- expertise (the user, 30 Nov 2026 as a static pilot picture; a figure of the page since 1 Dec 2026; before task
+       complexity since 3 Dec 2026): what expertise changes, within a study and across studies (js/calc/expertise.js,
+       js/charts/expertise.js) -->
   <section id="expertise"><div class="wrap">
-    <h2><span class="num">06</span>Expertise</h2>
+    <h2><span class="num">05</span>Expertise</h2>
     <div class="card" id="fx-expertise"></div>
     <div id="expertise-panel" class="side"></div>
+  </div></section>
+
+  <!-- task complexity (the user, 27 Nov 2026; restructured 3 Dec 2026): the dimensions (the method and the spread in a fold),
+       complexity against the effect, by research design and expertise -->
+  <section id="complexity"><div class="wrap">
+    <h2><span class="num">06</span>Task complexity</h2>
+    <div class="card" id="cx-defs"></div>
+    <div class="card" id="cx-quad"></div>
+    <div class="card" id="cx-design"></div>
+    <div id="cx-panel" class="side"></div>
   </div></section>
 
   <!-- choose papers (the user, 3 Dec 2026): tick papers and every section above uses only them (js/paper-filter.js) -->

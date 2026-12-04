@@ -54,9 +54,9 @@ SPLIT = ROOT / "labeling" / "split"
 STORE = ROOT / "labeling" / "llm"
 # every numbered section of the page has its three points since 3 Dec 2026 (the user); a figure belongs to the section its key
 # starts with, except the over-time figure, which is registered under the effects and stands in a section of its own
-SECTIONS = {"covered": "The corpus", "overtime": "Effects over time", "effects": "Effects on performance", "subgroups": "Who benefits",      # in the page's order (over time second since 3 Dec 2026)
-            "complexity": "Task complexity", "expertise": "Expertise"}
-SECTION_KEYS = {"overtime": lambda k: k == "effects.over_time", "effects": lambda k: k.startswith("effects.") and k != "effects.over_time"}
+SECTIONS = {"covered": "The corpus", "effects": "Effects on performance", "overtime": "Effects over time", "subgroups": "Who benefits",      # in the page's order (over time third, after the effects, since 3 Dec 2026)
+            "expertise": "Expertise", "complexity": "Task complexity"}                                                     # expertise before task complexity since 3 Dec 2026
+SECTION_KEYS = {"overtime": lambda k: k.startswith("effects.over_time"), "effects": lambda k: k.startswith("effects.") and not k.startswith("effects.over_time")}
 N_POINTS = 3
 LABELS = ("unchanged", "strengthened", "weakened", "reversed", "new")
 RID = re.compile(r"^(?:[0-9a-f]{12}|nd[0-9a-f]{10})$")              # a paper of the widened search has an id that starts with nd
@@ -517,6 +517,9 @@ def main() -> int:
             return 1
         client = make_client()
         for s in secs:
+            if not keys_of(s, dumped):       # a section whose figures register no paragraph shows no points (data-synthesis="none", as The corpus since 3 Dec 2026)
+                print(f"  {s:10} skipped: the page registers no figure for this section")
+                continue
             prev = previous_record(s, rel, a.previous)
             rec = write_section(s, dumped, prev, client)
             labels = {}

@@ -1,6 +1,9 @@
 // Home page: paper counts by category, and over time (all papers per year, then one small panel per category).
+// unit "studies" (the Experimental Evidence page, the user, 3 Dec 2026) counts a trial reported in several papers once: the
+// study takes the tasks and arms of all its reports, the design of its primary report and the year of its first report.
 import { svgIn, widthOf, esc, SLOTS, OTHER } from "./shared.js";
 import { code } from "../derive.js";
+import { SOC_SHORT } from "./occupations.js";
 
 const d3 = window.d3;
 const MIN = 5;   // over time: a category needs this many papers for its own panel; smaller ones are named in a note
@@ -23,19 +26,31 @@ const TASK_HINTS = {
   physical_manual_tasks: "Bodily work, or handling objects and equipment. E.g., food delivery.",
 };
 
+// the hover box of the "No clear occupation" bar (soc_major_group = not_applicable; labeling/rules.md)
+const NO_OCCUPATION = "Tasks that belong to no particular occupation. The occupation is set by the work, not by who did it, so these are tasks the researchers made up or set for anyone: listing uses for an object, writing a persuasive message, rating texts, students' coursework. A study can have such tasks next to tasks from a real occupation.";
 const hoverOnly = (sel) => sel.on("click", null).on("keydown", null).style("cursor", "default");
 const yearOf = (p) => String(p.year || p.date || "").slice(0, 4);
 
-export function drawTimelineBars(root, model, { tables, labelOf, studies, tips }) {
-  const papers = model.papers;
+export function drawTimelineBars(root, model, { tables, labelOf, studies, tips, unit = "papers", panel = "home-panel" }) {
+  const N = unit === "studies" ? { one: "study", many: "studies", One: "Study", Many: "Studies" } : { one: "paper", many: "papers", One: "Paper", Many: "Papers" };
+  const papers = unit !== "studies" ? model.papers : [...d3.group(model.papers, (p) => p.study).values()].map((ps) => {
+    const primary = ps.find((p) => !p.report) || ps[0], first = ps.map(yearOf).filter(Boolean).sort()[0];
+    return { study: primary.study, year: first || primary.year, fields: primary.fields || {}, tasks: ps.flatMap((p) => p.tasks), arms: ps.flatMap((p) => p.arms) };
+  });
+  // the occupation the work belongs to (SOC major group of the task), on the Experimental Evidence page only, next to Task (the user, 3 Dec 2026)
+  const soc = { label: "Occupation (SOC)", of: (p) => [...new Set(p.tasks.map((t) => code(t.get("soc_major_group")) || "not recorded"))],
+    name: (k) => (k === "not_applicable" ? "No clear occupation" : k === "not recorded" ? "Not recorded" : SOC_SHORT[k] || labelOf(tables.entries, "soc_major_group", k)), multiple: true,
+    note: "Occupations are SOC 2018 major groups, the top level of the US Standard Occupational Classification (two-digit codes, such as 15 for Computer & math). A task is placed by the kind of work, not by who did it." };
   const dims = {
     task: { label: "Task", of: (p) => [...new Set(p.tasks.map((t) => code(t.get("task_label")) || "other"))], name: (k) => labelOf(tables.entries, "task_label", k), multiple: true },
+    ...(unit === "studies" ? { soc } : {}),
     design: { label: "Research design", of: (p) => [code((p.fields.research_design || {}).value) || "not recorded"], name: (k) => labelOf(null, "research_design", k, studies), multiple: false },
     role: { label: "AI role", of: (p) => [...new Set(p.arms.filter((a) => a.get("is_baseline") !== true).map((a) => code(a.get("ai_role")) || "none"))], name: (k) => labelOf(tables.arms, "ai_role", k), multiple: true },
     sample: { label: "Participants", of: (p) => [...new Set(p.arms.map((a) => code(a.get("sample_population_type"))).filter(Boolean))], name: (k) => labelOf(tables.arms, "sample_population_type", k), multiple: true },
+    expertise: { label: "Expertise", of: (p) => [...new Set(p.arms.map((a) => code(a.get("sample_expertise"))).filter(Boolean))], name: (k) => labelOf(tables.arms, "sample_expertise", k), multiple: true },   // the expertise of the sample (the user, 3 Dec 2026)
   };
   const state = { view: "total", dim: "task" };
-  root.innerHTML = `<div class="controls home-view" aria-label="Chart view"><button class="seg on" data-view="total" aria-pressed="true">All papers</button><button class="seg" data-view="year" aria-pressed="false">Papers over time</button></div><div class="controls home-dim" aria-label="Group papers by"></div><div class="home-chart"></div><p class="home-interpretation"></p>`;
+  root.innerHTML = `<div class="controls home-view" aria-label="Chart view"><button class="seg on" data-view="total" aria-pressed="true">All ${N.many}</button><button class="seg" data-view="year" aria-pressed="false">${N.Many} over time</button></div><div class="controls home-dim" aria-label="Group ${N.many} by"></div><div class="home-chart"></div><p class="home-interpretation"></p>`;
   const viewButtons = root.querySelectorAll(".home-view button");
   const dimButtons = root.querySelector(".home-dim");
   dimButtons.innerHTML = `<span class="home-dim-label">Group by</span>` + Object.entries(dims).map(([k, d]) => `<button class="seg${k === state.dim ? " on" : ""}" data-dim="${k}" aria-pressed="${k === state.dim}">${esc(d.label)}</button>`).join("");
@@ -46,7 +61,7 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips }
 
   function draw() {
     const body = root.querySelector(".home-chart"); body.replaceChildren();
-    document.getElementById("home-panel")?.replaceChildren();   // a pinned box belongs to the chart it came from
+    document.getElementById(panel)?.replaceChildren();   // a pinned box belongs to the chart it came from
     const dim = dims[state.dim], byCategory = new Map();
     for (const p of papers) for (const k of dim.of(p)) {
       if (!byCategory.has(k)) byCategory.set(k, []);
@@ -63,13 +78,13 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips }
     };
     const named = ranked.slice(0, SLOTS.length);
     const { cats: categories, groups } = fold(SLOTS.length);
-    if (!categories.length) { body.textContent = "No papers are available for this view."; return; }
+    if (!categories.length) { body.textContent = `No ${N.many} are available for this view.`; return; }
     const nameOf = (k) => k === "other" ? "Other" : dim.name(k);
     const colourOf = (k) => k === "other" ? OTHER : SLOTS[named.indexOf(k)];
     // the categories folded into the Other bar, largest first, for its hover box
     const folded = [...byCategory].filter(([k]) => k === "other" || !categories.includes(k))
       .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).map(([k, ps]) => ({ label: nameOf(k), value: ps.length }));
-    const hintOf = (k) => (state.dim === "task" ? TASK_HINTS[k] : undefined);
+    const hintOf = (k) => (state.dim === "task" ? TASK_HINTS[k] : state.dim === "soc" && k === "not_applicable" ? NO_OCCUPATION : undefined);
     if (state.view === "total") drawTotals(body, categories, groups, nameOf, colourOf, folded, hintOf);
     else {
       // categories with at least MIN papers get a panel; the rest are named in a line under the grid
@@ -83,24 +98,24 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips }
         const list = shown.slice(0, 4).map((k) => `${nameOf(k)} (${byCategory.get(k).length})`);
         const rest = small.length - list.length;
         const note = document.createElement("p"); note.className = "multiples-note";
-        note.textContent = `Not shown as panels: ${f.groups.get("other").length} papers in ${small.length} smaller ${small.length === 1 ? "category" : "categories"} with fewer than ${MIN} papers each${list.length ? `, such as ${list.join(", ")}${rest > 0 ? ` and ${rest} more` : ""}` : ""}.`;
+        note.textContent = `Not shown as panels: ${f.groups.get("other").length} ${N.many} in ${small.length} smaller ${small.length === 1 ? "category" : "categories"} with fewer than ${MIN} ${N.many} each${list.length ? `, such as ${list.join(", ")}${rest > 0 ? ` and ${rest} more` : ""}` : ""}.`;
         body.appendChild(note);
       }
     }
     const interpretation = root.querySelector(".home-interpretation");
     if (state.view === "total") {
-      interpretation.textContent = dim.multiple ? "A paper can appear in several categories, so the bars do not add up to the paper total." : "Each paper appears in one design category.";
+      interpretation.textContent = (dim.multiple ? `A ${N.one} can appear in several categories, so the bars do not add up to the ${N.one} total.` : `Each ${N.one} appears in one design category.`) + (dim.note ? ` ${dim.note}` : "");
     } else {
       const byYear = d3.rollups(papers.filter((p) => yearOf(p)), (v) => v.length, yearOf).sort((a, b) => a[0].localeCompare(b[0]));
       const first = byYear[0], last = byYear[byYear.length - 1];
-      interpretation.textContent = `The sample contains ${first[1]} papers published in ${first[0]} and ${last[1]} in ${last[0]}. Each panel counts the papers in one category per year, all on the same scale.${dim.multiple ? " Papers can appear in more than one category." : ""}`;
+      interpretation.textContent = `The sample contains ${first[1]} ${N.many} published in ${first[0]} and ${last[1]} in ${last[0]}. Each panel counts the ${N.many} in one category per year, all on the same scale.${dim.multiple ? ` ${N.Many} can appear in more than one category.` : ""}` + (dim.note ? ` ${dim.note}` : "");
     }
   }
 
   function drawTotals(body, categories, groups, nameOf, colourOf, folded, hintOf) {
     const W = Math.min(980, widthOf(body)), left = Math.min(220, Math.max(125, W * .29)), right = 42, top = 12, rowH = 31, bottom = 32;
     const H = top + categories.length * rowH + bottom;
-    const svg = svgIn(body, W, H, "Papers by category, all years");
+    const svg = svgIn(body, W, H, `${N.Many} by category, all years`);
     const max = d3.max(categories, (k) => groups.get(k).length) || 1;
     const x = d3.scaleLinear().domain([0, max]).nice().range([left, W - right]);
     const y = d3.scaleBand().domain(categories).range([top, H - bottom]).padding(.25);
@@ -112,11 +127,11 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips }
       .attr("x", x(0)).attr("y", y).attr("width", (k) => x(groups.get(k).length) - x(0)).attr("height", y.bandwidth()).attr("fill", colourOf).style("stroke", "none");
     svg.append("g").selectAll("text").data(categories).join("text").attr("class", "label").attr("x", (k) => x(groups.get(k).length) + 6).attr("y", (k) => y(k) + y.bandwidth() / 2 + 4).text((k) => groups.get(k).length);
     hoverOnly(tips.mark(bars, (k) => {
-      const n = groups.get(k).length, values = [{ label: "papers", value: n }];
+      const n = groups.get(k).length, values = [{ label: N.many, value: n }];
       if (k !== "other" || folded.length < 2) return { title: nameOf(k), values, note: hintOf(k) };
       const sum = d3.sum(folded, (f) => f.value);
       return { title: `Other: ${folded.length} smaller categories`, values: [...values, ...folded],
-        note: sum > n ? `A paper can be in several of these categories, so they add up to ${sum}, more than ${n}.` : undefined };
+        note: sum > n ? `A ${N.one} can be in several of these categories, so they add up to ${sum}, more than ${n}.` : undefined };
     }));
   }
 
@@ -124,9 +139,9 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips }
   function drawYearTotals(body, cats, groups, nameOf, dim) {
     const years = [...new Set(papers.map(yearOf).filter(Boolean))].sort();
     const data = years.map((year) => ({ year, n: papers.filter((p) => yearOf(p) === year).length }));
-    const head = document.createElement("div"); head.className = "multiples-head"; head.textContent = `All papers (${papers.length})`; body.appendChild(head);
+    const head = document.createElement("div"); head.className = "multiples-head"; head.textContent = `All ${N.many} (${papers.length})`; body.appendChild(head);
     const W = Math.min(980, widthOf(body)), left = 8, right = 8, top = 20, bottom = 26, H = 190;
-    const svg = svgIn(body, W, H, "All papers by publication year");
+    const svg = svgIn(body, W, H, `All ${N.many} by publication year`);
     const x = d3.scaleBand().domain(years).range([left, W - right]).padding(.3);
     const y = d3.scaleLinear().domain([0, d3.max(data, (d) => d.n) || 1]).range([H - bottom, top]);
     svg.append("line").attr("class", "baseline").attr("x1", left).attr("x2", W - right).attr("y1", H - bottom).attr("y2", H - bottom);
@@ -142,8 +157,8 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips }
       .map((e) => `${nameOf(e.k)}: ${e.c}`);
     // the year and total are on the chart already, so the hover shows only the breakdown
     tips.mark(bars, (d) => ({ title: "", values: [],
-      note: `By ${dim.label.toLowerCase()}:\n${shares(d.year, d.n).join("\n")}${dim.multiple ? "\nA paper can be in several categories, so the numbers can add up to more than the total." : ""}` }));
-    bars.attr("aria-label", (d) => `${d.year}: ${d.n} papers`);
+      note: `By ${dim.label.toLowerCase()}:\n${shares(d.year, d.n).join("\n")}${dim.multiple ? `\nA ${N.one} can be in several categories, so the numbers can add up to more than the total.` : ""}` }));
+    bars.attr("aria-label", (d) => `${d.year}: ${d.n} ${N.many}`);
     const sub = document.createElement("div"); sub.className = "multiples-head"; sub.textContent = "By category"; body.appendChild(sub);
   }
 
@@ -158,7 +173,7 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips }
       const panel = document.createElement("div"); panel.className = "multiple";
       panel.innerHTML = `<div class="multiple-title"><span class="sw" style="background:${colourOf(k)}"></span><span class="multiple-name" title="${esc(nameOf(k))}">${esc(nameOf(k))}</span><span class="multiple-n">${groups.get(k).length}</span></div>`;
       grid.appendChild(panel);
-      const svg = svgIn(panel, W, H, `${nameOf(k)}: papers by publication year`);
+      const svg = svgIn(panel, W, H, `${nameOf(k)}: ${N.many} by publication year`);
       const x = d3.scaleBand().domain(years).range([left, W - right]).padding(.22);
       const y = d3.scaleLinear().domain([0, max]).range([H - bottom, top]);
       svg.append("line").attr("class", "baseline").attr("x1", left).attr("x2", W - right).attr("y1", H - bottom).attr("y2", H - bottom);
@@ -169,7 +184,7 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips }
         .attr("x", (d) => x(d.year) + x.bandwidth() / 2).attr("y", (d) => y(d.n) - 4).text((d) => d.n || "");
       svg.append("g").selectAll("text").data(years).join("text").attr("class", "axislabel").attr("text-anchor", "middle")
         .attr("x", (yr) => x(yr) + x.bandwidth() / 2).attr("y", H - 6).text((yr) => yr);
-      hoverOnly(tips.mark(bars, (d) => ({ title: `${d.year} · ${nameOf(k)}`, values: [{ label: "papers", value: d.n }] })));
+      hoverOnly(tips.mark(bars, (d) => ({ title: `${d.year} · ${nameOf(k)}`, values: [{ label: N.many, value: d.n }] })));
     }
   }
 }

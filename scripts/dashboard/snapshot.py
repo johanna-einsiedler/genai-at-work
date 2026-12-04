@@ -20,7 +20,7 @@ from pathlib import Path
 
 URL = "http://127.0.0.1:8899"
 GATE = "try { sessionStorage.setItem('gate:ack:937b7aab297a', 'ok'); } catch (e) {}"
-CARDS = ["#counts", "#matrix", "#bars", "#fx-radial", "#fx-meta", "#fx-pct", "#fx-time", "#sub", "#cx-defs", "#cx-dist", "#cx-quad", "#cx-rank"]
+CARDS = ["#counts", "#corpus-overview", "#fx-radial", "#fx-meta", "#fx-pct", "#fx-time-bars", "#sub", "#cx-defs", "#cx-quad", "#cx-design"]
 GRAB = """(sels) => { const out = {}; for (const s of sels) { const el = document.querySelector(s); if (!el) { out[s] = null; continue; }
   const marks = {}; for (const m of el.querySelectorAll('svg circle, svg rect, svg line, svg path, svg text')) marks[m.tagName] = (marks[m.tagName] || 0) + 1;
   out[s] = { text: el.textContent.replace(/\\s+/g, ' ').trim(), marks, svg: [...el.querySelectorAll('svg')].map((x) => x.outerHTML).join('').replace(/-?\\d+\\.\\d+/g, (m) => (+m).toFixed(2)) }; }
@@ -31,11 +31,11 @@ STATES += [("count-estimates", ["#fx-radial button[data-count=estimates]"])]    
 STATES += [(f"split-{s}", [f"#fx-radial button[data-split={s}]"]) for s in ("sample_expertise", "is_agentic", "research_design", "sample_population_type", "ai_role")]
 STATES += [(f"outcome-{i}", [["#fx-radial button[data-kind]", i]]) for i in range(1, 5)]
 STATES += [("pct-by-type", ["#fx-pct button[data-by=type]"])] + [(f"pct-by-type-{i}", ["#fx-pct button[data-by=type]", ["#fx-pct button[data-kind]", i]]) for i in range(1, 5)]
-STATES += [("time-ran", ["#fx-time button[data-b=ran]"]), ("time-estimates", ["#fx-time button[data-c=estimates]"])]
+STATES += [("time-estimates", ["#fx-time-bars button[data-c=estimates]"]), ("time-counts", ["#fx-time-bars button[data-v=count]"])]
 STATES += [("sub-occupation", ["#sub button[data-tab=occupation]"]), ("sub-other", ["#sub button[data-tab=other]"])]
 STATES += [(f"pooled-{e}", [f"#fx-meta button[data-est={e}]"]) for e in ("re", "fe", "unweighted")] + [("pooled-by-task", ["#fx-meta button[data-by=task]"])]
 STATES += [(f"cx-quad-{i}", [["#cx-quad button.seg", i]]) for i in range(0, 12)]
-STATES += [(f"bars-click-{i}", [["#bars svg rect.mark, #bars svg rect[class*=bar]", i]]) for i in (0, 5)]
+STATES += [(f"corpus-{k}", [f"#corpus-overview button[data-dim={k}]"]) for k in ("design", "role", "sample", "expertise")] + [("corpus-year", ["#corpus-overview button[data-view=year]"])]   # The corpus's one chart since 3 Dec 2026
 PAGES = ["index.html", "papers.html", "methods.html"]          # the taxonomies are a section of the Methods page since 2 Dec 2026
 
 
@@ -51,7 +51,7 @@ def snap(out, url=URL):
         pg.add_init_script(GATE)
         pg.route("**/*", lambda r: r.abort() if "fonts.g" in r.request.url else r.continue_())
         for name, clicks in STATES:
-            pg.goto(f"{url}/analysis.html"); pg.wait_for_function("window.__model && document.querySelector('#cx-rank') && document.querySelector('#cx-rank').childElementCount > 0", timeout=60000)
+            pg.goto(f"{url}/analysis.html"); pg.wait_for_function("window.__model && document.querySelector('#cx-design') && document.querySelector('#cx-design').childElementCount > 0", timeout=60000)
             pg.wait_for_timeout(1200)
             ok = True
             for c in clicks:

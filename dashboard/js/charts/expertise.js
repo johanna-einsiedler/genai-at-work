@@ -10,6 +10,10 @@ const LOW = { colour: "var(--c1d)", shape: "circle" }, HIGH = { colour: "var(--c
 const share = (v) => (v == null ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(2)}`);
 const n = (k, one, many) => `${k} ${k === 1 ? one : many}`;
 const BAND = 58;
+// the across-studies strip: all designs together, or expert and non-expert samples within each research design for one outcome
+// (the user, 3 Dec 2026)
+let acrossView = "all";
+const pts = (v) => (v == null ? "—" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)} points`);
 
 // a mark of a row's shape, centred on (cx, cy); r is the half-size
 function shapeMark(sel, shape, r) {
@@ -18,7 +22,7 @@ function shapeMark(sel, shape, r) {
     : sel.append("circle").attr("cx", (m) => m.cx).attr("cy", (m) => m.cy).attr("r", r);
 }
 
-// One strip: rows = [{ label, sub, colour, shape, items: [{ v, key, datum }], median, readout }], drawn on the scale x(W, left, right).
+// One strip: rows = [{ label, sub, colour, shape, items: [{ v, key, datum }], median, readout, group }], drawn on the scale x(W, left, right).
 // On a wide card the row's name stands left of its band and its median right of it; on a phone the name and the median stand
 // above the band, which then has the card's whole width, and the axis keeps every other tick.
 // Returns the marks by row, each datum carrying its position, so that a caller can link marks across rows.
@@ -34,6 +38,11 @@ function strip(body, { title, rows, scale, ticks, tickText, axisTitle, axisShort
   const all = ticks(x), tk = narrow ? all.filter((t, i) => t === 0 || (all.indexOf(0) - i) % 2 === 0) : all;
   svg.append("g").selectAll("rect.band").data(rows.map((_, i) => i).filter((i) => i % 2 === 1)).join("rect")
     .attr("x", 0).attr("width", W).attr("y", (i) => top + i * band).attr("height", band).attr("fill", "var(--surface-2)");
+  // a rule where the rows move to the next group (a research design, or an outcome), above the grid and the marks' bands
+  const breaks = rows.map((r, i) => i).filter((i) => i > 0 && rows[i].group != null && rows[i].group !== rows[i - 1].group);
+  svg.append("g").attr("class", "group-rules").selectAll("line").data(breaks).join("line")
+    .attr("x1", 0).attr("x2", W).attr("y1", (i) => top + i * band).attr("y2", (i) => top + i * band)
+    .attr("stroke", "var(--stroke)").attr("stroke-width", 1);
   svg.append("g").attr("class", "grid").selectAll("line").data(tk).join("line").attr("x1", (t) => x(t)).attr("x2", (t) => x(t)).attr("y1", top + (narrow ? 36 : 0)).attr("y2", H - bottom);
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - bottom})`).call(d3.axisBottom(x).tickValues(tk).tickFormat(tickText).tickSize(4));
   svg.append("text").attr("class", "axistitle").attr("x", W - right - 4).attr("y", H - 4).attr("text-anchor", "end").text(narrow && axisShort ? axisShort : axisTitle);
@@ -66,7 +75,7 @@ function strip(body, { title, rows, scale, ticks, tickText, axisTitle, axisShort
   return { svg, rows: out };
 }
 
-export function drawExpertise(root, model, { tips, tables, subgroups, classLabel }) {
+export function drawExpertise(root, model, { tips, tables, subgroups, classLabel, labelOf }) {
   root.innerHTML = "";
   const known = new Set(((tables.results.col && tables.results.col("finding_type")) || {}).options?.map((o) => o.value) || []);
   const { within: w, across } = expertiseFigure(model, subgroups, known);
@@ -76,7 +85,8 @@ export function drawExpertise(root, model, { tips, tables, subgroups, classLabel
     + "Each study's two effects are divided by the larger of the two, so +1 is the group that gained most in that study and studies with different measures share an axis; a comparison is drawn only where both effects are in one unit. "
     + "Bottom: studies whose sample is expert in the task's domain against studies whose sample is not (novice, intermediate or mixed), on the percent scale: one dot per study and task type with a tested headline estimate. "
     + "A large marker is the median of its row. Hover a dot for the study and the passage it was read from; in the top strip the same study's other group lights up. "
-    + "The bottom strip sets different studies side by side, so everything else that differs between them (the task, the design, the country) is part of the gap.");
+    + "The bottom strip sets different studies side by side, so everything else that differs between them (the task, the design, the country) is part of the gap. "
+    + "Its switch compares expert and non-expert samples within each research design instead: a design's gap is the expert samples' median minus the non-expert samples', in percentage points, and the design-adjusted gap averages the gaps of the designs that have both kinds of sample, each weighted by 2 / (1/n expert + 1/n non-expert) so that a design with one or two units on a side counts little. This removes the part of the gap that comes from the design, not the rest.");
   const acrossAny = across.some((a) => a.expert.units.length + a.other.units.length);
   if (!w.pairs.length && !acrossAny) { body.innerHTML = `<p class="muted small">No estimates by expertise under the current data.</p>`; return; }
 
@@ -88,15 +98,20 @@ export function drawExpertise(root, model, { tips, tables, subgroups, classLabel
     : order.every((s) => s < 0) ? "Across studies, expert samples show the larger median change" : "Across studies the order differs by measure";
   const parts = both.map((a) => `${esc(kindName(a.kind)).toLowerCase()} has a median of <b>${pctText(a.expert.median)}</b> with expert samples (${unitsOf(a.expert)}) against <b>${pctText(a.other.median)}</b> with non-expert samples (${unitsOf(a.other)})`);
   const rid = ridOf(model);
+  const adj = across.filter((a) => a.adjusted.gap != null);
+  const designName = (k) => (k === "not coded" ? "design not coded" : k === "randomized experiment" ? "Randomised, setting not coded" : String((labelOf && labelOf(tables.results, "research_design", k)) || k));
   findings(root,
     (w.comparisons ? `Within a study, the lower-skilled group gained more from the AI in <b>${w.lower} of ${w.comparisons}</b> comparisons from ${n(w.studies, "study", "studies")} and the higher-skilled in ${w.higher}`
       + (w.pairs.length ? `; in the ${n(w.pairs.length, "comparison", "comparisons")} of ${n(w.pairStudies, "study", "studies")} that give both effects in one unit, the median effect is <b>${share(w.medLow)}</b> of the study's larger effect for the lower-skilled against <b>${share(w.medHigh)}</b> for the higher-skilled. ` : ". ") : "")
-    + (lead ? `${lead}: ${parts.join("; ")}. The second comparison sets different studies side by side, not two parts of one sample.` : ""),
+    + (lead ? `${lead}: ${parts.join("; ")}. The second comparison sets different studies side by side, not two parts of one sample.` : "")
+    + (adj.length ? ` Compared within the same research design, the expert samples' median minus the non-expert samples' is ${adj.map((a) => `<b>${pts(a.adjusted.gap)}</b> for ${esc(kindName(a.kind)).toLowerCase()} (${n(a.adjusted.designs, "design", "designs")} with both kinds of sample, against ${pts(a.adjusted.crude)} without regard to design)`).join(" and ")}.` : ""),
     { key: "expertise.aggregate", data: {
       within: { comparisons: w.comparisons, studies: w.studies, lower_skilled_gained_more: w.lower, higher_skilled_gained_more: w.higher, pairs_in_one_unit: w.pairs.length, pair_studies: w.pairStudies,
         median_lower: w.medLow == null ? null : Math.round(w.medLow * 100) / 100, median_higher: w.medHigh == null ? null : Math.round(w.medHigh * 100) / 100,
         pairs: w.pairs.map((u) => ({ id: estId(u.d, rid(u.d)), study: u.study, kind: u.kind, measure: u.measure, lower: Math.round(u.xl * 100) / 100, higher: Math.round(u.xh * 100) / 100, reported: u.detail })) },
-      across: across.map((a) => ({ kind: a.kind, expert: { units: a.expert.units.length, studies: a.expert.studies, median_pct: round1(a.expert.median) }, non_expert: { units: a.other.units.length, studies: a.other.studies, median_pct: round1(a.other.median) } })),
+      across: across.map((a) => ({ kind: a.kind, expert: { units: a.expert.units.length, studies: a.expert.studies, median_pct: round1(a.expert.median) }, non_expert: { units: a.other.units.length, studies: a.other.studies, median_pct: round1(a.other.median) },
+        gap_points: round1(a.adjusted.crude), design_adjusted_gap_points: round1(a.adjusted.gap), designs_with_both: a.adjusted.designs, units_in_designs_with_both: a.adjusted.units, units_in_one_sided_designs: a.adjusted.unpaired,
+        by_design: a.byDesign.map((x) => ({ design: x.design, expert_units: x.expert.units.length, expert_median_pct: round1(x.expert.median), non_expert_units: x.other.units.length, non_expert_median_pct: round1(x.other.median), gap_points: round1(x.gap) })) })),
     } });
 
   // 1 · within a study
@@ -125,24 +140,54 @@ export function drawExpertise(root, model, { tips, tables, subgroups, classLabel
     }
   }
 
-  // 2 · across studies
+  // 2 · across studies: all designs together, or within each research design for one outcome (the user, 3 Dec 2026)
   if (acrossAny) {
-    const rows = across.flatMap((a) => [["expert", "expert samples", HIGH], ["other", "non-expert samples", LOW]].map(([g, name, look]) => ({
-      label: `${kindName(a.kind)} · ${name}`, sub: unitsOf(a[g]), ...look, median: a[g].median, readout: pctText(a[g].median),
-      items: a[g].units.map((d) => ({ v: d.pct.v, key: `${a.kind}|${g}|${d.study}|${d.taskLabel || "other"}`, d })) })));
-    const vals = rows.flatMap((r) => r.items.map((it) => it.v));
-    const s = strip(body, {
-      title: "Across studies: studies with expert samples against studies with non-expert samples", aria: "The change in percent in studies with expert samples and in studies with non-expert samples, for time saved and output quality",
-      sides: false, scale: (a, b) => d3.scaleSymlog().constant(10).domain([Math.min(-50, d3.min(vals) ?? 0), Math.max(100, d3.max(vals) ?? 0)]).range([a, b]).clamp(true),
-      ticks: (x) => [-50, -20, 0, 20, 50, 100, 200, 400].filter((t) => t >= x.domain()[0] && t <= x.domain()[1]), tickText: (t) => `${t > 0 ? "+" : ""}${t}%`,
-      axisTitle: "% change vs the reference arm →", rows });
-    // a unit is a study and task type; with several headline estimates its dot is their median, and the passage shown is the
-    // first of them that has a percent change
-    for (const r of s.rows) tips.mark(r.sel, (m) => {
-      const items = (m.d._items || [m.d]).filter((d) => d.pct), d = items[0] || m.d;
-      return describeEstimate(d, d.pct ? "pct" : null, tables, { extraNote: `${r.row.label} · ${String(m.d.taskLabel || "other").replace(/_/g, " ")}`
-        + (items.length > 1 ? ` · the dot is the median of this study's ${items.length} headline estimates for the task type (${pctText(m.v)}); the first is shown` : "") });
-    });
+    const host = document.createElement("div"); body.appendChild(host);
+    const views = [["all", "All designs"], ...across.filter((x) => x.expert.units.length + x.other.units.length).map((x) => [x.kind, `By design: ${kindName(x.kind).toLowerCase()}`])];
+    if (!views.some(([k]) => k === acrossView)) acrossView = "all";
+    const drawAcross = () => {
+      host.innerHTML = "";
+      const ctl = document.createElement("div"); ctl.className = "ctlrow";
+      ctl.innerHTML = `<span class="ctllab">Across studies</span><div class="controls">` + views.map(([k, t]) => `<button type="button" class="seg${k === acrossView ? " on" : ""}" data-v="${esc(k)}">${esc(t)}</button>`).join("") + `</div>`;
+      host.appendChild(ctl);
+      ctl.querySelectorAll("button[data-v]").forEach((bt) => bt.addEventListener("click", () => { acrossView = bt.dataset.v; drawAcross(); }));
+      const item = (a, g) => (d) => ({ v: d.pct.v, key: `${a.kind}|${g}|${d.study}|${d.taskLabel || "other"}`, d });
+      let rows, title, aria;
+      if (acrossView === "all") {
+        rows = across.flatMap((a) => [["expert", "expert samples", HIGH], ["other", "non-expert samples", LOW]].map(([g, name, look]) => ({
+          label: `${kindName(a.kind)} · ${name}`, sub: unitsOf(a[g]), ...look, median: a[g].median, readout: pctText(a[g].median), items: a[g].units.map(item(a, g)), group: a.kind })));
+        title = "Across studies: studies with expert samples against studies with non-expert samples";
+        aria = "The change in percent in studies with expert samples and in studies with non-expert samples, for time saved and output quality";
+      } else {
+        const a = across.find((x) => x.kind === acrossView);
+        rows = a.byDesign.flatMap((x) => [["expert", "expert samples", HIGH], ["other", "non-expert samples", LOW]].filter(([g]) => x[g].units.length).map(([g, name, look]) => ({
+          label: `${designName(x.design)} · ${name}`, sub: unitsOf(x[g]) + (x.both ? "" : " · no other kind of sample in this design"), ...look, median: x[g].median, readout: pctText(x[g].median), items: x[g].units.map(item(a, g)), group: x.design })));
+        title = `Within each research design: ${kindName(a.kind).toLowerCase()} with expert and with non-expert samples`;
+        aria = `The change in percent of ${kindName(a.kind).toLowerCase()} by research design, for expert and non-expert samples`;
+      }
+      const vals = rows.flatMap((r) => r.items.map((it) => it.v));
+      const s = strip(host, {
+        title, aria, sides: false, scale: (lo, hi) => d3.scaleSymlog().constant(10).domain([Math.min(-50, d3.min(vals) ?? 0), Math.max(100, d3.max(vals) ?? 0)]).range([lo, hi]).clamp(true),
+        ticks: (x) => [-50, -20, 0, 20, 50, 100, 200, 400].filter((t) => t >= x.domain()[0] && t <= x.domain()[1]), tickText: (t) => `${t > 0 ? "+" : ""}${t}%`,
+        axisTitle: "% change vs the reference arm →", rows });
+      // a unit is a study and task type; with several headline estimates its dot is their median, and the passage shown is the
+      // first of them that has a percent change
+      for (const r of s.rows) tips.mark(r.sel, (m) => {
+        const items = (m.d._items || [m.d]).filter((d) => d.pct), d = items[0] || m.d;
+        return describeEstimate(d, d.pct ? "pct" : null, tables, { extraNote: `${r.row.label} · ${String(m.d.taskLabel || "other").replace(/_/g, " ")}`
+          + (items.length > 1 ? ` · the dot is the median of this study's ${items.length} headline estimates for the task type (${pctText(m.v)}); the first is shown` : "") });
+      });
+      if (acrossView !== "all") {
+        const a = across.find((x) => x.kind === acrossView), A = a.adjusted;
+        const note = document.createElement("p"); note.className = "count";
+        note.innerHTML = A.gap == null ? "No research design has both expert and non-expert samples for this outcome."
+          : `Expert samples' median minus non-expert samples' within each design: ${a.byDesign.filter((x) => x.both).map((x) => `${esc(designName(x.design))} ${pts(x.gap)}`).join(", ")}. `
+            + `Weighted by how many units both sides have, <b>${pts(A.gap)}</b>, against ${pts(A.crude)} without regard to design.`
+            + (A.unpaired ? ` ${n(A.unpaired, "unit", "units")} in designs with one kind of sample only ${A.unpaired === 1 ? "does" : "do"} not enter the adjusted gap.` : "");
+        host.appendChild(note);
+      }
+    };
+    drawAcross();
   }
 
   legend(body, [
@@ -158,7 +203,10 @@ export function drawExpertise(root, model, { tips, tables, subgroups, classLabel
       + w.pairs.map((u) => `<tr><td>${esc(u.study)}</td><td>${esc(kindName(u.kindFolded || u.kind))}</td><td>${esc(u.measure)}</td><td class="n">${share(u.xl)}</td><td class="n">${share(u.xh)}</td><td>${esc(u.detail)}</td></tr>`).join("") + `</tbody></table>` : "")
     + (acrossAny ? `<table><thead><tr><th>Outcome</th><th>Sample</th><th>Study</th><th>Task type</th><th>% vs reference</th></tr></thead><tbody>`
       + across.flatMap((a) => [["expert", "expert"], ["other", "non-expert"]].flatMap(([g, name]) => a[g].units.map((d) =>
-        `<tr><td>${esc(kindName(a.kind))}</td><td>${name}</td><td>${esc(d.study)}</td><td>${esc(String(d.taskLabel || "other").replace(/_/g, " "))}</td><td class="n">${pctText(d.pct.v)}</td></tr>`))).join("") + `</tbody></table>` : "")
+        `<tr><td>${esc(kindName(a.kind))}</td><td>${name}</td><td>${esc(d.study)}</td><td>${esc(String(d.taskLabel || "other").replace(/_/g, " "))}</td><td class="n">${pctText(d.pct.v)}</td></tr>`))).join("") + `</tbody></table>`
+      + `<table><thead><tr><th>Outcome</th><th>Research design</th><th>Expert samples: units, median</th><th>Non-expert samples: units, median</th><th>Gap (expert − non-expert)</th><th>Weight</th></tr></thead><tbody>`
+      + across.flatMap((a) => a.byDesign.map((x) => `<tr><td>${esc(kindName(a.kind))}</td><td>${esc(designName(x.design))}</td><td class="n">${x.expert.units.length}, ${pctText(x.expert.median)}</td><td class="n">${x.other.units.length}, ${pctText(x.other.median)}</td><td class="n">${pts(x.gap)}</td><td class="n">${x.both ? x.weight.toFixed(1) : "—"}</td></tr>`)
+        .concat([`<tr><td>${esc(kindName(a.kind))}</td><td><b>Design-adjusted</b></td><td></td><td></td><td class="n"><b>${pts(a.adjusted.gap)}</b></td><td class="n">${pts(a.adjusted.crude)} unadjusted</td></tr>`])).join("") + `</tbody></table>` : "")
     + `</div>`;
   body.appendChild(det);
 }

@@ -1,14 +1,14 @@
-// complexity.js — the task-complexity section of the analysis page (the user, 27 Nov 2026): (a) the four dimensions as the
-// pairwise judge read them, (b) how the tasks spread on each, (c) two dimensions against each other with the medians as the
-// cross, one dot per study or per task, (d) the ranking within one task type. The positions come from
-// scripts/dashboard/complexity_data.py (a Bradley–Terry fit of the model's pairwise judgments on neutral task cards); the task
-// types from the task_types sidecar where it has the task, else the release's label.
-import { svgIn, widthOf, esc, findings, legend, tailRank, about, lc } from "./shared.js";
+// complexity.js — the task-complexity section of the analysis page (the user, 27 Nov 2026): (a) the four dimensions, with the
+// method, the full rubric and (b) how the tasks spread on each in a fold; (c) complexity against the effect of the AI; then the
+// figure by research design and expertise (complexity-design.js). The ranking within a task type was cut on 3 Dec 2026. The
+// positions come from scripts/dashboard/complexity_data.py (a Bradley–Terry fit of the model's pairwise judgments on neutral
+// task cards); the task types from the task_types sidecar where it has the task, else the release's label.
+import { svgIn, widthOf, esc, findings, legend, about, lc } from "./shared.js";
 import { taskEffects, spearman } from "../calc/complexity.js";
+import { drawComplexityDesign } from "./complexity-design.js";
 
 const d3 = window.d3;
 const DIMS = ["K", "G", "I", "R"];
-let rankLabel = null;
 
 // one record per task with its study, its task type and its positions
 function tasksOf(cx, model, tables, taskTypes) {
@@ -37,13 +37,14 @@ function describeTask(t, cx, labelName) {
   };
 }
 
-// (a) the four dimensions: one paragraph and a line per dimension, the full rubric and the method in a fold (the user, 27 Nov 2026)
-function drawDefs(root, cx) {
+// (a) the four dimensions: a line per dimension; the positions, the method, the full rubric and the spread on each dimension in
+// one fold (the user, 27 Nov 2026; the fold since 3 Dec 2026)
+function drawDefs(root, cx, tasks, tips, labelName) {
   root.innerHTML = "";
   const h = document.createElement("h3"); h.textContent = "The four dimensions"; root.appendChild(h);
-  const intro = document.createElement("p"); intro.className = "cx-intro";
-  intro.innerHTML = `Each task is placed on four dimensions of complexity, by a model comparing tasks two at a time. A task's <b>position</b> on a dimension says how much more or less complex it is than the other ${cx.tasks.length} tasks: 0 is the centre, and a task one unit higher is judged the more complex one in about three comparisons out of four. A task is more complex when:${cx.ranked && cx.carried < cx.ranked ? ` <b>Shown are ${cx.carried} of the ${cx.ranked} ranked tasks</b>: the extraction was run again on 30 November 2026 and names its tasks anew, and the ranking has not yet been repeated on the new task descriptions; a task is carried over only where the same task is found in the new records.` : ""}`;
-  root.appendChild(intro);
+  const lead = document.createElement("p"); lead.className = "cx-intro";
+  lead.textContent = "Each task is placed on four dimensions of complexity. A task is more complex when:";
+  root.appendChild(lead);
   const short = { K: "the task needs specialised knowledge, beyond what a first-year university student brings", G: "the way to a good result is hard to see, and a wrong route makes the task fail",
     I: "the task combines different kinds of work, and an early mistake is hard to spot and costly to undo", R: "the task needs much more than what is handed to the person: large materials to work through, special tools or context-specific knowledge" };
   const ul = document.createElement("ul"); ul.className = "cx-short";
@@ -51,12 +52,18 @@ function drawDefs(root, cx) {
   root.appendChild(ul);
   const det = document.createElement("details"); det.className = "about cx-full";
   const tidy = (s) => { s = String(s || "").replace(/\*([^*]+)\*/g, "$1").trim(); return s.charAt(0).toUpperCase() + s.slice(1); };
-  det.innerHTML = `<summary>The full definitions and how the positions were made</summary>`
+  det.innerHTML = `<summary>Details on the task complexity method</summary>`
+    + `<p>Each task is placed on the four dimensions by a model comparing tasks two at a time. A task's <b>position</b> on a dimension says how much more or less complex it is than the other ${cx.tasks.length} tasks: 0 is the centre, and a task one unit higher is judged the more complex one in about three comparisons out of four.${cx.ranked && cx.carried < cx.ranked ? ` <b>Shown are ${cx.carried} of the ${cx.ranked} ranked tasks</b>: the extraction was run again on 30 November 2026 and names its tasks anew, and the ranking has not yet been repeated on the new task descriptions; a task is carried over only where the same task is found in the new records.` : ""}</p>`
     + `<p>Each task's card says what was done, by whom, and quotes the passages of the paper a reader needs; it carries nothing of a model's reading. A model (${esc(cx.model)}) was shown two cards of different studies at a time and said, for each dimension, which task is the more complex one or that they are the same; every pair was judged in both orders, each task against about 16 others. A Bradley–Terry model turns the judgments into a position per task and dimension, with a standard error. These are the model's judgments; they have not yet been checked against people's.</p>`
     + `<div class="cx-defs">` + cx.dims.map((d) => `<div class="cx-def"><h4>${esc(d.title)}</h4>`
       + `<p><span class="cx-k">More complex</span>${esc(tidy(d.more))}</p><p><span class="cx-k">Less complex</span>${esc(tidy(d.less))}</p>`
       + `<p class="cx-stat">${d3.format(",")(d.comparisons)} comparisons · ${Math.round(100 * d.position_agreement)}% of pairs judged alike in both orders · median standard error ${d.median_se.toFixed(2)}</p></div>`).join("") + `</div>`;
+  const spread = document.createElement("div"); spread.className = "cx-spread"; det.appendChild(spread);
   root.appendChild(det);
+  // drawn now, so that its paragraph is registered for the section overview, and again at the fold's own width when opened
+  const dist = () => { try { drawDist(spread, cx, tasks, tips, labelName); } catch (e) { console.error("complexity:", e); spread.innerHTML = `<p class="muted small">This figure could not be drawn; reload the page.</p>`; } };
+  dist();
+  det.addEventListener("toggle", () => { if (det.open) dist(); });
 }
 
 // (b) the spread on each dimension
@@ -197,56 +204,13 @@ function drawQuad(root, cx, tasks, tips, labelName, model, colour) {
 }
 function hashUnit(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return ((h >>> 0) % 1000) / 1000; }
 
-// (d) the ranking within one task type
-function drawRank(root, cx, tasks, tips, labelName) {
-  root.innerHTML = "";
-  const h = document.createElement("h3"); h.textContent = "Ranking within a task type"; root.appendChild(h);
-  const body = document.createElement("div"); body.className = "body"; root.appendChild(body);
-  const groups = d3.groups(tasks, (t) => t.label).sort((a, b) => tailRank(a[0]) - tailRank(b[0]) || b[1].length - a[1].length);
-  if (!groups.length) { body.insertAdjacentHTML("beforeend", `<p class="muted small">None of the tasks of the studies shown has a complexity position.</p>`); return; }   // a choice of studies can leave none (4 Dec 2026)
-  if (!rankLabel || !groups.some(([k]) => k === rankLabel)) rankLabel = groups[0][0];
-  const ctl = document.createElement("div"); ctl.className = "ctlrow";
-  ctl.innerHTML = `<span class="ctllab">Task type</span><select class="seg" aria-label="task type">`
-    + groups.map(([k, ts]) => `<option value="${esc(k)}"${k === rankLabel ? " selected" : ""}>${esc(labelName(k))} (${ts.length} ${ts.length === 1 ? "task" : "tasks"})</option>`).join("") + `</select>`;
-  body.appendChild(ctl);
-  ctl.querySelector("select").addEventListener("change", (e) => { rankLabel = e.target.value; drawRank(root, cx, tasks, tips, labelName); });
-  const rows = (groups.find(([k]) => k === rankLabel) || [null, []])[1].slice().sort((a, b) => b.mean - a.mean);
-  const ext = d3.extent(tasks.flatMap((t) => DIMS.flatMap((c) => [t[c] - t[c + "_se"], t[c] + t[c + "_se"]])));
-  const W = Math.min(980, widthOf(body)), narrow = W < 700, left = narrow ? 150 : Math.min(300, W * 0.3), cols = [...DIMS, "mean"];
-  const gap = 10, pw = (W - left - gap * (cols.length - 1)) / cols.length, rowH = 22, top = 34, bottom = 26, H = top + bottom + rows.length * rowH;
-  const svg = svgIn(body, W, H, `Ranking within ${labelName(rankLabel)}: ${rows.length} tasks`);
-  const yOf = (i) => top + i * rowH + rowH / 2;
-  svg.append("g").selectAll("rect.band").data(rows.filter((_, i) => i % 2)).join("rect").attr("class", "band").attr("x", 0).attr("width", W)
-    .attr("y", (t) => yOf(rows.indexOf(t)) - rowH / 2).attr("height", rowH).attr("fill", "var(--surface-2)");
-  svg.append("g").selectAll("text.rowlabel").data(rows).join("text").attr("class", "rowlabel").attr("x", 6).attr("y", (t, i) => yOf(i) + 4)
-    .text((t, i) => `${i + 1}. ${t.study} · ${t.name}`)
-    .each(function () { const s0 = d3.select(this); let s = s0.text(); while (this.getComputedTextLength() > left - 12 && s.length > 8) { s = s.slice(0, -4); s0.text(s + "…"); } });
-  cols.forEach((c, k) => {
-    const x0 = left + k * (pw + gap), x = d3.scaleLinear().domain([Math.floor(ext[0]), Math.ceil(ext[1])]).range([x0 + 4, x0 + pw - 4]);
-    const g = svg.append("g");
-    g.append("text").attr("class", "cx-coltitle").attr("x", x0 + 4).attr("y", 14).text({ K: "Knowledge", G: "Goal & path", I: "Interdependence", R: "Resources", mean: "Mean of the four" }[c]);
-    g.append("g").attr("class", "grid").selectAll("line").data(x.ticks(4)).join("line").attr("x1", (v) => x(v)).attr("x2", (v) => x(v)).attr("y1", top - 6).attr("y2", H - bottom);
-    g.append("g").attr("class", "axis").attr("transform", `translate(0,${H - bottom})`).call(d3.axisBottom(x).ticks(4).tickSize(3));
-    g.append("line").attr("class", "zero").attr("x1", x(0)).attr("x2", x(0)).attr("y1", top - 6).attr("y2", H - bottom);
-    if (c !== "mean") g.selectAll("line.ci").data(rows).join("line").attr("class", "ci").attr("x1", (t) => x(t[c] - t[c + "_se"])).attr("x2", (t) => x(t[c] + t[c + "_se"])).attr("y1", (t, i) => yOf(i)).attr("y2", (t, i) => yOf(i));
-    const dots = g.selectAll("circle").data(rows).join("circle").attr("class", c === "mean" ? "mark cx-mean" : "mark").attr("cx", (t) => x(t[c])).attr("cy", (t, i) => yOf(i)).attr("r", 3.8)
-      .attr("fill", c === "mean" ? "var(--stroke)" : "var(--blue)");
-    tips.mark(dots, (t) => describeTask(t, cx, labelName));
-  });
-  const det = document.createElement("details"); det.className = "table";
-  det.innerHTML = `<summary>The ${rows.length} tasks as a table</summary><div class="tablewrap"><table><thead><tr><th>Rank here</th><th>Rank of ${cx.ranked || cx.tasks.length}</th><th>Study</th><th>Task</th>${DIMS.map((c) => `<th>${esc(dimTitle(cx, c))}</th>`).join("")}<th>Mean</th></tr></thead><tbody>`
-    + rows.map((t, i) => `<tr><td class="n">${i + 1}</td><td class="n">${t.rank}</td><td>${esc(t.study)}</td><td>${esc(t.name)}</td>${DIMS.map((c) => `<td class="n">${posText(t[c])} ± ${t[c + "_se"].toFixed(2)}</td>`).join("")}<td class="n">${posText(t.mean)}</td></tr>`).join("") + "</tbody></table></div>";
-  body.appendChild(det);
-  about(root, "The tasks of the chosen type, ranked by the mean of their four positions. Each column is one dimension on the same scale for every task type, so a type's tasks can be read against the whole set; the line is ±1 standard error of the position. The rank of all tasks is in the table and on hover.");
-}
-
 export function drawComplexity(roots, ctx) {
   const { cx, model, tables, taskTypes, tips, colour, labelName } = ctx;
   if (!cx || !cx.tasks || !cx.tasks.length) { for (const r of Object.values(roots)) if (r) r.innerHTML = `<p class="muted small">No complexity positions in this release yet.</p>`; return; }
   const tasks = tasksOf(cx, model, tables, taskTypes);
   const fig = (el, draw) => { if (!el) return; try { draw(el); } catch (e) { console.error("complexity:", e); el.innerHTML = `<p class="muted small">This figure could not be drawn; reload the page.</p>`; } };
-  fig(roots.defs, (el) => drawDefs(el, cx));
-  fig(roots.dist, (el) => drawDist(el, cx, tasks, tips, labelName));
+  fig(roots.defs, (el) => drawDefs(el, cx, tasks, tips, labelName));
   fig(roots.quad, (el) => drawQuad(el, cx, tasks, tips, labelName, ctx.effModel || model, colour));      // the effects: AI against no AI
-  fig(roots.rank, (el) => drawRank(el, cx, tasks, tips, labelName));
+  // the same tasks by research design and complexity half, with expertise across and within studies (the user, 3 Dec 2026)
+  fig(roots.design, (el) => drawComplexityDesign(el, { cx, tasks, model: ctx.effModel || model, subgroups: ctx.subgroups, tables, labelOf: ctx.labelOf, tips, describeTask, labelName }));
 }
