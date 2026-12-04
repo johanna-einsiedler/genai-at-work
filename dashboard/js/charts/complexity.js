@@ -64,8 +64,10 @@ function drawDist(root, cx, tasks, tips, labelName) {
   root.innerHTML = "";
   const h = document.createElement("h3"); h.textContent = "How the tasks spread on each dimension"; root.appendChild(h);
   const body = document.createElement("div"); body.className = "body"; root.appendChild(body);
+  // a choice of studies (section 07) can leave no task with a position: say so instead of drawing axes without numbers (4 Dec 2026)
+  if (!tasks.length) { body.insertAdjacentHTML("beforeend", `<p class="muted small">None of the tasks of the studies shown has a complexity position.</p>`); return; }
   const all = tasks.flatMap((t) => DIMS.map((c) => t[c]));
-  const lo = Math.floor(d3.min(all) * 2) / 2, hi = Math.ceil(d3.max(all) * 2) / 2, step = 0.25;
+  const lo = Math.floor(d3.min(all) * 2) / 2, hi = Math.max(lo + 0.5, Math.ceil(d3.max(all) * 2) / 2), step = 0.25;
   const W = widthOf(body), cols = W < 640 ? 2 : 4, pw = Math.floor((W - 8 * (cols - 1)) / cols) - 1, ph = 170;
   const wrap = document.createElement("div"); wrap.className = "cx-small"; wrap.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`; body.appendChild(wrap);
   const floor = {};
@@ -201,6 +203,7 @@ function drawRank(root, cx, tasks, tips, labelName) {
   const h = document.createElement("h3"); h.textContent = "Ranking within a task type"; root.appendChild(h);
   const body = document.createElement("div"); body.className = "body"; root.appendChild(body);
   const groups = d3.groups(tasks, (t) => t.label).sort((a, b) => tailRank(a[0]) - tailRank(b[0]) || b[1].length - a[1].length);
+  if (!groups.length) { body.insertAdjacentHTML("beforeend", `<p class="muted small">None of the tasks of the studies shown has a complexity position.</p>`); return; }   // a choice of studies can leave none (4 Dec 2026)
   if (!rankLabel || !groups.some(([k]) => k === rankLabel)) rankLabel = groups[0][0];
   const ctl = document.createElement("div"); ctl.className = "ctlrow";
   ctl.innerHTML = `<span class="ctllab">Task type</span><select class="seg" aria-label="task type">`
