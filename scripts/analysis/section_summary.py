@@ -81,7 +81,28 @@ release's text for the section and what changed in the inputs since.
 Write `sentences`: exactly three statements, the three things a reader should take from this section, the most
 important first. Each is one sentence of at most 40 words that can be read on its own, for a reader who has not seen
 the figures: what the evidence shows, with its number and how many studies it rests on; then where it is uneven or what
-to read with care. Plain language; the present tense for what the evidence shows, the past tense for what a study did.
+to read with care. The present tense for what the evidence shows, the past tense for what a study did.
+
+Who reads it (the user, 4 Dec 2026): people who decide or write about policy and work, such as officials, managers and
+journalists. They are not statisticians and have not read the methods. Write each point so that such a reader could
+repeat it to someone else.
+- Say what happened to people and their work: "people working with AI finished faster in 51 of the 79 studies that
+  tested it", not "the AI arm shows a positive effect on time saved".
+- No statistical term and no term of this project. Not: arm, headline estimate, unit, specification, estimate (as a
+  noun for a result), pooled, three-level model, PET-PEESE, interval excludes zero, significant at p < 0.05, Hedges' g,
+  percent scale, floor. Say instead: "people working with AI" and "people working without it"; "on average across the
+  studies"; "clearly better" or "clearly worse" where the inputs say significantly better or worse, and "no clear
+  difference" where they say no clear or mixed effect; "the plausible range" for an interval; "once the tendency of
+  small studies to report larger effects is allowed for" for a correction for small-study effects.
+- One idea in a sentence and at most four numbers; leave the less important numbers out rather than list them.
+- A number of studies stands beside the one result it belongs to. A result given without its number of studies must
+  not read as resting on another result's studies: give each result its own number of studies, or give fewer results.
+- Leave out a number that needs a method to explain it (a ratio of two effects, a standardised difference, a
+  correlation, a standard error); say the same thing with a count of studies or comparisons.
+- "Sample" is "the people studied" or "groups of"; "median" is "the typical study (the median)" the first time in a
+  section and "typical" after that.
+- A caution is said in plain words and gives its reason: "these studies differ in tasks and participants, so the gap
+  may not come from expertise".
 
 Rules
 - Every number is copied from the inputs as given there, with its unit (a percent stays a percent; "16 studies" is a

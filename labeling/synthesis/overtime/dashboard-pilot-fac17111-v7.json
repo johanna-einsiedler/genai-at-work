@@ -7,7 +7,7 @@
  "previous": "dashboard-pilot-fac17111-v6",
  "previous_date": "2026-12-03",
  "model": "gemini-3.1-pro-preview",
- "prompt_hash": "b368cb4ee7",
+ "prompt_hash": "18ee412685",
  "input_hash": "ccc023e1a996",
  "status": "ok",
  "attempts": [
@@ -16,28 +16,20 @@
    "fails": []
   }
  ],
- "written_at": "2026-12-04T01:52:04",
+ "written_at": "2026-12-04T03:47:28",
  "sentences": [
   {
-   "text": "By the year the paper appeared, the median change for time saved is +36.0% in 2023 (2 studies), +15.1% in 2024 (11), +34.2% in 2025 (24) and +17.3% in 2026 (40).",
+   "text": "For time saved, the typical study (the median) found that people working with AI finished +17.3% faster in 40 studies from 2026 and +34.2% faster in 24 studies from 2025.",
    "cites": [
     "effects.over_time"
    ],
    "numbers": [
     {
-     "number": "36.0%",
+     "number": "17.3%",
      "ok": true
     },
     {
-     "number": "2",
-     "ok": true
-    },
-    {
-     "number": "15.1%",
-     "ok": true
-    },
-    {
-     "number": "11",
+     "number": "40",
      "ok": true
     },
     {
@@ -47,37 +39,21 @@
     {
      "number": "24",
      "ok": true
-    },
-    {
-     "number": "17.3%",
-     "ok": true
-    },
-    {
-     "number": "40",
-     "ok": true
     }
    ]
   },
   {
-   "text": "For output quality, the median change is +45.5% in 2022 (1 study), +0.3% in 2024 (7), +36.9% in 2025 (9) and +22.2% in 2026 (22).",
+   "text": "For output quality, the typical study found that people working with AI did +22.2% better in 22 studies from 2026 and +36.9% better in 9 studies from 2025.",
    "cites": [
     "effects.over_time"
    ],
    "numbers": [
     {
-     "number": "45.5%",
+     "number": "22.2%",
      "ok": true
     },
     {
-     "number": "1",
-     "ok": true
-    },
-    {
-     "number": "0.3%",
-     "ok": true
-    },
-    {
-     "number": "7",
+     "number": "22",
      "ok": true
     },
     {
@@ -87,19 +63,11 @@
     {
      "number": "9",
      "ok": true
-    },
-    {
-     "number": "22.2%",
-     "ok": true
-    },
-    {
-     "number": "22",
-     "ok": true
     }
    ]
   },
   {
-   "text": "A shift between years is not by itself a trend in the effect, as the years hold different tasks, designs and models, and the early years have few studies.",
+   "text": "Because the early years have few studies and all years hold different tasks, designs and models, a shift between years is not by itself a trend.",
    "cites": [
     "effects.over_time"
    ],
@@ -109,45 +77,38 @@
  "changes": [
   {
    "sentence": 1,
-   "previous_sentence": 0,
+   "previous_sentence": 1,
    "label": "new",
-   "previous_numbers": [],
-   "current_numbers": [
-    "+36.0%",
-    "2023",
-    "2",
-    "+15.1%",
-    "2024",
-    "11",
-    "+34.2%",
-    "2025",
-    "24",
-    "+17.3%",
-    "2026",
-    "40"
+   "previous_numbers": [
+    "50",
+    "75",
+    "20",
+    "5"
    ],
-   "note": "reports median change by year instead of significance counts"
+   "current_numbers": [
+    "+17.3%",
+    "40",
+    "+34.2%",
+    "24"
+   ],
+   "note": "the metric changed from direction counts to median effects"
   },
   {
    "sentence": 2,
-   "previous_sentence": 0,
+   "previous_sentence": 3,
    "label": "new",
-   "previous_numbers": [],
-   "current_numbers": [
-    "+45.5%",
-    "2022",
-    "1",
-    "+0.3%",
-    "2024",
-    "7",
-    "+36.9%",
-    "2025",
-    "9",
-    "+22.2%",
+   "previous_numbers": [
+    "54%",
     "2026",
-    "22"
+    "60%"
    ],
-   "note": "reports median change by year for quality instead of significance counts"
+   "current_numbers": [
+    "+22.2%",
+    "22",
+    "+36.9%",
+    "9"
+   ],
+   "note": "the metric changed from direction counts to median effects"
   },
   {
    "sentence": 3,
@@ -155,21 +116,13 @@
    "label": "new",
    "previous_numbers": [],
    "current_numbers": [],
-   "note": "adds a caveat about interpreting shifts between years as trends"
+   "note": "adds a detailed caution about comparing years"
   }
  ],
  "dropped": [
   {
-   "previous_sentence": 1,
-   "why": "The figure no longer reports counts of studies by significance direction, instead reporting median changes by year."
-  },
-  {
    "previous_sentence": 2,
-   "why": "The figure no longer groups studies into halves by date to report significance percentages for time saved."
-  },
-  {
-   "previous_sentence": 3,
-   "why": "The figure no longer groups studies into halves by date to report significance percentages for output quality."
+   "why": "the figure no longer provides a comparison between earlier and later halves of studies"
   }
  ],
  "input_diff": {
@@ -194,9 +147,9 @@
  "n_with_summary": 0,
  "study_names": {},
  "usage": {
-  "input_tokens": 2271,
-  "output_tokens": 995,
-  "thinking_tokens": 5506
+  "input_tokens": 2744,
+  "output_tokens": 675,
+  "thinking_tokens": 4846
  },
- "cost": 0.082554
+ "cost": 0.07174
 }

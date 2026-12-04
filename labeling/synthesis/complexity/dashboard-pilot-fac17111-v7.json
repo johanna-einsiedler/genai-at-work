@@ -7,8 +7,8 @@
  "previous": "dashboard-pilot-fac17111-v6",
  "previous_date": "2026-12-03",
  "model": "gemini-3.1-pro-preview",
- "prompt_hash": "b368cb4ee7",
- "input_hash": "900dafb5062f",
+ "prompt_hash": "18ee412685",
+ "input_hash": "b5924ab4fc59",
  "status": "ok",
  "attempts": [
   {
@@ -16,10 +16,10 @@
    "fails": []
   }
  ],
- "written_at": "2026-12-03T20:39:52",
+ "written_at": "2026-12-04T03:49:25",
  "sentences": [
   {
-   "text": "Of the 34 tasks with a tested headline estimate of time saved, 28 are better with the AI, 4 are no clear or mixed, and 2 are worse.",
+   "text": "Of the 34 tasks tested for time saved, people working with AI finished faster in 28, finished slower in 2, and showed no clear difference in 4.",
    "cites": [
     "complexity.effects"
    ],
@@ -29,21 +29,21 @@
      "ok": true
     },
     {
-     "number": "28",
+     "number": "28,",
+     "ok": true
+    },
+    {
+     "number": "2,",
      "ok": true
     },
     {
      "number": "4",
      "ok": true
-    },
-    {
-     "number": "2",
-     "ok": true
     }
    ]
   },
   {
-   "text": "In the more complex half by mean complexity, 82% were better with the AI, compared to 82% in the less complex half.",
+   "text": "In the more complex half of tasks, people working with AI finished faster in 82%, and in 82% in the less complex half.",
    "cites": [
     "complexity.effects"
    ],
@@ -67,13 +67,17 @@
    ]
   },
   {
-   "text": "On knowledge and education, interdependence and resources and context, 29, 5 and 25 of the 78 tasks sit within half a unit of the lowest position, while goal and path has 4 tasks near its floor.",
+   "text": "Among the more complex tasks, people working with AI finished faster in 11 of 14 done by experts and 5 of 5 by non-experts, though tasks and samples vary.",
    "cites": [
-    "complexity.distribution"
+    "complexity.design"
    ],
    "numbers": [
     {
-     "number": "29,",
+     "number": "11",
+     "ok": true
+    },
+    {
+     "number": "14",
      "ok": true
     },
     {
@@ -81,19 +85,7 @@
      "ok": true
     },
     {
-     "number": "25",
-     "ok": true
-    },
-    {
-     "number": "78",
-     "ok": true
-    },
-    {
-     "number": "4",
-     "ok": true
-    },
-    {
-     "number": "half",
+     "number": "5",
      "ok": true
     }
    ]
@@ -105,18 +97,18 @@
    "previous_sentence": 1,
    "label": "weakened",
    "previous_numbers": [
-    "35 tasks",
+    "35",
     "29",
     "4",
     "2"
    ],
    "current_numbers": [
-    "34 tasks",
+    "34",
     "28",
-    "4",
-    "2"
+    "2",
+    "4"
    ],
-   "note": "one fewer task was found to be better"
+   "note": "one fewer task tested for time saved and one fewer showed an improvement"
   },
   {
    "sentence": 2,
@@ -130,30 +122,28 @@
     "82%",
     "82%"
    ],
-   "note": "the percentage of better results in the less complex half decreased"
+   "note": "the share of less complex tasks showing an improvement slightly decreased"
   },
   {
    "sentence": 3,
-   "previous_sentence": 3,
-   "label": "unchanged",
-   "previous_numbers": [
-    "29",
-    "5",
-    "25",
-    "78 tasks",
-    "4 tasks"
-   ],
+   "previous_sentence": 0,
+   "label": "new",
+   "previous_numbers": [],
    "current_numbers": [
-    "29",
+    "11",
+    "14",
     "5",
-    "25",
-    "78 tasks",
-    "4 tasks"
+    "5"
    ],
-   "note": "the distribution of tasks near the floor remained identical"
+   "note": "added a breakdown by expertise for complex tasks"
   }
  ],
- "dropped": [],
+ "dropped": [
+  {
+   "previous_sentence": 3,
+   "why": "it relied on abstract model dimensions and forbidden terms like unit and floor, and was replaced with more accessible insights on expertise"
+  }
+ ],
  "input_diff": {
   "previous_release": "dashboard-pilot-fac17111-v6",
   "previous_date": "2026-12-03",
@@ -162,13 +152,19 @@
   "figures_changed": [
    "complexity.effects"
   ],
-  "figures_new": [],
+  "figures_new": [
+   "complexity.design"
+  ],
   "figures_gone": []
  },
  "figures": {
+  "complexity.design": {
+   "text": "34 of the 78 tasks with a complexity position have a tested headline estimate of time saved. In the more complex half, 11 of 14 tasks done by expert samples and 5 of 5 done by non-expert samples were better with the AI; in the less complex half, 4 of 4 and 8 of 11. Where a study splits its own sample by skill (2 comparisons), the group that gained more was, in the more complex half: 1 lower-skilled, 1 higher-skilled; in the less complex half: none. A description of the papers' estimates, not a test: designs, samples and complexity go together, so the cells do not separate them.",
+   "anchor": "cx-design"
+  },
   "complexity.distribution": {
    "text": "On knowledge and education, interdependence and resources and context, 29, 5 and 25 of the 78 tasks sit within half a unit of the lowest position: the model rarely tells these tasks apart, so their order among themselves means little. Goal and path is spread more evenly (4 tasks near its floor).",
-   "anchor": "cx-dist"
+   "anchor": "cx-defs"
   },
   "complexity.effects": {
    "text": "34 of the 78 tasks have a tested headline estimate of time saved: 28 better with the AI, 4 no clear or mixed, 2 worse. In the more complex half by mean complexity, 82% were better; in the less complex half, 82%. A description of the papers' estimates, not a test.",
@@ -180,9 +176,9 @@
  "n_with_summary": 0,
  "study_names": {},
  "usage": {
-  "input_tokens": 1527,
-  "output_tokens": 668,
-  "thinking_tokens": 1888
+  "input_tokens": 2616,
+  "output_tokens": 658,
+  "thinking_tokens": 8409
  },
- "cost": 0.033726
+ "cost": 0.114036
 }
