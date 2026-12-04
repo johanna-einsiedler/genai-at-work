@@ -34,6 +34,21 @@ CAVEATS = ("What this figure can and cannot show: the medians are medians of the
            "Estimates without a test are not counted among the better or worse ones. The figure summarises reported estimates and is not a causal comparison of the groups. "
            "The figure reports no statistical test of the difference between groups or between years. Counts are of study and task-type units or of studies, not of individual people, "
            "and they do not show how large an effect is. A group that rests on one, two or three studies says little. Estimates come from different tasks, measures and settings.")
+# the same for the two other data sets (4 Dec 2026); the experiments' text stays the default
+CAVEATS_OF = {
+    "experiments": CAVEATS,
+    "labour_market": ("What this figure can and cannot show: it counts findings and studies; a count is not an effect size, and nothing is pooled or weighted. "
+                      "A study has several findings and can stand under several directions, so the studies of the rows do not add up to the studies in the selection. "
+                      "The findings are about different outcomes, countries, data sources and methods. Many of the studies have no design that identifies a cause: "
+                      "the figure shows what studies find or report, not that AI caused a change, and it does not show why. "
+                      "The findings were read from the papers by a language model and are not yet audited by a person. A group that rests on one, two or three studies says little. "
+                      "The figure reports no statistical test of a difference between groups. A finding of no clear change is a finding too."),
+    "exposure": ("What this figure can and cannot show: a score says how exposed an occupation is according to one measure, which rates or models what AI could do in the occupation's tasks. "
+                 "It is not a forecast of job loss and not a record of what happened to jobs. Scores of different measures are on different scales and are not comparable as numbers. "
+                 "A composite is the site's mean of an occupation's percentile ranks on several indices. A correlation is computed over occupations: it says how alike two rankings are, "
+                 "nothing about a cause. The scores of a major group are employment-weighted means of its occupations, with United States employment as the weight. "
+                 "The measures were built at different times, from different sources, and before or after generative AI."),
+}
 
 
 def numbers_in(text, years=False):

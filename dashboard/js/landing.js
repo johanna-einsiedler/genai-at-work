@@ -26,8 +26,7 @@ function overview({ model }) {
     studies: fmt(model.papers.length),
     years: years.length ? (Math.min(...years) === Math.max(...years) ? String(years[0]) : `${Math.min(...years)}–${Math.max(...years)}`) : "–",
     tasks: fmt(model.papers.reduce((s, p) => s + p.tasks.length, 0)),
-    estimates: fmt(model.rows.filter((d) => d.role !== "reference").length),
-  };
+  };    // the number of estimates left the tiles on 4 Dec 2026 (the user); the labour-market studies' tile is filled by js/home_labor.js
   for (const [k, v] of Object.entries(stats)) { const el = document.querySelector(`[data-stat="${k}"]`); if (el) el.textContent = v; }
 }
 

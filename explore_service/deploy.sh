@@ -2,7 +2,8 @@
 # Deploy the Exploratory tab's service to Cloud Run, in the review's Google Cloud project. From the repository's root:
 #
 #     sh explore_service/deploy.sh              # everything below, each step safe to repeat
-#     sh explore_service/deploy.sh --redeploy   # only build and deploy again (after a new release: explore_tables.py first)
+#     sh explore_service/deploy.sh --redeploy   # only build and deploy again (after a new release: explore_tables.py first;
+#                                               # after a change of the labour-market or exposure pages' data: explore_more_tables.py)
 #
 # What it sets up in the project (aireview-516423):
 #   1. the services: Cloud Run, Cloud Build, Artifact Registry, Secret Manager (Check Grounding is on already)

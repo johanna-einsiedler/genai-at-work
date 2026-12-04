@@ -165,12 +165,55 @@ export function drawModelsCovered(root, model, { tips }) {
   svg.append("g").attr("class", "grid").selectAll("line").data(y.ticks(5)).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y).attr("y2", y);
   svg.append("g").attr("class", "axis").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format("d")));
   svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(d3.timeYear.every(1)).tickFormat(d3.timeFormat("%Y")));
-  svg.append("text").attr("class", "axislabel").attr("x", m.l).attr("y", m.t - 6).text("studies using the model");
+  const title = svg.append("text").attr("class", "axislabel").attr("x", m.l).attr("y", m.t - 6).text("studies using the model");
   // a lollipop per model: the stem at its release date, as tall as the number of studies that used it
   const g = svg.append("g").selectAll("g").data(ms).join("g");
   g.append("line").attr("x1", (d) => x(d.model.date)).attr("x2", (d) => x(d.model.date)).attr("y1", y(0)).attr("y2", (d) => y(d.n)).style("stroke", "var(--blue-text)").style("stroke-width", 1.5);
   const heads = g.append("circle").attr("class", "mark").attr("cx", (d) => x(d.model.date)).attr("cy", (d) => y(d.n)).attr("r", 5.5).style("fill", "var(--c1d)").style("stroke", "var(--blue-text)");
-  g.filter((d) => d.n >= 2).append("text").attr("class", "label").attr("x", (d) => x(d.model.date) + 8).attr("y", (d) => y(d.n) + 4).style("font-size", "11px").text((d) => `${d.model.name} (${d.n})`);
+  // The labels (models with two or more studies). Models released within weeks of each other sit almost on top of one another, so a
+  // label goes where it covers nothing: to the right of its head, else lifted above the head in steps of a line on a thin leader,
+  // else the same to the left. They are placed from the latest model back, so a lifted label passes over the labels of the later
+  // models (a staircase) and no leader runs through a label. When one fits nowhere (a narrow screen), the model with the fewest
+  // studies near it gives up its label and the rest is laid out again: its point still names it on hover
+  // (the user, 4 Dec 2026: no overlapping labels).
+  const LINE = 13, LIFTS = 7, hit = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+  const fixed = ms.flatMap((d) => { const hx = x(d.model.date), hy = y(d.n);                           // every head, with some air above it, and every stem
+    return [{ d, x0: hx - 5, x1: hx + 5, y0: hy - 11, y1: hy + 5 }, { d, x0: hx - 1, x1: hx + 1, y0: hy, y1: y(0) }]; });
+  fixed.push({ x0: m.l, x1: m.l + (title.node().getComputedTextLength() || 130) + 4, y0: 0, y1: m.t - 2 });   // the axis title
+  const labels = svg.append("g"), textOf = (d) => `${d.model.name} (${d.n})`;
+  const widthOfText = new Map(ms.filter((d) => d.n >= 2).map((d) => { const t = labels.append("text").attr("class", "label").style("font-size", "11px").text(textOf(d));
+    const w = t.node().getComputedTextLength() || textOf(d).length * 6.2; t.remove(); return [d, w]; }));
+  const layout = (set) => {
+    const taken = [], placed = [], failed = [];
+    for (const d of [...set].sort((a, b) => b.model.date - a.model.date)) {
+      const hx = x(d.model.date), hy = y(d.n), w = widthOfText.get(d);
+      const at = (side, k) => {                                                                        // k = 0: beside the head; k >= 1: k lines above it
+        const base = k ? hy - 8 - (k - 1) * LINE : hy + 4, x0 = side > 0 ? hx + (k ? 6 : 9) : hx - (k ? 6 : 9) - w;
+        return { k, base, box: { x0, x1: x0 + w, y0: base - 9, y1: base + 3 }, lead: k > 1 ? { x0: hx - 1, x1: hx + 1, y0: base + 3, y1: hy - 5 } : null };
+      };
+      const others = [...fixed.filter((o) => o.d !== d), ...taken];
+      // a label may cover no head, stem, label or leader; its own leader may cross no label or leader (it runs up its own stem's
+      // line, where only a model released the same week has its head)
+      const free = (c) => c.box.x0 >= m.l + 2 && c.box.x1 <= W - 2 && c.box.y0 >= 2 && !others.some((o) => hit(c.box, o)) && !(c.lead && taken.some((o) => hit(c.lead, o)));
+      const lifts = d3.range(1, LIFTS + 1);
+      const c = [at(1, 0), ...lifts.map((k) => at(1, k)), at(-1, 0), ...lifts.map((k) => at(-1, k))].find(free);
+      if (!c) { failed.push(d); continue; }
+      placed.push({ d, hx, hy, c }); taken.push(c.box); if (c.lead) taken.push(c.lead);
+    }
+    return { placed, failed };
+  };
+  let set = ms.filter((d) => d.n >= 2), res = layout(set);
+  while (res.failed.length && set.length > 1) {
+    const near = set.filter((d) => res.failed.some((f) => Math.abs(x(d.model.date) - x(f.model.date)) <= 110));
+    const lift = (d) => { const pl = res.placed.find((q) => q.d === d); return pl ? pl.c.k : LIFTS + 1; };
+    const out = near.sort((a, b) => a.n - b.n || lift(b) - lift(a) || b.model.date - a.model.date)[0];
+    set = set.filter((d) => d !== out); res = layout(set);
+  }
+  const dropped = ms.filter((d) => d.n >= 2).length - res.placed.length;
+  for (const { d, hx, hy, c } of res.placed) {
+    labels.append("text").attr("class", "label").style("font-size", "11px").attr("x", c.box.x0).attr("y", c.base).text(textOf(d));
+    if (c.lead) labels.append("line").attr("x1", hx).attr("x2", hx).attr("y1", hy - 6).attr("y2", c.base + 3).style("stroke", "var(--grey-deep)").style("stroke-width", 1);
+  }
   tips.mark(heads, (d) => {
     const studies = [...d.studies.keys()].sort((a, b) => a.localeCompare(b));
     const rows = studies.flatMap((s) => d.studies.get(s).slice(0, 2).map((a) => ({ unit: "arms", row: a.i, study: s })));
@@ -181,7 +224,8 @@ export function drawModelsCovered(root, model, { tips }) {
   const users = new Set(ms.flatMap((d) => [...d.studies.keys()])), before = new Set(ms.filter((d) => d.model.date < new Date(2024, 0, 1)).flatMap((d) => [...d.studies.keys()]));
   const note = document.createElement("p"); note.className = "findings";
   note.innerHTML = `${users.size} of the ${total} studies name at least one model that can be dated; a study that used several models counts at each. `
-    + `${before.size} of them used a model released before 2024. Arms that name a model without a version (“ChatGPT”, “Copilot”) or several models to choose from are not counted.`;
+    + `${before.size} of them used a model released before 2024. Arms that name a model without a version (“ChatGPT”, “Copilot”) or several models to choose from are not counted.`
+    + (dropped ? ` At this width ${dropped} model name${dropped > 1 ? "s do" : " does"} not fit next to ${dropped > 1 ? "their points" : "its point"}; point at a dot for its model.` : "");
   root.appendChild(note);
 }
 

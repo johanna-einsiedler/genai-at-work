@@ -16,6 +16,9 @@ construction (boettiger-lab/wetlands-v2 scripts/build-explorer-sql.sh).
   explore_service/data/evidence.json    per estimate, up to three passages it was read from (200 characters each, as the
                                         release's evidence policy has it), with page and source
   explore_service/data/tables.json      what the tables hold: release, counts, the columns with their meaning and values
+
+The tables of the site's two other data sets (the labour-market studies, the exposure measures) are written by
+explore_more_tables.py, which this script runs at its end: they need no browser, and tables.json holds all three.
 """
 import argparse
 import json
@@ -166,7 +169,8 @@ def main() -> int:
             "study_columns": [{"name": k, "meaning": m} for k, m in (("rid", "the study's id"), ("study", "short reference"), ("title", "title"), ("year", "year"), ("venue", "journal or series"), ("doi", "DOI"), ("authors", "the first authors"))]}
     (OUT / "tables.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{OUT.relative_to(ROOT)}: {meta['estimates']:,} estimates of {meta['studies']} studies ({meta['headline']:,} headline, {meta['with_pct']:,} with a percent change, {meta['with_passage']:,} with a passage); release {d['release']}")
-    return 0
+    from . import explore_more_tables                 # the labour-market findings and the exposure measures; adds `datasets` to tables.json
+    return explore_more_tables.main()
 
 
 if __name__ == "__main__":
