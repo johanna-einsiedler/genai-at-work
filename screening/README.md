@@ -318,3 +318,13 @@ stands for the paper and the pool record leaves the release (`WRONG_FILE` in `sc
 review page then lists 59 papers (21 of the pool, 38 of the widened search), and gives the same list whether or not the
 drive is connected: an unreadable scan stays on it also where the record found no sample size.
 
+## Where the PDFs are (4 December 2026)
+
+Every PDF of the project lies on the external drive, under `/Volumes/J/genai_at_work_project_pdfs/` at the same
+relative path it had in the repository; in the repository a link stands in its place (2,800 files, 5.8 GB, moved on the
+user's decision to make room on the internal disk; each copy was checked against its original before the link was
+made). The seven PDFs kept in git stay as files. So every step that reads a PDF needs the drive connected: the document
+check, the text reading, the engine imports, the PDF links of the review pages. Without the drive the links point
+nowhere and the files look missing. `data/pdfs/moved_to_drive_20261204.csv` lists what was moved (path, bytes, SHA-1);
+copying a file back over its link undoes the move for that file. PDFs fetched from now on land on the internal disk as
+before.
