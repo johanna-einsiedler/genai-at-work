@@ -1062,6 +1062,11 @@
   }
 
   function wireElOnly() {
+    document.querySelectorAll("#lm-tl-year button[data-year]").forEach((btn) => btn.addEventListener("click", () => {
+      state.tlYear = btn.dataset.year;
+      document.querySelectorAll("#lm-tl-year button[data-year]").forEach((x) => x.classList.toggle("on", x === btn));
+      renderEntryLevelDeepDive();
+    }));
     const q = document.getElementById("lm-el-questions");
     if (q) {
       q.insertAdjacentHTML("beforeend", EL_QUESTIONS.map(([l], i) => `<button class="seg" data-q="${i}">${esc(l)}</button>`).join(""));
@@ -1081,10 +1086,57 @@
     }));
   }
 
+  // When the evidence arrives (4 Dec 2026): one dot per study and worker group, placed by year (the last year of its data, or
+  // the year it was published) and by the direction of its core findings for that group; follows "Only studies that…"
+  state.tlYear = "data";
+  function renderTimeline(coreRows) {
+    const host = document.getElementById("lm-timeline");
+    if (!host) return;
+    const yearOf = (p) => {
+      const y = state.tlYear === "pub" ? parseInt(String(p.pub_date || "").slice(0, 4), 10) || 0 : p.period_end || 0;
+      return !y ? "n.d." : y <= 2022 ? "≤2022" : String(y);
+    };
+    const GROUPS = [["entry_level_junior", "junior", "Entry-level / junior"], ["senior_experienced", "senior", "Senior / experienced"]];
+    const LANES = [["gain", "Expansion / gain"], ["null", "No clear change"], ["loss", "Contraction / loss"], ["other", "Mixed"]];
+    const dots = [];
+    GROUPS.forEach(([cs, cls, name]) => {
+      const rows = coreRows.filter((f) => f.career_stage === cs);
+      studyBuckets(rows).forEach((bucket, pid) => {
+        const p = PAPER_MAP.get(pid);
+        if (p) dots.push({ pid, p, cls, name, bucket, year: yearOf(p) });
+      });
+    });
+    const years = ["≤2022", "2023", "2024", "2025", "2026", "n.d."].filter((y) => dots.some((d) => d.year === y) || (y >= "2024" && y !== "n.d."));
+    const recent = dots.filter((d) => d.year === "2025" || d.year === "2026").length;
+    document.getElementById("lm-tl-caption").textContent = `Each dot is one study's core labor-market findings (employment, hiring, labor demand, wages) for one worker group, placed by `
+      + (state.tlYear === "pub" ? "the year the study was published" : "the last year of its data")
+      + ` and by their direction. ${recent} of ${dots.length} dots fall in 2025–26.`
+      + (state.elOnly.size ? " Only studies that pass the checks ticked above." : "") + " Click a dot to list the study below.";
+    const cols = `150px repeat(${years.length}, minmax(0, 1fr))`;
+    let html = `<div class="lm-tl" style="grid-template-columns:${cols}"><div class="lm-tl-h"></div>` + years.map((y) => `<div class="lm-tl-h">${esc(y)}</div>`).join("");
+    LANES.forEach(([b, label]) => {
+      html += `<div class="lm-tl-l lm-tl-${b === "other" ? "mixed" : b}">${esc(label)}</div>`;
+      years.forEach((y) => {
+        const here = dots.filter((d) => d.bucket === b && d.year === y).sort((a, c) => a.cls.localeCompare(c.cls));
+        html += `<div class="lm-tl-c lm-tl-${b === "other" ? "mixed" : b}">` + here.map((d) =>
+          `<span class="lm-tl-dot ${d.cls}" data-pid="${esc(d.pid)}" title="${esc(`${d.name}: ${d.p.title} (data ${d.p.period_start || "?"}–${d.p.period_end || "?"})`)}"></span>`).join("") + `</div>`;
+      });
+    });
+    html += `</div><p class="lm-tl-key"><span class="lm-tl-dot junior"></span>Entry-level / junior <span class="lm-tl-dot senior"></span>Senior / experienced · a study with findings for both groups has a dot of each colour.</p>`;
+    host.innerHTML = html;
+    host.querySelectorAll(".lm-tl-dot[data-pid]").forEach((el) => el.addEventListener("click", () => {
+      const p = PAPER_MAP.get(el.dataset.pid);
+      state.activeFilter = { field: "pid_set", value: new Set([el.dataset.pid]), label: p.title };
+      renderGrid3(); renderExplorer();
+      document.getElementById("explorer").scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
+  }
+
   function renderEntryLevelDeepDive() {
     const coreTypes = new Set(["employment_hiring", "labor_demand", "wages_earnings"]);
     const coreRows = DATA.findings.filter((f) => coreTypes.has(f.type) && f.job_scope !== "ai_specific_jobs_or_skills" && elOnlyPasses(PAPER_MAP.get(f.pid) || {}));
     const rows = coreRows.filter((f) => f.career_stage === state.elGroup);
+    renderTimeline(coreRows);
 
     // the headline: every entry-level study against every senior one, and the studies that measure the gap itself
     const only = [...state.elOnly].map((k) => (EL_ONLY.find((x) => x[0] === k) || [])[1]).filter(Boolean);

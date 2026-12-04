@@ -80,6 +80,17 @@
   .lm-bar-seg.null { background: var(--null); }
   .lm-bar-seg.gain { background: var(--better); }
   .lm-bar-seg.other { background: var(--grey); }
+  /* "When the evidence arrives" (4 Dec 2026) */
+  .lm-tl { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .lm-tl-h { font-size: 12px; font-weight: 600; color: var(--ink); padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: center; }
+  .lm-tl-l { font-size: 12.5px; font-weight: 600; color: var(--ink); padding: 8px 10px; display: flex; align-items: center; border-bottom: 1px solid var(--paper); }
+  .lm-tl-c { padding: 8px 6px; display: flex; flex-wrap: wrap; gap: 4px; align-content: center; justify-content: center; border-bottom: 1px solid var(--paper); border-left: 1px solid var(--paper); min-height: 34px; }
+  .lm-tl-gain { background: var(--better); } .lm-tl-null { background: var(--null); } .lm-tl-loss { background: var(--worse); } .lm-tl-mixed { background: var(--grey); }
+  .lm-tl-dot { width: 13px; height: 13px; border-radius: 50%; border: 1px solid var(--stroke); cursor: pointer; }
+  .lm-tl-dot.junior { background: var(--c2d); } .lm-tl-dot.senior { background: var(--c6d); }
+  .lm-tl-dot:hover { transform: scale(1.3); }
+  .lm-tl-key { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .lm-tl-key .lm-tl-dot { display: inline-block; vertical-align: -2px; margin: 0 4px 0 8px; cursor: default; }
   /* "How the studies deal with confounders", compact (4 Dec 2026) */
   .lm-chk-row { display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: center; margin: 0 0 10px; }
   .lm-chk-q { font-size: 13px; font-weight: 600; color: var(--ink); }
@@ -456,6 +467,17 @@
       <div class="lm-fgroup" id="lm-el-only">
         <span class="lm-flabel">Only studies that…</span>
       </div>
+    </div>
+
+    <div class="card">
+      <h3>When the evidence arrives</h3>
+      <p class="caption" id="lm-tl-caption"></p>
+      <div class="lm-fgroup" id="lm-tl-year" style="margin:0 0 10px">
+        <span class="lm-flabel">Year</span>
+        <button class="seg on" data-year="data">Last year of the data</button>
+        <button class="seg" data-year="pub">Year published</button>
+      </div>
+      <div id="lm-timeline"></div>
     </div>
 
     <div class="card">
