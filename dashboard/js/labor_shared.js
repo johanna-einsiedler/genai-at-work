@@ -135,22 +135,5 @@
     "Pakistan": "Asia-Pacific", "America": "North America",
   };
 
-  // Country or region, as the paper puts it (4 Dec 2026): one country by its name; the EU, or several European countries, as
-  // "EU / Europe"; countries in more than one region, or a global study, as "Multi-region"; a region the paper names without
-  // countries ("Asia") by that region.
-  const EUROPE = new Set(["Europe", "European Union", "EU-27", "EU27", "European Economic Area"]);
-  const placeOf = (p) => {
-    const all = p.countries_named || [];
-    const named = all.filter((c) => !EUROPE.has(c)), regs = [...(p.regions_named || []), ...all.filter((c) => EUROPE.has(c))];
-    if (regs.includes("global")) return "Multi-region";
-    if (named.length === 1 && !regs.length) return named[0];
-    const conts = new Set(named.map((c) => CONTINENT_MAP[c] || "Other"));
-    const euOnly = (named.length || regs.length) && [...conts].every((c) => c === "Europe") && regs.every((r) => EUROPE.has(r));
-    if (euOnly) return "EU / Europe";
-    if (named.length + regs.length > 1) return "Multi-region";
-    if (regs.length === 1) return { Asia: "Asia", "North America": "North America", Americas: "Americas", Africa: "Africa", "Middle East and Africa": "Middle East & Africa" }[regs[0]] || regs[0];
-    return "Not stated";
-  };
-
-  window.LM_SHARED = { LABELS, CONTINENT_MAP, placeOf };
+  window.LM_SHARED = { LABELS, CONTINENT_MAP };
 })();

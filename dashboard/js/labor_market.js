@@ -1,5 +1,5 @@
 (() => {
-  const { LABELS, CONTINENT_MAP, placeOf } = window.LM_SHARED;   // js/labor_shared.js
+  const { LABELS, CONTINENT_MAP } = window.LM_SHARED;   // js/labor_shared.js
 
   const DEFS = {
     // Outcomes
@@ -289,7 +289,6 @@
     if (field === "finding_type") subPapers = papers.filter((p) => (FINDINGS_BY_PID.get(p.id) || []).some((f) => f.type === key));
     else if (field === "data_source") subPapers = papers.filter((p) => primarySource(p) === key);
     else if (field === "country") subPapers = papers.filter((p) => p.countries.includes(key));
-    else if (field === "place") subPapers = papers.filter((p) => placeOf(p) === key);
     else if (field === "seniority_def") subPapers = papers.filter((p) => (FINDINGS_BY_PID.get(p.id) || []).some((f) => f.career_stage !== "all_workers" && f.seniority_def === key));
     else subPapers = papers.filter((p) => (Array.isArray(p[field]) ? p[field].includes(key) : p[field] === key));
 
@@ -361,11 +360,6 @@
       body += `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Entry-level focus</div><span class="meta">${entryN} of ${subPapers.length} studies (${Math.round((100 * entryN) / Math.max(1, subPapers.length))}%) report junior/entry-level findings</span></div>`;
       body += `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Top outcomes</div>${pillsHtml(topOut, 4)}</div>`;
       body += `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Top data types</div>${pillsHtml(topData, 4)}</div>`;
-    } else if (field === "place") {
-      const ctry = countBy(subPapers, (p) => (p.countries_named.length ? p.countries_named : p.regions_named.map((r) => (r === "global" ? "Global" : r))));
-      const entryN = subPapers.filter((p) => ENTRY_PIDS.has(p.id)).length;
-      body += `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Countries and areas named</div>${pillsHtml(ctry, 10)}</div>`;
-      body += `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Entry-level / junior focus</div><span class="meta">${entryN} of ${subPapers.length} studies report junior/entry-level findings</span></div>`;
     } else if (field === "country") {
       const entryN = subPapers.filter((p) => ENTRY_PIDS.has(p.id)).length;
       const topInt = countBy(subPapers, (p) => p.treatment_intensity_type);
@@ -447,10 +441,10 @@
         })(),
       },
       {
-        title: "Country or region",
-        caption: "As the paper puts it · hover for the countries",
-        field: "place",
-        entries: countBy(papers, (p) => placeOf(p)).slice(0, 8),
+        title: "Countries studied",
+        caption: "Hover for entry-level & region histogram",
+        field: "country",
+        entries: countBy(papers, (p) => p.countries.filter((c) => c !== "Not stated")).slice(0, 8),
       },
       {
         title: "Shock / onset event",
@@ -1108,7 +1102,6 @@
       else if (af.field === "seniority_def" && !pFindings.some((f) => f.career_stage !== "all_workers" && f.seniority_def === af.value)) return false;
       else if (af.field === "data_source" && primarySource(p) !== af.value) return false;
       else if (af.field === "country" && !p.countries.includes(af.value)) return false;
-      else if (af.field === "place" && placeOf(p) !== af.value) return false;
       else if (af.field === "shock_int") {
         const [s, i] = af.value.split("|");
         if (mxShock(p) !== s || mxInt(p) !== i) return false;
@@ -1222,7 +1215,7 @@
         const au = String(p.authors || "").split(";")[0].trim();
         const who = [au ? `${au.split(",")[0]}${String(p.authors).includes(";") ? " et al." : ""}` : "", String(p.pub_date || "").slice(0, 4)].filter(Boolean).join(", ");
         tt.innerHTML = `<div class="lm-tt-head"><span class="lm-tt-title">${esc(p.title)}</span></div>`
-          + `<div class="lm-tt-def">${esc([who, `data ${p.period_start || "?"}–${p.period_end || "?"}`, placeOf(p), lbl(primarySource(p))].filter(Boolean).join(" · "))}</div>`
+          + `<div class="lm-tt-def">${esc([who, `data ${p.period_start || "?"}–${p.period_end || "?"}`, p.countries.join(", "), lbl(primarySource(p))].filter(Boolean).join(" · "))}</div>`
           + `<div class="lm-tt-sec"><div class="lm-tt-sec-label">${esc(d.name)} findings</div>`
           + fs.slice(0, 5).map((f) => `<div class="lm-tt-ex">${esc(f.outcome || lbl(f.type))}${f.estimate ? `: ${esc(f.estimate)}` : ""} <span class="meta">(${esc(DIRN[f.econ_dir] || f.econ_dir || "")})</span></div>`).join("")
           + (fs.length > 5 ? `<div class="meta">and ${fs.length - 5} more</div>` : "") + `</div>`
