@@ -8,6 +8,10 @@
 // moves below them, and a follow-up ("and for experts only?") is sent with the last four turns (question, selection, query,
 // answer text), from which the service's planner works out what it refers to. The service keeps no conversation: the page
 // holds it, and a reload or "Start a new conversation" ends it.
+// Three data sets (the user, 4 Dec 2026): the experiments, the labour-market studies' findings and the occupational
+// exposure measures. The service picks one per question and says which (`dataset`), what a row of the selection and its
+// source are called (`words`), and lists the evidence in one shape: a source (a study, a measure) with its items (estimates,
+// findings). A service that names no data set answers from the experiments, as before.
 import { esc } from "../lib/metalens-dash.js";
 import { drawQuery, savePng } from "./charts/query.js";
 import { showWaiting } from "./explore/wait.js";
@@ -16,6 +20,9 @@ const $ = (s) => document.querySelector(s);
 const LOCAL = /^(127\.0\.0\.1|localhost)$/;
 const EXAMPLES = ["What does the AI change, by kind of outcome?", "Does AI help beginners more than experts when it comes to speed?", "How often does the AI make the quality of work worse?",
   "Which task types show the largest time savings?", "Has the share of randomised studies changed over the years?"];
+// shown as well when the service holds the two other data sets
+const EXAMPLES_MORE = { labour_market: "What do studies find about employment since ChatGPT?", exposure: "Which jobs are most exposed to generative AI?" };
+const SET_NAME = { experiments: "Experiments", labour_market: "Labour-market studies", exposure: "Exposure measures" };
 const plain = (v) => String(v ?? "").replace(/_/g, " ");
 const pctText = (v) => (v == null ? "" : `${v > 0 ? "+" : ""}${Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1)}%`);
 
@@ -34,12 +41,17 @@ async function main() {
   let meta = null, pages = new Set();
   if (api) meta = await fetch(`${api}/meta`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   try { const pr = await fetch(new URL("../papers/pages.json", import.meta.url), { cache: "no-cache" }); if (pr.ok) { const j = await pr.json(); pages = new Set(Array.isArray(j) ? j : Object.keys(j)); } } catch (e) { /* no study pages */ }
-  $("#status").innerHTML = meta ? `<span>release v${esc(String(meta.release_number ?? ""))} · ${meta.studies} studies · ${meta.estimates.toLocaleString("en")} estimates of people with the AI against people without it</span>` : "";
+  const sets = (meta && meta.datasets) || {};
+  $("#status").innerHTML = meta ? `<span>release v${esc(String(meta.release_number ?? ""))} · ${meta.studies} studies · ${meta.estimates.toLocaleString("en")} estimates of people with the AI against people without it</span>`
+    + (sets.labour_market ? `<span>${sets.labour_market.studies} labour-market studies · ${sets.labour_market.findings.toLocaleString("en")} findings (preliminary)</span>` : "")
+    + (sets.exposure ? `<span>${sets.exposure.measures} exposure measures by occupation</span>` : "") : "";
   $("#ask-note").textContent = meta ? "A language model writes a query and a short answer; the numbers come from the query, run on this review's data. Questions are stored to improve this tool: do not enter personal details."
     : "The question box is not connected: the service that answers questions cannot be reached from this page.";
   box.disabled = go.disabled = !meta;
   const ex = $("#ex-examples .controls");
-  ex.innerHTML = EXAMPLES.map((t) => `<button type="button" class="seg">${esc(t)}</button>`).join("");
+  // said only when the service that answers holds the two other data sets (it is deployed apart from this page)
+  if ((sets.labour_market || sets.exposure) && $("#lede-sets")) $("#lede-sets").textContent = " Questions can be about the experiments, the labour-market studies, or the measures of occupational exposure to AI; each answer says which of the three it comes from.";
+  ex.innerHTML = [...EXAMPLES, ...Object.keys(EXAMPLES_MORE).filter((k) => sets[k]).map((k) => EXAMPLES_MORE[k])].map((t) => `<button type="button" class="seg">${esc(t)}</button>`).join("");
   ex.querySelectorAll("button").forEach((b) => { b.disabled = !meta; b.addEventListener("click", () => { box.value = b.textContent; ask(b.textContent); }); });
   // before the first question the examples stand above the box; in a conversation the box asks for a follow-up
   const mode = () => { const on = turns.length > 0; $("#ex-examples").hidden = on || thread.childElementCount > 0; fresh.hidden = !on;
@@ -82,7 +94,7 @@ async function main() {
         chips(turn); turns.push({ question, cannot });
       } else {
         render(data, turn);
-        turns.push({ question, standalone: data.understood || question, where: data.where, sql: data.sql, answer: data.answer ? data.answer.sentences.map((x) => x.text).join(" ") : "" });
+        turns.push({ question, standalone: data.understood || question, dataset: data.dataset || "experiments", where: data.where, sql: data.sql, answer: data.answer ? data.answer.sentences.map((x) => x.text).join(" ") : "" });
       }
       box.value = "";
     } catch (e) { done(); turn.remove(); say(`No answer: ${esc(e.message)}.`, "err"); data = null; }   // the question stays in the box, to ask again
@@ -94,6 +106,10 @@ async function main() {
   function render(d, turn) {
     const part = (tag, cls) => { const e = document.createElement(tag); e.className = cls; turn.appendChild(e); return e; };
     if (d.understood) part("p", "meta turn-understood").textContent = `Understood as: ${d.understood}`;     // a follow-up, as the planner restated it
+    // the data set the answer comes from, and what its rows and their sources are called
+    const set = d.dataset || "experiments", w = d.words || { items: "estimates", item: "estimate", sources: "studies", source: "study" };
+    const many = (n, one, more) => `${n.toLocaleString("en")} ${n === 1 ? one : more}`;
+    if (d.dataset && sets.labour_market) part("p", "meta turn-set").innerHTML = `Answered from: <b>${esc(SET_NAME[set] || set)}</b>${d.status ? ` · ${esc(d.status)}` : ""}`;
     const answer = part("div", "synth ex-answer"), fig = part("div", "card ex-figure"), evid = part("details", "about ex-fold ex-evidence"), how = part("details", "about ex-fold ex-how");
     how.innerHTML = `<summary>How this was computed</summary><div class="how-body"></div>`;
     // 1 · the answer: the model's sentences, each with what it cites; a sentence a check did not confirm is marked with the reason
@@ -125,23 +141,31 @@ async function main() {
     const p = document.createElement("p"); p.className = "count";
     // a list cut at its last row, or groups the query leaves out: the rows then hold fewer estimates than the selection
     const cut = d.selected.shown != null && d.selected.shown < d.selected.estimates ? ` (the rows shown hold ${d.selected.shown.toLocaleString("en")} of them)` : "";
-    p.textContent = `${d.selected.estimates.toLocaleString("en")} estimates from ${d.selected.studies} studies are in the selection${cut}` + (d.chart.type === "table" ? "." : "; hover a mark for its values, click it to list the studies behind it.");
+    p.textContent = `${many(d.selected.estimates, w.item, w.items)} from ${many(d.selected.studies, w.source, w.sources)} ${d.selected.estimates === 1 ? "is" : "are"} in the selection${cut}`
+      + (d.chart.type === "table" ? "." : `; hover a mark for its values, click it to list the ${w.sources} behind it.`);
     fig.appendChild(p);
 
     // 3 · the papers and the evidence
-    const estLine = (e) => `<li><span class="ev-what">${esc(e.measure || "")}${e.task ? ` · ${esc(e.task)}` : ""}${e.subgroup ? ` · ${esc(e.subgroup)}` : ""}${e.horizon ? ` · ${esc(e.horizon)}` : ""}</span> `
+    const quoteOf = (q) => `<blockquote>“${esc(q.text)}${q.text && q.text.length >= 200 ? "…" : ""}”<cite>${esc([q.source, q.page != null ? `p. ${q.page}` : ""].filter(Boolean).join(", "))}</cite></blockquote>`;
+    // an item of another data set (a finding, a measure) comes with its line and value written out by the service
+    const estLine = (e) => (e.line != null ? `<li><span class="ev-what">${esc(e.line)}</span> <span class="ev-val">${esc(e.value || "")}</span>${(e.passages || []).map(quoteOf).join("")}</li>`
+      : `<li><span class="ev-what">${esc(e.measure || "")}${e.task ? ` · ${esc(e.task)}` : ""}${e.subgroup ? ` · ${esc(e.subgroup)}` : ""}${e.horizon ? ` · ${esc(e.horizon)}` : ""}</span> `
       + `<span class="ev-val">${[e.pct != null ? `<b>${pctText(e.pct)}</b> vs the no-AI arm` : "", e.as_reported ? `as reported ${esc(e.as_reported)}` : "", e.direction ? esc(plain(e.direction)) : "", e.p ? `p ${esc(e.p)}` : ""].filter(Boolean).join(" · ")}</span>`
-      + (e.passages || []).map((q) => `<blockquote>“${esc(q.text)}${q.text && q.text.length >= 200 ? "…" : ""}”<cite>${esc([q.source, q.page != null ? `p. ${q.page}` : ""].filter(Boolean).join(", "))}</cite></blockquote>`).join("") + `</li>`;
+      + (e.passages || []).map((q) => `<blockquote>“${esc(q.text)}${q.text && q.text.length >= 200 ? "…" : ""}”<cite>${esc([q.source, q.page != null ? `p. ${q.page}` : ""].filter(Boolean).join(", "))}</cite></blockquote>`).join("") + `</li>`);
     function showEvidence(rids, label, ids) {
       const list = d.evidence.filter((s) => !rids || rids.has(s.rid)), nEst = d3sum(list, (s) => s.n);
-      evid.innerHTML = `<summary>Papers and evidence: ${list.length} stud${list.length === 1 ? "y" : "ies"}, ${nEst.toLocaleString("en")} estimate${nEst === 1 ? "" : "s"}${label ? ` behind “${esc(label)}”` : " behind this result"}</summary>`
-        + (rids ? `<p class="meta"><button type="button" class="seg ev-all">Show all ${d.evidence.length} studies</button></p>` : "")
+      evid.innerHTML = `<summary>${set === "exposure" ? "The measures" : "Papers and evidence"}: ${many(list.length, w.source, w.sources)}, ${many(nEst, w.item, w.items)}${label ? ` behind “${esc(label)}”` : " behind this result"}</summary>`
+        + (rids ? `<p class="meta"><button type="button" class="seg ev-all">Show all ${d.evidence.length} ${esc(w.sources)}</button></p>` : "")
         + `<ul class="ev-studies">` + list.map((s) => {
           const shown = ids ? s.estimates.filter((e) => ids.has(e.est_id)) : s.estimates, es = shown.length ? shown : s.estimates;
-          return `<li><details${rids && list.length <= 3 ? " open" : ""}><summary><b>${esc(s.study)}</b>${s.venue ? ` · ${esc(s.venue)}` : ""} · ${s.n} estimate${s.n === 1 ? "" : "s"}</summary>`
-            + `<p class="ev-title">${esc(s.title || "")} ${pages.has(s.rid) ? `<a href="papers/${esc(s.rid)}.html">the study's page</a>` : ""}${s.doi ? ` · <a href="https://doi.org/${esc(String(s.doi).replace(/^https?:\/\/doi\.org\//, ""))}" rel="noopener">DOI</a>` : ""}</p>`
-            + `<ul class="ev-est">${es.map(estLine).join("")}</ul>` + (s.n > es.length ? `<p class="meta">${s.n - es.length} more estimate${s.n - es.length === 1 ? "" : "s"} of this study are in the selection; the study's page has them all.</p>` : "") + `</details></li>`;
-        }).join("") + `</ul><p class="meta">Passages are cut to 200 characters (publishers' text-mining terms).</p>`;
+          const link = set === "experiments" ? (pages.has(s.rid) ? `<a href="papers/${esc(s.rid)}.html">the study's page</a>` : "")
+            : set === "labour_market" ? `<a href="labor_market.html">the Labor Market Impacts page</a>` : `<a href="adoption.html">the Adoption &amp; Exposure page</a>`;
+          const doi = s.doi ? ` · <a href="https://doi.org/${esc(String(s.doi).replace(/^https?:\/\/doi\.org\//, ""))}" rel="noopener">DOI</a>` : (s.url && /^https?:\/\//.test(s.url) ? ` · <a href="${esc(s.url)}" rel="noopener">the paper</a>` : "");
+          const more = s.n - es.length;
+          return `<li><details${rids && list.length <= 3 ? " open" : ""}><summary><b>${esc(s.study)}</b>${s.venue ? ` · ${esc(s.venue)}` : ""} · ${many(s.n, w.item, w.items)}</summary>`
+            + `<p class="ev-title">${esc(s.title || "")} ${link}${doi}</p>`
+            + `<ul class="ev-est">${es.map(estLine).join("")}</ul>` + (more > 0 && set !== "exposure" ? `<p class="meta">${many(more, `more ${w.item}`, `more ${w.items}`)} of this study ${more === 1 ? "is" : "are"} in the selection; ${set === "experiments" ? "the study's page has them all" : "the Labor Market Impacts page lists them"}.</p>` : "") + `</details></li>`;
+        }).join("") + `</ul>` + (set === "exposure" ? "" : `<p class="meta">Passages are cut to 200 characters (publishers' text-mining terms).</p>`);
       const all = evid.querySelector(".ev-all"); if (all) all.addEventListener("click", () => { showEvidence(null); evid.open = true; });
       if (rids) { evid.open = true; evid.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
     }
@@ -151,10 +175,10 @@ async function main() {
     // 4 · how it was computed: the query itself
     // the query read out in plain words (the model's own reading of what it wrote), then the query itself, which is what ran
     const steps = (d.steps || []).length ? `<p class="meta">The query in plain words:</p><ol class="how-steps">${d.steps.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>` : "";
-    how.querySelector(".how-body").innerHTML = `<p>${esc(d.explanation)}</p>${steps}<p class="meta">The selection (which estimates):</p><pre class="req">${esc(d.where || "")}</pre>`
+    how.querySelector(".how-body").innerHTML = `<p>${esc(d.explanation)}</p>${steps}<p class="meta">The selection (which ${esc(w.items)}):</p><pre class="req">${esc(d.where || "")}</pre>`
       + `<p class="meta">The query, as the service ran it (DuckDB):</p><pre class="req">${esc(d.sql || "")}</pre>`
       + `<p class="meta">Run on release ${esc(d.meta.release)} in ${esc(String(d.meta.seconds))} seconds. A language model (${esc(d.meta.model)}) wrote the query${steps ? " and its reading in plain words; the query is what ran" : ""}; the service allows one read-only query over the review's tables and nothing else. `
-      + `<code>sel</code> is the selection; <code>sel_units</code> counts it once per study and task type.</p>`;
+      + `<code>sel</code> is the selection${set === "experiments" ? "; <code>sel_units</code> counts it once per study and task type" : ""}.</p>`;
     // 5 · what to ask next: the planner's two suggestions, under the newest turn only
     if ((d.follow_ups || []).length) {
       part("div", "ex-try ex-next").innerHTML = `<span class="ctllab">Ask next</span><div class="controls">${d.follow_ups.map((t) => `<button type="button" class="seg">${esc(t)}</button>`).join("")}</div>`;

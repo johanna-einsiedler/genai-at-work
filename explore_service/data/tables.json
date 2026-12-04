@@ -878,5 +878,1291 @@
    "name": "authors",
    "meaning": "the first authors"
   }
- ]
+ ],
+ "datasets": {
+  "labour_market": {
+   "source": "dashboard/data/labor_market/t3_genai.json",
+   "status": "Preliminary: extracted by a language model, not yet audited by a person",
+   "findings": 432,
+   "studies": 112,
+   "with_number": 296,
+   "numbers_held": 67,
+   "with_passage": 432,
+   "columns": [
+    {
+     "name": "finding_id",
+     "meaning": "the finding's id (study id, a colon, the finding's number in the study); unique"
+    },
+    {
+     "name": "pid",
+     "meaning": "the study's id"
+    },
+    {
+     "name": "study",
+     "meaning": "the study's short reference, e.g. 'Impink & Raj (2024)'"
+    },
+    {
+     "name": "year",
+     "meaning": "year of the paper"
+    },
+    {
+     "name": "outcome_type",
+     "meaning": "the kind of labour-market outcome (code)",
+     "values": [
+      {
+       "value": "employment_hiring",
+       "label": "Employment & hiring",
+       "studies": 53
+      },
+      {
+       "value": "wages_earnings",
+       "label": "Wages & earnings",
+       "studies": 46
+      },
+      {
+       "value": "labor_demand",
+       "label": "Labor demand",
+       "studies": 43
+      },
+      {
+       "value": "other",
+       "label": "Other",
+       "studies": 35
+      },
+      {
+       "value": "task_shift",
+       "label": "Task shift",
+       "studies": 17
+      },
+      {
+       "value": "skill_split",
+       "label": "Skill split",
+       "studies": 14
+      },
+      {
+       "value": "productivity_time",
+       "label": "Productivity / output",
+       "studies": 8
+      },
+      {
+       "value": "adoption_usage",
+       "label": "Adoption & usage",
+       "studies": 7
+      },
+      {
+       "value": "productivity_quality",
+       "label": "Work quality",
+       "studies": 1
+      },
+      {
+       "value": "secondary_outcome",
+       "label": "Attitudes & secondary",
+       "studies": 1
+      }
+     ]
+    },
+    {
+     "name": "outcome_type_label",
+     "meaning": "the kind of labour-market outcome (label)"
+    },
+    {
+     "name": "outcome",
+     "meaning": "the outcome as the paper measures it (free text)"
+    },
+    {
+     "name": "population",
+     "meaning": "the workers, firms, jobs or occupations the finding is about (free text)"
+    },
+    {
+     "name": "comparison",
+     "meaning": "what is compared with what (free text)"
+    },
+    {
+     "name": "direction",
+     "meaning": "what the outcome did: increase, decrease, no_clear_change, mixed, or not_a_comparison (a share or level stated without a comparison)",
+     "values": [
+      {
+       "value": "increase",
+       "studies": 80
+      },
+      {
+       "value": "decrease",
+       "studies": 72
+      },
+      {
+       "value": "no_clear_change",
+       "studies": 47
+      },
+      {
+       "value": "not_a_comparison",
+       "studies": 13
+      },
+      {
+       "value": "mixed",
+       "studies": 5
+      }
+     ]
+    },
+    {
+     "name": "economic_direction",
+     "meaning": "the same read for workers: expansion_or_gain (more work, pay or demand), contraction_or_loss (less), reallocation_or_descriptive (a shift between tasks, skills or groups, or a described level), no_clear_change, mixed",
+     "values": [
+      {
+       "value": "reallocation_or_descriptive",
+       "studies": 69
+      },
+      {
+       "value": "contraction_or_loss",
+       "studies": 59
+      },
+      {
+       "value": "expansion_or_gain",
+       "studies": 54
+      },
+      {
+       "value": "no_clear_change",
+       "studies": 47
+      },
+      {
+       "value": "mixed",
+       "studies": 5
+      }
+     ]
+    },
+    {
+     "name": "significance",
+     "meaning": "the paper's test of the finding: significant_p05, marginal_p10, null_not_sig, not_tested_descriptive, unclear",
+     "values": [
+      {
+       "value": "significant_p05",
+       "studies": 71
+      },
+      {
+       "value": "unclear",
+       "studies": 49
+      },
+      {
+       "value": "null_not_sig",
+       "studies": 43
+      },
+      {
+       "value": "not_tested_descriptive",
+       "studies": 25
+      },
+      {
+       "value": "marginal_p10",
+       "studies": 11
+      }
+     ]
+    },
+    {
+     "name": "estimate",
+     "meaning": "the number as the paper prints it (text: units differ between findings, so it is shown, never averaged); NULL when the paper gives none or when the page holds the number back for a check"
+    },
+    {
+     "name": "estimate_unit",
+     "meaning": "the unit of the estimate: percent, percentage_points, log_points, level, standard_deviations, share, other, none",
+     "values": [
+      {
+       "value": "none",
+       "studies": 61
+      },
+      {
+       "value": "percent",
+       "studies": 49
+      },
+      {
+       "value": "percentage_points",
+       "studies": 31
+      },
+      {
+       "value": "log_points",
+       "studies": 26
+      },
+      {
+       "value": "level",
+       "studies": 20
+      },
+      {
+       "value": "other",
+       "studies": 12
+      },
+      {
+       "value": "standard_deviations",
+       "studies": 2
+      },
+      {
+       "value": "share",
+       "studies": 1
+      }
+     ]
+    },
+    {
+     "name": "uncertainty",
+     "meaning": "the standard error, interval or p-value as the paper prints it (text)"
+    },
+    {
+     "name": "horizon",
+     "meaning": "the period the finding is about, where the paper says"
+    },
+    {
+     "name": "number_held",
+     "meaning": "true when the paper prints a number that the page holds back until a person has checked it"
+    },
+    {
+     "name": "career_stage",
+     "meaning": "whose jobs: all_workers, entry_level_junior, junior_vs_senior_gap, senior_experienced, mid_career, other",
+     "values": [
+      {
+       "value": "all_workers",
+       "studies": 103
+      },
+      {
+       "value": "entry_level_junior",
+       "studies": 20
+      },
+      {
+       "value": "junior_vs_senior_gap",
+       "studies": 15
+      },
+      {
+       "value": "senior_experienced",
+       "studies": 10
+      },
+      {
+       "value": "other",
+       "studies": 4
+      },
+      {
+       "value": "mid_career",
+       "studies": 2
+      }
+     ]
+    },
+    {
+     "name": "job_scope",
+     "meaning": "which jobs: overall_market, exposed_or_specific_roles, ai_specific_jobs_or_skills, complementary_or_augmented_roles",
+     "values": [
+      {
+       "value": "overall_market",
+       "studies": 78
+      },
+      {
+       "value": "exposed_or_specific_roles",
+       "studies": 45
+      },
+      {
+       "value": "ai_specific_jobs_or_skills",
+       "studies": 17
+      },
+      {
+       "value": "complementary_or_augmented_roles",
+       "studies": 4
+      }
+     ]
+    },
+    {
+     "name": "effect_scope",
+     "meaning": "relative_comparison (more exposed against less exposed, treated against control), aggregate_level, descriptive_share_or_level",
+     "values": [
+      {
+       "value": "relative_comparison",
+       "studies": 96
+      },
+      {
+       "value": "descriptive_share_or_level",
+       "studies": 23
+      },
+      {
+       "value": "aggregate_level",
+       "studies": 19
+      }
+     ]
+    },
+    {
+     "name": "channel",
+     "meaning": "the channel the paper reads the finding through: automation_substitution, augmentation_complementarity, general_undifferentiated",
+     "values": [
+      {
+       "value": "general_undifferentiated",
+       "studies": 91
+      },
+      {
+       "value": "automation_substitution",
+       "studies": 29
+      },
+      {
+       "value": "augmentation_complementarity",
+       "studies": 12
+      }
+     ]
+    },
+    {
+     "name": "design",
+     "meaning": "the study's research design (code): natural_experiment (exposure from an outside event such as the release of ChatGPT), observational (AI use or exposure as it occurs, no assignment and no outside event), descriptive (no comparison), field_rct",
+     "values": [
+      {
+       "value": "natural_experiment",
+       "studies": 55
+      },
+      {
+       "value": "observational",
+       "studies": 45
+      },
+      {
+       "value": "descriptive",
+       "studies": 11
+      },
+      {
+       "value": "field_rct",
+       "studies": 1
+      }
+     ]
+    },
+    {
+     "name": "identification",
+     "meaning": "how the study makes its comparison (code): difference_in_differences, regression_adjustment, none, …",
+     "values": [
+      {
+       "value": "difference_in_differences",
+       "studies": 68
+      },
+      {
+       "value": "none",
+       "studies": 22
+      },
+      {
+       "value": "regression_adjustment",
+       "studies": 10
+      },
+      {
+       "value": "other",
+       "studies": 2
+      },
+      {
+       "value": "interrupted_time_series",
+       "studies": 2
+      },
+      {
+       "value": "pre_post",
+       "studies": 2
+      },
+      {
+       "value": "matching",
+       "studies": 2
+      },
+      {
+       "value": "instrumental_variable",
+       "studies": 2
+      },
+      {
+       "value": "random_assignment",
+       "studies": 1
+      },
+      {
+       "value": "regression_discontinuity",
+       "studies": 1
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "meaning": "macro (labour markets, occupations, regions), meso (firms), micro (workers)",
+     "values": [
+      {
+       "value": "macro",
+       "studies": 79
+      },
+      {
+       "value": "meso",
+       "studies": 20
+      },
+      {
+       "value": "micro",
+       "studies": 13
+      }
+     ]
+    },
+    {
+     "name": "unit_of_analysis",
+     "meaning": "occupation, individual, firm, region_or_country, other",
+     "values": [
+      {
+       "value": "occupation",
+       "studies": 40
+      },
+      {
+       "value": "other",
+       "studies": 24
+      },
+      {
+       "value": "individual",
+       "studies": 23
+      },
+      {
+       "value": "firm",
+       "studies": 22
+      },
+      {
+       "value": "region_or_country",
+       "studies": 3
+      }
+     ]
+    },
+    {
+     "name": "data_source",
+     "meaning": "the one source the study's main outcomes come from (code)",
+     "values": [
+      {
+       "value": "public_admin_data",
+       "label": "Public admin data",
+       "studies": 30
+      },
+      {
+       "value": "job_postings",
+       "label": "Job postings",
+       "studies": 30
+      },
+      {
+       "value": "worker_household_survey",
+       "label": "Worker / household survey",
+       "studies": 23
+      },
+      {
+       "value": "online_cvs",
+       "label": "Online CVs / profiles",
+       "studies": 12
+      },
+      {
+       "value": "online_freelancing_data",
+       "label": "Freelancing platforms",
+       "studies": 11
+      },
+      {
+       "value": "firm_survey",
+       "label": "Firm survey",
+       "studies": 3
+      },
+      {
+       "value": "other",
+       "label": "Other",
+       "studies": 2
+      },
+      {
+       "value": "private_admin_data",
+       "label": "Firm records (HR, payroll, spend)",
+       "studies": 1
+      }
+     ]
+    },
+    {
+     "name": "data_source_label",
+     "meaning": "the source (label)"
+    },
+    {
+     "name": "ai_measure",
+     "meaning": "how AI enters the study: exposure (an index or score of potential exposure), adoption (actual use by firms or workers), ai_skill_demand (AI skills asked for in job advertisements), experimental_access",
+     "values": [
+      {
+       "value": "exposure",
+       "studies": 82
+      },
+      {
+       "value": "adoption",
+       "studies": 18
+      },
+      {
+       "value": "ai_skill_demand",
+       "studies": 11
+      },
+      {
+       "value": "experimental_access",
+       "studies": 1
+      }
+     ]
+    },
+    {
+     "name": "exposure_type",
+     "meaning": "how exposure or treatment is measured (code)",
+     "values": [
+      {
+       "value": "occ_index_literature",
+       "label": "Exposure index",
+       "studies": 43
+      },
+      {
+       "value": "binary_shock_or_group",
+       "label": "Binary shock / group",
+       "studies": 15
+      },
+      {
+       "value": "other",
+       "label": "Other",
+       "studies": 12
+      },
+      {
+       "value": "custom_text_classification",
+       "label": "Custom text coding",
+       "studies": 12
+      },
+      {
+       "value": "firm_adoption_or_spend",
+       "label": "Firm adoption / spend",
+       "studies": 11
+      },
+      {
+       "value": "ai_skill_mentions",
+       "label": "AI skill mentions",
+       "studies": 11
+      },
+      {
+       "value": "worker_adoption_or_usage",
+       "label": "Worker adoption / use",
+       "studies": 7
+      },
+      {
+       "value": "experimental_assignment",
+       "label": "Experimental access",
+       "studies": 1
+      }
+     ]
+    },
+    {
+     "name": "exposure_type_label",
+     "meaning": "how exposure or treatment is measured (label)"
+    },
+    {
+     "name": "shock_event",
+     "meaning": "the event the study uses, e.g. chatgpt_nov2022; none for a study without one (code)",
+     "values": [
+      {
+       "value": "chatgpt_nov2022",
+       "label": "ChatGPT (Nov 2022)",
+       "studies": 64
+      },
+      {
+       "value": "none",
+       "label": "None / cross-sectional",
+       "studies": 29
+      },
+      {
+       "value": "multiple_or_continuous",
+       "label": "Multiple / continuous",
+       "studies": 12
+      },
+      {
+       "value": "firm_ai_adoption_event",
+       "label": "Firm adoption event",
+       "studies": 5
+      },
+      {
+       "value": "github_copilot",
+       "label": "GitHub Copilot",
+       "studies": 1
+      },
+      {
+       "value": "italy_chatgpt_ban",
+       "label": "Italy ChatGPT ban",
+       "studies": 1
+      }
+     ]
+    },
+    {
+     "name": "shock_event_label",
+     "meaning": "the event (label)"
+    },
+    {
+     "name": "sector",
+     "meaning": "the sector the study is about (code)",
+     "values": [
+      {
+       "value": "economy_wide",
+       "label": "Economy-wide",
+       "studies": 74
+      },
+      {
+       "value": "freelance_online_markets",
+       "label": "Freelance platforms",
+       "studies": 11
+      },
+      {
+       "value": "software_dev_it",
+       "label": "Software dev & IT",
+       "studies": 11
+      },
+      {
+       "value": "other_specific",
+       "label": "Other specific sector",
+       "studies": 7
+      },
+      {
+       "value": "creative_writing_design",
+       "label": "Creative & writing",
+       "studies": 4
+      },
+      {
+       "value": "white_collar_broad",
+       "label": "White-collar broad",
+       "studies": 3
+      },
+      {
+       "value": "accounting_finance_legal",
+       "label": "Accounting & finance",
+       "studies": 1
+      },
+      {
+       "value": "customer_support_bpo",
+       "label": "Customer support",
+       "studies": 1
+      }
+     ]
+    },
+    {
+     "name": "sector_label",
+     "meaning": "the sector (label)"
+    },
+    {
+     "name": "focus_topic",
+     "meaning": "the topic of the paper's question",
+     "values": [
+      {
+       "value": "substitute_complement",
+       "studies": 54
+      },
+      {
+       "value": "entry_level",
+       "studies": 19
+      },
+      {
+       "value": "other",
+       "studies": 18
+      },
+      {
+       "value": "inequality",
+       "studies": 14
+      },
+      {
+       "value": "productivity",
+       "studies": 7
+      }
+     ]
+    },
+    {
+     "name": "document_type",
+     "meaning": "journal_article, working_paper_or_preprint, conference_paper, thesis, other",
+     "values": [
+      {
+       "value": "working_paper_or_preprint",
+       "studies": 91
+      },
+      {
+       "value": "journal_article",
+       "studies": 13
+      },
+      {
+       "value": "conference_paper",
+       "studies": 5
+      },
+      {
+       "value": "thesis",
+       "studies": 2
+      },
+      {
+       "value": "other",
+       "studies": 1
+      }
+     ]
+    },
+    {
+     "name": "countries",
+     "meaning": "the countries the data are from, a list (e.g. ['United States']). 'Multi-country', 'Not stated', 'Europe' and 'European Union' are entries too: they are no single country, so leave them out (`country NOT IN (…)`) when the question is how many countries, and keep them as rows when it is which places the studies cover. Test with list_contains(countries, 'United States'); count by country with unnest(countries)"
+    },
+    {
+     "name": "period_start",
+     "meaning": "first year of the study's data"
+    },
+    {
+     "name": "period_end",
+     "meaning": "last year of the study's data"
+    }
+   ],
+   "paper_columns": [
+    {
+     "name": "pid",
+     "meaning": "the study's id"
+    },
+    {
+     "name": "study",
+     "meaning": "short reference"
+    },
+    {
+     "name": "title",
+     "meaning": "title"
+    },
+    {
+     "name": "authors",
+     "meaning": "the authors"
+    },
+    {
+     "name": "year",
+     "meaning": "year"
+    },
+    {
+     "name": "doi",
+     "meaning": "DOI"
+    },
+    {
+     "name": "url",
+     "meaning": "link"
+    },
+    {
+     "name": "document_type",
+     "meaning": "kind of document"
+    },
+    {
+     "name": "exposure_measure",
+     "meaning": "the exposure or adoption measure, in the paper's words"
+    },
+    {
+     "name": "providers",
+     "meaning": "the data providers, a list"
+    }
+   ],
+   "countries": [
+    {
+     "value": "United States",
+     "studies": 61
+    },
+    {
+     "value": "Multi-country",
+     "studies": 17
+    },
+    {
+     "value": "China",
+     "studies": 9
+    },
+    {
+     "value": "United Kingdom",
+     "studies": 4
+    },
+    {
+     "value": "European Union",
+     "studies": 4
+    },
+    {
+     "value": "Denmark",
+     "studies": 3
+    },
+    {
+     "value": "Italy",
+     "studies": 3
+    },
+    {
+     "value": "Canada",
+     "studies": 3
+    },
+    {
+     "value": "Australia",
+     "studies": 2
+    },
+    {
+     "value": "India",
+     "studies": 2
+    },
+    {
+     "value": "Finland",
+     "studies": 2
+    },
+    {
+     "value": "Colombia",
+     "studies": 2
+    },
+    {
+     "value": "Sweden",
+     "studies": 2
+    },
+    {
+     "value": "Belgium",
+     "studies": 1
+    },
+    {
+     "value": "Europe",
+     "studies": 1
+    },
+    {
+     "value": "Japan",
+     "studies": 1
+    },
+    {
+     "value": "Georgia",
+     "studies": 1
+    },
+    {
+     "value": "Poland",
+     "studies": 1
+    },
+    {
+     "value": "Norway",
+     "studies": 1
+    },
+    {
+     "value": "Mexico",
+     "studies": 1
+    },
+    {
+     "value": "Not stated",
+     "studies": 1
+    },
+    {
+     "value": "Philippines",
+     "studies": 1
+    },
+    {
+     "value": "Israel",
+     "studies": 1
+    },
+    {
+     "value": "Russia",
+     "studies": 1
+    },
+    {
+     "value": "Vietnam",
+     "studies": 1
+    },
+    {
+     "value": "Germany",
+     "studies": 1
+    },
+    {
+     "value": "France",
+     "studies": 1
+    }
+   ]
+  },
+  "exposure": {
+   "source": "dashboard/data/adoption/exposure_panel.json",
+   "rows": 37839,
+   "measures": 19,
+   "composites": 3,
+   "correlations": 1026,
+   "usage_correlations": 76,
+   "correlation_columns": [
+    {
+     "name": "level",
+     "meaning": "the level of occupation the correlation is computed over: soc_detailed, soc_broad or isco_4digit"
+    },
+    {
+     "name": "measure_a",
+     "meaning": "one measure (code)"
+    },
+    {
+     "name": "measure_b",
+     "meaning": "the other measure (code)"
+    },
+    {
+     "name": "occupations",
+     "meaning": "the number of occupations that have both"
+    },
+    {
+     "name": "pearson",
+     "meaning": "the Pearson correlation of the two scores"
+    },
+    {
+     "name": "spearman",
+     "meaning": "the Spearman rank correlation"
+    }
+   ],
+   "usage_correlation_columns": [
+    {
+     "name": "level",
+     "meaning": "soc_detailed or soc_broad"
+    },
+    {
+     "name": "measure",
+     "meaning": "the exposure measure (code)"
+    },
+    {
+     "name": "usage_source",
+     "meaning": "the source of observed AI usage by occupation (code)"
+    },
+    {
+     "name": "usage_source_label",
+     "meaning": "the source (label)"
+    },
+    {
+     "name": "occupations",
+     "meaning": "the number of occupations that have both"
+    },
+    {
+     "name": "pearson",
+     "meaning": "the Pearson correlation of exposure score and usage share"
+    },
+    {
+     "name": "spearman",
+     "meaning": "the Spearman rank correlation"
+    }
+   ],
+   "usage_sources": [
+    {
+     "value": "anth_global",
+     "label": "Anthropic Economic Index (global usage)"
+    },
+    {
+     "value": "oai_global",
+     "label": "OpenAI Signals (global usage)"
+    },
+    {
+     "value": "atlas_global",
+     "label": "Google ATLAS (global usage)"
+    },
+    {
+     "value": "adoption_mean_pctile",
+     "label": "the mean percentile of the three usage sources"
+    }
+   ],
+   "weights": "SOC 2018 rollups (detailed -> broad -> major) and SOC-to-ISCO projections are weighted by us_oews_2021 (US BLS OEWS employment). Native ISCO-08 measures (Gmyrek ILO, DAIOE) are kept un-roundtripped at ISCO-08. Era composites require at least 2 constituent indices.",
+   "levels": [
+    {
+     "value": "soc_major",
+     "what": "the 22 major groups of the US SOC 2018",
+     "occupations": 22
+    },
+    {
+     "value": "soc_broad",
+     "what": "the broad occupations of the US SOC 2018",
+     "occupations": 456
+    },
+    {
+     "value": "soc_detailed",
+     "what": "the detailed occupations of the US SOC 2018",
+     "occupations": 848
+    },
+    {
+     "value": "isco_major",
+     "what": "the 9 major groups of ISCO-08",
+     "occupations": 9
+    },
+    {
+     "value": "isco_2digit",
+     "what": "the sub-major groups of ISCO-08",
+     "occupations": 40
+    },
+    {
+     "value": "isco_4digit",
+     "what": "the unit groups of ISCO-08",
+     "occupations": 433
+    }
+   ],
+   "columns": [
+    {
+     "name": "level",
+     "meaning": "the level of occupation the row is at; always put one level in `where`"
+    },
+    {
+     "name": "code",
+     "meaning": "the occupation's code at that level"
+    },
+    {
+     "name": "occupation",
+     "meaning": "the occupation's title"
+    },
+    {
+     "name": "major_group_code",
+     "meaning": "the code of the major group the occupation belongs to (SOC major group, or ISCO-08 major group)"
+    },
+    {
+     "name": "major_group",
+     "meaning": "that major group's title"
+    },
+    {
+     "name": "employment",
+     "meaning": "US employment of the occupation (BLS OEWS 2021), the weight the page rolls scores up with; NULL where the page has none"
+    },
+    {
+     "name": "measure",
+     "meaning": "the exposure measure (code); see the list of measures"
+    },
+    {
+     "name": "measure_label",
+     "meaning": "the measure's short name"
+    },
+    {
+     "name": "era",
+     "meaning": "pre_genai (indices from before generative AI), post_genai, robotics, or all (the composite of all indices)"
+    },
+    {
+     "name": "category",
+     "meaning": "the kind of measure: task_llm (tasks rated for what a language model can do), ability, patent, benchmark, automation, ml_rubric, rl, observed (from observed AI usage), robotics, composite"
+    },
+    {
+     "name": "score",
+     "meaning": "the occupation's score on the measure, on the measure's own scale (see `scale` in `measures`): scores of different measures are not comparable. A composite's score is a percentile from 0 to 100"
+    }
+   ],
+   "measure_columns": [
+    {
+     "name": "measure",
+     "meaning": "the measure's code"
+    },
+    {
+     "name": "measure_label",
+     "meaning": "short name"
+    },
+    {
+     "name": "label",
+     "meaning": "full name"
+    },
+    {
+     "name": "paper",
+     "meaning": "the paper it comes from"
+    },
+    {
+     "name": "year",
+     "meaning": "year of the paper"
+    },
+    {
+     "name": "era",
+     "meaning": "pre_genai, post_genai, robotics or all"
+    },
+    {
+     "name": "category",
+     "meaning": "the kind of measure"
+    },
+    {
+     "name": "scale",
+     "meaning": "the scale of its scores"
+    },
+    {
+     "name": "description",
+     "meaning": "what it measures"
+    },
+    {
+     "name": "native_taxonomies",
+     "meaning": "the occupation classification it was published in, a list"
+    }
+   ],
+   "measure_list": [
+    {
+     "measure": "frey_osborne",
+     "label": "Frey & Osborne (2017) Computerisation",
+     "era": "pre_genai",
+     "category": "automation",
+     "scale": "0–1 probability",
+     "description": "Estimated probability of occupation computerisation based on bottleneck engineering tasks.",
+     "occupations_soc_detailed": 668,
+     "occupations_isco_4digit": 399
+    },
+    {
+     "measure": "brynjolfsson_sml",
+     "label": "Brynjolfsson et al. (2018) SML",
+     "era": "pre_genai",
+     "category": "ml_rubric",
+     "scale": "1–5 rubric mean",
+     "description": "Suitability for Machine Learning (mSML) across O*NET detailed work activities.",
+     "occupations_soc_detailed": 788,
+     "occupations_isco_4digit": 423
+    },
+    {
+     "measure": "webb_ai",
+     "label": "Webb (2020) AI Patents",
+     "era": "pre_genai",
+     "category": "patent",
+     "scale": "0–100 percentile",
+     "description": "Overlap between AI patent verb-noun pairs and O*NET occupational task descriptions.",
+     "occupations_soc_detailed": 763,
+     "occupations_isco_4digit": 416
+    },
+    {
+     "measure": "webb_software",
+     "label": "Webb (2020) Software Patents",
+     "era": "pre_genai",
+     "category": "patent",
+     "scale": "0–100 percentile",
+     "description": "Overlap between software patent text and O*NET task descriptions.",
+     "occupations_soc_detailed": 763,
+     "occupations_isco_4digit": 416
+    },
+    {
+     "measure": "felten_aioe",
+     "label": "Felten et al. (2021) AIOE",
+     "era": "pre_genai",
+     "category": "ability",
+     "scale": "z-score",
+     "description": "AI Occupational Exposure linking 10 EFF AI applications to 52 O*NET human abilities.",
+     "occupations_soc_detailed": 800,
+     "occupations_isco_4digit": 423
+    },
+    {
+     "measure": "septiandri_aii",
+     "label": "Septiandri et al. (2023) AII",
+     "era": "pre_genai",
+     "category": "patent",
+     "scale": "continuous index",
+     "description": "AI Impact index matching 2015–2022 USPTO AI patents to O*NET occupational tasks.",
+     "occupations_soc_detailed": 759,
+     "occupations_isco_4digit": 419
+    },
+    {
+     "measure": "felten_llm",
+     "label": "Felten et al. (2023) Language Modeling AIOE",
+     "era": "post_genai",
+     "category": "ability",
+     "scale": "z-score",
+     "description": "Ability-based occupational exposure specifically to language modeling.",
+     "occupations_soc_detailed": 800,
+     "occupations_isco_4digit": 423
+    },
+    {
+     "measure": "felten_ig",
+     "label": "Felten et al. (2023) Image Generation AIOE",
+     "era": "post_genai",
+     "category": "ability",
+     "scale": "z-score",
+     "description": "Ability-based occupational exposure specifically to image generation.",
+     "occupations_soc_detailed": 800,
+     "occupations_isco_4digit": 423
+    },
+    {
+     "measure": "eloundou_human",
+     "label": "Eloundou et al. (2024) GPT Exposure (Human β)",
+     "era": "post_genai",
+     "category": "task_llm",
+     "scale": "0–1 task share",
+     "description": "Share of tasks exposed to LLMs & LLM-powered tools (E1 + 0.5·E2), human-annotated.",
+     "occupations_soc_detailed": 798,
+     "occupations_isco_4digit": 427
+    },
+    {
+     "measure": "eloundou_gpt4",
+     "label": "Eloundou et al. (2024) GPT Exposure (GPT-4 β)",
+     "era": "post_genai",
+     "category": "task_llm",
+     "scale": "0–1 task share",
+     "description": "Share of tasks exposed to LLMs & LLM-powered tools (E1 + 0.5·E2), GPT-4 annotated.",
+     "occupations_soc_detailed": 798,
+     "occupations_isco_4digit": 427
+    },
+    {
+     "measure": "gmyrek_ilo_2023",
+     "label": "Gmyrek et al. (2023, ILO) GenAI Exposure",
+     "era": "post_genai",
+     "category": "task_llm",
+     "scale": "0–1 task score",
+     "description": "Original 2023 ILO task-level generative AI exposure index built natively on ISCO-08.",
+     "occupations_soc_detailed": 840,
+     "occupations_isco_4digit": 427
+    },
+    {
+     "measure": "gmyrek_ilo",
+     "label": "Gmyrek et al. (2025, ILO) GenAI Exposure",
+     "era": "post_genai",
+     "category": "task_llm",
+     "scale": "0–1 task score",
+     "description": "Refined 2025 ILO task-level generative AI exposure index (gradients 1–4) built natively on ISCO-08.",
+     "occupations_soc_detailed": 840,
+     "occupations_isco_4digit": 427
+    },
+    {
+     "measure": "daioe_all",
+     "label": "DAIOE (2025) Cumulative AI Exposure",
+     "era": "post_genai",
+     "category": "benchmark",
+     "scale": "cumulative index",
+     "description": "Dynamic AI Occupational Exposure aggregating measured 2010–2025 AI benchmark gains.",
+     "occupations_soc_detailed": 799,
+     "occupations_isco_4digit": 422
+    },
+    {
+     "measure": "daioe_genai",
+     "label": "DAIOE (2025) Generative AI",
+     "era": "post_genai",
+     "category": "benchmark",
+     "scale": "cumulative index",
+     "description": "DAIOE generative-AI subdomain composite (2025 vintage).",
+     "occupations_soc_detailed": 799,
+     "occupations_isco_4digit": 422
+    },
+    {
+     "measure": "daioe_agentic",
+     "label": "DAIOE (2025) Agentic AI",
+     "era": "post_genai",
+     "category": "benchmark",
+     "scale": "cumulative index",
+     "description": "DAIOE agentic task-execution benchmark exposure (2025 vintage).",
+     "occupations_soc_detailed": 799,
+     "occupations_isco_4digit": 422
+    },
+    {
+     "measure": "teeselink_rl",
+     "label": "Tomei & Klein Teeselink (2026) RL Feasibility",
+     "era": "post_genai",
+     "category": "rl",
+     "scale": "0–100 index",
+     "description": "Task-level feasibility of reinforcement-learning environments (Gemini 3.8 Flash).",
+     "occupations_soc_detailed": 774,
+     "occupations_isco_4digit": 420
+    },
+    {
+     "measure": "anthropic_observed",
+     "label": "Anthropic (2026) Observed AI Exposure",
+     "era": "post_genai",
+     "category": "observed",
+     "scale": "0–1 share",
+     "description": "Hybrid observed exposure combining Eloundou theoretical capability with real Claude usage (excluded from theoretical composites).",
+     "occupations_soc_detailed": 756,
+     "occupations_isco_4digit": 418
+    },
+    {
+     "measure": "webb_robot",
+     "label": "Webb (2020) Robot Patents",
+     "era": "robotics",
+     "category": "robotics",
+     "scale": "0–100 percentile",
+     "description": "Overlap between industrial robot patent text and O*NET task descriptions.",
+     "occupations_soc_detailed": 763,
+     "occupations_isco_4digit": 416
+    },
+    {
+     "measure": "anthropic_robot",
+     "label": "Anthropic (2026) Robot Exposure",
+     "era": "robotics",
+     "category": "robotics",
+     "scale": "0–3 tier index",
+     "description": "Time-weighted physical task exposure to deployed & commercial robotics (E0–E3).",
+     "occupations_soc_detailed": 798,
+     "occupations_isco_4digit": 427
+    },
+    {
+     "measure": "composite_pre_genai",
+     "label": "Pre-GenAI composite",
+     "era": "pre_genai",
+     "category": "composite",
+     "scale": "0–100 mean percentile",
+     "description": "the page's composite of the indices from before generative AI: the mean of an occupation's percentile ranks on them (at least two)",
+     "occupations_soc_detailed": 800,
+     "occupations_isco_4digit": 423
+    },
+    {
+     "measure": "composite_post_genai",
+     "label": "Post-GenAI composite",
+     "era": "post_genai",
+     "category": "composite",
+     "scale": "0–100 mean percentile",
+     "description": "the page's composite of the indices of the generative-AI era, the observed-usage index left out: the mean of an occupation's percentile ranks on them (at least two)",
+     "occupations_soc_detailed": 846,
+     "occupations_isco_4digit": 433
+    },
+    {
+     "measure": "composite_all",
+     "label": "All-indices composite",
+     "era": "all",
+     "category": "composite",
+     "scale": "0–100 mean percentile",
+     "description": "the page's composite of all indices but the observed-usage one: the mean of an occupation's percentile ranks on them (at least two)",
+     "occupations_soc_detailed": 846,
+     "occupations_isco_4digit": 433
+    }
+   ]
+  }
+ }
 }
