@@ -54,7 +54,7 @@
     worker_adoption_or_usage: "Worker adoption / use",
     binary_shock_or_group: "Binary shock / group",
     firm_adoption_or_spend: "Firm adoption / spend",
-    custom_text_classification: "Custom text coding",
+    custom_text_classification: "Text-based AI measure",
     ai_skill_mentions: "AI skill mentions",
     experimental_assignment: "Experimental access",
     // Data sources
@@ -131,7 +131,22 @@
     "Singapore": "Asia-Pacific", "Philippines": "Asia-Pacific", "Hong Kong": "Asia-Pacific", "South Korea": "Asia-Pacific", "Vietnam": "Asia-Pacific",
     "Colombia": "Latin America", "Chile": "Latin America", "Venezuela": "Latin America", "Brazil": "Latin America",
     "Israel": "Middle East & Africa",
+    "Serbia": "Europe", "Cyprus": "Europe", "Luxembourg": "Europe", "Malta": "Europe", "Austria": "Europe", "Greece": "Europe",
+    "Pakistan": "Asia-Pacific", "America": "North America",
   };
 
-  window.LM_SHARED = { LABELS, CONTINENT_MAP };
+  // One region a study (4 Dec 2026): from every country it names (v3 countries_named) and, where it names none, its regions
+  // (EU-wide, "Asia"). A study of more than ten countries, or a global one, is "Global / many regions"; one spanning two or three
+  // regions is "Several regions".
+  const REGION_NAMED = { Europe: "Europe", "European Union": "Europe", "EU-27": "Europe", EU27: "Europe", "European Economic Area": "Europe",
+    Asia: "Asia-Pacific", "North America": "North America", Americas: "Americas", Africa: "Middle East & Africa", "Middle East and Africa": "Middle East & Africa" };
+  const regionOf = (p) => {
+    const named = p.countries_named || [], regs = p.regions_named || [];
+    if (named.length > 10 || regs.includes("global")) return "Global / many regions";
+    const set = new Set([...named.map((c) => CONTINENT_MAP[c] || "Other"), ...regs.map((r) => REGION_NAMED[r] || "Other")]);
+    if (set.has("Americas")) { set.delete("Americas"); set.add("North America"); set.add("Latin America"); }
+    return !set.size ? "Not stated" : set.size === 1 ? [...set][0] : "Several regions";
+  };
+
+  window.LM_SHARED = { LABELS, CONTINENT_MAP, regionOf };
 })();

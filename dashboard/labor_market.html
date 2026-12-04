@@ -80,6 +80,18 @@
   .lm-bar-seg.null { background: var(--null); }
   .lm-bar-seg.gain { background: var(--better); }
   .lm-bar-seg.other { background: var(--grey); }
+  /* "How the studies deal with confounders", compact (4 Dec 2026) */
+  .lm-chk-row { display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: center; margin: 0 0 10px; }
+  .lm-chk-q { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .lm-chk-bar { display: flex; height: 26px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); }
+  .lm-chk-seg { display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--ink); cursor: pointer; white-space: nowrap; overflow: hidden; border-right: 1px solid var(--paper); }
+  .lm-chk-seg:hover { filter: brightness(0.95); }
+  .lm-chk-seg.good { background: var(--better); } .lm-chk-seg.mid { background: var(--null); } .lm-chk-seg.bad { background: var(--worse); } .lm-chk-seg.na { background: var(--grey); }
+  .lm-chk-key { font-size: 12px; color: var(--muted); margin: -4px 0 12px 214px; }
+  .lm-chk-key .sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; border: 1px solid var(--line); vertical-align: -1px; margin: 0 3px 0 6px; }
+  .lm-checks-more { margin-top: 10px; }
+  .lm-checks-more > summary { cursor: pointer; font-size: 13px; color: var(--ink); margin-bottom: 10px; }
+  @media (max-width: 640px) { .lm-chk-row { grid-template-columns: 1fr; gap: 4px; } .lm-chk-key { margin-left: 0; } }
   /* "The same study, both channels" (4 Dec 2026) */
   .lm-pairs { width: 100%; border-collapse: collapse; font-size: 13px; }
   table.lm-pairs thead th { text-align: left; font-weight: 600; color: var(--ink); background: transparent; border-bottom: 1px solid var(--line); padding: 6px 8px; font-size: 12px; }
@@ -344,7 +356,7 @@
   <!-- SECTION 01: WHAT HAS BEEN STUDIED (FIRST!) -->
   <section id="landscape">
     <h2><span class="num">01</span>What has been studied?</h2>
-    <p class="lead">A 3×3 overview of the corpus — outcomes, shocks, treatment intensity, data sources, identification, scale, sectors, countries, and entry-level definitions. <strong>Hover over any row</strong> for definitions and detailed breakdowns; <strong>click</strong> to filter the study explorer below.</p>
+    <p class="lead">An overview of the corpus: the outcomes studied, where the data come from, the shock, the data, the method and the sector. <strong>Hover over any row</strong> for definitions and detailed breakdowns; <strong>click</strong> to list its studies below.</p>
 
     <div class="lm-grid3" id="lm-grid3"></div>
 
@@ -354,11 +366,6 @@
       <div class="tablewrap" id="lm-matrix-wrap"></div>
     </div>
 
-    <div class="card">
-      <h3>How the studies deal with confounders</h3>
-      <p class="caption">Read from each paper's full text (T3 record v3): what the preferred specification controls for, its fixed effects, whether remote work is accounted for, whether trends before the shock are tested, and which robustness checks are reported and whether the results hold. A study can name several controls or checks, so a panel's rows can add up to more than the number of studies. Extracted by a model and not yet checked by a person. Click a row to list its studies below.</p>
-      <div class="lm-grid3" id="lm-grid-checks"></div>
-    </div>
   </section>
 
   <!-- SECTION 02: HEADLINE FINDINGS -->
@@ -458,6 +465,17 @@
       <h3 id="lm-el-title" style="margin-top:22px">Entry-level / junior: studies by data type</h3>
       <p class="caption" id="lm-el-caption">Hover over any color segment to inspect the studies behind it.</p>
       <div id="lm-el-chart"></div>
+    </div>
+
+    <div class="card">
+      <h3>How the studies deal with confounders</h3>
+      <p class="caption">Read from each paper's full text (T3 record v3, not yet checked by a person): one bar per question, each study counted once. Click a part of a bar to list its studies below.</p>
+      <div id="lm-checks-summary"></div>
+      <details class="lm-checks-more">
+        <summary>Show the detail: which controls, fixed effects and checks</summary>
+        <p class="caption">A study can name several controls or checks, so a panel's rows can add up to more than the number of studies.</p>
+        <div class="lm-grid3" id="lm-grid-checks"></div>
+      </details>
     </div>
   </section>
 

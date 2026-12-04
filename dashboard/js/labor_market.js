@@ -1,5 +1,5 @@
 (() => {
-  const { LABELS, CONTINENT_MAP } = window.LM_SHARED;   // js/labor_shared.js
+  const { LABELS, CONTINENT_MAP, regionOf } = window.LM_SHARED;   // js/labor_shared.js
 
   const DEFS = {
     // Outcomes
@@ -23,7 +23,7 @@
     worker_adoption_or_usage: "Self-reported individual AI use (surveys) or observed interaction logs with GenAI tools.",
     binary_shock_or_group: "Discrete treated vs. control group comparison (e.g. exposed vs. unexposed categories, or Italy vs. EU) without a continuous exposure index.",
     firm_adoption_or_spend: "Firm-level GenAI deployment indicator, survey report, web-tech stack detection, or monthly AI vendor spend.",
-    custom_text_classification: "Authors classify tasks, skills, or job ads directly using LLMs or NLP text matching rather than an off-the-shelf index.",
+    custom_text_classification: "The authors measure AI exposure or use directly from text (job postings, CVs, filings) with language models or keyword rules, rather than taking an off-the-shelf index.",
     ai_skill_mentions: "Share or count of job postings or CVs explicitly mentioning AI or generative-AI skills.",
     experimental_assignment: "Researchers randomly assign or withhold access to a generative AI tool in a real market or workplace.",
     other: "Custom composite, news-based displacement index, or structural model proxy.",
@@ -289,6 +289,7 @@
     if (field === "finding_type") subPapers = papers.filter((p) => (FINDINGS_BY_PID.get(p.id) || []).some((f) => f.type === key));
     else if (field === "data_source") subPapers = papers.filter((p) => primarySource(p) === key);
     else if (field === "country") subPapers = papers.filter((p) => p.countries.includes(key));
+    else if (field === "region") subPapers = papers.filter((p) => regionOf(p) === key);
     else if (field === "seniority_def") subPapers = papers.filter((p) => (FINDINGS_BY_PID.get(p.id) || []).some((f) => f.career_stage !== "all_workers" && f.seniority_def === key));
     else subPapers = papers.filter((p) => (Array.isArray(p[field]) ? p[field].includes(key) : p[field] === key));
 
@@ -360,6 +361,11 @@
       body += `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Entry-level focus</div><span class="meta">${entryN} of ${subPapers.length} studies (${Math.round((100 * entryN) / Math.max(1, subPapers.length))}%) report junior/entry-level findings</span></div>`;
       body += `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Top outcomes</div>${pillsHtml(topOut, 4)}</div>`;
       body += `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Top data types</div>${pillsHtml(topData, 4)}</div>`;
+    } else if (field === "region") {
+      const ctry = countBy(subPapers, (p) => (p.countries_named.length ? p.countries_named : p.regions_named.map((r) => (r === "global" ? "Global" : r))));
+      const entryN = subPapers.filter((p) => ENTRY_PIDS.has(p.id)).length;
+      body += `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Countries and areas named</div>${pillsHtml(ctry, 10)}</div>`;
+      body += `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Entry-level / junior focus</div><span class="meta">${entryN} of ${subPapers.length} studies report junior/entry-level findings</span></div>`;
     } else if (field === "country") {
       const entryN = subPapers.filter((p) => ENTRY_PIDS.has(p.id)).length;
       const topInt = countBy(subPapers, (p) => p.treatment_intensity_type);
@@ -441,16 +447,16 @@
         })(),
       },
       {
+        title: "Region",
+        caption: "Where the data come from · hover for the countries",
+        field: "region",
+        entries: countBy(papers, (p) => regionOf(p)),
+      },
+      {
         title: "Shock / onset event",
         caption: "Temporal trigger (hover for examples)",
         field: "shock_event",
         entries: countBy(papers, (p) => p.shock_event).slice(0, 7),
-      },
-      {
-        title: "Treatment intensity",
-        caption: "Hover 'Exposure index' for index split",
-        field: "treatment_intensity_type",
-        entries: countBy(papers, (p) => p.treatment_intensity_type).slice(0, 7),
       },
       {
         title: "Data types",
@@ -466,28 +472,10 @@
         labelMap: { none: "Descriptive / none" },
       },
       {
-        title: "Study scale",
-        caption: "Market vs. firm vs. individual level",
-        field: "scale",
-        entries: countBy(papers, (p) => p.scale),
-      },
-      {
         title: "Sector & domain focus",
         caption: "Hover for entry-level & data breakdown",
         field: "sector_focus",
         entries: countBy(papers, (p) => p.sector_focus).slice(0, 7),
-      },
-      {
-        title: "Countries studied",
-        caption: "Hover for entry-level & region histogram",
-        field: "country",
-        entries: countBy(papers, (p) => p.countries.filter((c) => c !== "Not stated")).slice(0, 8),
-      },
-      {
-        title: "How entry-level is defined",
-        caption: "Hover for exact cutoffs printed in papers",
-        field: "seniority_def",
-        entries: countBy(papers, (p) => [...new Set((FINDINGS_BY_PID.get(p.id) || []).filter((f) => f.career_stage !== "all_workers").map((f) => f.seniority_def))]).slice(0, 7),
       },
     ];
 
@@ -511,6 +499,65 @@
         entries: countBy(papers, (p) => p.robustness_result), labelMap: NONE },
     ];
     drawDotGrid(document.getElementById("lm-grid-checks"), checks, 3);
+    renderChecksSummary(papers);
+  }
+
+  // the compact view of the same fields: one bar per question, each study once (4 Dec 2026)
+  function renderChecksSummary(papers) {
+    const host = document.getElementById("lm-checks-summary");
+    if (!host) return;
+    const has = (p, f, codes) => (p[f] || []).some((c) => codes.includes(c));
+    const NAMED = ["remote_work_wfh", "interest_rates_tech_cycle", "covid_rebound", "offshoring_trade", "pre_genai_automation_rbtc", "education_demographics", "firm_financials_size", "other"];
+    const Q = [
+      ["Controls for confounders", [
+        ["good", "Names controls", (p) => has(p, "controls_confounders", NAMED)],
+        ["bad", "None stated", (p) => has(p, "controls_confounders", ["none_stated"])],
+        ["na", "Not applicable", () => true]]],
+      ["Remote work", [
+        ["good", "Controlled or tested", (p) => ["yes_controlled", "yes_main_mechanism"].includes(p.controls_remote_work) || has(p, "controls_confounders", ["remote_work_wfh"]) || has(p, "robustness_checks", ["exclude_remote_capable"])],
+        ["bad", "Not controlled", (p) => p.controls_remote_work === "no"],
+        ["na", "Not applicable", () => true]]],
+      ["Fixed effects", [
+        ["good", "Uses fixed effects", (p) => (p.fixed_effects || []).some((c) => !["none", "not_applicable"].includes(c))],
+        ["bad", "None", (p) => has(p, "fixed_effects", ["none"])],
+        ["na", "Not applicable", () => true]]],
+      ["Pre-trends test", [
+        ["good", "Supported", (p) => p.pre_trends_tested === "yes_supported"],
+        ["mid", "Violated or mixed", (p) => p.pre_trends_tested === "yes_violated_or_mixed" || p.pre_trends_tested === "yes_result_unclear"],
+        ["bad", "No test", (p) => p.pre_trends_tested === "no"],
+        ["na", "Not applicable", () => true]]],
+      ["Robustness checks", [
+        ["good", "Reports checks", (p) => (p.robustness_checks || []).some((c) => !["none_reported", "not_applicable"].includes(c))],
+        ["bad", "None reported", (p) => has(p, "robustness_checks", ["none_reported"])],
+        ["na", "Not applicable", () => true]]],
+      ["Do the results hold?", [
+        ["good", "Hold", (p) => p.robustness_result === "holds"],
+        ["mid", "Mixed or weaken", (p) => ["mixed", "weakens"].includes(p.robustness_result)],
+        ["bad", "Fail or reverse", (p) => p.robustness_result === "fails_or_reverses"],
+        ["na", "Not applicable", () => true]]],
+    ];
+    const n = papers.length;
+    host.innerHTML = Q.map(([q, cats], qi) => {
+      const left = new Set(papers.map((p) => p.id)), groups = [];
+      cats.forEach(([cls, name, test]) => {      // the first category a study meets is its own
+        const ids = papers.filter((p) => left.has(p.id) && test(p)).map((p) => p.id);
+        ids.forEach((id) => left.delete(id));
+        groups.push({ cls, name, ids });
+      });
+      const segs = groups.filter((g) => g.ids.length).map((g, gi) => {
+        const pct = (100 * g.ids.length) / n;
+        return `<span class="lm-chk-seg ${g.cls}" data-q="${qi}" data-g="${gi}" style="width:${pct}%" title="${esc(q)}: ${esc(g.name)}, ${g.ids.length} of ${n} studies">${pct >= g.name.length * 1.1 + 4 ? `${esc(g.name)} ${g.ids.length}` : g.ids.length}</span>`;
+      }).join("");
+      host._groups = host._groups || [];
+      host._groups[qi] = groups.filter((g) => g.ids.length);
+      return `<div class="lm-chk-row"><div class="lm-chk-q">${esc(q)}</div><div class="lm-chk-bar">${segs}</div></div>`;
+    }).join("") + `<p class="lm-chk-key"><i class="sw" style="background:var(--better)"></i> done or supported · <i class="sw" style="background:var(--null)"></i> violated, mixed or weaker · <i class="sw" style="background:var(--worse)"></i> not done or fails · <i class="sw" style="background:var(--grey)"></i> not applicable (a descriptive study). Hover a part for its label.</p>`;
+    host.querySelectorAll(".lm-chk-seg").forEach((el) => el.addEventListener("click", () => {
+      const g = host._groups[+el.dataset.q][+el.dataset.g];
+      state.activeFilter = { field: "pid_set", value: new Set(g.ids), label: `${Q[+el.dataset.q][0]}: ${g.name}` };
+      renderGrid3(); renderExplorer();
+      document.getElementById("explorer").scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
   }
 
   function drawDotGrid(grid, panels, colOffset) {
@@ -575,8 +622,10 @@
   }
 
   function renderMatrix() {
-    const shocks = ["chatgpt_nov2022", "none", "multiple_or_continuous", "firm_ai_adoption_event", "platform_tool_rollout", "italy_chatgpt_ban", "github_copilot"];
-    const ints = ["occ_index_literature", "worker_adoption_or_usage", "binary_shock_or_group", "firm_adoption_or_spend", "custom_text_classification", "ai_skill_mentions", "other"];
+    // rows and columns by size, largest first; the "other" column goes last (4 Dec 2026)
+    const bySize = (field, last) => countBy(DATA.papers, (p) => p[field]).map(([k]) => k).sort((a, b) => (a === last) - (b === last));
+    const shocks = bySize("shock_event", null);
+    const ints = bySize("treatment_intensity_type", "other");
     const counts = new Map();
     let maxC = 1;
     DATA.papers.forEach((p) => {
@@ -957,6 +1006,7 @@
       else if (af.field === "seniority_def" && !pFindings.some((f) => f.career_stage !== "all_workers" && f.seniority_def === af.value)) return false;
       else if (af.field === "data_source" && primarySource(p) !== af.value) return false;
       else if (af.field === "country" && !p.countries.includes(af.value)) return false;
+      else if (af.field === "region" && regionOf(p) !== af.value) return false;
       else if (af.field === "shock_int") {
         const [s, i] = af.value.split("|");
         if (p.shock_event !== s || p.treatment_intensity_type !== i) return false;
