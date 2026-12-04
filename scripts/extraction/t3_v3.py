@@ -441,7 +441,7 @@ def submit(name, ps, runs, a):
     if man["prompts"] != {p: phash(p) for p in PASSES}:
         raise SystemExit(f"{name} was submitted under other prompts ({man['prompts']}); pick a new name")
     out = {(q["pass"], q["rid"], q["run"]) for j in man["jobs"] if j.get("state", "").split(".")[-1] not in ("JOB_STATE_FAILED", "JOB_STATE_CANCELLED", "JOB_STATE_EXPIRED")
-           for q in j["requests"]}
+           for q in j["requests"]} - {tuple(e[:3]) for j in man["jobs"] for e in j.get("errors", [])}      # a call whose answer was unusable is asked again
     reqs = [r for r in plan(ps, runs) if (r["pass"], r["rid"], r["run"]) not in out]
     if not reqs:
         print("nothing to submit: every call is answered or in a job"); return 0
@@ -519,14 +519,18 @@ def collect(name):
                 errors.append((j["display_name"], f"{len(responses)} responses for {len(j['requests'])} requests")); continue
             for q, resp in zip(j["requests"], responses):
                 tag = f"{q['rid']} {q['pass']} {q['run']}"
+                bad = None
                 if resp.error or resp.response is None:
-                    errors.append((tag, str(resp.error)[:160])); continue
-                try:
-                    ans = json.loads(resp.response.text or "")
-                except json.JSONDecodeError as e:
-                    errors.append((tag, f"not JSON: {e}")); continue
-                if not B.conforms(ans, schemas[q["pass"]]):
-                    errors.append((tag, "not the schema's shape")); continue
+                    bad = str(resp.error)[:160]
+                else:
+                    try:
+                        ans = json.loads(resp.response.text or "")
+                        if not B.conforms(ans, schemas[q["pass"]]):
+                            bad = "not the schema's shape"
+                    except json.JSONDecodeError as e:
+                        bad = f"not JSON: {e}"
+                if bad:
+                    errors.append((tag, bad)); j.setdefault("errors", []).append([q["pass"], q["rid"], q["run"], bad]); continue
                 u = B.usage_of(resp.response)
                 for k in usage:
                     usage[k] += u[k]
