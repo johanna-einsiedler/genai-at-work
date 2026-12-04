@@ -14,18 +14,19 @@ this note gave other counts.
   and a link.
 - **Scope**, in this order: generative-AI papers (`ai_scope`), primary empirical, the hand review (`genai_review.csv`), the
   record's own fit (`fits == yes`), `ai_role == production_technology`, no thesis, at least one result, and the sample-size
-  rule (200 individuals or fewer). 207 GenAI records → 22 not primary empirical, 61 left out → **124 studies** (112
-  before). Of the 61: 24 by the hand review, 31 by the model's fit label (29 `no`, 2 `partly`), 2 by the model's `ai_role`
+  rule (200 individuals or fewer). 207 GenAI records → 22 not primary empirical, 63 left out → **122 studies** (112
+  before). Of the 63: 26 by the hand review (2 of them earlier versions of a study on the page: the published
+  peer-reviewed version is kept, else the newest; the user, 4 Dec 2026), 31 by the model's fit label (29 `no`, 2 `partly`), 2 by the model's `ai_role`
   label, 4 by a rule (2 without a result, 1 thesis, 1 small sample). The data file says who left each study out
   (`meta.excluded_by_source`), and the page's scope note says that the 33 left out by the model's labels have not been
   reviewed by a person.
-- **Findings** are the results v3 marks as main (`is_main`): 514 in the 124 studies, of which 493 are on the page, each
+- **Findings** are the results v3 marks as main (`is_main`): 496 in the 122 studies, of which 475 are on the page, each
   with its estimand's polarity, job scope, effect scope and channel. Seven studies have no main finding on the page (six
   have no main result in v3, one lost its only one to the evidence rule); the page and the Database list say so.
 - **Evidence rule** (Johanna's of 3 Dec, kept as it is for v3 by her decision of 4 Dec): a finding is left out when its
-  quote is not found in the paper's text (13); a number is held back when the quote does not contain it (219), or when its
-  printed sign differs from the text (5). 247 findings show a number, 224 have it held, 22 have none. That the number
-  stands on the cited page does not release it; the review list says so per row (`number_on_cited_page`: 165 of the 219).
+  quote is not found in the paper's text (13); a number is held back when the quote does not contain it (202), or when its
+  printed sign differs from the text (5). 246 findings show a number, 207 have it held, 22 have none. That the number
+  stands on the cited page does not release it; the review list says so per row (`number_on_cited_page`: 169 of the 207).
   No table location is shown as a quotation. Both lists are in `labeling/t3/genai_evidence_review.csv`, which the build
   rewrites (the v2 list had no decisions filled in).
 - **Not an effect of AI:** 8 main results in 3 papers are the coefficient of another variable (remote work, routine tasks)
@@ -47,7 +48,7 @@ this note gave other counts.
   augmentation, wages by channel, career stage, scale or data type); 03 reorganisation of work; 04 entry-level against
   senior work (the bars, the slice with **"Only studies that…"** checks, the timeline, the confounders); 05 the study list.
   Section 02 leaves out the 23 cross-sectional studies by default ("Design"); the home page's chart counts all designs.
-- **Reorganisation of work (Section 03):** 18 studies as dots in five groups (new tasks 0, rebalancing 6, exposed tasks
+- **Reorganisation of work (Section 03):** 17 studies as dots in five groups (new tasks 0, rebalancing 5, exposed tasks
   shrinking 4, shift toward AI or higher-value work 3, other 5). The 17 studies v3 tags as task shift have a kind and a
   one-line summary written from the v3 findings by a model (`labeling/t3/v3_task_shift_kinds.csv`); the group of the chart
   (`group` in the same file) was assigned by hand, and one study coded under labor demand (*Winners and losers*) was added
@@ -79,9 +80,9 @@ this note gave other counts.
 4. **"Reallocation or descriptive" is frequent** among core findings (76 of 342), and 5 findings have no direction for
    workers (4 with an unknown polarity, 1 not determined). Check a sample: some may be levels or shares that v3 reads as
    descriptive where v2 gave a direction.
-5. **Quotes on the cited page: 82.2%** (405 of 493; 90.5% under v2).
-6. **Held numbers.** 224 of the 471 findings with a number are shown without it, most of them table results whose quote is
-   a sentence that does not repeat the cell. 165 of those numbers are found on the cited page. A rule for table results
+5. **Quotes on the cited page: 84.2%** (400 of 475; 90.5% under v2).
+6. **Held numbers.** 207 of the 453 findings with a number are shown without it, most of them table results whose quote is
+   a sentence that does not repeat the cell. 169 of those numbers are found on the cited page. A rule for table results
    (for instance: the number stands in the printed cell and on the cited page) would release them; that is a decision for
    a person, and the list is `labeling/t3/genai_evidence_review.csv`.
 7. **Entry-level section.** 34 studies now have a core entry-level finding (18 before); check that the gain is v3 reading

@@ -119,9 +119,9 @@ the same two rules; the counts are those of that build:
 | `not_an_ai_effect`: the result is the coefficient of another variable (remote work, routine tasks) beside the AI one | the result is left out | 8 |
 
 That a number stands on the page the record cites does not release it: v3 reads most numbers from tables, where the quote
-is a sentence of the text and seldom repeats the cell. The column `number_on_cited_page` says so for the reviewer (165 of
-the 219 held numbers are found on the cited page). Of the 493 findings shown, 247 show a number, 224 have it held and 22
-have none; 405 have their quote on the page the record cites (the tile on the page), the other 88 have it elsewhere in the
+is a sentence of the text and seldom repeats the cell. The column `number_on_cited_page` says so for the reviewer (169 of
+the 207 held numbers are found on the cited page). Of the 475 findings shown, 246 show a number, 207 have it held and 22
+have none; 400 have their quote on the page the record cites (the tile on the page), the other 75 have it elsewhere in the
 paper. The page counts studies everywhere: within a row of a direction chart a study is counted once, by
 the direction of its main findings there, and as mixed when they point different ways. The ranges of printed estimates in
 the hover texts are gone for now: they read "36-67" as 36 and set numbers of different sign conventions and kinds side by

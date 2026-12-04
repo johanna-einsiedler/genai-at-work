@@ -189,6 +189,7 @@
       employer_hiring_tool: "on an employer's hiring tool",
       not_ai_in_work: "not about AI in work",
       small_descriptive_sample: "with a small descriptive sample",
+      other_version_of_study: ["an earlier version of a study shown here", "earlier versions of studies shown here"],   // one study, several versions: the published one is kept, else the newest (the user, 4 Dec 2026)
       small_sample: "with 200 or fewer individuals",
       thesis: ["thesis", "theses"],
       no_results: "with no result in the record",
