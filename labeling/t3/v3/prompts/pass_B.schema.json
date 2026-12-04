@@ -1,0 +1,354 @@
+{
+ "type": "object",
+ "properties": {
+  "specifications": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "spec_id": {
+      "type": "string"
+     },
+     "where": {
+      "type": "string"
+     },
+     "is_preferred": {
+      "type": "boolean"
+     },
+     "controls_confounders": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "remote_work_wfh",
+        "interest_rates_tech_cycle",
+        "covid_rebound",
+        "offshoring_trade",
+        "pre_genai_automation_rbtc",
+        "education_demographics",
+        "firm_financials_size",
+        "other"
+       ]
+      }
+     },
+     "controls_other": {
+      "type": "string"
+     },
+     "fixed_effects": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "occupation_fe",
+        "firm_fe",
+        "worker_fe",
+        "industry_time_fe",
+        "region_time_fe",
+        "occupation_time_fe",
+        "time_fe",
+        "other"
+       ]
+      }
+     },
+     "fixed_effects_other": {
+      "type": "string"
+     },
+     "clustered_at": {
+      "type": "string"
+     },
+     "n_obs": {
+      "type": "integer"
+     },
+     "quote": {
+      "type": "object",
+      "properties": {
+       "quote": {
+        "type": "string"
+       },
+       "page": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "quote",
+       "page"
+      ]
+     }
+    },
+    "required": [
+     "spec_id",
+     "where",
+     "is_preferred",
+     "controls_confounders",
+     "controls_other",
+     "fixed_effects",
+     "fixed_effects_other",
+     "clustered_at",
+     "n_obs",
+     "quote"
+    ]
+   }
+  },
+  "results": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "outcome_concept": {
+      "type": "string",
+      "enum": [
+       "productivity_time",
+       "productivity_quality",
+       "employment_hiring",
+       "wages_earnings",
+       "labor_demand",
+       "skill_split",
+       "task_shift",
+       "output_diversity",
+       "performance_dispersion",
+       "adoption_usage",
+       "secondary_outcome",
+       "other"
+      ]
+     },
+     "outcome_variable": {
+      "type": "string"
+     },
+     "group": {
+      "type": "string"
+     },
+     "career_stage": {
+      "type": "string",
+      "enum": [
+       "all_workers",
+       "entry_level_junior",
+       "mid_career",
+       "senior_experienced",
+       "junior_vs_senior_gap",
+       "other"
+      ]
+     },
+     "exposure": {
+      "type": "string"
+     },
+     "spec_id": {
+      "type": "string"
+     },
+     "source_kind": {
+      "type": "string",
+      "enum": [
+       "table",
+       "figure",
+       "text"
+      ]
+     },
+     "source_label": {
+      "type": "string"
+     },
+     "source_row": {
+      "type": "string"
+     },
+     "source_column": {
+      "type": "string"
+     },
+     "page": {
+      "type": "integer"
+     },
+     "cell_as_printed": {
+      "type": "string"
+     },
+     "value": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "coefficient",
+       "percent_change",
+       "percentage_point_change",
+       "level",
+       "share",
+       "elasticity",
+       "ratio",
+       "other"
+      ]
+     },
+     "unit": {
+      "type": "string",
+      "enum": [
+       "percent",
+       "percentage_points",
+       "log_points",
+       "standard_deviations",
+       "level",
+       "share",
+       "other",
+       "none"
+      ]
+     },
+     "se": {
+      "type": "string"
+     },
+     "ci_low": {
+      "type": "string"
+     },
+     "ci_high": {
+      "type": "string"
+     },
+     "ci_level": {
+      "type": "string"
+     },
+     "p_value": {
+      "type": "string"
+     },
+     "t_or_z": {
+      "type": "string"
+     },
+     "stars": {
+      "type": "string"
+     },
+     "horizon": {
+      "type": "string"
+     },
+     "direction_as_stated": {
+      "type": "string",
+      "enum": [
+       "increase",
+       "decrease",
+       "no_clear_change",
+       "mixed",
+       "not_stated"
+      ]
+     },
+     "text_quote": {
+      "type": "string"
+     },
+     "text_page": {
+      "type": "integer"
+     },
+     "is_main": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "outcome_concept",
+     "outcome_variable",
+     "group",
+     "career_stage",
+     "exposure",
+     "spec_id",
+     "source_kind",
+     "source_label",
+     "source_row",
+     "source_column",
+     "page",
+     "cell_as_printed",
+     "value",
+     "kind",
+     "unit",
+     "se",
+     "ci_low",
+     "ci_high",
+     "ci_level",
+     "p_value",
+     "t_or_z",
+     "stars",
+     "horizon",
+     "direction_as_stated",
+     "text_quote",
+     "text_page",
+     "is_main"
+    ]
+   }
+  },
+  "star_legend": {
+   "type": "string"
+  },
+  "pre_trends_tested": {
+   "type": "string",
+   "enum": [
+    "yes_supported",
+    "yes_violated_or_mixed",
+    "yes_result_unclear",
+    "no",
+    "not_applicable"
+   ]
+  },
+  "pre_trends_quote": {
+   "type": "object",
+   "properties": {
+    "quote": {
+     "type": "string"
+    },
+    "page": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "quote",
+    "page"
+   ]
+  },
+  "robustness_checks": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "enum": [
+     "exclude_covid_period",
+     "exclude_tech_or_it",
+     "exclude_remote_capable",
+     "placebo_shock_date",
+     "placebo_unexposed_group",
+     "alt_exposure_measure",
+     "alt_controls_or_fe",
+     "alt_estimator",
+     "alt_sample_or_data",
+     "other"
+    ]
+   }
+  },
+  "robustness_other": {
+   "type": "string"
+  },
+  "robustness_result": {
+   "type": "string",
+   "enum": [
+    "holds",
+    "weakens",
+    "fails_or_reverses",
+    "mixed",
+    "not_applicable"
+   ]
+  },
+  "robustness_quote": {
+   "type": "object",
+   "properties": {
+    "quote": {
+     "type": "string"
+    },
+    "page": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "quote",
+    "page"
+   ]
+  },
+  "remote_work_is_tested_mechanism": {
+   "type": "boolean"
+  }
+ },
+ "required": [
+  "specifications",
+  "results",
+  "star_legend",
+  "pre_trends_tested",
+  "pre_trends_quote",
+  "robustness_checks",
+  "robustness_other",
+  "robustness_result",
+  "robustness_quote",
+  "remote_work_is_tested_mechanism"
+ ]
+}

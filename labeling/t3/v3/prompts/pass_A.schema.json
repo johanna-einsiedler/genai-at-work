@@ -1,0 +1,287 @@
+{
+ "type": "object",
+ "properties": {
+  "scale": {
+   "type": "string",
+   "enum": [
+    "micro",
+    "meso",
+    "macro"
+   ]
+  },
+  "research_design": {
+   "type": "string",
+   "enum": [
+    "lab_rct",
+    "online_rct",
+    "field_rct",
+    "natural_experiment",
+    "observational",
+    "descriptive",
+    "quasi_experiment",
+    "other"
+   ]
+  },
+  "identification_strategy": {
+   "type": "string",
+   "enum": [
+    "random_assignment",
+    "difference_in_differences",
+    "regression_discontinuity",
+    "instrumental_variable",
+    "interrupted_time_series",
+    "matching",
+    "regression_adjustment",
+    "pre_post",
+    "none",
+    "other"
+   ]
+  },
+  "unit_of_analysis": {
+   "type": "string",
+   "enum": [
+    "individual",
+    "team",
+    "firm",
+    "occupation",
+    "region_or_country",
+    "other"
+   ]
+  },
+  "data_source": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "enum": [
+     "experimental_data",
+     "job_postings",
+     "worker_household_survey",
+     "firm_survey",
+     "public_admin_data",
+     "private_admin_data",
+     "ai_usage_data",
+     "online_cvs",
+     "online_platform_data",
+     "online_freelancing_data",
+     "other"
+    ]
+   }
+  },
+  "sample_representativeness": {
+   "type": "string",
+   "enum": [
+    "population_wide",
+    "representative_sample",
+    "non_representative_sample"
+   ]
+  },
+  "ai_measure": {
+   "type": "string",
+   "enum": [
+    "exposure",
+    "adoption",
+    "observed_usage",
+    "experimental_access",
+    "ai_skill_demand"
+   ]
+  },
+  "focus_topic": {
+   "type": "string",
+   "enum": [
+    "inequality",
+    "productivity",
+    "substitute_complement",
+    "entry_level",
+    "other"
+   ]
+  },
+  "focus_dimension": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "enum": [
+     "demand",
+     "supply"
+    ]
+   }
+  },
+  "primary_data_source": {
+   "type": "string",
+   "enum": [
+    "experimental_data",
+    "job_postings",
+    "worker_household_survey",
+    "firm_survey",
+    "public_admin_data",
+    "private_admin_data",
+    "ai_usage_data",
+    "online_cvs",
+    "online_platform_data",
+    "online_freelancing_data",
+    "other",
+    "official_survey_or_census"
+   ]
+  },
+  "data_names": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "countries": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "period_start": {
+   "type": "string"
+  },
+  "period_end": {
+   "type": "string"
+  },
+  "sample_size": {
+   "type": "integer"
+  },
+  "n_observations": {
+   "type": "integer"
+  },
+  "document_type": {
+   "type": "string",
+   "enum": [
+    "journal_article",
+    "working_paper_or_preprint",
+    "conference_paper",
+    "thesis",
+    "report",
+    "book_or_chapter",
+    "abstract_or_poster",
+    "other"
+   ]
+  },
+  "is_primary_empirical": {
+   "type": "boolean"
+  },
+  "ai_scope": {
+   "type": "string",
+   "enum": [
+    "generative_ai",
+    "ai_and_machine_learning",
+    "automation_or_robots_with_an_ai_measure",
+    "other"
+   ]
+  },
+  "ai_role": {
+   "type": "string",
+   "enum": [
+    "not_ai_in_work",
+    "employer_hiring_tool",
+    "applicant_side_ai",
+    "production_technology",
+    "adoption_or_use_only",
+    "no_labour_market_outcome"
+   ]
+  },
+  "sector_focus": {
+   "type": "string",
+   "enum": [
+    "economy_wide",
+    "white_collar_broad",
+    "software_dev_it",
+    "creative_writing_design",
+    "accounting_finance_legal",
+    "customer_support_bpo",
+    "freelance_online_markets",
+    "other_specific"
+   ]
+  },
+  "sector_term": {
+   "type": "string"
+  },
+  "fits": {
+   "type": "string",
+   "enum": [
+    "yes",
+    "partly",
+    "no"
+   ]
+  },
+  "fit_note": {
+   "type": "string"
+  },
+  "quote_ai_role": {
+   "type": "object",
+   "properties": {
+    "quote": {
+     "type": "string"
+    },
+    "page": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "quote",
+    "page"
+   ]
+  },
+  "quote_data": {
+   "type": "object",
+   "properties": {
+    "quote": {
+     "type": "string"
+    },
+    "page": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "quote",
+    "page"
+   ]
+  },
+  "quote_design": {
+   "type": "object",
+   "properties": {
+    "quote": {
+     "type": "string"
+    },
+    "page": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "quote",
+    "page"
+   ]
+  }
+ },
+ "required": [
+  "scale",
+  "research_design",
+  "identification_strategy",
+  "unit_of_analysis",
+  "data_source",
+  "sample_representativeness",
+  "ai_measure",
+  "focus_topic",
+  "focus_dimension",
+  "primary_data_source",
+  "data_names",
+  "countries",
+  "period_start",
+  "period_end",
+  "sample_size",
+  "n_observations",
+  "document_type",
+  "is_primary_empirical",
+  "ai_scope",
+  "ai_role",
+  "sector_focus",
+  "sector_term",
+  "fits",
+  "fit_note",
+  "quote_ai_role",
+  "quote_data",
+  "quote_design"
+ ]
+}

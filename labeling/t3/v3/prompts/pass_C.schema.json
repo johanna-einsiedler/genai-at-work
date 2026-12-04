@@ -1,0 +1,229 @@
+{
+ "type": "object",
+ "properties": {
+  "estimands": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "outcome_concept": {
+      "type": "string",
+      "enum": [
+       "productivity_time",
+       "productivity_quality",
+       "employment_hiring",
+       "wages_earnings",
+       "labor_demand",
+       "skill_split",
+       "task_shift",
+       "output_diversity",
+       "performance_dispersion",
+       "adoption_usage",
+       "secondary_outcome",
+       "other"
+      ]
+     },
+     "outcome_other": {
+      "type": "string"
+     },
+     "outcome_variable": {
+      "type": "string"
+     },
+     "outcome_transform": {
+      "type": "string",
+      "enum": [
+       "level",
+       "log",
+       "share",
+       "rate",
+       "count",
+       "index",
+       "other"
+      ]
+     },
+     "outcome_polarity": {
+      "type": "string",
+      "enum": [
+       "higher_is_more_work_or_pay",
+       "higher_is_slack_or_loss",
+       "reallocation_or_neutral"
+      ]
+     },
+     "job_scope": {
+      "type": "string",
+      "enum": [
+       "overall_market",
+       "ai_specific_jobs_or_skills",
+       "exposed_or_specific_roles",
+       "complementary_or_augmented_roles"
+      ]
+     },
+     "shock_event": {
+      "type": "string",
+      "enum": [
+       "chatgpt_nov2022",
+       "gpt4_mar2023",
+       "github_copilot",
+       "image_gen_2022",
+       "italy_chatgpt_ban",
+       "platform_tool_rollout",
+       "firm_ai_adoption_event",
+       "multiple_or_continuous",
+       "other",
+       "none"
+      ]
+     },
+     "shock_other": {
+      "type": "string"
+     },
+     "shock_date": {
+      "type": "string"
+     },
+     "treatment_timing": {
+      "type": "string",
+      "enum": [
+       "single_event",
+       "staggered",
+       "continuous_panel",
+       "cross_sectional"
+      ]
+     },
+     "treatment_intensity_type": {
+      "type": "string",
+      "enum": [
+       "occ_index_literature",
+       "custom_text_classification",
+       "firm_adoption_or_spend",
+       "worker_adoption_or_usage",
+       "ai_skill_mentions",
+       "binary_shock_or_group",
+       "experimental_assignment",
+       "other"
+      ]
+     },
+     "intensity_other": {
+      "type": "string"
+     },
+     "treatment_intensity_detail": {
+      "type": "string"
+     },
+     "contrast": {
+      "type": "string"
+     },
+     "instrument": {
+      "type": "string"
+     },
+     "channel": {
+      "type": "string",
+      "enum": [
+       "automation_substitution",
+       "augmentation_complementarity",
+       "general_undifferentiated"
+      ]
+     },
+     "group_kind": {
+      "type": "string",
+      "enum": [
+       "all",
+       "career_stage",
+       "occupation",
+       "sector",
+       "firm_size",
+       "gender",
+       "education",
+       "region",
+       "other"
+      ]
+     },
+     "group": {
+      "type": "string"
+     },
+     "career_stage": {
+      "type": "string",
+      "enum": [
+       "all_workers",
+       "entry_level_junior",
+       "mid_career",
+       "senior_experienced",
+       "junior_vs_senior_gap",
+       "other"
+      ]
+     },
+     "seniority_definition_type": {
+      "type": "string",
+      "enum": [
+       "age_band",
+       "years_experience_posting",
+       "years_experience_cv_or_admin",
+       "job_title_or_seniority_tier",
+       "recent_graduates",
+       "firm_tenure",
+       "platform_experience_tier",
+       "platform_tenure_or_history",
+       "not_reported",
+       "not_applicable"
+      ]
+     },
+     "seniority_cutoff": {
+      "type": "string"
+     },
+     "effect_scope": {
+      "type": "string",
+      "enum": [
+       "relative_comparison",
+       "aggregate_level",
+       "descriptive_share_or_level"
+      ]
+     },
+     "is_main": {
+      "type": "boolean"
+     },
+     "quote": {
+      "type": "object",
+      "properties": {
+       "quote": {
+        "type": "string"
+       },
+       "page": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "quote",
+       "page"
+      ]
+     }
+    },
+    "required": [
+     "outcome_concept",
+     "outcome_other",
+     "outcome_variable",
+     "outcome_transform",
+     "outcome_polarity",
+     "job_scope",
+     "shock_event",
+     "shock_other",
+     "shock_date",
+     "treatment_timing",
+     "treatment_intensity_type",
+     "intensity_other",
+     "treatment_intensity_detail",
+     "contrast",
+     "instrument",
+     "channel",
+     "group_kind",
+     "group",
+     "career_stage",
+     "seniority_definition_type",
+     "seniority_cutoff",
+     "effect_scope",
+     "is_main",
+     "quote"
+    ]
+   }
+  }
+ },
+ "required": [
+  "estimands"
+ ]
+}
