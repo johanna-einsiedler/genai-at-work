@@ -92,6 +92,9 @@ def release_note(c):
     moved = len((c["included_ids"] & set(WRONG_FILE)) - first)       # the file under the record is another paper's; that paper is in under the widened search's record
     parts = (([f"{new} included since are not extracted yet"] if new else []) + ([f"{gone} still shown have since left the screening"] if gone else [])
              + ([f"{moved} included record{' was' if moved == 1 else 's were'} read from another paper's file, and that paper is shown under the widened search's record"] if moved else []))
+    from ..extraction.same_study import EXCLUDED_AFTER_EXTRACTION
+    after = len((c["included_ids"] & set(EXCLUDED_AFTER_EXTRACTION)) - first)     # flagged on a criterion by the record and excluded: read by a person, or by the rule that reading settled
+    parts += [f"{after} included record{' was' if after == 1 else 's were'} excluded after extraction, on a criterion their record flags"] if after else []
     note = ""
     if wide:
         nd = ROOT / "screening" / "scopes" / "no_design"
@@ -113,8 +116,8 @@ def release_note(c):
 def _duplicates():
     """Included records the release does not hold by design: other reports of a study, and a record whose file is another
     paper's (that paper is in under the widened search's record)."""
-    from ..extraction.same_study import DUPLICATES, WRONG_FILE
-    return set(DUPLICATES) | set(WRONG_FILE)
+    from ..extraction.same_study import DUPLICATES, EXCLUDED_AFTER_EXTRACTION, WRONG_FILE
+    return set(DUPLICATES) | set(WRONG_FILE) | set(EXCLUDED_AFTER_EXTRACTION)
 
 
 def reasons(counter):

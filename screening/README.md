@@ -328,3 +328,17 @@ check, the text reading, the engine imports, the PDF links of the review pages. 
 nowhere and the files look missing. `data/pdfs/moved_to_drive_20261204.csv` lists what was moved (path, bytes, SHA-1);
 copying a file back over its link undoes the move for that file. PDFs fetched from now on land on the internal disk as
 before.
+
+## Excluded after extraction: the review of the flagged papers (4 December 2026)
+
+The user read 23 of the 59 flagged papers on the review page (`labeling/review_flagged/decisions_20261204.json`, the
+page's export) and excluded 21. The other two were marked include with a question each and are excluded by the written
+rules: one experiment has exactly 200 people (the rule is more than 200), one counts 358 students where the people
+doing the work are 10 authors. On that result the user decided the rule: a paper whose record flags a criterion (no arm
+without AI, no performance outcome, a design that is not identified, a sample size not settled or not over 200) is
+excluded without a reader; 8 flagged papers not yet read fall under it. Papers flagged for other reasons (the full-text
+judge asked for a reader, a headline estimate may be mis-extracted, the text is unreadable) are not covered: 28 remain
+on the review page. `labeling/review_flagged/excluded_after_extraction.csv` lists the 31 papers with the basis (reader,
+or rule), the criterion and the note; 6 are of the first pool. Not done: these exclusions are not yet a stage of the
+first pool's funnel (Figure 1 and the Methods page still end at 112 studies, with a closing note), and the manuscript's
+tables are not regenerated.

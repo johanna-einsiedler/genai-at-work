@@ -84,6 +84,14 @@ time" shows all papers per publication year, then one small panel per category w
    document per PDF in a dataset: a second import of the same file reports "imported" and stays outside the dataset, so
    count the documents after an import. The funnel on the Methods page still ends at the first pool's 112 studies and
    says in its closing note that one record was read from another paper's file.
+   **Release `dashboard-pilot-fac17111-v8` (4 Dec 2026, the user's review of the flagged papers):** 168 papers, 105 of
+   the first pool and 63 of the widened search. 23 papers of v7 left: the user read 23 of the 59 flagged papers and
+   excluded every one (two after checking the written rule: a study with exactly 200 people, and one whose workers are
+   10 authors), and decided that a paper its record flags on a criterion is excluded without a reader (8 more). The
+   list is `labeling/review_flagged/excluded_after_extraction.csv` (31 papers, 23 of them in v7), read by
+   `same_study.EXCLUDED_AFTER_EXTRACTION`. Papers flagged only by the judge or for a possibly mis-extracted headline
+   number stay in (28, still on the review page). To take papers out of a release: delete their documents in the
+   engine's dataset, move their import files out of `labeling/metalens/import_pilot/`, then cut and rebuild as above.
 4. Methods and status, the citation from `release.json`.
 
 `papers.html` (the Database tab, "Database of studies"): first the experimental studies (`js/papers-page.js`): a search,

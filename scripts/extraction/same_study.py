@@ -70,4 +70,25 @@ EXCLUDED_ON_REVIEW = {
     "46a4c264592c": "criterion 1: an agreeing against a disagreeing LLM; no arm without AI (Efendić & Van de Calseyde 2026)",
 }
 
-OUT_OF_ANALYSIS = DUPLICATES | frozenset(EXCLUDED_ON_REVIEW) | frozenset(WRONG_FILE)
+
+
+def _after_extraction():
+    """{record id: why} from labeling/review_flagged/excluded_after_extraction.csv."""
+    import csv
+    from pathlib import Path
+    f = Path(__file__).resolve().parents[2] / "labeling" / "review_flagged" / "excluded_after_extraction.csv"
+    if not f.exists():
+        return {}
+    with f.open(encoding="utf-8") as fh:
+        return {r["record_id"]: f"{r['criterion']} ({r['basis']}): {r['note']}" for r in csv.DictReader(fh)}
+
+
+# Excluded after the extraction, on the record's own flags (the user, 4 Dec 2026). The extraction flags a paper whose record
+# fails a criterion: no arm without AI, no performance outcome, a design that is not identified, a sample size that is not
+# settled or not over 200. The user read 23 of the flagged papers (labeling/review_flagged/decisions_20261204.json) and
+# excluded every one, two of them after checking the written rule, and decided that the papers flagged on a criterion and
+# not read (8) are excluded by that rule. Papers flagged for other reasons (the judge asked for a reader, a headline
+# estimate may be mis-extracted) stay in. The list is the CSV; `basis` says reader or rule.
+EXCLUDED_AFTER_EXTRACTION = _after_extraction()
+
+OUT_OF_ANALYSIS = DUPLICATES | frozenset(EXCLUDED_ON_REVIEW) | frozenset(WRONG_FILE) | frozenset(EXCLUDED_AFTER_EXTRACTION)
