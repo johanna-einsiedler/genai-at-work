@@ -190,6 +190,17 @@ study's estimates counted once, the median. `js/charts/shared.js` holds what the
 findings paragraph). Parked figures, not on the page but kept running: `js/charts/other-comparisons.js` (comparisons that
 are not AI against no AI) and `js/charts/belief.js` (a visitor's prior against the pooled evidence).
 
+The corpus's two occupation figures (`js/charts/occupations.js`: the bars of studies against jobs, and the scatterplot of
+4 Dec 2026) read two small files under `data/reference/`, neither of which `build.py` writes. `oews_may2025_major.json`
+(US jobs by SOC major group) was read from the BLS table by hand. `occupation_measures_major.json` (exposure and each
+provider's share of US use, by the same 22 groups) is cut from the Adoption page's panels: **run
+`python3 -m scripts.dashboard.occupation_measures` again whenever `data/adoption/exposure_panel.json` or
+`data/adoption/adoption.json` is rewritten** (`scripts/exposure/build.py`; `scripts/dashboard/update_adoption_data.py`,
+`align_window.py`, `adoption_fixes.py`), and commit the result. `--check` writes nothing and exits 1 if the committed file is
+not what the panels give; the script stops if a panel lacks one of the 22 groups, a value, or a provider's release or
+period. The scatterplot draws its line and Pearson's r only when the dots rest on at least 10 studies (`MIN_STUDIES`), and
+its text gives no slope for an r below 0.2 in size (`R_FLAT`); both are set at the top of `occupations.js`.
+
 Three aids of 1 Dec 2026 (the user), none of which computes a number. `js/rail.js`: an index of the numbered sections at the
 left edge of a window of 1300 px or more (hidden on a phone; the pinned passage has the right edge, and where it pushes the
 content over, the rail follows the content's left border), built from the page's own headings, the section being read marked and the track filling in with the scroll. `js/charts/motion.js`:
