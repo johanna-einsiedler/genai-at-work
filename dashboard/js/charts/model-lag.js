@@ -3,6 +3,7 @@
 // newest model it names, through the end of its data collection, to its paper. The arms' `ai_model` column is free text, so it is
 // matched to a model and its release date here; a name with no version ("ChatGPT", "Copilot") or several to choose from has no date.
 import { svgIn, widthOf, describeCount } from "./shared.js";
+import { code } from "../derive.js";
 
 const d3 = window.d3;
 
@@ -18,7 +19,7 @@ const MODELS = [
   [/4o[- ]?mini/, "GPT-4o mini", "2024-07-18"],
   [/4o/, "GPT-4o", "2024-05-13"],
   [/(gpt|chatgpt)[ -]*4(\.0)?(?![.\d])/, "GPT-4", "2023-03-14"],     // not "ChatGPT-4.2", which names no model
-  [/3\.5/, "GPT-3.5", "2022-11-30"],                                 // ChatGPT's launch
+  [/(gpt|chatgpt)[^0-9,;]{0,12}3\.5/, "GPT-3.5", "2022-11-30"],       // ChatGPT's launch; "3.5" alone also stands in "Qwen 3.5" and "ErnieBot-3.5" (4 Dec 2026)
   [/gpt-?3\b|transformer 3/, "GPT-3", "2020-06-11"],
   [/gpt-?2\b/, "GPT-2", "2019-02-14"],
   [/deepseek-r1/, "DeepSeek-R1", "2025-01-20"],
@@ -32,13 +33,20 @@ const MODELS = [
   [/qwen ?3\.5/, "Qwen3.5", "2026-02-24"],                           // checked (the 27B model)
 ];
 
+// the end of a time axis: the 1 January after the latest date drawn, and not before the one after today
+const axisEnd = (dates) => { const last = d3.max([...dates.filter((d) => d instanceof Date && !isNaN(d)), new Date()]); return new Date(last.getFullYear() + 1, 0, 1); };
+
 // a name that leaves the model open is not matched: alternatives ("GPT-4, Claude, Gemini, or DeepSeek") or a model that changed
 // during the study ("building on GPT-4 and eventually GPT-4o") (the user, 3 Dec 2026: drop every ambiguous case)
 const AMBIGUOUS = /\bor\b|eventually|building on/;
+// Of the rules that match, the newest model: a name that lists several models ("GPT-4o, o4-mini, DeepSeek-R1, Qwen3.5") stands for
+// the newest of them, as the figures say, and a general rule that also matches a later version ("gpt-5" in "gpt-5.4 mini") gives way
+// to it, since the later version is the newer release (4 Dec 2026; before, the first rule in the list won)
 export const modelOf = (s) => {
   const x = String(s || "").toLowerCase(); if (AMBIGUOUS.test(x)) return null;
-  for (const [re, name, d] of MODELS) if (re.test(x)) return { name, date: new Date(d) };
-  return null;
+  let best = null;
+  for (const [re, name, d] of MODELS) if (re.test(x)) { const date = new Date(d); if (!best || date > best.date) best = { name, date }; }
+  return best;
 };
 // "2025-12-18" → that day; "2025-12" → mid-month, an open circle; a year alone is not precise enough and gives no date (the user,
 // 3 Dec 2026). A date on 1 January counts as the year alone: it is often set when the source gives no more (a paper dated
@@ -115,7 +123,7 @@ export function drawModelLagRows(root, model, { tips }) {
     body.replaceChildren();
     const pts = all.pts.filter((p) => state.peer === "all" || p.peer === state.peer);
     const rowH = 15, m = { l: 190, r: 16, t: 8, b: 30 }, W = Math.min(980, widthOf(body)), H = m.t + Math.max(1, pts.length) * rowH + m.b;
-    const x = d3.scaleTime().domain([new Date(first.getFullYear(), first.getMonth() < 6 ? 0 : 6, 1), new Date(2027, 0, 1)]).range([m.l, W - m.r]);
+    const x = d3.scaleTime().domain([new Date(first.getFullYear(), first.getMonth() < 6 ? 0 : 6, 1), axisEnd(all.pts.flatMap((p) => [p.at && (p.at.end || p.at.date), p.model && p.model.date]))]).range([m.l, W - m.r]);
     const y = (i) => m.t + i * rowH + rowH / 2;
     const svg = svgIn(body, W, H, "For each study, when its model was released, when its data collection ended and when its paper appeared");
     svg.append("g").attr("class", "grid").selectAll("line").data(x.ticks(d3.timeYear.every(1))).join("line").attr("x1", x).attr("x2", x).attr("y1", m.t).attr("y2", H - m.b);
@@ -151,7 +159,7 @@ export function drawModelsCovered(root, model, { tips }) {
   root.innerHTML = `<h3>Which models the evidence covers</h3>`;
   const body = document.createElement("div"); body.className = "body"; root.appendChild(body);
   const W = Math.min(980, widthOf(body)), H = 300, m = { l: 40, r: 16, t: 18, b: 30 };
-  const x = d3.scaleTime().domain([new Date(2019, 0, 1), new Date(2027, 0, 1)]).range([m.l, W - m.r]);
+  const x = d3.scaleTime().domain([new Date(2019, 0, 1), axisEnd(ms.map((d) => d.model.date))]).range([m.l, W - m.r]);
   const y = d3.scaleLinear().domain([0, d3.max(ms, (d) => d.n) || 1]).nice().range([H - m.b, m.t]);
   const svg = svgIn(body, W, H, "Number of studies per AI model, at the model's release date");
   svg.append("g").attr("class", "grid").selectAll("line").data(y.ticks(5)).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y).attr("y2", y);
@@ -205,6 +213,7 @@ export function drawDevelopers(root, model, { tips }) {
   const by = new Map(), studies = new Set();
   for (const p of model.papers) for (const a of p.arms) {
     if (a.get("is_baseline") === true) continue;
+    if (!String(a.get("ai_model") || "").trim() && ["", "none"].includes(String(code(a.get("ai_role")) || "").toLowerCase())) continue;   // a comparison arm without AI (no model, no AI role) is no AI arm (4 Dec 2026)
     studies.add(p.study);
     for (const d of developersOf(a.get("ai_model"))) {
       if (!by.has(d)) by.set(d, new Map()); const m = by.get(d);

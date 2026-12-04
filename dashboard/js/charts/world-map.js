@@ -5,44 +5,37 @@
 // unspecified" names no country and is counted in the line under the map. Hover a country for its count and studies; a click
 // pins the passages its countries were read from.
 import { svgIn, widthOf, describeCount, summarizeList, hash01 } from "./shared.js";
+import { place, placeNames, WB } from "../calc/countries.js";
 
 const d3 = window.d3;
 
-// the names the extraction wrote, mapped to the ISO 3166 codes of data/adoption/world-110m.json (Taiwan is CN-TW there, set to TW)
-const ISO = {
-  "united states": "US", "us": "US", "usa": "US", "china": "CN", "united kingdom": "GB", "uk": "GB", "germany": "DE", "italy": "IT",
-  "france": "FR", "south korea": "KR", "austria": "AT", "spain": "ES", "indonesia": "ID", "kenya": "KE", "netherlands": "NL",
-  "south africa": "ZA", "taiwan": "TW", "kazakhstan": "KZ", "philippines": "PH", "romania": "RO", "portugal": "PT", "argentina": "AR",
-  "peru": "PE", "mexico": "MX", "norway": "NO", "india": "IN", "qatar": "QA", "australia": "AU",
-};
-const REGION = new Set(["europe", "european union", "central europe", "asia", "americas"]);
-const UNSAID = new Set(["online, unspecified", "unspecified", ""]);
-const names = (v) => (Array.isArray(v) ? v : [v]).flatMap((x) => String(x ?? "").split(";")).map((x) => x.trim().toLowerCase());
-
+// the names the extraction wrote are read by calc/countries.js (every figure reads them the same way); the map's file has
+// Taiwan as CN-TW, set to TW when it is loaded
 // study → the ISO codes of its arms, and the arms behind each (for the pinned passages)
 export function studiesByCountry(model) {
-  const byIso = new Map(), unknown = new Set(), regionOnly = new Set(), unsaidOnly = new Set(), all = new Set();
+  const byIso = new Map(), unknown = new Map(), regionOnly = new Set(), unsaidOnly = new Set(), unknownOnly = new Set(), all = new Set();
   for (const p of model.papers) all.add(p.study);
-  const isoOfStudy = new Map(), regionOf = new Map();
+  const isoOfStudy = new Map(), regionOf = new Map(), unknownOf = new Map();
   for (const p of model.papers) for (const a of p.arms) {
-    for (const n of names(a.get("countries"))) {
-      const iso = ISO[n];
+    for (const n of placeNames(a.get("countries"))) {
+      const w = place(n), iso = w.iso;
       if (iso) {
         if (!isoOfStudy.has(p.study)) isoOfStudy.set(p.study, new Set()); isoOfStudy.get(p.study).add(iso);
         if (!byIso.has(iso)) byIso.set(iso, { studies: new Set(), arms: new Map() });
         const c = byIso.get(iso); c.studies.add(p.study);
         if (!c.arms.has(p.study)) c.arms.set(p.study, []); if (c.arms.get(p.study).length < 2) c.arms.get(p.study).push(a);
-      } else if (REGION.has(n)) regionOf.set(p.study, true);
-      else if (!UNSAID.has(n)) unknown.add(n);
+      } else if (w.region) regionOf.set(p.study, true);
+      else if (w.unknown) { unknownOf.set(p.study, true); if (!unknown.has(w.unknown)) unknown.set(w.unknown, new Set()); unknown.get(w.unknown).add(p.study); }
     }
   }
-  for (const s of all) if (!isoOfStudy.has(s)) (regionOf.get(s) ? regionOnly : unsaidOnly).add(s);
-  if (unknown.size) console.warn("world-map: country names with no ISO code:", [...unknown]);
-  return { byIso, regionOnly, unsaidOnly, total: all.size, mapped: isoOfStudy.size };
+  // a study with no country: one that names only a place this reading does not know is said so, not counted as online
+  for (const s of all) if (!isoOfStudy.has(s)) (unknownOf.get(s) ? unknownOnly : regionOf.get(s) ? regionOnly : unsaidOnly).add(s);
+  if (unknown.size) console.warn("world-map: place names that are no known country or region:", [...unknown.keys()]);
+  return { byIso, regionOnly, unsaidOnly, unknownOnly, unknown, total: all.size, mapped: isoOfStudy.size };
 }
 
 export function drawStudyMap(root, model, { world, tips }) {
-  const { byIso, regionOnly, unsaidOnly, total, mapped } = studiesByCountry(model);
+  const { byIso, regionOnly, unsaidOnly, unknownOnly, unknown, total, mapped } = studiesByCountry(model);
   root.innerHTML = `<h3>Where the studies took place</h3>`;
   // five blues as on the Home page's adoption map, one per band of study counts; no study in a light grey that stands off the
   // white card (the user, 3 Dec 2026), and the first blue a shade stronger so that it does not read lighter than the grey
@@ -72,28 +65,21 @@ export function drawStudyMap(root, model, { world, tips }) {
     return d;
   });
 
+  const drawn = new Set(features.map((f) => f.id)), offMap = [...byIso.keys()].filter((c) => !drawn.has(c)).sort();
+  const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
   const note = document.createElement("p"); note.className = "findings";
   note.innerHTML = `${mapped} of the ${total} studies name at least one country where their participants were.`
     + (unsaidOnly.size ? ` ${unsaidOnly.size} ran online or do not say where.` : "")
     + (regionOnly.size ? ` ${regionOnly.size} name only a region, such as Europe.` : "")
+    + (unknownOnly.size ? ` ${unknownOnly.size} name only a place this figure could not match to a country (${[...unknown.keys()].slice(0, 4).map((x) => esc(x)).join(", ")}).` : "")
+    + (offMap.length ? ` Too small to be drawn on this map: ${offMap.map((c) => `${esc(countryName.of(c))} (${byIso.get(c).studies.size})`).join(", ")}.` : "")
     + ` A study with people from several countries counts in each of them.`;
   root.appendChild(note);
 }
 
 // ── sample size by world region and by income group (the user, 3 Dec 2026) ─────────────────────────────────────────────────────
-// World Bank regions and income groups, FY2027 (1 July 2026, on 2025 GNI per capita): the Data Help Desk's table of country and
-// lending groups, datahelpdesk.worldbank.org/knowledgebase/articles/906519, read on 3 Dec 2026
-const WB = {
-  US: ["North America", "high"], GB: ["Europe & Central Asia", "high"], DE: ["Europe & Central Asia", "high"], IT: ["Europe & Central Asia", "high"],
-  FR: ["Europe & Central Asia", "high"], AT: ["Europe & Central Asia", "high"], ES: ["Europe & Central Asia", "high"], NL: ["Europe & Central Asia", "high"],
-  RO: ["Europe & Central Asia", "high"], PT: ["Europe & Central Asia", "high"], NO: ["Europe & Central Asia", "high"], KZ: ["Europe & Central Asia", "upper"],
-  KR: ["East Asia & Pacific", "high"], TW: ["East Asia & Pacific", "high"], AU: ["East Asia & Pacific", "high"], CN: ["East Asia & Pacific", "upper"],
-  ID: ["East Asia & Pacific", "upper"], PH: ["East Asia & Pacific", "upper"], AR: ["Latin America & Caribbean", "upper"], PE: ["Latin America & Caribbean", "upper"],
-  MX: ["Latin America & Caribbean", "upper"], ZA: ["Sub-Saharan Africa", "upper"], KE: ["Sub-Saharan Africa", "lower"], IN: ["South Asia", "lower"],
-  QA: ["Middle East & North Africa", "high"],
-};
-const EUROPE = new Set(["europe", "european union", "central europe"]);   // a region that names a World Bank region; "Asia", "Americas" do not
-const INCOME = { high: ["High income", "var(--c1d)"], upper: ["Upper-middle income", "var(--c2d)"], lower: ["Lower-middle income", "var(--c5d)"],
+// World Bank regions and income groups: calc/countries.js (the Bank's classification for its 2027 fiscal year, every economy)
+const INCOME = { high: ["High income", "var(--c1d)"], upper: ["Upper-middle income", "var(--c2d)"], lower: ["Lower-middle income", "var(--c5d)"], low: ["Low income", "var(--c4d)"],
   mixed: ["Several income groups", "var(--grey-deep)"], none: ["Online or not stated", "var(--paper)"] };
 const REGIONS = ["North America", "Europe & Central Asia", "East Asia & Pacific", "Latin America & Caribbean", "Sub-Saharan Africa", "South Asia",
   "Middle East & North Africa", "Several regions", "Online or not stated"];
@@ -104,7 +90,7 @@ export function studySamples(model) {
   const out = [];
   for (const [study, ps] of d3.group(model.papers, (p) => p.study)) {
     const iso = new Set(); let europe = false;
-    for (const p of ps) for (const a of p.arms) for (const n of names(a.get("countries"))) { if (ISO[n]) iso.add(ISO[n]); else if (EUROPE.has(n)) europe = true; }
+    for (const p of ps) for (const a of p.arms) for (const n of placeNames(a.get("countries"))) { const w = place(n); if (w.iso && WB[w.iso]) iso.add(w.iso); else if (w.europe) europe = true; }
     // the number analysed: the largest a report of the study gives (-1 and none: not stated)
     const sized = ps.map((p) => ({ p, n: +fval((p.fields || {}).sample_size) })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n)[0];
     if (!sized) continue;

@@ -517,6 +517,9 @@ def main() -> int:
             return 1
         client = make_client()
         for s in secs:
+            if not keys_of(s, dumped):       # a section whose figures register no paragraph shows no points (data-synthesis="none", as The corpus since 3 Dec 2026)
+                print(f"  {s:10} skipped: the page registers no figure for this section")
+                continue
             prev = previous_record(s, rel, a.previous)
             rec = write_section(s, dumped, prev, client)
             labels = {}

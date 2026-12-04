@@ -4,6 +4,7 @@
 // A study with tasks in several groups is split evenly over them, so both columns add up to 100%.
 import { svgIn, widthOf, describeCount } from "./shared.js";
 import { code } from "../derive.js";
+import { isoCodes } from "../calc/countries.js";
 
 const d3 = window.d3;
 // short names for the SOC 2018 major groups, so they fit a bar label; the full title stays in the hover box
@@ -19,7 +20,7 @@ const toggle = (root, buttons, onPick) => {
   c.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { c.querySelectorAll("button").forEach((o) => { const on = o === b; o.classList.toggle("on", on); o.setAttribute("aria-pressed", String(on)); }); onPick(b.dataset.k); }));
   root.appendChild(c);
 };
-const US = "United States";
+const US = "US";                                              // the ISO code: the arms write the country as United States, US, USA or U.S. (calc/countries.js)
 
 export function drawOccupations(root, model, { employment, tips }) {
   const jobs = new Map(employment.major_soc.map((r) => [r.major_soc.slice(0, 2), { title: SOC_SHORT[r.major_soc.slice(0, 2)] || r.title, full: r.title, emp: r.emp }]));
@@ -28,7 +29,7 @@ export function drawOccupations(root, model, { employment, tips }) {
   const byStudy = new Map(), countries = new Map(), outside = new Map();
   for (const p of model.papers) {
     if (!countries.has(p.study)) countries.set(p.study, new Set());
-    for (const a of p.arms) String(a.get("countries") || "").split(/;\s*/).map((c) => c.trim()).filter(Boolean).forEach((c) => countries.get(p.study).add(c));
+    for (const a of p.arms) isoCodes(a.get("countries")).forEach((c) => countries.get(p.study).add(c));   // countries as ISO codes: one spelling per country, and no "online" or region counted as a country
     for (const t of p.tasks) {
       const k = code(t.get("soc_major_group"));
       if (!k || k === "not_applicable") continue;
