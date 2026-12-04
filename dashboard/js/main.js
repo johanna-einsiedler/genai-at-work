@@ -17,7 +17,7 @@ import { drawComplexity } from "./charts/complexity.js";
 import { drawSynthesis } from "./synthesis.js";
 import { drawStudyMap, drawSampleByRegion } from "./charts/world-map.js";             // where the studies ran (a trial, 3 Dec 2026)
 import { drawDevelopers, drawModelLagRows, drawModelsCovered } from "./charts/model-lag.js";   // which models the studies used, and how long from model to paper (a trial, 3 Dec 2026)
-import { drawOccupations } from "./charts/occupations.js";        // occupations of the studies against US employment (a trial, 3 Dec 2026)
+import { drawOccupations, drawOccupationScatter } from "./charts/occupations.js";        // occupations of the studies against US employment (a trial, 3 Dec 2026)
 import { drawTimelineBars } from "./charts/timeline-bars.js";     // the Home page's chart, in studies, at the top of The corpus
 import { traceHint, tapNearest } from "./trace.js";               // the line that says a mark is traceable; taps that go to the nearest dot
 
@@ -48,8 +48,14 @@ async function main() {
   }
   try { const el = $("#corpus-samples"); if (el) drawSampleByRegion(el, model, { tips: tipsOv }); } catch (e) { console.error("#corpus-samples:", e); }   // sample size by region (3 Dec 2026)
   // the studies by occupation group against US employment: BLS OEWS May 2025 by SOC major group (data/reference/oews_may2025_major.json)
-  fetch(new URL("../data/reference/oews_may2025_major.json", import.meta.url)).then((r) => r.json()).then((employment) => {
-    const el = $("#corpus-jobs"); if (el) drawOccupations(el, model, { employment, tips: tipsOv });
+  // with exposure and adoption by group (data/reference/occupation_measures_major.json): adoption on the bars, both in the scatter; without them if that file fails
+  Promise.all([
+    fetch(new URL("../data/reference/oews_may2025_major.json", import.meta.url)).then((r) => r.json()),
+    fetch(new URL("../data/reference/occupation_measures_major.json", import.meta.url)).then((r) => r.json()).catch((e) => { console.error("#corpus-jobs measures:", e); return null; }),
+  ]).then(([employment, measures]) => {
+    for (const [sel, draw] of [["#corpus-jobs", drawOccupations], ["#corpus-jobs-scatter", drawOccupationScatter]]) {
+      try { const el = $(sel); if (el) draw(el, model, { employment, measures, tips: tipsOv }); } catch (e) { console.error(`${sel}:`, e); }
+    }
   }).catch((e) => console.error("#corpus-jobs:", e));
   // the map of where the studies ran: the Home page's world outlines (data/adoption/world-110m.json), drawn when they arrive
   fetch(new URL("../data/adoption/world-110m.json", import.meta.url)).then((r) => r.json()).then((world) => {
