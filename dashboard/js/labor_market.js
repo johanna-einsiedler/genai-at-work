@@ -1153,6 +1153,11 @@
       document.querySelectorAll("#lm-tl-year button[data-year]").forEach((x) => x.classList.toggle("on", x === btn));
       renderEntryLevelDeepDive();
     }));
+    document.querySelectorAll("#lm-tl-outcome button[data-out]").forEach((btn) => btn.addEventListener("click", () => {
+      state.tlOutcome = btn.dataset.out;
+      document.querySelectorAll("#lm-tl-outcome button[data-out]").forEach((x) => x.classList.toggle("on", x === btn));
+      renderEntryLevelDeepDive();
+    }));
 
     const host = document.getElementById("lm-el-only");
     if (!host) return;
@@ -1169,9 +1174,20 @@
   // When the evidence arrives (4 Dec 2026): one dot per study and worker group, placed by year (the last year of its data, or
   // the year it was published) and by the direction of its core findings for that group; follows "Only studies that…"
   state.tlYear = "data";
+  state.tlOutcome = "all";
   function renderTimeline(coreRows) {
     const host = document.getElementById("lm-timeline");
     if (!host) return;
+    const tlRows = state.tlOutcome === "wages"
+      ? coreRows.filter((f) => f.type === "wages_earnings")
+      : state.tlOutcome === "emp_dem"
+        ? coreRows.filter((f) => f.type === "employment_hiring" || f.type === "labor_demand")
+        : coreRows;
+    const outDesc = state.tlOutcome === "wages"
+      ? "wage & earnings findings"
+      : state.tlOutcome === "emp_dem"
+        ? "employment, hiring & labor-demand findings"
+        : "core labor-market findings (employment, hiring, labor demand, wages)";
     const yearOf = (p) => {
       const y = state.tlYear === "pub" ? parseInt(String(p.pub_date || "").slice(0, 4), 10) || 0 : p.period_end || 0;
       return !y ? "n.d." : y <= 2022 ? "≤2022" : String(y);
@@ -1180,7 +1196,7 @@
     const LANES = [["gain", "Expansion / gain"], ["null", "No clear change"], ["loss", "Contraction / loss"], ["other", "Mixed"]];
     const dots = [];
     GROUPS.forEach(([cs, cls, name]) => {
-      const rows = coreRows.filter((f) => f.career_stage === cs);
+      const rows = tlRows.filter((f) => f.career_stage === cs);
       studyBuckets(rows).forEach((bucket, pid) => {
         const p = PAPER_MAP.get(pid);
         if (p) dots.push({ pid, p, cls, name, bucket, year: yearOf(p) });
@@ -1188,7 +1204,7 @@
     });
     const years = ["≤2022", "2023", "2024", "2025", "2026", "n.d."].filter((y) => dots.some((d) => d.year === y) || ["2024", "2025", "2026"].includes(y));
     const recent = dots.filter((d) => d.year === "2025" || d.year === "2026").length;
-    document.getElementById("lm-tl-caption").textContent = `Each dot is one study's core labor-market findings (employment, hiring, labor demand, wages) for one worker group, placed by `
+    document.getElementById("lm-tl-caption").textContent = `Each dot is one study's ${outDesc} for one worker group, placed by `
       + (state.tlYear === "pub" ? "the year the study was published" : "the last year of its data")
       + ` and by their direction. ${recent} of ${dots.length} dots fall in 2025–26.`
       + (state.elOnly.size ? ` Only studies that ${[...state.elOnly].map((k) => (EL_ONLY.find((x) => x[0] === k) || [])[1]).filter(Boolean).join(" and ")}.` : "") + " Click a dot to list the study below.";
@@ -1211,7 +1227,7 @@
         const d = dots.find((x) => x.pid === el.dataset.pid && x.cls === el.dataset.cls);
         if (!d) return;
         const p = d.p, cs = d.cls === "junior" ? "entry_level_junior" : "senior_experienced";
-        const fs = coreRows.filter((f) => f.pid === d.pid && f.career_stage === cs);
+        const fs = tlRows.filter((f) => f.pid === d.pid && f.career_stage === cs);
         const au = String(p.authors || "").split(";")[0].trim();
         const who = [au ? `${au.split(",")[0]}${String(p.authors).includes(";") ? " et al." : ""}` : "", String(p.pub_date || "").slice(0, 4)].filter(Boolean).join(", ");
         tt.innerHTML = `<div class="lm-tt-head"><span class="lm-tt-title">${esc(p.title)}</span></div>`
@@ -1328,7 +1344,62 @@
         rows: kRows,
       };
     });
-    renderDirBars("lm-el-chart", specs);
+    renderStudyTiles("lm-el-chart", specs);
+  }
+
+  // Unit-study tiles (1 tile = 1 study, ordered loss -> null -> mixed -> gain) to break stacked-bar repetition
+  // and show true sample size per row (e.g. US 14 tiles vs Norway 1 tile).
+  function renderStudyTiles(containerId, specs) {
+    const el = document.getElementById(containerId);
+    const tt = document.getElementById("lm-tooltip");
+    const ORDER = { loss: 0, null: 1, other: 2, gain: 3 };
+    const DIRN = { loss: "Contraction / lower pay", null: "No clear change", gain: "Expansion / higher pay", other: "Mixed / descriptive" };
+    const FIND_DIRN = { contraction_or_loss: "loss", expansion_or_gain: "gain", no_clear_change: "no clear change", mixed: "mixed", reallocation_or_descriptive: "descriptive" };
+
+    el.innerHTML = specs.map((sp, rIdx) => {
+      const bm = studyBuckets(sp.rows);
+      const items = [...bm.entries()]
+        .map(([pid, bucket]) => ({ pid, bucket, p: PAPER_MAP.get(pid) }))
+        .filter((x) => x.p)
+        .sort((a, b) => (ORDER[a.bucket] - ORDER[b.bucket]) || a.p.title.localeCompare(b.p.title));
+      const tiles = items.map((it) =>
+        `<button type="button" class="lm-study-tile ${it.bucket}" data-ridx="${rIdx}" data-pid="${esc(it.pid)}" data-bucket="${it.bucket}" aria-label="${esc(it.p.title)}"></button>`
+      ).join("");
+      return `
+        <div class="lm-dir-row" style="margin:9px 0">
+          <div class="lm-dir-label">${esc(sp.label)}<span class="lm-dir-sub">${esc(sp.sub)}</span></div>
+          <div class="lm-tiles-wrap">${tiles}</div>
+          <div class="lm-dir-n">n = ${items.length}</div>
+        </div>`;
+    }).join("");
+
+    el.querySelectorAll(".lm-study-tile").forEach((tile) => {
+      const sp = specs[Number(tile.dataset.ridx)];
+      const pid = tile.dataset.pid;
+      const bucket = tile.dataset.bucket;
+      const p = PAPER_MAP.get(pid);
+      const fs = sp.rows.filter((f) => f.pid === pid);
+      tile.addEventListener("mouseenter", (ev) => {
+        if (PINNED_SEG) return;
+        const au = String(p.authors || "").split(";")[0].trim();
+        const who = [au ? `${au.split(",")[0]}${String(p.authors).includes(";") ? " et al." : ""}` : "", String(p.pub_date || "").slice(0, 4)].filter(Boolean).join(", ");
+        tt.innerHTML = `<div class="lm-tt-head"><span class="lm-tt-title">${esc(p.title.length > 68 ? p.title.slice(0, 66) + "…" : p.title)}</span></div>`
+          + `<div class="lm-tt-def"><strong>${esc(DIRN[bucket] || bucket)}</strong> · ${esc([who, p.countries.join(", "), lbl(primarySource(p))].filter(Boolean).join(" · "))}</div>`
+          + `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Main findings in this row</div>`
+          + fs.slice(0, 4).map((f) => `<div class="lm-tt-ex">${esc(f.outcome || lbl(f.type))}${f.estimate ? `: <strong>${esc(f.estimate)}</strong>` : ""} <span class="meta">(${esc(FIND_DIRN[f.econ_dir] || f.econ_dir || "")})</span></div>`).join("")
+          + (fs.length > 4 ? `<div class="meta">+ ${fs.length - 4} more</div>` : "") + `</div>`
+          + `<div class="lm-tt-hint">Click tile to open study in Section 05</div>`;
+        tt.style.display = "block"; tt.setAttribute("aria-hidden", "false"); positionTooltip(tt, ev);
+      });
+      tile.addEventListener("mousemove", (ev) => { if (!PINNED_SEG && tt.style.display === "block") positionTooltip(tt, ev); });
+      tile.addEventListener("mouseleave", () => { if (!PINNED_SEG) { tt.style.display = "none"; tt.setAttribute("aria-hidden", "true"); } });
+      tile.addEventListener("click", () => {
+        tt.style.display = "none";
+        state.activeFilter = { field: "pid_set", value: new Set([pid]), label: p.title };
+        renderGrid3(); renderExplorer();
+        document.getElementById("explorer").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
   }
 
   function renderAll() {
