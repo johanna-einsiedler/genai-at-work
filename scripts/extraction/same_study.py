@@ -50,8 +50,8 @@ DUPLICATES = frozenset(SAME_STUDY)
 
 # A record of the first search whose file is another paper's. The reference names one paper; the PDF placed under it, which was
 # read, judged and extracted, is a different paper, and the widened search holds that paper under its own reference. The analysis
-# takes the paper under the record named here; the record below leaves the release. Its own paper has not been read, so how the
-# first search's funnel counts it is still open (the user's decision of 3 Dec 2026 covers the release, not the funnel).
+# takes the paper under the record named here; the record below leaves the release (the user, 3 Dec 2026). In the first search's
+# funnel it leaves at the check after the extraction, where it was found (4 Dec 2026). Its own paper has not been read.
 WRONG_FILE = {
     "0e925a5517f8": "nda42173426e",   # the record is Ragkhitwetsagul et al. (2025), "AIDev: Studying AI Coding Agents on GitHub"
                                       # (10.4230/lipics.esem.2026.67); the PDF under it is Hamza, Siemon & Awan (2026), "Does Working
@@ -72,15 +72,15 @@ EXCLUDED_ON_REVIEW = {
 
 
 
-def _after_extraction():
-    """{record id: why} from labeling/review_flagged/excluded_after_extraction.csv."""
+def _after_rows():
+    """The rows of labeling/review_flagged/excluded_after_extraction.csv."""
     import csv
     from pathlib import Path
     f = Path(__file__).resolve().parents[2] / "labeling" / "review_flagged" / "excluded_after_extraction.csv"
     if not f.exists():
-        return {}
+        return []
     with f.open(encoding="utf-8") as fh:
-        return {r["record_id"]: f"{r['criterion']} ({r['basis']}): {r['note']}" for r in csv.DictReader(fh)}
+        return list(csv.DictReader(fh))
 
 
 # Excluded after the extraction, on the record's own flags (the user, 4 Dec 2026). The extraction flags a paper whose record
@@ -89,6 +89,12 @@ def _after_extraction():
 # excluded every one, two of them after checking the written rule, and decided that the papers flagged on a criterion and
 # not read (8) are excluded by that rule. Papers flagged for other reasons (the judge asked for a reader, a headline
 # estimate may be mis-extracted) stay in. The list is the CSV; `basis` says reader or rule.
-EXCLUDED_AFTER_EXTRACTION = _after_extraction()
+EXCLUDED_AFTER_EXTRACTION = {r["record_id"]: f"{r['criterion']} ({r['basis']}): {r['note']}" for r in _after_rows()}
+# The same papers for the screening funnel (scripts/search/paper_tables.py flow_counts, scripts/dashboard/screening_flow.py):
+# the criterion in the words the full-text reads use, and whether a person read the paper or the rule decided.
+_CRITERION = {"criterion 5: sample size": "sample size", "criterion 1: AI as the treatment": "AI treatment", "criterion 2: a work outcome": "work outcome",
+              "criterion 4: the design": "design", "not an experimental study": "design"}
+AFTER_EXTRACTION_CRITERION = {r["record_id"]: _CRITERION[r["criterion"]] for r in _after_rows()}
+AFTER_EXTRACTION_READ = frozenset(r["record_id"] for r in _after_rows() if r["basis"].startswith("reader"))
 
 OUT_OF_ANALYSIS = DUPLICATES | frozenset(EXCLUDED_ON_REVIEW) | frozenset(WRONG_FILE) | frozenset(EXCLUDED_AFTER_EXTRACTION)

@@ -86,15 +86,11 @@ def release_note(c):
     # counted by the stages above, which describe the first search
     wide = {r for r in shown if r.startswith("nd")}
     first = shown - wide
-    new = len(c["included_ids"] - first - _duplicates())
-    gone = len(first - c["included_ids"])
-    from ..extraction.same_study import WRONG_FILE
-    moved = len((c["included_ids"] & set(WRONG_FILE)) - first)       # the file under the record is another paper's; that paper is in under the widened search's record
-    parts = (([f"{new} included since are not extracted yet"] if new else []) + ([f"{gone} still shown have since left the screening"] if gone else [])
-             + ([f"{moved} included record{' was' if moved == 1 else 's were'} read from another paper's file, and that paper is shown under the widened search's record"] if moved else []))
-    from ..extraction.same_study import EXCLUDED_AFTER_EXTRACTION
-    after = len((c["included_ids"] & set(EXCLUDED_AFTER_EXTRACTION)) - first)     # flagged on a criterion by the record and excluded: read by a person, or by the rule that reading settled
-    parts += [f"{after} included record{' was' if after == 1 else 's were'} excluded after extraction, on a criterion their record flags"] if after else []
+    from ..extraction.same_study import DUPLICATES
+    final = c["final_ids"] - set(DUPLICATES)             # the studies the funnel ends with
+    new = len(final - first)
+    gone = len(first - final)
+    parts = ([f"{new} included since are not extracted yet"] if new else []) + ([f"{gone} still shown have since left the screening"] if gone else [])
     note = ""
     if wide:
         nd = ROOT / "screening" / "scopes" / "no_design"
@@ -111,13 +107,6 @@ def release_note(c):
     if not note:
         return {}
     return {"note": note + (": " if not wide else "; of the first search, ") * bool(parts) + " and ".join(parts)}
-
-
-def _duplicates():
-    """Included records the release does not hold by design: other reports of a study, and a record whose file is another
-    paper's (that paper is in under the widened search's record)."""
-    from ..extraction.same_study import DUPLICATES, EXCLUDED_AFTER_EXTRACTION, WRONG_FILE
-    return set(DUPLICATES) | set(WRONG_FILE) | set(EXCLUDED_AFTER_EXTRACTION)
 
 
 def reasons(counter):
@@ -152,8 +141,15 @@ def _stages():
     for r in aud.values():
         if r["full_text_decision"] == "exclude":
             crit_out[FULL_READ_REASON[r["failing_criterion"]]] += 1
-    reports = len(c["included_ids"])
-    assert sum(crit_out.values()) == len(sc) - reports, (sum(crit_out.values()), len(sc), reports)
+    extracted = len(c["included_ids"])
+    assert sum(crit_out.values()) == len(sc) - extracted, (sum(crit_out.values()), len(sc), extracted)
+    # the check after the extraction: the criterion the record flags, in the words of the full-text reads; and the record
+    # whose file was another paper's
+    after_out = Counter(FULL_READ_REASON[k] for k in c["after_extraction"].values())
+    if c["wrong_file"]:
+        after_out["the file read was another paper's, which the second search includes"] = len(c["wrong_file"])
+    reports = len(c["final_ids"])
+    by_rule = len(c["after_extraction"]) - c["after_read"]
 
     found, screened = c["raw"], c["screened"]
     search_out = Counter({"duplicate records across the sources": found - c["unique"] + c["dropped_duplicates"],
@@ -169,7 +165,9 @@ def _stages():
         {"id": "document", "name": "Document check", "in": c["read"], "kept": c["gate_in"], "out": reasons(Counter(DOCUMENT_REASON.get(d, d) for d in c["doc_out"].values()))},
         {"id": "gate", "name": "Sample size", "in": c["gate_in"], "kept": c["gate_in"] - c["gate_excluded"], "out": reasons(gate_out),
          "note": f"{c['gate_passed']} passed, {c['routed']} sent on with the sample size open"},
-        {"id": "criteria", "name": "Design, AI and work outcome", "in": len(sc), "kept": reports, "out": reasons(crit_out)},
+        {"id": "criteria", "name": "Design, AI and work outcome", "in": len(sc), "kept": extracted, "out": reasons(crit_out)},
+        {"id": "record", "name": "Check after extraction", "in": extracted, "kept": reports, "out": reasons(after_out),
+         "note": f"{c['after_read']} excluded by a reader, {by_rule} by the rule the reading settled"},
         {"id": "studies", "name": "Included", "in": reports, "kept": reports - c["duplicates"],
          "out": [{"reason": "another report of an included study", "n": c["duplicates"]}], **release_note(c)},
     ]

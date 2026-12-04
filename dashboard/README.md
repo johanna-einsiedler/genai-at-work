@@ -82,8 +82,8 @@ time" shows all papers per publication year, then one small panel per category w
    al., "AIDev") had that paper's PDF under it. On the user's decision the widened record `nda42173426e` replaces it
    (`WRONG_FILE` in `scripts/extraction/same_study.py`); the old record's study page is gone. The engine holds one
    document per PDF in a dataset: a second import of the same file reports "imported" and stays outside the dataset, so
-   count the documents after an import. The funnel on the Methods page still ends at the first pool's 112 studies and
-   says in its closing note that one record was read from another paper's file.
+   count the documents after an import. The funnel on the Methods page counts this record out at its step "Check
+   after extraction" (since 4 Dec 2026; before, a closing note said so).
    **Release `dashboard-pilot-fac17111-v8` (4 Dec 2026, the user's review of the flagged papers):** 168 papers, 105 of
    the first pool and 63 of the widened search. 23 papers of v7 left: the user read 23 of the 59 flagged papers and
    excluded every one (two after checking the written rule: a study with exactly 200 people, and one whose workers are

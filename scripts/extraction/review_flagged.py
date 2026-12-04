@@ -77,8 +77,7 @@ def union():
         p.update({k: v for k, v in more.items() if v not in (None, "")})
 
     # ---- the first pool
-    from .same_study import EXCLUDED_AFTER_EXTRACTION, WRONG_FILE
-    included = set(flow_counts()["included_ids"]) - set(WRONG_FILE) - set(EXCLUDED_AFTER_EXTRACTION)        # a record whose file is another paper's: that paper is read under its own record
+    included = set(flow_counts()["final_ids"])          # without the papers excluded after the extraction and the record whose file is another paper's
     try:
         from ..screening.common import load_pool
         pool = {r["record_id"]: r for r in load_pool()}

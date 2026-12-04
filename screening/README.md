@@ -339,6 +339,11 @@ without AI, no performance outcome, a design that is not identified, a sample si
 excluded without a reader; 8 flagged papers not yet read fall under it. Papers flagged for other reasons (the full-text
 judge asked for a reader, a headline estimate may be mis-extracted, the text is unreadable) are not covered: 28 remain
 on the review page. `labeling/review_flagged/excluded_after_extraction.csv` lists the 31 papers with the basis (reader,
-or rule), the criterion and the note; 6 are of the first pool. Not done: these exclusions are not yet a stage of the
-first pool's funnel (Figure 1 and the Methods page still end at 112 studies, with a closing note), and the manuscript's
-tables are not regenerated.
+or rule), the criterion and the note; 6 are of the first pool. **A step of the funnel since 4 Dec 2026 (the user):**
+`flow_counts()` in `scripts/search/paper_tables.py` keeps `included_ids` (the 118 reports the screening included, which
+were extracted) and adds `after_extraction` (the 6, by criterion), `wrong_file` (the record whose file was another
+paper's, `same_study.WRONG_FILE`: found at this step, its paper is in under the second search's record) and `final_ids`
+(111 reports, 105 studies once the 6 other reports of a study are set aside). The Methods page shows the step as "Check
+after extraction" (`scripts/dashboard/screening_flow.py`, with its description in `dashboard/methods.html`), and Figure 1
+and the reasons table of the manuscript are regenerated from the same counts; all three end at 105 studies, the first
+search's papers on the site.

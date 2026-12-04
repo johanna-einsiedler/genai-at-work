@@ -749,9 +749,18 @@ def flow_counts(document=True):
                            "kept": sorted(out[r] for r in set(out) - passed)}
     kept = {rid for rid, v in sc.items() if v >= 0.05} - (settled_out or set())
     inc = (kept - set(out)) | (passed - set(out))
-    from scripts.extraction.same_study import DUPLICATES, EXCLUDED_ON_REVIEW
+    from scripts.extraction.same_study import AFTER_EXTRACTION_CRITERION, AFTER_EXTRACTION_READ, DUPLICATES, EXCLUDED_ON_REVIEW, WRONG_FILE
     assert set(EXCLUDED_ON_REVIEW) & kept <= set(out), "a paper excluded on review is missing from the full-text reads of audit/labels_reference.csv"
-    c["included_ids"] = inc; c["duplicates"] = len(DUPLICATES & inc)
+    c["included_ids"] = inc                                # included by the screening: the papers that were extracted
+    # the check after the extraction (the user, 4 Dec 2026): the extracted record flags a paper that fails a criterion; an author
+    # read 23 such papers of both searches and excluded every one, and the others flagged on a criterion leave by that rule
+    # (labeling/review_flagged/excluded_after_extraction.csv). A record whose file turned out to be another paper's leaves here
+    # too: it was found at this step, and its paper is in under the second search's record (same_study.WRONG_FILE).
+    c["after_extraction"] = {rid: AFTER_EXTRACTION_CRITERION[rid] for rid in inc if rid in AFTER_EXTRACTION_CRITERION}
+    c["after_read"] = len(set(c["after_extraction"]) & AFTER_EXTRACTION_READ)
+    c["wrong_file"] = sorted(inc & set(WRONG_FILE))
+    c["final_ids"] = inc - set(c["after_extraction"]) - set(c["wrong_file"])       # the reports of the included studies
+    c["duplicates"] = len(DUPLICATES & c["final_ids"])
     # the judge's exclusions that stand (the audit did not pass them on), by the criterion it scored lowest
     c["judge_reasons"] = Counter(min(CR, key=lambda k: float(scr[rid][k + "_judge"])) for rid in low if rid not in passed)
     return c
@@ -808,11 +817,12 @@ def prisma_figure(label="fig:t1_prisma"):
     with the box they leave; every count from flow_counts()."""
     c = flow_counts(); n = lambda k: f"{c[k]:,}"
     terms = c["dropped"] - c["dropped_duplicates"]
-    reports = len(c["included_ids"]); studies = reports - c["duplicates"]
+    reports = len(c["final_ids"]); studies = reports - c["duplicates"]
     judge = c["below"] - (c["passed_on"] or 0)                       # the judge's exclusions the audit did not pass on
     audit = c["audit_excluded"]["passed on"] + c["audit_excluded"]["kept"]
     ndoc = len(c["doc_out"])
-    excluded_ft = ndoc + c["gate_excluded"] + judge + c["routed_settled"] + len(audit)
+    after, wrong = c["after_extraction"], c["wrong_file"]
+    excluded_ft = ndoc + c["gate_excluded"] + judge + c["routed_settled"] + len(audit) + len(after) + len(wrong)
     assert excluded_ft + reports == c["read"], (excluded_ft, reports, c["read"])
     doc_line = (f"{ndoc:,} at the document check (" + ", ".join(f"{v} {DOC_WORDS.get(k, k)}" for k, v in Counter(c["doc_out"].values()).most_common()) + r")\\ ") if ndoc else ""
     JW = {"t1_ai_treatment": "generative AI not the treatment", "t1_work_outcome": "no work outcome", "t1_design": "the design"}
@@ -820,6 +830,9 @@ def prisma_figure(label="fig:t1_prisma"):
     not_ret = c["kept"] - c["read"]
     ret_words = (r"\\ " + r"\\ ".join(f"{v} {RET_WORDS.get(k, k)}" for k, v in sorted(c["not_retrieved"].items(), key=lambda kv: (-kv[1], kv[0])))) if c["not_retrieved"] else ""
     audit_line = (r"\\ " + f"{len(audit)} at the exclusion audit's full reading (" + ", ".join(f"{v} {k}" for k, v in Counter(audit).most_common()) + ")") if audit else ""
+    after_line = (r"\\ " + f"{len(after)} after the extraction, on a criterion the record flags (" + ", ".join(f"{v} {k}" for k, v in Counter(after.values()).most_common())
+                  + f"; {c['after_read']} read by an author, {len(after) - c['after_read']} by the rule)") if after else ""
+    after_line += (r"\\ " + f"{len(wrong)} whose file was another paper's") if wrong else ""
     pending = "" if c["passed_on"] is not None else f"\\\\ (the exclusion audit of {n('below_audit')} papers is pending)"
     dup = (f" ({c['duplicates']} other version{'s' if c['duplicates'] != 1 else ''} of an included study)" if c["duplicates"] else "")
     snow, snow_at = _citation("T1.primary")
@@ -829,8 +842,8 @@ def prisma_figure(label="fig:t1_prisma"):
              r"Records removed before screening:\\ " + f"{terms:,}" + r" not matching the search terms once the abstract was filled in\\ " + n("dropped_duplicates") + r" duplicates of another record\\ " + n("na") + r" without a retrievable abstract"),
             ("scr", r"Records screened on the abstract: " + n("screened") + r"\\ (five model runs each)", r"Records excluded: " + n("abs_excluded") + r"\\ (a criterion false in every run)" + _gate_note(c, line=True)),
             ("ret", r"Reports sought for retrieval: " + n("kept"), r"Reports not retrieved: " + f"{not_ret:,}" + ret_words.replace(r"\\\\", r"\\")),
-            ("elig", r"Reports assessed for eligibility: " + n("read") + r"\\ (the kind of document: two model runs; sample size: two model runs and a rule, the routed papers settled by a coder; design, generative AI and work outcome: a model judge against the calibration cut, its exclusions read blind by an author)",
-             r"Reports excluded: " + f"{excluded_ft:,}" + r"\\ " + doc_line.replace(r"\\\\", r"\\") + n("gate_excluded") + r" sample size, by the rule\\ " + f"{judge:,}" + r" by the judge (" + judge_words + r")\\ " + n("routed_settled") + r" sample size, by the coder (routed papers)" + audit_line),
+            ("elig", r"Reports assessed for eligibility: " + n("read") + r"\\ (the kind of document: two model runs; sample size: two model runs and a rule, the routed papers settled by a coder; design, generative AI and work outcome: a model judge against the calibration cut, its exclusions read blind by an author; after the extraction: the criteria the record flags)",
+             r"Reports excluded: " + f"{excluded_ft:,}" + r"\\ " + doc_line.replace(r"\\\\", r"\\") + n("gate_excluded") + r" sample size, by the rule\\ " + f"{judge:,}" + r" by the judge (" + judge_words + r")\\ " + n("routed_settled") + r" sample size, by the coder (routed papers)" + audit_line + after_line),
             ("inc", r"Studies included: " + f"{studies:,}" + r"\\ Reports of included studies: " + f"{reports:,}" + dup + pending, None)]
     out = [r"\begin{figure}[htbp]", r"\centering",
            r"\begin{tikzpicture}[every node/.style={font=\footnotesize},",
