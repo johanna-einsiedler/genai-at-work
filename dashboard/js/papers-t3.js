@@ -14,6 +14,7 @@
   const COLOURS = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)", "var(--c7)", "var(--c8)", "var(--c9)"];
   const CAUSAL = new Set(["difference_in_differences", "instrumental_variable", "regression_discontinuity", "random_assignment", "interrupted_time_series", "matching"]);
   const PLACE = { "Multi-country": "Several countries", "Not stated": "Not stated" };
+  const NONE = { none: "None", none_stated: "None stated", none_reported: "None reported", not_applicable: "Not applicable (descriptive)", no: "No test reported" };
 
   const FEATURES = [
     ["entry", "Entry-level / junior findings", (p, fs) => fs.some((f) => f.career_stage === "entry_level_junior" || f.career_stage === "junior_vs_senior_gap")],
@@ -33,6 +34,10 @@
     { key: "exposure", label: "AI exposure measure" },
     { key: "sector", label: "Sector" },
     { key: "scale", label: "Scale" },
+    { key: "controls", label: "Controls for" },
+    { key: "pretrend", label: "Pre-trends test" },
+    { key: "robust", label: "Robustness checks" },
+    { key: "holds", label: "Do the results hold?" },
   ];
 
   function mount(host) {
@@ -63,6 +68,10 @@
         shock: m([[p.shock_event, lbl(p.shock_event)]]),
         exposure: m([[p.treatment_intensity_type, lbl(p.treatment_intensity_type)]]),
         sector: m([[p.sector_focus, lbl(p.sector_focus)]]),
+        controls: m((p.controls_confounders || []).map((c) => [c, lbl(c, NONE)])),
+        pretrend: m([[p.pre_trends_tested, lbl(p.pre_trends_tested, NONE)]]),
+        robust: m((p.robustness_checks || []).map((c) => [c, lbl(c, NONE)])),
+        holds: m([[p.robustness_result, lbl(p.robustness_result, NONE)]]),
         scale: m([[p.scale, lbl(p.scale)]]),
       };
       const au = String(p.authors || "").split(";").map((s) => s.trim()).filter(Boolean);
@@ -95,6 +104,10 @@
         ["Identification", lbl(p.id_strategy, { none: "Descriptive / none" })],
         ["Shock", p.shock_event && p.shock_event !== "none" ? lbl(p.shock_event) : ""],
         ["AI measure", p.treatment_intensity_detail || p.exposure_measure || ""],
+        ["Controls for", (p.controls_confounders || []).map((c) => lbl(c, NONE)).join(", ")],
+        ["Fixed effects", (p.fixed_effects || []).map((c) => lbl(c, NONE)).join(", ")],
+        ["Pre-trends", p.pre_trends_tested ? lbl(p.pre_trends_tested, NONE) : ""],
+        ["Robustness", (p.robustness_checks || []).map((c) => lbl(c, NONE)).join(", ") + (p.robustness_result && p.robustness_result !== "not_applicable" ? ` (${lbl(p.robustness_result).toLowerCase()})` : "")],
       ].filter(([, v]) => v);
       const feats = [...s.f.feature.values()];
       return `<h4 class="db-card-t">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</h4>
@@ -184,7 +197,10 @@
       reset.hidden = !filtering;
       const nSel = FILTERS.reduce((n, { key }) => n + state.sel[key].size, 0);
       host.querySelector(".t3-nsel").textContent = nSel ? `(${nSel})` : "";
-      host.querySelector(".t3-count").innerHTML = filtering ? `<strong>${shown.length}</strong> of ${studies.length} studies match` : `<strong>${studies.length}</strong> studies`;
+      // a study without a main finding stands under no outcome: say so beside the count, so that the tiles and the count agree
+      const bare = shown.filter((s) => !s.fs.length).length;
+      host.querySelector(".t3-count").innerHTML = (filtering ? `<strong>${shown.length}</strong> of ${studies.length} studies match` : `<strong>${studies.length}</strong> studies`)
+        + (bare ? ` <span class="muted">· ${bare} of them ${bare === 1 ? "has" : "have"} no main finding${state.view === "outcome" ? ` and ${bare === 1 ? "is" : "are"} listed under A–Z only` : ""}</span>` : "");
       host.querySelectorAll(".db-view .seg").forEach((b) => { const on = b.dataset.view === state.view; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
       for (const { key, all } of FILTERS) {
         const grp = host.querySelector(`.db-group[data-key="${key}"]`);

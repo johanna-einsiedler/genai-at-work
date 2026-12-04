@@ -80,6 +80,51 @@
   .lm-bar-seg.null { background: var(--null); }
   .lm-bar-seg.gain { background: var(--better); }
   .lm-bar-seg.other { background: var(--grey); }
+  /* "When the evidence arrives" (4 Dec 2026) */
+  .lm-tl { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .lm-tl-h { font-size: 12px; font-weight: 600; color: var(--ink); padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: center; }
+  .lm-tl-l { font-size: 12.5px; font-weight: 600; color: var(--ink); padding: 8px 10px; display: flex; align-items: center; border-bottom: 1px solid var(--paper); }
+  .lm-tl-c { padding: 8px 6px; display: flex; flex-wrap: wrap; gap: 4px; align-content: center; justify-content: center; border-bottom: 1px solid var(--paper); border-left: 1px solid var(--paper); min-height: 34px; }
+  .lm-tl-gain { background: var(--better); } .lm-tl-null { background: var(--null); } .lm-tl-loss { background: var(--worse); } .lm-tl-mixed { background: var(--grey); }
+  .lm-tl-dot { width: 13px; height: 13px; border-radius: 50%; border: 1px solid var(--stroke); cursor: pointer; }
+  .lm-tl-dot.junior { background: var(--c2d); } .lm-tl-dot.senior { background: var(--c6d); }
+  .lm-tl-dot:hover { transform: scale(1.3); }
+  .lm-tl-key { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .lm-tl-key .lm-tl-dot { display: inline-block; vertical-align: -2px; margin: 0 4px 0 8px; cursor: default; }
+  /* "How the studies deal with confounders", compact (4 Dec 2026) */
+  .lm-chk-row { display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: center; margin: 0 0 10px; }
+  .lm-chk-q { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .lm-chk-bar { display: flex; height: 26px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); }
+  .lm-chk-seg { display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--ink); cursor: pointer; white-space: nowrap; overflow: hidden; border-right: 1px solid var(--paper); }
+  .lm-chk-seg:hover { filter: brightness(0.95); }
+  .lm-chk-t { flex: none; }
+  .lm-chk-seg.good { background: var(--better); } .lm-chk-seg.mid { background: var(--null); } .lm-chk-seg.bad { background: var(--worse); } .lm-chk-seg.na { background: var(--grey); }
+  .lm-chk-key { font-size: 12px; color: var(--muted); margin: -4px 0 12px 214px; }
+  .lm-chk-key .sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; border: 1px solid var(--line); vertical-align: -1px; margin: 0 3px 0 6px; }
+  .lm-checks-more { margin-top: 10px; }
+  .lm-checks-more > summary { cursor: pointer; font-size: 13px; color: var(--ink); margin-bottom: 10px; }
+  @media (max-width: 640px) { .lm-chk-row { grid-template-columns: 1fr; gap: 4px; } .lm-chk-key { margin-left: 0; } }
+  /* "The same study, both channels" (4 Dec 2026) */
+  .lm-pairs { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.lm-pairs thead th { text-align: left; font-weight: 600; color: var(--ink); background: transparent; border-bottom: 1px solid var(--line); padding: 6px 8px; font-size: 12px; }
+  .lm-pairs td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .lm-pairs tr[data-pid] { cursor: pointer; }
+  .lm-pairs tr[data-pid]:hover td { background: var(--paper); }
+  .lm-pill { white-space: nowrap; display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; color: var(--ink); border: 1px solid var(--line); }
+  .lm-pill.loss { background: var(--worse); } .lm-pill.null { background: var(--null); } .lm-pill.gain { background: var(--better); } .lm-pill.other { background: var(--grey); }
+  .lm-pair-verdict { color: var(--muted); font-size: 12px; }
+  /* "How work is being reorganised" (task shift, 4 Dec 2026) */
+  .lm-ts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 760px) { .lm-ts-grid { grid-template-columns: 1fr; } }
+  .lm-ts { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: var(--paper); }
+  .lm-ts h4 { margin: 0 0 2px; font: 600 14px var(--sans); color: var(--ink); }
+  .lm-ts .lm-ts-n { font-size: 12px; color: var(--muted); }
+  .lm-ts p.lm-ts-def { font-size: 13px; color: var(--muted); margin: 4px 0 8px; }
+  .lm-ts ul { list-style: none; margin: 0; padding: 0; }
+  .lm-ts li { font-size: 13px; line-height: 1.4; padding: 6px 0; border-top: 1px solid var(--line); cursor: pointer; }
+  .lm-ts li:hover .lm-ts-t { text-decoration: underline; }
+  .lm-ts .lm-ts-t { color: var(--ink); font-weight: 500; }
+  .lm-ts .lm-ts-s { color: var(--muted); }
   .lm-dir-n { text-align: right; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
   /* 3x3 landscape dot-lollipop grid */
@@ -274,6 +319,24 @@
     .lm-dir-row { grid-template-columns: 1fr; gap: 4px; }
     .lm-dir-n { text-align: left; }
   }
+  /* Unit-study tiles for the Section 04 slice (breaks stacked-bar repetition & shows true n) */
+  .lm-tiles-wrap { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; min-height: 24px; }
+  .lm-study-tile {
+    width: 17px; height: 17px; border-radius: 4px;
+    border: 1px solid var(--stroke); cursor: pointer; padding: 0;
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .lm-study-tile:hover { transform: scale(1.22); box-shadow: 0 0 0 1.5px var(--ink); z-index: 2; }
+  .lm-study-tile.loss { background: var(--worse); }
+  .lm-study-tile.null { background: var(--null); }
+  .lm-study-tile.gain { background: var(--better); }
+  .lm-study-tile.other { background: var(--grey); }
+  .lm-card-legend { margin: 0 0 10px; font-size: 12px; }
+  /* Section 03, the task chart: one row a group, one dot a study; on a phone the label, the dots and the count stack */
+  .lm-dir-row.lm-ts-row { grid-template-columns: 230px 1fr 74px; margin: 10px 0; }
+  .lm-ts-dots { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 24px; }
+  .lm-ts-dot { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--stroke); cursor: pointer; padding: 0; transition: transform 0.12s; }
+  @media (max-width: 640px) { .lm-dir-row.lm-ts-row { grid-template-columns: 1fr; gap: 4px; } }
 </style>
 </head>
 <body>
@@ -300,8 +363,9 @@
     <div class="jump-pills" aria-label="Jump to section">
       <a class="jump-pill p1" href="#landscape"><span class="jump-num">1</span>What has been studied</a>
       <a class="jump-pill p2" href="#directions"><span class="jump-num">2</span>Headline findings</a>
-      <a class="jump-pill p3" href="#entry-level"><span class="jump-num">3</span>Entry-level vs. senior</a>
-      <a class="jump-pill p1" href="#explorer"><span class="jump-num">4</span>Browse studies</a>
+      <a class="jump-pill p3" href="#reorganisation"><span class="jump-num">3</span>Reorganisation of work</a>
+      <a class="jump-pill p1" href="#entry-level"><span class="jump-num">4</span>Entry-level vs. senior</a>
+      <a class="jump-pill p2" href="#explorer"><span class="jump-num">5</span>Browse studies</a>
     </div>
   </div>
 
@@ -309,7 +373,7 @@
     <div class="tiles" id="lm-kpis">
       <div class="tile blue"><div class="v" data-kpi="papers">—</div><div class="l">Primary empirical GenAI studies</div></div>
       <div class="tile pink"><div class="v" data-kpi="findings">—</div><div class="l">Main findings extracted</div></div>
-      <div class="tile green"><div class="v" data-kpi="countries">—</div><div class="l">Countries named in the studies</div></div>
+      <div class="tile green"><div class="v" data-kpi="countries">—</div><div class="l">Countries with a single-country study</div></div>
       <div class="tile grey"><div class="v" data-kpi="quotes">—</div><div class="l">Quotes found on the cited page</div></div>
     </div>
 
@@ -322,7 +386,7 @@
   <!-- SECTION 01: WHAT HAS BEEN STUDIED (FIRST!) -->
   <section id="landscape">
     <h2><span class="num">01</span>What has been studied?</h2>
-    <p class="lead">A 3×3 overview of the corpus — outcomes, shocks, treatment intensity, data sources, identification, scale, sectors, countries, and entry-level definitions. <strong>Hover over any row</strong> for definitions and detailed breakdowns; <strong>click</strong> to filter the study explorer below.</p>
+    <p class="lead">An overview of the corpus: the outcomes studied, where the data come from, the shock, the data, the method and the sector. <strong>Hover over any row</strong> for definitions and detailed breakdowns; <strong>click</strong> to list its studies below.</p>
 
     <div class="lm-grid3" id="lm-grid3"></div>
 
@@ -331,6 +395,7 @@
       <p class="caption">Number of primary empirical GenAI studies combining each temporal onset (rows) with each cross-sectional exposure or adoption measure (columns). Click any bubble to filter studies below.</p>
       <div class="tablewrap" id="lm-matrix-wrap"></div>
     </div>
+
   </section>
 
   <!-- SECTION 02: HEADLINE FINDINGS -->
@@ -356,63 +421,164 @@
         <button class="seg on" data-val="all">All findings</button>
         <button class="seg" data-val="tested">Tested (p&lt;.05 or null)</button>
       </div>
-    </div>
-
-    <div class="legend" style="margin-bottom:14px">
-      <span><i class="sw" style="background:var(--worse)"></i>Contraction / loss (lower jobs, hiring, demand, or pay; higher layoffs)</span>
-      <span><i class="sw" style="background:var(--null)"></i>No clear change</span>
-      <span><i class="sw" style="background:var(--better)"></i>Expansion / gain</span>
-      <span><i class="sw" style="background:var(--grey)"></i>Mixed or descriptive share</span>
+      <div class="lm-fgroup" data-filter="causal">
+        <span class="lm-flabel">Design</span>
+        <button class="seg on" data-val="longitudinal">Change over time (excl. cross-sectional)</button>
+        <button class="seg" data-val="all">All designs</button>
+      </div>
     </div>
 
     <div class="card">
       <h3>Core labor-market outcomes</h3>
-      <p class="caption">Direction across labor demand (vacancies/postings), employment &amp; hiring, and wages &amp; earnings. Hover any color segment to inspect those specific findings and estimates.</p>
+      <p class="caption">Direction across labor demand (vacancies/postings), employment &amp; hiring, and wages &amp; earnings. Hover or click any color block to inspect studies.</p>
+      <div class="legend lm-card-legend">
+        <span><i class="sw" style="background:var(--worse)"></i>Contraction (lower jobs, demand, or pay; higher layoffs)</span>
+        <span><i class="sw" style="background:var(--null)"></i>No clear change</span>
+        <span><i class="sw" style="background:var(--better)"></i>Expansion (higher jobs, demand, or pay)</span>
+        <span><i class="sw" style="background:var(--grey)"></i>Mixed or descriptive</span>
+      </div>
       <div id="lm-chart-outcomes"></div>
     </div>
 
     <div class="card">
       <h3>Automation / substitution vs. augmentation / complementarity</h3>
-      <p class="caption">Employment &amp; labor demand split by whether the measure captures substitution or complementarity. Hover any color segment to inspect the findings and printed estimates.</p>
+      <p class="caption">All core labor-market outcomes (employment, labor demand, and wages) for studies that explicitly separate automating/substituting from augmenting/complementing AI exposure. Hover or click any color block to inspect studies.</p>
+      <div class="legend lm-card-legend">
+        <span><i class="sw" style="background:var(--worse)"></i>Contraction (lower jobs, demand, or pay)</span>
+        <span><i class="sw" style="background:var(--null)"></i>No clear change</span>
+        <span><i class="sw" style="background:var(--better)"></i>Expansion (higher jobs, demand, or pay)</span>
+        <span><i class="sw" style="background:var(--grey)"></i>Mixed or descriptive</span>
+      </div>
       <div id="lm-chart-channel"></div>
+      <p class="meta" id="lm-channel-note" style="margin-top:8px"></p>
+    </div>
+
+    <div class="card" id="lm-wages-card">
+      <h3>Wages &amp; earnings: dispersion behind the averages</h3>
+      <p class="caption" id="lm-wages-caption">The studies with a main wage finding, by direction, split by channel, career stage, scale or data type. Hover or click any color block to inspect studies.</p>
+      <div class="lm-fgroup" id="lm-wages-controls" style="margin:0 0 10px">
+        <span class="lm-flabel">Slice wages by</span>
+        <button class="seg on" data-wdim="channel">Automation vs. aug.</button>
+        <button class="seg" data-wdim="career_stage">Career stage</button>
+        <button class="seg" data-wdim="scale">Scale</button>
+        <button class="seg" data-wdim="data_source">Data type</button>
+      </div>
+      <div class="legend lm-card-legend">
+        <span><i class="sw" style="background:var(--worse)"></i>Lower wages or earnings</span>
+        <span><i class="sw" style="background:var(--null)"></i>No clear change</span>
+        <span><i class="sw" style="background:var(--better)"></i>Higher wages or earnings</span>
+        <span><i class="sw" style="background:var(--grey)"></i>Mixed or descriptive</span>
+      </div>
+      <div id="lm-chart-wages"></div>
     </div>
   </section>
 
-  <!-- SECTION 03: ENTRY-LEVEL VS SENIOR DEEP DIVE -->
-  <section id="entry-level">
-    <h2><span class="num">03</span>Deep dive: entry-level vs. senior workers</h2>
-    <p class="lead">When do studies find a junior penalty versus no effect or a gain? Slice findings for <strong>entry-level / junior</strong> or <strong>senior / experienced</strong> workers (employment, hiring, labor demand, and wages; excluding AI-skill-only postings) by data type, country, identification, treatment intensity, entry-level definition, or automation vs. augmentation.</p>
+  <!-- SECTION 03: REORGANISATION OF WORK -->
+  <section id="reorganisation">
+    <h2><span class="num">03</span>Reorganisation of work</h2>
+    <p class="lead">Beyond headcount and pay, a smaller set of studies tracks how the tasks and skills inside jobs are changing. For experimental evidence on how AI shifts performance across tasks of different complexity, see <a href="analysis.html#complexity">Experimental Evidence</a>.</p>
 
-    <div class="lm-filterbar" id="lm-el-controls">
-      <div class="lm-fgroup" data-elfilter="dim">
-        <span class="lm-flabel">Slice by</span>
-        <button class="seg on" data-val="data_source">Data type</button>
-        <button class="seg" data-val="country">Country</button>
-        <button class="seg" data-val="id_strategy">Identification</button>
-        <button class="seg" data-val="treatment_intensity_type">Treatment intensity</button>
-        <button class="seg" data-val="seniority_def">Entry-level definition</button>
-        <button class="seg" data-val="channel">Automation vs. aug.</button>
-        <button class="seg" data-val="controls_confounders">Controls &amp; confounders</button>
-        <button class="seg" data-val="pre_trends_tested">Pre-trends tested</button>
-        <button class="seg" data-val="sector_focus">Sector</button>
+    <div class="card" id="lm-taskshift-card">
+      <h3>What is actually observed?</h3>
+      <p class="caption" id="lm-ts-caption"></p>
+      <!-- drawn by js/labor_market.js from the rows of the chart itself -->
+      <div class="legend lm-card-legend" id="lm-ts-legend"></div>
+      <div id="lm-chart-taskshift"></div>
+      <p class="meta" style="margin-top:12px"><strong>Note:</strong> The groups were assigned by hand from the model-written summaries of the <span data-ts-n>18</span> studies shown here (<code>labeling/t3/v3_task_shift_kinds.csv</code>); no person has checked them against the papers. None of the <span data-ts-n>18</span> studies shown here identifies <em>specific</em> newly created tasks beyond AI-tool and machine-learning roles: Denmark's <em>Still Waters, Rapid Currents</em> records self-reported new tasks in a survey without naming them, so it sits in <em>Rebalancing</em>. <em>Winners &amp; Losers</em> is coded under labor demand in the record, not task shift; it was added by hand to <em>Shift toward AI / technical / higher-value work</em> for the rise it reports in demand for AI-chatbot development (+179%) and machine-learning programming (+24%). <em>Other</em> holds studies that the record tags as task shift but that do not measure a change in the tasks of a job.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 04: ENTRY-LEVEL VS SENIOR WORK -->
+  <section id="entry-level">
+    <h2><span class="num">04</span>Entry-level vs. senior work</h2>
+    <p class="lead">Do studies find a junior penalty, and does it hold up? Entry-level against senior work first, then individual studies tiled by data type (or another dimension), when the evidence arrives, and how the studies deal with confounders. <strong>Only studies that…</strong> keeps the studies that pass every check you tick, in the first three charts.</p>
+
+    <div class="card">
+      <h3>Entry-level against senior work</h3>
+      <p class="caption" id="lm-el-head-caption"></p>
+      <div class="lm-fgroup" id="lm-el-only" style="margin:0 0 10px">
+        <span class="lm-flabel">Only studies that…</span>
       </div>
-      <div class="lm-fgroup" data-elfilter="group">
-        <span class="lm-flabel">Worker group</span>
-        <button class="seg on" data-val="entry_level_junior">Entry-level / junior</button>
-        <button class="seg" data-val="senior_experienced">Senior / experienced</button>
+      <div class="legend lm-card-legend">
+        <span><i class="sw" style="background:var(--worse)"></i>Contraction (lower jobs, demand, or pay)</span>
+        <span><i class="sw" style="background:var(--null)"></i>No clear change</span>
+        <span><i class="sw" style="background:var(--better)"></i>Expansion (higher jobs, demand, or pay)</span>
+        <span><i class="sw" style="background:var(--grey)"></i>Mixed or descriptive</span>
       </div>
+      <div id="lm-el-headline"></div>
     </div>
 
     <div class="card">
       <h3 id="lm-el-title">Entry-level / junior: studies by data type</h3>
-      <p class="caption" id="lm-el-caption">Hover over any color segment to inspect the studies behind it.</p>
+      <div class="lm-filterbar" id="lm-el-controls" style="margin:8px 0 10px">
+        <div class="lm-fgroup" data-elfilter="dim">
+          <span class="lm-flabel">Slice by</span>
+          <button class="seg on" data-val="data_source">Data type</button>
+          <button class="seg" data-val="country">Country</button>
+          <button class="seg" data-val="id_strategy">Identification</button>
+          <button class="seg" data-val="seniority_def">Entry-level definition</button>
+          <button class="seg" data-val="channel">Automation vs. aug.</button>
+          <button class="seg" data-val="controls_confounders">Controls</button>
+          <button class="seg" data-val="pre_trends_tested">Pre-trends</button>
+          <button class="seg" data-val="robustness_checks">Robustness checks</button>
+          <button class="seg" data-val="period_end">Data until</button>
+          <button class="seg" data-val="sector_focus">Sector</button>
+        </div>
+        <div class="lm-fgroup" data-elfilter="group">
+          <span class="lm-flabel">Worker group</span>
+          <button class="seg on" data-val="entry_level_junior">Entry-level / junior</button>
+          <button class="seg" data-val="senior_experienced">Senior / experienced</button>
+        </div>
+      </div>
+      <div class="legend lm-card-legend">
+        <span><i class="sw" style="background:var(--worse)"></i>1 study: contraction / lower pay</span>
+        <span><i class="sw" style="background:var(--null)"></i>1 study: no clear change</span>
+        <span><i class="sw" style="background:var(--grey)"></i>1 study: mixed / descriptive</span>
+        <span><i class="sw" style="background:var(--better)"></i>1 study: expansion / higher pay</span>
+      </div>
+      <p class="caption" id="lm-el-caption">Each tile is one study. Hover a tile for its title and findings; click to open in Section 05.</p>
       <div id="lm-el-chart"></div>
+    </div>
+
+    <div class="card">
+      <h3>When the evidence arrives</h3>
+      <p class="caption" id="lm-tl-caption"></p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px 20px;margin:0 0 10px">
+        <div class="lm-fgroup" id="lm-tl-year">
+          <span class="lm-flabel">Year</span>
+          <button class="seg on" data-year="data">Last year of the data</button>
+          <button class="seg" data-year="pub">Year published</button>
+        </div>
+        <div class="lm-fgroup" id="lm-tl-outcome">
+          <span class="lm-flabel">Outcome</span>
+          <button class="seg on" data-out="emp_dem">Employment &amp; demand</button>
+          <button class="seg" data-out="wages">Wages</button>
+        </div>
+      </div>
+      <div class="lm-fgroup" id="lm-tl-only" style="margin:0 0 10px">
+        <span class="lm-flabel">Only studies that…</span>
+        <button class="seg" data-only="remote" aria-pressed="false">control for remote work</button>
+        <button class="seg" data-only="techcycle" aria-pressed="false" title="An interest-rate or tech-cycle control, excluding tech / IT, or industry × time fixed effects">address the tech-cycle confound</button>
+        <button class="seg" data-only="tech" aria-pressed="false">exclude tech / IT</button>
+      </div>
+      <div id="lm-timeline"></div>
+    </div>
+
+    <div class="card">
+      <h3>How the studies deal with confounders</h3>
+      <p class="caption">Read from each paper's full text (T3 record v3, not yet checked by a person): one bar per question, each study counted once. Click a part of a bar to list its studies below.</p>
+      <div id="lm-checks-summary"></div>
+      <details class="lm-checks-more">
+        <summary>Show the detail: which controls, fixed effects and checks</summary>
+        <p class="caption">A study can name several controls or checks, so a panel's rows can add up to more than the number of studies.</p>
+        <div class="lm-grid3" id="lm-grid-checks"></div>
+      </details>
     </div>
   </section>
 
-  <!-- SECTION 04: STUDY EXPLORER -->
+  <!-- SECTION 05: STUDY EXPLORER -->
   <section id="explorer">
-    <h2><span class="num">04</span>Browse studies &amp; findings</h2>
+    <h2><span class="num">05</span>Browse studies &amp; findings</h2>
     <p class="lead">Every study on this page, as in the <a href="papers.html#labour-market">Database</a>: click a tile to see the studies that report that outcome, or search and filter them. Within a filter any ticked option will do; under Features every ticked feature must hold. Clicking a row, bubble or bar in the sections above narrows the list to the studies behind it.</p>
     <div id="lm-db"><p class="muted">Loading the studies…</p></div>
   </section>
@@ -422,7 +588,7 @@
 <div id="lm-tooltip" class="lm-tooltip" role="tooltip" aria-hidden="true"></div>
 
 <footer class="wrap" style="padding:28px 0 48px;border-top:1px solid var(--line);margin-top:28px;font-size:13px;color:var(--muted)">
-  AI and Work Research Observatory · Track 3 Labor Market Impacts prototype · Data built from <code>labeling/t3/genai_enriched_*.csv</code>.
+  AI and Work Research Observatory · Track 3 Labor Market Impacts prototype · Data built from the labour-market record v3 (<code>labeling/t3/v3/</code>) by <code>scripts/dashboard/build_labor_market_data.py</code>.
 </footer>
 
 <script src="js/labor_shared.js"></script>

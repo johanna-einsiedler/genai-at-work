@@ -2,6 +2,32 @@
 // (papers.html). A plain script: window.LM_SHARED.
 (() => {
   const LABELS = {
+    // v3 controls, fixed effects and robustness checks (4 Dec 2026)
+    none_stated: "None stated",
+    occupation_fe: "Occupation FE",
+    firm_fe: "Firm FE",
+    worker_fe: "Worker FE",
+    industry_time_fe: "Industry × time FE",
+    region_time_fe: "Region × time FE",
+    occupation_time_fe: "Occupation × time FE",
+    time_fe: "Time FE",
+    exclude_covid_period: "Excludes the COVID period",
+    exclude_tech_or_it: "Excludes tech / IT",
+    exclude_remote_capable: "Excludes remote-capable jobs",
+    placebo_shock_date: "Placebo shock date",
+    placebo_unexposed_group: "Placebo unexposed group",
+    alt_exposure_measure: "Other exposure measure",
+    alt_controls_or_fe: "Other controls / FE",
+    alt_estimator: "Other estimator",
+    alt_sample_or_data: "Other sample or data",
+    none_reported: "None reported",
+    holds: "Holds",
+    weakens: "Weakens",
+    fails_or_reverses: "Fails or reverses",
+    mixed: "Mixed",
+    yes_controlled: "Controlled for",
+    yes_main_mechanism: "Main mechanism tested",
+    robustness_only: "In robustness checks only",
     // Outcomes
     employment_hiring: "Employment & hiring",
     labor_demand: "Labor demand",
@@ -28,11 +54,12 @@
     worker_adoption_or_usage: "Worker adoption / use",
     binary_shock_or_group: "Binary shock / group",
     firm_adoption_or_spend: "Firm adoption / spend",
-    custom_text_classification: "Custom text coding",
+    custom_text_classification: "Text-based AI measure",
     ai_skill_mentions: "AI skill mentions",
     experimental_assignment: "Experimental access",
     // Data sources
     public_admin_data: "Public admin data",
+    official_survey_or_census: "Government surveys & census",
     worker_household_survey: "Worker / household survey",
     job_postings: "Job postings",
     online_cvs: "Online CVs / profiles",
@@ -72,9 +99,15 @@
     recent_graduates: "Recent graduates",
     firm_tenure: "Firm tenure",
     not_specified: "Not specified in quote",
+    not_reported: "Not stated in the paper",
+    not_stated_in_paper: "Not stated in the paper",
+    platform_experience_tier: "Platform experience tier",
+    platform_tenure_or_history: "Platform tenure / history",
     // Controls & confounders
     yes_in_record: "Yes (explicit in record)",
     yes_supported: "Yes — pre-trends supported",
+    yes_result_unclear: "Yes — result not reported",
+    no: "No",
     yes_violated_or_mixed: "Yes — violated / mixed",
     yes_mentioned: "Yes — tested (result not in quote)",
     not_applicable: "Not applicable (descriptive / cross-sec.)",
@@ -98,6 +131,8 @@
     "Singapore": "Asia-Pacific", "Philippines": "Asia-Pacific", "Hong Kong": "Asia-Pacific", "South Korea": "Asia-Pacific", "Vietnam": "Asia-Pacific",
     "Colombia": "Latin America", "Chile": "Latin America", "Venezuela": "Latin America", "Brazil": "Latin America",
     "Israel": "Middle East & Africa",
+    "Serbia": "Europe", "Cyprus": "Europe", "Luxembourg": "Europe", "Malta": "Europe", "Austria": "Europe", "Greece": "Europe",
+    "Pakistan": "Asia-Pacific",
   };
 
   window.LM_SHARED = { LABELS, CONTINENT_MAP };
