@@ -20,6 +20,12 @@ its sections and charts, and v3 fills the fields they already read. Nothing in v
 - **Labels** added for v3 codes: government surveys and census, "not stated in the paper", platform tenure, pre-trends
   "no" and "result not reported", and the two fit reasons in the scope note.
 
+- **Controls and robustness (second pass, 4 Dec):** a card at the end of Section 01, "How the studies deal with confounders",
+  with six panels from the v3 full-text reading: confounders controlled for, remote work, fixed effects, pre-trends test,
+  robustness checks, and whether the results hold. A click lists the studies in Section 04. The same fields are on the
+  Database cards and filters, and "robustness checks" is a slice of Section 03 (the "v3 preview" labels are gone). An empty
+  list in v3 is shown as "none stated / none / none reported", or "not applicable" in a study without a regression.
+
 ## To look at in more detail
 
 1. **Who is in and out.** 107 of the 112 studies stay, 20 are new, 5 leave:
@@ -44,14 +50,16 @@ its sections and charts, and v3 fills the fields they already read. Nothing in v
    (`countries_named`, `regions_named`) but not shown.
 7. **Entry-level section.** 33 studies now have a core entry-level finding (18 before); check that the gain is v3 reading
    more groups rather than reading `all_workers` results as junior.
-8. **Unsettled labels.** 132 label cells across the 804 records have no majority (`v3/labels_runs.csv`, status
+8. **"Other" is the largest control and fixed-effect category** (36 and 55 studies). v3 keeps the paper's own terms in
+   `v3/specifications.csv` (`controls_other`, `fixed_effects_other`); harmonising them would split "other" into named groups.
+   Likewise "other sample or data" (65) is the most common robustness check and covers many kinds of check.
+9. **Spot checks of scope.** Some kept studies read like methods papers, e.g. *Partial Identification with Multiple Nonlinear
+   Measurements of a Latent Regressor*; worth a look at whether it is a labour-market study of AI.
+10. **Unsettled labels.** 132 label cells across the 804 records have no majority (`v3/labels_runs.csv`, status
    `unsettled`); the page uses the first reading for them.
 
 ## What v3 has that the page could add
 
-- **Robustness checks and their result** (`robustness_checks`, `robustness_result`), and **pre-trends** now coded from the
-  full text (119 supported, 27 violated or mixed, 61 not tested across the 804) — the Section 03 "v3 preview" dimensions can
-  drop the word preview.
 - **Controls and fixed effects per specification** (`v3/specifications.csv`), with the preferred specification marked.
 - **Numbers with their kind, unit and uncertainty** (`kind`, `value_num`, `se`, `ci_low`, `ci_high`, `p_value`): enough to
   bring back the range of estimates in the hover texts, by kind and sign convention, and to compute significance from the

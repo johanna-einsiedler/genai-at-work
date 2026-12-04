@@ -68,6 +68,30 @@
     years_experience_posting: "Uses the minimum years-of-experience requirement stated in job advertisements (e.g. 0–2 years).",
     recent_graduates: "Tracks cohorts of recent university or degree graduates entering the labor market.",
     not_reported: "The paper refers to junior or entry-level workers without stating the threshold.",
+    // controls, fixed effects and robustness checks (T3 record v3)
+    remote_work_wfh: "Controls for remote work or teleworkability (e.g. the Dingel–Neiman index, remote-job share).",
+    interest_rates_tech_cycle: "Controls for the 2022–23 rate rises, the post-COVID tech boom and bust, or the business cycle.",
+    covid_rebound: "Controls for the pandemic shock and the 2020–22 hiring surge and its reversal.",
+    offshoring_trade: "Controls for offshorability, outsourcing, trade exposure or immigration.",
+    pre_genai_automation_rbtc: "Controls for routine-task intensity, earlier software, robots or prior automation.",
+    education_demographics: "Controls for workers' age, education, gender or experience.",
+    firm_financials_size: "Controls for firm size, revenue, profitability, R&D or capital intensity.",
+    none_stated: "A regression without confounder controls stated in the paper.",
+    none_reported: "No robustness check beyond the main specification is reported.",
+    exclude_covid_period: "Drops 2020–21, or uses a pre-COVID baseline.",
+    exclude_tech_or_it: "Drops the tech sector, IT occupations or tech firms.",
+    exclude_remote_capable: "Drops or separates remote-capable jobs.",
+    placebo_shock_date: "Fake treatment dates before the real shock.",
+    placebo_unexposed_group: "Tests the outcome where no effect is expected, e.g. low-exposure occupations.",
+    alt_exposure_measure: "Repeats the analysis with another exposure index or threshold.",
+    alt_controls_or_fe: "Adds or changes controls or fixed effects.",
+    alt_estimator: "Another estimator, e.g. Callaway–Sant'Anna for staggered timing, synthetic control or matching.",
+    alt_sample_or_data: "Another data source, period, geography or sample restriction.",
+    holds: "The paper reports that its results hold under the checks.",
+    weakens: "The results hold in direction but weaken under the checks.",
+    fails_or_reverses: "The results do not survive the checks, or reverse.",
+    yes_controlled: "Remote work is controlled for.",
+    yes_main_mechanism: "Remote work is the explanation the paper tests.",
     platform_tenure_or_history: "Seniority from a freelancer's history on the platform: time on it, past jobs, earnings or reviews.",
     not_specified: "The extracted quote refers to 'junior' or 'entry-level' workers without printing the exact threshold (flagged for full-text v3).",
   };
@@ -262,7 +286,7 @@
     else if (field === "data_source") subPapers = papers.filter((p) => primarySource(p) === key);
     else if (field === "country") subPapers = papers.filter((p) => p.countries.includes(key));
     else if (field === "seniority_def") subPapers = papers.filter((p) => (FINDINGS_BY_PID.get(p.id) || []).some((f) => f.career_stage !== "all_workers" && f.seniority_def === key));
-    else subPapers = papers.filter((p) => p[field] === key);
+    else subPapers = papers.filter((p) => (Array.isArray(p[field]) ? p[field].includes(key) : p[field] === key));
 
     const defKey = field === "id_strategy" && key === "none" ? "none_id" : key;
     let defText = DEFS[defKey] || "";
@@ -463,12 +487,35 @@
       },
     ];
 
-    const grid = document.getElementById("lm-grid3");
+    drawDotGrid(document.getElementById("lm-grid3"), panels, 0);
+
+    // how the studies deal with confounders (T3 record v3, read from the full text, 4 Dec 2026). A study can name several
+    // controls, fixed effects or checks, so the rows of a panel can add up to more than the number of studies.
+    const NONE = { none: "None", none_stated: "None stated", none_reported: "None reported", not_applicable: "Not applicable (descriptive)", no: "No test reported" };
+    const checks = [
+      { title: "Confounders controlled for", caption: "In the preferred specification", field: "controls_confounders",
+        entries: countBy(papers, (p) => p.controls_confounders), labelMap: NONE },
+      { title: "Remote work", caption: "A key confounder for entry-level findings", field: "controls_remote_work",
+        entries: countBy(papers, (p) => p.controls_remote_work), labelMap: { ...NONE, no: "Not controlled for" } },
+      { title: "Fixed effects", caption: "In the preferred specification", field: "fixed_effects",
+        entries: countBy(papers, (p) => p.fixed_effects), labelMap: NONE },
+      { title: "Pre-trends test", caption: "Event study or parallel-trends check before the shock", field: "pre_trends_tested",
+        entries: countBy(papers, (p) => p.pre_trends_tested), labelMap: NONE },
+      { title: "Robustness checks", caption: "Reported beyond the main specification", field: "robustness_checks",
+        entries: countBy(papers, (p) => p.robustness_checks), labelMap: NONE },
+      { title: "Do the results hold?", caption: "The paper's own reading of its robustness checks", field: "robustness_result",
+        entries: countBy(papers, (p) => p.robustness_result), labelMap: NONE },
+    ];
+    drawDotGrid(document.getElementById("lm-grid-checks"), checks, 3);
+  }
+
+  function drawDotGrid(grid, panels, colOffset) {
+    if (!grid) return;
     const tt = document.getElementById("lm-tooltip");
 
     grid.innerHTML = panels.map((pan, idx) => {
       const maxV = Math.max(1, ...pan.entries.map((e) => e[1]));
-      const col = DOT_COLORS[idx % DOT_COLORS.length];
+      const col = DOT_COLORS[(idx + colOffset) % DOT_COLORS.length];
       const rowsHtml = pan.entries.map(([k, v]) => {
         const pct = Math.max(6, (100 * v) / maxV);
         const isOn = state.activeFilter && state.activeFilter.field === pan.field && state.activeFilter.value === k;
@@ -845,8 +892,10 @@
       else if (af.field === "shock_int") {
         const [s, i] = af.value.split("|");
         if (p.shock_event !== s || p.treatment_intensity_type !== i) return false;
-      } else if (["shock_event", "treatment_intensity_type", "id_strategy", "sector_focus", "scale"].includes(af.field)) {
+      } else if (["shock_event", "treatment_intensity_type", "id_strategy", "sector_focus", "scale", "pre_trends_tested", "robustness_result", "controls_remote_work"].includes(af.field)) {
         if (p[af.field] !== af.value) return false;
+      } else if (["controls_confounders", "fixed_effects", "robustness_checks"].includes(af.field)) {
+        if (!(p[af.field] || []).includes(af.value)) return false;
       }
     }
     return true;
@@ -874,8 +923,9 @@
       treatment_intensity_type: "treatment intensity",
       seniority_def: "entry-level definition",
       channel: "automation vs. augmentation channel",
-      controls_confounders: "confounder controls (v3 preview)",
-      pre_trends_tested: "pre-trends test (v3 preview)",
+      controls_confounders: "confounder controls",
+      pre_trends_tested: "pre-trends test",
+      robustness_checks: "robustness checks",
       sector_focus: "sector",
     };
     const groupLabels = {
@@ -907,6 +957,7 @@
       else if (state.elDim === "seniority_def") keys = [f.seniority_def];
       else if (state.elDim === "channel") keys = [f.channel];
       else if (state.elDim === "controls_confounders") keys = p.controls_confounders || ["needs_full_text"];
+      else if (state.elDim === "robustness_checks") keys = p.robustness_checks || ["none_reported"];
       else if (state.elDim === "pre_trends_tested") keys = [p.pre_trends_tested || "needs_full_text"];
       else if (state.elDim === "sector_focus") keys = [p.sector_focus];
       keys.forEach((k) => {

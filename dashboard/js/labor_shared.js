@@ -2,6 +2,32 @@
 // (papers.html). A plain script: window.LM_SHARED.
 (() => {
   const LABELS = {
+    // v3 controls, fixed effects and robustness checks (4 Dec 2026)
+    none_stated: "None stated",
+    occupation_fe: "Occupation FE",
+    firm_fe: "Firm FE",
+    worker_fe: "Worker FE",
+    industry_time_fe: "Industry × time FE",
+    region_time_fe: "Region × time FE",
+    occupation_time_fe: "Occupation × time FE",
+    time_fe: "Time FE",
+    exclude_covid_period: "Excludes the COVID period",
+    exclude_tech_or_it: "Excludes tech / IT",
+    exclude_remote_capable: "Excludes remote-capable jobs",
+    placebo_shock_date: "Placebo shock date",
+    placebo_unexposed_group: "Placebo unexposed group",
+    alt_exposure_measure: "Other exposure measure",
+    alt_controls_or_fe: "Other controls / FE",
+    alt_estimator: "Other estimator",
+    alt_sample_or_data: "Other sample or data",
+    none_reported: "None reported",
+    holds: "Holds",
+    weakens: "Weakens",
+    fails_or_reverses: "Fails or reverses",
+    mixed: "Mixed",
+    yes_controlled: "Controlled for",
+    yes_main_mechanism: "Main mechanism tested",
+    robustness_only: "In robustness checks only",
     // Outcomes
     employment_hiring: "Employment & hiring",
     labor_demand: "Labor demand",

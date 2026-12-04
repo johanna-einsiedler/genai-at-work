@@ -82,6 +82,12 @@ def _year(v):
     return int(m.group(1)) if m else 0
 
 
+def _none(p, code):
+    """The value of an empty list of controls, fixed effects or checks: not applicable in a study without a regression
+    (descriptive, or no identification strategy), else the code for 'none'."""
+    return "not_applicable" if p["research_design"] == "descriptive" or p["identification_strategy"] == "none" else code
+
+
 def _uncertainty(r):
     """The printed uncertainty of a v3 result as one short string: standard error, interval, p-value or stars."""
     out = []
@@ -183,11 +189,13 @@ def main():
             "post_shock_months": p["post_shock_months"],
             "instrument": instrument.get(rid, "not_applicable"),
             "controls_remote_work": p["controls_remote_work"],
-            "controls_confounders": _split(p["controls_confounders"]),
-            "fixed_effects": _split(p["fixed_effects"]),
+            # an empty list in v3 is a regression without them, or no regression at all (a descriptive study): said so, so that
+            # every study has a value in the charts
+            "controls_confounders": _split(p["controls_confounders"]) or [_none(p, "none_stated")],
+            "fixed_effects": _split(p["fixed_effects"]) or [_none(p, "none")],
             "pre_trends_tested": p["pre_trends_tested"],
-            "robustness_checks": _split(p["robustness_checks"]),
-            "robustness_result": p["robustness_result"],
+            "robustness_checks": _split(p["robustness_checks"]) or [_none(p, "none_reported")],
+            "robustness_result": p["robustness_result"] or "not_applicable",
             "sector_focus": p["sector_focus"],
             "exposure_channel": p["exposure_channel"],
             "focus_topic": p["focus_topic"],
