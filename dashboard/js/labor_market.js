@@ -1044,27 +1044,10 @@
   const elOnlyPasses = (p) => [...state.elOnly].every((k) => { const c = EL_ONLY.find((x) => x[0] === k); return !c || c[2](p); });
   const periodBucket = (p) => (!p.period_end ? "Not stated" : p.period_end <= 2023 ? "Up to 2023" : p.period_end === 2024 ? "2024" : "2025–26");
 
-  // Questions to ask (4 Dec 2026): each sets the slice, the worker group and the checks of Section 03, so a reader can follow the
-  // entry-level debate step by step; the numbers are whatever the data give, nothing is written into the page
-  const EL_QUESTIONS = [
-    ["Do juniors and seniors differ?", { dim: "seniority_def", group: "entry_level_junior", only: [] }],
-    ["Does it depend on the data?", { dim: "data_source", group: "entry_level_junior", only: [] }],
-    ["Does it survive remote-work controls?", { dim: "data_source", group: "entry_level_junior", only: ["remote"] }],
-    ["Do the pre-trends hold?", { dim: "pre_trends_tested", group: "entry_level_junior", only: [] }],
-    ["Is it only in recent data?", { dim: "period_end", group: "entry_level_junior", only: [] }],
-  ];
   function syncElOnly() {
     document.querySelectorAll("#lm-el-only button[data-only], #lm-tl-only button[data-only]").forEach((b) => {
       const on = state.elOnly.has(b.dataset.only); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
     });
-  }
-
-  function applyElPreset(cfg) {
-    state.elDim = cfg.dim; state.elGroup = cfg.group; state.elOnly = new Set(cfg.only);
-    document.querySelectorAll('#lm-el-controls .lm-fgroup[data-elfilter="dim"] .seg').forEach((b) => b.classList.toggle("on", b.dataset.val === cfg.dim));
-    document.querySelectorAll('#lm-el-controls .lm-fgroup[data-elfilter="group"] .seg').forEach((b) => b.classList.toggle("on", b.dataset.val === cfg.group));
-    syncElOnly();
-    renderEntryLevelDeepDive();
   }
 
   function wireElOnly() {
@@ -1073,14 +1056,7 @@
       document.querySelectorAll("#lm-tl-year button[data-year]").forEach((x) => x.classList.toggle("on", x === btn));
       renderEntryLevelDeepDive();
     }));
-    const q = document.getElementById("lm-el-questions");
-    if (q) {
-      q.insertAdjacentHTML("beforeend", EL_QUESTIONS.map(([l], i) => `<button class="seg" data-q="${i}">${esc(l)}</button>`).join(""));
-      q.querySelectorAll("button[data-q]").forEach((b) => b.addEventListener("click", () => {
-        q.querySelectorAll("button[data-q]").forEach((x) => x.classList.toggle("on", x === b));
-        applyElPreset(EL_QUESTIONS[+b.dataset.q][1]);
-      }));
-    }
+
     const host = document.getElementById("lm-el-only");
     if (!host) return;
     host.insertAdjacentHTML("beforeend", EL_ONLY.map(([k, l]) => `<button class="seg" data-only="${esc(k)}" aria-pressed="false">${esc(l)}</button>`).join(""));
@@ -1126,11 +1102,32 @@
       years.forEach((y) => {
         const here = dots.filter((d) => d.bucket === b && d.year === y).sort((a, c) => a.cls.localeCompare(c.cls));
         html += `<div class="lm-tl-c lm-tl-${b === "other" ? "mixed" : b}">` + here.map((d) =>
-          `<span class="lm-tl-dot ${d.cls}" data-pid="${esc(d.pid)}" title="${esc(`${d.name}: ${d.p.title} (data ${d.p.period_start || "?"}–${d.p.period_end || "?"})`)}"></span>`).join("") + `</div>`;
+          `<span class="lm-tl-dot ${d.cls}" data-pid="${esc(d.pid)}" data-cls="${d.cls}" aria-label="${esc(`${d.name}: ${d.p.title}`)}"></span>`).join("") + `</div>`;
       });
     });
     html += `</div><p class="lm-tl-key"><span class="lm-tl-dot junior"></span>Entry-level / junior <span class="lm-tl-dot senior"></span>Senior / experienced · a study with findings for both groups has a dot of each colour.</p>`;
     host.innerHTML = html;
+    const tt = document.getElementById("lm-tooltip");
+    const DIRN = { contraction_or_loss: "loss", expansion_or_gain: "gain", no_clear_change: "no clear change", reallocation_or_descriptive: "descriptive", mixed: "mixed" };
+    host.querySelectorAll(".lm-tl-dot[data-pid]").forEach((el) => {
+      el.addEventListener("mouseenter", (ev) => {
+        const d = dots.find((x) => x.pid === el.dataset.pid && x.cls === el.dataset.cls);
+        if (!d) return;
+        const p = d.p, cs = d.cls === "junior" ? "entry_level_junior" : "senior_experienced";
+        const fs = coreRows.filter((f) => f.pid === d.pid && f.career_stage === cs);
+        const au = String(p.authors || "").split(";")[0].trim();
+        const who = [au ? `${au.split(",")[0]}${String(p.authors).includes(";") ? " et al." : ""}` : "", String(p.pub_date || "").slice(0, 4)].filter(Boolean).join(", ");
+        tt.innerHTML = `<div class="lm-tt-head"><span class="lm-tt-title">${esc(p.title)}</span></div>`
+          + `<div class="lm-tt-def">${esc([who, `data ${p.period_start || "?"}–${p.period_end || "?"}`, placeOf(p), lbl(primarySource(p))].filter(Boolean).join(" · "))}</div>`
+          + `<div class="lm-tt-sec"><div class="lm-tt-sec-label">${esc(d.name)} findings</div>`
+          + fs.slice(0, 5).map((f) => `<div class="lm-tt-ex">${esc(f.outcome || lbl(f.type))}${f.estimate ? `: ${esc(f.estimate)}` : ""} <span class="meta">(${esc(DIRN[f.econ_dir] || f.econ_dir || "")})</span></div>`).join("")
+          + (fs.length > 5 ? `<div class="meta">and ${fs.length - 5} more</div>` : "") + `</div>`
+          + `<div class="lm-tt-hint">Click the dot to list the study in Section 04</div>`;
+        tt.style.display = "block"; tt.setAttribute("aria-hidden", "false"); positionTooltip(tt, ev);
+      });
+      el.addEventListener("mousemove", (ev) => { if (tt.style.display === "block") positionTooltip(tt, ev); });
+      el.addEventListener("mouseleave", () => { tt.style.display = "none"; tt.setAttribute("aria-hidden", "true"); });
+    });
     host.querySelectorAll(".lm-tl-dot[data-pid]").forEach((el) => el.addEventListener("click", () => {
       const p = PAPER_MAP.get(el.dataset.pid);
       state.activeFilter = { field: "pid_set", value: new Set([el.dataset.pid]), label: p.title };
@@ -1151,7 +1148,7 @@
       .map(([c, l]) => { const r = coreRows.filter((f) => f.career_stage === c), n = new Set(r.map((f) => f.pid)).size; return { label: l, sub: `${n} ${n === 1 ? "study" : "studies"}`, rows: r }; })
       .filter((x) => x.rows.length);
     document.getElementById("lm-el-head-caption").textContent = `Each study counted once per bar by the direction of its core labor-market findings for that group (for the gap: loss means juniors lose relative to seniors).`
-      + (only.length ? ` Only studies that ${only.join(" and ")}.` : " All studies; tick checks above to keep only the studies that pass them.");
+      + (only.length ? ` Only studies that ${only.join(" and ")}.` : " All studies; tick a check to keep only the studies that pass it, here, in the slice and in the timeline.");
     if (headSpecs.length) renderDirBars("lm-el-headline", headSpecs);
     else document.getElementById("lm-el-headline").innerHTML = `<p class="meta">No study passes every ticked check.</p>`;
 
