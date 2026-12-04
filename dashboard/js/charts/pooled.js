@@ -63,6 +63,9 @@ export async function drawPooled(root, ctx) {
   tableFold.innerHTML = `<summary>The pooled estimates as a table, with the checks</summary>`;
   const tableHost = document.createElement("div"); tableFold.appendChild(tableHost);
   root.append(controls, byRow, what, figHost, tableFold, extra);
+  // not shown for now (the user, 4 Dec 2026): the table with the checks, and per kind of measure the forest plot of its
+  // estimates and the table of each study left out in turn. They are still built, so taking the two lines away brings them back
+  tableFold.hidden = true; extra.hidden = true;
   const foot = document.createElement("div"); root.appendChild(foot);
   const method = document.createElement("details"); method.className = "more pooled-method"; root.appendChild(method);
   foot.innerHTML = (thin.length ? `<p class="count">Fewer than five studies with a variance, not pooled: ${thin.map((v) => `${esc(v.label)} (${v.rows_with_variance} of ${v.rows_on_scale} estimates with a variance, ${v.studies_with_variance} of ${v.studies_on_scale} studies)`).join("; ")}.</p>` : "")
