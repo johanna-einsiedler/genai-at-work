@@ -252,3 +252,18 @@ We ran a first-pass agent enrichment over the existing `v2` records and quotes f
 - **Freelancing seniority:** four papers mention experience tiers or skill levels with no result by tier in the `v2` quotes: `a533279894d0` (*AI and Freelancers: Has the Inflection Point Arrived?*), `d4c871c0b545` (*Worker Repositioning*), `91d34aa18ba3` (*Strategic Responses*), `8161a65c81e0` (*Human Capital, AI, and Labor Commoditization*).
 - **Possible duplicate:** `204655ba5d96` and `d3667fda83a6` (same data, design and almost the same findings); check before extracting both.
 - **Bibliography join:** `index.csv` + `missing_pdf_20261203.csv` matched **55 / 143** GenAI papers for `authors` and `pub_date`; the remaining 88 need a join against the master search/bibliography table.
+
+---
+
+## 6. Tightening `task_shift` (Task & Skill Reallocation) in Future Filtering / `v4`
+
+Reviewing the 17 GenAI papers tagged `task_shift` in `v3` (`labeling/t3/v3_task_shift_kinds.csv`) shows that the category is currently too broad to treat as a single headline chart. To make task reallocation clean and interpretable, future filtering / extraction should:
+
+1. **Restrict core `task_shift` to direct changes in work content** (currently only ~7–8 GenAI papers):
+   - **Within-posting skill/task mix** (e.g., Creative Hybrids in China, Data Science MLOps vs. R/A-B testing, exposed task share in US postings).
+   - **Within-job worker task allocation** (e.g., new chatbot-enabled tasks in Denmark, coder rotation toward strategic tasks).
+2. **Separate out non-task-shift constructs currently mixed in:**
+   - **Pure exposure/automation-potential mappings** (e.g. `e6175dd662f0` mapping automation potential of Russian job postings without measuring a temporal shift) → belong in Exposure (T2), not T3 `task_shift`.
+   - **Cross-occupation employment / hiring shares** (e.g. `5ec4f0ae4daa` exposed employment share, `a8e1447905d6` senior hiring share) → belong under `employment_hiring` / `labor_demand` composition, not within-job task reallocation.
+   - **Freelance contract pricing / bidding format** (e.g. `14a74f8e91de` fixed-price share & median bid, `5afa0da6ea95` `log(Budget)`) → belong under `wages_earnings` / platform contracting.
+3. **Deduplicate working-paper versions:** Check near-duplicate pairs (e.g., `91d34aa18ba3` *Strategic Responses to Technological Change* and `d4c871c0b545` *Worker Repositioning and Technological Change*) so the same underlying study is not counted twice.

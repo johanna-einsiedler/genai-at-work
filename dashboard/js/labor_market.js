@@ -931,70 +931,167 @@
       { label: "Augmentation / complementarity", sub: "Assistance, human-AI collaboration", rows: empDem.filter((f) => f.channel === "augmentation_complementarity") },
       { label: "General / undifferentiated", sub: "Overall exposure or adoption", rows: empDem.filter((f) => f.channel === "general_undifferentiated") },
     ]);
-    renderChannelPairs();
+    renderWagesFocus();
     renderTaskShift();
   }
 
-  // Studies that estimate both channels: within a study the data, period and method are the same, so the two channels can be
-  // set side by side (4 Dec 2026). Core labor-market findings under the section's settings; a study is placed per channel as in
-  // the bars (loss, no clear change, gain, mixed).
-  function renderChannelPairs() {
-    const host = document.getElementById("lm-chart-pairs");
+  // Wages & earnings focus (replaces "The same study, both channels", 4 Dec 2026): slices wages_earnings
+  // by channel, career stage, scale, or primary data source using the standard study-level direction bars.
+  state.wDim = "channel";
+  let wWired = false;
+  function renderWagesFocus() {
+    const host = document.getElementById("lm-chart-wages");
     if (!host) return;
-    const rows = filteredFindings().filter((f) => ["employment_hiring", "labor_demand", "wages_earnings"].includes(f.type));
-    const A = "automation_substitution", G = "augmentation_complementarity";
-    const pids = [...new Set(rows.map((f) => f.pid))].filter((pid) => rows.some((f) => f.pid === pid && f.channel === A) && rows.some((f) => f.pid === pid && f.channel === G));
-    const NAME = { loss: "Loss", null: "No clear change", gain: "Gain", other: "Mixed / descriptive" };
-    const score = { loss: 0, null: 1, other: 1, gain: 2 };
-    let better = 0, same = 0, worse = 0;
-    const lines = pids.map((pid) => {
-      const p = PAPER_MAP.get(pid);
-      const a = studyBuckets(rows.filter((f) => f.pid === pid && f.channel === A)).get(pid);
-      const g = studyBuckets(rows.filter((f) => f.pid === pid && f.channel === G)).get(pid);
-      const v = score[g] > score[a] ? "augmentation better" : score[g] < score[a] ? "automation better" : "same";
-      if (v === "augmentation better") better++; else if (v === "automation better") worse++; else same++;
-      return { pid, p, a, g, v };
-    }).sort((x, y) => (score[y.g] - score[y.a]) - (score[x.g] - score[x.a]) || x.p.title.localeCompare(y.p.title));
-    document.getElementById("lm-pair-caption").textContent = pids.length
-      ? `${pids.length} studies estimate both channels for employment, labor demand or wages. Within a study the data, period and method are the same, so this is the cleanest comparison. Ranking gain above no clear change or mixed, and those above loss, augmentation comes out better in ${better}, the same in ${same}, and automation better in ${worse}. Click a study to list it below.`
-      : "No study estimates both channels under the current settings.";
-    host.innerHTML = pids.length ? `<table class="lm-pairs"><thead><tr><th>Study</th><th>Automation / substitution</th><th>Augmentation / complementarity</th><th></th></tr></thead><tbody>`
-      + lines.map((x) => `<tr data-pid="${esc(x.pid)}"><td>${esc(x.p.title)}<div class="meta">${esc(lbl(primarySource(x.p)))}${x.p.countries.length ? " · " + esc(x.p.countries.map((c) => lbl(c, { "Multi-country": "Several countries" })).join(", ")) : ""}</div></td>`
-        + `<td><span class="lm-pill ${x.a}">${NAME[x.a]}</span></td><td><span class="lm-pill ${x.g}">${NAME[x.g]}</span></td><td class="lm-pair-verdict">${esc(x.v)}</td></tr>`).join("")
-      + `</tbody></table>` : "";
-    host.querySelectorAll("tr[data-pid]").forEach((tr) => tr.addEventListener("click", () => {
-      const p = PAPER_MAP.get(tr.dataset.pid);
-      state.activeFilter = { field: "pid_set", value: new Set([tr.dataset.pid]), label: p.title };
-      renderGrid3(); renderExplorer();
-      document.getElementById("explorer").scrollIntoView({ behavior: "smooth", block: "start" });
-    }));
+    if (!wWired) {
+      wWired = true;
+      document.querySelectorAll("#lm-wages-controls button[data-wdim]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.wDim = btn.dataset.wdim;
+          document.querySelectorAll("#lm-wages-controls button[data-wdim]").forEach((b) => b.classList.toggle("on", b === btn));
+          renderWagesFocus();
+        });
+      });
+    }
+    const wRows = filteredFindings().filter((f) => f.type === "wages_earnings");
+    const nStudies = new Set(wRows.map((f) => f.pid)).size;
+    const cap = document.getElementById("lm-wages-caption");
+    if (cap) {
+      cap.textContent = `${nStudies} studies (${wRows.length} main findings) under current filters. Aggregate wage findings look evenly split because gains and losses concentrate in different groups — hover or click any color block to inspect studies.`;
+    }
+
+    let specs = [];
+    if (state.wDim === "channel") {
+      specs = [
+        { label: "Automation / substitution", sub: "Replacement, labor-saving", rows: wRows.filter((f) => f.channel === "automation_substitution") },
+        { label: "Augmentation / complementarity", sub: "Assistance, human-AI collab.", rows: wRows.filter((f) => f.channel === "augmentation_complementarity") },
+        { label: "General / undifferentiated", sub: "Overall exposure or adoption", rows: wRows.filter((f) => f.channel === "general_undifferentiated") },
+      ];
+    } else if (state.wDim === "career_stage") {
+      specs = [
+        { label: "Entry-level / junior", sub: "Young, 0–3 yrs, grads", rows: wRows.filter((f) => f.career_stage === "entry_level_junior") },
+        { label: "Senior / experienced", sub: "Older, experienced, managers", rows: wRows.filter((f) => f.career_stage === "senior_experienced") },
+        { label: "Junior vs. senior gap", sub: "Direct seniority wage gap", rows: wRows.filter((f) => f.career_stage === "junior_vs_senior_gap") },
+        { label: "All workers", sub: "No career-stage split", rows: wRows.filter((f) => f.career_stage === "all_workers") },
+      ].filter((s) => s.rows.length > 0);
+    } else if (state.wDim === "scale") {
+      specs = [
+        { label: "Macro (markets / occs)", sub: "Occupation or regional pay", rows: wRows.filter((f) => (PAPER_MAP.get(f.pid) || {}).scale === "macro") },
+        { label: "Micro (workers)", sub: "Individual earnings & bids", rows: wRows.filter((f) => (PAPER_MAP.get(f.pid) || {}).scale === "micro") },
+        { label: "Meso (firms)", sub: "Firm wage bills & salaries", rows: wRows.filter((f) => (PAPER_MAP.get(f.pid) || {}).scale === "meso") },
+      ].filter((s) => s.rows.length > 0);
+    } else if (state.wDim === "data_source") {
+      const bySrc = new Map();
+      wRows.forEach((f) => {
+        const p = PAPER_MAP.get(f.pid);
+        if (!p) return;
+        const k = primarySource(p);
+        if (!bySrc.has(k)) bySrc.set(k, []);
+        bySrc.get(k).push(f);
+      });
+      specs = [...bySrc.entries()]
+        .sort((a, b) => new Set(b[1].map((r) => r.pid)).size - new Set(a[1].map((r) => r.pid)).size)
+        .map(([k, rs]) => ({ label: lbl(k), sub: "", rows: rs }));
+    }
+    renderDirBars("lm-chart-wages", specs);
   }
 
-  // Task shift (4 Dec 2026): what the studies that report a change in the content of work describe, in four kinds. The kind and
-  // the one-line summary are read from each study's v3 findings (labeling/t3/v3_task_shift_kinds.csv), not yet checked by a person.
+  // Reorganisation of work (reconfigured 4 Dec 2026): unit-dot chart grouped by WHAT is actually observed
+  // (new tasks created, rebalancing routine↓/strategic↑, exposed tasks shrinking, shift toward higher-value work, and Other).
   function renderTaskShift() {
     const host = document.getElementById("lm-chart-taskshift");
     if (!host) return;
-    const KINDS = [
-      ["job_content", "Skills and tasks in job ads", "What employers ask for within an occupation changes."],
-      ["repositioning", "Freelancers repositioning", "Workers on online platforms move to other kinds of work, or bid differently."],
-      ["job_mix", "The mix of jobs", "Demand or employment shifts between more and less exposed occupations."],
-      ["tasks_within", "Tasks within jobs", "Workers take on new tasks or change how they split their time."],
+    const tt = document.getElementById("lm-tooltip");
+
+    const extraIds = new Set(["ef4a98fde0de"]); // Winners & Losers (coded labor_demand, shows substitutable ↓ vs AI-chatbot ↑)
+    const papers = DATA.papers.filter((p) => p.task_shift_kind || extraIds.has(p.id));
+
+    const BUCKET_BY_ID = {
+      "0de0974dc232": "rebalancing", // self-reported new tasks in survey (specific tasks unnamed)
+      "ef4a98fde0de": "growing",     // ML programming +24% & AI-powered chatbots +179% (substitutable -24%)
+      "61cb5f06bde8": "rebalancing",
+      "f9d89ad9b201": "rebalancing",
+      "f4143fe0ff4f": "rebalancing",
+      "91d34aa18ba3": "rebalancing",
+      "d4c871c0b545": "rebalancing",
+      "de3afbe235ac": "shrinking",
+      "3ffb0803430b": "shrinking",
+      "446bc25625ac": "shrinking",
+      "0d026eed1880": "shrinking",
+      "52d051ae6ead": "growing",
+      "5afa0da6ea95": "growing",
+      "56375ceaf495": "other",
+      "5ec4f0ae4daa": "other",
+      "a8e1447905d6": "other",
+      "14a74f8e91de": "other",
+      "e6175dd662f0": "other",
+    };
+
+    const ROWS = [
+      ["new_tasks", "New tasks created (specific)", "Studies identifying specific newly created tasks", "var(--green)"],
+      ["rebalancing", "Rebalancing (routine ↓, AI/strategic ↑)", "Drop in routine work paired with complementary/AI growth", "var(--c3)"],
+      ["shrinking", "Exposed / routine tasks shrinking", "Declining share of exposed tasks or skill mentions", "var(--worse)"],
+      ["growing", "Shift toward AI / technical / higher-value", "Movement into AI-chatbot, ML, programming, or higher-budget work", "var(--better)"],
+      ["other", "Other (non-core constructs)", "Decompositions, occ. shares, pricing, static maps", "var(--grey)"],
     ];
-    const papers = DATA.papers.filter((p) => p.task_shift_kind);
-    document.getElementById("lm-ts-caption").textContent = `${papers.length} studies report a shift in tasks rather than, or besides, a change in jobs or pay. They are not gains or losses, so they are not in the bars above: here is what they describe. The grouping and the one-line summaries are read from the studies' findings by a model and not yet checked by a person. Click a study to list it below.`;
-    host.innerHTML = KINDS.map(([k, title, def]) => {
-      const ps = papers.filter((p) => p.task_shift_kind === k);
-      return `<div class="lm-ts"><h4>${esc(title)}</h4><span class="lm-ts-n">${ps.length} ${ps.length === 1 ? "study" : "studies"}</span><p class="lm-ts-def">${esc(def)}</p><ul>`
-        + ps.map((p) => `<li data-pid="${esc(p.id)}"><span class="lm-ts-s">${esc(p.task_shift_summary)}</span> <span class="lm-ts-t">${esc(p.title.length > 80 ? p.title.slice(0, 78) + "…" : p.title)}</span></li>`).join("")
-        + `</ul></div>`;
+
+    const rowOf = (p) => BUCKET_BY_ID[p.id] || "other";
+    const coreCount = papers.filter((p) => rowOf(p) !== "other").length;
+    document.getElementById("lm-ts-caption").textContent =
+      `Each dot is one GenAI study (${coreCount} observing task/skill reorganisation + ${papers.length - coreCount} in Other), grouped by what actually changes rather than data type. Hover any dot for exact findings; click to open in Section 04.`;
+
+    host.innerHTML = ROWS.map(([k, title, sub, bg]) => {
+      const ps = papers.filter((p) => rowOf(p) === k);
+      const dots = ps.map((p) =>
+        `<button type="button" class="lm-ts-dot" data-pid="${esc(p.id)}" data-cat="${esc(title)}" style="width:18px;height:18px;border-radius:50%;background:${bg};border:1.5px solid var(--stroke);cursor:pointer;padding:0;transition:transform 0.12s" aria-label="${esc(p.title)}"></button>`
+      ).join("");
+      return `
+        <div class="lm-dir-row" style="grid-template-columns:230px 1fr 74px;margin:10px 0">
+          <div class="lm-dir-label">${esc(title)}<span class="lm-dir-sub">${esc(sub)}</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:24px">${dots || '<span class="meta">None yet</span>'}</div>
+          <div class="lm-dir-n">${ps.length} ${ps.length === 1 ? "study" : "studies"}</div>
+        </div>`;
     }).join("");
-    host.querySelectorAll("li[data-pid]").forEach((li) => li.addEventListener("click", () => {
-      const p = PAPER_MAP.get(li.dataset.pid);
-      state.activeFilter = { field: "pid_set", value: new Set([li.dataset.pid]), label: p.title };
-      renderGrid3(); renderExplorer();
-      document.getElementById("explorer").scrollIntoView({ behavior: "smooth", block: "start" });
-    }));
+
+    host.querySelectorAll(".lm-ts-dot").forEach((dot) => {
+      const pid = dot.dataset.pid;
+      const p = PAPER_MAP.get(pid);
+      const cat = dot.dataset.cat;
+      dot.addEventListener("mouseenter", (ev) => {
+        dot.style.transform = "scale(1.25)";
+        const fsAll = FINDINGS_BY_PID.get(pid) || [];
+        const fs = (fsAll.filter((f) => f.type === "task_shift").length ? fsAll.filter((f) => f.type === "task_shift") : fsAll).slice(0, 3);
+        const sumTxt = p.task_shift_summary || (pid === "ef4a98fde0de" ? "Substitutable freelance clusters fall (−24%) while ML programming (+24%) and AI-powered chatbot demand (+179%) surge." : "");
+        const fHtml = fs.map((f) => {
+          const est = f.estimate ? `<strong>${esc(f.estimate)}</strong> · ` : "";
+          const dir = f.raw_dir && f.raw_dir !== "not_stated" ? `(${esc(f.raw_dir)}) ` : "";
+          return `<div class="lm-tt-ex">${est}${dir}${esc(f.outcome || "")}</div>`;
+        }).join("");
+        tt.innerHTML = `
+          <div class="lm-tt-head">
+            <span class="lm-tt-title">${esc(p.title.length > 68 ? p.title.slice(0, 66) + "…" : p.title)}</span>
+          </div>
+          <div class="lm-tt-def"><strong>${esc(cat)}</strong> · ${esc(p.countries.join(", "))} · ${esc(p.data_source.map((s) => lbl(s)).join(", "))}<br>${esc(sumTxt)}</div>
+          ${fHtml ? `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Reported metrics</div>${fHtml}</div>` : ""}
+          <div class="lm-tt-hint">Click dot to view study in Section 04</div>`;
+        tt.style.display = "block";
+        tt.setAttribute("aria-hidden", "false");
+        positionTooltip(tt, ev);
+      });
+      dot.addEventListener("mousemove", (ev) => {
+        if (tt.style.display === "block") positionTooltip(tt, ev);
+      });
+      dot.addEventListener("mouseleave", () => {
+        dot.style.transform = "";
+        tt.style.display = "none";
+        tt.setAttribute("aria-hidden", "true");
+      });
+      dot.addEventListener("click", () => {
+        tt.style.display = "none";
+        state.activeFilter = { field: "pid_set", value: new Set([pid]), label: p.title };
+        renderGrid3(); renderExplorer();
+        document.getElementById("explorer").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
   }
 
   function paperMatchesFilter(p, pFindings) {

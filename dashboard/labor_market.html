@@ -423,16 +423,41 @@
       <div id="lm-chart-channel"></div>
     </div>
 
-    <div class="card">
-      <h3>The same study, both channels</h3>
-      <p class="caption" id="lm-pair-caption"></p>
-      <div class="tablewrap" id="lm-chart-pairs"></div>
+    <div class="card" id="lm-wages-card">
+      <h3>Wages &amp; earnings: dispersion behind the averages</h3>
+      <p class="caption" id="lm-wages-caption">Aggregate wage findings look evenly split — slicing by channel, career stage, scale, or data type shows why: substitutable roles and posted salaries tilt down, while augmented roles, senior workers, and micro adopters tilt up. Hover or click any color block to inspect studies.</p>
+      <div class="lm-fgroup" id="lm-wages-controls" style="margin:0 0 12px">
+        <span class="lm-flabel">Slice wages by</span>
+        <button class="seg on" data-wdim="channel">Automation vs. aug.</button>
+        <button class="seg" data-wdim="career_stage">Career stage</button>
+        <button class="seg" data-wdim="scale">Scale</button>
+        <button class="seg" data-wdim="data_source">Data type</button>
+      </div>
+      <div id="lm-chart-wages"></div>
     </div>
 
-    <div class="card">
-      <h3>How work is being reorganised</h3>
+    <div class="card" id="lm-taskshift-card">
+      <h3>Reorganisation of work: what is actually observed?</h3>
       <p class="caption" id="lm-ts-caption"></p>
-      <div class="lm-ts-grid" id="lm-chart-taskshift"></div>
+      <div class="legend" style="margin-bottom:10px">
+        <span><i class="sw round" style="background:var(--green)"></i>New tasks created</span>
+        <span><i class="sw round" style="background:var(--c3)"></i>Rebalancing (routine ↓, strategic/complementary ↑)</span>
+        <span><i class="sw round" style="background:var(--worse)"></i>Exposed / routine tasks shrinking</span>
+        <span><i class="sw round" style="background:var(--better)"></i>Shift toward AI / technical / higher-value work</span>
+        <span><i class="sw round" style="background:var(--grey)"></i>Other (decompositions, occ. shares, pricing, static maps)</span>
+      </div>
+      <div id="lm-chart-taskshift"></div>
+      <div class="grid2" style="margin-top:14px;gap:12px">
+        <div style="background:var(--worse);border:1px solid var(--stroke);border-radius:8px;padding:10px 13px;font-size:12.5px">
+          <strong style="display:block;margin-bottom:4px">What is shrinking</strong>
+          <span class="meta" style="color:var(--ink)">Manual/visual design (−0.5 pp), R (−14.4 pp) &amp; A/B testing (−9.1 pp) in data science, exposed tasks in junior postings (−3.9 pp), skill mentions in exposed jobs (−25%), routine freelance niches.</span>
+        </div>
+        <div style="background:var(--better);border:1px solid var(--stroke);border-radius:8px;padding:10px 13px;font-size:12.5px">
+          <strong style="display:block;margin-bottom:4px">What is growing or emerging</strong>
+          <span class="meta" style="color:var(--ink)">AI-powered chatbot work (+179%) &amp; ML programming (+24%), MLOps (+3.5 pp), branding &amp; communication (+0.5 pp), strategic coding rotation (+0.3 pp), programming (+7.0 pp), self-reported new tasks in Denmark (8–17% of users, unnamed).</span>
+        </div>
+      </div>
+      <p class="meta" style="margin-top:10px"><strong>Methodological note:</strong> No study in the corpus yet identifies <em>specific</em> newly created tasks beyond AI-tool/ML roles (Denmark's <em>Still Waters, Rapid Currents</em> records self-reported new tasks without naming them, so it sits in <em>Rebalancing</em>). <em>Winners &amp; Losers</em> (coded under <code>labor_demand</code>) is included in <em>Shift toward AI / technical / higher-value</em> for its surge in AI-chatbot (+179%) and ML programming (+24%) demand. <em>Other</em> separates non-task-shift constructs currently tagged <code>task_shift</code> in <code>v3</code>.</p>
     </div>
   </section>
 
