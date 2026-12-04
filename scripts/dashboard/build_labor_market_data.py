@@ -2,6 +2,7 @@
 """Build dashboard/data/labor_market/t3_genai.json from enriched T3 GenAI CSVs."""
 
 import csv
+import glob
 import json
 import os
 import re
@@ -197,6 +198,12 @@ def main():
     n_left_out = sum(1 for r in review_rows if r["reason"] == "quote_not_found")
     n_held = sum(1 for r in review_rows if r["reason"] == "number_not_in_quote")
     by_category = collections.Counter(e["category"] for e in excluded_on_review)
+    # the kept records of the track still without a full text: the rows of the latest list of missing PDFs
+    lists = sorted(glob.glob(os.path.join(ROOT, "screening", "abstract", "T3", "pdfs", "missing_pdf_2*.csv")))
+    n_missing_pdf = None
+    if lists:
+        with open(lists[-1], newline="", encoding="utf-8") as f:
+            n_missing_pdf = sum(1 for _ in csv.DictReader(f))
 
     payload = {
         "meta": {
@@ -211,6 +218,7 @@ def main():
             "n_findings_left_out": n_left_out,           # quote not found in the text: off the page, listed for review
             "n_numbers_held": n_held,                    # number not in its quote: finding shown without it, listed for review
             "n_genai_records": len(all_papers),          # the records this page starts from
+            "n_missing_pdf": n_missing_pdf,              # kept at the abstract, no full text yet
             "excluded_non_primary": excluded_reviews,
             "excluded_on_review": excluded_on_review,
             "excluded_by_category": dict(by_category.most_common()),
