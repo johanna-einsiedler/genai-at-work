@@ -1053,11 +1053,17 @@
     ["Do the pre-trends hold?", { dim: "pre_trends_tested", group: "entry_level_junior", only: [] }],
     ["Is it only in recent data?", { dim: "period_end", group: "entry_level_junior", only: [] }],
   ];
+  function syncElOnly() {
+    document.querySelectorAll("#lm-el-only button[data-only], #lm-tl-only button[data-only]").forEach((b) => {
+      const on = state.elOnly.has(b.dataset.only); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+    });
+  }
+
   function applyElPreset(cfg) {
     state.elDim = cfg.dim; state.elGroup = cfg.group; state.elOnly = new Set(cfg.only);
     document.querySelectorAll('#lm-el-controls .lm-fgroup[data-elfilter="dim"] .seg').forEach((b) => b.classList.toggle("on", b.dataset.val === cfg.dim));
     document.querySelectorAll('#lm-el-controls .lm-fgroup[data-elfilter="group"] .seg').forEach((b) => b.classList.toggle("on", b.dataset.val === cfg.group));
-    document.querySelectorAll("#lm-el-only button[data-only]").forEach((b) => { const on = state.elOnly.has(b.dataset.only); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    syncElOnly();
     renderEntryLevelDeepDive();
   }
 
@@ -1078,10 +1084,11 @@
     const host = document.getElementById("lm-el-only");
     if (!host) return;
     host.insertAdjacentHTML("beforeend", EL_ONLY.map(([k, l]) => `<button class="seg" data-only="${esc(k)}" aria-pressed="false">${esc(l)}</button>`).join(""));
-    host.querySelectorAll("button[data-only]").forEach((b) => b.addEventListener("click", () => {
+    // the same checks also sit on the timeline card (remote work, interest rates, tech excluded): one state, both rows in step
+    document.querySelectorAll("#lm-el-only button[data-only], #lm-tl-only button[data-only]").forEach((b) => b.addEventListener("click", () => {
       const k = b.dataset.only;
       state.elOnly.has(k) ? state.elOnly.delete(k) : state.elOnly.add(k);
-      b.classList.toggle("on", state.elOnly.has(k)); b.setAttribute("aria-pressed", state.elOnly.has(k));
+      syncElOnly();
       renderEntryLevelDeepDive();
     }));
   }
@@ -1111,7 +1118,7 @@
     document.getElementById("lm-tl-caption").textContent = `Each dot is one study's core labor-market findings (employment, hiring, labor demand, wages) for one worker group, placed by `
       + (state.tlYear === "pub" ? "the year the study was published" : "the last year of its data")
       + ` and by their direction. ${recent} of ${dots.length} dots fall in 2025–26.`
-      + (state.elOnly.size ? " Only studies that pass the checks ticked above." : "") + " Click a dot to list the study below.";
+      + (state.elOnly.size ? ` Only studies that ${[...state.elOnly].map((k) => (EL_ONLY.find((x) => x[0] === k) || [])[1]).filter(Boolean).join(" and ")}.` : "") + " Click a dot to list the study below.";
     const cols = `150px repeat(${years.length}, minmax(0, 1fr))`;
     let html = `<div class="lm-tl" style="grid-template-columns:${cols}"><div class="lm-tl-h"></div>` + years.map((y) => `<div class="lm-tl-h">${esc(y)}</div>`).join("");
     LANES.forEach(([b, label]) => {
