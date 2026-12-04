@@ -1,6 +1,6 @@
 # T3 `v3` extraction in three passes: draft schemas
 
-**Status:** draft for discussion, 4 December 2026. Nothing here has been run. It takes the fields of
+**Status:** run on 4 December 2026 on all 804 included papers (`labeling/t3/v3/README.md` has the result). One thing differs from this draft: the three passes were run independently and the results linked to the estimands in code afterwards, so that one batch submission was the whole run (Section 1 recommended estimands before results). The rest of this file is the draft as written. It takes the fields of
 `team_notes/t3_v3_extraction_spec.md` (María, 3 December) and sorts them into the three passes Johanna proposed, so that
 every field of the spec has one place: a pass, or a rule in code.
 
