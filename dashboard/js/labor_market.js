@@ -621,15 +621,20 @@
     });
   }
 
+  // the matrix folds rare, one-off categories into "other" (4 Dec 2026): GPT-4's release among the shocks, experimental access
+  // among the exposure measures
+  const mxShock = (p) => (p.shock_event === "gpt4_mar2023" ? "other" : p.shock_event);
+  const mxInt = (p) => (p.treatment_intensity_type === "experimental_assignment" ? "other" : p.treatment_intensity_type);
+
   function renderMatrix() {
-    // rows and columns by size, largest first; the "other" column goes last (4 Dec 2026)
-    const bySize = (field, last) => countBy(DATA.papers, (p) => p[field]).map(([k]) => k).sort((a, b) => (a === last) - (b === last));
-    const shocks = bySize("shock_event", null);
-    const ints = bySize("treatment_intensity_type", "other");
+    // rows and columns by size, largest first; "other" goes last (4 Dec 2026)
+    const bySize = (fn, last) => countBy(DATA.papers, fn).map(([k]) => k).sort((a, b) => (a === last) - (b === last));
+    const shocks = bySize(mxShock, "other");
+    const ints = bySize(mxInt, "other");
     const counts = new Map();
     let maxC = 1;
     DATA.papers.forEach((p) => {
-      const k = p.shock_event + "|" + p.treatment_intensity_type;
+      const k = mxShock(p) + "|" + mxInt(p);
       const n = (counts.get(k) || 0) + 1;
       counts.set(k, n);
       if (n > maxC) maxC = n;
@@ -653,7 +658,7 @@
     wrap.querySelectorAll(".lm-bubble").forEach((b) => {
       b.addEventListener("mouseenter", (ev) => {
         const s = b.dataset.shock, i = b.dataset.int;
-        const sub = DATA.papers.filter((p) => p.shock_event === s && p.treatment_intensity_type === i);
+        const sub = DATA.papers.filter((p) => mxShock(p) === s && mxInt(p) === i);
         const topOut = countBy(sub, (p) => [...new Set((FINDINGS_BY_PID.get(p.id) || []).map((f) => f.type))]);
         const topCtry = countBy(sub, (p) => p.countries.filter((c) => c !== "Not stated"));
         const ex = sub.slice(0, 3).map((p) => `<div class="lm-tt-ex">${esc(p.title.length > 74 ? p.title.slice(0, 72) + "…" : p.title)}</div>`).join("");
@@ -1106,7 +1111,7 @@
       else if (af.field === "place" && placeOf(p) !== af.value) return false;
       else if (af.field === "shock_int") {
         const [s, i] = af.value.split("|");
-        if (p.shock_event !== s || p.treatment_intensity_type !== i) return false;
+        if (mxShock(p) !== s || mxInt(p) !== i) return false;
       } else if (["shock_event", "treatment_intensity_type", "id_strategy", "sector_focus", "scale", "pre_trends_tested", "robustness_result", "controls_remote_work"].includes(af.field)) {
         if (p[af.field] !== af.value) return false;
       } else if (["controls_confounders", "fixed_effects", "robustness_checks"].includes(af.field)) {
