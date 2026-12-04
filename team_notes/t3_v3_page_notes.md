@@ -26,6 +26,26 @@ its sections and charts, and v3 fills the fields they already read. Nothing in v
   Database cards and filters, and "robustness checks" is a slice of Section 03 (the "v3 preview" labels are gone). An empty
   list in v3 is shown as "none stated / none / none reported", or "not applicable" in a study without a regression.
 
+- **Third pass (4 Dec): the entry-level story, channels and task shift.**
+  - Section 03 opens with entry-level against senior bars (and the studies that measure the gap directly), has **"Only studies
+    that…"** checks (remote work, interest rates, COVID, supported pre-trends, placebo test, excluding tech, another exposure
+    measure or estimator, results that hold, data into 2025–26; all ticked must hold), a **"Data until"** slice, and five
+    **questions to ask** that set the slice and checks.
+  - Section 02 has **"The same study, both channels"**: the 11 studies that estimate automation and augmentation side by side.
+    Augmentation comes out better in 10, the same in 1, automation better in none.
+  - Section 02 has **"How work is being reorganised"**: the 17 task-shift studies in four kinds (skills and tasks in job ads 6,
+    freelancers repositioning 5, the mix of jobs 4, tasks within jobs 2). Kinds and one-line summaries are in
+    `labeling/t3/v3_task_shift_kinds.csv`, written from the v3 findings by a model.
+  - Build: theses (as T1's document check) and papers with no result are left out (124 studies); results whose treatment is
+    not AI (remote work, routine tasks: 8 results in 3 papers) are off the charts; numbers whose printed sign differs from the
+    text are held back (5); ten results are corrected by hand in `labeling/t3/v3_corrections.csv`.
+- **An agent's reading of the entry-level debate, checked against this data.** Holds: juniors lose and seniors gain (entry
+  16 loss / 3 gain studies, senior 9 gain / 1 loss); the pattern does not vanish in the 6–7 studies that address remote work;
+  most entry-level studies have data into 2025–26 (24 of 33); register data (public admin) are more mixed. Does not hold: its
+  proposed fix for *The Broken Ladder* would have counted the remote-work coefficients (−0.94 to −1.57 pp) as an AI effect on
+  juniors; the paper's AI coefficients are small and not significant, and its point is that remote work, not AI, explains
+  the decline. Its two AI results are now entry-level "no clear change"; the remote-work ones are off the charts.
+
 ## To look at in more detail
 
 1. **Who is in and out.** 107 of the 112 studies stay, 20 are new, 5 leave:
@@ -53,9 +73,16 @@ its sections and charts, and v3 fills the fields they already read. Nothing in v
 8. **"Other" is the largest control and fixed-effect category** (36 and 55 studies). v3 keeps the paper's own terms in
    `v3/specifications.csv` (`controls_other`, `fixed_effects_other`); harmonising them would split "other" into named groups.
    Likewise "other sample or data" (65) is the most common robustness check and covers many kinds of check.
-9. **Spot checks of scope.** Some kept studies read like methods papers, e.g. *Partial Identification with Multiple Nonlinear
+9. **Polarity of shares and ratios.** v3 often codes a junior share or a senior-to-junior ratio as "descriptive". Ten such
+   results are corrected by hand; a rule (a fall in the junior share of hires or postings is a junior loss) would catch the
+   rest, but must not catch a coefficient on another variable (see *The Broken Ladder*).
+10. **Comparison rule for the two channels.** "Mixed" is ranked with "no clear change"; a study with mixed automation and
+   gain augmentation counts as augmentation better. Worth a person's look at the 11 rows.
+11. **Evidence rule and tables.** Five of *The Broken Ladder*'s table results had been left out because their number was not
+   found in the page's text layer; tables often extract badly, so "number on page" undercounts for table results.
+12. **Spot checks of scope.** Some kept studies read like methods papers, e.g. *Partial Identification with Multiple Nonlinear
    Measurements of a Latent Regressor*; worth a look at whether it is a labour-market study of AI.
-10. **Unsettled labels.** 132 label cells across the 804 records have no majority (`v3/labels_runs.csv`, status
+13. **Unsettled labels.** 132 label cells across the 804 records have no majority (`v3/labels_runs.csv`, status
    `unsettled`); the page uses the first reading for them.
 
 ## What v3 has that the page could add

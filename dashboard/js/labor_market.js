@@ -121,6 +121,7 @@
     sig: "all",
     elDim: "data_source",
     elGroup: "entry_level_junior",
+    elOnly: new Set(),
     activeFilter: null,
   };
 
@@ -163,6 +164,7 @@
         });
         hydrateMeta();
         wireControls();
+        wireElOnly();
         renderAll();
       })
       .catch((err) => {
@@ -187,6 +189,8 @@
       not_ai_in_work: "not about AI in work",
       small_descriptive_sample: "with a small descriptive sample",
       small_sample: "with 200 or fewer individuals",
+      thesis: "theses",
+      no_results: "with no result in the record",
       fits_no: "that do not fit the tier by their own record",
       fits_partly: "that fit the tier only partly by their own record",
     };
@@ -878,6 +882,70 @@
       { label: "Augmentation / complementarity", sub: "Assistance, human-AI collaboration", rows: empDem.filter((f) => f.channel === "augmentation_complementarity") },
       { label: "General / undifferentiated", sub: "Overall exposure or adoption", rows: empDem.filter((f) => f.channel === "general_undifferentiated") },
     ]);
+    renderChannelPairs();
+    renderTaskShift();
+  }
+
+  // Studies that estimate both channels: within a study the data, period and method are the same, so the two channels can be
+  // set side by side (4 Dec 2026). Core labor-market findings under the section's settings; a study is placed per channel as in
+  // the bars (loss, no clear change, gain, mixed).
+  function renderChannelPairs() {
+    const host = document.getElementById("lm-chart-pairs");
+    if (!host) return;
+    const rows = filteredFindings().filter((f) => ["employment_hiring", "labor_demand", "wages_earnings"].includes(f.type));
+    const A = "automation_substitution", G = "augmentation_complementarity";
+    const pids = [...new Set(rows.map((f) => f.pid))].filter((pid) => rows.some((f) => f.pid === pid && f.channel === A) && rows.some((f) => f.pid === pid && f.channel === G));
+    const NAME = { loss: "Loss", null: "No clear change", gain: "Gain", other: "Mixed / descriptive" };
+    const score = { loss: 0, null: 1, other: 1, gain: 2 };
+    let better = 0, same = 0, worse = 0;
+    const lines = pids.map((pid) => {
+      const p = PAPER_MAP.get(pid);
+      const a = studyBuckets(rows.filter((f) => f.pid === pid && f.channel === A)).get(pid);
+      const g = studyBuckets(rows.filter((f) => f.pid === pid && f.channel === G)).get(pid);
+      const v = score[g] > score[a] ? "augmentation better" : score[g] < score[a] ? "automation better" : "same";
+      if (v === "augmentation better") better++; else if (v === "automation better") worse++; else same++;
+      return { pid, p, a, g, v };
+    }).sort((x, y) => (score[y.g] - score[y.a]) - (score[x.g] - score[x.a]) || x.p.title.localeCompare(y.p.title));
+    document.getElementById("lm-pair-caption").textContent = pids.length
+      ? `${pids.length} studies estimate both channels for employment, labor demand or wages. Within a study the data, period and method are the same, so this is the cleanest comparison. Ranking gain above no clear change or mixed, and those above loss, augmentation comes out better in ${better}, the same in ${same}, and automation better in ${worse}. Click a study to list it below.`
+      : "No study estimates both channels under the current settings.";
+    host.innerHTML = pids.length ? `<table class="lm-pairs"><thead><tr><th>Study</th><th>Automation / substitution</th><th>Augmentation / complementarity</th><th></th></tr></thead><tbody>`
+      + lines.map((x) => `<tr data-pid="${esc(x.pid)}"><td>${esc(x.p.title)}<div class="meta">${esc(lbl(primarySource(x.p)))}${x.p.countries.length ? " · " + esc(x.p.countries.map((c) => lbl(c, { "Multi-country": "Several countries" })).join(", ")) : ""}</div></td>`
+        + `<td><span class="lm-pill ${x.a}">${NAME[x.a]}</span></td><td><span class="lm-pill ${x.g}">${NAME[x.g]}</span></td><td class="lm-pair-verdict">${esc(x.v)}</td></tr>`).join("")
+      + `</tbody></table>` : "";
+    host.querySelectorAll("tr[data-pid]").forEach((tr) => tr.addEventListener("click", () => {
+      const p = PAPER_MAP.get(tr.dataset.pid);
+      state.activeFilter = { field: "pid_set", value: new Set([tr.dataset.pid]), label: p.title };
+      renderGrid3(); renderExplorer();
+      document.getElementById("explorer").scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
+  }
+
+  // Task shift (4 Dec 2026): what the studies that report a change in the content of work describe, in four kinds. The kind and
+  // the one-line summary are read from each study's v3 findings (labeling/t3/v3_task_shift_kinds.csv), not yet checked by a person.
+  function renderTaskShift() {
+    const host = document.getElementById("lm-chart-taskshift");
+    if (!host) return;
+    const KINDS = [
+      ["job_content", "Skills and tasks in job ads", "What employers ask for within an occupation changes."],
+      ["repositioning", "Freelancers repositioning", "Workers on online platforms move to other kinds of work, or bid differently."],
+      ["job_mix", "The mix of jobs", "Demand or employment shifts between more and less exposed occupations."],
+      ["tasks_within", "Tasks within jobs", "Workers take on new tasks or change how they split their time."],
+    ];
+    const papers = DATA.papers.filter((p) => p.task_shift_kind);
+    document.getElementById("lm-ts-caption").textContent = `${papers.length} studies report a shift in tasks rather than, or besides, a change in jobs or pay. They are not gains or losses, so they are not in the bars above: here is what they describe. The grouping and the one-line summaries are read from the studies' findings by a model and not yet checked by a person. Click a study to list it below.`;
+    host.innerHTML = KINDS.map(([k, title, def]) => {
+      const ps = papers.filter((p) => p.task_shift_kind === k);
+      return `<div class="lm-ts"><h4>${esc(title)}</h4><span class="lm-ts-n">${ps.length} ${ps.length === 1 ? "study" : "studies"}</span><p class="lm-ts-def">${esc(def)}</p><ul>`
+        + ps.map((p) => `<li data-pid="${esc(p.id)}"><span class="lm-ts-s">${esc(p.task_shift_summary)}</span> <span class="lm-ts-t">${esc(p.title.length > 80 ? p.title.slice(0, 78) + "…" : p.title)}</span></li>`).join("")
+        + `</ul></div>`;
+    }).join("");
+    host.querySelectorAll("li[data-pid]").forEach((li) => li.addEventListener("click", () => {
+      const p = PAPER_MAP.get(li.dataset.pid);
+      state.activeFilter = { field: "pid_set", value: new Set([li.dataset.pid]), label: p.title };
+      renderGrid3(); renderExplorer();
+      document.getElementById("explorer").scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
   }
 
   function paperMatchesFilter(p, pFindings) {
@@ -909,12 +977,74 @@
     DB.setExternal(ids, state.activeFilter.label, () => { state.activeFilter = null; renderGrid3(); });
   }
 
+  // "Only studies that…" in Section 03 (4 Dec 2026): the studies that pass every ticked check; the checks are the v3 record's
+  // reading of each paper's full text
+  const EL_ONLY = [
+    ["remote", "control for remote work", (p) => ["yes_controlled", "yes_main_mechanism"].includes(p.controls_remote_work) || (p.controls_confounders || []).includes("remote_work_wfh") || (p.robustness_checks || []).includes("exclude_remote_capable")],
+    ["rates", "control for interest rates / the tech cycle", (p) => (p.controls_confounders || []).includes("interest_rates_tech_cycle")],
+    ["covid", "control for or exclude COVID", (p) => (p.controls_confounders || []).includes("covid_rebound") || (p.robustness_checks || []).includes("exclude_covid_period")],
+    ["pretrends", "have supported pre-trends", (p) => p.pre_trends_tested === "yes_supported"],
+    ["placebo", "run a placebo test", (p) => (p.robustness_checks || []).some((c) => c === "placebo_shock_date" || c === "placebo_unexposed_group")],
+    ["tech", "exclude tech / IT", (p) => (p.robustness_checks || []).includes("exclude_tech_or_it")],
+    ["altexp", "try another exposure measure", (p) => (p.robustness_checks || []).includes("alt_exposure_measure")],
+    ["altest", "try another estimator", (p) => (p.robustness_checks || []).includes("alt_estimator")],
+    ["holds", "report results that hold", (p) => p.robustness_result === "holds"],
+    ["recent", "have data into 2025–26", (p) => p.period_end >= 2025],
+  ];
+  const elOnlyPasses = (p) => [...state.elOnly].every((k) => { const c = EL_ONLY.find((x) => x[0] === k); return !c || c[2](p); });
+  const periodBucket = (p) => (!p.period_end ? "Not stated" : p.period_end <= 2023 ? "Up to 2023" : p.period_end === 2024 ? "2024" : "2025–26");
+
+  // Questions to ask (4 Dec 2026): each sets the slice, the worker group and the checks of Section 03, so a reader can follow the
+  // entry-level debate step by step; the numbers are whatever the data give, nothing is written into the page
+  const EL_QUESTIONS = [
+    ["Do juniors and seniors differ?", { dim: "seniority_def", group: "entry_level_junior", only: [] }],
+    ["Does it depend on the data?", { dim: "data_source", group: "entry_level_junior", only: [] }],
+    ["Does it survive remote-work controls?", { dim: "data_source", group: "entry_level_junior", only: ["remote"] }],
+    ["Do the pre-trends hold?", { dim: "pre_trends_tested", group: "entry_level_junior", only: [] }],
+    ["Is it only in recent data?", { dim: "period_end", group: "entry_level_junior", only: [] }],
+  ];
+  function applyElPreset(cfg) {
+    state.elDim = cfg.dim; state.elGroup = cfg.group; state.elOnly = new Set(cfg.only);
+    document.querySelectorAll('#lm-el-controls .lm-fgroup[data-elfilter="dim"] .seg').forEach((b) => b.classList.toggle("on", b.dataset.val === cfg.dim));
+    document.querySelectorAll('#lm-el-controls .lm-fgroup[data-elfilter="group"] .seg').forEach((b) => b.classList.toggle("on", b.dataset.val === cfg.group));
+    document.querySelectorAll("#lm-el-only button[data-only]").forEach((b) => { const on = state.elOnly.has(b.dataset.only); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    renderEntryLevelDeepDive();
+  }
+
+  function wireElOnly() {
+    const q = document.getElementById("lm-el-questions");
+    if (q) {
+      q.insertAdjacentHTML("beforeend", EL_QUESTIONS.map(([l], i) => `<button class="seg" data-q="${i}">${esc(l)}</button>`).join(""));
+      q.querySelectorAll("button[data-q]").forEach((b) => b.addEventListener("click", () => {
+        q.querySelectorAll("button[data-q]").forEach((x) => x.classList.toggle("on", x === b));
+        applyElPreset(EL_QUESTIONS[+b.dataset.q][1]);
+      }));
+    }
+    const host = document.getElementById("lm-el-only");
+    if (!host) return;
+    host.insertAdjacentHTML("beforeend", EL_ONLY.map(([k, l]) => `<button class="seg" data-only="${esc(k)}" aria-pressed="false">${esc(l)}</button>`).join(""));
+    host.querySelectorAll("button[data-only]").forEach((b) => b.addEventListener("click", () => {
+      const k = b.dataset.only;
+      state.elOnly.has(k) ? state.elOnly.delete(k) : state.elOnly.add(k);
+      b.classList.toggle("on", state.elOnly.has(k)); b.setAttribute("aria-pressed", state.elOnly.has(k));
+      renderEntryLevelDeepDive();
+    }));
+  }
+
   function renderEntryLevelDeepDive() {
     const coreTypes = new Set(["employment_hiring", "labor_demand", "wages_earnings"]);
-    const rows = DATA.findings.filter((f) => {
-      if (!coreTypes.has(f.type) || f.job_scope === "ai_specific_jobs_or_skills") return false;
-      return f.career_stage === state.elGroup;
-    });
+    const coreRows = DATA.findings.filter((f) => coreTypes.has(f.type) && f.job_scope !== "ai_specific_jobs_or_skills" && elOnlyPasses(PAPER_MAP.get(f.pid) || {}));
+    const rows = coreRows.filter((f) => f.career_stage === state.elGroup);
+
+    // the headline: every entry-level study against every senior one, and the studies that measure the gap itself
+    const only = [...state.elOnly].map((k) => (EL_ONLY.find((x) => x[0] === k) || [])[1]).filter(Boolean);
+    const headSpecs = [["entry_level_junior", "Entry-level / junior"], ["senior_experienced", "Senior / experienced"], ["junior_vs_senior_gap", "Junior–senior gap measured directly"]]
+      .map(([c, l]) => { const r = coreRows.filter((f) => f.career_stage === c), n = new Set(r.map((f) => f.pid)).size; return { label: l, sub: `${n} ${n === 1 ? "study" : "studies"}`, rows: r }; })
+      .filter((x) => x.rows.length);
+    document.getElementById("lm-el-head-caption").textContent = `Each study counted once per bar by the direction of its core labor-market findings for that group (for the gap: loss means juniors lose relative to seniors).`
+      + (only.length ? ` Only studies that ${only.join(" and ")}.` : " All studies; tick checks above to keep only the studies that pass them.");
+    if (headSpecs.length) renderDirBars("lm-el-headline", headSpecs);
+    else document.getElementById("lm-el-headline").innerHTML = `<p class="meta">No study passes every ticked check.</p>`;
 
     const dimLabels = {
       data_source: "data type",
@@ -927,6 +1057,7 @@
       pre_trends_tested: "pre-trends test",
       robustness_checks: "robustness checks",
       sector_focus: "sector",
+      period_end: "the last year of their data",
     };
     const groupLabels = {
       entry_level_junior: "Entry-level / junior",
@@ -960,6 +1091,7 @@
       else if (state.elDim === "robustness_checks") keys = p.robustness_checks || ["none_reported"];
       else if (state.elDim === "pre_trends_tested") keys = [p.pre_trends_tested || "needs_full_text"];
       else if (state.elDim === "sector_focus") keys = [p.sector_focus];
+      else if (state.elDim === "period_end") keys = [periodBucket(p)];
       keys.forEach((k) => {
         if (!byKey.has(k)) byKey.set(k, []);
         byKey.get(k).push(f);

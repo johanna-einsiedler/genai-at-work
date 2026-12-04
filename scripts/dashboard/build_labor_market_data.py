@@ -12,6 +12,14 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 V3 = os.path.join(ROOT, "labeling", "t3", "v3")
 V3_PAPERS, V3_ESTIMANDS, V3_RESULTS = (os.path.join(V3, f"{n}.csv") for n in ("papers", "estimands", "results"))
 V2_PAPERS = os.path.join(ROOT, "labeling", "t3", "papers.csv")
+# Hand corrections of single v3 results (4 Dec 2026): a direction or career stage v3 coded against its own table or text.
+CORRECTIONS_CSV = os.path.join(ROOT, "labeling", "t3", "v3_corrections.csv")
+# The kind of change each task-shift study describes, with a one-line summary written from its v3 findings (4 Dec 2026; read by
+# a model, not yet checked by a person): job_mix, job_content, tasks_within, repositioning.
+TASK_SHIFT_CSV = os.path.join(ROOT, "labeling", "t3", "v3_task_shift_kinds.csv")
+# A result whose treatment is not AI (the remote-work or routine-task coefficient a paper sets beside the AI one) is not an
+# effect of AI: it is left off the charts and listed for review.
+NOT_AI_TREATMENT = re.compile(r"\b(wfh|remote|telework|work[- ]from[- ]home|interest rates?|routine)\b", re.I)
 # authors, date and link of the 112 studies of 3 Dec (scripts/dashboard/t3_paper_meta.py); the v3 record has no bibliography
 PAPERS_CSV = os.path.join(ROOT, "labeling", "t3", "genai_enriched_papers.csv")
 # Hand review of the enriched records: exclusions (with ai_role / reason) and field recodes.
@@ -140,6 +148,10 @@ def main():
         elif p["ai_role"] != "production_technology":
             excl[rid] = (p["ai_role"] or "unknown_role", "T2" if p["ai_role"] == "adoption_or_use_only" else "T1" if p["ai_role"] in ("no_labour_market_outcome", "applicant_side_ai") else "none",
                          f"v3 ai_role: {p['ai_role']}.")
+        elif p["document_type"] == "thesis":
+            excl[rid] = ("thesis", "none", "A thesis: left out, as in the first track's document check.")
+        elif p["n_results"] == "0":
+            excl[rid] = ("no_results", "none", "The v3 record holds no result for this paper.")
         else:
             try:
                 n = int(float(p.get("sample_size") or -1))
@@ -155,6 +167,10 @@ def main():
     primary_papers = [p for p in primary_all if p["record_id"] not in excl]
     prim_ids = {p["record_id"] for p in primary_papers}
 
+    task_shift = {}
+    if os.path.exists(TASK_SHIFT_CSV):
+        with open(TASK_SHIFT_CSV, newline="", encoding="utf-8") as f:
+            task_shift = {r["record_id"]: r for r in csv.DictReader(f)}
     papers_out = []
     for p in primary_papers:
         rid, b = p["record_id"], bib.get(p["record_id"], {})
@@ -202,8 +218,15 @@ def main():
             "period_start": _year(p["period_start"]),
             "period_end": _year(p["period_end"]),
             "document_type": p["document_type"],
+            "task_shift_kind": task_shift.get(rid, {}).get("kind", ""),
+            "task_shift_summary": task_shift.get(rid, {}).get("summary", ""),
         })
 
+    corrections = collections.defaultdict(dict)
+    if os.path.exists(CORRECTIONS_CSV):
+        with open(CORRECTIONS_CSV, newline="", encoding="utf-8") as f:
+            for c in csv.DictReader(f):
+                corrections[(c["record_id"], c["result_id"])][c["field"]] = c["value"]
     title_of = {p["record_id"]: p["title"] for p in primary_papers}
     review_rows = []          # what a person should look at: findings left off the page, and numbers held back
     findings_out = []
@@ -212,6 +235,8 @@ def main():
     for r in v3_results:
         if r["record_id"] not in prim_ids or r["is_main"] != "1":
             continue
+        if (r["record_id"], r["result_id"]) in corrections:
+            r = {**r, **corrections[(r["record_id"], r["result_id"])]}
         e = estimands.get((r["record_id"], r["estimand_id"]), {})
         estimate = r["cell_as_printed"] or r["value"]
         where = ", ".join(x for x in (r["source_label"], r["source_row"] and f"row {r['source_row']}", r["source_column"] and f"column {r['source_column']}") if x)
@@ -222,6 +247,9 @@ def main():
         on_page = r["value_on_page"] == "1"
         row = {"record_id": r["record_id"], "finding": r["result_id"], "estimate": estimate, "estimate_unit": r["unit"],
                "page": r["page"], "quote_check": r["text_quote_check"], "quote": quote, "title": title_of[r["record_id"]]}
+        if NOT_AI_TREATMENT.search(r["exposure"] or ""):
+            review_rows.append({**row, "reason": "not_an_ai_effect", "on_the_page": f"left out: the effect of {r['exposure']}"})
+            continue
         if not quote_found and not on_page:
             review_rows.append({**row, "reason": "no_evidence_found", "on_the_page": "finding left out"})
             continue
@@ -229,6 +257,9 @@ def main():
         if estimate.strip() and not on_page and not number_in_quote(estimate, r["text_quote"]):
             held = "number_not_on_page"
             review_rows.append({**row, "reason": held, "on_the_page": "finding shown without its number"})
+        elif r["flag"] == "sign_differs_from_statement":
+            held = "sign_differs_from_statement"
+            review_rows.append({**row, "reason": held, "on_the_page": "finding shown without its number: its sign differs from the text"})
         findings_out.append({
             "pid": r["record_id"],
             "idx": r["result_id"],
@@ -265,7 +296,8 @@ def main():
     })
     on_page_n = sum(1 for x in findings_out if x["quote_check"] == "page")
     n_left_out = sum(1 for r in review_rows if r["reason"] == "no_evidence_found")
-    n_held = sum(1 for r in review_rows if r["reason"] == "number_not_on_page")
+    n_held = sum(1 for r in review_rows if r["reason"] in ("number_not_on_page", "sign_differs_from_statement"))
+    n_not_ai = sum(1 for r in review_rows if r["reason"] == "not_an_ai_effect")
     by_category = collections.Counter(e["category"] for e in excluded_on_review)
     # the kept records of the track still without a full text: the rows of the latest list of missing PDFs
     lists = sorted(glob.glob(os.path.join(ROOT, "screening", "abstract", "T3", "pdfs", "missing_pdf_2*.csv")))
@@ -287,7 +319,8 @@ def main():
             "quote_on_page_pct": round(100.0 * on_page_n / max(1, len(findings_out)), 1),
             "n_quotes_on_page": on_page_n,
             "n_findings_left_out": n_left_out,           # neither quote nor number found in the text: off the page, for review
-            "n_numbers_held": n_held,                    # number not on the cited page nor in its quote: shown without it, for review
+            "n_numbers_held": n_held,
+            "n_not_ai_effects": n_not_ai,                # the effect of another variable (remote work, routine tasks): off the charts                    # number not on the cited page nor in its quote: shown without it, for review
             "n_genai_records": len(genai),               # the records this page starts from
             "n_missing_pdf": n_missing_pdf,              # kept at the abstract, no full text yet
             "excluded_non_primary": excluded_reviews,
