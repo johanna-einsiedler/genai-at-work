@@ -337,6 +337,29 @@
   .lm-ts-dots { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 24px; }
   .lm-ts-dot { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--stroke); cursor: pointer; padding: 0; transition: transform 0.12s; }
   @media (max-width: 640px) { .lm-dir-row.lm-ts-row { grid-template-columns: 1fr; gap: 4px; } }
+
+  /* "All studies, by year | By research design" split card (matching Observatory Experimental Evidence style) */
+  .lm-growth-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1.38fr);
+    gap: 28px;
+    align-items: start;
+  }
+  .lm-growth-div { background: var(--line); align-self: stretch; }
+  .lm-growth-h { font-family: var(--serif); font-size: 26px; font-weight: 400; line-height: 1.15; margin: 0 0 4px; color: var(--ink); }
+  .lm-growth-sub { font-size: 13.5px; color: var(--muted); margin: 0 0 22px; }
+  .lm-sm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 18px; }
+  .lm-sm-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 6px; }
+  .lm-sm-title { font-family: var(--serif); font-size: 14.5px; color: var(--ink); }
+  .lm-sm-n { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .lm-vbar-svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .lm-vbar-rect { stroke: var(--stroke); stroke-width: 1; cursor: pointer; transition: filter 0.12s; }
+  .lm-vbar-rect:hover { filter: brightness(0.92); stroke-width: 1.5; }
+  @media (max-width: 860px) {
+    .lm-growth-grid { grid-template-columns: 1fr; gap: 20px; }
+    .lm-growth-div { display: none; }
+    .lm-sm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 </style>
 </head>
 <body>
@@ -573,6 +596,22 @@
         <p class="caption">A study can name several controls or checks, so a panel's rows can add up to more than the number of studies.</p>
         <div class="lm-grid3" id="lm-grid-checks"></div>
       </details>
+    </div>
+
+    <div class="card" id="lm-growth-card">
+      <div style="display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:flex-end;margin-bottom:14px">
+        <div class="lm-fgroup" id="lm-growth-year">
+          <span class="lm-flabel">Year</span>
+          <button class="seg on" data-gy="pub">Year published</button>
+          <button class="seg" data-gy="data">Last year of data</button>
+        </div>
+        <div class="lm-fgroup" id="lm-growth-dim">
+          <span class="lm-flabel">Split right panel by</span>
+          <button class="seg on" data-gd="design">Research design</button>
+          <button class="seg" data-gd="data_source">Data type</button>
+        </div>
+      </div>
+      <div id="lm-growth-wrap"></div>
     </div>
   </section>
 

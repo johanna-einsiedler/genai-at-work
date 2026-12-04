@@ -1442,11 +1442,149 @@
     });
   }
 
+  // "All studies, by year | By research design" split card (matching Experimental Evidence visual style)
+  state.growthYear = "pub";
+  state.growthDim = "design";
+  let growthWired = false;
+
+  function renderGrowthSplit() {
+    const host = document.getElementById("lm-growth-wrap");
+    if (!host) return;
+    if (!growthWired) {
+      growthWired = true;
+      document.querySelectorAll("#lm-growth-year button[data-gy]").forEach((btn) => btn.addEventListener("click", () => {
+        state.growthYear = btn.dataset.gy;
+        document.querySelectorAll("#lm-growth-year button[data-gy]").forEach((b) => b.classList.toggle("on", b === btn));
+        renderGrowthSplit();
+      }));
+      document.querySelectorAll("#lm-growth-dim button[data-gd]").forEach((btn) => btn.addEventListener("click", () => {
+        state.growthDim = btn.dataset.gd;
+        document.querySelectorAll("#lm-growth-dim button[data-gd]").forEach((b) => b.classList.toggle("on", b === btn));
+        renderGrowthSplit();
+      }));
+    }
+
+    const YEARS = ["2023", "2024", "2025", "2026"];
+    const yearOf = (p) => {
+      const raw = state.growthYear === "pub" ? String(p.pub_date || "").slice(0, 4) : String(p.period_end || "");
+      return YEARS.includes(raw) ? raw : null;
+    };
+
+    const dated = DATA.papers.filter((p) => yearOf(p) !== null);
+    const undatedN = DATA.papers.length - dated.length;
+    const allCounts = YEARS.map((y) => ({ y, papers: dated.filter((p) => yearOf(p) === y) }));
+    const maxAll = Math.max(1, ...allCounts.map((c) => c.papers.length));
+
+    // Left panel: tall pastel blue vertical bars (SVG)
+    const lw = 340, lh = 290, lTop = 28, lBot = 26, lPlotH = lh - lTop - lBot;
+    const lStep = lw / YEARS.length, lBarW = Math.round(lStep * 0.56);
+    const leftBars = allCounts.map((c, idx) => {
+      const n = c.papers.length;
+      const h = n ? Math.max(4, Math.round((lPlotH * n) / maxAll)) : 0;
+      const x = Math.round(idx * lStep + (lStep - lBarW) / 2);
+      const y = lTop + lPlotH - h;
+      const cx = x + lBarW / 2;
+      return (n ? `<rect class="lm-vbar-rect" data-gkey="all" data-gyear="${c.y}" x="${x}" y="${y}" width="${lBarW}" height="${h}" fill="var(--c1)" rx="1"/>` : "")
+        + (n ? `<text x="${cx}" y="${y - 7}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)" font-family="var(--sans)">${n}</text>` : "")
+        + `<text x="${cx}" y="${lh - 6}" text-anchor="middle" font-size="12.5" fill="var(--muted)" font-family="var(--sans)">${c.y}</text>`;
+    }).join("");
+    const leftSvg = `<svg class="lm-vbar-svg" viewBox="0 0 ${lw} ${lh}" aria-label="All studies by year">
+      <line x1="6" y1="${lTop + lPlotH}" x2="${lw - 6}" y2="${lTop + lPlotH}" stroke="var(--line)" stroke-width="1"/>
+      ${leftBars}
+    </svg>`;
+
+    // Right panel: small multiples on shared y-scale
+    const DESIGN_LABELS = {
+      natural_experiment: "Natural experiment",
+      observational: "Observational",
+      descriptive: "Descriptive",
+      field_rct: "Field RCT",
+      quasi_experiment: "Quasi-experiment",
+      other: "Other",
+    };
+    const keyOf = (p) => (state.growthDim === "design" ? (p.design || "other") : primarySource(p));
+    const labelOf = (k) => (state.growthDim === "design" ? (DESIGN_LABELS[k] || lbl(k)) : lbl(k));
+
+    const groupsMap = new Map();
+    dated.forEach((p) => {
+      const k = keyOf(p);
+      if (!groupsMap.has(k)) groupsMap.set(k, []);
+      groupsMap.get(k).push(p);
+    });
+    const groups = [...groupsMap.entries()]
+      .sort((a, b) => b[1].length - a[1].length)
+      .slice(0, 6);
+
+    const SM_COLORS = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)"];
+    let maxSm = 1;
+    groups.forEach(([, ps]) => {
+      YEARS.forEach((y) => {
+        const n = ps.filter((p) => yearOf(p) === y).length;
+        if (n > maxSm) maxSm = n;
+      });
+    });
+
+    const sw = 156, sh = 122, sTop = 20, sBot = 20, sPlotH = sh - sTop - sBot;
+    const sStep = sw / YEARS.length, sBarW = Math.round(sStep * 0.56);
+
+    const smCards = groups.map(([k, ps], gIdx) => {
+      const fill = SM_COLORS[gIdx % SM_COLORS.length];
+      const bars = YEARS.map((y, idx) => {
+        const n = ps.filter((p) => yearOf(p) === y).length;
+        const h = n ? Math.max(3, Math.round((sPlotH * n) / maxSm)) : 0;
+        const x = Math.round(idx * sStep + (sStep - sBarW) / 2);
+        const yy = sTop + sPlotH - h;
+        const cx = x + sBarW / 2;
+        return (n ? `<rect class="lm-vbar-rect" data-gkey="${esc(k)}" data-gyear="${y}" x="${x}" y="${yy}" width="${sBarW}" height="${h}" fill="${fill}" rx="1"/>` : "")
+          + (n ? `<text x="${cx}" y="${yy - 4}" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)" font-family="var(--sans)">${n}</text>` : "")
+          + `<text x="${cx}" y="${sh - 4}" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="var(--sans)">’${y.slice(2)}</text>`;
+      }).join("");
+      return `<div>
+        <div class="lm-sm-head"><span class="lm-sm-title">${esc(labelOf(k))}</span><span class="lm-sm-n">${ps.length}</span></div>
+        <svg class="lm-vbar-svg" viewBox="0 0 ${sw} ${sh}" aria-label="${esc(labelOf(k))} by year">
+          <line x1="2" y1="${sTop + sPlotH}" x2="${sw - 2}" y2="${sTop + sPlotH}" stroke="var(--line)" stroke-width="1"/>
+          ${bars}
+        </svg>
+      </div>`;
+    }).join("");
+
+    const yearSub = state.growthYear === "pub"
+      ? `${dated.length} dated studies, by publication year${undatedN ? ` (${undatedN} undated)` : ""}`
+      : `${dated.length} studies, by last year of data${undatedN ? ` (${undatedN} earlier / undated)` : ""}`;
+    const rightTitle = state.growthDim === "design" ? "By research design" : "By primary data type";
+
+    host.innerHTML = `<div class="lm-growth-grid">
+      <div>
+        <h3 class="lm-growth-h">All studies</h3>
+        <p class="lm-growth-sub">${esc(yearSub)}</p>
+        ${leftSvg}
+      </div>
+      <div class="lm-growth-div"></div>
+      <div>
+        <h3 class="lm-growth-h">${esc(rightTitle)}</h3>
+        <p class="lm-growth-sub">Shared vertical scale across panels · click any bar to filter Section 05</p>
+        <div class="lm-sm-grid">${smCards}</div>
+      </div>
+    </div>`;
+
+    host.querySelectorAll(".lm-vbar-rect").forEach((rect) => {
+      rect.addEventListener("click", () => {
+        const gk = rect.dataset.gkey, gy = rect.dataset.gyear;
+        const matched = dated.filter((p) => yearOf(p) === gy && (gk === "all" || keyOf(p) === gk));
+        const lblTxt = gk === "all" ? `All studies (${gy})` : `${labelOf(gk)} (${gy})`;
+        state.activeFilter = { field: "pid_set", value: new Set(matched.map((p) => p.id)), label: lblTxt };
+        renderGrid3(); renderExplorer();
+        document.getElementById("explorer").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
   function renderAll() {
     renderGrid3();
     renderMatrix();
     renderDirections();
     renderEntryLevelDeepDive();
+    renderGrowthSplit();
     renderExplorer();
   }
 
