@@ -1175,20 +1175,16 @@
   // When the evidence arrives (4 Dec 2026): one dot per study and worker group, placed by year (the last year of its data, or
   // the year it was published) and by the direction of its core findings for that group; follows "Only studies that…"
   state.tlYear = "data";
-  state.tlOutcome = "all";
+  state.tlOutcome = "emp_dem";
   function renderTimeline(coreRows) {
     const host = document.getElementById("lm-timeline");
     if (!host) return;
     const tlRows = state.tlOutcome === "wages"
       ? coreRows.filter((f) => f.type === "wages_earnings")
-      : state.tlOutcome === "emp_dem"
-        ? coreRows.filter((f) => f.type === "employment_hiring" || f.type === "labor_demand")
-        : coreRows;
+      : coreRows.filter((f) => f.type === "employment_hiring" || f.type === "labor_demand");
     const outDesc = state.tlOutcome === "wages"
       ? "wage & earnings findings"
-      : state.tlOutcome === "emp_dem"
-        ? "employment, hiring & labor-demand findings"
-        : "core labor-market findings (employment, hiring, labor demand, wages)";
+      : "employment, hiring & labor-demand findings";
     const yearOf = (p) => {
       const y = state.tlYear === "pub" ? parseInt(String(p.pub_date || "").slice(0, 4), 10) || 0 : p.period_end || 0;
       return !y ? "n.d." : y <= 2022 ? "≤2022" : String(y);
