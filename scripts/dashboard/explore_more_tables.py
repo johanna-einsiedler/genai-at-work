@@ -41,39 +41,69 @@ LM_STATUS = "Preliminary: extracted by a language model, not yet audited by a pe
 
 # ── the labour-market studies ───────────────────────────────────────────────────────────────────────────────────────────
 LM_COLUMNS = {
-    "finding_id": "the finding's id (study id, a colon, the finding's number in the study); unique",
+    "finding_id": "the finding's id (study id, a colon, the result's label in the study's record, e.g. '0d026eed1880:R3'); unique",
     "pid": "the study's id", "study": "the study's short reference, e.g. 'Impink & Raj (2024)'", "year": "year of the paper",
     "outcome_type": "the kind of labour-market outcome (code)", "outcome_type_label": "the kind of labour-market outcome (label)",
     "outcome": "the outcome as the paper measures it (free text)", "population": "the workers, firms, jobs or occupations the finding is about (free text)",
     "comparison": "what is compared with what (free text)",
-    "direction": "what the outcome did: increase, decrease, no_clear_change, mixed, or not_a_comparison (a share or level stated without a comparison)",
-    "economic_direction": "the same read for workers: expansion_or_gain (more work, pay or demand), contraction_or_loss (less), "
-                          "reallocation_or_descriptive (a shift between tasks, skills or groups, or a described level), no_clear_change, mixed",
-    "significance": "the paper's test of the finding: significant_p05, marginal_p10, null_not_sig, not_tested_descriptive, unclear",
-    "estimate": "the number as the paper prints it (text: units differ between findings, so it is shown, never averaged); NULL when the paper "
+    "direction": "what the outcome did, in the authors' words",
+    "economic_direction": "the same read for workers",
+    "significance": "the test of the finding, read from the p-value, stars, interval or test statistic the paper prints",
+    "estimate": "the number as the paper prints it, with its stars (text: units differ between findings, so it is shown, never averaged); NULL when the paper "
                 "gives none or when the page holds the number back for a check",
-    "estimate_unit": "the unit of the estimate: percent, percentage_points, log_points, level, standard_deviations, share, other, none",
+    "estimate_unit": "the unit of the estimate",
     "uncertainty": "the standard error, interval or p-value as the paper prints it (text)", "horizon": "the period the finding is about, where the paper says",
-    "number_held": "true when the paper prints a number that the page holds back until a person has checked it",
-    "career_stage": "whose jobs: all_workers, entry_level_junior, junior_vs_senior_gap, senior_experienced, mid_career, other",
-    "job_scope": "which jobs: overall_market, exposed_or_specific_roles, ai_specific_jobs_or_skills, complementary_or_augmented_roles",
-    "effect_scope": "relative_comparison (more exposed against less exposed, treated against control), aggregate_level, descriptive_share_or_level",
-    "channel": "the channel the paper reads the finding through: automation_substitution, augmentation_complementarity, general_undifferentiated",
-    "design": "the study's research design (code): natural_experiment (exposure from an outside event such as the release of ChatGPT), observational "
-              "(AI use or exposure as it occurs, no assignment and no outside event), descriptive (no comparison), field_rct",
-    "identification": "how the study makes its comparison (code): difference_in_differences, regression_adjustment, none, …",
-    "scale": "macro (labour markets, occupations, regions), meso (firms), micro (workers)", "unit_of_analysis": "occupation, individual, firm, region_or_country, other",
+    "number_held": "true when the paper prints a number that the page holds back until a person has checked it (the passage the finding was read from does not contain it)",
+    "career_stage": "whose jobs",
+    "job_scope": "which jobs",
+    "effect_scope": "what kind of statement the finding is",
+    "channel": "the channel the paper reads the finding through",
+    "design": "the study's research design (code)",
+    "identification": "how the study makes its comparison (code)",
+    "scale": "the level the study looks at", "unit_of_analysis": "the unit of the study's data",
     "data_source": "the one source the study's main outcomes come from (code)", "data_source_label": "the source (label)",
-    "ai_measure": "how AI enters the study: exposure (an index or score of potential exposure), adoption (actual use by firms or workers), "
-                  "ai_skill_demand (AI skills asked for in job advertisements), experimental_access",
+    "ai_measure": "how AI enters the study",
     "exposure_type": "how exposure or treatment is measured (code)", "exposure_type_label": "how exposure or treatment is measured (label)",
     "shock_event": "the event the study uses, e.g. chatgpt_nov2022; none for a study without one (code)", "shock_event_label": "the event (label)",
     "sector": "the sector the study is about (code)", "sector_label": "the sector (label)", "focus_topic": "the topic of the paper's question",
-    "document_type": "journal_article, working_paper_or_preprint, conference_paper, thesis, other",
-    "countries": "the countries the data are from, a list (e.g. ['United States']). 'Multi-country', 'Not stated', 'Europe' and 'European Union' are entries too: "
-                 "they are no single country, so leave them out (`country NOT IN (…)`) when the question is how many countries, and keep them as rows when it is which places the studies cover. "
+    "document_type": "the kind of document",
+    "countries": "the places the study's data cover, a list: the countries the study names (e.g. ['United States'], or several). A study of more than one country, or of a region "
+                 "or the whole world, also carries the entry 'Multi-country' (alone when it names no country); a study that names no place has the one entry 'Not stated'. These two "
+                 "entries are no country: leave them out (`country NOT IN ('Multi-country', 'Not stated')`) when the question is how many countries, and keep them as rows when it is "
+                 "which places the studies cover. A single-country study is one without the entry 'Multi-country'. "
                  "Test with list_contains(countries, 'United States'); count by country with unnest(countries)",
     "period_start": "first year of the study's data", "period_end": "last year of the study's data",
+}
+# The codes of the columns a question filters on, with a word on those that need one. The meaning of such a column names the
+# codes that occur in the page's data file, and only those (in the order of how many findings have them): a code the record
+# no longer uses leaves the text, a new one enters it, and the script says so when it has no word for it here. None of this is
+# guessed: the words follow scripts/extraction/t3_v3_export.py (significance, direction) and team_notes/t3_v3_extraction_spec.md.
+LM_NULL = "NULL where the record links the finding to no estimand"
+LM_CODES = {
+    "direction": {"increase": "", "decrease": "", "no_clear_change": "", "mixed": "", "not_stated": "the authors give no direction in words"},
+    "economic_direction": {"expansion_or_gain": "more work, pay or demand", "contraction_or_loss": "less work, pay or demand",
+                           "reallocation_or_descriptive": "a shift between tasks, skills or groups, or a described level or share",
+                           "no_clear_change": "not significant, or described as no change", "mixed": "the authors call it mixed",
+                           "polarity_unknown": "a direction is stated, but the record does not say whether more of this outcome is a gain for workers",
+                           "not_determined": "neither the authors' words nor a signed number give a direction"},
+    "significance": {"significant_p05": "", "marginal_p10": "", "null_not_sig": "", "not_tested_descriptive": "a level or share without a test",
+                     "not_reported": "no test that can be read from what the paper prints"},
+    "estimate_unit": {"percent": "", "percentage_points": "", "log_points": "", "level": "", "standard_deviations": "", "share": "", "other": "",
+                      "none": "no number is shown: the paper gives none, or the page holds it back"},
+    "career_stage": {"all_workers": "", "entry_level_junior": "", "junior_vs_senior_gap": "the gap, a ratio or the junior share relative to senior", "senior_experienced": "",
+                     "mid_career": "", "other": ""},
+    "job_scope": {"overall_market": "", "exposed_or_specific_roles": "", "ai_specific_jobs_or_skills": "", "complementary_or_augmented_roles": ""},
+    "effect_scope": {"relative_comparison": "more exposed against less exposed, treated against control", "aggregate_level": "", "descriptive_share_or_level": ""},
+    "channel": {"automation_substitution": "", "augmentation_complementarity": "", "general_undifferentiated": "the paper does not separate the two"},
+    "design": {"natural_experiment": "exposure from an outside event such as the release of ChatGPT", "observational": "AI use or exposure as it occurs, no assignment and no outside event",
+               "descriptive": "no comparison", "field_rct": "", "other": ""},
+    "identification": {"difference_in_differences": "", "regression_adjustment": "", "none": "", "interrupted_time_series": "", "pre_post": "", "instrumental_variable": "",
+                       "random_assignment": "", "regression_discontinuity": "", "matching": "", "other": ""},
+    "scale": {"macro": "labour markets, occupations, regions", "meso": "firms", "micro": "workers"},
+    "unit_of_analysis": {"occupation": "", "individual": "", "firm": "", "region_or_country": "", "other": ""},
+    "ai_measure": {"exposure": "an index or score of potential exposure", "adoption": "actual use by firms or workers", "ai_skill_demand": "AI skills asked for in job advertisements",
+                   "observed_usage": "use observed in logs of an AI tool", "experimental_access": ""},
+    "document_type": {"journal_article": "", "working_paper_or_preprint": "", "conference_paper": "", "thesis": "", "other": ""},
 }
 LM_LISTED = ["outcome_type", "direction", "economic_direction", "significance", "estimate_unit", "career_stage", "job_scope", "effect_scope", "channel", "design",
              "identification", "scale", "unit_of_analysis", "data_source", "ai_measure", "exposure_type", "shock_event", "sector", "focus_topic", "document_type"]
@@ -89,15 +119,32 @@ def js_labels():
     return out
 
 
+def code_meaning(name, rows):
+    """A coded column's meaning: its lead text, then the codes that occur in `rows`, most frequent first, each with its word."""
+    known, seen = LM_CODES[name], Counter(r[name] for r in rows if r[name] is not None)
+    new = [c for c in seen if c not in known]
+    if new:
+        print(f"explore_more_tables: no word in LM_CODES for {name} = {', '.join(sorted(new))} (named in the column's meaning without one)", file=sys.stderr)
+    codes = ", ".join(c + (f" ({known[c]})" if known.get(c) else "") for c, _ in seen.most_common())
+    return f"{LM_COLUMNS[name]}: {codes}" + (f"; {LM_NULL}" if any(r[name] is None for r in rows) else "")
+
+
+def title_ref(title, words):
+    """The first words of a title, for a study without authors: 'The Most Exposed Sector Meets…'."""
+    w = " ".join(str(title or "").split()).split(" ")
+    return (" ".join(w[:words]).rstrip(" :;,.-–—") + ("…" if len(w) > words else "")) if w and w[0] else "Untitled study"
+
+
 def surname(name):
     name = " ".join(str(name).split())
     return name.split(",")[0].strip() if "," in name else (name.split(" ")[-1] if name else "")
 
 
-def short_ref(authors, year):
-    """'Impink & Raj (2024)' from the authors as the page lists them ('Given Family; …' or 'Family, G.; …')."""
-    au = [surname(a) for a in str(authors or "").split(";") if a.strip()]
-    who = au[0] if len(au) == 1 else f"{au[0]} & {au[1]}" if len(au) == 2 else f"{au[0]} et al." if au else "Unnamed study"
+def short_ref(authors, year, title="", words=5):
+    """'Impink & Raj (2024)' from the authors as the page lists them ('Given Family; …' or 'Family, G.; …'). A study without
+    authors is named by the first words of its title: '"The Most Exposed Sector Meets…" (2026)'."""
+    au = [surname(a) for a in str(authors or "").split(";") if a.strip() and a.strip().lower() != "et al."]
+    who = au[0] if len(au) == 1 else f"{au[0]} & {au[1]}" if len(au) == 2 else f"{au[0]} et al." if au else f"\u201c{title_ref(title, words)}\u201d"
     return f"{who} ({year})" if year else who
 
 
@@ -113,7 +160,12 @@ def labour_market():
     papers, by = [], {}
     for p in d["papers"]:
         year = _year(p.get("pub_date"))
-        ref = short_ref(p.get("authors"), year)
+        ref = short_ref(p.get("authors"), year, p.get("title"))
+        if not str(p.get("authors") or "").strip():                 # by title: more of the title where five words are not enough to tell two studies apart
+            for words in (5, 8, 12):
+                ref = short_ref("", year, p.get("title"), words)
+                if not refs[ref]:
+                    break
         refs[ref] += 1
         row = {"pid": p["id"], "study": ref, "title": p.get("title"), "authors": p.get("authors") or None, "year": year, "doi": p.get("doi") or None, "url": p.get("url") or None,
                "document_type": p.get("document_type") or None, "exposure_measure": p.get("exposure_measure") or None, "providers": list(p.get("providers") or [])}
@@ -125,6 +177,13 @@ def labour_market():
             base = row["study"]
             row["study"] = re.sub(r"\((\d{4})\)$", lambda m: f"({m.group(1)}{'abcdefghijklmnop'[seen[base] - 1]})", base) if re.search(r"\(\d{4}\)$", base) else f"{base} [{seen[base]}]"
     code = lambda v: (str(v).strip() or None) if v is not None else None
+    # the places a study covers: the countries it names (`countries_named`; the page's own `countries` holds one country or
+    # 'Multi-country' only), with the page's 'Multi-country' or 'Not stated' kept as an entry, so that a question can find a
+    # study by any country it covers and can still tell a single-country study from the others
+    def places(p):
+        page = list(p.get("countries") or [])
+        named = list(p.get("countries_named") or []) if "countries_named" in p else [c for c in page if c not in ("Multi-country", "Not stated")]
+        return named + [c for c in page if c in ("Multi-country", "Not stated") and c not in named] if named else page
     findings, evidence = [], {}
     for f in d["findings"]:
         p, prow = by[f["pid"]]
@@ -143,7 +202,7 @@ def labour_market():
                "exposure_type": code(p.get("treatment_intensity_type")), "exposure_type_label": lab.get(p.get("treatment_intensity_type"), str(p.get("treatment_intensity_type") or "").replace("_", " ")),
                "shock_event": code(p.get("shock_event")), "shock_event_label": lab.get(p.get("shock_event"), str(p.get("shock_event") or "").replace("_", " ")),
                "sector": code(p.get("sector_focus")), "sector_label": lab.get(p.get("sector_focus"), str(p.get("sector_focus") or "").replace("_", " ")),
-               "focus_topic": code(p.get("focus_topic")), "document_type": code(p.get("document_type")), "countries": list(p.get("countries") or []),
+               "focus_topic": code(p.get("focus_topic")), "document_type": code(p.get("document_type")), "countries": places(p),
                "period_start": _year(p.get("period_start")), "period_end": _year(p.get("period_end"))}
         findings.append(row)
         q = " ".join(str(f.get("quote") or "").split())
@@ -154,7 +213,7 @@ def labour_market():
     assert len({p["study"] for p in papers}) == len(papers), "study references are not unique"
     cols = []
     for name in findings[0]:
-        c = {"name": name, "meaning": LM_COLUMNS.get(name, "")}
+        c = {"name": name, "meaning": code_meaning(name, findings) if name in LM_CODES else LM_COLUMNS.get(name, "")}
         if name in LM_LISTED:
             label = name + "_label" if name + "_label" in findings[0] else None
             seen_v = {}
@@ -165,7 +224,7 @@ def labour_market():
                 seen_v.setdefault(v, {"value": v, "label": f[label] if label else None, "studies": set()})["studies"].add(f["pid"])
             c["values"] = sorted(({"value": x["value"], **({"label": x["label"]} if x["label"] else {}), "studies": len(x["studies"])} for x in seen_v.values()), key=lambda x: -x["studies"])
         cols.append(c)
-    countries = Counter(c for p in d["papers"] for c in (p.get("countries") or []))
+    countries = Counter(c for p in d["papers"] for c in places(p))
     meta = {"source": "dashboard/data/labor_market/t3_genai.json", "status": LM_STATUS, "findings": len(findings), "studies": len(papers),
             "with_number": sum(1 for f in findings if f["estimate"]), "numbers_held": sum(1 for f in findings if f["number_held"]), "with_passage": sum(1 for v in evidence.values() if v),
             "columns": cols, "paper_columns": [{"name": k, "meaning": m} for k, m in LM_PAPER_COLUMNS],

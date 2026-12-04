@@ -180,9 +180,9 @@
     document.querySelectorAll('[data-kpi="countries"]').forEach((el) => (el.textContent = m.n_countries));
     document.querySelectorAll('[data-kpi="quotes"]').forEach((el) => (el.textContent = m.quote_on_page_pct + "%"));
     document.getElementById("lm-hero-meta").textContent =
-      `${m.n_papers} primary empirical GenAI studies · ${m.n_findings} main findings · ${m.n_countries} countries`;
+      `${m.n_papers} primary empirical GenAI studies · ${m.n_findings} main findings · single-country studies of ${m.n_countries} countries`;
     // what was left out on the way to these studies, and what is held back for a human check, counted from the data file
-    const WHY = {                                         // phrases that read after a count of one or of many
+    const WHY = {                                         // phrases that read after a count; [one, many] where they differ
       adoption_or_use_only: "on the adoption or use of AI only",
       no_labour_market_outcome: "with no labour-market outcome",
       applicant_side_ai: "on AI used by job applicants",
@@ -190,22 +190,44 @@
       not_ai_in_work: "not about AI in work",
       small_descriptive_sample: "with a small descriptive sample",
       small_sample: "with 200 or fewer individuals",
-      thesis: "theses",
+      thesis: ["thesis", "theses"],
       no_results: "with no result in the record",
-      fits_no: "that do not fit the tier by their own record",
-      fits_partly: "that fit the tier only partly by their own record",
+      fits_no: "that it judges not to fit this track",
+      fits_partly: "that it judges to fit only partly",
     };
     const note = document.getElementById("lm-scope-note");
     if (note) {
-      const nRev = (m.excluded_non_primary || []).length, nOut = (m.excluded_on_review || []).length;
-      const why = Object.entries(m.excluded_by_category || {}).map(([k, n]) => `${n} ${WHY[k] || lbl(k).toLowerCase()}`).join(", ");
       const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
-      note.innerHTML = `<strong>Scope &amp; caveat:</strong> This prototype starts from the ${esc(m.n_genai_records)} generative-AI records of the Track 3 screening pool `
-        + `that have a full text. ${esc(nRev + nOut)} are left out: ${esc(plural(nRev, "paper that is not a primary empirical study (a review or an essay)", "papers that are not primary empirical studies (reviews or essays)"))}, and ${esc(nOut)} studies after a scope review`
-        + `${why ? ` (${esc(why)})` : ""}. That leaves the <strong>${esc(m.n_papers)}</strong> primary empirical studies shown here${m.n_missing_pdf ? `; ${esc(m.n_missing_pdf)} kept abstracts still await PDFs` : ""}. `
-        + `Every finding shown has its quote or its number in the paper's text, ${esc(m.quote_on_page_pct)}% of them on the page the record cites. `
-        + `${esc(plural(m.n_findings_left_out, "finding whose quote and number were not found is", "findings whose quote and number were not found are"))} left out, and `
-        + `${esc(plural(m.n_numbers_held, "finding is", "findings are"))} shown without the number because it is neither on the cited page nor in the quote; both lists wait for a human check. `
+      const why = (k, n) => { const w = WHY[k] || lbl(k).toLowerCase(); return Array.isArray(w) ? w[n === 1 ? 0 : 1] : w; };
+      const list = (o) => Object.entries(o || {}).map(([k, n]) => `${n} ${why(k, n)}`).join(", ");
+      const sum = (o) => Object.values(o || {}).reduce((a, b) => a + b, 0);
+      // who left each study out (meta.excluded_by_source): a person, the extraction model's own labels, or a rule
+      const src = m.excluded_by_source || {};
+      const nRev = (m.excluded_non_primary || []).length, nOut = (m.excluded_on_review || []).length;
+      const nHand = sum(src.hand_review), nFit = sum(src.model_fit_label), nRole = sum(src.model_role_label), nRule = sum(src.rule);
+      const out = [];
+      if (nRev) out.push(`${plural(nRev, "is not a primary empirical study (a review or an essay)", "are not primary empirical studies (reviews or essays)")}.`);
+      if (nHand) out.push(`${plural(nHand, "was", "were")} left out by a person in a review of scope (${list(src.hand_review)}).`);
+      if (nFit + nRole) {
+        out.push(`<strong>${nFit + nRole} ${nFit + nRole === 1 ? "is" : "are"} left out by the extraction model's own labels, which no person has reviewed</strong>: `
+          + [nFit ? `${nFit} by its label of fit (${list(src.model_fit_label)})` : "", nRole ? `${nRole} by its label of the role of AI (${list(src.model_role_label)})` : ""].filter(Boolean).join(" and ") + ".");
+      }
+      if (nRule) out.push(`${plural(nRule, "is", "are")} left out by a rule (${list(src.rule)}).`);
+      const byHand = [
+        m.n_hand_corrected ? `the direction or career stage of ${plural(m.n_hand_corrected, "finding", "findings")} on the page` : "",
+        m.n_not_ai_effects ? `the removal of ${plural(m.n_not_ai_effects, "main result that is", "main results that are")} the effect of another variable (remote work, routine tasks) and not of AI` : "",
+        "the groups of the task chart in Section 03",
+      ].filter(Boolean);
+      // every piece is a number from the data file or a fixed phrase of this script, so the markup below is safe
+      note.innerHTML = `<strong>Scope &amp; caveat:</strong> This prototype starts from the ${esc(m.n_genai_records)} records of the Track 3 screening pool `
+        + `that have a full text and that the extraction model labels as generative AI. ${esc(nRev + nOut)} are left out. ${out.join(" ")} `
+        + `That leaves the <strong>${esc(m.n_papers)}</strong> primary empirical studies shown here`
+        + `${m.n_papers_without_findings ? `, ${esc(m.n_papers_without_findings)} of them without a main finding on the page` : ""}`
+        + `${m.n_missing_pdf ? `; ${esc(m.n_missing_pdf)} kept abstracts still await PDFs` : ""}. `
+        + `Every finding shown has its quote in the paper's text, ${esc(m.quote_on_page_pct)}% of them on the page the record cites. `
+        + `${esc(plural(m.n_findings_left_out, "finding whose quote was not found is", "findings whose quote was not found are"))} left out, and `
+        + `${esc(plural(m.n_numbers_held, "finding is", "findings are"))} shown without the number because the quote does not contain it or its sign differs from the text; both lists wait for a human check. `
+        + `Set by hand, and not by the model: ${byHand.join("; ")}. `
         + `Hover over any dot in Section 01 for definitions, datasets, indices, and country details.`;
     }
   }
@@ -297,8 +319,8 @@
     let defText = DEFS[defKey] || "";
     if (field === "country") {
       defText = key === "Multi-country"
-        ? "Cross-country panels or global digital platforms spanning more than 10 countries."
-        : `Primary empirical GenAI studies covering ${key} (${Math.round((100 * subPapers.length) / papers.length)}% of corpus).`;
+        ? "Studies that cover more than one country, or a region or the whole world (cross-country panels, global platforms), also beside one named country."
+        : `Studies of ${key} alone (${Math.round((100 * subPapers.length) / papers.length)}% of the studies); a study that also covers another country or a region is under Multi-country.`;
     }
 
     const unitWord = count === 1 ? "study" : "studies";
@@ -365,7 +387,7 @@
       const entryN = subPapers.filter((p) => ENTRY_PIDS.has(p.id)).length;
       const topInt = countBy(subPapers, (p) => p.treatment_intensity_type);
       if (key === "Multi-country") {
-        // Classify the 23 multi-country studies themselves (not single-country US studies!)
+        // Classify the multi-country studies themselves (not single-country US studies!)
         const mcCats = new Map();
         subPapers.forEach((p) => {
           const hay = (p.title + " " + p.data_source.join(" ") + " " + p.providers.join(" ")).toLowerCase();
@@ -408,7 +430,7 @@
       </div>
       ${defText ? `<div class="lm-tt-def">${esc(defText)}</div>` : ""}
       ${body}
-      <div class="lm-tt-hint">Click the row to list its studies in Section 04</div>`;
+      <div class="lm-tt-hint">Click the row to list its studies in Section 05</div>`;
   }
 
   function positionTooltip(tt, ev) {
@@ -443,7 +465,7 @@
       },
       {
         title: "Countries studied",
-        caption: "Hover for entry-level & region histogram",
+        caption: "One country a study, or Multi-country · hover for detail",
         field: "country",
         entries: countBy(papers, (p) => p.countries.filter((c) => c !== "Not stated")).slice(0, 8),
       },
@@ -541,12 +563,13 @@
       });
       const segs = groups.filter((g) => g.ids.length).map((g, gi) => {
         const pct = (100 * g.ids.length) / n;
-        return `<span class="lm-chk-seg ${g.cls}" data-q="${qi}" data-g="${gi}" style="width:${pct}%" title="${esc(q)}: ${esc(g.name)}, ${g.ids.length} of ${n} studies">${pct >= g.name.length * 1.1 + 4 ? `${esc(g.name)} ${g.ids.length}` : g.ids.length}</span>`;
+        return `<span class="lm-chk-seg ${g.cls}" data-q="${qi}" data-g="${gi}" data-full="${esc(g.name)} ${g.ids.length}" data-n="${g.ids.length}" style="width:${pct}%" title="${esc(q)}: ${esc(g.name)}, ${g.ids.length} of ${n} studies"><span class="lm-chk-t">${esc(g.name)} ${g.ids.length}</span></span>`;
       }).join("");
       host._groups = host._groups || [];
       host._groups[qi] = groups.filter((g) => g.ids.length);
       return `<div class="lm-chk-row"><div class="lm-chk-q">${esc(q)}</div><div class="lm-chk-bar">${segs}</div></div>`;
     }).join("") + `<p class="lm-chk-key"><i class="sw" style="background:var(--better)"></i> done or supported · <i class="sw" style="background:var(--null)"></i> violated, mixed or weaker · <i class="sw" style="background:var(--worse)"></i> not done or fails · <i class="sw" style="background:var(--grey)"></i> not applicable (a descriptive study). Hover a part for its label.</p>`;
+    fitChkLabels();
     host.querySelectorAll(".lm-chk-seg").forEach((el) => el.addEventListener("click", () => {
       const g = host._groups[+el.dataset.q][+el.dataset.g];
       state.activeFilter = { field: "pid_set", value: new Set(g.ids), label: `${Q[+el.dataset.q][0]}: ${g.name}` };
@@ -554,6 +577,21 @@
       document.getElementById("explorer").scrollIntoView({ behavior: "smooth", block: "start" });
     }));
   }
+
+  // a segment shows its label and count when they fit its width, else the count, else nothing (the hover title has both);
+  // measured, so it holds at phone width too
+  function fitChkLabels() {
+    document.querySelectorAll("#lm-checks-summary .lm-chk-seg").forEach((el) => {
+      const t = el.querySelector(".lm-chk-t");
+      if (!t || !el.clientWidth) return;
+      for (const text of [el.dataset.full, el.dataset.n, ""]) {
+        t.textContent = text;
+        if (t.offsetWidth <= el.clientWidth - 6) break;
+      }
+    });
+  }
+  let chkTimer = 0;
+  window.addEventListener("resize", () => { clearTimeout(chkTimer); chkTimer = setTimeout(fitChkLabels, 120); });
 
   function drawDotGrid(grid, panels, colOffset) {
     if (!grid) return;
@@ -684,7 +722,7 @@
           <div class="lm-tt-sec"><div class="lm-tt-sec-label">Top outcomes</div>${pillsHtml(topOut, 4)}</div>
           <div class="lm-tt-sec"><div class="lm-tt-sec-label">Top countries</div>${pillsHtml(topCtry, 4)}</div>
           <div class="lm-tt-sec"><div class="lm-tt-sec-label">Example studies</div>${ex}</div>
-          <div class="lm-tt-hint">Click bubble to filter studies in Section 04</div>`;
+          <div class="lm-tt-hint">Click bubble to filter studies in Section 05</div>`;
         tt.style.display = "block";
         tt.setAttribute("aria-hidden", "false");
         positionTooltip(tt, ev);
@@ -806,7 +844,7 @@
 
     const closeBtn = isPinned ? `<button class="lm-tt-close" id="lm-tt-close-btn" aria-label="Close">×</button>` : "";
     const footer = isPinned
-      ? `<div class="lm-tt-action"><span class="meta">Pinned · Esc to close</span><button class="lm-tt-btn" id="lm-tt-filter-btn">View ${matchedPapers.length} ${matchedPapers.length === 1 ? "study" : "studies"} in Section 04 →</button></div>`
+      ? `<div class="lm-tt-action"><span class="meta">Pinned · Esc to close</span><button class="lm-tt-btn" id="lm-tt-filter-btn">View ${matchedPapers.length} ${matchedPapers.length === 1 ? "study" : "studies"} in Section 05 →</button></div>`
       : `<div class="lm-tt-hint">Click this block to pin summary &amp; filter studies</div>`;
 
     return {
@@ -931,6 +969,15 @@
       { label: "Automation / substitution", sub: "Replacement, labor-saving, displacement", rows: coreAll.filter((f) => f.channel === "automation_substitution") },
       { label: "Augmentation / complementarity", sub: "Assistance, human-AI collaboration", rows: coreAll.filter((f) => f.channel === "augmentation_complementarity") },
     ]);
+    // what the two bars leave out, counted for the current filters: the findings of studies that do not separate the channels,
+    // and the findings the record links to no estimand (so they have no channel at all)
+    const chNote = document.getElementById("lm-channel-note");
+    if (chNote) {
+      const nS = (rs) => new Set(rs.map((f) => f.pid)).size, words = (rs) => `${rs.length} core ${rs.length === 1 ? "finding" : "findings"} (in ${nS(rs)} ${nS(rs) === 1 ? "study" : "studies"})`;
+      const und = coreAll.filter((f) => f.channel === "general_undifferentiated"), unl = coreAll.filter((f) => !f.channel);
+      chNote.textContent = `In neither bar, under the current filters: ${words(und)} for which the paper does not separate the two channels`
+        + (unl.length ? `, and ${words(unl)} that the record links to no estimand, so that no channel is known` : "") + ".";
+    }
     renderWagesFocus();
     renderTaskShift();
   }
@@ -956,7 +1003,12 @@
     const nStudies = new Set(wRows.map((f) => f.pid)).size;
     const cap = document.getElementById("lm-wages-caption");
     if (cap) {
-      cap.textContent = `${nStudies} studies (${wRows.length} main findings) under current filters. Aggregate wage findings look evenly split because gains and losses concentrate in different groups — hover or click any color block to inspect studies.`;
+      const c = bucketCounts(wRows), by = { channel: "automation or augmentation channel", career_stage: "career stage", scale: "scale", data_source: "data type" }[state.wDim];
+      cap.textContent = nStudies
+        ? `${nStudies} ${nStudies === 1 ? "study" : "studies"} with ${wRows.length} main wage ${wRows.length === 1 ? "finding" : "findings"} under the current filters: `
+          + `${c.loss} point to lower wages or earnings, ${c.null} to no clear change, ${c.gain} to higher wages or earnings, and ${c.other} are mixed or descriptive. `
+          + `The rows split these studies by ${by}; a study with findings in more than one row is counted in each. Hover or click any color block to inspect studies.`
+        : "No study has a main wage finding under the current filters.";
     }
 
     let specs = [];
@@ -965,13 +1017,15 @@
         { label: "Automation / substitution", sub: "Replacement, labor-saving", rows: wRows.filter((f) => f.channel === "automation_substitution") },
         { label: "Augmentation / complementarity", sub: "Assistance, human-AI collab.", rows: wRows.filter((f) => f.channel === "augmentation_complementarity") },
         { label: "Overall exposure / adoption", sub: "Does not split auto vs. aug.", rows: wRows.filter((f) => f.channel === "general_undifferentiated") },
-      ];
+        { label: "Not linked to an estimand", sub: "No channel in the record", rows: wRows.filter((f) => !f.channel) },
+      ].filter((s, i) => i < 3 || s.rows.length > 0);
     } else if (state.wDim === "career_stage") {
       specs = [
         { label: "Entry-level / junior", sub: "Young, 0–3 yrs, grads", rows: wRows.filter((f) => f.career_stage === "entry_level_junior") },
         { label: "Senior / experienced", sub: "Older, experienced, managers", rows: wRows.filter((f) => f.career_stage === "senior_experienced") },
         { label: "Junior vs. senior gap", sub: "Direct seniority wage gap", rows: wRows.filter((f) => f.career_stage === "junior_vs_senior_gap") },
         { label: "All workers", sub: "No career-stage split", rows: wRows.filter((f) => f.career_stage === "all_workers") },
+        { label: "Mid-career or another group", sub: "Neither junior nor senior", rows: wRows.filter((f) => !["entry_level_junior", "senior_experienced", "junior_vs_senior_gap", "all_workers"].includes(f.career_stage)) },
       ].filter((s) => s.rows.length > 0);
     } else if (state.wDim === "scale") {
       specs = [
@@ -995,59 +1049,41 @@
     renderDirBars("lm-chart-wages", specs);
   }
 
-  // Reorganisation of work (reconfigured 4 Dec 2026): unit-dot chart grouped by WHAT is actually observed
-  // (new tasks created, rebalancing routine↓/strategic↑, exposed tasks shrinking, shift toward higher-value work, and Other).
+  // Reorganisation of work (reconfigured 4 Dec 2026): unit-dot chart grouped by WHAT is actually observed. The group of each
+  // study (task_shift_group) was assigned by hand and comes with the data file, from labeling/t3/v3_task_shift_kinds.csv: the 17
+  // studies v3 tags as task shift, and one coded under labor demand that was added by hand. A study without a group is not shown.
+  const TS_ROWS = [
+    ["new_tasks", "New tasks created (specific)", "Studies identifying specific newly created tasks", "var(--green)"],
+    ["rebalancing", "Rebalancing (routine ↓, strategic / complementary ↑)", "Drop in routine work paired with complementary or AI-related growth", "var(--c3)"],
+    ["shrinking", "Exposed / routine tasks shrinking", "Declining share of exposed tasks or skill mentions", "var(--worse)"],
+    ["growing", "Shift toward AI / technical / higher-value work", "Movement into AI-chatbot, ML, programming, or higher-budget work", "var(--better)"],
+    ["other", "Other (decompositions, occupation shares, pricing, static maps)", "Tagged task shift in the record, but not a change in the tasks of a job", "var(--grey)"],
+  ];
   function renderTaskShift() {
     const host = document.getElementById("lm-chart-taskshift");
     if (!host) return;
     const tt = document.getElementById("lm-tooltip");
+    const known = new Set(TS_ROWS.map((r) => r[0]));
+    const rowOf = (p) => (known.has(p.task_shift_group) ? p.task_shift_group : "other");
+    const papers = DATA.papers.filter((p) => p.task_shift_group);
 
-    const extraIds = new Set(["ef4a98fde0de"]); // Winners & Losers (coded labor_demand, shows substitutable ↓ vs AI-chatbot ↑)
-    const papers = DATA.papers.filter((p) => p.task_shift_kind || extraIds.has(p.id));
-
-    const BUCKET_BY_ID = {
-      "0de0974dc232": "rebalancing", // self-reported new tasks in survey (specific tasks unnamed)
-      "ef4a98fde0de": "growing",     // ML programming +24% & AI-powered chatbots +179% (substitutable -24%)
-      "61cb5f06bde8": "rebalancing",
-      "f9d89ad9b201": "rebalancing",
-      "f4143fe0ff4f": "rebalancing",
-      "91d34aa18ba3": "rebalancing",
-      "d4c871c0b545": "rebalancing",
-      "de3afbe235ac": "shrinking",
-      "3ffb0803430b": "shrinking",
-      "446bc25625ac": "shrinking",
-      "0d026eed1880": "shrinking",
-      "52d051ae6ead": "growing",
-      "5afa0da6ea95": "growing",
-      "56375ceaf495": "other",
-      "5ec4f0ae4daa": "other",
-      "a8e1447905d6": "other",
-      "14a74f8e91de": "other",
-      "e6175dd662f0": "other",
-    };
-
-    const ROWS = [
-      ["new_tasks", "New tasks created (specific)", "Studies identifying specific newly created tasks", "var(--green)"],
-      ["rebalancing", "Rebalancing (routine ↓, AI/strategic ↑)", "Drop in routine work paired with complementary/AI growth", "var(--c3)"],
-      ["shrinking", "Exposed / routine tasks shrinking", "Declining share of exposed tasks or skill mentions", "var(--worse)"],
-      ["growing", "Shift toward AI / technical / higher-value", "Movement into AI-chatbot, ML, programming, or higher-budget work", "var(--better)"],
-      ["other", "Other (non-core constructs)", "Decompositions, occ. shares, pricing, static maps", "var(--grey)"],
-    ];
-
-    const rowOf = (p) => BUCKET_BY_ID[p.id] || "other";
     const coreCount = papers.filter((p) => rowOf(p) !== "other").length;
     document.getElementById("lm-ts-caption").textContent =
-      `Each dot is one GenAI study (${coreCount} observing task/skill reorganisation + ${papers.length - coreCount} in Other), grouped by what actually changes rather than data type. Hover any dot for exact findings; click to open in Section 04.`;
+      `Each dot is one GenAI study (${coreCount} observing task/skill reorganisation + ${papers.length - coreCount} in Other), grouped by what actually changes rather than data type. Hover any dot for exact findings; click to open in Section 05.`;
+    document.querySelectorAll("[data-ts-n]").forEach((el) => { el.textContent = papers.length; });
+    // the legend is drawn from the same rows as the chart, so the two cannot differ
+    const legend = document.getElementById("lm-ts-legend");
+    if (legend) legend.innerHTML = TS_ROWS.map(([, title, , bg]) => `<span><i class="sw round" style="background:${bg}"></i>${esc(title)}</span>`).join("");
 
-    host.innerHTML = ROWS.map(([k, title, sub, bg]) => {
+    host.innerHTML = TS_ROWS.map(([k, title, sub, bg]) => {
       const ps = papers.filter((p) => rowOf(p) === k);
       const dots = ps.map((p) =>
-        `<button type="button" class="lm-ts-dot" data-pid="${esc(p.id)}" data-cat="${esc(title)}" style="width:18px;height:18px;border-radius:50%;background:${bg};border:1.5px solid var(--stroke);cursor:pointer;padding:0;transition:transform 0.12s" aria-label="${esc(p.title)}"></button>`
+        `<button type="button" class="lm-ts-dot" data-pid="${esc(p.id)}" data-cat="${esc(title)}" style="background:${bg}" aria-label="${esc(p.title)}"></button>`
       ).join("");
       return `
-        <div class="lm-dir-row" style="grid-template-columns:230px 1fr 74px;margin:10px 0">
+        <div class="lm-dir-row lm-ts-row">
           <div class="lm-dir-label">${esc(title)}<span class="lm-dir-sub">${esc(sub)}</span></div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:24px">${dots || '<span class="meta">None yet</span>'}</div>
+          <div class="lm-ts-dots">${dots || '<span class="meta">None yet</span>'}</div>
           <div class="lm-dir-n">${ps.length} ${ps.length === 1 ? "study" : "studies"}</div>
         </div>`;
     }).join("");
@@ -1060,7 +1096,7 @@
         dot.style.transform = "scale(1.25)";
         const fsAll = FINDINGS_BY_PID.get(pid) || [];
         const fs = (fsAll.filter((f) => f.type === "task_shift").length ? fsAll.filter((f) => f.type === "task_shift") : fsAll).slice(0, 3);
-        const sumTxt = p.task_shift_summary || (pid === "ef4a98fde0de" ? "Substitutable freelance clusters fall (−24%) while ML programming (+24%) and AI-powered chatbot demand (+179%) surge." : "");
+        const sumTxt = p.task_shift_summary || "";
         const fHtml = fs.map((f) => {
           const est = f.estimate ? `<strong>${esc(f.estimate)}</strong> · ` : "";
           const dir = f.raw_dir && f.raw_dir !== "not_stated" ? `(${esc(f.raw_dir)}) ` : "";
@@ -1072,7 +1108,7 @@
           </div>
           <div class="lm-tt-def"><strong>${esc(cat)}</strong> · ${esc(p.countries.join(", "))} · ${esc(p.data_source.map((s) => lbl(s)).join(", "))}<br>${esc(sumTxt)}</div>
           ${fHtml ? `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Reported metrics</div>${fHtml}</div>` : ""}
-          <div class="lm-tt-hint">Click dot to view study in Section 04</div>`;
+          <div class="lm-tt-hint">Click dot to view study in Section 05</div>`;
         tt.style.display = "block";
         tt.setAttribute("aria-hidden", "false");
         positionTooltip(tt, ev);
@@ -1123,7 +1159,7 @@
     DB.setExternal(ids, state.activeFilter.label, () => { state.activeFilter = null; renderGrid3(); });
   }
 
-  // "Only studies that…" in Section 03 (4 Dec 2026): the studies that pass every ticked check; the checks are the v3 record's
+  // "Only studies that…" in Section 04 (4 Dec 2026): the studies that pass every ticked check; the checks are the v3 record's
   // reading of each paper's full text
   const EL_ONLY = [
     ["remote", "control for remote work", (p) => ["yes_controlled", "yes_main_mechanism"].includes(p.controls_remote_work) || (p.controls_confounders || []).includes("remote_work_wfh") || (p.robustness_checks || []).includes("exclude_remote_capable")],
@@ -1199,11 +1235,14 @@
         if (p) dots.push({ pid, p, cls, name, bucket, year: yearOf(p) });
       });
     });
-    const years = ["≤2022", "2023", "2024", "2025", "2026", "n.d."].filter((y) => dots.some((d) => d.year === y) || ["2024", "2025", "2026"].includes(y));
-    const recent = dots.filter((d) => d.year === "2025" || d.year === "2026").length;
+    // a column for every year that has a dot (2024 to 2026 always), so that a later year is drawn and not only counted
+    const lastY = Math.max(2026, ...dots.map((d) => +d.year || 0));
+    const allYears = ["≤2022"]; for (let y = 2023; y <= lastY; y++) allYears.push(String(y)); allYears.push("n.d.");
+    const years = allYears.filter((y) => dots.some((d) => d.year === y) || ["2024", "2025", "2026"].includes(y));
+    const recent = dots.filter((d) => +d.year >= 2025).length;
     document.getElementById("lm-tl-caption").textContent = `Each dot is one study's ${outDesc} for one worker group, placed by `
       + (state.tlYear === "pub" ? "the year the study was published" : "the last year of its data")
-      + ` and by their direction. ${recent} of ${dots.length} dots fall in 2025–26.`
+      + ` and by their direction. ${recent} of ${dots.length} dots fall in 2025–${String(lastY).slice(2)}.`
       + (state.elOnly.size ? ` Only studies that ${[...state.elOnly].map((k) => (EL_ONLY.find((x) => x[0] === k) || [])[1]).filter(Boolean).join(" and ")}.` : "") + " Click a dot to list the study below.";
     const cols = `150px repeat(${years.length}, minmax(0, 1fr))`;
     let html = `<div class="lm-tl" style="grid-template-columns:${cols}"><div class="lm-tl-h"></div>` + years.map((y) => `<div class="lm-tl-h">${esc(y)}</div>`).join("");
@@ -1232,7 +1271,7 @@
           + `<div class="lm-tt-sec"><div class="lm-tt-sec-label">${esc(d.name)} findings</div>`
           + fs.slice(0, 5).map((f) => `<div class="lm-tt-ex">${esc(f.outcome || lbl(f.type))}${f.estimate ? `: ${esc(f.estimate)}` : ""} <span class="meta">(${esc(DIRN[f.econ_dir] || f.econ_dir || "")})</span></div>`).join("")
           + (fs.length > 5 ? `<div class="meta">and ${fs.length - 5} more</div>` : "") + `</div>`
-          + `<div class="lm-tt-hint">Click the dot to list the study in Section 04</div>`;
+          + `<div class="lm-tt-hint">Click the dot to list the study in Section 05</div>`;
         tt.style.display = "block"; tt.setAttribute("aria-hidden", "false"); positionTooltip(tt, ev);
       });
       el.addEventListener("mousemove", (ev) => { if (tt.style.display === "block") positionTooltip(tt, ev); });
@@ -1326,6 +1365,10 @@
       general_undifferentiated: "General / undifferentiated",
     };
     const idMap = { none: "Descriptive / none" };
+    // names for the codes that read badly as a row of a slice; a finding the record links to no estimand has no channel and
+    // no seniority definition (an empty code) and gets a row of its own
+    const noneMap = { none_stated: "None stated", none_reported: "None reported", not_applicable: "Not applicable (descriptive)", no: "No test reported" };
+    const sliceMap = { id_strategy: idMap, seniority_def: { not_applicable: "No definition in the record" }, controls_confounders: noneMap, pre_trends_tested: noneMap, robustness_checks: noneMap }[state.elDim] || null;
 
     if (!sorted.length) {
       document.getElementById("lm-el-chart").innerHTML = `<p class="meta">No matching studies for this combination.</p>`;
@@ -1333,7 +1376,7 @@
     }
 
     const specs = sorted.map(([k, kRows]) => {
-      const name = state.elDim === "channel" ? (chLabels[k] || lbl(k)) : lbl(k, state.elDim === "id_strategy" ? idMap : null);
+      const name = !k ? "Not linked to an estimand" : state.elDim === "channel" ? (chLabels[k] || lbl(k)) : lbl(k, sliceMap);
       const subN = new Set(kRows.map((r) => r.pid)).size;
       return {
         label: name,

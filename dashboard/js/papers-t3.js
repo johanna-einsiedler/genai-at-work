@@ -197,7 +197,10 @@
       reset.hidden = !filtering;
       const nSel = FILTERS.reduce((n, { key }) => n + state.sel[key].size, 0);
       host.querySelector(".t3-nsel").textContent = nSel ? `(${nSel})` : "";
-      host.querySelector(".t3-count").innerHTML = filtering ? `<strong>${shown.length}</strong> of ${studies.length} studies match` : `<strong>${studies.length}</strong> studies`;
+      // a study without a main finding stands under no outcome: say so beside the count, so that the tiles and the count agree
+      const bare = shown.filter((s) => !s.fs.length).length;
+      host.querySelector(".t3-count").innerHTML = (filtering ? `<strong>${shown.length}</strong> of ${studies.length} studies match` : `<strong>${studies.length}</strong> studies`)
+        + (bare ? ` <span class="muted">· ${bare} of them ${bare === 1 ? "has" : "have"} no main finding${state.view === "outcome" ? ` and ${bare === 1 ? "is" : "are"} listed under A–Z only` : ""}</span>` : "");
       host.querySelectorAll(".db-view .seg").forEach((b) => { const on = b.dataset.view === state.view; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
       for (const { key, all } of FILTERS) {
         const grp = host.querySelector(`.db-group[data-key="${key}"]`);

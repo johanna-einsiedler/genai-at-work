@@ -883,15 +883,15 @@
   "labour_market": {
    "source": "dashboard/data/labor_market/t3_genai.json",
    "status": "Preliminary: extracted by a language model, not yet audited by a person",
-   "findings": 432,
-   "studies": 112,
-   "with_number": 296,
-   "numbers_held": 67,
-   "with_passage": 432,
+   "findings": 493,
+   "studies": 124,
+   "with_number": 247,
+   "numbers_held": 224,
+   "with_passage": 493,
    "columns": [
     {
      "name": "finding_id",
-     "meaning": "the finding's id (study id, a colon, the finding's number in the study); unique"
+     "meaning": "the finding's id (study id, a colon, the result's label in the study's record, e.g. '0d026eed1880:R3'); unique"
     },
     {
      "name": "pid",
@@ -912,22 +912,22 @@
       {
        "value": "employment_hiring",
        "label": "Employment & hiring",
-       "studies": 53
+       "studies": 57
       },
       {
        "value": "wages_earnings",
        "label": "Wages & earnings",
-       "studies": 46
+       "studies": 47
       },
       {
        "value": "labor_demand",
        "label": "Labor demand",
-       "studies": 43
+       "studies": 34
       },
       {
        "value": "other",
        "label": "Other",
-       "studies": 35
+       "studies": 29
       },
       {
        "value": "task_shift",
@@ -935,9 +935,9 @@
        "studies": 17
       },
       {
-       "value": "skill_split",
-       "label": "Skill split",
-       "studies": 14
+       "value": "adoption_usage",
+       "label": "Adoption & usage",
+       "studies": 10
       },
       {
        "value": "productivity_time",
@@ -945,14 +945,14 @@
        "studies": 8
       },
       {
-       "value": "adoption_usage",
-       "label": "Adoption & usage",
-       "studies": 7
-      },
-      {
        "value": "productivity_quality",
        "label": "Work quality",
-       "studies": 1
+       "studies": 2
+      },
+      {
+       "value": "skill_split",
+       "label": "Skill split",
+       "studies": 2
       },
       {
        "value": "secondary_outcome",
@@ -979,120 +979,120 @@
     },
     {
      "name": "direction",
-     "meaning": "what the outcome did: increase, decrease, no_clear_change, mixed, or not_a_comparison (a share or level stated without a comparison)",
+     "meaning": "what the outcome did, in the authors' words: increase, decrease, no_clear_change, not_stated (the authors give no direction in words)",
      "values": [
       {
        "value": "increase",
-       "studies": 80
+       "studies": 81
       },
       {
        "value": "decrease",
-       "studies": 72
+       "studies": 75
       },
       {
        "value": "no_clear_change",
-       "studies": 47
+       "studies": 39
       },
       {
-       "value": "not_a_comparison",
-       "studies": 13
-      },
-      {
-       "value": "mixed",
-       "studies": 5
-      }
-     ]
-    },
-    {
-     "name": "economic_direction",
-     "meaning": "the same read for workers: expansion_or_gain (more work, pay or demand), contraction_or_loss (less), reallocation_or_descriptive (a shift between tasks, skills or groups, or a described level), no_clear_change, mixed",
-     "values": [
-      {
-       "value": "reallocation_or_descriptive",
-       "studies": 69
-      },
-      {
-       "value": "contraction_or_loss",
-       "studies": 59
-      },
-      {
-       "value": "expansion_or_gain",
-       "studies": 54
-      },
-      {
-       "value": "no_clear_change",
-       "studies": 47
-      },
-      {
-       "value": "mixed",
-       "studies": 5
-      }
-     ]
-    },
-    {
-     "name": "significance",
-     "meaning": "the paper's test of the finding: significant_p05, marginal_p10, null_not_sig, not_tested_descriptive, unclear",
-     "values": [
-      {
-       "value": "significant_p05",
-       "studies": 71
-      },
-      {
-       "value": "unclear",
-       "studies": 49
-      },
-      {
-       "value": "null_not_sig",
-       "studies": 43
-      },
-      {
-       "value": "not_tested_descriptive",
-       "studies": 25
-      },
-      {
-       "value": "marginal_p10",
+       "value": "not_stated",
        "studies": 11
       }
      ]
     },
     {
+     "name": "economic_direction",
+     "meaning": "the same read for workers: reallocation_or_descriptive (a shift between tasks, skills or groups, or a described level or share), contraction_or_loss (less work, pay or demand), expansion_or_gain (more work, pay or demand), no_clear_change (not significant, or described as no change), polarity_unknown (a direction is stated, but the record does not say whether more of this outcome is a gain for workers), not_determined (neither the authors' words nor a signed number give a direction)",
+     "values": [
+      {
+       "value": "contraction_or_loss",
+       "studies": 58
+      },
+      {
+       "value": "reallocation_or_descriptive",
+       "studies": 54
+      },
+      {
+       "value": "expansion_or_gain",
+       "studies": 51
+      },
+      {
+       "value": "no_clear_change",
+       "studies": 43
+      },
+      {
+       "value": "polarity_unknown",
+       "studies": 3
+      },
+      {
+       "value": "not_determined",
+       "studies": 1
+      }
+     ]
+    },
+    {
+     "name": "significance",
+     "meaning": "the test of the finding, read from the p-value, stars, interval or test statistic the paper prints: significant_p05, not_reported (no test that can be read from what the paper prints), null_not_sig, not_tested_descriptive (a level or share without a test), marginal_p10",
+     "values": [
+      {
+       "value": "significant_p05",
+       "studies": 79
+      },
+      {
+       "value": "null_not_sig",
+       "studies": 45
+      },
+      {
+       "value": "not_reported",
+       "studies": 38
+      },
+      {
+       "value": "marginal_p10",
+       "studies": 17
+      },
+      {
+       "value": "not_tested_descriptive",
+       "studies": 15
+      }
+     ]
+    },
+    {
      "name": "estimate",
-     "meaning": "the number as the paper prints it (text: units differ between findings, so it is shown, never averaged); NULL when the paper gives none or when the page holds the number back for a check"
+     "meaning": "the number as the paper prints it, with its stars (text: units differ between findings, so it is shown, never averaged); NULL when the paper gives none or when the page holds the number back for a check"
     },
     {
      "name": "estimate_unit",
-     "meaning": "the unit of the estimate: percent, percentage_points, log_points, level, standard_deviations, share, other, none",
+     "meaning": "the unit of the estimate: none (no number is shown: the paper gives none, or the page holds it back), log_points, percent, percentage_points, level, other, share, standard_deviations",
      "values": [
       {
        "value": "none",
-       "studies": 61
-      },
-      {
-       "value": "percent",
-       "studies": 49
-      },
-      {
-       "value": "percentage_points",
-       "studies": 31
+       "studies": 84
       },
       {
        "value": "log_points",
-       "studies": 26
+       "studies": 35
+      },
+      {
+       "value": "percent",
+       "studies": 35
+      },
+      {
+       "value": "percentage_points",
+       "studies": 14
       },
       {
        "value": "level",
-       "studies": 20
-      },
-      {
-       "value": "other",
-       "studies": 12
-      },
-      {
-       "value": "standard_deviations",
-       "studies": 2
+       "studies": 9
       },
       {
        "value": "share",
+       "studies": 7
+      },
+      {
+       "value": "other",
+       "studies": 7
+      },
+      {
+       "value": "standard_deviations",
        "studies": 1
       }
      ]
@@ -1107,137 +1107,137 @@
     },
     {
      "name": "number_held",
-     "meaning": "true when the paper prints a number that the page holds back until a person has checked it"
+     "meaning": "true when the paper prints a number that the page holds back until a person has checked it (the passage the finding was read from does not contain it)"
     },
     {
      "name": "career_stage",
-     "meaning": "whose jobs: all_workers, entry_level_junior, junior_vs_senior_gap, senior_experienced, mid_career, other",
+     "meaning": "whose jobs: all_workers, entry_level_junior, senior_experienced, junior_vs_senior_gap (the gap, a ratio or the junior share relative to senior), other, mid_career",
      "values": [
       {
        "value": "all_workers",
-       "studies": 103
+       "studies": 98
       },
       {
        "value": "entry_level_junior",
-       "studies": 20
-      },
-      {
-       "value": "junior_vs_senior_gap",
-       "studies": 15
+       "studies": 38
       },
       {
        "value": "senior_experienced",
-       "studies": 10
+       "studies": 23
+      },
+      {
+       "value": "junior_vs_senior_gap",
+       "studies": 8
       },
       {
        "value": "other",
-       "studies": 4
+       "studies": 5
       },
       {
        "value": "mid_career",
-       "studies": 2
+       "studies": 3
       }
      ]
     },
     {
      "name": "job_scope",
-     "meaning": "which jobs: overall_market, exposed_or_specific_roles, ai_specific_jobs_or_skills, complementary_or_augmented_roles",
+     "meaning": "which jobs: overall_market, exposed_or_specific_roles, ai_specific_jobs_or_skills, complementary_or_augmented_roles; NULL where the record links the finding to no estimand",
      "values": [
       {
        "value": "overall_market",
-       "studies": 78
+       "studies": 94
       },
       {
        "value": "exposed_or_specific_roles",
-       "studies": 45
+       "studies": 28
       },
       {
        "value": "ai_specific_jobs_or_skills",
-       "studies": 17
+       "studies": 5
       },
       {
        "value": "complementary_or_augmented_roles",
-       "studies": 4
+       "studies": 2
       }
      ]
     },
     {
      "name": "effect_scope",
-     "meaning": "relative_comparison (more exposed against less exposed, treated against control), aggregate_level, descriptive_share_or_level",
+     "meaning": "what kind of statement the finding is: relative_comparison (more exposed against less exposed, treated against control), descriptive_share_or_level, aggregate_level; NULL where the record links the finding to no estimand",
      "values": [
       {
        "value": "relative_comparison",
-       "studies": 96
+       "studies": 102
       },
       {
        "value": "descriptive_share_or_level",
-       "studies": 23
+       "studies": 20
       },
       {
        "value": "aggregate_level",
-       "studies": 19
+       "studies": 8
       }
      ]
     },
     {
      "name": "channel",
-     "meaning": "the channel the paper reads the finding through: automation_substitution, augmentation_complementarity, general_undifferentiated",
+     "meaning": "the channel the paper reads the finding through: general_undifferentiated (the paper does not separate the two), automation_substitution, augmentation_complementarity; NULL where the record links the finding to no estimand",
      "values": [
       {
        "value": "general_undifferentiated",
-       "studies": 91
+       "studies": 68
       },
       {
        "value": "automation_substitution",
-       "studies": 29
+       "studies": 58
       },
       {
        "value": "augmentation_complementarity",
-       "studies": 12
+       "studies": 23
       }
      ]
     },
     {
      "name": "design",
-     "meaning": "the study's research design (code): natural_experiment (exposure from an outside event such as the release of ChatGPT), observational (AI use or exposure as it occurs, no assignment and no outside event), descriptive (no comparison), field_rct",
+     "meaning": "the study's research design (code): natural_experiment (exposure from an outside event such as the release of ChatGPT), observational (AI use or exposure as it occurs, no assignment and no outside event), descriptive (no comparison), field_rct, other",
      "values": [
       {
        "value": "natural_experiment",
-       "studies": 55
+       "studies": 62
       },
       {
        "value": "observational",
-       "studies": 45
+       "studies": 43
       },
       {
        "value": "descriptive",
-       "studies": 11
+       "studies": 10
       },
       {
        "value": "field_rct",
+       "studies": 1
+      },
+      {
+       "value": "other",
        "studies": 1
       }
      ]
     },
     {
      "name": "identification",
-     "meaning": "how the study makes its comparison (code): difference_in_differences, regression_adjustment, none, …",
+     "meaning": "how the study makes its comparison (code): difference_in_differences, none, regression_adjustment, instrumental_variable, interrupted_time_series, random_assignment, pre_post, regression_discontinuity, matching, other",
      "values": [
       {
        "value": "difference_in_differences",
-       "studies": 68
+       "studies": 76
       },
       {
        "value": "none",
-       "studies": 22
+       "studies": 20
       },
       {
        "value": "regression_adjustment",
-       "studies": 10
-      },
-      {
-       "value": "other",
-       "studies": 2
+       "studies": 11
       },
       {
        "value": "interrupted_time_series",
@@ -1245,10 +1245,6 @@
       },
       {
        "value": "pre_post",
-       "studies": 2
-      },
-      {
-       "value": "matching",
        "studies": 2
       },
       {
@@ -1262,12 +1258,20 @@
       {
        "value": "regression_discontinuity",
        "studies": 1
+      },
+      {
+       "value": "matching",
+       "studies": 1
+      },
+      {
+       "value": "other",
+       "studies": 1
       }
      ]
     },
     {
      "name": "scale",
-     "meaning": "macro (labour markets, occupations, regions), meso (firms), micro (workers)",
+     "meaning": "the level the study looks at: macro (labour markets, occupations, regions), micro (workers), meso (firms)",
      "values": [
       {
        "value": "macro",
@@ -1275,37 +1279,37 @@
       },
       {
        "value": "meso",
-       "studies": 20
+       "studies": 22
       },
       {
        "value": "micro",
-       "studies": 13
+       "studies": 16
       }
      ]
     },
     {
      "name": "unit_of_analysis",
-     "meaning": "occupation, individual, firm, region_or_country, other",
+     "meaning": "the unit of the study's data: occupation, individual, firm, other, region_or_country",
      "values": [
       {
        "value": "occupation",
-       "studies": 40
-      },
-      {
-       "value": "other",
-       "studies": 24
+       "studies": 36
       },
       {
        "value": "individual",
-       "studies": 23
+       "studies": 26
       },
       {
        "value": "firm",
-       "studies": 22
+       "studies": 25
+      },
+      {
+       "value": "other",
+       "studies": 25
       },
       {
        "value": "region_or_country",
-       "studies": 3
+       "studies": 5
       }
      ]
     },
@@ -1314,39 +1318,44 @@
      "meaning": "the one source the study's main outcomes come from (code)",
      "values": [
       {
-       "value": "public_admin_data",
-       "label": "Public admin data",
-       "studies": 30
+       "value": "official_survey_or_census",
+       "label": "Government surveys & census",
+       "studies": 39
       },
       {
        "value": "job_postings",
        "label": "Job postings",
-       "studies": 30
+       "studies": 27
       },
       {
-       "value": "worker_household_survey",
-       "label": "Worker / household survey",
-       "studies": 23
-      },
-      {
-       "value": "online_cvs",
-       "label": "Online CVs / profiles",
-       "studies": 12
+       "value": "public_admin_data",
+       "label": "Public admin data",
+       "studies": 15
       },
       {
        "value": "online_freelancing_data",
        "label": "Freelancing platforms",
-       "studies": 11
+       "studies": 13
       },
       {
-       "value": "firm_survey",
-       "label": "Firm survey",
-       "studies": 3
+       "value": "online_cvs",
+       "label": "Online CVs / profiles",
+       "studies": 11
       },
       {
        "value": "other",
        "label": "Other",
+       "studies": 8
+      },
+      {
+       "value": "firm_survey",
+       "label": "Firm survey",
        "studies": 2
+      },
+      {
+       "value": "online_platform_data",
+       "label": "Developer & web platforms",
+       "studies": 1
       },
       {
        "value": "private_admin_data",
@@ -1361,19 +1370,23 @@
     },
     {
      "name": "ai_measure",
-     "meaning": "how AI enters the study: exposure (an index or score of potential exposure), adoption (actual use by firms or workers), ai_skill_demand (AI skills asked for in job advertisements), experimental_access",
+     "meaning": "how AI enters the study: exposure (an index or score of potential exposure), adoption (actual use by firms or workers), ai_skill_demand (AI skills asked for in job advertisements), experimental_access, observed_usage (use observed in logs of an AI tool)",
      "values": [
       {
        "value": "exposure",
-       "studies": 82
+       "studies": 87
       },
       {
        "value": "adoption",
-       "studies": 18
+       "studies": 20
       },
       {
        "value": "ai_skill_demand",
-       "studies": 11
+       "studies": 7
+      },
+      {
+       "value": "observed_usage",
+       "studies": 2
       },
       {
        "value": "experimental_access",
@@ -1388,37 +1401,37 @@
       {
        "value": "occ_index_literature",
        "label": "Exposure index",
-       "studies": 43
+       "studies": 47
       },
       {
        "value": "binary_shock_or_group",
        "label": "Binary shock / group",
-       "studies": 15
+       "studies": 25
+      },
+      {
+       "value": "custom_text_classification",
+       "label": "Text-based AI measure",
+       "studies": 18
       },
       {
        "value": "other",
        "label": "Other",
-       "studies": 12
-      },
-      {
-       "value": "custom_text_classification",
-       "label": "Custom text coding",
-       "studies": 12
+       "studies": 13
       },
       {
        "value": "firm_adoption_or_spend",
        "label": "Firm adoption / spend",
-       "studies": 11
-      },
-      {
-       "value": "ai_skill_mentions",
-       "label": "AI skill mentions",
-       "studies": 11
+       "studies": 8
       },
       {
        "value": "worker_adoption_or_usage",
        "label": "Worker adoption / use",
-       "studies": 7
+       "studies": 3
+      },
+      {
+       "value": "ai_skill_mentions",
+       "label": "AI skill mentions",
+       "studies": 2
       },
       {
        "value": "experimental_assignment",
@@ -1438,22 +1451,32 @@
       {
        "value": "chatgpt_nov2022",
        "label": "ChatGPT (Nov 2022)",
-       "studies": 64
+       "studies": 69
       },
       {
        "value": "none",
        "label": "None / cross-sectional",
-       "studies": 29
+       "studies": 28
       },
       {
        "value": "multiple_or_continuous",
        "label": "Multiple / continuous",
-       "studies": 12
+       "studies": 7
+      },
+      {
+       "value": "other",
+       "label": "Other",
+       "studies": 6
       },
       {
        "value": "firm_ai_adoption_event",
        "label": "Firm adoption event",
-       "studies": 5
+       "studies": 4
+      },
+      {
+       "value": "gpt4_mar2023",
+       "label": "GPT-4 (Mar 2023)",
+       "studies": 1
       },
       {
        "value": "github_copilot",
@@ -1478,12 +1501,12 @@
       {
        "value": "economy_wide",
        "label": "Economy-wide",
-       "studies": 74
+       "studies": 76
       },
       {
        "value": "freelance_online_markets",
        "label": "Freelance platforms",
-       "studies": 11
+       "studies": 14
       },
       {
        "value": "software_dev_it",
@@ -1496,14 +1519,14 @@
        "studies": 7
       },
       {
-       "value": "creative_writing_design",
-       "label": "Creative & writing",
-       "studies": 4
-      },
-      {
        "value": "white_collar_broad",
        "label": "White-collar broad",
-       "studies": 3
+       "studies": 5
+      },
+      {
+       "value": "customer_support_bpo",
+       "label": "Customer support",
+       "studies": 2
       },
       {
        "value": "accounting_finance_legal",
@@ -1511,8 +1534,8 @@
        "studies": 1
       },
       {
-       "value": "customer_support_bpo",
-       "label": "Customer support",
+       "value": "creative_writing_design",
+       "label": "Creative & writing",
        "studies": 1
       }
      ]
@@ -1527,45 +1550,41 @@
      "values": [
       {
        "value": "substitute_complement",
-       "studies": 54
-      },
-      {
-       "value": "entry_level",
-       "studies": 19
+       "studies": 61
       },
       {
        "value": "other",
-       "studies": 18
+       "studies": 22
+      },
+      {
+       "value": "entry_level",
+       "studies": 17
       },
       {
        "value": "inequality",
-       "studies": 14
+       "studies": 13
       },
       {
        "value": "productivity",
-       "studies": 7
+       "studies": 4
       }
      ]
     },
     {
      "name": "document_type",
-     "meaning": "journal_article, working_paper_or_preprint, conference_paper, thesis, other",
+     "meaning": "the kind of document: working_paper_or_preprint, journal_article, conference_paper, other",
      "values": [
       {
        "value": "working_paper_or_preprint",
-       "studies": 91
+       "studies": 102
       },
       {
        "value": "journal_article",
-       "studies": 13
+       "studies": 10
       },
       {
        "value": "conference_paper",
-       "studies": 5
-      },
-      {
-       "value": "thesis",
-       "studies": 2
+       "studies": 4
       },
       {
        "value": "other",
@@ -1575,7 +1594,7 @@
     },
     {
      "name": "countries",
-     "meaning": "the countries the data are from, a list (e.g. ['United States']). 'Multi-country', 'Not stated', 'Europe' and 'European Union' are entries too: they are no single country, so leave them out (`country NOT IN (…)`) when the question is how many countries, and keep them as rows when it is which places the studies cover. Test with list_contains(countries, 'United States'); count by country with unnest(countries)"
+     "meaning": "the places the study's data cover, a list: the countries the study names (e.g. ['United States'], or several). A study of more than one country, or of a region or the whole world, also carries the entry 'Multi-country' (alone when it names no country); a study that names no place has the one entry 'Not stated'. These two entries are no country: leave them out (`country NOT IN ('Multi-country', 'Not stated')`) when the question is how many countries, and keep them as rows when it is which places the studies cover. A single-country study is one without the entry 'Multi-country'. Test with list_contains(countries, 'United States'); count by country with unnest(countries)"
     },
     {
      "name": "period_start",
@@ -1631,110 +1650,674 @@
    "countries": [
     {
      "value": "United States",
-     "studies": 61
+     "studies": 73
     },
     {
      "value": "Multi-country",
-     "studies": 17
-    },
-    {
-     "value": "China",
-     "studies": 9
+     "studies": 35
     },
     {
      "value": "United Kingdom",
-     "studies": 4
+     "studies": 12
     },
     {
-     "value": "European Union",
-     "studies": 4
-    },
-    {
-     "value": "Denmark",
-     "studies": 3
-    },
-    {
-     "value": "Italy",
-     "studies": 3
+     "value": "China",
+     "studies": 11
     },
     {
      "value": "Canada",
-     "studies": 3
-    },
-    {
-     "value": "Australia",
-     "studies": 2
-    },
-    {
-     "value": "India",
-     "studies": 2
-    },
-    {
-     "value": "Finland",
-     "studies": 2
-    },
-    {
-     "value": "Colombia",
-     "studies": 2
-    },
-    {
-     "value": "Sweden",
-     "studies": 2
-    },
-    {
-     "value": "Belgium",
-     "studies": 1
-    },
-    {
-     "value": "Europe",
-     "studies": 1
-    },
-    {
-     "value": "Japan",
-     "studies": 1
-    },
-    {
-     "value": "Georgia",
-     "studies": 1
-    },
-    {
-     "value": "Poland",
-     "studies": 1
-    },
-    {
-     "value": "Norway",
-     "studies": 1
-    },
-    {
-     "value": "Mexico",
-     "studies": 1
-    },
-    {
-     "value": "Not stated",
-     "studies": 1
-    },
-    {
-     "value": "Philippines",
-     "studies": 1
-    },
-    {
-     "value": "Israel",
-     "studies": 1
-    },
-    {
-     "value": "Russia",
-     "studies": 1
-    },
-    {
-     "value": "Vietnam",
-     "studies": 1
+     "studies": 8
     },
     {
      "value": "Germany",
-     "studies": 1
+     "studies": 8
+    },
+    {
+     "value": "India",
+     "studies": 7
+    },
+    {
+     "value": "Italy",
+     "studies": 7
+    },
+    {
+     "value": "Australia",
+     "studies": 6
+    },
+    {
+     "value": "Sweden",
+     "studies": 6
+    },
+    {
+     "value": "Brazil",
+     "studies": 5
+    },
+    {
+     "value": "Denmark",
+     "studies": 5
     },
     {
      "value": "France",
+     "studies": 5
+    },
+    {
+     "value": "Poland",
+     "studies": 5
+    },
+    {
+     "value": "Spain",
+     "studies": 5
+    },
+    {
+     "value": "Belgium",
+     "studies": 4
+    },
+    {
+     "value": "Austria",
+     "studies": 4
+    },
+    {
+     "value": "Finland",
+     "studies": 4
+    },
+    {
+     "value": "Israel",
+     "studies": 4
+    },
+    {
+     "value": "Luxembourg",
+     "studies": 4
+    },
+    {
+     "value": "Netherlands",
+     "studies": 4
+    },
+    {
+     "value": "Singapore",
+     "studies": 4
+    },
+    {
+     "value": "South Africa",
+     "studies": 4
+    },
+    {
+     "value": "Colombia",
+     "studies": 3
+    },
+    {
+     "value": "Greece",
+     "studies": 3
+    },
+    {
+     "value": "Indonesia",
+     "studies": 3
+    },
+    {
+     "value": "Ireland",
+     "studies": 3
+    },
+    {
+     "value": "Japan",
+     "studies": 3
+    },
+    {
+     "value": "New Zealand",
+     "studies": 3
+    },
+    {
+     "value": "Norway",
+     "studies": 3
+    },
+    {
+     "value": "Philippines",
+     "studies": 3
+    },
+    {
+     "value": "Portugal",
+     "studies": 3
+    },
+    {
+     "value": "Russia",
+     "studies": 3
+    },
+    {
+     "value": "Slovakia",
+     "studies": 3
+    },
+    {
+     "value": "Switzerland",
+     "studies": 3
+    },
+    {
+     "value": "Turkey",
+     "studies": 3
+    },
+    {
+     "value": "Not stated",
+     "studies": 3
+    },
+    {
+     "value": "Chile",
+     "studies": 2
+    },
+    {
+     "value": "Costa Rica",
+     "studies": 2
+    },
+    {
+     "value": "Cyprus",
+     "studies": 2
+    },
+    {
+     "value": "Czechia",
+     "studies": 2
+    },
+    {
+     "value": "Egypt",
+     "studies": 2
+    },
+    {
+     "value": "Estonia",
+     "studies": 2
+    },
+    {
+     "value": "Georgia",
+     "studies": 2
+    },
+    {
+     "value": "Hungary",
+     "studies": 2
+    },
+    {
+     "value": "Lithuania",
+     "studies": 2
+    },
+    {
+     "value": "Malta",
+     "studies": 2
+    },
+    {
+     "value": "Mexico",
+     "studies": 2
+    },
+    {
+     "value": "Pakistan",
+     "studies": 2
+    },
+    {
+     "value": "Romania",
+     "studies": 2
+    },
+    {
+     "value": "Saudi Arabia",
+     "studies": 2
+    },
+    {
+     "value": "Slovenia",
+     "studies": 2
+    },
+    {
+     "value": "United Arab Emirates",
+     "studies": 2
+    },
+    {
+     "value": "Vietnam",
+     "studies": 2
+    },
+    {
+     "value": "Afghanistan",
+     "studies": 1
+    },
+    {
+     "value": "Albania",
+     "studies": 1
+    },
+    {
+     "value": "Algeria",
+     "studies": 1
+    },
+    {
+     "value": "Angola",
+     "studies": 1
+    },
+    {
+     "value": "Argentina",
+     "studies": 1
+    },
+    {
+     "value": "Armenia",
+     "studies": 1
+    },
+    {
+     "value": "Aruba",
+     "studies": 1
+    },
+    {
+     "value": "Azerbaijan",
+     "studies": 1
+    },
+    {
+     "value": "Bahamas",
+     "studies": 1
+    },
+    {
+     "value": "Bahrain",
+     "studies": 1
+    },
+    {
+     "value": "Bangladesh",
+     "studies": 1
+    },
+    {
+     "value": "Barbados",
+     "studies": 1
+    },
+    {
+     "value": "Belarus",
+     "studies": 1
+    },
+    {
+     "value": "Belize",
+     "studies": 1
+    },
+    {
+     "value": "Benin",
+     "studies": 1
+    },
+    {
+     "value": "Bermuda",
+     "studies": 1
+    },
+    {
+     "value": "Bhutan",
+     "studies": 1
+    },
+    {
+     "value": "Bolivia",
+     "studies": 1
+    },
+    {
+     "value": "Bosnia and Herzegovina",
+     "studies": 1
+    },
+    {
+     "value": "Botswana",
+     "studies": 1
+    },
+    {
+     "value": "Brunei Darussalam",
+     "studies": 1
+    },
+    {
+     "value": "Bulgaria",
+     "studies": 1
+    },
+    {
+     "value": "Burkina Faso",
+     "studies": 1
+    },
+    {
+     "value": "Burundi",
+     "studies": 1
+    },
+    {
+     "value": "Cambodia",
+     "studies": 1
+    },
+    {
+     "value": "Cameroon",
+     "studies": 1
+    },
+    {
+     "value": "Cayman Islands",
+     "studies": 1
+    },
+    {
+     "value": "Croatia",
+     "studies": 1
+    },
+    {
+     "value": "Cuba",
+     "studies": 1
+    },
+    {
+     "value": "Democratic Republic of the Congo",
+     "studies": 1
+    },
+    {
+     "value": "Djibouti",
+     "studies": 1
+    },
+    {
+     "value": "Dominican Republic",
+     "studies": 1
+    },
+    {
+     "value": "Ecuador",
+     "studies": 1
+    },
+    {
+     "value": "El Salvador",
+     "studies": 1
+    },
+    {
+     "value": "Equatorial Guinea",
+     "studies": 1
+    },
+    {
+     "value": "Eritrea",
+     "studies": 1
+    },
+    {
+     "value": "Eswatini",
+     "studies": 1
+    },
+    {
+     "value": "Ethiopia",
+     "studies": 1
+    },
+    {
+     "value": "Fiji",
+     "studies": 1
+    },
+    {
+     "value": "Gabon",
+     "studies": 1
+    },
+    {
+     "value": "Ghana",
+     "studies": 1
+    },
+    {
+     "value": "Gibraltar",
+     "studies": 1
+    },
+    {
+     "value": "Guam",
+     "studies": 1
+    },
+    {
+     "value": "Guatemala",
+     "studies": 1
+    },
+    {
+     "value": "Guinea",
+     "studies": 1
+    },
+    {
+     "value": "Guyana",
+     "studies": 1
+    },
+    {
+     "value": "Haiti",
+     "studies": 1
+    },
+    {
+     "value": "Honduras",
+     "studies": 1
+    },
+    {
+     "value": "Hong Kong",
+     "studies": 1
+    },
+    {
+     "value": "Iceland",
+     "studies": 1
+    },
+    {
+     "value": "Iran",
+     "studies": 1
+    },
+    {
+     "value": "Iraq",
+     "studies": 1
+    },
+    {
+     "value": "Jamaica",
+     "studies": 1
+    },
+    {
+     "value": "Jordan",
+     "studies": 1
+    },
+    {
+     "value": "Kazakhstan",
+     "studies": 1
+    },
+    {
+     "value": "Kenya",
+     "studies": 1
+    },
+    {
+     "value": "Kuwait",
+     "studies": 1
+    },
+    {
+     "value": "Kyrgyzstan",
+     "studies": 1
+    },
+    {
+     "value": "Laos",
+     "studies": 1
+    },
+    {
+     "value": "Latvia",
+     "studies": 1
+    },
+    {
+     "value": "Lebanon",
+     "studies": 1
+    },
+    {
+     "value": "Lesotho",
+     "studies": 1
+    },
+    {
+     "value": "Liberia",
+     "studies": 1
+    },
+    {
+     "value": "Liechtenstein",
+     "studies": 1
+    },
+    {
+     "value": "Macau",
+     "studies": 1
+    },
+    {
+     "value": "Madagascar",
+     "studies": 1
+    },
+    {
+     "value": "Malawi",
+     "studies": 1
+    },
+    {
+     "value": "Malaysia",
+     "studies": 1
+    },
+    {
+     "value": "Maldives",
+     "studies": 1
+    },
+    {
+     "value": "Mauritania",
+     "studies": 1
+    },
+    {
+     "value": "Mauritius",
+     "studies": 1
+    },
+    {
+     "value": "Moldova",
+     "studies": 1
+    },
+    {
+     "value": "Mongolia",
+     "studies": 1
+    },
+    {
+     "value": "Montenegro",
+     "studies": 1
+    },
+    {
+     "value": "Morocco",
+     "studies": 1
+    },
+    {
+     "value": "Mozambique",
+     "studies": 1
+    },
+    {
+     "value": "Myanmar",
+     "studies": 1
+    },
+    {
+     "value": "Namibia",
+     "studies": 1
+    },
+    {
+     "value": "Nepal",
+     "studies": 1
+    },
+    {
+     "value": "Nicaragua",
+     "studies": 1
+    },
+    {
+     "value": "Niger",
+     "studies": 1
+    },
+    {
+     "value": "Nigeria",
+     "studies": 1
+    },
+    {
+     "value": "Northern Mariana Islands",
+     "studies": 1
+    },
+    {
+     "value": "Oman",
+     "studies": 1
+    },
+    {
+     "value": "Panama",
+     "studies": 1
+    },
+    {
+     "value": "Paraguay",
+     "studies": 1
+    },
+    {
+     "value": "Peru",
+     "studies": 1
+    },
+    {
+     "value": "Qatar",
+     "studies": 1
+    },
+    {
+     "value": "Republic of the Congo",
+     "studies": 1
+    },
+    {
+     "value": "Rwanda",
+     "studies": 1
+    },
+    {
+     "value": "Senegal",
+     "studies": 1
+    },
+    {
+     "value": "Seychelles",
+     "studies": 1
+    },
+    {
+     "value": "Sierra Leone",
+     "studies": 1
+    },
+    {
+     "value": "Somalia",
+     "studies": 1
+    },
+    {
+     "value": "South Sudan",
+     "studies": 1
+    },
+    {
+     "value": "Sri Lanka",
+     "studies": 1
+    },
+    {
+     "value": "Suriname",
+     "studies": 1
+    },
+    {
+     "value": "Taiwan",
+     "studies": 1
+    },
+    {
+     "value": "Tajikistan",
+     "studies": 1
+    },
+    {
+     "value": "Tanzania",
+     "studies": 1
+    },
+    {
+     "value": "Thailand",
+     "studies": 1
+    },
+    {
+     "value": "Trinidad and Tobago",
+     "studies": 1
+    },
+    {
+     "value": "Tunisia",
+     "studies": 1
+    },
+    {
+     "value": "Uganda",
+     "studies": 1
+    },
+    {
+     "value": "Ukraine",
+     "studies": 1
+    },
+    {
+     "value": "Uruguay",
+     "studies": 1
+    },
+    {
+     "value": "Uzbekistan",
+     "studies": 1
+    },
+    {
+     "value": "Venezuela",
+     "studies": 1
+    },
+    {
+     "value": "Yemen",
+     "studies": 1
+    },
+    {
+     "value": "Zambia",
+     "studies": 1
+    },
+    {
+     "value": "Zimbabwe",
+     "studies": 1
+    },
+    {
+     "value": "Serbia",
+     "studies": 1
+    },
+    {
+     "value": "South Korea",
+     "studies": 1
+    },
+    {
+     "value": "European Economic Area",
      "studies": 1
     }
    ]

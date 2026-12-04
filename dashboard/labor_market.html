@@ -97,6 +97,7 @@
   .lm-chk-bar { display: flex; height: 26px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); }
   .lm-chk-seg { display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--ink); cursor: pointer; white-space: nowrap; overflow: hidden; border-right: 1px solid var(--paper); }
   .lm-chk-seg:hover { filter: brightness(0.95); }
+  .lm-chk-t { flex: none; }
   .lm-chk-seg.good { background: var(--better); } .lm-chk-seg.mid { background: var(--null); } .lm-chk-seg.bad { background: var(--worse); } .lm-chk-seg.na { background: var(--grey); }
   .lm-chk-key { font-size: 12px; color: var(--muted); margin: -4px 0 12px 214px; }
   .lm-chk-key .sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; border: 1px solid var(--line); vertical-align: -1px; margin: 0 3px 0 6px; }
@@ -318,7 +319,7 @@
     .lm-dir-row { grid-template-columns: 1fr; gap: 4px; }
     .lm-dir-n { text-align: left; }
   }
-  /* Unit-study tiles for Section 04 slice (breaks stacked-bar repetition & shows true n) */
+  /* Unit-study tiles for the Section 04 slice (breaks stacked-bar repetition & shows true n) */
   .lm-tiles-wrap { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; min-height: 24px; }
   .lm-study-tile {
     width: 17px; height: 17px; border-radius: 4px;
@@ -331,6 +332,11 @@
   .lm-study-tile.gain { background: var(--better); }
   .lm-study-tile.other { background: var(--grey); }
   .lm-card-legend { margin: 0 0 10px; font-size: 12px; }
+  /* Section 03, the task chart: one row a group, one dot a study; on a phone the label, the dots and the count stack */
+  .lm-dir-row.lm-ts-row { grid-template-columns: 230px 1fr 74px; margin: 10px 0; }
+  .lm-ts-dots { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 24px; }
+  .lm-ts-dot { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--stroke); cursor: pointer; padding: 0; transition: transform 0.12s; }
+  @media (max-width: 640px) { .lm-dir-row.lm-ts-row { grid-template-columns: 1fr; gap: 4px; } }
 </style>
 </head>
 <body>
@@ -367,7 +373,7 @@
     <div class="tiles" id="lm-kpis">
       <div class="tile blue"><div class="v" data-kpi="papers">—</div><div class="l">Primary empirical GenAI studies</div></div>
       <div class="tile pink"><div class="v" data-kpi="findings">—</div><div class="l">Main findings extracted</div></div>
-      <div class="tile green"><div class="v" data-kpi="countries">—</div><div class="l">Countries named in the studies</div></div>
+      <div class="tile green"><div class="v" data-kpi="countries">—</div><div class="l">Countries with a single-country study</div></div>
       <div class="tile grey"><div class="v" data-kpi="quotes">—</div><div class="l">Quotes found on the cited page</div></div>
     </div>
 
@@ -444,11 +450,12 @@
         <span><i class="sw" style="background:var(--grey)"></i>Mixed or descriptive</span>
       </div>
       <div id="lm-chart-channel"></div>
+      <p class="meta" id="lm-channel-note" style="margin-top:8px"></p>
     </div>
 
     <div class="card" id="lm-wages-card">
       <h3>Wages &amp; earnings: dispersion behind the averages</h3>
-      <p class="caption" id="lm-wages-caption">Aggregate wage findings look evenly split — slicing by channel, career stage, scale, or data type shows why. Hover or click any color block to inspect studies.</p>
+      <p class="caption" id="lm-wages-caption">The studies with a main wage finding, by direction, split by channel, career stage, scale or data type. Hover or click any color block to inspect studies.</p>
       <div class="lm-fgroup" id="lm-wages-controls" style="margin:0 0 10px">
         <span class="lm-flabel">Slice wages by</span>
         <button class="seg on" data-wdim="channel">Automation vs. aug.</button>
@@ -474,15 +481,10 @@
     <div class="card" id="lm-taskshift-card">
       <h3>What is actually observed?</h3>
       <p class="caption" id="lm-ts-caption"></p>
-      <div class="legend lm-card-legend">
-        <span><i class="sw round" style="background:var(--green)"></i>New tasks created (specific)</span>
-        <span><i class="sw round" style="background:var(--c3)"></i>Rebalancing (routine ↓, strategic/complementary ↑)</span>
-        <span><i class="sw round" style="background:var(--worse)"></i>Exposed / routine tasks shrinking</span>
-        <span><i class="sw round" style="background:var(--better)"></i>Shift toward AI / technical / higher-value work</span>
-        <span><i class="sw round" style="background:var(--grey)"></i>Other (decompositions, occ. shares, pricing, static maps)</span>
-      </div>
+      <!-- drawn by js/labor_market.js from the rows of the chart itself -->
+      <div class="legend lm-card-legend" id="lm-ts-legend"></div>
       <div id="lm-chart-taskshift"></div>
-      <p class="meta" style="margin-top:12px"><strong>Note:</strong> No study in the corpus yet identifies <em>specific</em> newly created tasks beyond AI-tool/ML roles (Denmark's <em>Still Waters, Rapid Currents</em> records self-reported new tasks in a survey without naming them, so it sits in <em>Rebalancing</em>). <em>Winners &amp; Losers</em> (coded under <code>labor_demand</code>) is included in <em>Shift toward AI / technical / higher-value</em> for its surge in AI-chatbot (+179%) and ML programming (+24%) demand. <em>Other</em> groups non-task-shift constructs currently tagged <code>task_shift</code> in <code>v3</code>.</p>
+      <p class="meta" style="margin-top:12px"><strong>Note:</strong> The groups were assigned by hand from the model-written summaries of the <span data-ts-n>18</span> studies shown here (<code>labeling/t3/v3_task_shift_kinds.csv</code>); no person has checked them against the papers. None of the <span data-ts-n>18</span> studies shown here identifies <em>specific</em> newly created tasks beyond AI-tool and machine-learning roles: Denmark's <em>Still Waters, Rapid Currents</em> records self-reported new tasks in a survey without naming them, so it sits in <em>Rebalancing</em>. <em>Winners &amp; Losers</em> is coded under labor demand in the record, not task shift; it was added by hand to <em>Shift toward AI / technical / higher-value work</em> for the rise it reports in demand for AI-chatbot development (+179%) and machine-learning programming (+24%). <em>Other</em> holds studies that the record tags as task shift but that do not measure a change in the tasks of a job.</p>
     </div>
   </section>
 
@@ -586,7 +588,7 @@
 <div id="lm-tooltip" class="lm-tooltip" role="tooltip" aria-hidden="true"></div>
 
 <footer class="wrap" style="padding:28px 0 48px;border-top:1px solid var(--line);margin-top:28px;font-size:13px;color:var(--muted)">
-  AI and Work Research Observatory · Track 3 Labor Market Impacts prototype · Data built from <code>labeling/t3/genai_enriched_*.csv</code>.
+  AI and Work Research Observatory · Track 3 Labor Market Impacts prototype · Data built from the labour-market record v3 (<code>labeling/t3/v3/</code>) by <code>scripts/dashboard/build_labor_market_data.py</code>.
 </footer>
 
 <script src="js/labor_shared.js"></script>

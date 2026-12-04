@@ -132,7 +132,7 @@
     "Colombia": "Latin America", "Chile": "Latin America", "Venezuela": "Latin America", "Brazil": "Latin America",
     "Israel": "Middle East & Africa",
     "Serbia": "Europe", "Cyprus": "Europe", "Luxembourg": "Europe", "Malta": "Europe", "Austria": "Europe", "Greece": "Europe",
-    "Pakistan": "Asia-Pacific", "America": "North America",
+    "Pakistan": "Asia-Pacific",
   };
 
   window.LM_SHARED = { LABELS, CONTINENT_MAP };

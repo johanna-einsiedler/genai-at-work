@@ -104,23 +104,34 @@ whom), `comparison` (what against what), `direction` (increase, decrease, no_cle
 Cost so far: about $100 for the full-text judge on 1,019 papers and about $43 for the 748 records, both through the
 Gemini Batch API.
 
-## What the labour-market page holds back for a check (3 December 2026)
+## What the labour-market page holds back for a check (3 December 2026; on the v3 record since 4 December)
 
-`scripts/dashboard/build_labor_market_data.py` now shows a number only when the text supports it directly, and writes what
+`scripts/dashboard/build_labor_market_data.py` shows a number only when the text supports it directly, and writes what
 it holds back to `labeling/t3/genai_evidence_review.csv` (rewritten on every build; the last three columns, `decision`,
-`corrected_estimate` and `note`, are the reviewer's):
+`corrected_estimate` and `note`, are the reviewer's). The page is built from the v3 record (`v3/`) since 4 December, under
+the same two rules; the counts are those of that build:
 
 | Reason | What the page does | Rows |
 |---|---|---|
-| `quote_not_found`: the finding's quote is not found in the paper's text | the finding is left out | 9 |
-| `number_not_in_quote`: the estimate's number is not in the quote (as printed, or as the same value in percent) | the finding is shown with its direction, without the number | 67 |
+| `quote_not_found`: the finding's quote is not found in the paper's text (a table result without a quote is among them) | the finding is left out | 13 |
+| `number_not_in_quote`: the estimate's number is not in the quote (as printed, or as the same value in percent) | the finding is shown with its direction, without the number | 219 |
+| `sign_differs_from_statement`: the printed sign and the authors' words disagree (v3's own flag) | the finding is shown without the number | 5 |
+| `not_an_ai_effect`: the result is the coefficient of another variable (remote work, routine tasks) beside the AI one | the result is left out | 8 |
 
-Of the 432 findings shown, 391 have their quote on the page the record cites (the tile on the page); the other 41 have it
-elsewhere in the paper. The page counts studies everywhere: within a row of a direction chart a study is counted once, by
+That a number stands on the page the record cites does not release it: v3 reads most numbers from tables, where the quote
+is a sentence of the text and seldom repeats the cell. The column `number_on_cited_page` says so for the reviewer (165 of
+the 219 held numbers are found on the cited page). Of the 493 findings shown, 247 show a number, 224 have it held and 22
+have none; 405 have their quote on the page the record cites (the tile on the page), the other 88 have it elsewhere in the
+paper. The page counts studies everywhere: within a row of a direction chart a study is counted once, by
 the direction of its main findings there, and as mixed when they point different ways. The ranges of printed estimates in
 the hover texts are gone for now: they read "36-67" as 36 and set numbers of different sign conventions and kinds side by
 side; they can come back when a finding carries a parsed value, its kind (an effect, a level, a share) and its sign
-convention, which is a point for the v3 extraction. "Europe" and "European Union" are no longer counted as countries (23).
+convention. A region is no country ("Europe", "European Union", "America"), and a study that names a region beside a
+country, or more than one country, is "Multi-country"; the page's count of countries (19) is the number of distinct
+countries that have a single-country study.
 
-Authors, publication date and link of the 143 records come from the screening pool, which is not in the repository:
-`python3 scripts/dashboard/t3_paper_meta.py` fills the empty cells of `genai_enriched_papers.csv` where the pool file is.
+Authors, publication date and link come from the screening pool, which is not in the repository:
+`python3 scripts/dashboard/t3_paper_meta.py` fills the empty cells of `genai_enriched_papers.csv` (the 143 records v2 coded
+as generative AI) where the pool file is, and `python3 scripts/dashboard/t3_paper_meta.py --v3` writes
+`v3_paper_meta.csv` with the same fields for the 207 records v3 codes as generative AI; the build takes from it what the
+older tables leave empty.
