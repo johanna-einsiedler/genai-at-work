@@ -1106,7 +1106,7 @@
         if (p) dots.push({ pid, p, cls, name, bucket, year: yearOf(p) });
       });
     });
-    const years = ["≤2022", "2023", "2024", "2025", "2026", "n.d."].filter((y) => dots.some((d) => d.year === y) || (y >= "2024" && y !== "n.d."));
+    const years = ["≤2022", "2023", "2024", "2025", "2026", "n.d."].filter((y) => dots.some((d) => d.year === y) || ["2024", "2025", "2026"].includes(y));
     const recent = dots.filter((d) => d.year === "2025" || d.year === "2026").length;
     document.getElementById("lm-tl-caption").textContent = `Each dot is one study's core labor-market findings (employment, hiring, labor demand, wages) for one worker group, placed by `
       + (state.tlYear === "pub" ? "the year the study was published" : "the last year of its data")
