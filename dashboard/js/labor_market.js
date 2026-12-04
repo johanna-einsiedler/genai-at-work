@@ -1,5 +1,5 @@
 (() => {
-  const { LABELS, CONTINENT_MAP, regionOf } = window.LM_SHARED;   // js/labor_shared.js
+  const { LABELS, CONTINENT_MAP, placeOf } = window.LM_SHARED;   // js/labor_shared.js
 
   const DEFS = {
     // Outcomes
@@ -289,7 +289,7 @@
     if (field === "finding_type") subPapers = papers.filter((p) => (FINDINGS_BY_PID.get(p.id) || []).some((f) => f.type === key));
     else if (field === "data_source") subPapers = papers.filter((p) => primarySource(p) === key);
     else if (field === "country") subPapers = papers.filter((p) => p.countries.includes(key));
-    else if (field === "region") subPapers = papers.filter((p) => regionOf(p) === key);
+    else if (field === "place") subPapers = papers.filter((p) => placeOf(p) === key);
     else if (field === "seniority_def") subPapers = papers.filter((p) => (FINDINGS_BY_PID.get(p.id) || []).some((f) => f.career_stage !== "all_workers" && f.seniority_def === key));
     else subPapers = papers.filter((p) => (Array.isArray(p[field]) ? p[field].includes(key) : p[field] === key));
 
@@ -361,7 +361,7 @@
       body += `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Entry-level focus</div><span class="meta">${entryN} of ${subPapers.length} studies (${Math.round((100 * entryN) / Math.max(1, subPapers.length))}%) report junior/entry-level findings</span></div>`;
       body += `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Top outcomes</div>${pillsHtml(topOut, 4)}</div>`;
       body += `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Top data types</div>${pillsHtml(topData, 4)}</div>`;
-    } else if (field === "region") {
+    } else if (field === "place") {
       const ctry = countBy(subPapers, (p) => (p.countries_named.length ? p.countries_named : p.regions_named.map((r) => (r === "global" ? "Global" : r))));
       const entryN = subPapers.filter((p) => ENTRY_PIDS.has(p.id)).length;
       body += `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Countries and areas named</div>${pillsHtml(ctry, 10)}</div>`;
@@ -447,10 +447,10 @@
         })(),
       },
       {
-        title: "Region",
-        caption: "Where the data come from · hover for the countries",
-        field: "region",
-        entries: countBy(papers, (p) => regionOf(p)),
+        title: "Country or region",
+        caption: "As the paper puts it · hover for the countries",
+        field: "place",
+        entries: countBy(papers, (p) => placeOf(p)).slice(0, 8),
       },
       {
         title: "Shock / onset event",
@@ -1006,7 +1006,7 @@
       else if (af.field === "seniority_def" && !pFindings.some((f) => f.career_stage !== "all_workers" && f.seniority_def === af.value)) return false;
       else if (af.field === "data_source" && primarySource(p) !== af.value) return false;
       else if (af.field === "country" && !p.countries.includes(af.value)) return false;
-      else if (af.field === "region" && regionOf(p) !== af.value) return false;
+      else if (af.field === "place" && placeOf(p) !== af.value) return false;
       else if (af.field === "shock_int") {
         const [s, i] = af.value.split("|");
         if (p.shock_event !== s || p.treatment_intensity_type !== i) return false;
