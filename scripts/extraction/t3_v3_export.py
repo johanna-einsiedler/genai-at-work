@@ -262,6 +262,20 @@ def build(rid, title, ans, J):
     legend = star_map(B.get("star_legend"))
     results = [{"result_id": f"R{i}", **r} for i, r in enumerate(B["results"], 1)]
     link(results, ests)
+    # what the matcher in code left open is placed by a model's answer where there is one (t3_v3_link.py): the answer is
+    # taken only for a result that was asked about and an estimand that exists; `link_status_code` keeps the code's finding
+    from . import t3_v3_link as L
+    for r in results:
+        r["link_status_code"], r["link_reason"] = r["link_status"], ""
+    asked = {r["result_id"] for r in results if r["link_status"] in ("unlinked", "ambiguous")}
+    said = L.answer(rid) if asked and ests else {}
+    for r in results:
+        if r["result_id"] in asked and r["result_id"] in said:
+            eid, why = said[r["result_id"]]
+            if eid in {e["estimand_id"] for e in ests}:
+                r["estimand_id"], r["link_status"], r["link_reason"] = eid, "linked_by_model", why
+            elif eid == "":
+                r["estimand_id"], r["link_status"], r["link_reason"] = "", "no_estimand_fits", why
     est_of = {e["estimand_id"]: e for e in ests}
     for r in results:
         e = est_of.get(r["estimand_id"])
@@ -370,7 +384,7 @@ def main():
                                      for x in recs for s in x["specifications"]])
     write_csv("labels_runs.csv", [{"record_id": x["record_id"], "field": f, "status": c["status"], "adopted": flat(x["labels"][f]),
                                    **{f"r{i + 1}": flat(v) for i, v in enumerate(c["readings"])}} for x in recs for f, c in x["label_cells"].items()])
-    write_csv("unlinked.csv", [{"record_id": x["record_id"], "result_id": r["result_id"], "link_status": r["link_status"], "link_score": r["link_score"],
+    write_csv("unlinked.csv", [{"record_id": x["record_id"], "result_id": r["result_id"], "link_status": r["link_status"], "link_score": r["link_score"], "link_reason": r["link_reason"],
                                 "outcome_concept": r["outcome_concept"], "outcome_variable": r["outcome_variable"], "group": r["group"], "exposure": r["exposure"],
                                 "cell_as_printed": r["cell_as_printed"], "source": f"{r['source_label']} {r['source_row']} / {r['source_column']}".strip(), "page": r["page"]}
                                for x in recs for r in x["results"] if not r["link_status"].startswith("linked")])

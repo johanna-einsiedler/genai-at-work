@@ -36,8 +36,8 @@ $237.78 at batch rates, plus about $2.50 for the two trials.
 | from a table, with its row and column | 3,671 |
 | whose number stands in the printed cell | 4,987 |
 | whose number is found on the cited page | 4,435 |
-| linked to an estimand | 4,586 (85%) |
-| not linked, listed in `unlinked.csv` | 803 |
+| linked to an estimand | 4,825 (89.5%): 4,586 by the matcher in code, 239 by the model pass |
+| placed nowhere, listed in `unlinked.csv` | 564: 514 the model says belong to no listed estimand, 50 in papers without an estimand |
 | Quotes found in the text / not found | 13,567 / 186 |
 
 The record's own judgement of fit, after the vote: 482 papers fit, 14 partly, 308 do not. `ai_role`: 549 have AI as a
@@ -62,8 +62,9 @@ differs in which cells it picks, much less in what it reads from them.
 ## Open
 
 1. The 132 unsettled label cells and a sample of the settled ones need a person.
-2. 803 results are not linked. A cheap model call over each paper's unmatched lists, as the first track's
-   `match_runs.py` does, would settle most of them.
+2. Done on 4 December (`scripts/extraction/t3_v3_link.py`, one call a paper without the paper's text, $1.46): of the 753 results the matcher in code
+   left open, the model placed 239 under an estimand and 514 under none: numbers for something the estimands pass did not list. In the 437 papers that
+   fit and have AI as a production technology, 93% of the results and 97% of the main results are linked.
 3. 308 papers do not fit by their own record. Whether `fits = no` excludes a paper is not decided.
 4. The labour-market page and its data file are still built from the earlier extraction.
 5. Collecting from another machine: the repository at the commit of the submission and the project's Gemini key, then
