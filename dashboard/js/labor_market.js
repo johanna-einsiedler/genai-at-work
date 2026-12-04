@@ -1031,7 +1031,9 @@
   // reading of each paper's full text
   const EL_ONLY = [
     ["remote", "control for remote work", (p) => ["yes_controlled", "yes_main_mechanism"].includes(p.controls_remote_work) || (p.controls_confounders || []).includes("remote_work_wfh") || (p.robustness_checks || []).includes("exclude_remote_capable")],
-    ["rates", "control for interest rates / the tech cycle", (p) => (p.controls_confounders || []).includes("interest_rates_tech_cycle")],
+    // the tech-cycle confound (rate rises, the tech bust hit exposed sectors hardest): an explicit control, or excluding tech / IT,
+    // or industry × time fixed effects that absorb sector-specific shocks (4 Dec 2026, in place of the interest-rate control alone)
+    ["techcycle", "address the tech-cycle confound", (p) => (p.controls_confounders || []).includes("interest_rates_tech_cycle") || (p.robustness_checks || []).includes("exclude_tech_or_it") || (p.fixed_effects || []).includes("industry_time_fe")],
     ["covid", "control for or exclude COVID", (p) => (p.controls_confounders || []).includes("covid_rebound") || (p.robustness_checks || []).includes("exclude_covid_period")],
     ["pretrends", "have supported pre-trends", (p) => p.pre_trends_tested === "yes_supported"],
     ["placebo", "run a placebo test", (p) => (p.robustness_checks || []).some((c) => c === "placebo_shock_date" || c === "placebo_unexposed_group")],
