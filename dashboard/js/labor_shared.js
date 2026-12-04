@@ -33,6 +33,7 @@
     experimental_assignment: "Experimental access",
     // Data sources
     public_admin_data: "Public admin data",
+    official_survey_or_census: "Government surveys & census",
     worker_household_survey: "Worker / household survey",
     job_postings: "Job postings",
     online_cvs: "Online CVs / profiles",
@@ -72,9 +73,15 @@
     recent_graduates: "Recent graduates",
     firm_tenure: "Firm tenure",
     not_specified: "Not specified in quote",
+    not_reported: "Not stated in the paper",
+    not_stated_in_paper: "Not stated in the paper",
+    platform_experience_tier: "Platform experience tier",
+    platform_tenure_or_history: "Platform tenure / history",
     // Controls & confounders
     yes_in_record: "Yes (explicit in record)",
     yes_supported: "Yes — pre-trends supported",
+    yes_result_unclear: "Yes — result not reported",
+    no: "No",
     yes_violated_or_mixed: "Yes — violated / mixed",
     yes_mentioned: "Yes — tested (result not in quote)",
     not_applicable: "Not applicable (descriptive / cross-sec.)",

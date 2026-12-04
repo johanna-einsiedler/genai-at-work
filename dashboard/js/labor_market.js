@@ -28,6 +28,7 @@
     experimental_assignment: "Researchers randomly assign or withhold access to a generative AI tool in a real market or workplace.",
     other: "Custom composite, news-based displacement index, or structural model proxy.",
     // Data sources
+    official_survey_or_census: "Surveys and censuses run by a government or statistical office, of households or of employers (e.g. CPS, ACS, labour force surveys, OEWS, JOLTS).",
     public_admin_data: "Government or public administrative records, labor force registries, and official employment/vacancy statistics.",
     worker_household_survey: "Representative or targeted surveys of individual workers, households, or job seekers.",
     job_postings: "Online job advertisements and vacancy feeds measuring employer hiring demand and skill requirements.",
@@ -66,6 +67,8 @@
     years_experience_cv_or_admin: "Uses years of prior work history or years since graduation computed from CVs or admin panels.",
     years_experience_posting: "Uses the minimum years-of-experience requirement stated in job advertisements (e.g. 0–2 years).",
     recent_graduates: "Tracks cohorts of recent university or degree graduates entering the labor market.",
+    not_reported: "The paper refers to junior or entry-level workers without stating the threshold.",
+    platform_tenure_or_history: "Seniority from a freelancer's history on the platform: time on it, past jobs, earnings or reviews.",
     not_specified: "The extracted quote refers to 'junior' or 'entry-level' workers without printing the exact threshold (flagged for full-text v3).",
   };
 
@@ -160,6 +163,8 @@
       not_ai_in_work: "not about AI in work",
       small_descriptive_sample: "with a small descriptive sample",
       small_sample: "with 200 or fewer individuals",
+      fits_no: "that do not fit the tier by their own record",
+      fits_partly: "that fit the tier only partly by their own record",
     };
     const note = document.getElementById("lm-scope-note");
     if (note) {
@@ -167,11 +172,11 @@
       const why = Object.entries(m.excluded_by_category || {}).map(([k, n]) => `${n} ${WHY[k] || lbl(k).toLowerCase()}`).join(", ");
       const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
       note.innerHTML = `<strong>Scope &amp; caveat:</strong> This prototype starts from the ${esc(m.n_genai_records)} generative-AI records of the Track 3 screening pool `
-        + `that have a full text. ${esc(nRev + nOut)} are left out: ${esc(plural(nRev, "review article", "review articles"))}, and ${esc(nOut)} studies after a scope review`
+        + `that have a full text. ${esc(nRev + nOut)} are left out: ${esc(plural(nRev, "paper that is not a primary empirical study (a review or an essay)", "papers that are not primary empirical studies (reviews or essays)"))}, and ${esc(nOut)} studies after a scope review`
         + `${why ? ` (${esc(why)})` : ""}. That leaves the <strong>${esc(m.n_papers)}</strong> primary empirical studies shown here${m.n_missing_pdf ? `; ${esc(m.n_missing_pdf)} kept abstracts still await PDFs` : ""}. `
-        + `Every finding shown has its quote in the paper's text, ${esc(m.quote_on_page_pct)}% of them on the page the record cites. `
-        + `${esc(plural(m.n_findings_left_out, "finding whose quote was not found is", "findings whose quote was not found are"))} left out, and `
-        + `${esc(plural(m.n_numbers_held, "finding is", "findings are"))} shown without the number because the quote does not contain it; both lists wait for a human check. `
+        + `Every finding shown has its quote or its number in the paper's text, ${esc(m.quote_on_page_pct)}% of them on the page the record cites. `
+        + `${esc(plural(m.n_findings_left_out, "finding whose quote and number were not found is", "findings whose quote and number were not found are"))} left out, and `
+        + `${esc(plural(m.n_numbers_held, "finding is", "findings are"))} shown without the number because it is neither on the cited page nor in the quote; both lists wait for a human check. `
         + `Hover over any dot in Section 01 for definitions, datasets, indices, and country details.`;
     }
   }
