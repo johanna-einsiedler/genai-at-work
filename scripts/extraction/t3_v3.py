@@ -48,7 +48,7 @@ JOBS, ANSWERS = OUT / "jobs", OUT / "answers"
 TXT = R.TXT
 MAX_JOB_BYTES = 8_000_000            # inline jobs are kept under 8 MB of text, as in screening/fulltext_batch.py
 MAX_TEXT = 600_000
-RUNS = ("r1", "r2")
+RUNS = ("r1", "r2", "r3")
 
 NR, NA = "not_reported", "not_applicable"
 CONCEPT = lambda: R.codes("finding_type")
@@ -367,10 +367,10 @@ def paper_set(which, ids_file=None):
     return out, [r for r in want if r not in {x["record_id"] for x in out}]
 
 
-def requests(ps, runs):
+def requests(ps, runs, passes=None):
     """Every call the caches do not hold: (pass, record id, run, system, user, schema, max_tokens, input hash)."""
     from .llm import Cache, input_hash
-    built = {p: (pr(), sc(), mt) for p, (pr, sc, mt) in PASSES.items()}
+    built = {p: (pr(), sc(), mt) for p, (pr, sc, mt) in PASSES.items() if not passes or p in passes}
     for r in ps:
         text = (TXT / f"{r['record_id']}.txt").read_text(encoding="utf-8", errors="ignore")[:MAX_TEXT]
         user = f"Title: {r['title']}\n\n{text}"
@@ -384,15 +384,15 @@ def requests(ps, runs):
                 yield {"pass": p, "rid": r["record_id"], "run": run, "system": system, "user": user, "schema": schema, "max_tokens": mt, "input": h}
 
 
-def plan(ps, runs):
-    reqs = list(requests(ps, runs))
+def plan(ps, runs, passes=None):
+    reqs = list(requests(ps, runs, passes))
     size = sum(len(r["system"].encode()) + len(r["user"].encode()) for r in reqs)
     from .llm import MODEL, PRICE
     pin, pout = PRICE.get(MODEL, (0.0, 0.0))
     tok_in = size / 4                                               # about four characters a token
     # output and thinking per call, from the v2 run and the trial: about 9,000 tokens a call
     low, high = (tok_in * pin + len(reqs) * 6000 * pout) / 2e6, (tok_in * pin + len(reqs) * 14000 * pout) / 2e6
-    print(f"{len(ps)} papers x {len(PASSES)} passes x {len(runs)} reading(s): {len(reqs)} calls not yet answered, {size / 1e6:.0f} MB of text, "
+    print(f"{len(ps)} papers x pass(es) {','.join(passes or PASSES)} x reading(s) {','.join(runs)}: {len(reqs)} calls not yet answered, {size / 1e6:.0f} MB of text, "
           f"about {max(1, round(size / MAX_JOB_BYTES + 0.5))} batch jobs; prompts A {phash('A')}, C {phash('C')}, B {phash('B')} on {MODEL}")
     print(f"cost at batch rates, roughly ${low:.0f} to ${high:.0f} (input {tok_in / 1e6:.1f}M tokens; output and thinking assumed 6,000 to 14,000 tokens a call)")
     return reqs
@@ -442,7 +442,7 @@ def submit(name, ps, runs, a):
         raise SystemExit(f"{name} was submitted under other prompts ({man['prompts']}); pick a new name")
     out = {(q["pass"], q["rid"], q["run"]) for j in man["jobs"] if j.get("state", "").split(".")[-1] not in ("JOB_STATE_FAILED", "JOB_STATE_CANCELLED", "JOB_STATE_EXPIRED")
            for q in j["requests"]} - {tuple(e[:3]) for j in man["jobs"] for e in j.get("errors", [])}      # a call whose answer was unusable is asked again
-    reqs = [r for r in plan(ps, runs) if (r["pass"], r["rid"], r["run"]) not in out]
+    reqs = [r for r in plan(ps, runs, a.passes) if (r["pass"], r["rid"], r["run"]) not in out]
     if not reqs:
         print("nothing to submit: every call is answered or in a job"); return 0
     parts, cur, size = [], [], 0
@@ -556,10 +556,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--set", default="page", choices=["page", "new", "fit", "all"], help="which papers (default: the studies on the labour-market page)")
     ap.add_argument("--ids", help="a file of record ids, in place of --set")
-    ap.add_argument("--readings", type=int, default=1, choices=[1, 2])
+    ap.add_argument("--readings", type=int, default=1, choices=[1, 2, 3], help="r1, or r1 and r2, or all three")
+    ap.add_argument("--runs", help="the readings by name in place of --readings, e.g. r2 or r2,r3 (a second or third reading alone)")
+    ap.add_argument("--passes", help="a subset of the passes, e.g. A or C,B (default: all three)")
     ap.add_argument("--plan", action="store_true"); ap.add_argument("--trial", type=int); ap.add_argument("--submit"); ap.add_argument("--status"); ap.add_argument("--collect")
     ap.add_argument("--yes", action="store_true")
     a = ap.parse_args()
+    a.passes = [x for x in (a.passes or "").upper().split(",") if x] or None
+    runs = tuple(x for x in (a.runs or "").split(",") if x) or RUNS[:a.readings]
     if a.status:
         return status(a.status)
     if a.collect:
@@ -570,8 +574,8 @@ def main():
     if missing:
         print(f"{len(missing)} of the papers asked for have no readable text or are not included at full text (first: {', '.join(missing[:5])})")
     if a.submit:
-        return submit(a.submit, ps, RUNS[:a.readings], a)
-    plan(ps, RUNS[:a.readings])
+        return submit(a.submit, ps, runs, a)
+    plan(ps, runs, a.passes)
     write_prompts()
     return 0
 
