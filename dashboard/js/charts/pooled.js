@@ -46,7 +46,9 @@ export async function drawPooled(root, ctx) {
   const groups = Object.entries(meta.outcomes).filter(([, v]) => v.overall).sort((a, b) => b[1].overall.studies - a[1].overall.studies);
   const thin = Object.values(meta.outcomes).filter((v) => !v.overall && v.rows_on_scale >= 3).sort((a, b) => b.rows_on_scale - a.rows_on_scale);
   const np = meta.not_pooled || {};
-  const summary = document.createElement("p"); summary.className = "findings"; root.appendChild(summary);
+  // the paragraph that put the pooled changes in words is not shown for now (the user, 4 Dec 2026); it is still written, as
+  // the statement the figure registers for the section's summary points
+  const summary = document.createElement("p"); summary.className = "findings"; summary.hidden = true; root.appendChild(summary);
   root.insertAdjacentHTML("beforeend", `<p class="caption">Only estimates of the same kind of measure are pooled: time saved, output count, pass rate and so on, each within the time and the quality outcomes. Outcomes with no better direction (meeting time, text length) and other kinds of outcome are not pooled. Percent in the better direction: a reduction for time and errors, an increase otherwise. The switch changes the weights only; the method is at the bottom of this card. Not filtered by the bars above.</p>`);
   const controls = document.createElement("div"); controls.className = "controls";
   controls.innerHTML = ORDER.map((k) => `<button class="seg${k === "che" ? " on" : ""}" data-est="${k}">${SHORT[k]}</button>`).join("");

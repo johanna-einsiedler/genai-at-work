@@ -54,7 +54,6 @@
   </div>
 </header>
 <nav class="topnav wrap" aria-label="Pages">
-  <span class="brand">metalens · evidence</span>
   <a href="index.html">Home</a><a href="analysis.html">Experimental Evidence</a><a href="adoption.html">Adoption &amp; Exposure</a><a href="labor_market.html">Labor Market Impacts</a><a href="papers.html">Database</a><a href="about.html">About</a><a class="nav-beta" href="explore.html">Explore with AI <span class="beta">Beta</span></a><a href="methods.html">Methods</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
 </nav>
 <main>
@@ -63,16 +62,16 @@
     <div class="jump-pills" aria-label="Jump to homepage section">
       <a class="jump-pill p1" href="#overview"><span class="jump-num">1</span>Experimental evidence</a>
       <a class="jump-pill p2" href="#home-adoption-exposure"><span class="jump-num">2</span>Adoption &amp; exposure highlights</a>
-      <a class="jump-pill p1" href="labor_market.html"><span class="jump-num">3</span>Labor market impacts</a>
+      <a class="jump-pill p1" href="#home-labor-market"><span class="jump-num">3</span>Labor market impacts</a>
       <a class="jump-pill p3" href="explore.html"><span class="jump-num">4</span>Explore with AI chat (Beta)</a>
     </div>
   </div>
   <section id="overview"><div class="wrap">
     <dl class="stats" id="overview-stats">
-      <div class="stat"><dt>Studies</dt><dd data-stat="studies">–</dd></div>
+      <div class="stat"><dt>Experimental studies</dt><dd data-stat="studies">–</dd></div>
+      <div class="stat"><dt>Labor market studies</dt><dd data-stat="lm_studies">–</dd></div>
       <div class="stat"><dt>Years</dt><dd data-stat="years">–</dd></div>
       <div class="stat"><dt>Tasks</dt><dd data-stat="tasks">–</dd></div>
-      <div class="stat"><dt>Estimates</dt><dd data-stat="estimates">–</dd></div>
     </dl>
     <p class="overview-text">The review brings together experiments that compare people working with and without generative AI. Most are randomised controlled trials, run online, in the lab or in real workplaces, on tasks that range from writing and programming to ideation, problem solving and customer support. The participants range from professionals working in their own field to students and online crowdworkers.</p>
     <div class="overview-links">
@@ -81,7 +80,7 @@
     </div>
   </div></section>
   <section id="home"><div class="wrap">
-    <h2>What has been studied?</h2>
+    <h2>Experimental Evidence – What has been studied?</h2>
     <p class="lead">Explore studies by experimental task, research design, role of AI or study participants.</p>
     <div class="card" id="home-timeline"></div>
     <div id="home-panel"></div>
@@ -97,10 +96,25 @@
       <div class="stat"><dt>Occupations (SOC / ISCO)</dt><dd data-count="home_occ_pair">848 / 433</dd></div>
     </dl>
     <div class="card" id="home-adopt-timeline"></div>
-    <div class="grid2">
-      <div class="card" id="home-adopt-map"></div>
-      <div class="card" id="home-exp-summary"></div>
+    <div class="card" id="home-adopt-map"></div>
+  </div></section>
+
+  <section id="home-labor-market"><div class="wrap">
+    <h2>Labor market impacts at a glance</h2>
+    <p class="lead">Beyond experiments, we collect real-world empirical studies that link generative AI to employment, job postings, wages and entry-level hiring. The findings are preliminary: extracted by a language model and not yet audited by a person.</p>
+    <dl class="stats" style="margin-bottom:18px">
+      <div class="stat"><dt>Studies</dt><dd data-count="home_lm_studies">–</dd></div>
+      <div class="stat"><dt>Findings</dt><dd data-count="home_lm_findings">–</dd></div>
+      <div class="stat"><dt>Countries</dt><dd data-count="home_lm_countries">–</dd></div>
+      <div class="stat"><dt>Published</dt><dd data-count="home_lm_years">–</dd></div>
+    </dl>
+    <div class="card" id="home-lm-outcomes"></div>
+    <div class="overview-links">
+      <a href="labor_market.html">Explore the labor market evidence <span aria-hidden="true">→</span></a>
     </div>
+  </div></section>
+
+  <section id="home-more"><div class="wrap">
     <div class="home-links">
       <a class="linkcard" href="analysis.html"><h3>Experimental Evidence</h3><p>Dive into the experimental evidence along several dimensions, such as productivity and inequality.</p></a>
       <a class="linkcard" href="adoption.html"><h3>Adoption &amp; Exposure</h3><p>Compare real-world usage from Anthropic, OpenAI, and Google against <span data-count="home_exposure">18</span> academic exposure measures.</p></a>
@@ -115,5 +129,7 @@
 <footer><div class="wrap" id="foot"></div></footer>
 <script type="module" src="js/landing.js"></script>
 <script type="module" src="js/home_adoption.js"></script>
+<script src="js/labor_shared.js"></script>
+<script type="module" src="js/home_labor.js"></script>
 </body>
 </html>

@@ -73,9 +73,8 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
 .badge.ai_only::before { background: var(--pink-deep); }
 .badge.sample_verified::before { background: var(--blue-deep); }
 .badge.human_verified::before { background: var(--green-deep); }
-.topnav { display: flex; align-items: baseline; gap: 22px; flex-wrap: wrap; font-size: 14px; padding-block: 14px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.topnav { display: flex; align-items: baseline; gap: 10px 14px; flex-wrap: wrap; font-size: 14px; padding-block: 14px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }   /* the nine labels in one line at the page's full width: the brand label left the bar and the gap went from 22px to 14px (the user, 4 Dec 2026) */
 .topnav a { color: var(--ink); }
-.topnav .brand { font-weight: 600; margin-right: auto; }
 
 /* ── sections and cards ───────────────────────────────────────────────── */
 section { padding: 44px 0 10px; }
@@ -153,6 +152,7 @@ details.table table { margin-top: 8px; }
 
 /* ── tables ───────────────────────────────────────────────────────────── */
 .tablewrap { overflow-x: auto; max-width: 100%; }
+.figscroll { overflow-x: auto; max-width: 100%; }    /* a figure that keeps its width on a narrow screen and scrolls inside its own box (charts/direction.js) */
 table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
 th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
 th { background: var(--ink); color: var(--paper); font-weight: 500; font-size: 12.5px; }
@@ -311,6 +311,14 @@ footer { padding: 40px 0 60px; font-size: 13px; color: var(--muted); border-top:
 .overview-links a { color: var(--blue-text); text-decoration: none; }
 .overview-links a:hover { text-decoration: underline; }
 @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; } }
+/* the home page's labour-market overview (js/home_labor.js): one stacked bar per kind of outcome */
+.hlm-rows { display: grid; gap: 8px; }
+.hlm-row { display: grid; grid-template-columns: minmax(110px, 190px) minmax(0, 1fr) 34px; align-items: center; gap: 10px; font-size: 13.5px; }
+.hlm-name { color: var(--ink); }
+.hlm-bar { display: flex; height: 22px; min-width: 2px; border: 1px solid var(--ink); border-radius: 4px; overflow: hidden; }
+.hlm-seg { display: flex; align-items: center; justify-content: center; min-width: 0; font-size: 11.5px; color: var(--ink); border-right: 1px solid var(--ink); overflow: hidden; }
+.hlm-seg:last-child { border-right: 0; }
+.hlm-n { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
 .home-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 24px 0 10px; }
 .home-chart { min-height: 280px; }
 .home-chart .fig { max-width: 100%; }
