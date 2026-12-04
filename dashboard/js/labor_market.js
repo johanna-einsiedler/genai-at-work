@@ -119,6 +119,7 @@
     scale: "all",
     aiskill: "exclude",
     sig: "all",
+    causal: "longitudinal",
     elDim: "data_source",
     elGroup: "entry_level_junior",
     elOnly: new Set(),
@@ -713,6 +714,7 @@
       if (state.scale !== "all" && p.scale !== state.scale) return false;
       if (state.aiskill === "exclude" && f.job_scope === "ai_specific_jobs_or_skills") return false;
       if (state.sig === "tested" && !["significant_p05", "marginal_p10", "null_not_sig"].includes(f.stat_sig)) return false;
+      if (state.causal === "longitudinal" && p.treatment_timing === "cross_sectional") return false;
       return true;
     });
   }
@@ -924,11 +926,10 @@
       { label: "Wages & earnings", sub: "Pay, salaries, freelance rates", rows: rows.filter((f) => f.type === "wages_earnings") },
     ]);
 
-    const empDem = rows.filter((f) => f.type === "employment_hiring" || f.type === "labor_demand");
+    const coreAll = rows.filter((f) => f.type === "employment_hiring" || f.type === "labor_demand" || f.type === "wages_earnings");
     renderDirBars("lm-chart-channel", [
-      { label: "Automation / substitution", sub: "Replacement, labor-saving, displacement", rows: empDem.filter((f) => f.channel === "automation_substitution") },
-      { label: "Augmentation / complementarity", sub: "Assistance, human-AI collaboration", rows: empDem.filter((f) => f.channel === "augmentation_complementarity") },
-      { label: "General / undifferentiated", sub: "Overall exposure or adoption", rows: empDem.filter((f) => f.channel === "general_undifferentiated") },
+      { label: "Automation / substitution", sub: "Replacement, labor-saving, displacement", rows: coreAll.filter((f) => f.channel === "automation_substitution") },
+      { label: "Augmentation / complementarity", sub: "Assistance, human-AI collaboration", rows: coreAll.filter((f) => f.channel === "augmentation_complementarity") },
     ]);
     renderWagesFocus();
     renderTaskShift();
@@ -963,7 +964,7 @@
       specs = [
         { label: "Automation / substitution", sub: "Replacement, labor-saving", rows: wRows.filter((f) => f.channel === "automation_substitution") },
         { label: "Augmentation / complementarity", sub: "Assistance, human-AI collab.", rows: wRows.filter((f) => f.channel === "augmentation_complementarity") },
-        { label: "General / undifferentiated", sub: "Overall exposure or adoption", rows: wRows.filter((f) => f.channel === "general_undifferentiated") },
+        { label: "Overall exposure / adoption", sub: "Does not split auto vs. aug.", rows: wRows.filter((f) => f.channel === "general_undifferentiated") },
       ];
     } else if (state.wDim === "career_stage") {
       specs = [
