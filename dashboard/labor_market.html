@@ -439,32 +439,12 @@
   <!-- SECTION 03: ENTRY-LEVEL VS SENIOR DEEP DIVE -->
   <section id="entry-level">
     <h2><span class="num">03</span>Deep dive: entry-level vs. senior workers</h2>
-    <p class="lead">When do studies find a junior penalty versus no effect or a gain? The first two bars set entry-level against senior workers; below them, slice the findings for one group (employment, hiring, labor demand, and wages; excluding AI-skill-only postings) by data type, country, identification, how entry-level is defined, the period of the data, or the checks a study runs. <strong>Only studies that…</strong> keeps the studies that pass every check you tick, so you can see whether a pattern survives, for instance, controls for remote work or a supported pre-trends test.</p>
+    <p class="lead">Do studies find a junior penalty, and does it hold up? Entry-level against senior workers first, then the entry-level findings sliced by data type (or another dimension), when the evidence arrives, and how the studies deal with confounders. <strong>Only studies that…</strong> keeps the studies that pass every check you tick, in the first three charts.</p>
 
-    <div class="lm-filterbar" id="lm-el-controls">
-      <div class="lm-fgroup" id="lm-el-questions">
-        <span class="lm-flabel">Questions to ask</span>
-      </div>
-      <div class="lm-fgroup" data-elfilter="dim">
-        <span class="lm-flabel">Slice by</span>
-        <button class="seg on" data-val="data_source">Data type</button>
-        <button class="seg" data-val="country">Country</button>
-        <button class="seg" data-val="id_strategy">Identification</button>
-        <button class="seg" data-val="treatment_intensity_type">Treatment intensity</button>
-        <button class="seg" data-val="seniority_def">Entry-level definition</button>
-        <button class="seg" data-val="channel">Automation vs. aug.</button>
-        <button class="seg" data-val="controls_confounders">Controls &amp; confounders</button>
-        <button class="seg" data-val="pre_trends_tested">Pre-trends tested</button>
-        <button class="seg" data-val="robustness_checks">Robustness checks</button>
-        <button class="seg" data-val="period_end">Data until</button>
-        <button class="seg" data-val="sector_focus">Sector</button>
-      </div>
-      <div class="lm-fgroup" data-elfilter="group">
-        <span class="lm-flabel">Worker group</span>
-        <button class="seg on" data-val="entry_level_junior">Entry-level / junior</button>
-        <button class="seg" data-val="senior_experienced">Senior / experienced</button>
-      </div>
-      <div class="lm-fgroup" id="lm-el-only">
+    <div class="card">
+      <h3>Entry-level against senior workers</h3>
+      <p class="caption" id="lm-el-head-caption"></p>
+      <div class="lm-fgroup" id="lm-el-only" style="margin:0 0 12px">
         <span class="lm-flabel">Only studies that…</span>
       </div>
     </div>
@@ -485,6 +465,33 @@
       </div>
       <div id="lm-timeline"></div>
     </div>
+      <div id="lm-el-headline"></div>
+    </div>
+
+    <div class="card">
+      <h3 id="lm-el-title">Entry-level / junior: studies by data type</h3>
+      <div class="lm-filterbar" id="lm-el-controls" style="margin:8px 0 10px">
+        <div class="lm-fgroup" data-elfilter="dim">
+          <span class="lm-flabel">Slice by</span>
+          <button class="seg on" data-val="data_source">Data type</button>
+          <button class="seg" data-val="country">Country</button>
+          <button class="seg" data-val="id_strategy">Identification</button>
+          <button class="seg" data-val="seniority_def">Entry-level definition</button>
+          <button class="seg" data-val="channel">Automation vs. aug.</button>
+          <button class="seg" data-val="controls_confounders">Controls</button>
+          <button class="seg" data-val="pre_trends_tested">Pre-trends</button>
+          <button class="seg" data-val="robustness_checks">Robustness checks</button>
+          <button class="seg" data-val="period_end">Data until</button>
+          <button class="seg" data-val="sector_focus">Sector</button>
+        </div>
+        <div class="lm-fgroup" data-elfilter="group">
+          <span class="lm-flabel">Worker group</span>
+          <button class="seg on" data-val="entry_level_junior">Entry-level / junior</button>
+          <button class="seg" data-val="senior_experienced">Senior / experienced</button>
+        </div>
+      </div>
+      <p class="caption" id="lm-el-caption">Hover over any color segment to inspect the studies behind it.</p>
+      <div id="lm-el-chart"></div>
 
     <div class="card">
       <h3>How the studies deal with confounders</h3>
