@@ -146,10 +146,13 @@ def _stages():
         k = min(JUDGE_REASON, key=lambda k: float(r[k + "_judge"]))
         if float(r[k + "_judge"]) < 0.05 and aud.get(rid, {}).get("passed_on") != "yes":
             crit_out[JUDGE_REASON[k]] += 1
-    crit_out["200 people or fewer, or no count at the work unit"] += c["routed_settled"]
+    by_judge = sum(crit_out.values())                     # who decided (the slide of the screening steps): the model's cut,
+    crit_out["200 people or fewer, or no count at the work unit"] += c["routed_settled"]   # a person's count of the open sample sizes,
+    by_read = 0                                           # and the authors' own full reads (the calibration set)
     for r in aud.values():
         if r["full_text_decision"] == "exclude":
             crit_out[FULL_READ_REASON[r["failing_criterion"]]] += 1
+            by_read += 1
     extracted = len(c["included_ids"])
     assert sum(crit_out.values()) == len(sc) - extracted, (sum(crit_out.values()), len(sc), extracted)
     # the check after the extraction: the criterion the record flags, in the words of the full-text reads; and the record
@@ -173,8 +176,9 @@ def _stages():
          else [{"reason": "no PDF found", "n": c["kept"] - c["read"]}]},
         {"id": "document", "name": "Document check", "in": c["read"], "kept": c["gate_in"], "out": reasons(Counter(DOCUMENT_REASON.get(d, d) for d in c["doc_out"].values()))},
         {"id": "gate", "name": "Sample size", "in": c["gate_in"], "kept": c["gate_in"] - c["gate_excluded"], "out": reasons(gate_out),
-         "note": f"{c['gate_passed']} passed, {c['routed']} sent on with the sample size open"},
-        {"id": "criteria", "name": "Design, AI and work outcome", "in": len(sc), "kept": extracted, "out": reasons(crit_out)},
+         "note": f"{c['gate_passed']} passed, {c['routed']} sent on with the sample size open", "passed": c["gate_passed"], "open": c["routed"]},
+        {"id": "criteria", "name": "Design, AI and work outcome", "in": len(sc), "kept": extracted, "out": reasons(crit_out),
+         "by": {"model": by_judge, "sample_size_read": c["routed_settled"], "full_read": by_read}},
         {"id": "record", "name": "Check after extraction", "in": extracted, "kept": reports, "out": reasons(after_out),
          "note": f"{c['after_read']} excluded by a reader, {by_rule} by the rule the reading settled"},
         {"id": "studies", "name": "Included", "in": reports, "kept": reports - c["duplicates"],
