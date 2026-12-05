@@ -537,15 +537,16 @@ mark {{ background: var(--kt); color: {INK}; border-radius: 3px; padding: 0 2px;
 .big {{ margin: 0; font: 500 50px/1 Newsreader, Georgia, serif; }} .big span {{ color: {MUTED}; }} .big small {{ font: 600 20px Inter, sans-serif; color: {MUTED}; }}
 .lbl {{ margin: 6px 0 0; font-size: 18px; color: {MUTED}; }}
 .meta {{ margin: 16px 0 0; font-size: 19px; }}
+.ribbon .dot {{ margin: 0 14px; color: {LEADER}; font-weight: 700; }}
 .ribbon {{ position: absolute; left: {PAD}px; bottom: 40px; width: {W - 2 * PAD}px; margin: 0; border-radius: 12px; background: #f1f3f4; padding: 16px 22px; font-size: 21px; line-height: 1.4; }}
 """
-    title = "Extraction: from the paper to a record"
-    sub = (f"Example: {EXAMPLE['cite']}. The model reads the full text page by page and writes three kinds of record, "
+    title = "Extraction: from the paper to a database entry"
+    sub = (f"Example: {EXAMPLE['cite']}. The model reads the full text page by page and fills three parts of the entry, "
            f"every value with the passage it came from.")
-    ribbon = ("<b>Then code checks every record:</b> a deterministic verification of each value against its source, "
-              "and a set of sanity checks (e.g. p-values agree with the effect).")
+    ribbon = ("Validation of each number and text citation against the PDF's text layer<span class=\"dot\">·</span>"
+              "Deterministic sanity checks (e.g. p-values agree with the effect)")
     body = (f'<h1><span class="sw" style="background:{REVIEWS["t1"]["colour"]}"></span>{esc(title)}</h1><p class="sub">{esc(sub)}</p>'
-            f'<div class="heads"><p>In the paper</p><p>In the record</p></div><div class="grid">{rows}</div><p class="ribbon">{ribbon}</p>')
+            f'<div class="heads"><p>In the paper</p><p>In the database</p></div><div class="grid">{rows}</div><p class="ribbon">{ribbon}</p>')
     return "extraction", title, css, body
 
 
