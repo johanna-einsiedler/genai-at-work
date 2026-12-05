@@ -47,7 +47,7 @@
     el.querySelector("button.clear").addEventListener("click", () => go(null));
   }
 
-  // papers: [{ id, title, meta, values: { facetKey: [codes] } }]
+  // papers: [{ id, title, study?, meta, values: { facetKey: [codes] } }]; the count says studies: papers with one `study` count once
   // facets: [{ key, label, kind: "tag" | "list", options: [{ value, label }] (lists; omitted = taken from the papers), help? }]
   //   a "tag" facet is one switch (a paper has it when values[key] includes true); a "list" facet is tick boxes or a drop-down
   function mount(el, papers, facets, opts = {}) {
@@ -133,7 +133,8 @@
         }
       });
       const m = matching(), k = m.filter((p) => !unticked.has(p.id));
-      count.innerHTML = `<b>${k.length}</b> of ${papers.length} studies match` + (m.length !== k.length ? ` <span class="muted small">(${m.length - k.length} unticked by hand)</span>` : "");
+      const nStudies = (ps) => new Set(ps.map((p) => p.study || p.id)).size;
+      count.innerHTML = `<b>${nStudies(k)}</b> of ${nStudies(papers)} studies match` + (m.length !== k.length ? ` <span class="muted small">(${m.length - k.length} unticked by hand)</span>` : "");
       const q = search.value.trim().toLowerCase();
       const shown = m.filter((p) => !q || (p.title + " " + (p.meta || "")).toLowerCase().includes(q));
       list.innerHTML = shown.map((p) => `<li><label><input type="checkbox" value="${esc(p.id)}"${unticked.has(p.id) ? "" : " checked"}>`

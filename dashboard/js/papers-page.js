@@ -118,7 +118,8 @@ async function main() {
     $("#db-reset").hidden = !filtering;
     const nSel = FILTERS.reduce((n, { key }) => n + state.sel[key].size, 0);
     $("#db-nsel").textContent = nSel ? `(${nSel})` : "";
-    $("#db-count").innerHTML = filtering ? `<strong>${shown.length}</strong> of ${papers.length} studies match` : `<strong>${papers.length}</strong> studies`;
+    const nStudies = (xs) => new Set(xs.map((s) => s.p.study || s.p.title)).size;      // two reports of one study count once, as in the figures
+    $("#db-count").innerHTML = filtering ? `<strong>${nStudies(shown)}</strong> of ${nStudies(papers)} studies match` : `<strong>${nStudies(papers)}</strong> studies`;
     for (const b of document.querySelectorAll("#experimental .db-view .seg")) { const on = b.dataset.view === state.view; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }
 
     // the counts beside each filter option: what that option would leave, given the search and the other filters

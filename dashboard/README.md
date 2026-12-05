@@ -229,6 +229,15 @@ per source, the de-duplication counts) for the Search fold. Every funnel step an
 paper has a "More details" fold holding that paragraph (funnel: `<details>` in the step's template; extraction: one panel
 under the cards, `template[data-more]`); each checked step's validation numbers sit in its review's column (`dl.funnel-checks`).
 These texts and numbers are copied from the paper's Methods by hand: update them when the paper changes.
+**Marks that count studies** (the user, 5 Dec 2026): `studyTips(tips, model)` in `js/charts/shared.js` wraps the dev kit's
+tips on the Experimental Evidence page. A description that carries `studies` (`describeCount` builds it from the study
+names and the rows' `study`) is pinned as one bullet a study: the name (author and year) as a link to the study's page and,
+under it, that study's own passage (at most two, drawn by the dev kit a study at a time). On hover such a mark lists the
+studies and shows no passage. So a row handed to `describeCount` must name its study (`{ unit, row, study }`), and all of
+a mark's rows are passed, not the first three. Marks of one estimate are untouched. Also since that day: the Home tile, the
+Database count and the "Find studies" count say studies and count them (165 where the release's 166 papers with a work task
+hold two reports of one study); the scatter of the occupation groups (`drawOccupationScatter`) is off the page, its code kept;
+the tiles at the top of the labour-market page are gone.
 Since 5 Dec 2026 the page has two parts, each opened by a `.part-head`: the two literature reviews (the experiments and
 the labour-market studies) and adoption and exposure. The reviews share **one overview** (the user, 5 Dec 2026: the method is
 more or less the same): `js/methods.js` reads `data/screening.json` and `data/screening_t3.json` (the same script and shape; a

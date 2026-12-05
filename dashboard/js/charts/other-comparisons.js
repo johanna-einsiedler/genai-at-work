@@ -49,7 +49,7 @@ export function drawOtherComparisons(root, model, opts) {
     describe: (s) => {
       const papers = [...new Set(s.items.map((d) => d.study))];
       const d = describeCount(`${labelK(s.k)} · ${DIR[s.dir].label}${s.grp ? ` · ${split[s.grp].label}` : ""}`, unit, `${s.items.length}`, papers,
-        s.items.slice(0, 3).map((it) => ({ unit: "results", row: it.i })), [{ column: "measure", label: "Outcome", value: null }]);
+        s.items.map((it) => ({ unit: "results", row: it.i, study: it.study })), [{ column: "measure", label: "Outcome", value: null }]);
       d.note = [`Tasks: ${summarizeList(s.items.map((x) => x.taskName), 6)}`, `Studies: ${summarizeList(papers, 6)}`].join("\n");
       return d;
     },

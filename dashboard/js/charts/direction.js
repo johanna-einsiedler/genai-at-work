@@ -245,7 +245,7 @@ export function drawDirection(root, model, opts) {
       if (hows) parts.push(`How measured: ${hows}`);
       parts.push(`Studies: ${summarizeList(papers, 6)}`);
       const d = describeCount(`${taskName(s.k)} · ${DIR[s.dir].label}${s.grp ? ` · ${split[s.grp].label}` : ""}`, unit, `${s.items.length} (${pct}%)`, papers,
-        s.items.slice(0, 3).map((it) => ({ unit: "results", row: it.i })), [{ column: "measure", label: "Outcome", value: null }]);
+        s.items.map((it) => ({ unit: "results", row: it.i, study: it.study })), [{ column: "measure", label: "Outcome", value: null }]);
       d.values = [{ label: unit, value: `${s.items.length} (${pct}%)` }, { label: "studies", value: papers.length }];
       d.note = parts.join("\n");
       return d;

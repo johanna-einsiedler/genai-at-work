@@ -189,7 +189,52 @@ export function describeEstimate(d, panel, tables, opts = {}) {
 
 // a describe() for a count of papers behind a mark: the first arms' quotes, the papers as a note
 export function describeCount(title, label, n, papers, rows, columns) {
-  return { title, values: [{ label, value: n }], rows, columns, note: papers.length ? `Studies: ${summarizeList(papers, 8)}` : undefined };
+  // the evidence by study, for studyTips below: a row belongs to the study it names (`row.study`); with one study every row is its own
+  const studies = papers.map((name) => ({ name, rows: papers.length === 1 ? rows : rows.filter((r) => r.study === name) }));
+  return { title, values: [{ label, value: n }], rows, columns, studies, note: papers.length ? `Studies: ${summarizeList(papers, 8)}` : undefined };
+}
+
+// ── marks that rest on studies (the user, 5 Dec 2026): the evidence is listed by study ──────────────────────────────────────────
+// A description with `studies` ([{ name, rows, detail? }], as describeCount gives) is pinned as one bullet a study: its name
+// (author and year), a link to the study's page, and under it the passages of that study, at most two. On hover a mark of
+// several studies shows their names and no passage, since a passage without its study says little. The passages are drawn by
+// the dev kit, a study at a time (its own wording of where a quote sits, its cut at 200 characters), and moved into the list.
+// Wraps the tips of createTips; every other mark behaves as before.
+export function studyTips(tips, model) {
+  const rid = new Map();
+  for (const p of (model && model.papers) || []) if (p.rid && (!rid.has(p.study) || !p.report)) rid.set(p.study, p.rid);
+  const many = (d) => d && d.studies && d.studies.length > 1;
+  const hover = (d) => (many(d) ? { ...d, rows: [], columns: [],
+    note: [d.note, "Click to keep the list open: each study with a link to its page and its passage."].filter(Boolean).join("\n") } : d);
+  const pin = (d) => {
+    const ev = d.studies.map((s) => {
+      if (!s.rows || !s.rows.length) return [];
+      tips.show({ title: "", values: [], rows: s.rows, columns: d.columns }, 0, 0);
+      return [...document.querySelectorAll("body > .ml-tip .ml-ev")].slice(0, 2).map((e) => e.outerHTML);
+    });
+    tips.hide();
+    const before = new Set(document.querySelectorAll(".ml-panel"));
+    const first = d.studies.find((s, i) => ev[i].length);          // one study's rows, so that the kit prints its line on the quotes' length
+    const note = String(d.note || "").split("\n").filter((l) => l && !/^Studies: /.test(l)).join("\n");
+    tips.pin({ ...d, rows: first ? first.rows : [], note: note || undefined });
+    const box = [...document.querySelectorAll(".ml-panel")].find((b) => !before.has(b));
+    if (!box) return;
+    box.querySelectorAll(".ml-ev").forEach((e) => e.remove());
+    box.querySelectorAll(".ml-where:not(.ml-policy)").forEach((e) => { if (/^(Not in the quoted passages|No evidence recorded)/.test(e.textContent)) e.remove(); });
+    const list = document.createElement("ul"); list.className = "ml-studies by-study";
+    list.innerHTML = d.studies.map((s, i) => {
+      const id = s.rid || rid.get(s.name);
+      return `<li>${id ? `<a href="papers/${esc(id)}.html" title="The study's page">${esc(s.name)}</a>` : esc(s.name)}${s.detail ? `<span class="ml-task"> · ${esc(s.detail)}</span>` : ""}${ev[i].join("")}</li>`;
+    }).join("");
+    const anchor = box.querySelector(".ml-policy, .ml-note");
+    if (anchor) anchor.before(list); else box.appendChild(list);
+  };
+  return { ...tips, mark(sel, describe) {
+    tips.mark(sel, (x) => hover(describe(x)));
+    const go = (x) => { const d = describe(x); if (d && d.studies && d.studies.length) pin(d); else tips.pin(d); };
+    sel.on("click", (ev, x) => go(x)).on("keydown", (ev, x) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); go(x); } });
+    return sel;
+  } };
 }
 
 export const optionLabel = (table, column, value) => labelFor(table, column, value);

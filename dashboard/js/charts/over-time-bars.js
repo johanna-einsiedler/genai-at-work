@@ -184,7 +184,7 @@ function drawCount(root, fig, opts, unit) {
         const first = (p) => (p.d._items ? p.d._items[0] : p.d);
         const papers = [...new Set(b.items.map((p) => p.d.study))];
         const d = describeCount(`${classLabel(b.k)} · ${b.yr} · ${byStudy && DIR[b.dir].study ? DIR[b.dir].study : DIR[b.dir].label}`, unit, b.items.length, papers,
-          b.items.slice(0, 3).map((p) => ({ unit: "results", row: first(p).i })), [{ column: "measure", label: "Outcome", value: null }]);
+          b.items.map((p) => ({ unit: "results", row: first(p).i, study: p.d.study })), [{ column: "measure", label: "Outcome", value: null }]);
         d.values = [{ label: unit, value: `${b.items.length} of ${b.tot} that year (${Math.round((100 * b.items.length) / b.tot)}%)` }, { label: "studies", value: papers.length }];
         d.note = `Studies: ${summarizeList(papers, 8)}`;
         return d;

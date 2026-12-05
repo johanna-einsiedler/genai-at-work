@@ -175,10 +175,6 @@
 
   function hydrateMeta() {
     const m = DATA.meta;
-    document.querySelectorAll('[data-kpi="papers"]').forEach((el) => (el.textContent = m.n_papers));
-    document.querySelectorAll('[data-kpi="findings"]').forEach((el) => (el.textContent = m.n_findings));
-    document.querySelectorAll('[data-kpi="countries"]').forEach((el) => (el.textContent = m.n_countries));
-    document.querySelectorAll('[data-kpi="quotes"]').forEach((el) => (el.textContent = m.quote_on_page_pct + "%"));
     document.getElementById("lm-hero-meta").textContent =
       `${m.n_papers} primary empirical GenAI studies · ${m.n_findings} main findings · single-country studies of ${m.n_countries} countries`;
   }

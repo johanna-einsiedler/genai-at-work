@@ -2,7 +2,7 @@
 // of the release; hover a mark to see the passage it was read from, click to pin it under the figure.
 import { createTips, esc, day } from "../lib/metalens-dash.js";
 import { loadAll, statusLine } from "./load.js";
-import { colourScale, tidyAbout } from "./charts/shared.js";
+import { colourScale, tidyAbout, studyTips } from "./charts/shared.js";
 import { drawPercent } from "./charts/percent.js";
 import { drawWhoBenefits } from "./charts/who-benefits.js";
 import { drawOverTimeBars } from "./charts/over-time-bars.js";
@@ -17,7 +17,7 @@ import { drawComplexity } from "./charts/complexity.js";
 import { drawSynthesis } from "./synthesis.js";
 import { drawStudyMap, drawSampleByRegion } from "./charts/world-map.js";             // where the studies ran (a trial, 3 Dec 2026)
 import { drawDevelopers, drawModelLagRows, drawModelsCovered } from "./charts/model-lag.js";   // which models the studies used, and how long from model to paper (a trial, 3 Dec 2026)
-import { drawOccupations, drawOccupationScatter } from "./charts/occupations.js";        // occupations of the studies against US employment (a trial, 3 Dec 2026)
+import { drawOccupations } from "./charts/occupations.js";        // occupations of the studies against US employment (a trial, 3 Dec 2026); its scatter left the page on 5 Dec 2026 (the user)
 import { drawTimelineBars } from "./charts/timeline-bars.js";     // the Home page's chart, in studies, at the top of The corpus
 import { traceHint, tapNearest } from "./trace.js";               // the line that says a mark is traceable; taps that go to the nearest dot
 
@@ -37,8 +37,9 @@ async function main() {
     ${dsUrl ? `<a href="${esc(dsUrl)}">the dataset on Metalens</a>` : ""}
     <span class="mono">${esc((rel.content_sha || "").slice(0, 10))}</span>`;
 
-  const tipsOv = createTips({ release, panel: "#ov-panel" }), tipsFx = createTips({ release, panel: "#fx-panel" }), tipsSub = createTips({ release, panel: "#sub-panel" }),
-    tipsTime = createTips({ release, panel: "#time-panel" }), tipsCx = createTips({ release, panel: "#cx-panel" }), tipsEx = createTips({ release, panel: "#expertise-panel" });
+  // a mark that counts studies pins its evidence by study, each study a link to its page (studyTips, charts/shared.js; the user, 5 Dec 2026)
+  const mk = (panel) => studyTips(createTips({ release, panel }), ctx.model);
+  const tipsOv = mk("#ov-panel"), tipsFx = mk("#fx-panel"), tipsSub = mk("#sub-panel"), tipsTime = mk("#time-panel"), tipsCx = mk("#cx-panel"), tipsEx = mk("#expertise-panel");
   // the top of The corpus: the Home page's chart, every study counted once, drawn once on the full set
   try { const el = $("#corpus-overview"); if (el) drawTimelineBars(el, model, { tables, labelOf, studies: ctx.studies, tips: tipsOv, unit: "studies", panel: "ov-panel" }); }
   catch (e) { console.error("#corpus-overview:", e); }
@@ -53,7 +54,7 @@ async function main() {
     fetch(new URL("../data/reference/oews_may2025_major.json", import.meta.url)).then((r) => r.json()),
     fetch(new URL("../data/reference/occupation_measures_major.json", import.meta.url)).then((r) => r.json()).catch((e) => { console.error("#corpus-jobs measures:", e); return null; }),
   ]).then(([employment, measures]) => {
-    for (const [sel, draw] of [["#corpus-jobs", drawOccupations], ["#corpus-jobs-scatter", drawOccupationScatter]]) {
+    for (const [sel, draw] of [["#corpus-jobs", drawOccupations]]) {
       try { const el = $(sel); if (el) draw(el, model, { employment, measures, tips: tipsOv }); } catch (e) { console.error(`${sel}:`, e); }
     }
   }).catch((e) => console.error("#corpus-jobs:", e));
@@ -200,7 +201,7 @@ async function main() {
       + (t ? ` Time saved is tested in ${t.n} studies. People with AI are significantly faster in ${k(t.better)} of them and significantly slower in ${k(t.worse)}.` : "")
       + (q ? ` Quality of the work is tested in ${q.n} studies. It is significantly better with AI in ${k(q.better)} and worse in ${k(q.worse)}.` : "")
       + (pt ? ` Combining the ${pt.studies} studies whose results can be put on one scale, AI saves ${k(`${pt.pooled.pct}%`)} of time on average (95% interval ${pt.pooled.lo} to ${pt.pooled.hi}).` : "")
-      + ` The sections below show how the evidence grew over time, the effects by outcome and type of task, who benefits most, and the role of expertise and task complexity. All numbers come from the current release. The <a href="methods.html">Methods page</a> explains how we found and read the studies.`;
+      + ` The sections below show how the evidence grew over time, the effects by outcome and type of task, who benefits most, and the role of expertise and task complexity. All numbers come from the current release. The <a href="methods.html">Methods page</a> explains how we found and processed the studies.`;
   };
   overview();
   // the pooled estimates and the section overviews are computed on the whole release by scripts, not in the page: under a
@@ -209,7 +210,8 @@ async function main() {
   else drawPooled($("#fx-meta"), ctx).then(overview, () => {});
   if (PF) {
     const fs = findStudies(ctx, classLabel);
-    PF.banner($("#pf-banner"), model.papers.length, fs.papers.length, "choose-papers");
+    const nStudies = (ps) => new Set(ps.map((p) => p.study || p.title)).size;      // studies, not papers: two reports of one study count once
+    PF.banner($("#pf-banner"), nStudies(model.papers), nStudies(fs.papers), "choose-papers");
     PF.mount($("#pf-chooser"), fs.papers, fs.facets, { note: "The pooled estimates and the short overviews at the top of each section are computed on the whole release and are left out while a choice is on." });
   }
   // task complexity: its own figures, every task of the complexity run, no page setting applies (the user, 27 Nov 2026)
@@ -236,7 +238,7 @@ function findStudies(ctx, classLabel) {
     const who = au.length ? `${String(au[0]).split(",")[0].trim()}${au.length > 1 ? " et al." : ""}` : "";
     const year = String(p.date || p.year || "").slice(0, 4);
     return {
-      id: p.rid, title: p.title, meta: [who, year].filter(Boolean).join(", "),
+      id: p.rid, title: p.title, study: p.study, meta: [who, year].filter(Boolean).join(", "),
       values: {
         agentic: [rows.some((d) => FIELDS.is_agentic.of(d) === "agentic")],
         experts: [rows.some((d) => FIELDS.sample_expertise.of(d) === "expert")],

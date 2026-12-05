@@ -10,8 +10,8 @@ const REACH = 24, SMALL = 44;                                         // CSS px:
 export function traceHint(before) {
   if (!before || document.querySelector(".trace-hint")) return null;
   const p = document.createElement("p"); p.className = "trace-hint wrap";
-  p.innerHTML = `<i aria-hidden="true"></i><span class="by-mouse">Every dot and bar is traceable: hover one to see the passage it was read from, click to keep it open.</span>`
-    + `<span class="by-touch">Every dot and bar is traceable: tap one to see the passage it was read from.</span>`;
+  p.innerHTML = `<i aria-hidden="true"></i><span class="by-mouse">Every dot and bar is traceable: hover one to see the passage the number was taken from, click to keep it open.</span>`
+    + `<span class="by-touch">Every dot and bar is traceable: tap one to see the passage the number was taken from.</span>`;
   before.before(p);
   return p;
 }

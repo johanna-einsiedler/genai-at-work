@@ -27,7 +27,7 @@ const TASK_HINTS = {
 };
 
 // the hover box of the "No clear occupation" bar (soc_major_group = not_applicable; labeling/rules.md)
-const NO_OCCUPATION = "Tasks that belong to no particular occupation. The occupation is set by the work, not by who did it, so these are tasks the researchers made up or set for anyone: listing uses for an object, writing a persuasive message, rating texts, students' coursework. A study can have such tasks next to tasks from a real occupation.";
+const NO_OCCUPATION = "Tasks that belong to no particular occupation. The occupation is set based on the kind of work, not based on who performed it, so these are tasks the researchers made up or set for anyone: listing uses for an object, writing a persuasive message, rating texts, students' coursework. A study can have such tasks next to tasks from a real occupation.";
 const hoverOnly = (sel) => sel.on("click", null).on("keydown", null).style("cursor", "default");
 const yearOf = (p) => String(p.year || p.date || "").slice(0, 4);
 
@@ -40,7 +40,7 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips, 
   // the occupation the work belongs to (SOC major group of the task), on the Experimental Evidence page only, next to Task (the user, 3 Dec 2026)
   const soc = { label: "Occupation (SOC)", of: (p) => [...new Set(p.tasks.map((t) => code(t.get("soc_major_group")) || "not recorded"))],
     name: (k) => (k === "not_applicable" ? "No clear occupation" : k === "not recorded" ? "Not recorded" : SOC_SHORT[k] || labelOf(tables.entries, "soc_major_group", k)), multiple: true,
-    note: "Occupations are SOC 2018 major groups, the top level of the US Standard Occupational Classification (two-digit codes, such as 15 for Computer & math). A task is placed by the kind of work, not by who did it." };
+    note: "Occupations are SOC 2018 major groups, the top level of the US Standard Occupational Classification (two-digit codes, such as 15 for Computer & math). A task is placed based on the kind of work, not based on who performed it. The occupation is a label of its own: the extraction model assigns it to each task from the paper, and it is not derived from the task label." };
   const dims = {
     task: { label: "Task", of: (p) => [...new Set(p.tasks.map((t) => code(t.get("task_label")) || "other"))], name: (k) => labelOf(tables.entries, "task_label", k), multiple: true },
     ...(unit === "studies" ? { soc } : {}),

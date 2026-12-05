@@ -23,7 +23,7 @@ function overview({ model }) {
   const years = model.papers.map((p) => +String(p.year || p.date || "").slice(0, 4)).filter(Boolean);
   const fmt = (n) => n.toLocaleString("en-GB");
   const stats = {
-    studies: fmt(model.papers.length),
+    studies: fmt(new Set(model.papers.map((p) => p.study)).size),      // studies, not papers: two reports of one study count once, as on the Experimental Evidence page
     years: years.length ? (Math.min(...years) === Math.max(...years) ? String(years[0]) : `${Math.min(...years)}–${Math.max(...years)}`) : "–",
     tasks: fmt(model.papers.reduce((s, p) => s + p.tasks.length, 0)),
   };    // the number of estimates left the tiles on 4 Dec 2026 (the user); the labour-market studies' tile is filled by js/home_labor.js

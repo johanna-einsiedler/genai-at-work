@@ -95,7 +95,7 @@ function prepare(model, employment, measures) {
 // the hover box of a group: the studies behind it, their tasks, and the measures shown
 function describeGroup(r, which, values) {
   const ss = [...r.by[which].studies].sort((a, b) => a.localeCompare(b));
-  const out = describeCount(r.full, "studies", ss.length, ss, r.by[which].tasks.slice(0, 12).map(({ t, s }) => ({ unit: "entries", row: t.i, study: s })), [{ column: "soc_major_group", label: "Occupation", value: null }]);
+  const out = describeCount(r.full, "studies", ss.length, ss, r.by[which].tasks.map(({ t, s }) => ({ unit: "entries", row: t.i, study: s })), [{ column: "soc_major_group", label: "Occupation", value: null }]);
   out.values.push(...values);
   return out;
 }
@@ -217,7 +217,7 @@ export function drawOccupations(root, model, { employment, measures, tips }) {
   }
 }
 
-// One dot per occupation group (4 Dec 2026): the share of studies up the side, and across it US jobs, exposure or one provider's use, as the reader picks.
+// Off the page since 5 Dec 2026 (the user); kept here. One dot per occupation group (4 Dec 2026): the share of studies up the side, and across it US jobs, exposure or one provider's use, as the reader picks.
 // After the review of the same day: the line and r need MIN_STUDIES studies; r stands above the plot with the groups and studies
 // it rests on; the text names the group that moves r most when left out, says what the dots rest on and gives no slope for an r
 // near zero; the groups that matter always carry their name.
