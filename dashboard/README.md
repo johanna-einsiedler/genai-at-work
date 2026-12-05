@@ -241,8 +241,8 @@ the tiles at the top of the labour-market page are gone.
 Since 5 Dec 2026 the page has two parts, each opened by a `.part-head`: the two literature reviews (the experiments and
 the labour-market studies) and adoption and exposure. The reviews share **one overview** (the user, 5 Dec 2026: the method is
 more or less the same): `js/methods.js` reads `data/screening.json` and `data/screening_t3.json` (the same script and shape; a
-step whose records are set aside and not excluded carries `out_word`) and draws, under each step, a bar a review on one
-scale, experiments in blue (`.t1`) and labour-market studies in ochre (`.t3`), then a column a review with its reasons and
+step whose records are set aside and not excluded carries `out_word`) and draws, under each step, a bar a review, each step on
+its own scale (the full width is the larger number of records entering the step; the user, 5 Dec 2026), experiments in blue (`.t1`) and labour-market studies in ochre (`.t3`), then a column a review with its reasons and
 checks. The steps and their order are the page's: `<template data-step data-name>` holds what the reviews share, and
 `<template data-review="t1|t3" data-for="<step>">` a review's own text, its fold and its validation numbers (still typed by
 hand). A step is matched to the files by its id (search, abstract, retrieval, document, gate, criteria, genai, record,
@@ -253,13 +253,14 @@ comes from the T3 pool, the abstract and full-text decisions, the v3 record and 
 files carry `counts` and `search`, and `js/methods.js` fills every `<span data-n="t1.…">` or `<span data-n="t3.…">` from them
 (the number typed in the page is the fallback).
 The navigation since 3 Dec 2026: Home, Experimental Evidence, Adoption & Exposure, Database (`papers.html`, back as a tab of its
-own after a day folded into the Methods page), About, Explore with AI, Methods, and as its last item "Sign up for
-updates" (`a.nav-cta`), which opens the mailing-list Google Form in a new tab; `paper_pages.py` writes the same navigation
+own after a day folded into the Methods page), About, Explore with AI, Methods, and as its last item "Feedback"
+(`a.nav-cta`, a filled button since 5 Dec 2026; "Sign up for updates" before), which opens the Google Form "Feedback, Requests
+& Mailing List" in a new tab; `paper_pages.py` writes the same navigation
 into the study pages. Two tabs left it that day. **Taxonomies** is the last section of the Methods page (`methods.html#taxonomies`):
 the tree is `js/taxonomy.js`, the three tables are the fragment `taxonomy_tables.html` that `taxonomy_page.py` writes and the
 section fetches when its fold is opened; `taxonomy.html` only sends old links there. **Feedback** (`suggest.html`, the Google
-Form for suggesting a paper, "Suggest a paper" until 23 Nov 2026) is no longer linked: one joint form for updates and feedback
-is to take its place and that of the sign-up form; the page stays at its address until then.
+Form for suggesting a paper, "Suggest a paper" until 23 Nov 2026) is no longer linked: the navigation's Feedback button
+opens the joint form for feedback and updates; the page stays at its address.
 Every page shares the navigation and the password curtain.
 
 ## Pooled estimates

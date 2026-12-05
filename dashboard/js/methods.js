@@ -1,6 +1,6 @@
 // methods.js — the one screening overview of the two literature reviews (data/screening.json for the experiments,
 // data/screening_t3.json for the labour-market studies, both written by scripts/dashboard/screening_flow.py): under each step
-// a bar a review, on one scale. Also the numbers the page's text quotes (the files' `counts` and `search`, filled into
+// a bar a review, the two on one scale within a step. Also the numbers the page's text quotes (the files' `counts` and `search`, filled into
 // [data-n]) and the release counts of the extraction workflow (data/config.json). Every bar has its review's name and its
 // counts printed above it, a tooltip and a row in the table view, so nothing rests on colour alone.
 
@@ -56,13 +56,17 @@ async function funnel(root) {
     root.innerHTML = `<p class="err">The screening counts could not be loaded.</p>`;
     return;
   }
-  const top = Math.max(...files.map((f) => f.stages[0].in)), tip = tooltip();      // one scale: the larger search
+  const tip = tooltip();
   REVIEWS.forEach((r, j) => { COUNTS[r.key] = { ...(files[j].counts || {}), search: files[j].search || {} }; });
   const stage = (j, id) => files[j].stages.find((s) => s.id === id);
   root.innerHTML = "";
   steps.forEach((st, i) => {
     const row = document.createElement("div");
     row.className = "funnel-step";
+    // the scale of the step (the user, 5 Dec 2026): the full width is the larger number of records that enter this step in
+    // either review, so that the split into went on and did not go on can be read at every step, and the two reviews
+    // against each other within it. On one scale for the whole funnel the bars were slivers from the third step on.
+    const top = Math.max(1, ...REVIEWS.map((r, j) => (stage(j, st.id) || {}).in || 0));
     // the right column: the two bars under each other, then a block a review with the reasons, the review's own text and its
     // checks (the user, 5 Dec 2026: everything about the numbers stays at the right, under the bars). A review without the
     // step has a line in place of its bar and no block.
