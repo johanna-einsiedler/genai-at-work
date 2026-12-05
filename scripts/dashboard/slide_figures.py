@@ -8,6 +8,7 @@
   category by category (rows joined by AND, terms in a row by OR), the widened search's additions marked.
 - screening_steps: the experiments' screening step by step: what the model asks at each step, its answers with their counts,
   the check by a person, and what is routed to a person.
+- extraction: one paper (Noy and Zhang 2023) and the three kinds of record taken from it: design, units, estimates.
 
     python3 -m scripts.dashboard.slide_figures               # team_notes/slides/*.html, *.png (3840 x 2160) and *.pdf
     python3 -m scripts.dashboard.slide_figures --no-render   # the HTML only (no browser needed)
@@ -182,9 +183,11 @@ def flow(key):
         word = WORD[key].get(s["id"], s.get("out_word", "excluded"))
         rows = reasons(s)
         why = rows[0][0] if len(rows) == 1 else " · ".join(f"<b>{fmt(k)}</b> {esc(t)}" for t, k in rows)
+        checked = CHECK_LINE.get(s["id"]) if brief else None          # the check by people, one line (the user, 5 Dec 2026)
         labels.append(f'<div class="step" style="left:{rx}px; top:{ym - pitch / 2:.1f}px; width:{rw}px; height:{pitch:.1f}px">'
                       f'<p class="what"><b>{esc(STEP.get(s["id"], s["name"]))}</b><span class="dot">·</span>{fmt(out)} {esc(word)}</p>'
-                      + ("" if brief else f'<p class="why">{why if len(rows) > 1 else esc(why)}</p>') + '</div>')
+                      + ("" if brief else f'<p class="why">{why if len(rows) > 1 else esc(why)}</p>')
+                      + (f'<p class="checked"><span class="tick">✓</span><span>{checked}</span></p>' if checked else "") + '</div>')
     for i, (c, name) in enumerate(states):                        # the counts, drawn over the narrowings
         x = cx - width[i] / 2
         shapes.append(f'<rect x="{x:.1f}" y="{top[i]:.1f}" width="{width[i]:.1f}" height="{hb}" rx="{min(5, width[i] / 2):.1f}" fill="{r["colour"]}" stroke="{STROKE}" stroke-width="1.25"/>')
@@ -213,6 +216,9 @@ svg {{ position: absolute; left: 0; top: 0; }}
 .step p {{ margin: 0; }}
 .what {{ font-size: {26 if brief else 21}px; line-height: 1.28; }} .what b {{ font-weight: 700; }} .what .dot {{ margin: 0 9px; color: {LEADER}; }}
 .why {{ font-size: 18px; line-height: 1.3; color: {MUTED}; margin-top: 2px !important; }} .why b {{ color: {INK}; font-weight: 600; }}
+.checked {{ display: flex; align-items: flex-start; gap: 10px; font-size: 19px; line-height: 1.3; color: {MUTED}; margin-top: 6px !important; }}
+.checked b {{ color: {INK}; font-weight: 600; }}
+.tick {{ flex: none; margin-top: 1px; width: 24px; height: 24px; border-radius: 50%; background: {INK}; color: #ffffff; display: grid; place-items: center; font-size: 14px; font-weight: 700; }}
 """
     title = f"{r['name']}: from {fmt(found)} records to {fmt(final)} studies"
     body = (f'<h1><span class="sw" style="background:{r["colour"]}"></span>{esc(title)}</h1><p class="sub">{esc(sub)}</p>'
@@ -228,59 +234,55 @@ def terms_html(terms):
     return " ".join(f'<span class="t">{esc(x)}{"" if i == len(terms) - 1 else "<span class=sep> ·</span>"}</span>' for i, x in enumerate(terms))
 
 
+# three examples a category (the user, 5 Dec 2026: no full lists on the slide); each must be one of the category's terms
+EXAMPLES = {"GenAI": ["generative AI", "ChatGPT", "GitHub Copilot"], "Population": ["employees", "freelancers", "software developers"],
+            "Outcome": ["productivity", "output quality", "time savings"],
+            "Design": ["randomized controlled trial", "field experiment", "difference-in-differences"]}
+
+
 def search_terms():
-    """The experiments' search on one slide (the user, 5 Dec 2026: the experiments only): at the top where we searched and
-    the rule (a title or abstract needs a term of every category), then the terms category by category, with the terms the
-    widened search of 1 December 2026 adds marked."""
+    """The experiments' search on one slide (the user, 5 Dec 2026): where we searched, large, then the rule (a title or
+    abstract needs a term from each category) with each category's number of terms and three examples."""
     t1 = json.loads((DATA / "screening.json").read_text(encoding="utf-8"))["search"]
     blocks = json.loads(BLOCKS.read_text(encoding="utf-8"))["blocks"]
     rows = t1["terms"]
-    cats = [("Technology", [x for r in rows if r["group"] == 0 for x in r["terms"]], None)]
     by = {r["role"]: r["terms"] for r in rows if r["group"] > 0}
-    cats += [("Population", by["Population"], blocks["T1_B_population_more"]["terms"]), ("Outcome", by["Outcome"], None),
-             ("Design", by["Design"], blocks["T1_D_design_wide"]["terms"])]
-    # where we searched, from the file: the indexes (with the two searched by hand), the working-paper series, the citation search
+    cats = [("GenAI", [x for r in rows if r["group"] == 0 for x in r["terms"]], 0),
+            ("Population", by["Population"], len(blocks["T1_B_population_more"]["terms"])),
+            ("Outcome", by["Outcome"], 0), ("Design", by["Design"], len(blocks["T1_D_design_wide"]["terms"]))]
+    for name, terms, _ in cats:
+        assert all(e in terms for e in EXAMPLES[name]), (name, EXAMPLES[name])
     groups = {}
     for s in t1["sources"]:
-        g = {"General indexes": "Indexes", "Searched by hand": "Indexes", "Working-paper series": "Working papers"}.get(s["group"], s["group"])
-        groups.setdefault(g, []).append("works citing or cited by the included reports" if g == "Citation search" else s["name"])
-    where = "".join(f'<div class="src"><span class="lab">{esc(g)}</span>{"".join(f"<span class=chip>{esc(n)}</span>" for n in names)}</div>'
-                    for g, names in groups.items())
-    window = f"Published from {day(t1['window'][0])} to {day(t1['window'][1])}; the widened search of 1 December 2026 runs to that day."
-    rule = ('<p class="rule">A title or abstract must contain <b>at least one term from each category:</b>'
-            + '<span class="and">AND</span>'.join(f'<span class="pill">{esc(n)}</span>' for n, _, _ in cats) + '</p>')
-    grid = []
-    for k, (name, terms, extra) in enumerate(cats):
-        n = f"{len(terms)} terms" + (f", +{len(extra)} widened" if extra else "")
-        grid.append(f'<div class="rowlab">{"" if k == 0 else "<i>AND</i>"}<b>{esc(name)}</b><span>{n}</span></div>')
-        more = f'<p class="more"><span class="tag">Widened search adds</span>{terms_html(extra)}</p>' if extra else ""
-        grid.append(f'<div class="cell"><p>{terms_html(terms)}</p>{more}</div>')
+        g = {"General indexes": "Literature databases", "Searched by hand": "Literature databases", "Working-paper series": "Working-paper series"}.get(s["group"], s["group"])
+        groups.setdefault(g, []).append("Works citing or cited by the included reports" if g == "Citation search" else s["name"])
+    where = "".join(f'<div class="grp"><h3>{esc(g)}</h3>{"".join(f"<p class=src>{esc(n)}</p>" for n in names)}</div>' for g, names in groups.items())
+    window = f"Papers published from {day(t1['window'][0])} to {day(t1['window'][1])} (the widened search of 1 December 2026 runs to that day)"
+    cards = '<span class="and">AND</span>'.join(
+        f'<div class="cat"><h3>{esc(name)}</h3><p class="n">{len(terms)} terms{f" (+{more} widened)" if more else ""}, for example</p>'
+        + "".join(f'<p class="ex">{esc(e)}</p>' for e in EXAMPLES[name]) + '</div>' for name, terms, more in cats)
     blue, tint = REVIEWS["t1"]["colour"], REVIEWS["t1"]["tint"]
     css = BASE_CSS + f"""
-.where {{ position: absolute; left: {PAD}px; top: 122px; width: {W - 2 * PAD}px; border-radius: 14px; background: #f1f3f4; padding: 14px 20px 14px; }}
-.where h2 {{ margin: 0 0 8px; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: {MUTED}; }}
-.where h2 span {{ margin-left: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 17px; }}
-.src {{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }}
-.src .lab {{ width: 170px; font-size: 19px; font-weight: 600; }}
-.chip {{ display: inline-block; background: #ffffff; border: 1.5px solid {STROKE}; border-radius: 999px; padding: 4px 15px; font-size: 20px; font-weight: 600; }}
-.rule {{ position: absolute; left: {PAD}px; top: 340px; width: {W - 2 * PAD}px; margin: 0; font-size: 25px; line-height: 1.3; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }}
-.rule b {{ font-weight: 700; margin-right: 6px; }}
-.pill {{ display: inline-block; background: {blue}; border: 1.5px solid {STROKE}; border-radius: 10px; padding: 4px 16px; font-weight: 700; }}
-.and {{ font: 700 15px Inter, sans-serif; letter-spacing: 0.09em; color: #ffffff; background: {STROKE}; border-radius: 999px; padding: 4px 10px; }}
-.grid {{ position: absolute; left: {PAD}px; top: 404px; width: {W - 2 * PAD}px; display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 14px 14px; }}
-.rowlab {{ position: relative; display: flex; flex-direction: column; justify-content: center; padding-right: 6px; }}
-.rowlab b {{ font-size: 25px; font-weight: 700; line-height: 1.2; }} .rowlab span {{ font-size: 17px; color: {MUTED}; margin-top: 3px; }}
-.rowlab i {{ position: absolute; left: 0; top: -20px; font: 700 14px Inter, sans-serif; font-style: normal; letter-spacing: 0.09em; color: #ffffff; background: {STROKE}; border-radius: 999px; padding: 4px 10px; z-index: 2; }}
-.cell {{ border-radius: 12px; padding: 12px 18px 13px; font-size: 18.5px; line-height: 1.42; min-width: 0; background: {tint}; }}
-.cell p {{ margin: 0; }}
-.t {{ white-space: nowrap; }} .sep {{ color: {LEADER}; }}
-.tag {{ display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: {INK}; border: 1.5px dashed {STROKE}; border-radius: 6px; padding: 1px 8px; margin-right: 10px; vertical-align: 1px; white-space: nowrap; }}
-.more {{ margin-top: 8px !important; padding-top: 8px; border-top: 1.5px dashed rgba(74, 74, 74, 0.35); }}
+.where {{ position: absolute; left: {PAD}px; top: 132px; width: {W - 2 * PAD}px; }}
+.where h2 {{ margin: 0; font-size: 30px; font-weight: 700; }} .where .win {{ margin: 6px 0 0; font-size: 21px; color: {MUTED}; }}
+.groups {{ display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; margin-top: 20px; }}
+.grp {{ border-radius: 16px; background: {tint}; padding: 18px 24px 20px; }}
+.grp h3 {{ margin: 0 0 10px; font-size: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: {MUTED}; }}
+.src {{ margin: 0; font-size: 34px; line-height: 1.32; font-weight: 600; }}
+.grp:last-child .src {{ font-size: 30px; line-height: 1.25; }}
+.rule {{ position: absolute; left: {PAD}px; top: 662px; width: {W - 2 * PAD}px; margin: 0; font-size: 28px; line-height: 1.3; }}
+.rule b {{ font-weight: 700; }}
+.cats {{ position: absolute; left: {PAD}px; top: 724px; width: {W - 2 * PAD}px; display: flex; align-items: stretch; gap: 14px; }}
+.cat {{ flex: 1 1 0; min-width: 0; border: 1.5px solid {STROKE}; border-radius: 16px; padding: 18px 22px 20px; background: #ffffff; }}
+.cat h3 {{ display: inline-block; margin: 0; font-size: 28px; font-weight: 700; background: {blue}; border: 1.5px solid {STROKE}; border-radius: 10px; padding: 2px 14px; }}
+.cat .n {{ margin: 12px 0 6px; font-size: 17px; color: {MUTED}; }}
+.cat .ex {{ margin: 4px 0 0; font-size: 25px; line-height: 1.25; }}
+.and {{ flex: none; align-self: center; font: 700 15px Inter, sans-serif; letter-spacing: 0.09em; color: #ffffff; background: {STROKE}; border-radius: 999px; padding: 5px 11px; }}
 """
-    title = "Search terms: experiments"
+    title = "Search: experiments"
     body = (f'<h1><span class="sw" style="background:{blue}"></span>{esc(title)}</h1>'
-            f'<div class="where"><h2>Where we searched<span>{esc(window)}</span></h2>{where}</div>{rule}'
-            f'<div class="grid">{"".join(grid)}</div>')
+            f'<div class="where"><h2>Where we searched</h2><p class="win">{esc(window)}</p><div class="groups">{where}</div></div>'
+            f'<p class="rule">A title or abstract must contain <b>at least one term from each category:</b></p><div class="cats">{cards}</div>')
     return "search_terms", title, css, body
 
 
@@ -299,6 +301,12 @@ CHECKS = {
                  "2 of the other 3 meet every criterion and are now included"),
 }
 FLAGGED_READ = 23    # papers whose record flagged a criterion, read by one author, all excluded (Methods page, step 7)
+# the same checks in one line each, under the steps of the experiments' funnel (the user, 5 Dec 2026: the abstract screening
+# and the criteria at full text)
+CHECK_LINE = {
+    "abstract": "<b>Checked by people:</b> 200 random records coded by the three authors (two per record) and 150 exclusions read blind: 90% recall",
+    "criteria": "<b>Checked by people:</b> one author read the 44 exclusions blind: 41 confirmed",
+}
 
 
 def screening_steps():
@@ -419,6 +427,140 @@ svg {{ position: absolute; left: 0; top: 0; }}
                  f'{legend}<div class="grid">{head}{body}</div><p class="foot">{foot}</p>')
     return "screening_steps", title, css, html_body
 
+# ── extraction: one paper, three kinds of record ──────────────────────────────────────────────────────────────────────
+
+SPLIT = ROOT / "labeling" / "split"
+EXAMPLE = {"rid": "7c28763e769d", "cite": "Noy and Zhang (2023), Science", "estimate": "E3_2", "main": "E3_1"}
+KINDS = [("Design", "what kind of study", "#68bbff", "#c1e2ff"), ("Units", "what is compared, no numbers yet", "#dbb76f", "#f4e5c8"),
+         ("Estimates", "every number, under its unit", "#e77c9c", "#edbdc9")]   # blue, ochre, rose: OKLab x100 17.6 normal, 11.8 or more under CVD
+WORDS = {"online_rct": "online RCT", "random_assignment": "random", "writing_editing": "writing & editing", "open_ended_assistance": "open-ended assistance",
+         "placebo_tool": "placebo tool", "expert": "experts", "down": "lower is better", "up": "higher is better"}
+
+
+def minus(x, digits):
+    """A signed number with a true minus sign."""
+    return f"{float(x):+.{digits}f}".replace("-", "−")
+
+
+def word(v):
+    return WORDS.get(str(v), str(v).replace("_", " "))
+
+
+def marked(text, parts, k):
+    """The passage as printed, with the parts the record took from it highlighted in the colour of its kind."""
+    out = esc(text)
+    for s in parts:
+        e = esc(s)
+        assert e in out, (s, text[:80])
+        out = out.replace(e, f'<mark class="k{k}">{e}</mark>', 1)
+    return out
+
+
+def extraction():
+    """One paper, the three kinds of record the model extracts from it (the user, 5 Dec 2026): the design, the units
+    (estimands, no numbers) and the estimates, each beside the passage it was taken from. Every passage and value is read
+    from the paper's record in labeling/split/<rid>/ (the quotes as the model gave them; shortened with an ellipsis)."""
+    rid = EXAMPLE["rid"]
+    rec = {f: json.loads((SPLIT / rid / f"{f}.json").read_text(encoding="utf-8")) for f in ("design", "estimands", "estimates")}
+    study, task = rec["design"]["study"], rec["design"]["tasks"][0]
+    arm_t = [a for a in task["arms"] if a["is_baseline"] in (False, "False")][0]
+    arm_c = [a for a in task["arms"] if a["is_baseline"] in (True, "True")][0]
+    em = rec["estimands"]
+    est = {e["estimate_id"]: e for e in rec["estimates"]["estimates"]}
+    e, e_main = est[EXAMPLE["estimate"]], est[EXAMPLE["main"]]
+    m = [x for x in em["estimands"] if x["estimand_id"] == e["estimand_id"]][0]
+    o = [x for x in em["outcomes"] if x["outcome_id"] == m["outcome_id"]][0]
+    arms = {a["arm_id"]: a for a in em["arms"]}
+    a_t, a_c = arms[m["arm_id"]], arms[m["vs_arm_id"]]
+    v = lambda x: x["value"] if isinstance(x, dict) else x
+    counts = json.loads((DATA / "screening.json").read_text(encoding="utf-8"))["counts"]["extraction"]
+
+    # the passages in the paper (left), with what the record took from them marked
+    rd = study["research_design"]["quote"].split("... ")
+    left = [
+        f'<p class="pg">p. {study["research_design"]["page"]}</p><p class="q">{marked(rd[0], ["preregistered online experiment", "453 experienced, college-educated professionals"], 0)}</p>'
+        f'<p class="q">{marked(study["identification_strategy"]["quote"], ["randomly assigned"], 0)} … '
+        f'{marked(arm_t["ai_model"]["quote"], ["GPT-3.5"], 0)}</p>',
+        f'<p class="pg">p. {a_t["page"]}</p><p class="q">{marked(a_t["quote"].split(" between")[0], ["register for ChatGPT"], 1)} …</p>'
+        f'<p class="q">{marked(a_c["quote"].split(" in an attempt")[0], ["register for the LaTeX editor Overleaf"], 1)} …</p>'
+        f'<p class="q">… {marked(o["quote"].split(" and took")[0], ["time spent on the tasks"], 1)} …</p>',
+        f'<p class="pg">Fig. {e["source"]["exhibit"].split()[-1]}, panel {e["source"]["panel"]}, p. {e["source"]["page"]}</p>'
+        f'<div class="bars"><div><span>Control</span><i style="width:{100 * float(e["mean_ref"]) / 30:.0f}%"></i><b>{e["mean_ref"]}</b></div>'
+        f'<div><span>ChatGPT</span><i style="width:{100 * float(e["mean_treat"]) / 30:.0f}%"></i><b>{e["mean_treat"]}</b></div><p>minutes on the second task, group means</p></div>'
+        f'<p class="pg">p. {m["page"]}</p><p class="q">{marked(m["quote"], ["dropped by 11 min (0.75 SDs)"], 2)}, who took an average of <mark class="k2">27 min</mark> (P &lt; 0.001).</p>',
+    ]
+    chip = lambda k, val: f'<span class="kv"><small>{esc(k)}</small>{esc(val)}</span>'
+    right = [
+        "".join([chip("Design", word(v(study["research_design"]))), chip("Assignment", word(v(study["identification_strategy"]))),
+                 chip("Preregistered", v(study["preregistered"])), chip("Incentivized", v(study["incentivized"])),
+                 chip("Participants", f'{v(study["sample_size"])}, {word(v(arm_t["sample_expertise"]))}'),
+                 chip("Task type", word(v(task["task_label"]))), chip("AI", f'{v(arm_t["ai_model"])}, {word(v(arm_t["ai_role"]))}'),
+                 chip("AI use", word(v(arm_t["ai_use_required"]))), chip("Control", word(v(arm_c["control_type"])))])
+        + '<p class="nt">The study, task and arm variables of the codebook, each with its quote; read three times, the majority counts.</p>',
+        '<div class="formula">' + chip("Task", em["tasks"][0]["name"].lower()) + '<span class="op">×</span>'
+        + chip("Arm", f'ChatGPT (n = {a_t["n"]})') + '<span class="op">vs</span>' + chip("Reference", f'Overleaf, a placebo tool (n = {a_c["n"]})')
+        + '<span class="op">×</span>' + chip("Outcome", f'{o["measure"]}, {o["unit"]}, {word(o["direction"])}')
+        + '<span class="op">×</span>' + chip("Subgroup", m["subgroup"]) + '</div>'
+        + f'<p class="st">“{esc(m["statement"])}”</p>'
+        + f'<p class="nt">One estimand per task × arm pair × outcome × subgroup × horizon: {len(em["estimands"])} in this paper '
+          f'({len(em["tasks"])} task, {len(em["arms"])} arms, {len(em["outcomes"])} outcomes).</p>',
+        f'<div class="nums"><div><p class="big">{e["mean_ref"]} <span>→</span> {e["mean_treat"]} <small>min</small></p><p class="lbl">control mean → ChatGPT mean</p></div>'
+        f'<div><p class="big">{minus(e["effect_value"], 0)} <small>min</small></p><p class="lbl">effect; {minus(e_main["effect_value"], 2)} SD in the paper\'s main form, p {esc(e["p_reported"].replace("<", "< "))}</p></div></div>'
+        f'<p class="meta">Source: Fig. {e["source"]["exhibit"].split()[-1]}, panel {e["source"]["panel"]}, p. {e["source"]["page"]}, and the text on p. {m["page"]} · '
+        f'role: {e["role"]} · intention to treat</p>'
+        f'<p class="nt">{len(rec["estimates"]["estimates"])} estimates in this paper, each with its table cell or figure, its role and its quote.</p>',
+    ]
+    rows = "".join(
+        f'<div class="lft k{k}">{left[k]}</div><div class="arr"><svg width="56" height="24" viewBox="0 0 56 24"><line x1="2" y1="12" x2="42" y2="12" stroke="{STROKE}" stroke-width="3"/>'
+        f'<path d="M 40 4 L 54 12 L 40 20 z" fill="{STROKE}"/></svg></div>'
+        f'<div class="rgt k{k}"><h3><span class="badge">{k + 1}</span>{esc(name)}<span class="what">{esc(what)}</span></h3>{right[k]}</div>'
+        for k, (name, what, _c, _t) in enumerate(KINDS))
+    css = BASE_CSS + "".join(f".k{k} {{ --kc: {c}; --kt: {tn}; }} " for k, (_n, _w, c, tn) in enumerate(KINDS)) + f"""
+.heads {{ position: absolute; left: {PAD}px; top: 172px; width: {W - 2 * PAD}px; display: grid; grid-template-columns: 690px 76px 1fr; }}
+.heads p {{ margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: {MUTED}; }}
+.heads p:last-child {{ grid-column: 3; }}
+.grid {{ position: absolute; left: {PAD}px; top: 202px; width: {W - 2 * PAD}px; display: grid; grid-template-columns: 690px 76px minmax(0, 1fr);
+  grid-template-rows: 228px 228px 262px; row-gap: 16px; }}
+.grid > * {{ min-width: 0; min-height: 0; }}
+.lft {{ border: 1.5px solid #dadce0; border-radius: 12px; padding: 12px 18px; background: #ffffff; font-family: Newsreader, Georgia, serif; }}
+.lft .pg {{ margin: 0 0 3px; font: 600 13px Inter, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: {MUTED}; }}
+.lft .pg ~ .pg {{ margin-top: 8px; }}
+.lft .q {{ margin: 0 0 5px; font-size: 19px; line-height: 1.36; }}
+mark {{ background: var(--kt); color: {INK}; border-radius: 3px; padding: 0 2px; box-shadow: inset 0 -2px 0 var(--kc); }}
+.bars {{ font-family: Inter, sans-serif; margin: 2px 0 0; }}
+.bars div {{ display: grid; grid-template-columns: 86px 1fr 38px; align-items: center; gap: 10px; margin: 3px 0; font-size: 16px; }}
+.bars i {{ display: block; height: 18px; background: var(--kt); border: 1.5px solid {STROKE}; border-radius: 0 4px 4px 0; }}
+.bars div:nth-child(2) i {{ background: var(--kc); }}
+.bars b {{ font-size: 17px; }} .bars p {{ margin: 0 0 0 96px; font-size: 13.5px; color: {MUTED}; }}
+.arr {{ display: grid; place-items: center; }}
+.rgt {{ border-radius: 12px; padding: 12px 20px; background: #ffffff; border: 1.5px solid {STROKE}; box-shadow: inset 8px 0 0 var(--kc); padding-left: 28px; }}
+.rgt h3 {{ display: flex; align-items: baseline; gap: 12px; margin: 0 0 10px; font-size: 26px; font-weight: 700; }}
+.rgt h3 .what {{ font-size: 18px; font-weight: 500; color: {MUTED}; }}
+.badge {{ align-self: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--kc); border: 1.5px solid {STROKE}; display: grid; place-items: center; font-size: 17px; }}
+.kv {{ display: inline-flex; align-items: baseline; gap: 7px; margin: 0 8px 8px 0; padding: 4px 12px; border-radius: 9px; background: var(--kt); font-size: 18px; font-weight: 600; }}
+.kv small {{ font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: {MUTED}; }}
+.formula {{ display: flex; flex-wrap: wrap; align-items: baseline; }} .formula .kv {{ margin-right: 6px; }}
+.op {{ margin: 0 8px 0 2px; font-size: 20px; font-weight: 700; color: {MUTED}; }}
+.st {{ margin: 0; font: italic 18px/1.35 Newsreader, Georgia, serif; }}
+.nt {{ margin: 6px 0 0; font-size: 15.5px; line-height: 1.35; color: {MUTED}; }}
+.nums {{ display: flex; gap: 48px; }}
+.big {{ margin: 0; font: 500 50px/1 Newsreader, Georgia, serif; }} .big span {{ color: {MUTED}; }} .big small {{ font: 600 20px Inter, sans-serif; color: {MUTED}; }}
+.lbl {{ margin: 6px 0 0; font-size: 16px; color: {MUTED}; }}
+.meta {{ margin: 12px 0 0; font-size: 17px; }}
+.ribbon {{ position: absolute; left: {PAD}px; bottom: 26px; width: {W - 2 * PAD}px; margin: 0; border-radius: 12px; background: #f1f3f4; padding: 12px 20px; font-size: 18px; line-height: 1.4; }}
+"""
+    title = "Extraction: from the paper to a record"
+    sub = (f"Example: {EXAMPLE['cite']}. The model reads the full text page by page and writes three kinds of record, "
+           f"every value with the passage it came from.")
+    ribbon = (f"<b>Then code checks every record:</b> each quote is on its page, each number in its quote and its cell, intervals and p-values agree "
+              f"with the effect, percent against proportion. <b>Across the {fmt(counts['papers'])} papers:</b> {fmt(counts['tasks'])} tasks, "
+              f"{fmt(counts['arms'])} arms, {fmt(counts['estimands'])} estimands, {fmt(counts['estimates'])} estimates; "
+              f"{counts['quotes_found_pct']}% of the {fmt(counts['quotes'])} quotes are found in the paper's text.")
+    body = (f'<h1><span class="sw" style="background:{REVIEWS["t1"]["colour"]}"></span>{esc(title)}</h1><p class="sub">{esc(sub)}</p>'
+            f'<div class="heads"><p>In the paper</p><p>In the record</p></div><div class="grid">{rows}</div><p class="ribbon">{ribbon}</p>')
+    return "extraction", title, css, body
+
+
 def page(title, css, body):
     return (f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>{esc(title)}</title>\n{FONTS}\n'
             f'<style>{css}</style>\n</head>\n<body>\n{body}\n</body>\n</html>\n')
@@ -427,7 +569,7 @@ def page(title, css, body):
 def main():
     render = "--no-render" not in sys.argv
     OUT.mkdir(parents=True, exist_ok=True)
-    slides = [flow("t1"), flow("t3"), search_terms(), screening_steps()]
+    slides = [flow("t1"), flow("t3"), search_terms(), screening_steps(), extraction()]
     for slug, title, css, body in slides:
         (OUT / f"{slug}.html").write_text(page(title, css, body), encoding="utf-8")
     if render:
@@ -439,7 +581,7 @@ def main():
                 pg.goto((OUT / f"{slug}.html").as_uri())
                 pg.evaluate("() => document.fonts.ready")
                 pg.wait_for_timeout(400)
-                over = pg.evaluate("() => [...document.querySelectorAll('.grid, .foot, .step, .state, .q, .ans, .chk, .hr, .cell, .where, .rule')].filter(e => e.scrollHeight > e.clientHeight + 1 || e.getBoundingClientRect().bottom > innerHeight).length")
+                over = pg.evaluate("() => [...document.querySelectorAll('.grid, .foot, .step, .state, .q, .ans, .chk, .hr, .cell, .where, .rule, .cats, .lft, .rgt, .ribbon')].filter(e => e.scrollHeight > e.clientHeight + 1 || e.getBoundingClientRect().bottom > innerHeight).length")
                 pg.screenshot(path=str(OUT / f"{slug}.png"))
                 pg.pdf(path=str(OUT / f"{slug}.pdf"), width=f"{W}px", height=f"{H}px", print_background=True)
                 print(f"{slug}: png, pdf" + (f"  !! {over} element(s) run over their space" if over else ""))
