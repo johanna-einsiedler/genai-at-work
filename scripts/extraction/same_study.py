@@ -31,6 +31,13 @@ SAME_STUDY = {
                                       # Medicine (10.1038/s41591-026-04553-w); kept: the article. The preprint's record holds 62 results, the article's 13
     "nd38888267b3": "nd073631a5b8",   # arXiv 2403.05911 "Towards Optimizing Human-Centric Objectives in AI-Assisted Decision-Making" and its
                                       # article in ACM TOCHI (10.1145/3815418); kept: the article. Every arm uses AI in both records
+    "nd55dc7a15a7": "1144881a8194",   # Otis et al., "How AI Helps the Best and Hurts the Rest", MIT Sloan Management Review
+                                      # (10.63383/uflh4491): the same 640 Kenyan business owners, May to November 2023, GPT-4 on
+                                      # WhatsApp, as the research paper "The Uneven Impact of Generative AI on Entrepreneurial
+                                      # Performance" (Academy of Management Proceedings, 10.5465/amproc.2024.380bp) of the first
+                                      # search. Kept: the research paper, against the rule (neither is a journal article, the latest
+                                      # is the magazine summary), whose record is the fuller one: preregistration, arms of 318 and
+                                      # 322 (the user, 5 Dec 2026). Found by comparing the two searches on sample, country and period
     "ndc37dc92102": "43d60f4bf29e",   # a wrong file: the record is a Russian article on the consulting market (10.18334/epp.16.6.124921), the
                                       # PDF placed under it is Dell'Acqua et al., Navigating the Jagged Technological Frontier, which the pool
                                       # holds; the document check had noted the differing title. The record's own paper has no PDF

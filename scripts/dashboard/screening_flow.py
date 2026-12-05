@@ -55,6 +55,16 @@ ROLE = {key: role for role, _, key in ROWS}
 ROLE["T1_A_assist"] = "Technology, AI assistance (added 17 October 2026)"
 
 
+def _dropped(rel):
+    """The papers of the release that the page leaves out (its exclusions sidecar, scripts/dashboard/exclusions.py): the site
+    shows the release without them, so the counts here leave them out too (5 Dec 2026: the Otis magazine piece)."""
+    try:
+        ex = json.loads((ROOT / "dashboard" / "data" / rel / "exclusions.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    return set(ex.get("dropped") or {}) | set(ex.get("auto") or {})
+
+
 def search_detail(c, variant="T1.primary", citation=True):
     """The search behind the first step, for the Methods page's 'more details': the terms of the variant as it ran (one row per
     block, the blocks of a group joined by OR), the records each source returned (the paper's sources table) and the counts of
@@ -88,7 +98,7 @@ def release_note(c):
     cfg = ROOT / "dashboard" / "data" / "config.json"
     try:
         rel = json.loads(cfg.read_text())["release"]
-        shown = set(json.loads((ROOT / "dashboard" / "data" / rel / "studies.json").read_text())["studies"])
+        shown = set(json.loads((ROOT / "dashboard" / "data" / rel / "studies.json").read_text())["studies"]) - _dropped(rel)
     except (OSError, KeyError, ValueError):
         return {}
     # the papers of the second, widened search (ids nd…; screening/scopes/no_design) are in the release since 3 Dec 2026 and are not
@@ -198,7 +208,7 @@ def counts():
     out = {}
     try:
         cfg = json.loads((ROOT / "dashboard" / "data" / "config.json").read_text())
-        shown = sorted(json.loads((ROOT / "dashboard" / "data" / cfg["release"] / "studies.json").read_text())["studies"])
+        shown = sorted(set(json.loads((ROOT / "dashboard" / "data" / cfg["release"] / "studies.json").read_text())["studies"]) - _dropped(cfg["release"]))
     except (OSError, KeyError, ValueError):
         return out
     wide = [r for r in shown if r.startswith("nd")]
