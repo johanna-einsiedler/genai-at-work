@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Pictures for a presentation (16:9), drawn from the files behind the Methods page.
 
-- flow_experiments, flow_labor_market: the flow of records of a review, as a funnel. Every band is a count of records, all
+- flow_experiments, flow_labor_market: the flow of records of a review, as a funnel (the experiments' without a title). Every band is a count of records, all
   on one linear scale (the width of the first band is the number of records found), so the picture shows where the records
   leave; beside each narrowing stand the step, the number that left and the main reasons.
-- search_terms: the experiments' search on one slide: where we searched, the rule (a term of every category), the terms
+- search_terms (no title): the experiments' search on one slide: where we searched, the rule (a term of every category), the terms
   category by category (rows joined by AND, terms in a row by OR), the widened search's additions marked.
 - screening_steps: the experiments' screening step by step: what the model asks at each step, its answers with their counts,
   the check by a person, and what is routed to a person.
-- extraction: one paper (Noy and Zhang 2023) and the three kinds of record taken from it: design, units, estimates.
+- extraction (no title): one paper (Noy and Zhang 2023) and the three kinds of record taken from it: design, units, estimates.
 
     python3 -m scripts.dashboard.slide_figures               # team_notes/slides/*.html, *.png (3840 x 2160) and *.pdf
     python3 -m scripts.dashboard.slide_figures --no-render   # the HTML only (no browser needed)
@@ -163,7 +163,7 @@ def flow(key):
     # and the sources on the search-terms slide; the labour-market slide keeps its reasons and notes
     brief = key == "t1"
     # geometry: the label of a count at the left, the funnel in the middle, the step (and its reasons) at the right
-    y0, y1, hb = (182, 1030, 40) if brief else (206, 952, 38)
+    y0, y1, hb = (110, 1030, 40) if brief else (206, 952, 38)     # no title on the brief slide (the user, 5 Dec 2026)
     pitch = (y1 - hb - y0) / (n - 1)
     fx, fw = 420, 520
     cx = fx + fw / 2
@@ -221,7 +221,7 @@ svg {{ position: absolute; left: 0; top: 0; }}
 .tick {{ flex: none; color: {INK}; font-size: 21px; font-weight: 700; line-height: 1.2; }}
 """
     title = f"{r['name']}: from {fmt(found)} records to {fmt(final)} studies"
-    body = (f'<h1><span class="sw" style="background:{r["colour"]}"></span>{esc(title)}</h1><p class="sub">{esc(sub)}</p>'
+    body = (("" if brief else f'<h1><span class="sw" style="background:{r["colour"]}"></span>{esc(title)}</h1>') + f'<p class="sub"{" style=top:40px" if brief else ""}>{esc(sub)}</p>'
             f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">{"".join(shapes)}</svg>'
             f'{"".join(labels)}' + (f'<p class="foot">{foot}</p>' if foot else ""))
     return r["slug"], title, css, body
@@ -280,8 +280,7 @@ def search_terms():
 .and {{ flex: none; align-self: center; font: 700 15px Inter, sans-serif; letter-spacing: 0.09em; color: #ffffff; background: {STROKE}; border-radius: 999px; padding: 5px 11px; }}
 """
     title = "Search: experiments"
-    body = (f'<h1><span class="sw" style="background:{blue}"></span>{esc(title)}</h1>'
-            f'<div class="where"><h2>Where we searched</h2><p class="win">{esc(window)}</p><div class="groups">{where}</div></div>'
+    body = (f'<div class="where"><h2>Where we searched</h2><p class="win">{esc(window)}</p><div class="groups">{where}</div></div>'
             f'<p class="rule">A title or abstract must contain <b>at least one term from each category:</b></p><div class="cats">{cards}</div>')
     return "search_terms", title, css, body
 
@@ -506,11 +505,11 @@ def extraction():
         f'<div class="rgt k{k}"><h3><span class="badge">{k + 1}</span>{esc(name)}{f"<span class=what>{esc(what)}</span>" if what else ""}</h3>{right[k]}</div>'
         for k, (name, what, _c, _t) in enumerate(KINDS))
     css = BASE_CSS + "".join(f".k{k} {{ --kc: {c}; --kt: {tn}; }} " for k, (_n, _w, c, tn) in enumerate(KINDS)) + f"""
-.heads {{ position: absolute; left: {PAD}px; top: 172px; width: {W - 2 * PAD}px; display: grid; grid-template-columns: 690px 76px 1fr; }}
+.heads {{ position: absolute; left: {PAD}px; top: 100px; width: {W - 2 * PAD}px; display: grid; grid-template-columns: 690px 76px 1fr; }}
 .heads p {{ margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: {MUTED}; }}
 .heads p:last-child {{ grid-column: 3; }}
-.grid {{ position: absolute; left: {PAD}px; top: 202px; width: {W - 2 * PAD}px; display: grid; grid-template-columns: 690px 76px minmax(0, 1fr);
-  grid-template-rows: 236px 196px 266px; row-gap: 22px; }}
+.grid {{ position: absolute; left: {PAD}px; top: 130px; width: {W - 2 * PAD}px; display: grid; grid-template-columns: 690px 76px minmax(0, 1fr);
+  grid-template-rows: 258px 214px 288px; row-gap: 24px; }}
 .grid > * {{ min-width: 0; min-height: 0; }}
 .lft {{ display: flex; flex-direction: column; justify-content: center; border: 1.5px solid #dadce0; border-radius: 12px; padding: 12px 18px; background: #ffffff; font-family: Newsreader, Georgia, serif; }}
 .lft .pg {{ margin: 0 0 3px; font: 600 13px Inter, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: {MUTED}; }}
@@ -545,7 +544,7 @@ mark {{ background: var(--kt); color: {INK}; border-radius: 3px; padding: 0 2px;
            f"each linked to the source passage.")
     ribbon = ("Validation of each number and text citation against the PDF's text layer<span class=\"dot\">·</span>"
               "Deterministic sanity checks (e.g. p-values agree with the effect)")
-    body = (f'<h1><span class="sw" style="background:{REVIEWS["t1"]["colour"]}"></span>{esc(title)}</h1><p class="sub">{esc(sub)}</p>'
+    body = (f'<p class="sub" style="top:40px">{esc(sub)}</p>'
             f'<div class="heads"><p>In the paper</p><p>In the database</p></div><div class="grid">{rows}</div><p class="ribbon">{ribbon}</p>')
     return "extraction", title, css, body
 
