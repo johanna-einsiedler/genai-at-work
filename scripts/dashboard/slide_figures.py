@@ -541,8 +541,8 @@ mark {{ background: var(--kt); color: {INK}; border-radius: 3px; padding: 0 2px;
 .ribbon {{ position: absolute; left: {PAD}px; bottom: 40px; width: {W - 2 * PAD}px; margin: 0; border-radius: 12px; background: #f1f3f4; padding: 16px 22px; font-size: 21px; line-height: 1.4; }}
 """
     title = "Extraction: from the paper to a database entry"
-    sub = (f"Example: {EXAMPLE['cite']}. The model reads the full text page by page and fills three parts of the entry, "
-           f"every value with the passage it came from.")
+    sub = (f"Example: {EXAMPLE['cite']}. The LLM scans the whole paper and provides labels and extracted values, "
+           f"each linked to the source passage.")
     ribbon = ("Validation of each number and text citation against the PDF's text layer<span class=\"dot\">·</span>"
               "Deterministic sanity checks (e.g. p-values agree with the effect)")
     body = (f'<h1><span class="sw" style="background:{REVIEWS["t1"]["colour"]}"></span>{esc(title)}</h1><p class="sub">{esc(sub)}</p>'
