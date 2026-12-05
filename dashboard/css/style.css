@@ -380,6 +380,31 @@ footer { padding: 40px 0 60px; font-size: 13px; color: var(--muted); border-top:
 .funnel-reasons li { display: grid; grid-template-columns: 4.6ch minmax(0, 1fr); gap: 8px; }
 .funnel-reasons b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
 @media (max-width: 760px) { .funnel-step { grid-template-columns: minmax(0, 1fr); } }
+/* one overview for the two literature reviews (the user, 5 Dec 2026): under each step a bar a review, on one scale, and
+   below them a column a review with its reasons and its checks. Experiments keep the blue (--c1d); labour-market studies
+   take the ochre (--c2d), the pair of the palette furthest apart in OKLab (x100): 22.6 in normal vision and 20 or more
+   under protan, deutan and tritan simulation (blue with mint is 12.9, under the floor of 15). The review's name stands
+   beside every swatch, so the colour is never the only cue. */
+.sw.t1 { background: var(--c1d); } .sw.t3 { background: var(--c2d); }
+.funnel-seg.kept.t3 { background: var(--c2d); }
+.funnel-nums .sw, .funnel-col h4 .sw, .review-h .sw, .rev .sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; border: 1px solid var(--stroke); flex: none; }
+.funnel-nums .sw { vertical-align: -1px; margin-right: 6px; }
+.funnel-nums .who { font-weight: 600; color: var(--ink); margin-right: 8px; }
+.funnel-bar + .funnel-bar, .funnel-bar + .funnel-nums, .funnel-nums.absent + .funnel-bar { margin-top: 12px; }
+.funnel-nums.absent { color: var(--muted); margin-bottom: 0; }
+.funnel-cols { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; margin-top: 8px; }
+.funnel-col { min-width: 0; padding-top: 10px; border-top: 1px dashed var(--line-soft); }
+.funnel-col h4 { display: flex; align-items: center; gap: 7px; margin: 0; font: 600 13px var(--sans); color: var(--ink); }
+.funnel-col > p { font-size: 13.5px; color: var(--text-secondary); margin: 8px 0 0; max-width: 62ch; }
+.funnel-col.absent > p { color: var(--muted); }
+.funnel-col .funnel-checks { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.review-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; margin: 0 0 22px; }
+.review-pair > div { min-width: 0; }
+.review-pair p { font-size: 14.5px; color: var(--text-secondary); margin: 6px 0 0; max-width: 62ch; }
+.review-h { display: flex; align-items: center; gap: 8px; margin: 30px 0 8px; scroll-margin-top: 12px; }
+.review-pair .review-h, h2 + .review-h { margin-top: 0; }
+.rev { white-space: nowrap; } .rev .sw { vertical-align: -1px; margin-right: 5px; }
+@media (max-width: 760px) { .funnel-cols, .review-pair { grid-template-columns: minmax(0, 1fr); } }
 
 /* ── methods: the extraction workflow ─────────────────────────────────── */
 .flow { list-style: none; padding: 0; margin: 14px 0 12px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 30px; }

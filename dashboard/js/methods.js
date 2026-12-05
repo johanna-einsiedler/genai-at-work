@@ -1,7 +1,8 @@
-// methods.js — the two screening funnels (data/screening.json for the experiments, data/screening_t3.json for the labour-market
-// studies, both written by scripts/dashboard/screening_flow.py), the numbers the page's text quotes (the files' `counts`,
-// filled into [data-n]) and the release counts of the extraction workflow (data/config.json). Every bar has its counts
-// printed beside it, a tooltip and a row in the table view, so nothing rests on colour alone.
+// methods.js — the one screening overview of the two literature reviews (data/screening.json for the experiments,
+// data/screening_t3.json for the labour-market studies, both written by scripts/dashboard/screening_flow.py): under each step
+// a bar a review, on one scale. Also the numbers the page's text quotes (the files' `counts` and `search`, filled into
+// [data-n]) and the release counts of the extraction workflow (data/config.json). Every bar has its review's name and its
+// counts printed above it, a tooltip and a row in the table view, so nothing rests on colour alone.
 
 const DATA = new URL("../data/", import.meta.url);
 const fmt = (n) => n.toLocaleString("en-US");
@@ -33,66 +34,90 @@ function fillCounts(root = document) {
   });
 }
 
-// one funnel: root.dataset says the file (src), the key of its counts (key: t1, t3), the ids of its search tables (search)
-// and of its table view (table), and the head of the table's column of records that did not go on (out)
+// the two reviews: the file of each, the key of its counts and of its colour (.t1 blue, .t3 ochre), the prefix of the ids of
+// its search tables, and whether its search note carries the sentence on the terms amended on 17 October 2026
+const REVIEWS = [
+  { key: "t1", name: "Experiments", src: "data/screening.json", search: "search", amended: true },
+  { key: "t3", name: "Labor market studies", src: "data/screening_t3.json", search: "lm-search", amended: false },
+];
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// the overview: the steps and what the reviews share come from the page (<template data-step data-name>, in order), a
+// review's own text for a step from <template data-review data-for>, the counts from the two files. A step a review's file
+// does not have is shown without a bar, with the page's sentence on why.
 async function funnel(root) {
-  const desc = {};
-  root.querySelectorAll("template[data-step]").forEach((t) => { desc[t.dataset.step] = t.innerHTML; });
-  const checks = {};                                       // a checked step's validation numbers: under its bar, in the right column
-  root.querySelectorAll("template[data-checks]").forEach((t) => { checks[t.dataset.checks] = t.innerHTML; });
-  let data;
-  try {
-    const r = await fetch(new URL(root.dataset.src, document.baseURI), { cache: "no-cache" });
-    data = await r.json();
-  } catch (e) {
+  const steps = [...root.querySelectorAll("template[data-step]")].map((t) => ({ id: t.dataset.step, name: t.dataset.name || t.dataset.step, html: t.innerHTML }));
+  const own = {};
+  root.querySelectorAll("template[data-review]").forEach((t) => { own[`${t.dataset.review}:${t.dataset.for}`] = t.innerHTML; });
+  const files = await Promise.all(REVIEWS.map(async (r) => {
+    try { return await (await fetch(new URL(r.src, document.baseURI), { cache: "no-cache" })).json(); } catch (e) { return null; }
+  }));
+  if (files.some((f) => !f || !f.stages)) {
     root.innerHTML = `<p class="err">The screening counts could not be loaded.</p>`;
     return;
   }
-  const stages = data.stages, top = stages[0].in, tip = tooltip();
-  if (data.counts && root.dataset.key) COUNTS[root.dataset.key] = data.counts;
+  const top = Math.max(...files.map((f) => f.stages[0].in)), tip = tooltip();      // one scale: the larger search
+  REVIEWS.forEach((r, j) => { COUNTS[r.key] = { ...(files[j].counts || {}), search: files[j].search || {} }; });
+  const stage = (j, id) => files[j].stages.find((s) => s.id === id);
   root.innerHTML = "";
-  stages.forEach((s, i) => {
-    const out = s.in - s.kept, word = s.out_word || "excluded";      // a step whose records are set aside, not excluded, says so
+  steps.forEach((st, i) => {
     const row = document.createElement("div");
     row.className = "funnel-step";
-    const kw = pct(s.kept, top), ow = pct(out, top);
+    const bars = REVIEWS.map((r, j) => {
+      const s = stage(j, st.id);
+      if (!s) return `<p class="funnel-nums absent"><span class="sw ${r.key}" aria-hidden="true"></span><span class="who">${esc(r.name)}</span>no such step in this review</p>`;
+      const out = s.in - s.kept, word = s.out_word || "excluded";      // a step whose records are set aside, not excluded, says so
+      return `<div class="funnel-bar">
+          <p class="funnel-nums"><span class="sw ${r.key}" aria-hidden="true"></span><span class="who">${esc(r.name)}</span><b>${fmt(s.kept)}</b> went on of ${fmt(s.in)} (${pct(s.kept, s.in).toFixed(0)}%) · ${fmt(out)} ${esc(word)}</p>
+          <div class="funnel-track">
+            <span class="funnel-seg kept ${r.key}" tabindex="0" style="width:${pct(s.kept, top)}%" data-r="${j}" data-k="kept"></span>${out ? `<span class="funnel-seg out" tabindex="0" style="width:${pct(out, top)}%" data-r="${j}" data-k="out"></span>` : ""}
+          </div>
+        </div>`;
+    }).join("");
+    const cols = REVIEWS.map((r, j) => {
+      const s = stage(j, st.id), text = own[`${r.key}:${st.id}`] || "";
+      const head = `<h4><span class="sw ${r.key}" aria-hidden="true"></span>${esc(r.name)}</h4>`;
+      if (!s) return `<div class="funnel-col absent">${head}${text || "<p>No such step in this review.</p>"}</div>`;
+      return `<div class="funnel-col">${head}
+          ${s.out.length ? `<ul class="funnel-reasons">${s.out.map((o) => `<li><b>${fmt(o.n)}</b> ${esc(o.reason)}</li>`).join("")}</ul>` : ""}
+          ${s.note ? `<p>${esc(cap(s.note))}.</p>` : ""}
+          ${text}
+        </div>`;
+    }).join("");
     row.innerHTML = `
       <div class="funnel-head">
         <span class="k">${i + 1}</span>
-        <div><h3>${esc(s.name)}</h3>${desc[s.id] || ""}</div>
+        <div><h3>${esc(st.name)}</h3>${st.html}</div>
       </div>
-      <div class="funnel-body">
-        <p class="funnel-nums"><b>${fmt(s.kept)}</b> went on of ${fmt(s.in)} (${pct(s.kept, s.in).toFixed(0)}%) · ${fmt(out)} ${esc(word)}${s.note ? ` · ${esc(s.note)}` : ""}</p>
-        <div class="funnel-track">
-          <span class="funnel-seg kept" tabindex="0" style="width:${kw}%" data-k="kept"></span><span class="funnel-seg out" tabindex="0" style="width:${ow}%" data-k="out"></span>
-        </div>
-        <ul class="funnel-reasons">${s.out.map((o) => `<li><b>${fmt(o.n)}</b> ${esc(o.reason)}</li>`).join("")}</ul>
-        ${checks[s.id] || ""}
-      </div>`;
-    const tipHtml = (k) => k === "kept"
-      ? `<div class="ml-title">${esc(s.name)}</div><div class="ml-vals">${fmt(s.kept)} went on <span class="ml-slot">of ${fmt(s.in)} (${pct(s.kept, s.in).toFixed(1)}%)</span></div>${s.note ? `<div class="ml-note">${esc(s.note)}</div>` : ""}`
-      : `<div class="ml-title">${esc(s.name)}</div><div class="ml-vals">${fmt(out)} ${esc(word)} <span class="ml-slot">of ${fmt(s.in)} (${pct(out, s.in).toFixed(1)}%)</span></div>` +
-        `<div class="ml-note">${s.out.map((o) => `${fmt(o.n)} ${esc(o.reason)}`).join("\n")}</div>`;
+      <div class="funnel-body">${bars}</div>
+      <div class="funnel-cols">${cols}</div>`;
     row.querySelectorAll(".funnel-seg").forEach((seg) => {
-      const k = seg.dataset.k;
-      seg.setAttribute("aria-label", k === "kept" ? `${s.name}: ${fmt(s.kept)} went on of ${fmt(s.in)}` : `${s.name}: ${fmt(out)} ${word}`);
-      seg.addEventListener("pointermove", (e) => { seg.classList.add("hover"); tip.show(tipHtml(k), e.clientX, e.clientY); });
+      const k = seg.dataset.k, r = REVIEWS[+seg.dataset.r], s = stage(+seg.dataset.r, st.id);
+      const out = s.in - s.kept, word = s.out_word || "excluded", title = `<div class="ml-title">${esc(st.name)} · ${esc(r.name)}</div>`;
+      const html = k === "kept"
+        ? `${title}<div class="ml-vals">${fmt(s.kept)} went on <span class="ml-slot">of ${fmt(s.in)} (${pct(s.kept, s.in).toFixed(1)}%)</span></div>${s.note ? `<div class="ml-note">${esc(s.note)}</div>` : ""}`
+        : `${title}<div class="ml-vals">${fmt(out)} ${esc(word)} <span class="ml-slot">of ${fmt(s.in)} (${pct(out, s.in).toFixed(1)}%)</span></div>` +
+          `<div class="ml-note">${s.out.map((o) => `${fmt(o.n)} ${esc(o.reason)}`).join("\n")}</div>`;
+      seg.setAttribute("aria-label", k === "kept" ? `${st.name}, ${r.name}: ${fmt(s.kept)} went on of ${fmt(s.in)}` : `${st.name}, ${r.name}: ${fmt(out)} ${word}`);
+      seg.addEventListener("pointermove", (e) => { seg.classList.add("hover"); tip.show(html, e.clientX, e.clientY); });
       seg.addEventListener("pointerleave", () => { seg.classList.remove("hover"); tip.hide(); });
-      seg.addEventListener("focus", () => { const r = seg.getBoundingClientRect(); tip.show(tipHtml(k), r.left, r.bottom); });
+      seg.addEventListener("focus", () => { const b = seg.getBoundingClientRect(); tip.show(html, b.left, b.bottom); });
       seg.addEventListener("blur", () => tip.hide());
     });
     root.appendChild(row);
   });
-  const sd = data.search || {};
-  root.querySelectorAll("[data-fill]").forEach((el) => { const v = sd[el.dataset.fill]; if (v != null) el.textContent = fmt(v); });
-  searchDetail(sd, root.dataset.search || "search", root.dataset.key === "t1");
+  REVIEWS.forEach((r, j) => searchDetail(files[j].search || {}, r.search, r.amended));
   fillCounts();
   const table = document.getElementById(root.dataset.table || "funnel-table");
   if (table) {
-    table.innerHTML = `<table><thead><tr><th>Step</th><th class="n">In</th><th class="n">Went on</th><th class="n">${esc(root.dataset.out || "Excluded")}</th><th>Reasons</th></tr></thead><tbody>` +
-      stages.map((s) => `<tr><td>${esc(s.name)}</td><td class="n">${fmt(s.in)}</td><td class="n">${fmt(s.kept)}</td><td class="n">${fmt(s.in - s.kept)}</td>` +
-        `<td>${s.out.map((o) => `${fmt(o.n)} ${esc(o.reason)}`).join("; ")}</td></tr>`).join("") +
-      `</tbody></table><p class="meta">Counts as of ${esc(data.built)}.</p>`;
+    const rows = steps.map((st) => {
+      const have = REVIEWS.map((r, j) => [r, stage(j, st.id)]);
+      return have.map(([r, s], n) => `<tr>${n ? "" : `<td rowspan="${have.length}">${esc(st.name)}</td>`}<td>${esc(r.name)}</td>` + (s
+        ? `<td class="n">${fmt(s.in)}</td><td class="n">${fmt(s.kept)}</td><td class="n">${fmt(s.in - s.kept)}</td><td>${s.out.map((o) => `${fmt(o.n)} ${esc(o.reason)}`).join("; ")}</td>`
+        : `<td class="n"></td><td class="n"></td><td class="n"></td><td class="muted">no such step in this review</td>`) + `</tr>`).join("");
+    }).join("");
+    table.innerHTML = `<table><thead><tr><th>Step</th><th>Review</th><th class="n">In</th><th class="n">Went on</th><th class="n">Did not go on</th><th>Reasons</th></tr></thead><tbody>${rows}</tbody></table>` +
+      `<p class="meta">Counts as of ${esc(files[0].built)}.</p>`;
   }
 }
 
@@ -150,6 +175,6 @@ function flowMore() {
   }));
 }
 
-document.querySelectorAll(".funnel[data-src]").forEach((root) => funnel(root));
+document.querySelectorAll(".funnel").forEach((root) => funnel(root));
 releaseCounts();
 flowMore();

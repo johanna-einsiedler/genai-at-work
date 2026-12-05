@@ -246,8 +246,10 @@ T3_SCOPE = {"ai_and_machine_learning": "about AI and machine learning in general
 
 
 def _t3():
-    """(the T3 funnel's steps, its search detail): the search, the abstract, the full text, the record's generative-AI label
-    and the scope of the labour-market page."""
+    """(the T3 funnel's steps, its search detail, the numbers the page's text quotes): the search, the abstract, the full
+    text, the record's generative-AI label, the checks of the labour-market page on the record, and one version a study.
+    The steps carry the ids of the experiments' funnel where the step is the same one (search, abstract, retrieval,
+    criteria, record, studies), so that the Methods page can show the two reviews in one overview."""
     from ..search.paper_tables import _found, _tier_stats
     st, found = _tier_stats("T3"), _found("T3.primary")
     screened = st["screen"]
@@ -278,13 +280,15 @@ def _t3():
     by = m["excluded_by_source"]
     hand = dict(by.get("hand_review") or {})
     versions = hand.pop("other_version_of_study", 0)
-    page_out = Counter({"not a primary empirical study: a review or an essay": len(m["excluded_non_primary"]),
-                        "the record's own label says the paper does not fit, or fits only partly (the model's label, not reviewed by a person)": sum((by.get("model_fit_label") or {}).values()),
-                        "left out by a person in a review of scope (adoption or use of AI only, no labor-market outcome, AI used by job applicants or in hiring)": sum(hand.values()),
-                        "a rule: no result in the record, a thesis, or 200 or fewer individuals": sum((by.get("rule") or {}).values()),
-                        "the record's label of the role of AI: a hiring tool, or adoption only (the model's label)": sum((by.get("model_role_label") or {}).values()),
-                        "an earlier version of a study shown (the published version is kept, else the newest)": versions})
-    page_out = Counter({k: v for k, v in page_out.items() if v})
+    # what the record shows after extraction (the page's checks), then one version a study: the earlier versions passed
+    # every check of the record (they were on the page until 4 Dec 2026), so they leave at the last step, as in the experiments
+    record_out = Counter({"not a primary empirical study: a review or an essay": len(m["excluded_non_primary"]),
+                          "the record's own label says the paper does not fit, or fits only partly (the model's label, not reviewed by a person)": sum((by.get("model_fit_label") or {}).values()),
+                          "left out by a person in a review of scope (adoption or use of AI only, no labor-market outcome, AI used by job applicants or in hiring)": sum(hand.values()),
+                          "a rule: no result in the record, a thesis, or 200 or fewer individuals": sum((by.get("rule") or {}).values()),
+                          "the record's label of the role of AI: a hiring tool, or adoption only (the model's label)": sum((by.get("model_role_label") or {}).values())})
+    record_out = Counter({k: v for k, v in record_out.items() if v})
+    reports = m["n_papers"] + versions
     stages = [
         {"id": "search", "name": "Search", "in": found, "kept": screened, "out": reasons(search_out)},
         {"id": "abstract", "name": "Abstract screening", "in": screened, "kept": len(kept), "out": reasons(abs_out),
@@ -295,7 +299,10 @@ def _t3():
          "note": f"{flagged} of those that went on carry a flag for a reader"},
         {"id": "genai", "name": "About generative AI", "in": len(included), "kept": genai, "out": reasons(Counter({T3_SCOPE.get(k, k): n for k, n in scope.items()})),
          "out_word": "extracted, not shown"},
-        {"id": "page", "name": "Studies on the page", "in": genai, "kept": m["n_papers"], "out": reasons(page_out), "out_word": "left out",
+        {"id": "record", "name": "Check after extraction", "in": genai, "kept": reports, "out": reasons(record_out), "out_word": "left out"},
+        {"id": "studies", "name": "Included", "in": reports, "kept": m["n_papers"],
+         "out": reasons(Counter({"an earlier version of an included study (the published version is kept, else the newest)": versions})) if versions else [],
+         "out_word": "left out",
          "note": f"{m['n_findings']} main findings: {m['n_numbers_shown']} with their number, {m['n_numbers_held']} with the number held for a check"},
     ]
     for a, b in zip(stages, stages[1:]):

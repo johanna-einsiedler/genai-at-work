@@ -227,15 +227,22 @@ change) with a description of each step, and the extraction workflow, whose rele
 `screening.json` also carries the search as it ran (the terms of `T1.primary` from `scripts/search/blocks.json`, the records
 per source, the de-duplication counts) for the Search fold. Every funnel step and extraction step with a paragraph in the
 paper has a "More details" fold holding that paragraph (funnel: `<details>` in the step's template; extraction: one panel
-under the cards, `template[data-more]`); each checked step's validation numbers sit under its bar (`template[data-checks]`).
+under the cards, `template[data-more]`); each checked step's validation numbers sit in its review's column (`dl.funnel-checks`).
 These texts and numbers are copied from the paper's Methods by hand: update them when the paper changes.
-Since 5 Dec 2026 the page has three parts, each opened by a `.part-head`: the experiments, the labour-market studies and
-adoption and exposure. The labour-market part has its own funnel (`data/screening_t3.json`, the same script and shape; a step
-whose records are set aside and not excluded carries `out_word`), from the T3 pool, the abstract and full-text decisions, the
-v3 record and the labour-market page's data file: rerun `screening_flow` after `build_labor_market_data.py` as well. The
-numbers the page's text quotes are no longer typed by hand: both files carry `counts`, and `js/methods.js` fills every
-`<span data-n="t1.…">` or `<span data-n="t3.…">` from them (the number typed in the page is the fallback). The validation
-numbers under the funnel steps (`template[data-checks]`) are still typed.
+Since 5 Dec 2026 the page has two parts, each opened by a `.part-head`: the two literature reviews (the experiments and
+the labour-market studies) and adoption and exposure. The reviews share **one overview** (the user, 5 Dec 2026: the method is
+more or less the same): `js/methods.js` reads `data/screening.json` and `data/screening_t3.json` (the same script and shape; a
+step whose records are set aside and not excluded carries `out_word`) and draws, under each step, a bar a review on one
+scale, experiments in blue (`.t1`) and labour-market studies in ochre (`.t3`), then a column a review with its reasons and
+checks. The steps and their order are the page's: `<template data-step data-name>` holds what the reviews share, and
+`<template data-review="t1|t3" data-for="<step>">` a review's own text, its fold and its validation numbers (still typed by
+hand). A step is matched to the files by its id (search, abstract, retrieval, document, gate, criteria, genai, record,
+studies); where a review's file has no such step (no document check or sample-size step for the labour-market studies, no
+generative-AI step for the experiments) the page shows no bar and the template's sentence on why. The labour-market file
+comes from the T3 pool, the abstract and full-text decisions, the v3 record and the labour-market page's data file: rerun
+`screening_flow` after `build_labor_market_data.py` as well. The numbers the page's text quotes are not typed by hand: both
+files carry `counts` and `search`, and `js/methods.js` fills every `<span data-n="t1.…">` or `<span data-n="t3.…">` from them
+(the number typed in the page is the fallback).
 The navigation since 3 Dec 2026: Home, Experimental Evidence, Adoption & Exposure, Database (`papers.html`, back as a tab of its
 own after a day folded into the Methods page), About, Explore with AI, Methods, and as its last item "Sign up for
 updates" (`a.nav-cta`), which opens the mailing-list Google Form in a new tab; `paper_pages.py` writes the same navigation
