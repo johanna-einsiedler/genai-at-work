@@ -13,7 +13,7 @@
 #   4. the log: no request log for this service (it would hold visitors' addresses, and the page says they are not
 #      stored), and 90 days of retention for the stored questions, as the page says
 #   5. the service "explore" in europe-west1, built from this folder: one instance at most (the visitors' limits and the
-#      day's budget live in memory), a public address, the bot check required, 5 dollars of model spend a day, 300
+#      day's budget live in memory), a public address, the bot check required, 20 dollars of model spend a day (5 until 5 Dec 2026), 300
 #      questions an hour from one internet address (20 until 5 Dec 2026: a room on one Wi-Fi shares one address)
 #   6. dashboard/data/config.json: explore_api (the service's address) and explore_turnstile_sitekey
 # Afterwards: commit dashboard/data/config.json; the tab works for visitors once the branch is merged and pushed.
@@ -27,7 +27,7 @@ REGION=europe-west1
 SERVICE=explore
 SA=explore-service
 SA_EMAIL="$SA@$PROJECT.iam.gserviceaccount.com"
-BUDGET="${DAILY_BUDGET_USD:-5}"
+BUDGET="${DAILY_BUDGET_USD:-20}"
 PER_HOUR="${QUESTIONS_PER_VISITOR_PER_HOUR:-300}"
 ORIGINS="${ALLOWED_ORIGINS:-https://johanna-einsiedler.github.io}"
 SITEKEY="0x4AAAAAAGbwQcaKSNasTlZ_"                                 # Turnstile's public site key (the secret one is in .env)
