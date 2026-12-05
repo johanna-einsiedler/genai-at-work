@@ -54,9 +54,9 @@ AFTER = {
            "criteria": "meet every criterion, on generative AI", "record": "kept after the check", "studies": "studies included"},
 }
 # the word for the records that do not go on, where "excluded" would be wrong
-WORD = {"t1": {"search": "removed", "retrieval": "not retrieved", "studies": "counted with their study"},
+WORD = {"t1": {"search": "removed", "retrieval": "not retrieved", "studies": "duplicate versions removed"},
         "t3": {"search": "removed", "retrieval": "not read yet (not excluded)", "record": "left out",
-               "studies": "counted with their study"}}
+               "studies": "earlier versions removed"}}
 # (how a reason starts in the file, its words on the slide); reasons with the same words on the slide are added up
 SHORT = [
     ("duplicate records", "duplicates across the sources"),
