@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light only">
 <meta name="robots" content="noindex, nofollow">
 <title>Methods — Observatory on AI and Work</title>
-<meta name="description" content="The experimental evidence on generative AI at work: tasks, arms, outcomes and every reported estimate of the included papers, each number traceable to the passage it came from.">
+<meta name="description" content="How evidence enters the Observatory on AI and Work: search, screening and extraction for the experimental studies and the labor market studies, and the standardization of adoption and exposure data.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -18,7 +18,7 @@
   <div class="wrap">
     <div class="eyebrow">A Living Literature Review · AI and Work</div>
     <h1>Methods.</h1>
-    <p class="lede">How evidence enters the Observatory: systematic search, screening, extraction, and taxonomies for experimental studies; and standardization and crosswalks for adoption and exposure data. Every study and source covered is listed in the <a href="papers.html">Database</a>.</p>
+    <p class="lede">How evidence enters the Observatory: systematic search, screening and extraction for the two literature reviews, the experimental studies and the labor market studies; and standardization and crosswalks for adoption and exposure data. Every study and source covered is listed in the <a href="papers.html">Database</a>.</p>
   </div>
 </header>
 <nav class="topnav wrap" aria-label="Pages">
@@ -29,15 +29,26 @@
     <span class="meta">Jump to:</span>
     <div class="jump-pills" aria-label="Jump to methodology section">
       <span class="jump-group">
-        <a class="jump-pill p1" href="#search"><span class="jump-num">1</span>Literature review</a>
-        <span class="jump-sub"><a href="#screening">Screening</a> · <a href="#extraction">Extraction</a> · <a href="#taxonomies">Taxonomies</a></span>
+        <a class="jump-pill p1" href="#experiments"><span class="jump-num">1</span>Experimental evidence</a>
+        <span class="jump-sub"><a href="#search">Search</a> · <a href="#screening">Screening</a> · <a href="#extraction">Extraction</a> · <a href="#taxonomies">Taxonomies</a></span>
       </span>
-      <a class="jump-pill p2" href="#adoption-exposure"><span class="jump-num">2</span>Adoption &amp; exposure</a>
+      <span class="jump-group">
+        <a class="jump-pill p2" href="#labor-market"><span class="jump-num">2</span>Labor market studies</a>
+        <span class="jump-sub"><a href="#lm-search">Search &amp; screening</a> · <a href="#lm-extraction">Extraction</a> · <a href="#lm-page">What the page shows</a></span>
+      </span>
+      <a class="jump-pill p3" href="#adoption"><span class="jump-num">3</span>Adoption &amp; exposure</a>
+    </div>
+  </div>
+  <div class="wrap part-head" id="experiments">
+    <span class="jump-num p1" aria-hidden="true">1</span>
+    <div>
+      <h2>Experimental evidence</h2>
+      <p>Experiments and quasi-experiments that compare people working with a generative AI tool against people working without it. Language models search, screen and extract; a person checks a sample of their decisions at each step of the screening. The results are on the <a href="analysis.html">Experimental Evidence</a> page.</p>
     </div>
   </div>
   <section id="search"><div class="wrap">
     <h2>Search</h2>
-    <p class="lead">Nine sources are searched for records from 1 January 2022 on: arXiv, Semantic Scholar, OpenAlex, the NBER, IMF, Brookings, ILO and CEPR working-paper series, SSRN through OpenAlex, and Scopus and Web of Science by hand. A record must match four groups of terms: generative AI, a working population, a performance outcome, and an experimental or quasi-experimental design. The searches are re-run on a schedule; each update goes through the same steps below.</p>
+    <p class="lead">Nine sources are searched for records from 1 January 2022 on: arXiv, Semantic Scholar, OpenAlex, the NBER, IMF, Brookings, ILO and CEPR working-paper series, SSRN through OpenAlex, and Scopus and Web of Science by hand. A record must match four groups of terms: generative AI, a working population, a performance outcome, and an experimental or quasi-experimental design. The searches are re-run on a schedule; each update goes through the same steps below. A second, widened search of 1 December 2026 uses the same terms with a wider set of words for a study design (any mention of an experiment, a trial or a quasi-experimental method). Its <span data-n="t1.widened.screened">20,873</span> further records went through the same steps, and <span data-n="t1.release.widened_search">63</span> of the <span data-n="t1.release.papers">168</span> papers behind the figures come from it.</p>
     <details class="more" id="search-more"><summary>More details: the search terms and the sources</summary>
       <p>The terms are grouped into rows by concept. Within a row they are joined by OR, and a record must match every row, so its title or abstract needs at least one term from each concept: a relation to generative AI (the technology rows), people at work (population), a performance outcome (outcome), and a randomized or quasi-experimental design (design). Matching is exact and whole-word.</p>
       <div class="tablewrap" id="search-terms"><p class="muted">Loading the terms…</p></div>
@@ -52,7 +63,7 @@
     <div class="card">
       <h3>From search results to the included studies</h3>
       <div class="legend" aria-hidden="true"><span><span class="sw" style="background:var(--c1d)"></span>went on</span><span><span class="sw funnel-out-sw"></span>excluded at this step</span></div>
-      <div id="funnel" class="funnel" data-src="data/screening.json">
+      <div id="funnel" class="funnel" data-src="data/screening.json" data-key="t1" data-search="search" data-table="funnel-table">
         <p class="muted">Loading the counts…</p>
         <template data-step="search"><p>Records from the nine sources, merged into one pool. Duplicates are removed, as are records that miss the search terms once their abstract is filled in.</p>
           <details class="more"><summary>More details</summary>
@@ -101,7 +112,7 @@
 
   <section id="extraction"><div class="wrap">
     <h2>Extraction</h2>
-    <p class="lead">From each included paper the model extracts the study design and every reported estimate, each tied to the passage, table cell or figure it came from. Code then checks the record, and coders verify it against the PDF before it is released.</p>
+    <p class="lead">From each included paper the model extracts the study design and every reported estimate, each tied to the passage, table cell or figure it came from. Code then checks the record, and coders check samples of the records against the PDF. The current release holds the records as the model extracted them: no coder's correction is merged into it yet.</p>
     <ol class="flow" aria-label="The extraction workflow">
       <li class="flow-step">
         <span class="k">1</span><h3>Read</h3>
@@ -146,17 +157,17 @@
       </li>
       <li class="flow-step">
         <span class="k">5</span><h3>Release</h3>
-        <p>The verified records are frozen as a versioned dataset, with the evidence behind every value. These pages read that release.</p>
+        <p>The records are frozen as a versioned dataset, with the evidence behind every value. These pages read that release.</p>
         <ul class="chips" id="release-counts"></ul>
         <button class="more-btn" type="button" data-more="release" aria-expanded="false" aria-controls="flow-more">More details</button>
       </li>
     </ol>
     <div class="more flow-more" id="flow-more" hidden></div>
-    <template data-more="read"><h4>1 · Read</h4><p>The model (Gemini 3.1 Pro) reads each paper from the page-marked PDF text, with the abstract, introduction and discussion withheld, in four passes: the exhibits transcribed as printed; the estimands (tasks, arms, outcomes, and one statement per task × arm × reference arm × outcome × subgroup × horizon) without numbers; every reported estimate placed under its estimand with its cell and its role (main, supporting, robustness); and the study, task and arm variables of the codebook. The design pass runs three times and the record takes the majority; the estimates pass runs twice on 37 papers, so that the stability of the numbers is measured rather than assumed, and a second reading's estimands are matched to the first's before the two are compared. The passes are assembled into one record per paper (study, tasks, arms, a reference and a treatment row per estimate), and every quote is verified against the PDF, every number against its quoted cell. Over the 116 included papers this gives 271 tasks, 822 arms, 5,220 estimands and 6,026 estimates; 98% of the quotes are found on their page.</p></template>
+    <template data-more="read"><h4>1 · Read</h4><p>The model (Gemini 3.1 Pro) reads each paper from the page-marked PDF text, with the abstract, introduction and discussion withheld, in four passes: the exhibits transcribed as printed; the estimands (tasks, arms, outcomes, and one statement per task × arm × reference arm × outcome × subgroup × horizon) without numbers; every reported estimate placed under its estimand with its cell and its role (main, supporting, robustness); and the study, task and arm variables of the codebook. The design pass runs three times and the record takes the majority; the estimates pass runs twice on 37 papers, so that the stability of the numbers is measured rather than assumed, and a second reading's estimands are matched to the first's before the two are compared. The passes are assembled into one record per paper (study, tasks, arms, a reference and a treatment row per estimate), and every quote is verified against the PDF, every number against its quoted cell. Over the <span data-n="t1.extraction.papers">168</span> papers of the current release this gives <span data-n="t1.extraction.tasks">395</span> tasks, <span data-n="t1.extraction.arms">1,258</span> arms, <span data-n="t1.extraction.estimands">7,685</span> estimands and <span data-n="t1.extraction.estimates">7,851</span> estimates; <span data-n="t1.extraction.quotes_found_pct">99</span>% of the <span data-n="t1.extraction.quotes">40,094</span> quotes are found in the paper's text.</p></template>
     <template data-more="check"><h4>2 · Check</h4><p>A deterministic layer then checks every record before a coder sees it: structure (one reference arm with its control type, arm references that resolve, one main row per estimand), grounding (the quote on the page, the value in the quote and in the cited cell), statistical consistency within the printed rounding (interval against standard error on the raw or the log scale; p, significance stars and t against effect/SE; standard errors against the arms' standard deviations and sizes; the parentheses convention stated in the table's note), scale (a proportion where the means are in percent; a reduction printed as a positive number, which the two arms' means correct), plausibility (|g| &gt; 3, GRIM on means of integer counts) and the same numbers under two estimands. Each estimate receives a score from the checks it fails and the disagreement between runs, which orders the human verification; a sign the stating sentence contradicts, with no means to decide it, stays out of the pooled panels until a coder looks.</p></template>
     <template data-more="link"><h4>3 · Link</h4><p>A fifth pass follows the record and feeds nothing back into it: it reads the abstract, withheld until now, splits it into claims and maps each to the estimates that support it. The headline rule then picks one estimate per outcome kind × task × arm pair, the claim's where it names one, and each task receives its O*NET work activities.</p></template>
-    <template data-more="verify"><h4>4 · Verify</h4><p>Human coding runs on Metalens in three workflows. In the <i>judgment</i> workflow a coder decides the screening criteria and the study design from the PDF alone, nothing prefilled or highlighted; then confirms the units as the extraction listed them (tasks, arms, outcomes, subgroups, horizons, each with its description and its passage, no numbers shown but a scale's own) and gives every task, arm and outcome its category (the kind of work; the comparison a reference arm stands for or the part the AI played in a treatment arm; the kind of finding, which fixes the outcome's class), without seeing the model's choice; then judges, for each sentence of the abstract, whether it is about the unit the extraction matched it to. Two coders per judgment paper. In the <i>extraction check</i> one table or figure of the paper, drawn at random among those the estimates cite, is shown transcribed, each cited cell as printed with the unit it was mapped to; a coder confirms value and mapping cell by cell, adds the cells the extraction missed, and can flag the paper for a full review. The <i>routed</i> workflow lists every flag on a routed paper (the checks' codes on its headline estimates, the runs' disagreements, the criterion its record contradicts, a coder's flag) for a coder to resolve.</p><p>A paper is routed only when its record contradicts an inclusion criterion (every extracted size below 200, no no-AI reference arm, no performance outcome, no identification), when a headline estimate scores high on the checks, or when a coder flags it: 15 papers. The first round draws 20 papers at random for each of the first two workflows. Agreement on design fields and categories, coder with model and coder with coder, the precision and recall of the listed units, the share of cells with the right value and the right unit, and the resolution of the flags are reported as plain rates with Wilson intervals.</p></template>
-    <template data-more="release"><h4>5 · Release</h4><p>The coders' corrections are merged over the frozen model records; the dataset is cut as a versioned Metalens release that the dashboard reads, and estimates on one scale with a variance are pooled with a three-level model with correlated sampling errors, CR2 errors and PET-PEESE. One script derives every number that follows from a single estimate (its percent change, its direction, its log ratio and variance), for the figures and the pooled model alike.</p></template>
+    <template data-more="verify"><h4>4 · Verify</h4><p>Human coding runs on Metalens in three workflows. In the <i>judgment</i> workflow a coder decides the screening criteria and the study design from the PDF alone, nothing prefilled or highlighted; then confirms the units as the extraction listed them (tasks, arms, outcomes, subgroups, horizons, each with its description and its passage, no numbers shown but a scale's own) and gives every task, arm and outcome its category (the kind of work; the comparison a reference arm stands for or the part the AI played in a treatment arm; the kind of finding, which fixes the outcome's class), without seeing the model's choice; then judges, for each sentence of the abstract, whether it is about the unit the extraction matched it to. Two coders per judgment paper. In the <i>extraction check</i> one table or figure of the paper, drawn at random among those the estimates cite, is shown transcribed, each cited cell as printed with the unit it was mapped to; a coder confirms value and mapping cell by cell, adds the cells the extraction missed, and can flag the paper for a full review. The <i>routed</i> workflow lists every flag on a routed paper (the checks' codes on its headline estimates, the runs' disagreements, the criterion its record contradicts, a coder's flag) for a coder to resolve.</p><p>A paper whose record contradicts an inclusion criterion (every extracted size at 200 or below, no reference arm without the AI, no performance outcome, no identification) is excluded since 4 December 2026, at the check after extraction of the screening above. A paper is routed to a reader when a headline estimate scores high on the checks, when the full-text screening flagged it, or when a coder flags it: <span data-n="t1.flagged.papers">28</span> papers wait, <span data-n="t1.flagged.headline">8</span> for a headline estimate, <span data-n="t1.flagged.judge">17</span> for a flag of the full-text screening and <span data-n="t1.flagged.no_text">3</span> scans without a readable text. The first round drew <span data-n="t1.draws.round1_judgment">20</span> papers at random for each of the first two workflows; a second draw of <span data-n="t1.draws.december_judgment">20</span> papers for the judgment workflow followed in December 2026 from the current release. Agreement on design fields and categories, coder with model and coder with coder, the precision and recall of the listed units, the share of cells with the right value and the right unit, and the resolution of the flags are reported as plain rates with Wilson intervals.</p></template>
+    <template data-more="release"><h4>5 · Release</h4><p>The dataset is cut as a versioned Metalens release that the dashboard reads. Release <span data-n="t1.release.number">8</span> holds the model's records: the coders' corrections are merged over the frozen model records once their checks are in, and none is merged yet. Estimates on one scale with a variance are pooled with a three-level model with correlated sampling errors, CR2 errors and PET-PEESE. One script derives every number that follows from a single estimate (its percent change, its direction, its log ratio and variance), for the figures and the pooled model alike.</p></template>
   </div></section>
 
   <section id="release"><div class="wrap">
@@ -171,7 +182,7 @@
         <li><b>The effect against the two arms' means.</b> Where the record holds both arms' means, the effect is held against them. A difference or a standardised difference printed as a magnitude takes its sign from the means. A difference a hundred times the gap between the means, or a hundredth of it (a proportion beside a percent), is brought to the means' scale. An adjusted coefficient or a ratio that points the other way from the means is set aside for a coder: it has no direction and no percent change and is not pooled.</li>
         <li><b>Reference mean.</b> The mean the extracted record holds for the reference arm. Where a paper prints an effect in the outcome's units and the record has no such mean, a separate pass reads it from the paper's text, with its quote on the page. Dividing a regression coefficient by the reference mean reads a covariate-adjusted difference as a difference in means; the pooled estimates are also shown without the means from that pass. A coefficient or a difference that the paper already prints in percent of the reference level is taken as that percent change and is not divided by a mean again. Where the record's reference mean is the outcome before the treatment, it is the level a coefficient is set against; it stands for the other arm's level only in a before-and-after comparison.</li>
         <li><b>Peer review.</b> A study counts as peer reviewed when the bibliographic databases listed it, at the time of the search, as a journal article or a conference paper; working papers, preprints, reports and theses count as not peer reviewed. A working paper published since then stays in the second group until the search is updated.</li>
-        <li><b>Pooled estimates.</b> One kind of measure at a time (time taken, output count, pass rate, share of tasks completed), as log ratios with their variances, in a three-level model with estimates nested in studies and cluster-robust intervals. Under each pooled estimate the page shows what it becomes with the reported variances only, with the record's own reference means only, with one estimate per study, after a correction for small-study effects, without its most influential study, and in a Bayesian model.</li>
+        <li><b>Pooled estimates.</b> One kind of measure at a time (time taken, output count, pass rate, share of tasks completed), as log ratios with their variances, in a three-level model with estimates nested in studies and cluster-robust intervals. The page shows each pooled estimate under four estimators (three-level, random effects, fixed effect, unweighted mean). Further checks are computed with every release and are not shown on the page for now: the estimate with the reported variances only, with the record's own reference means only, with one estimate per study, after a correction for small-study effects, without its most influential study, and in a Bayesian model.</li>
       </ul>
     </div>
   </div></section>
@@ -188,9 +199,126 @@
     <details class="table" id="tax-tables"><summary>The three mappings as tables</summary><div class="tax-tables-body"><p class="meta">Loading the tables…</p></div></details>
   </div></section>
 
+  <!-- the labour-market studies (T3), on this page since 5 Dec 2026 (the user): the same shape as the experiments' part. The funnel
+       and every number in [data-n="t3.…"] come from data/screening_t3.json (scripts/dashboard/screening_flow.py) -->
+  <div class="wrap part-head" id="labor-market">
+    <span class="jump-num p2" aria-hidden="true">2</span>
+    <div>
+      <h2>Labor market studies</h2>
+      <p>Studies that relate AI to a labor-market quantity in data: employment, hiring, job postings, wages, hours, separations, the demand for skills. No experiment is required. The steps are those of the experimental review, run by the same models. The checks by a person that the experimental review has at each step are mostly still to come here, and each step below says what has been checked. The results are on the <a href="labor_market.html">Labor Market Impacts</a> page.</p>
+    </div>
+  </div>
+  <section id="lm-search"><div class="wrap">
+    <h2>Search and screening</h2>
+    <p class="lead">The same sources are searched over the same window, with three groups of terms: generative AI or AI in general, a labor-market population (labor market, employment, vacancies, job postings), and a labor-market outcome (labor demand, hiring, earnings, wages, separations). There is no group of design terms: most labor-market papers do not name their method in the abstract, so the design is settled at screening.</p>
+    <p class="lead">A paper is included when it meets four requirements: (1) AI is the treatment or the exposure, which covers generative AI and AI and machine learning more generally, the adoption of AI by firms or workers, and the demand for AI skills in job postings; (2) it reports a labor-market outcome that is observed, not only perceived or intended; (3) it rests on quantitative evidence from data; and (4) the evidence is mapped to work units: occupations, industries, firms, regions, platforms or workers in aggregate. Descriptive and correlational studies are in scope, and the design is recorded with each study. The review covers AI in this broad sense; the Labor Market Impacts page shows the studies of generative AI.</p>
+    <details class="more" id="lm-search-more"><summary>More details: the search terms and the sources</summary>
+      <p>The terms are grouped into rows by concept. Within a row they are joined by OR, and a record must match every row: a relation to AI (the technology rows), the labor market (population) and a labor-market outcome (outcome). Matching is exact and whole-word.</p>
+      <div class="tablewrap" id="lm-search-terms"><p class="muted">Loading the terms…</p></div>
+      <div class="tablewrap" id="lm-search-sources"></div>
+      <p id="lm-search-note"></p>
+    </details>
+    <div class="card">
+      <h3>From search results to the studies on the page</h3>
+      <div class="legend" aria-hidden="true"><span><span class="sw" style="background:var(--c1d)"></span>went on</span><span><span class="sw funnel-out-sw"></span>did not go on at this step</span></div>
+      <div id="lm-funnel" class="funnel" data-src="data/screening_t3.json" data-key="t3" data-search="lm-search" data-table="lm-funnel-table" data-out="Did not go on">
+        <p class="muted">Loading the counts…</p>
+        <template data-step="search"><p>Records from the sources, merged into one pool by the rules of the experimental review. Duplicates are removed, as are records that miss the search terms once their abstract is filled in.</p></template>
+        <template data-step="abstract"><p>Gemini 3.1 Pro reads each title and abstract five times against the four requirements. A record is excluded only when every run finds a requirement not met; anything unclear goes on to the full text. Checked against the authors' labels on 197 records, two coders a record. A blind reading of a sample of the exclusions, as done for the experiments, is still to come.</p></template>
+        <template data-checks="abstract"><dl class="funnel-checks">
+            <div><dd>16 <small>of 16</small></dd><dt>records the coders included that the screener kept (recall 1.00, 95% CI 0.81 to 1.00); 24 records the coders left unclear are not settled and not counted</dt></div>
+            <div><dd>0.87</dd><dt>of the records the coders excluded were excluded by the screener too (95% CI 0.81 to 0.92)</dt></div>
+            <div><dd>not yet</dd><dt>a blind reading of excluded records by a person</dt></div>
+          </dl></template>
+        <template data-step="retrieval"><p>Full texts are fetched by script from open-access copies and downloaded by hand where a site admits only a person. This step is not finished: the records without a full text have not been read, so the page misses the studies among them.</p></template>
+        <template data-step="criteria"><p>The same model scores each full text on the four requirements, five runs each, stating its probability that the paper meets each one. A paper is excluded when that probability, averaged over the runs, is below 0.05 for any one requirement. The cut was fixed for the experimental review and taken over here on 2 December 2026; for this review it has not been checked against a human reading. No document check and no sample-size rule apply at this step.</p></template>
+        <template data-step="genai"><p>Every paper included at full text is extracted into a record (the next section). One of its labels says which AI the paper is about. The page shows the papers on generative AI; the papers on AI and machine learning in general and on automation are extracted and not shown yet. The label is the extraction model's, read twice, with a third reading where the two differ.</p></template>
+        <template data-step="page"><p>From the papers on generative AI the page keeps the primary empirical studies that fit the review by their own record, have AI as a production technology with a labor-market outcome, and report at least one result. Of several versions of one study the published, peer-reviewed one is kept, else the newest. A study of 200 or fewer individuals is left out, as in the experimental review. The exclusions that rest on the extraction model's own labels have not been reviewed by a person.</p></template>
+      </div>
+      <details class="table"><summary>The funnel as a table</summary><div class="tablewrap" id="lm-funnel-table"></div></details>
+    </div>
+  </div></section>
+
+  <section id="lm-extraction"><div class="wrap">
+    <h2>Extraction</h2>
+    <p class="lead">From each included paper the model extracts a record in three independent passes on the full text: what kind of study it is, what it estimates, and its results with their numbers. Code then links the results to what is estimated and searches every quote in the paper's text. No part of these records has been checked by a person yet.</p>
+    <ol class="flow four" aria-label="The extraction of the labor market studies">
+      <li class="flow-step">
+        <span class="k">1</span><h3>Labels</h3>
+        <p>What kind of study the paper is, in 20 coded fields. Read twice; a third reading decides where the two differ.</p>
+        <ul class="chips">
+          <li><b>AI variable</b> generative AI, AI in general or automation; the role AI plays; how it enters the study</li>
+          <li><b>Design</b> research design, identification strategy, scale, unit of analysis</li>
+          <li><b>Data</b> sources, countries, period, sample size</li>
+          <li><b>Fit</b> a primary empirical study or not; does it relate an AI variable to a labor-market quantity in data?</li>
+        </ul>
+      </li>
+      <li class="flow-step">
+        <span class="k">2</span><h3>Estimands</h3>
+        <p>What the paper estimates, without numbers.</p>
+        <ul class="chips">
+          <li><b>Outcome</b> what is measured, and whether more of it is good for workers</li>
+          <li><b>Exposure</b> the shock and its date, how intensity is built, the contrast</li>
+          <li><b>Group</b> all workers, a career stage, an occupation or a sector</li>
+          <li><b>Channel</b> automation or augmentation</li>
+        </ul>
+      </li>
+      <li class="flow-step">
+        <span class="k">3</span><h3>Results</h3>
+        <p>The numbers, each under what it estimates.</p>
+        <ul class="chips">
+          <li><b>Value</b> as printed, with its kind, unit and uncertainty</li>
+          <li><b>Place</b> the table with its row and column, or the page</li>
+          <li><b>Words</b> the authors' sentence on the result, quoted</li>
+          <li><b>Specification</b> controls, fixed effects, pre-trends test, robustness checks</li>
+        </ul>
+      </li>
+      <li class="flow-step">
+        <span class="k">4</span><h3>Link and check</h3>
+        <p>Code, with no reading of the paper.</p>
+        <ul class="chips">
+          <li><b>Link</b> each result to its estimand; a model pass places what code leaves open</li>
+          <li><b>Quotes</b> each one searched in the paper's text</li>
+          <li><b>Direction</b> for workers: a rise in layoffs or exits is a loss</li>
+        </ul>
+      </li>
+    </ol>
+    <details class="more"><summary>More details: the readings and what came out</summary>
+      <p>Each pass is a call of its own to Gemini 3.1 Pro on the paper's text. The label pass is read twice for every paper. Where the two readings differ in a coded field, a third reading is made (<span data-n="t3.record.third_reading_papers">631</span> papers) and the majority is adopted; without a majority the first reading stands and the field waits for a person. Estimands and results are read once; a second reading of 112 studies measures how stable they are.</p>
+      <p>Over the <span data-n="t3.record.papers">804</span> papers included at full text this gives <span data-n="t3.record.label_cells">16,080</span> coded labels, of which <span data-n="t3.record.cells_agree_pct">91.4</span>% agree in the first two readings, <span data-n="t3.record.cells_settled_pct">7.8</span>% are settled by the third and <span data-n="t3.record.cells_unsettled">132</span> have no majority; <span data-n="t3.record.estimands">4,373</span> estimands, <span data-n="t3.record.specifications">1,915</span> specifications and <span data-n="t3.record.results">5,389</span> results, <span data-n="t3.record.results_from_table">3,671</span> of them from a table. <span data-n="t3.record.results_linked_pct">89.5</span>% of the results are linked to an estimand (<span data-n="t3.record.results_linked_by_code">4,586</span> by code, <span data-n="t3.record.results_linked_by_model">239</span> by a model pass that sees the record and not the paper); the other <span data-n="t3.record.results_unlinked">564</span> belong to nothing the estimands pass listed. <span data-n="t3.record.quotes_found">13,567</span> of <span data-n="t3.record.quotes">13,753</span> quotes are found in the paper's text.</p>
+      <p>The second reading differs mostly in which results it picks, much less in what it reads from them: 71% of the numbers of one reading are also in the other, 82% for the results a paper presents as its main ones, and where both readings hold the same number they agree on its stated direction in 91% of cases.</p>
+      <p>By its own record, a paper can fail the review after all. Of the <span data-n="t3.record.papers">804</span> papers, <span data-n="t3.record.fits_yes">482</span> fit, <span data-n="t3.record.fits_partly">14</span> fit partly and <span data-n="t3.record.fits_no">308</span> do not: mostly essays and reviews with no analysis of data, and papers with no labor-market outcome. The cut at full text is therefore loose for this review, and the page uses the record's label of fit as a second screen. Whether that label excludes a paper from the review itself is not decided.</p>
+    </details>
+  </div></section>
+
+  <section id="lm-page"><div class="wrap">
+    <h2>What the page shows</h2>
+    <p class="lead">The Labor Market Impacts page shows <span data-n="t3.page.n_papers">122</span> studies of generative AI with <span data-n="t3.page.n_findings">475</span> main findings. The findings are those of the model's records: preliminary, and not yet audited by a person. Each is shown by fixed rules.</p>
+    <div class="card">
+      <h3>From a record to the page</h3>
+      <ul>
+        <li><b>Finding.</b> A result the record marks as main: one the paper states in its abstract or introduction. <span data-n="t3.page.n_papers_without_findings">7</span> studies have no main finding on the page and are listed without one.</li>
+        <li><b>Direction.</b> Each finding carries the direction for workers of what it estimates: a rise in employment, hiring or wages is a gain, and a rise in layoffs, exits or labor-market slack is a loss. A share or a level with no comparison has no direction.</li>
+        <li><b>Counting.</b> The charts count studies, not findings. Within a row a study counts once, by the direction of its main findings there, and as mixed when they point different ways.</li>
+        <li><b>Evidence.</b> A finding is shown only when its quote is found in the paper's text (<span data-n="t3.page.n_findings_left_out">13</span> are left out). A number is shown only when the quote contains it and its sign agrees with the authors' words; otherwise the finding is shown with its direction and without the number. <span data-n="t3.page.n_numbers_shown">246</span> findings show their number and <span data-n="t3.page.n_numbers_held">207</span> have it held, most of them table results whose quoted sentence does not repeat the cell. Both lists wait for a human check.</li>
+        <li><b>Not an effect of AI.</b> A main result that is the coefficient of another variable beside the AI one, such as remote work or routine tasks, is left out (<span data-n="t3.page.n_not_ai_effects">8</span> results).</li>
+        <li><b>AI-skill postings.</b> Findings about jobs or skills that are themselves about AI, such as postings that ask for AI skills, are left out of the direction charts by default and can be switched on.</li>
+        <li><b>Countries.</b> One country a study, or multi-country when a study names more than one country or a region. A region is no country. The page counts the countries that have a single-country study (<span data-n="t3.page.n_countries">19</span>).</li>
+        <li><b>Set by hand.</b> The direction or the career stage of <span data-n="t3.page.n_hand_corrected">6</span> findings, and the groups of the chart on the reorganisation of work.</li>
+      </ul>
+    </div>
+  </div></section>
+
+  <div class="wrap part-head" id="adoption">
+    <span class="jump-num p3" aria-hidden="true">3</span>
+    <div>
+      <h2>Adoption &amp; exposure</h2>
+      <p>Usage data published by AI providers and occupational exposure measures from the literature, brought onto common occupation codes. These sources are curated by the authors, not found by a search. The results are on the <a href="adoption.html">Adoption &amp; Exposure</a> page.</p>
+    </div>
+  </div>
   <section id="adoption-exposure"><div class="wrap">
-    <h2>Adoption &amp; exposure standardization</h2>
-    <p class="lead">Unlike the experimental literature review above—which relies on systematic search and screening—the <a href="adoption.html">Adoption &amp; Exposure</a> page is curated directly by the authors. For real-world usage, we include the three private frontier-model providers that currently publish structured occupational telemetry (Anthropic Economic Index R1–R6, OpenAI Signals R1–R2, and Google ATLAS v1). For occupational exposure, we curated <span data-count="n_exposure">18</span> theoretical indices from the labor-economics and AI literature, grouped into <strong>Post-GenAI</strong> (<span data-count="n_post">10</span>), <strong>Pre-GenAI</strong> (<span data-count="n_pre">6</span>), and <strong>Robotics</strong> (<span data-count="n_robo">2</span>). Hybrid indices that blend observed platform telemetry with theoretical capability (such as Anthropic's Observed Exposure) are excluded from the theoretical exposure comparisons to avoid circularity.</p>
+    <h2>Standardization</h2>
+    <p class="lead">Unlike the two literature reviews above, which rely on systematic search and screening, the <a href="adoption.html">Adoption &amp; Exposure</a> page is curated directly by the authors. For real-world usage, we include the three private frontier-model providers that currently publish structured occupational telemetry (Anthropic Economic Index R1–R6, OpenAI Signals R1–R2, and Google ATLAS v1). For occupational exposure, we curated <span data-count="n_exposure">18</span> theoretical indices from the labor-economics and AI literature, grouped into <strong>Post-GenAI</strong> (<span data-count="n_post">10</span>), <strong>Pre-GenAI</strong> (<span data-count="n_pre">6</span>), and <strong>Robotics</strong> (<span data-count="n_robo">2</span>). Hybrid indices that blend observed platform telemetry with theoretical capability (such as Anthropic's Observed Exposure) are excluded from the theoretical exposure comparisons to avoid circularity.</p>
 
     <div class="card">
       <h3>1. Reconciling occupational granularity across usage providers</h3>

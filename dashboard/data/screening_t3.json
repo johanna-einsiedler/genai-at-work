@@ -1,0 +1,376 @@
+{
+ "built": "2026-12-05",
+ "unit": "records",
+ "stages": [
+  {
+   "id": "search",
+   "name": "Search",
+   "in": 18933,
+   "kept": 8745,
+   "out": [
+    {
+     "reason": "duplicate records across the sources",
+     "n": 9678
+    },
+    {
+     "reason": "outside the search terms once the abstract was filled in",
+     "n": 428
+    },
+    {
+     "reason": "no abstract retrievable",
+     "n": 82
+    }
+   ]
+  },
+  {
+   "id": "abstract",
+   "name": "Abstract screening",
+   "in": 8745,
+   "kept": 1688,
+   "out": [
+    {
+     "reason": "no labor-market outcome",
+     "n": 3104
+    },
+    {
+     "reason": "no quantitative evidence from data",
+     "n": 2340
+    },
+    {
+     "reason": "no AI as the treatment or exposure",
+     "n": 1613
+    }
+   ],
+   "note": "916 met every criterion, 772 were left for the full text to decide"
+  },
+  {
+   "id": "retrieval",
+   "name": "Full text retrieved",
+   "in": 1688,
+   "kept": 1085,
+   "out": [
+    {
+     "reason": "no full text in hand yet",
+     "n": 597
+    },
+    {
+     "reason": "a scan without a readable text, for a reader",
+     "n": 6
+    }
+   ],
+   "out_word": "not read",
+   "note": "of the 1,091 full texts in hand, 603 were fetched by script and 488 downloaded by hand"
+  },
+  {
+   "id": "criteria",
+   "name": "Criteria at full text",
+   "in": 1085,
+   "kept": 804,
+   "out": [
+    {
+     "reason": "no quantitative evidence from data",
+     "n": 154
+    },
+    {
+     "reason": "no labor-market outcome",
+     "n": 94
+    },
+    {
+     "reason": "no AI as the treatment or exposure",
+     "n": 33
+    }
+   ],
+   "note": "185 of those that went on carry a flag for a reader"
+  },
+  {
+   "id": "genai",
+   "name": "About generative AI",
+   "in": 804,
+   "kept": 207,
+   "out": [
+    {
+     "reason": "about AI and machine learning in general",
+     "n": 565
+    },
+    {
+     "reason": "about automation or robots, with an AI measure",
+     "n": 28
+    },
+    {
+     "reason": "another kind of AI variable",
+     "n": 4
+    }
+   ],
+   "out_word": "extracted, not shown"
+  },
+  {
+   "id": "page",
+   "name": "Studies on the page",
+   "in": 207,
+   "kept": 122,
+   "out": [
+    {
+     "reason": "the record's own label says the paper does not fit, or fits only partly (the model's label, not reviewed by a person)",
+     "n": 31
+    },
+    {
+     "reason": "left out by a person in a review of scope (adoption or use of AI only, no labor-market outcome, AI used by job applicants or in hiring)",
+     "n": 24
+    },
+    {
+     "reason": "not a primary empirical study: a review or an essay",
+     "n": 22
+    },
+    {
+     "reason": "a rule: no result in the record, a thesis, or 200 or fewer individuals",
+     "n": 4
+    },
+    {
+     "reason": "the record's label of the role of AI: a hiring tool, or adoption only (the model's label)",
+     "n": 2
+    },
+    {
+     "reason": "an earlier version of a study shown (the published version is kept, else the newest)",
+     "n": 2
+    }
+   ],
+   "out_word": "left out",
+   "note": "475 main findings: 246 with their number, 207 with the number held for a check"
+  }
+ ],
+ "search": {
+  "window": [
+   "2022-01-01",
+   "2026-10-04"
+  ],
+  "searched": [
+   "2026-10-05",
+   "2026-10-06"
+  ],
+  "amended": "Same window as T1. Outcome row stays phrase-based: bare 'exposure' and 'adoption' were not added (decided 2026-10-06). No design row (see _dropped.T3_D_design).",
+  "terms": [
+   {
+    "role": "Technology, generic (A1)",
+    "group": 0,
+    "terms": [
+     "generative AI",
+     "generative artificial intelligence",
+     "GenAI",
+     "large language model",
+     "large language models",
+     "LLM",
+     "foundation model",
+     "AI assistant",
+     "AI agent",
+     "agentic AI",
+     "AI tool",
+     "chatbot"
+    ]
+   },
+   {
+    "role": "Technology, named systems (A2)",
+    "group": 0,
+    "terms": [
+     "ChatGPT",
+     "GPT-4",
+     "GPT-4o",
+     "GitHub Copilot",
+     "Microsoft 365 Copilot",
+     "M365 Copilot",
+     "Security Copilot",
+     "Cursor IDE",
+     "Cursor AI",
+     "Claude Code",
+     "Anthropic Claude",
+     "DeepSeek",
+     "Midjourney",
+     "Stable Diffusion",
+     "DALL-E",
+     "Google Translate",
+     "machine translation",
+     "AI scribe"
+    ]
+   },
+   {
+    "role": "Technology, broad AI (A3)",
+    "group": 0,
+    "terms": [
+     "artificial intelligence",
+     "AI adoption",
+     "AI exposure",
+     "AI technology",
+     "AI technologies"
+    ]
+   },
+   {
+    "role": "Population",
+    "group": 1,
+    "terms": [
+     "labor market",
+     "labour market",
+     "employment",
+     "vacancy",
+     "vacancies",
+     "job posting",
+     "job postings",
+     "job advertisement",
+     "job ads",
+     "freelance platform",
+     "online labor market",
+     "online labour market",
+     "firm",
+     "firms",
+     "establishment",
+     "industry",
+     "workforce"
+    ]
+   },
+   {
+    "role": "Outcome",
+    "group": 2,
+    "terms": [
+     "labor demand",
+     "labour demand",
+     "hiring",
+     "recruitment",
+     "earnings",
+     "wages",
+     "wage",
+     "separations",
+     "layoffs",
+     "entry-level",
+     "junior",
+     "job ladder",
+     "substitution",
+     "complementarity",
+     "displacement",
+     "employment effects",
+     "skill demand"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "group": "General indexes",
+    "name": "arXiv",
+    "access": "API",
+    "records": 187,
+    "no_abstract": 0
+   },
+   {
+    "group": "General indexes",
+    "name": "Semantic Scholar",
+    "access": "API",
+    "records": 3751,
+    "no_abstract": 124
+   },
+   {
+    "group": "General indexes",
+    "name": "OpenAlex",
+    "access": "API",
+    "records": 10311,
+    "no_abstract": 1991
+   },
+   {
+    "group": "Working-paper series",
+    "name": "NBER",
+    "access": "full series, OpenAlex API",
+    "records": 24,
+    "no_abstract": 5
+   },
+   {
+    "group": "Working-paper series",
+    "name": "IMF",
+    "access": "full series, OpenAlex API",
+    "records": 6,
+    "no_abstract": 0
+   },
+   {
+    "group": "Working-paper series",
+    "name": "Brookings",
+    "access": "full series, OpenAlex API",
+    "records": 1,
+    "no_abstract": 0
+   },
+   {
+    "group": "Working-paper series",
+    "name": "ILO",
+    "access": "full series, Crossref API",
+    "records": 11,
+    "no_abstract": 5
+   },
+   {
+    "group": "Working-paper series",
+    "name": "CEPR",
+    "access": "full series, EconPapers",
+    "records": 13,
+    "no_abstract": 0
+   },
+   {
+    "group": "Working-paper series",
+    "name": "SSRN",
+    "access": "OpenAlex API",
+    "records": 1319,
+    "no_abstract": 1290
+   },
+   {
+    "group": "Searched by hand",
+    "name": "Scopus",
+    "access": "manual export",
+    "records": 2285,
+    "no_abstract": 1
+   },
+   {
+    "group": "Searched by hand",
+    "name": "Web of Science",
+    "access": "manual export",
+    "records": 1025,
+    "no_abstract": 1
+   }
+  ],
+  "found": 18933,
+  "unique": 9407,
+  "dropped_terms": 428,
+  "dropped_duplicates": 152,
+  "no_abstract": 82,
+  "screened": 8745
+ },
+ "counts": {
+  "record": {
+   "papers": 804,
+   "label_cells": 16080,
+   "cells_agree_pct": 91.4,
+   "cells_settled_pct": 7.8,
+   "cells_unsettled": 132,
+   "third_reading_papers": 631,
+   "estimands": 4373,
+   "specifications": 1915,
+   "results": 5389,
+   "results_from_table": 3671,
+   "results_linked": 4825,
+   "results_linked_pct": 89.5,
+   "results_linked_by_code": 4586,
+   "results_linked_by_model": 239,
+   "results_unlinked": 564,
+   "quotes": 13753,
+   "quotes_found": 13567,
+   "fits_yes": 482,
+   "fits_partly": 14,
+   "fits_no": 308
+  },
+  "page": {
+   "n_papers": 122,
+   "n_findings": 475,
+   "n_countries": 19,
+   "n_quotes_on_page": 400,
+   "quote_on_page_pct": 84.2,
+   "n_findings_left_out": 13,
+   "n_numbers_held": 207,
+   "n_numbers_shown": 246,
+   "n_not_ai_effects": 8,
+   "n_hand_corrected": 6,
+   "n_papers_without_findings": 7,
+   "n_missing_pdf": 597
+  }
+ }
+}

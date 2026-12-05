@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""The screening funnel of the Methods page: records in, kept and excluded (with the reason) at each step, read from the
-same files as Figure 1 (scripts.search.paper_tables.flow_counts) -> dashboard/data/screening.json.
+"""The screening funnels of the Methods page: records in, kept and excluded (with the reason) at each step.
 
-    python3 -m scripts.dashboard.screening_flow
+- the experiments (T1): read from the same files as Figure 1 (scripts.search.paper_tables.flow_counts) ->
+  dashboard/data/screening.json, with the counts the page's text quotes (`counts`: the release's papers, the records'
+  tasks, arms, estimands, estimates and quotes, the papers that wait for a reader, the validation draws);
+- the labour-market studies (T3): from the T3 pool, the abstract decisions, the full-text decisions, the v3 record and the
+  labour-market page's data file -> dashboard/data/screening_t3.json, in the same shape.
+
+    python3 -m scripts.dashboard.screening_flow            # both
+    python3 -m scripts.dashboard.screening_flow --only t3  # one of them
 """
 import csv
 import glob
@@ -22,6 +28,7 @@ from ..search.paper_tables import POOL, RESULTS, ROWS, SOURCES, flow_counts  # n
 from ..search.render import frozen_entry, load_blocks  # noqa: E402
 
 OUT = ROOT / "dashboard" / "data" / "screening.json"
+OUT_T3 = ROOT / "dashboard" / "data" / "screening_t3.json"
 FT = ROOT / "screening" / "fulltext" / "T1"
 ABSTRACT_REASON = {"E1_not_ai": "no generative AI as the treatment", "E3_no_work_outcome": "no work outcome",
                    "E13_no_comparison_design": "no experimental or quasi-experimental comparison",
@@ -48,7 +55,7 @@ ROLE = {key: role for role, _, key in ROWS}
 ROLE["T1_A_assist"] = "Technology, AI assistance (added 17 October 2026)"
 
 
-def search_detail(c, variant="T1.primary"):
+def search_detail(c, variant="T1.primary", citation=True):
     """The search behind the first step, for the Methods page's 'more details': the terms of the variant as it ran (one row per
     block, the blocks of a group joined by OR), the records each source returned (the paper's sources table) and the counts of
     the de-duplication."""
@@ -57,6 +64,8 @@ def search_detail(c, variant="T1.primary"):
              for i, grp in enumerate(blocks["variants"][variant]["groups"]) for key in grp.split("|")]
     sources, dates = [], []
     for group, rows in SOURCES:
+        if group == "Citation search" and not citation:      # a tier with no citation search has no such row
+            continue
         for name, access, keys in rows:
             files = [max(fs, key=os.path.getmtime) for fs in (glob.glob(str(RESULTS / f"{k}_{variant}_*.json")) for k in keys) if fs]
             found = noabs = 0
@@ -101,7 +110,7 @@ def release_note(c):
             how = ""
         flagged = sum(1 for r in csv.DictReader((ROOT / "labeling" / "review_flagged" / "flagged.csv").open(encoding="utf-8")) if r["set"] == "widened" and r["record_id"] in wide) if (ROOT / "labeling" / "review_flagged" / "flagged.csv").exists() else 0
         note = (f"the figures on this site rest on {len(shown)} papers: {len(first)} of the search described here and {len(wide)} of a second, widened search, "
-                f"the same terms without the words for a study design{how}" + (f"; {flagged} of these {len(wide)} are flagged and wait for a reader" if flagged else ""))
+                f"the same terms with a wider set of words for a study design{how}" + (f"; {flagged} of these {len(wide)} are flagged and wait for a reader" if flagged else ""))
     elif parts:
         note = f"the figures on this site rest on {len(shown)} studies"
     if not note:
@@ -178,12 +187,153 @@ def _stages():
     return stages, c
 
 
+def counts():
+    """The numbers the Methods page's text quotes about the experiments, so that none of them is typed by hand: the papers
+    of the release and where they come from, what the records of those papers hold, the papers that wait for a reader and
+    the draws for the coders' checks."""
+    out = {}
+    try:
+        cfg = json.loads((ROOT / "dashboard" / "data" / "config.json").read_text())
+        shown = sorted(json.loads((ROOT / "dashboard" / "data" / cfg["release"] / "studies.json").read_text())["studies"])
+    except (OSError, KeyError, ValueError):
+        return out
+    wide = [r for r in shown if r.startswith("nd")]
+    out["release"] = {"number": cfg.get("release_number"), "papers": len(shown), "first_search": len(shown) - len(wide), "widened_search": len(wide)}
+    nd = ROOT / "screening" / "scopes" / "no_design"
+    try:
+        w = json.loads((nd / "wider_summary.json").read_text()); ft = json.loads((nd / "fulltext" / "fulltext_summary.json").read_text())
+        out["widened"] = {"screened": w["screened"], "kept": w["kept"], "read": ft["papers_with_a_pdf_read"]}
+    except (OSError, KeyError, ValueError):
+        pass
+    # what the records of the release's papers hold (labeling/split/<rid>/): the units as extracted, and the quote checks
+    split = ROOT / "labeling" / "split"
+    n = Counter()
+    for rid in shown:
+        try:
+            rec = json.loads((split / rid / "record.json").read_text(encoding="utf-8"))
+            n["estimands"] += len(json.loads((split / rid / "estimands.json").read_text(encoding="utf-8"))["estimands"])
+            n["estimates"] += len(json.loads((split / rid / "estimates.json").read_text(encoding="utf-8"))["estimates"])
+        except (OSError, KeyError, ValueError):
+            n["no_record"] += 1
+            continue
+        n["quotes"] += rec["quotes_total"]; n["quotes_failed"] += rec["quotes_failed"]
+    u = cfg.get("units") or {}
+    if not n["no_record"] and n["quotes"]:
+        out["extraction"] = {"papers": len(shown), "tasks": u.get("entries"), "arms": u.get("arms"), "estimands": n["estimands"],
+                             "estimates": n["estimates"], "quotes": n["quotes"],
+                             "quotes_found_pct": round(100 * (1 - n["quotes_failed"] / n["quotes"]))}
+    # the papers that wait for a reader (labeling/review_flagged/flagged.csv), by what flagged them
+    fl = ROOT / "labeling" / "review_flagged" / "flagged.csv"
+    if fl.exists():
+        kind = Counter("headline" if "triage_headline" in r["flags"] else "no_text" if "no_text" in r["flags"] else "judge"
+                       for r in csv.DictReader(fl.open(encoding="utf-8")))
+        out["flagged"] = {"papers": sum(kind.values()), "headline": kind["headline"], "judge": kind["judge"], "no_text": kind["no_text"]}
+    # the draws for the coders' checks (labeling/metalens/validation_draw.csv)
+    vd = ROOT / "labeling" / "metalens" / "validation_draw.csv"
+    if vd.exists():
+        d = Counter((r["batch"], r["workflow"]) for r in csv.DictReader(vd.open(encoding="utf-8")))
+        out["draws"] = {"round1_judgment": d[("r1", "judgment")], "round1_check": d[("r1", "check")], "december_judgment": d[("dec", "judgment")]}
+    return out
+
+
+# ---- the labour-market studies (T3) ----
+T3_ABSTRACT_REASON = {"E15_not_labour_outcome": "no labor-market outcome", "E4_no_empirics": "no quantitative evidence from data",
+                      "E1_not_ai": "no AI as the treatment or exposure"}
+T3_JUDGE_REASON = {"1. AI as the treatment or exposure": "no AI as the treatment or exposure", "2. A labour-market outcome": "no labor-market outcome",
+                   "3. Quantitative evidence from data": "no quantitative evidence from data", "4. Mapped to work units": "not mapped to work units"}
+T3_SCOPE = {"ai_and_machine_learning": "about AI and machine learning in general", "automation_or_robots_with_an_ai_measure": "about automation or robots, with an AI measure",
+            "other": "another kind of AI variable"}
+
+
+def _t3():
+    """(the T3 funnel's steps, its search detail): the search, the abstract, the full text, the record's generative-AI label
+    and the scope of the labour-market page."""
+    from ..search.paper_tables import _found, _tier_stats
+    st, found = _tier_stats("T3"), _found("T3.primary")
+    screened = st["screen"]
+    search_out = Counter({"duplicate records across the sources": found - st["unique"] + st["dropped_duplicates"],
+                          "outside the search terms once the abstract was filled in": st["dropped_terms"],
+                          "no abstract retrievable": st["na"]})
+    dec = [json.loads(l) for l in (ROOT / "screening" / "abstract" / "T3" / "decisions.jsonl").open()]
+    assert len(dec) == screened, (len(dec), screened)
+    abs_out = Counter(T3_ABSTRACT_REASON.get(d.get("exclusion_code"), "other") for d in dec if d["status"] == "excluded")
+    kept = [d for d in dec if d["status"] == "kept"]
+    met = sum(1 for d in kept if d.get("included_tiers") == "T3")
+
+    ft = list(csv.DictReader((ROOT / "screening" / "fulltext" / "T3" / "fulltext_decisions.csv").open(encoding="utf-8")))
+    assert {r["record_id"] for r in ft} <= {d["record_id"] for d in kept}
+    judged = [r for r in ft if r["state"] == "judged"]
+    src = Counter(r["source"] for r in ft)
+    ret_out = Counter({"no full text in hand yet": len(kept) - len(ft), "a scan without a readable text, for a reader": len(ft) - len(judged)})
+    crit_out = Counter(T3_JUDGE_REASON[r["decision"].split(": ", 1)[1]] for r in judged if r["decision"].startswith("excluded"))
+    included = [r for r in judged if r["decision"].startswith("included")]
+    flagged = sum(1 for r in included if "flagged" in r["decision"])
+
+    v3 = list(csv.DictReader((ROOT / "labeling" / "t3" / "v3" / "papers.csv").open(encoding="utf-8")))
+    assert {r["record_id"] for r in v3} == {r["record_id"] for r in included}, "the v3 records are not the papers included at full text"
+    scope = Counter(r["ai_scope"] for r in v3)
+    genai = scope.pop("generative_ai")
+    m = json.loads((ROOT / "dashboard" / "data" / "labor_market" / "t3_genai.json").read_text())["meta"]
+    assert m["n_genai_records"] == genai, (m["n_genai_records"], genai)
+    by = m["excluded_by_source"]
+    hand = dict(by.get("hand_review") or {})
+    versions = hand.pop("other_version_of_study", 0)
+    page_out = Counter({"not a primary empirical study: a review or an essay": len(m["excluded_non_primary"]),
+                        "the record's own label says the paper does not fit, or fits only partly (the model's label, not reviewed by a person)": sum((by.get("model_fit_label") or {}).values()),
+                        "left out by a person in a review of scope (adoption or use of AI only, no labor-market outcome, AI used by job applicants or in hiring)": sum(hand.values()),
+                        "a rule: no result in the record, a thesis, or 200 or fewer individuals": sum((by.get("rule") or {}).values()),
+                        "the record's label of the role of AI: a hiring tool, or adoption only (the model's label)": sum((by.get("model_role_label") or {}).values()),
+                        "an earlier version of a study shown (the published version is kept, else the newest)": versions})
+    page_out = Counter({k: v for k, v in page_out.items() if v})
+    stages = [
+        {"id": "search", "name": "Search", "in": found, "kept": screened, "out": reasons(search_out)},
+        {"id": "abstract", "name": "Abstract screening", "in": screened, "kept": len(kept), "out": reasons(abs_out),
+         "note": f"{met:,} met every criterion, {len(kept) - met:,} were left for the full text to decide"},
+        {"id": "retrieval", "name": "Full text retrieved", "in": len(kept), "kept": len(judged), "out": reasons(ret_out), "out_word": "not read",
+         "note": f"of the {len(ft):,} full texts in hand, {src['fetched']:,} were fetched by script and {src['by hand']:,} downloaded by hand"},
+        {"id": "criteria", "name": "Criteria at full text", "in": len(judged), "kept": len(included), "out": reasons(crit_out),
+         "note": f"{flagged} of those that went on carry a flag for a reader"},
+        {"id": "genai", "name": "About generative AI", "in": len(included), "kept": genai, "out": reasons(Counter({T3_SCOPE.get(k, k): n for k, n in scope.items()})),
+         "out_word": "extracted, not shown"},
+        {"id": "page", "name": "Studies on the page", "in": genai, "kept": m["n_papers"], "out": reasons(page_out), "out_word": "left out",
+         "note": f"{m['n_findings']} main findings: {m['n_numbers_shown']} with their number, {m['n_numbers_held']} with the number held for a check"},
+    ]
+    for a, b in zip(stages, stages[1:]):
+        assert a["kept"] == b["in"], (a["id"], b["id"])
+    for s in stages:
+        assert sum(o["n"] for o in s["out"]) == s["in"] - s["kept"], (s["id"], s["in"], s["kept"], s["out"])
+    c = {"raw": found, "unique": st["unique"], "dropped": st["dropped"], "dropped_duplicates": st["dropped_duplicates"], "na": st["na"], "screened": screened}
+    # the numbers the page's text quotes: the v3 record over every included paper (labeling/t3/v3/summary.json) and the
+    # labour-market page's own counts (the meta of its data file)
+    s = json.loads((ROOT / "labeling" / "t3" / "v3" / "summary.json").read_text())
+    cells, link, q = s["label_cells"], s["results_link"], s["quotes"]
+    n_cells = sum(cells.values()); linked = link["linked"] + link["linked_one_of_alike"] + link["linked_by_model"]
+    share = lambda a, b: round(100 * a / b, 1)
+    record = {"papers": s["papers"], "label_cells": n_cells, "cells_agree_pct": share(cells["agree"], n_cells), "cells_settled_pct": share(cells["settled"], n_cells),
+              "cells_unsettled": cells["unsettled"], "third_reading_papers": s["label_readings"].get("3", 0),
+              "estimands": s["estimands"], "specifications": s["specifications"], "results": s["results"], "results_from_table": s["results_source"]["table"],
+              "results_linked": linked, "results_linked_pct": share(linked, s["results"]), "results_linked_by_code": link["linked"] + link["linked_one_of_alike"],
+              "results_linked_by_model": link["linked_by_model"], "results_unlinked": link["no_estimand_fits"] + link["no_estimand"],
+              "quotes": q["found"] + q["not found"], "quotes_found": q["found"], "fits_yes": s["fits"]["yes"], "fits_partly": s["fits"].get("partly", 0), "fits_no": s["fits"]["no"]}
+    page = {k: m[k] for k in ("n_papers", "n_findings", "n_countries", "n_quotes_on_page", "quote_on_page_pct", "n_findings_left_out", "n_numbers_held",
+                              "n_numbers_shown", "n_not_ai_effects", "n_hand_corrected", "n_papers_without_findings", "n_missing_pdf")}
+    return stages, search_detail(c, "T3.primary", citation=False), {"record": record, "page": page}
+
+
 def main():
-    stages, c = _stages()
-    found = c["raw"]
-    OUT.write_text(json.dumps({"built": date.today().isoformat(), "unit": "records", "stages": stages,
-                               "search": search_detail(c)}, indent=1) + "\n")
-    print(f"{len(stages)} steps: {found:,} found -> {stages[-1]['kept']} studies -> {OUT.relative_to(ROOT)}")
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--only", choices=["t1", "t3"], help="write one of the two files (default: both)")
+    a = ap.parse_args()
+    if a.only != "t3":
+        stages, c = _stages()
+        OUT.write_text(json.dumps({"built": date.today().isoformat(), "unit": "records", "stages": stages,
+                                   "search": search_detail(c), "counts": counts()}, indent=1) + "\n")
+        print(f"{len(stages)} steps: {c['raw']:,} found -> {stages[-1]['kept']} studies -> {OUT.relative_to(ROOT)}")
+    if a.only != "t1":
+        stages, search, n = _t3()
+        OUT_T3.write_text(json.dumps({"built": date.today().isoformat(), "unit": "records", "stages": stages, "search": search, "counts": n}, indent=1) + "\n")
+        print(f"{len(stages)} steps: {stages[0]['in']:,} found -> {stages[-1]['kept']} studies on the page -> {OUT_T3.relative_to(ROOT)}")
     return 0
 
 

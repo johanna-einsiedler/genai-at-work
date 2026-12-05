@@ -384,6 +384,7 @@ footer { padding: 40px 0 60px; font-size: 13px; color: var(--muted); border-top:
 /* ── methods: the extraction workflow ─────────────────────────────────── */
 .flow { list-style: none; padding: 0; margin: 14px 0 12px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 30px; }
 .flow-step { position: relative; border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 14px; background: var(--paper); min-width: 0; }
+@media (min-width: 1001px) { .flow.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .flow-step h3 { display: inline; font-size: 20px; margin-left: 8px; }
 .flow-step > p { font-size: 13.5px; color: var(--text-secondary); margin: 8px 0 10px; }
 .flow-step:nth-child(1) { background: var(--blue); border-color: transparent; }
@@ -650,6 +651,16 @@ details.cx-full .cx-defs { margin-top: 10px; }
 .jump-sub { font-size: 12.5px; color: var(--muted); }
 .jump-sub a { color: var(--text-secondary); }
 .jump-sub a:hover { color: var(--ink); }
+/* Methods: the page's three parts (experiments, labour-market studies, adoption and exposure), each opened by its number,
+   as in the jump bar, a title and a sentence (5 Dec 2026) */
+.part-head { display: flex; gap: 14px; align-items: flex-start; margin-top: 46px; padding-top: 26px; border-top: 2px solid var(--ink); scroll-margin-top: 12px; }
+.jump-bar + .part-head { margin-top: 26px; }
+.part-head > div { min-width: 0; }
+.part-head .jump-num { flex: none; width: 32px; height: 32px; font-size: 15px; margin-top: 4px; }
+.part-head .jump-num.p1 { background: var(--c2); } .part-head .jump-num.p2 { background: var(--c6); } .part-head .jump-num.p3 { background: var(--c3); }
+.part-head h2 { margin: 0 0 6px; }
+.part-head p { max-width: 74ch; margin: 0; color: var(--text-secondary); }
+.part-head + section { padding-top: 26px; }
 
 /* the expertise figure (1 Dec 2026): one faint mark per comparison or unit under a median marker; a study's two groups are
    joined when one of them is hovered */

@@ -229,6 +229,13 @@ per source, the de-duplication counts) for the Search fold. Every funnel step an
 paper has a "More details" fold holding that paragraph (funnel: `<details>` in the step's template; extraction: one panel
 under the cards, `template[data-more]`); each checked step's validation numbers sit under its bar (`template[data-checks]`).
 These texts and numbers are copied from the paper's Methods by hand: update them when the paper changes.
+Since 5 Dec 2026 the page has three parts, each opened by a `.part-head`: the experiments, the labour-market studies and
+adoption and exposure. The labour-market part has its own funnel (`data/screening_t3.json`, the same script and shape; a step
+whose records are set aside and not excluded carries `out_word`), from the T3 pool, the abstract and full-text decisions, the
+v3 record and the labour-market page's data file: rerun `screening_flow` after `build_labor_market_data.py` as well. The
+numbers the page's text quotes are no longer typed by hand: both files carry `counts`, and `js/methods.js` fills every
+`<span data-n="t1.…">` or `<span data-n="t3.…">` from them (the number typed in the page is the fallback). The validation
+numbers under the funnel steps (`template[data-checks]`) are still typed.
 The navigation since 3 Dec 2026: Home, Experimental Evidence, Adoption & Exposure, Database (`papers.html`, back as a tab of its
 own after a day folded into the Methods page), About, Explore with AI, Methods, and as its last item "Sign up for
 updates" (`a.nav-cta`), which opens the mailing-list Google Form in a new tab; `paper_pages.py` writes the same navigation
