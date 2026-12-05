@@ -124,6 +124,7 @@
     elGroup: "entry_level_junior",
     elOnly: new Set(),
     activeFilter: null,
+    foldOpen: {},             // section 01: the panels whose Other row is unfolded, by field (the user, 5 Dec 2026)
   };
 
   let DATA = null;
@@ -401,47 +402,43 @@
         title: "Outcomes studied",
         caption: "Papers reporting ≥1 main finding",
         field: "finding_type",
-        entries: (() => {
-          const m = new Map();
-          papers.forEach((p) => {
-            const types = new Set((FINDINGS_BY_PID.get(p.id) || []).map((f) => f.type));
-            types.forEach((t) => m.set(t, (m.get(t) || 0) + 1));
-          });
-          return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 7);
-        })(),
+        fn: (p) => [...new Set((FINDINGS_BY_PID.get(p.id) || []).map((f) => f.type))],
       },
       {
         title: "Countries studied",
         caption: "One country a study, or Multi-country · hover for detail",
         field: "country",
-        entries: countBy(papers, (p) => p.countries.filter((c) => c !== "Not stated")).slice(0, 8),
+        fn: (p) => p.countries.filter((c) => c !== "Not stated"),
       },
       {
         title: "Shock / onset event",
         caption: "Temporal trigger (hover for examples)",
         field: "shock_event",
-        entries: countBy(papers, (p) => p.shock_event).slice(0, 7),
+        fn: (p) => p.shock_event,
       },
       {
         title: "Data types",
         caption: "Main outcome source, one per study · hover for providers",
         field: "data_source",
-        entries: countBy(papers, (p) => primarySource(p)).slice(0, 7),
+        fn: (p) => primarySource(p),
       },
       {
         title: "Identification strategy",
         caption: "Primary econometric / causal method",
         field: "id_strategy",
-        entries: countBy(papers, (p) => p.id_strategy).slice(0, 7),
+        fn: (p) => p.id_strategy,
         labelMap: { none: "Descriptive / none" },
       },
       {
         title: "Sector & domain focus",
         caption: "Hover for entry-level & data breakdown",
         field: "sector_focus",
-        entries: countBy(papers, (p) => p.sector_focus).slice(0, 7),
+        fn: (p) => p.sector_focus,
       },
     ];
+    // every category is counted (no top 7 any more); categories with fewer than 3 studies, and a category coded "other",
+    // go into one Other row that unfolds on a click, as the papers chart on the Home page does (the user, 5 Dec 2026)
+    panels.forEach((pan) => { pan.entries = countBy(papers, pan.fn); pan.fold = 3; });
 
     drawDotGrid(document.getElementById("lm-grid3"), panels, 0);
 
@@ -544,24 +541,43 @@
     if (!grid) return;
     const tt = document.getElementById("lm-tooltip");
 
+    const FOLDED = {};          // field -> the categories in its Other row, for the row's hover box
     grid.innerHTML = panels.map((pan, idx) => {
-      const maxV = Math.max(1, ...pan.entries.map((e) => e[1]));
+      // the fold (section 01): the small categories and a coded "other" become one Other row; it counts the studies in
+      // any of them, each once. Unfolded, they follow the others with a grey dot and a button folds them back.
+      let entries = pan.entries, fold = null, small = [];
+      if (pan.fold) {
+        small = pan.entries.filter(([k, v]) => v < pan.fold || k === "other");
+        if (small.length >= 2) {
+          const keys = new Set(small.map(([k]) => k));
+          const big = pan.entries.filter(([k]) => !keys.has(k));
+          FOLDED[pan.field] = { rows: small.map(([k, v]) => [lbl(k, pan.labelMap), v]), coded: keys.has("other") };
+          if (state.foldOpen[pan.field]) entries = [...big, ...small];
+          else {
+            entries = big;
+            fold = DATA.papers.filter((p) => [].concat(pan.fn(p) || []).some((v) => keys.has(v))).length;
+          }
+        } else small = [];
+      }
+      const smallKeys = new Set(small.map(([k]) => k));
+      const maxV = Math.max(1, ...entries.map((e) => e[1]), fold || 0);
       const col = DOT_COLORS[(idx + colOffset) % DOT_COLORS.length];
-      const rowsHtml = pan.entries.map(([k, v]) => {
-        const pct = Math.max(6, (100 * v) / maxV);
-        const isOn = state.activeFilter && state.activeFilter.field === pan.field && state.activeFilter.value === k;
-        const text = lbl(k, pan.labelMap);
-        return `
-          <div class="lm-dot-row${isOn ? " active" : ""}" data-field="${esc(pan.field)}" data-value="${esc(k)}" data-count="${v}" data-text="${esc(text)}" data-label="${esc(pan.title + ": " + text)}">
+      const row = (k, v, text, dot, extra) => `
+          <div class="lm-dot-row${extra}" data-field="${esc(pan.field)}" data-value="${esc(k)}" data-count="${v}" data-text="${esc(text)}" data-label="${esc(pan.title + ": " + text)}">
             <span class="lm-dot-name">${esc(text)}</span>
             <span class="lm-dot-track">
-              <span class="lm-dot-stem" style="width:${pct.toFixed(1)}%">
-                <span class="lm-dot-circle" style="background:${col}"></span>
+              <span class="lm-dot-stem" style="width:${Math.max(6, (100 * v) / maxV).toFixed(1)}%">
+                <span class="lm-dot-circle" style="background:${dot}"></span>
               </span>
             </span>
             <span class="lm-dot-val">${v}</span>
           </div>`;
+      let rowsHtml = entries.map(([k, v]) => {
+        const isOn = state.activeFilter && state.activeFilter.field === pan.field && state.activeFilter.value === k;
+        return row(k, v, lbl(k, pan.labelMap), smallKeys.has(k) && state.foldOpen[pan.field] ? "var(--grey-dot)" : col, isOn ? " active" : "");
       }).join("");
+      if (fold !== null) rowsHtml += row("", fold, "Other", "var(--grey-dot)", " lm-fold").replace('class="lm-dot-row lm-fold"', `class="lm-dot-row lm-fold" data-fold="${esc(pan.field)}" tabindex="0" role="button" aria-expanded="false"`);
+      if (small.length && state.foldOpen[pan.field]) rowsHtml += `<button type="button" class="more-btn lm-fold-back" aria-expanded="true" data-fold="${esc(pan.field)}">Fold the small categories back into Other</button>`;
       return `
         <div class="lm-mini">
           <h3>${esc(pan.title)}</h3>
@@ -570,7 +586,26 @@
         </div>`;
     }).join("");
 
-    grid.querySelectorAll(".lm-dot-row").forEach((row) => {
+    // the Other row: its hover box lists what it holds; a click (or Enter) unfolds it, the button folds it back
+    const unfold = (field, open) => { state.foldOpen[field] = open; tt.style.display = "none"; renderGrid3(); };
+    grid.querySelectorAll(".lm-dot-row.lm-fold").forEach((row) => {
+      const f = row.dataset.fold;
+      row.addEventListener("mouseenter", (ev) => {
+        tt.innerHTML = `<div class="lm-tt-head"><span class="lm-tt-title">Other</span><span class="lm-tt-n">${row.dataset.count} studies</span></div>` +
+          `<div class="lm-tt-sec"><div class="lm-tt-sec-label">Categories with fewer than 3 studies each${FOLDED[f].coded ? ", and those coded Other" : ""}</div>${miniBarsHtml(FOLDED[f].rows, 99)}</div>` +
+          `<div class="lm-tt-hint">Click to show them one by one</div>`;
+        tt.style.display = "block";
+        tt.setAttribute("aria-hidden", "false");
+        positionTooltip(tt, ev);
+      });
+      row.addEventListener("mousemove", (ev) => { if (tt.style.display === "block") positionTooltip(tt, ev); });
+      row.addEventListener("mouseleave", () => { tt.style.display = "none"; tt.setAttribute("aria-hidden", "true"); });
+      row.addEventListener("click", () => unfold(f, true));
+      row.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); unfold(f, true); } });
+    });
+    grid.querySelectorAll(".lm-fold-back").forEach((b) => b.addEventListener("click", () => unfold(b.dataset.fold, false)));
+
+    grid.querySelectorAll(".lm-dot-row:not(.lm-fold)").forEach((row) => {
       row.addEventListener("mouseenter", (ev) => {
         tt.innerHTML = buildTooltipHtml(row.dataset.field, row.dataset.value, Number(row.dataset.count), row.dataset.text);
         tt.style.display = "block";
