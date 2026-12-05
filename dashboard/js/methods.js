@@ -49,6 +49,8 @@ async function funnel(root) {
   const steps = [...root.querySelectorAll("template[data-step]")].map((t) => ({ id: t.dataset.step, name: t.dataset.name || t.dataset.step, html: t.innerHTML }));
   const own = {};
   root.querySelectorAll("template[data-review]").forEach((t) => { own[`${t.dataset.review}:${t.dataset.for}`] = t.innerHTML; });
+  // a review's text for a step it does not have may stand in the line itself, in place of "no such step" (data-inline)
+  const inline = new Set([...root.querySelectorAll("template[data-review][data-inline]")].map((t) => `${t.dataset.review}:${t.dataset.for}`));
   const files = await Promise.all(REVIEWS.map(async (r) => {
     try { return await (await fetch(new URL(r.src, document.baseURI), { cache: "no-cache" })).json(); } catch (e) { return null; }
   }));
@@ -73,7 +75,10 @@ async function funnel(root) {
     // how the step was run and checked. A review without the step has a line in place of its bar and no row.
     const bars = REVIEWS.map((r, j) => {
       const s = stage(j, st.id);
-      if (!s) return `<div class="funnel-bar absent"><p class="funnel-nums"><span class="sw ${r.key}" aria-hidden="true"></span><span class="who">${esc(r.name)}</span>no such step</p>${own[`${r.key}:${st.id}`] || ""}</div>`;
+      if (!s) {
+        const k = `${r.key}:${st.id}`, line = inline.has(k);
+        return `<div class="funnel-bar absent"><p class="funnel-nums"><span class="sw ${r.key}" aria-hidden="true"></span><span class="who">${esc(r.name)}</span>${line ? own[k].trim() : "no such step"}</p>${line ? "" : own[k] || ""}</div>`;
+      }
       const out = s.in - s.kept, word = s.out_word || "excluded";      // a step whose records are set aside, not excluded, says so
       return `<div class="funnel-bar">
           <p class="funnel-nums"><span class="sw ${r.key}" aria-hidden="true"></span><span class="who">${esc(r.name)}</span><b>${fmt(s.kept)}</b> went on of ${fmt(s.in)} (${pct(s.kept, s.in).toFixed(0)}%) · ${fmt(out)} ${esc(word)}</p>

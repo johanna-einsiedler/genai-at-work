@@ -241,13 +241,14 @@ T3_ABSTRACT_REASON = {"E15_not_labour_outcome": "no labor-market outcome", "E4_n
                       "E1_not_ai": "no AI as the treatment or exposure"}
 T3_JUDGE_REASON = {"1. AI as the treatment or exposure": "no AI as the treatment or exposure", "2. A labour-market outcome": "no labor-market outcome",
                    "3. Quantitative evidence from data": "no quantitative evidence from data", "4. Mapped to work units": "not mapped to work units"}
-T3_SCOPE = {"ai_and_machine_learning": "about AI and machine learning in general", "automation_or_robots_with_an_ai_measure": "about automation or robots, with an AI measure",
+T3_SCOPE = {"ai_and_machine_learning": "AI and machine learning in general", "automation_or_robots_with_an_ai_measure": "automation or robots, with an AI measure",
             "other": "another kind of AI variable"}
 
 
 def _t3():
     """(the T3 funnel's steps, its search detail, the numbers the page's text quotes): the search, the abstract, the full
-    text, the record's generative-AI label, the checks of the labour-market page on the record, and one version a study.
+    text (its criteria and the record's generative-AI label, one step), the checks of the labour-market page on the record,
+    and one version a study.
     The steps carry the ids of the experiments' funnel where the step is the same one (search, abstract, retrieval,
     criteria, record, studies), so that the Methods page can show the two reviews in one overview."""
     from ..search.paper_tables import _found, _tier_stats
@@ -269,12 +270,16 @@ def _t3():
     ret_out = Counter({"no full text in hand yet": len(kept) - len(ft), "a scan without a readable text, for a reader": len(ft) - len(judged)})
     crit_out = Counter(T3_JUDGE_REASON[r["decision"].split(": ", 1)[1]] for r in judged if r["decision"].startswith("excluded"))
     included = [r for r in judged if r["decision"].startswith("included")]
-    flagged = sum(1 for r in included if "flagged" in r["decision"])
 
     v3 = list(csv.DictReader((ROOT / "labeling" / "t3" / "v3" / "papers.csv").open(encoding="utf-8")))
     assert {r["record_id"] for r in v3} == {r["record_id"] for r in included}, "the v3 records are not the papers included at full text"
     scope = Counter(r["ai_scope"] for r in v3)
     genai = scope.pop("generative_ai")
+    # one step for the criteria at full text and the generative-AI label of the record (the user, 5 Dec 2026: the result is
+    # the same as in the experiments, where generative AI is one of the criteria); the flags count among those that went on
+    on_genai = {r["record_id"] for r in v3 if r["ai_scope"] == "generative_ai"}
+    flagged = sum(1 for r in included if "flagged" in r["decision"] and r["record_id"] in on_genai)
+    crit_out = crit_out + Counter({f"not about generative AI: {T3_SCOPE.get(k, k)}": n for k, n in scope.items()})
     m = json.loads((ROOT / "dashboard" / "data" / "labor_market" / "t3_genai.json").read_text())["meta"]
     assert m["n_genai_records"] == genai, (m["n_genai_records"], genai)
     by = m["excluded_by_source"]
@@ -295,10 +300,8 @@ def _t3():
          "note": f"{met:,} met every criterion, {len(kept) - met:,} were left for the full text to decide"},
         {"id": "retrieval", "name": "Full text retrieved", "in": len(kept), "kept": len(judged), "out": reasons(ret_out), "out_word": "not read",
          "note": f"of the {len(ft):,} full texts in hand, {src['fetched']:,} were fetched by script and {src['by hand']:,} downloaded by hand"},
-        {"id": "criteria", "name": "Criteria at full text", "in": len(judged), "kept": len(included), "out": reasons(crit_out),
-         "note": f"{flagged} of those that went on carry a flag for a reader"},
-        {"id": "genai", "name": "About generative AI", "in": len(included), "kept": genai, "out": reasons(Counter({T3_SCOPE.get(k, k): n for k, n in scope.items()})),
-         "out_word": "extracted, not shown"},
+        {"id": "criteria", "name": "Criteria at full text", "in": len(judged), "kept": genai, "out": reasons(crit_out),
+         "note": f"{len(included):,} met the criteria, {genai:,} of them on generative AI; {flagged} of those that went on carry a flag for a reader"},
         {"id": "record", "name": "Check after extraction", "in": genai, "kept": reports, "out": reasons(record_out), "out_word": "left out"},
         {"id": "studies", "name": "Included", "in": reports, "kept": m["n_papers"],
          "out": reasons(Counter({"an earlier version of an included study (the published version is kept, else the newest)": versions})) if versions else [],

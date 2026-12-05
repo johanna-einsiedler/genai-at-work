@@ -245,9 +245,11 @@ step whose records are set aside and not excluded carries `out_word`) and draws,
 its own scale (the full width is the larger number of records entering the step; the user, 5 Dec 2026), experiments in blue (`.t1`) and labour-market studies in ochre (`.t3`), then a row a review (`.funnel-col`: at the left the reasons, at the right
 the review's text and its check tiles; the user, 5 Dec 2026). The steps and their order are the page's: `<template data-step data-name>` holds what the reviews share, and
 `<template data-review="t1|t3" data-for="<step>">` a review's own text, its fold and its validation numbers (still typed by
-hand). A step is matched to the files by its id (search, abstract, retrieval, document, gate, criteria, genai, record,
-studies); where a review's file has no such step (no document check or sample-size step for the labour-market studies, no
-generative-AI step for the experiments) the page shows no bar and the template's sentence on why. The labour-market file
+hand). A step is matched to the files by its id (search, abstract, retrieval, document, gate, criteria, record,
+studies); where a review's file has no such step (no document check or sample-size step for the labour-market studies) the
+page shows no bar and the template's sentence on why (with `data-inline`, in the line itself in place of "no such step").
+Since 5 Dec 2026 (the user) the labour-market studies' generative-AI label of the record counts in the step "Criteria at
+full text" (its reasons read "not about generative AI: …"), as generative AI is one of the criteria in the experiments. The labour-market file
 comes from the T3 pool, the abstract and full-text decisions, the v3 record and the labour-market page's data file: rerun
 `screening_flow` after `build_labor_market_data.py` as well. The numbers the page's text quotes are not typed by hand: both
 files carry `counts` and `search`, and `js/methods.js` fills every `<span data-n="t1.…">` or `<span data-n="t3.…">` from them
