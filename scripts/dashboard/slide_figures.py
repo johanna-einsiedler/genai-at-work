@@ -157,7 +157,17 @@ def flow(key):
     r = REVIEWS[key]
     d = json.loads((DATA / r["file"]).read_text(encoding="utf-8"))
     stages, counts, search = d["stages"], d.get("counts", {}), d["search"]
-    states = [(stages[0]["in"], "records found")] + [(s["kept"], AFTER[key].get(s["id"], s["name"].lower())) for s in stages]
+    if key == "t1":
+        # for the talk (the user, 5 Dec 2026): the criteria at full text, the check after extraction and one entry per study
+        # as one step, "Criteria at full text", from the papers that passed the sample size to the studies included
+        ids = [s["id"] for s in stages]
+        i = ids.index("criteria")
+        tail = stages[i:]
+        merged = {"id": "criteria", "name": "Criteria at full text", "in": tail[0]["in"], "kept": tail[-1]["kept"],
+                  "out": [o for s in tail for o in s["out"]], "studies_after": True}
+        stages = stages[:i] + [merged]
+    states = [(stages[0]["in"], "records found")] + [(s["kept"], "studies included" if s.get("studies_after") else AFTER[key].get(s["id"], s["name"].lower()))
+                                                      for s in stages]
     n = len(states)
     # the experiments' slide is the brief one (the user, 5 Dec 2026): the step and its count only, no reasons, no footnote,
     # and the sources on the search-terms slide; the labour-market slide keeps its reasons and notes
