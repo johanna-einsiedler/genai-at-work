@@ -4,7 +4,8 @@
 - flow_experiments, flow_labor_market: the flow of records of a review, as a funnel. Every band is a count of records, all
   on one linear scale (the width of the first band is the number of records found), so the picture shows where the records
   leave; beside each narrowing stand the step, the number that left and the main reasons.
-- search_terms: the terms of the two searches on one slide, concept by concept (rows joined by AND, terms in a row by OR).
+- search_terms: the experiments' search on one slide: where we searched, the rule (a term of every category), the terms
+  category by category (rows joined by AND, terms in a row by OR), the widened search's additions marked.
 - screening_steps: the experiments' screening step by step: what the model asks at each step, its answers with their counts,
   the check by a person, and what is routed to a person.
 
@@ -157,8 +158,11 @@ def flow(key):
     stages, counts, search = d["stages"], d.get("counts", {}), d["search"]
     states = [(stages[0]["in"], "records found")] + [(s["kept"], AFTER[key].get(s["id"], s["name"].lower())) for s in stages]
     n = len(states)
-    # geometry: the label of a count at the left, the funnel in the middle, the step and its reasons at the right
-    y0, y1, hb = 206, 952, 38
+    # the experiments' slide is the brief one (the user, 5 Dec 2026): the step and its count only, no reasons, no footnote,
+    # and the sources on the search-terms slide; the labour-market slide keeps its reasons and notes
+    brief = key == "t1"
+    # geometry: the label of a count at the left, the funnel in the middle, the step (and its reasons) at the right
+    y0, y1, hb = (182, 1030, 40) if brief else (206, 952, 38)
     pitch = (y1 - hb - y0) / (n - 1)
     fx, fw = 420, 520
     cx = fx + fw / 2
@@ -180,7 +184,7 @@ def flow(key):
         why = rows[0][0] if len(rows) == 1 else " · ".join(f"<b>{fmt(k)}</b> {esc(t)}" for t, k in rows)
         labels.append(f'<div class="step" style="left:{rx}px; top:{ym - pitch / 2:.1f}px; width:{rw}px; height:{pitch:.1f}px">'
                       f'<p class="what"><b>{esc(STEP.get(s["id"], s["name"]))}</b><span class="dot">·</span>{fmt(out)} {esc(word)}</p>'
-                      f'<p class="why">{why if len(rows) > 1 else esc(why)}</p></div>')
+                      + ("" if brief else f'<p class="why">{why if len(rows) > 1 else esc(why)}</p>') + '</div>')
     for i, (c, name) in enumerate(states):                        # the counts, drawn over the narrowings
         x = cx - width[i] / 2
         shapes.append(f'<rect x="{x:.1f}" y="{top[i]:.1f}" width="{width[i]:.1f}" height="{hb}" rx="{min(5, width[i] / 2):.1f}" fill="{r["colour"]}" stroke="{STROKE}" stroke-width="1.25"/>')
@@ -190,12 +194,9 @@ def flow(key):
     found, final = states[0][0], states[-1][0]
     named, citation = sources_line(search)
     window = f"published from {day(search['window'][0])} to {day(search['window'][1])}"
-    if key == "t1":
-        sub = (f"Searched: {named}{', and the works citing or cited by the included reports' if citation else ''}; {window}. "
-               f"A language model screens and extracts; people check samples of its decisions.")
-        rel, wide = counts.get("release", {}), counts.get("widened", {})
-        foot = (f"<b>On the site: {fmt(rel.get('papers', 0))} papers</b>, these {fmt(rel.get('first_search', final))} and {fmt(rel.get('widened_search', 0))} from a widened search "
-                f"({fmt(wide.get('screened', 0))} further records, same steps). Widths to scale. As of {day(d['built'])}.") if rel else ""
+    if brief:
+        sub = "A language model screens and extracts; people check samples of its decisions."
+        foot = ""
     else:
         page = counts.get("page", {})
         sub = (f"Searched: {named}; {window}. A language model screens and extracts. "
@@ -210,13 +211,13 @@ svg {{ position: absolute; left: 0; top: 0; }}
 .state.last b {{ font-size: 44px; }} .state.last span {{ color: {INK}; font-weight: 600; }}
 .step {{ position: absolute; display: flex; flex-direction: column; justify-content: center; }}
 .step p {{ margin: 0; }}
-.what {{ font-size: 21px; line-height: 1.28; }} .what b {{ font-weight: 700; }} .what .dot {{ margin: 0 9px; color: {LEADER}; }}
+.what {{ font-size: {26 if brief else 21}px; line-height: 1.28; }} .what b {{ font-weight: 700; }} .what .dot {{ margin: 0 9px; color: {LEADER}; }}
 .why {{ font-size: 18px; line-height: 1.3; color: {MUTED}; margin-top: 2px !important; }} .why b {{ color: {INK}; font-weight: 600; }}
 """
     title = f"{r['name']}: from {fmt(found)} records to {fmt(final)} studies"
     body = (f'<h1><span class="sw" style="background:{r["colour"]}"></span>{esc(title)}</h1><p class="sub">{esc(sub)}</p>'
             f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">{"".join(shapes)}</svg>'
-            f'{"".join(labels)}<p class="foot">{foot}</p>')
+            f'{"".join(labels)}' + (f'<p class="foot">{foot}</p>' if foot else ""))
     return r["slug"], title, css, body
 
 
@@ -228,72 +229,58 @@ def terms_html(terms):
 
 
 def search_terms():
+    """The experiments' search on one slide (the user, 5 Dec 2026: the experiments only): at the top where we searched and
+    the rule (a title or abstract needs a term of every category), then the terms category by category, with the terms the
+    widened search of 1 December 2026 adds marked."""
     t1 = json.loads((DATA / "screening.json").read_text(encoding="utf-8"))["search"]
-    t3 = json.loads((DATA / "screening_t3.json").read_text(encoding="utf-8"))["search"]
     blocks = json.loads(BLOCKS.read_text(encoding="utf-8"))["blocks"]
-    rows1, rows3 = t1["terms"], t3["terms"]
-    tech1 = [r for r in rows1 if r["group"] == 0]
-    tech3 = [r for r in rows3 if r["group"] == 0]
-    shared = [r for r in tech1 if any(r["terms"] == q["terms"] for q in tech3)]              # the technology rows both searches use
-    own1 = [t for r in tech1 if r not in shared for t in r["terms"]]
-    own3 = [t for r in tech3 if not any(r["terms"] == q["terms"] for q in shared) for t in r["terms"]]
-    by1 = {r["role"]: r["terms"] for r in rows1 if r["group"] > 0}
-    by3 = {r["role"]: r["terms"] for r in rows3 if r["group"] > 0}
-    more_pop, more_design = blocks["T1_B_population_more"]["terms"], blocks["T1_D_design_wide"]["terms"]
-    named1, citation = sources_line(t1)
-    n_shared = sum(len(r["terms"]) for r in shared)
-
-    def cell(key, terms, extra=None, extra_label=""):
-        more = f'<p class="more"><span class="tag">{esc(extra_label)}</span>{terms_html(extra)}</p>' if extra else ""
-        return f'<div class="cell {key}"><p>{terms_html(terms)}</p>{more}</div>'
-
-    def label(name, n1, n3=None, first=False):
-        count = f"{n1} terms" if n3 is None or n1 == n3 else f"{n1} and {n3} terms"
-        return f'<div class="rowlab">{"" if first else "<i>AND</i>"}<b>{esc(name)}</b><span>{count}</span></div>'
-
-    grid = [
-        '<div></div>',
-        f'<div class="colhead"><span class="sw" style="background:{REVIEWS["t1"]["colour"]}"></span><b>Experiments</b><span>{fmt(t1["found"])} records found</span></div>',
-        f'<div class="colhead"><span class="sw" style="background:{REVIEWS["t3"]["colour"]}"></span><b>Labor market studies</b><span>{fmt(t3["found"])} records found</span></div>',
-        label("Technology", n_shared + len(own1), n_shared + len(own3), first=True),
-        f'<div class="cell both"><p>{terms_html([t for r in shared for t in r["terms"]])}</p>'
-        f'<div class="own"><p class="t1"><span class="tag">Experiments also</span>{terms_html(own1)}</p>'
-        f'<p class="t3"><span class="tag">Labor market studies also</span>{terms_html(own3)}</p></div></div>',
-        label("Population", len(by1["Population"]), len(by3["Population"])),
-        cell("t1", by1["Population"], more_pop, "Widened search adds"),
-        cell("t3", by3["Population"]),
-        label("Outcome", len(by1["Outcome"]), len(by3["Outcome"])),
-        cell("t1", by1["Outcome"]),
-        cell("t3", by3["Outcome"]),
-        label("Design", len(by1["Design"])),
-        cell("t1", by1["Design"], more_design, "Widened search adds"),
-        '<div class="cell t3 none"><p>No design terms. Most labor-market papers do not name their method in the abstract, so the study design is settled at screening.</p></div>',
-    ]
-    foot = (f"<b>Sources:</b> {esc(named1)}{'; for the experiments also the works citing or cited by the included reports' if citation else ''}. "
-            f"<b>Window:</b> {day(t1['window'][0])} to {day(t1['window'][1])}; the widened search (1 December 2026) adds the marked terms and runs to that day.")
+    rows = t1["terms"]
+    cats = [("Technology", [x for r in rows if r["group"] == 0 for x in r["terms"]], None)]
+    by = {r["role"]: r["terms"] for r in rows if r["group"] > 0}
+    cats += [("Population", by["Population"], blocks["T1_B_population_more"]["terms"]), ("Outcome", by["Outcome"], None),
+             ("Design", by["Design"], blocks["T1_D_design_wide"]["terms"])]
+    # where we searched, from the file: the indexes (with the two searched by hand), the working-paper series, the citation search
+    groups = {}
+    for s in t1["sources"]:
+        g = {"General indexes": "Indexes", "Searched by hand": "Indexes", "Working-paper series": "Working papers"}.get(s["group"], s["group"])
+        groups.setdefault(g, []).append("works citing or cited by the included reports" if g == "Citation search" else s["name"])
+    where = "".join(f'<div class="src"><span class="lab">{esc(g)}</span>{"".join(f"<span class=chip>{esc(n)}</span>" for n in names)}</div>'
+                    for g, names in groups.items())
+    window = f"Published from {day(t1['window'][0])} to {day(t1['window'][1])}; the widened search of 1 December 2026 runs to that day."
+    rule = ('<p class="rule">A title or abstract must contain <b>at least one term from each category:</b>'
+            + '<span class="and">AND</span>'.join(f'<span class="pill">{esc(n)}</span>' for n, _, _ in cats) + '</p>')
+    grid = []
+    for k, (name, terms, extra) in enumerate(cats):
+        n = f"{len(terms)} terms" + (f", +{len(extra)} widened" if extra else "")
+        grid.append(f'<div class="rowlab">{"" if k == 0 else "<i>AND</i>"}<b>{esc(name)}</b><span>{n}</span></div>')
+        more = f'<p class="more"><span class="tag">Widened search adds</span>{terms_html(extra)}</p>' if extra else ""
+        grid.append(f'<div class="cell"><p>{terms_html(terms)}</p>{more}</div>')
+    blue, tint = REVIEWS["t1"]["colour"], REVIEWS["t1"]["tint"]
     css = BASE_CSS + f"""
-.grid {{ position: absolute; left: {PAD}px; top: 172px; width: {W - 2 * PAD}px; display: grid; grid-template-columns: 150px minmax(0, 1.72fr) minmax(0, 1fr); gap: 9px 14px; }}
-.colhead {{ display: flex; align-items: baseline; gap: 12px; padding: 0 4px 0; font-size: 22px; }}
-.colhead .sw {{ width: 18px; height: 18px; border-radius: 4px; align-self: center; }}
-.colhead b {{ font-weight: 700; }} .colhead span:last-child {{ font-size: 19px; color: {MUTED}; }}
+.where {{ position: absolute; left: {PAD}px; top: 122px; width: {W - 2 * PAD}px; border-radius: 14px; background: #f1f3f4; padding: 14px 20px 14px; }}
+.where h2 {{ margin: 0 0 8px; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: {MUTED}; }}
+.where h2 span {{ margin-left: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 17px; }}
+.src {{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }}
+.src .lab {{ width: 170px; font-size: 19px; font-weight: 600; }}
+.chip {{ display: inline-block; background: #ffffff; border: 1.5px solid {STROKE}; border-radius: 999px; padding: 4px 15px; font-size: 20px; font-weight: 600; }}
+.rule {{ position: absolute; left: {PAD}px; top: 340px; width: {W - 2 * PAD}px; margin: 0; font-size: 25px; line-height: 1.3; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }}
+.rule b {{ font-weight: 700; margin-right: 6px; }}
+.pill {{ display: inline-block; background: {blue}; border: 1.5px solid {STROKE}; border-radius: 10px; padding: 4px 16px; font-weight: 700; }}
+.and {{ font: 700 15px Inter, sans-serif; letter-spacing: 0.09em; color: #ffffff; background: {STROKE}; border-radius: 999px; padding: 4px 10px; }}
+.grid {{ position: absolute; left: {PAD}px; top: 404px; width: {W - 2 * PAD}px; display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 14px 14px; }}
 .rowlab {{ position: relative; display: flex; flex-direction: column; justify-content: center; padding-right: 6px; }}
-.rowlab b {{ font-size: 22px; font-weight: 700; line-height: 1.2; }} .rowlab span {{ font-size: 17px; color: {MUTED}; margin-top: 3px; }}
-.rowlab i {{ position: absolute; left: 0; top: -17px; font: 700 14px Inter, sans-serif; letter-spacing: 0.09em; color: #ffffff; background: {STROKE}; border-radius: 999px; padding: 4px 10px; z-index: 2; }}
-.cell {{ border-radius: 12px; padding: 11px 16px 12px; font-size: 17px; line-height: 1.4; min-width: 0; }}
+.rowlab b {{ font-size: 25px; font-weight: 700; line-height: 1.2; }} .rowlab span {{ font-size: 17px; color: {MUTED}; margin-top: 3px; }}
+.rowlab i {{ position: absolute; left: 0; top: -20px; font: 700 14px Inter, sans-serif; font-style: normal; letter-spacing: 0.09em; color: #ffffff; background: {STROKE}; border-radius: 999px; padding: 4px 10px; z-index: 2; }}
+.cell {{ border-radius: 12px; padding: 12px 18px 13px; font-size: 18.5px; line-height: 1.42; min-width: 0; background: {tint}; }}
 .cell p {{ margin: 0; }}
-.cell.t1 {{ background: {REVIEWS['t1']['tint']}; }} .cell.t3 {{ background: {REVIEWS['t3']['tint']}; }}
-.cell.both {{ grid-column: 2 / 4; background: #f1f3f4; }}
-.cell.none {{ color: {MUTED}; display: flex; align-items: center; }}
 .t {{ white-space: nowrap; }} .sep {{ color: {LEADER}; }}
-.tag {{ display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: {INK}; border: 1.5px dashed {STROKE}; border-radius: 6px; padding: 1px 8px; margin-right: 10px; vertical-align: 1px; white-space: nowrap; }}
-.more {{ margin-top: 7px !important; padding-top: 7px; border-top: 1.5px dashed rgba(74, 74, 74, 0.35); }}
-.own {{ display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); gap: 0 32px; margin-top: 7px; padding-top: 7px; border-top: 1.5px dashed rgba(74, 74, 74, 0.35); }}
-.own .tag {{ border-style: solid; }} .own .t1 .tag {{ background: {REVIEWS['t1']['colour']}; }} .own .t3 .tag {{ background: {REVIEWS['t3']['colour']}; }}
+.tag {{ display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: {INK}; border: 1.5px dashed {STROKE}; border-radius: 6px; padding: 1px 8px; margin-right: 10px; vertical-align: 1px; white-space: nowrap; }}
+.more {{ margin-top: 8px !important; padding-top: 8px; border-top: 1.5px dashed rgba(74, 74, 74, 0.35); }}
 """
-    title = "Search terms of the two literature reviews"
-    sub = ("A record is found when its title or abstract holds at least one term of every row: rows are joined by AND, the terms of a row by OR. "
-           "Matching is exact and whole-word.")
-    body = f'<h1>{esc(title)}</h1><p class="sub">{esc(sub)}</p><div class="grid">{"".join(grid)}</div><p class="foot">{foot}</p>'
+    title = "Search terms: experiments"
+    body = (f'<h1><span class="sw" style="background:{blue}"></span>{esc(title)}</h1>'
+            f'<div class="where"><h2>Where we searched<span>{esc(window)}</span></h2>{where}</div>{rule}'
+            f'<div class="grid">{"".join(grid)}</div>')
     return "search_terms", title, css, body
 
 
@@ -452,7 +439,7 @@ def main():
                 pg.goto((OUT / f"{slug}.html").as_uri())
                 pg.evaluate("() => document.fonts.ready")
                 pg.wait_for_timeout(400)
-                over = pg.evaluate("() => [...document.querySelectorAll('.grid, .foot, .step, .state, .q, .ans, .chk, .hr, .cell')].filter(e => e.scrollHeight > e.clientHeight + 1 || e.getBoundingClientRect().bottom > innerHeight).length")
+                over = pg.evaluate("() => [...document.querySelectorAll('.grid, .foot, .step, .state, .q, .ans, .chk, .hr, .cell, .where, .rule')].filter(e => e.scrollHeight > e.clientHeight + 1 || e.getBoundingClientRect().bottom > innerHeight).length")
                 pg.screenshot(path=str(OUT / f"{slug}.png"))
                 pg.pdf(path=str(OUT / f"{slug}.pdf"), width=f"{W}px", height=f"{H}px", print_background=True)
                 print(f"{slug}: png, pdf" + (f"  !! {over} element(s) run over their space" if over else ""))

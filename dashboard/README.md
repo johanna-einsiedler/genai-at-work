@@ -252,7 +252,7 @@ Since 5 Dec 2026 (the user) the labour-market studies' generative-AI label of th
 full text" (its reasons read "not about generative AI: …"), as generative AI is one of the criteria in the experiments. The labour-market file
 comes from the T3 pool, the abstract and full-text decisions, the v3 record and the labour-market page's data file: rerun
 `screening_flow` after `build_labor_market_data.py` as well. Slides for a talk come from the same two files (and `scripts/search/blocks.json`):
-`python3 -m scripts.dashboard.slide_figures` draws the flow of each review, the search terms of both and the experiments'
+`python3 -m scripts.dashboard.slide_figures` draws the flow of each review, the experiments' search terms and their
 screening step by step (16:9, HTML, PNG and PDF in `team_notes/slides/`). The numbers the page's text quotes are not typed by hand: both
 files carry `counts` and `search`, and `js/methods.js` fills every `<span data-n="t1.…">` or `<span data-n="t3.…">` from them
 (the number typed in the page is the fallback).
