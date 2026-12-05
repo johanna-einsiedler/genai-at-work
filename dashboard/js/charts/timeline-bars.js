@@ -49,14 +49,14 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips, 
     sample: { label: "Participants", of: (p) => [...new Set(p.arms.map((a) => code(a.get("sample_population_type"))).filter(Boolean))], name: (k) => labelOf(tables.arms, "sample_population_type", k), multiple: true },
     expertise: { label: "Expertise", of: (p) => [...new Set(p.arms.map((a) => code(a.get("sample_expertise"))).filter(Boolean))], name: (k) => labelOf(tables.arms, "sample_expertise", k), multiple: true },   // the expertise of the sample (the user, 3 Dec 2026)
   };
-  const state = { view: "total", dim: "task" };
+  const state = { view: "total", dim: "task", open: false };   // open: the Other bar unfolded into its categories (the user, 5 Dec 2026)
   root.innerHTML = `<div class="controls home-view" aria-label="Chart view"><button class="seg on" data-view="total" aria-pressed="true">All ${N.many}</button><button class="seg" data-view="year" aria-pressed="false">${N.Many} over time</button></div><div class="controls home-dim" aria-label="Group ${N.many} by"></div><div class="home-chart"></div><p class="home-interpretation"></p>`;
   const viewButtons = root.querySelectorAll(".home-view button");
   const dimButtons = root.querySelector(".home-dim");
   dimButtons.innerHTML = `<span class="home-dim-label">Group by</span>` + Object.entries(dims).map(([k, d]) => `<button class="seg${k === state.dim ? " on" : ""}" data-dim="${k}" aria-pressed="${k === state.dim}">${esc(d.label)}</button>`).join("");
   const activate = (buttons, key, value) => buttons.forEach((b) => { const on = b.dataset[key] === value; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
   viewButtons.forEach((b) => b.addEventListener("click", () => { state.view = b.dataset.view; activate(viewButtons, "view", state.view); draw(); }));
-  dimButtons.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { state.dim = b.dataset.dim; activate(dimButtons.querySelectorAll("button"), "dim", state.dim); draw(); }));
+  dimButtons.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { state.dim = b.dataset.dim; state.open = false; activate(dimButtons.querySelectorAll("button"), "dim", state.dim); draw(); }));
   draw();
 
   function draw() {
@@ -85,7 +85,19 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips, 
     const folded = [...byCategory].filter(([k]) => k === "other" || !categories.includes(k))
       .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).map(([k, ps]) => ({ label: nameOf(k), value: ps.length }));
     const hintOf = (k) => (state.dim === "task" ? TASK_HINTS[k] : state.dim === "soc" && k === "not_applicable" ? NO_OCCUPATION : undefined);
-    if (state.view === "total") drawTotals(body, categories, groups, nameOf, colourOf, folded, hintOf);
+    // a click on the Other bar unfolds it: every category it holds gets a bar of its own, in the grey of Other, after the
+    // named ones; a category the data itself calls "other" comes last
+    const canOpen = folded.length >= 2;
+    if (state.view === "total" && state.open && canOpen) {
+      const rest = [...byCategory.keys()].filter((k) => !named.includes(k))
+        .sort((a, b) => (a === "other") - (b === "other") || byCategory.get(b).length - byCategory.get(a).length || a.localeCompare(b));
+      drawTotals(body, [...named, ...rest], byCategory, nameOf, (k) => (named.includes(k) ? colourOf(k) : OTHER), [], hintOf, false);
+      const back = document.createElement("button");
+      back.type = "button"; back.className = "more-btn home-fold"; back.setAttribute("aria-expanded", "true");
+      back.textContent = `Fold the ${rest.length} smaller categories into Other`;
+      back.addEventListener("click", () => { state.open = false; draw(); });
+      body.appendChild(back);
+    } else if (state.view === "total") drawTotals(body, categories, groups, nameOf, colourOf, folded, hintOf, canOpen);
     else {
       // categories with at least MIN papers get a panel; the rest are named in a line under the grid
       const big = named.filter((k) => byCategory.get(k).length >= MIN);
@@ -112,7 +124,7 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips, 
     }
   }
 
-  function drawTotals(body, categories, groups, nameOf, colourOf, folded, hintOf) {
+  function drawTotals(body, categories, groups, nameOf, colourOf, folded, hintOf, canOpen) {
     const W = Math.min(980, widthOf(body)), left = Math.min(220, Math.max(125, W * .29)), right = 42, top = 12, rowH = 31, bottom = 32;
     const H = top + categories.length * rowH + bottom;
     const svg = svgIn(body, W, H, `${N.Many} by category, all years`);
@@ -121,7 +133,12 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips, 
     const y = d3.scaleBand().domain(categories).range([top, H - bottom]).padding(.25);
     svg.append("g").attr("class", "grid").selectAll("line").data(x.ticks(5)).join("line").attr("x1", x).attr("x2", x).attr("y1", top).attr("y2", H - bottom);
     svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - bottom})`).call(d3.axisBottom(x).ticks(5).tickFormat(d3.format("d")));
-    svg.append("g").selectAll("text").data(categories).join("text").attr("class", "rowlabel").attr("x", 4).attr("y", (k) => y(k) + y.bandwidth() / 2 + 4).text(nameOf)
+    const opens = (k) => canOpen && k === "other";
+    const open = () => { tips.hide?.(); state.open = true; draw(); };
+    svg.append("g").selectAll("text").data(categories).join("text").attr("class", "rowlabel").attr("x", 4).attr("y", (k) => y(k) + y.bandwidth() / 2 + 4).text((k) => (opens(k) ? `${nameOf(k)} \u25B8` : nameOf(k)))
+      .filter(opens).style("cursor", "pointer").attr("tabindex", 0).attr("role", "button").attr("aria-label", `Other: show the ${folded.length} categories behind it`)
+      .on("click", open).on("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(); } });
+    svg.selectAll("text.rowlabel")
       .each(function () { const t = d3.select(this); let s = t.text(); while (this.getComputedTextLength() > left - 12 && s.length > 6) { s = s.slice(0, -4); t.text(s + "…"); } });
     const bars = svg.append("g").selectAll("rect").data(categories).join("rect").attr("class", "mark")
       .attr("x", x(0)).attr("y", y).attr("width", (k) => x(groups.get(k).length) - x(0)).attr("height", y.bandwidth()).attr("fill", colourOf).style("stroke", "none");
@@ -131,8 +148,9 @@ export function drawTimelineBars(root, model, { tables, labelOf, studies, tips, 
       if (k !== "other" || folded.length < 2) return { title: nameOf(k), values, note: hintOf(k) };
       const sum = d3.sum(folded, (f) => f.value);
       return { title: `Other: ${folded.length} smaller categories`, values: [...values, ...folded],
-        note: sum > n ? `A ${N.one} can be in several of these categories, so they add up to ${sum}, more than ${n}.` : undefined };
+        note: (sum > n ? `A ${N.one} can be in several of these categories, so they add up to ${sum}, more than ${n}. ` : "") + "Click the bar to show each category." };
     }));
+    bars.filter(opens).style("cursor", "pointer").on("click", open);
   }
 
   // Over time, first: all papers per year, no grouping.

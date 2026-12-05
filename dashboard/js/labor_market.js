@@ -181,56 +181,6 @@
     document.querySelectorAll('[data-kpi="quotes"]').forEach((el) => (el.textContent = m.quote_on_page_pct + "%"));
     document.getElementById("lm-hero-meta").textContent =
       `${m.n_papers} primary empirical GenAI studies · ${m.n_findings} main findings · single-country studies of ${m.n_countries} countries`;
-    // what was left out on the way to these studies, and what is held back for a human check, counted from the data file
-    const WHY = {                                         // phrases that read after a count; [one, many] where they differ
-      adoption_or_use_only: "on the adoption or use of AI only",
-      no_labour_market_outcome: "with no labour-market outcome",
-      applicant_side_ai: "on AI used by job applicants",
-      employer_hiring_tool: "on an employer's hiring tool",
-      not_ai_in_work: "not about AI in work",
-      small_descriptive_sample: "with a small descriptive sample",
-      other_version_of_study: ["an earlier version of a study shown here", "earlier versions of studies shown here"],   // one study, several versions: the published one is kept, else the newest (the user, 4 Dec 2026)
-      small_sample: "with 200 or fewer individuals",
-      thesis: ["thesis", "theses"],
-      no_results: "with no result in the record",
-      fits_no: "that it judges not to fit this track",
-      fits_partly: "that it judges to fit only partly",
-    };
-    const note = document.getElementById("lm-scope-note");
-    if (note) {
-      const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
-      const why = (k, n) => { const w = WHY[k] || lbl(k).toLowerCase(); return Array.isArray(w) ? w[n === 1 ? 0 : 1] : w; };
-      const list = (o) => Object.entries(o || {}).map(([k, n]) => `${n} ${why(k, n)}`).join(", ");
-      const sum = (o) => Object.values(o || {}).reduce((a, b) => a + b, 0);
-      // who left each study out (meta.excluded_by_source): a person, the extraction model's own labels, or a rule
-      const src = m.excluded_by_source || {};
-      const nRev = (m.excluded_non_primary || []).length, nOut = (m.excluded_on_review || []).length;
-      const nHand = sum(src.hand_review), nFit = sum(src.model_fit_label), nRole = sum(src.model_role_label), nRule = sum(src.rule);
-      const out = [];
-      if (nRev) out.push(`${plural(nRev, "is not a primary empirical study (a review or an essay)", "are not primary empirical studies (reviews or essays)")}.`);
-      if (nHand) out.push(`${plural(nHand, "was", "were")} left out by a person in a review of scope (${list(src.hand_review)}).`);
-      if (nFit + nRole) {
-        out.push(`<strong>${nFit + nRole} ${nFit + nRole === 1 ? "is" : "are"} left out by the extraction model's own labels, which no person has reviewed</strong>: `
-          + [nFit ? `${nFit} by its label of fit (${list(src.model_fit_label)})` : "", nRole ? `${nRole} by its label of the role of AI (${list(src.model_role_label)})` : ""].filter(Boolean).join(" and ") + ".");
-      }
-      if (nRule) out.push(`${plural(nRule, "is", "are")} left out by a rule (${list(src.rule)}).`);
-      const byHand = [
-        m.n_hand_corrected ? `the direction or career stage of ${plural(m.n_hand_corrected, "finding", "findings")} on the page` : "",
-        m.n_not_ai_effects ? `the removal of ${plural(m.n_not_ai_effects, "main result that is", "main results that are")} the effect of another variable (remote work, routine tasks) and not of AI` : "",
-        "the groups of the task chart in Section 03",
-      ].filter(Boolean);
-      // every piece is a number from the data file or a fixed phrase of this script, so the markup below is safe
-      note.innerHTML = `<strong>Scope &amp; caveat:</strong> This prototype starts from the ${esc(m.n_genai_records)} records of the Track 3 screening pool `
-        + `that have a full text and that the extraction model labels as generative AI. ${esc(nRev + nOut)} are left out. ${out.join(" ")} `
-        + `That leaves the <strong>${esc(m.n_papers)}</strong> primary empirical studies shown here`
-        + `${m.n_papers_without_findings ? `, ${esc(m.n_papers_without_findings)} of them without a main finding on the page` : ""}`
-        + `${m.n_missing_pdf ? `; ${esc(m.n_missing_pdf)} kept abstracts still await PDFs` : ""}. `
-        + `Every finding shown has its quote in the paper's text, ${esc(m.quote_on_page_pct)}% of them on the page the record cites. `
-        + `${esc(plural(m.n_findings_left_out, "finding whose quote was not found is", "findings whose quote was not found are"))} left out, and `
-        + `${esc(plural(m.n_numbers_held, "finding is", "findings are"))} shown without the number because the quote does not contain it or its sign differs from the text; both lists wait for a human check. `
-        + `Set by hand, and not by the model: ${byHand.join("; ")}. `
-        + `Hover over any dot in Section 01 for definitions, datasets, indices, and country details.`;
-    }
   }
 
   function wireControls() {
@@ -722,8 +672,7 @@
           ${extra}
           <div class="lm-tt-sec"><div class="lm-tt-sec-label">Top outcomes</div>${pillsHtml(topOut, 4)}</div>
           <div class="lm-tt-sec"><div class="lm-tt-sec-label">Top countries</div>${pillsHtml(topCtry, 4)}</div>
-          <div class="lm-tt-sec"><div class="lm-tt-sec-label">Example studies</div>${ex}</div>
-          <div class="lm-tt-hint">Click bubble to filter studies in Section 05</div>`;
+          <div class="lm-tt-sec"><div class="lm-tt-sec-label">Example studies</div>${ex}</div>`;
         tt.style.display = "block";
         tt.setAttribute("aria-hidden", "false");
         positionTooltip(tt, ev);
@@ -734,14 +683,6 @@
       b.addEventListener("mouseleave", () => {
         tt.style.display = "none";
         tt.setAttribute("aria-hidden", "true");
-      });
-      b.addEventListener("click", () => {
-        tt.style.display = "none";
-        const s = b.dataset.shock, i = b.dataset.int;
-        state.activeFilter = { field: "shock_int", value: s + "|" + i, label: `${lbl(s)} × ${lbl(i)}` };
-        renderGrid3();
-        renderExplorer();
-        document.getElementById("explorer").scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
   }
@@ -1140,10 +1081,7 @@
       else if (af.field === "seniority_def" && !pFindings.some((f) => f.career_stage !== "all_workers" && f.seniority_def === af.value)) return false;
       else if (af.field === "data_source" && primarySource(p) !== af.value) return false;
       else if (af.field === "country" && !p.countries.includes(af.value)) return false;
-      else if (af.field === "shock_int") {
-        const [s, i] = af.value.split("|");
-        if (mxShock(p) !== s || mxInt(p) !== i) return false;
-      } else if (["shock_event", "treatment_intensity_type", "id_strategy", "sector_focus", "scale", "pre_trends_tested", "robustness_result", "controls_remote_work"].includes(af.field)) {
+      else if (["shock_event", "treatment_intensity_type", "id_strategy", "sector_focus", "scale", "pre_trends_tested", "robustness_result", "controls_remote_work"].includes(af.field)) {
         if (p[af.field] !== af.value) return false;
       } else if (["controls_confounders", "fixed_effects", "robustness_checks"].includes(af.field)) {
         if (!(p[af.field] || []).includes(af.value)) return false;
@@ -1152,7 +1090,7 @@
     return true;
   }
 
-  // the clicked row, bubble or bar of the sections above narrows the study list of the last section to the studies behind it
+  // the clicked row or bar of the sections above narrows the study list of the last section to the studies behind it
   function renderExplorer() {
     if (!DB) return;
     if (!state.activeFilter) { DB.setExternal(null); return; }
