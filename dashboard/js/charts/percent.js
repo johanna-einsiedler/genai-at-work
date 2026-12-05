@@ -63,7 +63,10 @@ export function drawPanel(root, rows, panel, { yKey, yLabel, colour, tips, table
   body.appendChild(det);
 }
 
-let pctBy = "kind", pctKind = null;   // the rows: kinds of outcome, or task types within one kind (the user, 29 Nov 2026)
+// the rows: task types within one kind of outcome. The rows by kind of outcome left the figure on 5 Dec 2026 (the user: "remove the
+// kinds of outcomes and just keep the other"); calc/percent.js still computes them.
+const pctBy = "type";
+let pctKind = null;
 let moving = null;                    // where the dots stood when the reader regrouped the figure (motion.js), until it is drawn again
 
 export function drawPercent(root, model, opts) {
@@ -71,7 +74,7 @@ export function drawPercent(root, model, opts) {
   const taskLabel = (k) => (state.taskLabel ? state.taskLabel(k) : k);
   const fig = percentFigure(model, { mode: state.mode, by: pctBy, kind: pctKind });
   const rs = fig.rows, byType = !!fig.kind;
-  if (pctBy === "type") pctKind = fig.kind;
+  pctKind = fig.kind;
   const what = state.mode === "main" ? "headline estimates (one per outcome kind, task and arm pair)" : state.mode === "estimates" ? "estimates (the papers' main specifications)" : "estimates, subgroup, supporting and robustness ones included";
   const title = "Change against the reference arm, in percent" + (byType ? ` · ${lc(classLabel(fig.kind))}, by task type` : "");
   const caption = "Reported percent changes; ratios of means or rates; mean differences, regression coefficients and differences-in-differences on the log of the outcome (exp(b) − 1), or in the outcome's units divided by the reference arm's mean (from the record, or read from the paper's text by a targeted pass); and the two arms' means. Odds ratios and effects in SD units have no percent. The axis is compressed beyond ±20%.";
@@ -86,10 +89,8 @@ export function drawPercent(root, model, opts) {
   else drawPanel(root, rs, "pct", { yKey: fig.groupKey, yLabel, colour, tips, tables, title, caption, axisTitle });
   {
     const row = document.createElement("div"); row.className = "ctlrow";
-    row.innerHTML = `<span class="ctllab">Rows</span><div class="controls"><button class="seg${pctBy === "kind" ? " on" : ""}" data-by="kind">kinds of outcome</button><button class="seg${pctBy === "type" ? " on" : ""}" data-by="type">task types, for one kind</button></div>`
-      + (byType ? `<span class="ctllab">Outcome</span><div class="controls">${fig.top.map((x) => `<button class="seg${x.k === fig.kind ? " on" : ""}" data-kind="${esc(x.k)}">${esc(classLabel(x.k))} (${x.studies})</button>`).join("")}</div>` : "");
+    row.innerHTML = byType ? `<span class="ctllab">Outcome</span><div class="controls">${fig.top.map((x) => `<button class="seg${x.k === fig.kind ? " on" : ""}" data-kind="${esc(x.k)}">${esc(classLabel(x.k))} (${x.studies})</button>`).join("")}</div>` : "";
     // a regrouping keeps every dot in the reader's eye: each travels from where it stood to its new line (the user, 1 Dec 2026)
-    row.querySelectorAll("button[data-by]").forEach((b) => b.addEventListener("click", () => { if (b.dataset.by === pctBy) return; moving = capture(root); pctBy = b.dataset.by; drawPercent(root, model, opts); }));
     row.querySelectorAll("button[data-kind]").forEach((b) => b.addEventListener("click", () => { if (b.dataset.kind === pctKind) return; moving = capture(root); pctKind = b.dataset.kind; drawPercent(root, model, opts); }));
     const body = root.querySelector(".body"); if (body) body.prepend(row); else root.appendChild(row);
   }

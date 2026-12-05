@@ -181,6 +181,7 @@ def dump(rel):
                 have = pg.evaluate("Object.keys(window.__sections || {})")
                 raise SystemExit(f"the page did not register every figure within the time: {e}\n  registered: {have}\n  status: {pg.inner_text('#status')[:200]}"
                                  + ("\n  errors:\n  " + "\n  ".join(errors[:10]) if errors else "")) from None
+            pg.evaluate("window.__unfoldAll && window.__unfoldAll()")   # the page folds its later sections (js/fold.js, 5 Dec 2026)
             # the outcome the direction chart opens on: what a reader sees under the section's three points
             opens = pg.evaluate("(document.querySelector('#fx-radial button[data-kind].on') || {dataset: {}}).dataset.kind || null")
             # every outcome of the direction chart (each click redraws the page; the registry keeps every key)

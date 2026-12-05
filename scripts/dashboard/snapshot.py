@@ -52,6 +52,7 @@ def snap(out, url=URL):
         pg.route("**/*", lambda r: r.abort() if "fonts.g" in r.request.url else r.continue_())
         for name, clicks in STATES:
             pg.goto(f"{url}/analysis.html"); pg.wait_for_function("window.__model && document.querySelector('#cx-design') && document.querySelector('#cx-design').childElementCount > 0", timeout=60000)
+            pg.evaluate("window.__unfoldAll && window.__unfoldAll()")   # the page folds its later sections (js/fold.js, 5 Dec 2026)
             pg.wait_for_timeout(1200)
             ok = True
             for c in clicks:

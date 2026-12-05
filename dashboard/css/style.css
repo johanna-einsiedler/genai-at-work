@@ -79,6 +79,15 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
 /* ── sections and cards ───────────────────────────────────────────────── */
 section { padding: 44px 0 10px; }
 section > .wrap > h2 { margin-bottom: 8px; }
+/* the Experimental Evidence page (js/fold.js, the user, 5 Dec 2026): every section after the first shows only its heading until
+   opened. Folded, the contents keep their width (no display: none): the figures are drawn at their size and are ready on opening. */
+section.fold { padding-top: 22px; }
+section.fold:not(.open) > .wrap > :not(h2) { max-height: 0; overflow: hidden; visibility: hidden; margin-top: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; border-top-width: 0; border-bottom-width: 0; }
+section.fold > .wrap > h2 { cursor: pointer; border-bottom: 1px solid var(--line-soft); padding-bottom: 10px; }
+section.fold.open > .wrap > h2 { border-bottom-color: transparent; }
+section.fold > .wrap > h2:hover .fold-hint, section.fold > .wrap > h2:focus-visible .fold-hint { text-decoration: underline; }
+.fold-hint { margin-left: 14px; font: 500 14px var(--sans); color: var(--blue-text); white-space: nowrap; vertical-align: 4px; }
+.fold-hint::before { content: "Show ▾"; } section.fold.open .fold-hint::before { content: "Hide ▴"; }
 .lead { max-width: 70ch; color: var(--text-secondary); margin-bottom: 20px; }
 .num { font-family: var(--serif); color: var(--blue-text); font-size: 20px; margin-right: 10px; }
 .card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px 18px; margin: 0 0 20px; }
