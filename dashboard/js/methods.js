@@ -42,9 +42,9 @@ const REVIEWS = [
 ];
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
-// the overview: the steps and what the reviews share come from the page (<template data-step data-name>, in order), a
-// review's own text for a step from <template data-review data-for>, the counts from the two files. A step a review's file
-// does not have is shown without a bar, with the page's sentence on why.
+// the overview: the steps and what the reviews share come from the page (<template data-step data-name>, in order; the left
+// column), a review's own text for a step from <template data-review data-for>, the counts from the two files (the right
+// column). A step a review's file does not have is shown without a bar, with the page's sentence on why.
 async function funnel(root) {
   const steps = [...root.querySelectorAll("template[data-step]")].map((t) => ({ id: t.dataset.step, name: t.dataset.name || t.dataset.step, html: t.innerHTML }));
   const own = {};
@@ -63,9 +63,12 @@ async function funnel(root) {
   steps.forEach((st, i) => {
     const row = document.createElement("div");
     row.className = "funnel-step";
+    // the right column: the two bars under each other, then a block a review with the reasons, the review's own text and its
+    // checks (the user, 5 Dec 2026: everything about the numbers stays at the right, under the bars). A review without the
+    // step has a line in place of its bar and no block.
     const bars = REVIEWS.map((r, j) => {
       const s = stage(j, st.id);
-      if (!s) return `<p class="funnel-nums absent"><span class="sw ${r.key}" aria-hidden="true"></span><span class="who">${esc(r.name)}</span>no such step in this review</p>`;
+      if (!s) return `<div class="funnel-bar absent"><p class="funnel-nums"><span class="sw ${r.key}" aria-hidden="true"></span><span class="who">${esc(r.name)}</span>no such step</p>${own[`${r.key}:${st.id}`] || ""}</div>`;
       const out = s.in - s.kept, word = s.out_word || "excluded";      // a step whose records are set aside, not excluded, says so
       return `<div class="funnel-bar">
           <p class="funnel-nums"><span class="sw ${r.key}" aria-hidden="true"></span><span class="who">${esc(r.name)}</span><b>${fmt(s.kept)}</b> went on of ${fmt(s.in)} (${pct(s.kept, s.in).toFixed(0)}%) · ${fmt(out)} ${esc(word)}</p>
@@ -76,9 +79,8 @@ async function funnel(root) {
     }).join("");
     const cols = REVIEWS.map((r, j) => {
       const s = stage(j, st.id), text = own[`${r.key}:${st.id}`] || "";
-      const head = `<h4><span class="sw ${r.key}" aria-hidden="true"></span>${esc(r.name)}</h4>`;
-      if (!s) return `<div class="funnel-col absent">${head}${text || "<p>No such step in this review.</p>"}</div>`;
-      return `<div class="funnel-col">${head}
+      if (!s) return "";
+      return `<div class="funnel-col"><h4><span class="sw ${r.key}" aria-hidden="true"></span>${esc(r.name)}</h4>
           ${s.out.length ? `<ul class="funnel-reasons">${s.out.map((o) => `<li><b>${fmt(o.n)}</b> ${esc(o.reason)}</li>`).join("")}</ul>` : ""}
           ${s.note ? `<p>${esc(cap(s.note))}.</p>` : ""}
           ${text}
@@ -89,8 +91,7 @@ async function funnel(root) {
         <span class="k">${i + 1}</span>
         <div><h3>${esc(st.name)}</h3>${st.html}</div>
       </div>
-      <div class="funnel-body">${bars}</div>
-      <div class="funnel-cols">${cols}</div>`;
+      <div class="funnel-body">${bars}${cols}</div>`;
     row.querySelectorAll(".funnel-seg").forEach((seg) => {
       const k = seg.dataset.k, r = REVIEWS[+seg.dataset.r], s = stage(+seg.dataset.r, st.id);
       const out = s.in - s.kept, word = s.out_word || "excluded", title = `<div class="ml-title">${esc(st.name)} · ${esc(r.name)}</div>`;
