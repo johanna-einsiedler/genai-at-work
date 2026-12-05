@@ -366,7 +366,7 @@ footer { padding: 40px 0 60px; font-size: 13px; color: var(--muted); border-top:
 /* kept = --c1d, excluded = --grey with a hatch (validated pair: normal-vision ΔE 16.8, CVD 12.7; contrast under 3:1,
    so every bar wears the dark stroke and has its counts printed beside it, a tooltip and a table row) */
 .funnel { display: grid; gap: 4px; margin-top: 10px; }
-.funnel-step { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 8px 28px; padding: 16px 0; border-top: 1px solid var(--line-soft); }
+.funnel-step { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 8px 28px; padding: 16px 0; border-top: 1px solid var(--line-soft); }
 .funnel-step:first-child { border-top: none; }
 .funnel-head { display: flex; gap: 12px; align-items: flex-start; min-width: 0; }
 .funnel-head .k, .flow-step .k { font-family: var(--serif); font-size: 22px; line-height: 1.1; color: var(--blue-text); flex: none; min-width: 1ch; }
@@ -386,7 +386,7 @@ footer { padding: 40px 0 60px; font-size: 13px; color: var(--muted); border-top:
 .funnel-reasons b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
 @media (max-width: 760px) { .funnel-step { grid-template-columns: minmax(0, 1fr); } }
 /* one overview for the two literature reviews (the user, 5 Dec 2026): at the left what the step does; at the right, under each
-   other, a bar a review on one scale, then a block a review with its reasons, its own text and its checks. Experiments keep
+   other, a bar a review (each step on its own scale), then a row a review with its reasons, its own text and its checks. Experiments keep
    the blue (--c1d); labour-market studies take the ochre (--c2d), the pair of the palette furthest apart in OKLab (x100):
    22.6 in normal vision and 20 or more under protan, deutan and tritan simulation (blue with mint is 12.9, under the floor
    of 15). The review's name stands beside every swatch, so the colour is never the only cue. */
@@ -398,11 +398,16 @@ footer { padding: 40px 0 60px; font-size: 13px; color: var(--muted); border-top:
 .funnel-bar + .funnel-bar { margin-top: 12px; }
 .funnel-bar.absent .funnel-nums { color: var(--muted); margin-bottom: 2px; }
 .funnel-bar.absent > p:not(.funnel-nums) { font-size: 13px; color: var(--muted); margin: 0 0 0 19px; max-width: 62ch; }
-.funnel-col { min-width: 0; margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--line-soft); }
+/* one row a review under the bars (the user, 5 Dec 2026): at the left what left at this step, at the right how the step was
+   run and checked, with the check tiles. The two reviews' rows share the columns, so their tiles line up under each other.
+   The right column of a step is the wider one (3 to 8) to give the row its room; under 1040px the row's cells stack. */
+.funnel-col { min-width: 0; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line-soft); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 10px 26px; align-items: start; }
+.funnel-what, .funnel-how { min-width: 0; }
 .funnel-col h4 { display: flex; align-items: center; gap: 7px; margin: 0; font: 600 13px var(--sans); color: var(--ink); }
-.funnel-col > p { font-size: 13.5px; color: var(--text-secondary); margin: 8px 0 0; max-width: 62ch; }
-/* the checks of the two reviews stand on the same three columns, so that their tiles line up under each other */
-.funnel-col .funnel-checks { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 10px; padding-top: 10px; border-top: none; }
+.funnel-how > p { font-size: 13.5px; color: var(--text-secondary); margin: 8px 0 0; max-width: 62ch; }
+.funnel-how > :first-child { margin-top: 0; }
+.funnel-col .funnel-checks { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px; padding-top: 0; border-top: none; }
+@media (max-width: 1040px) { .funnel-col { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 460px) { .funnel-col .funnel-checks { grid-template-columns: minmax(0, 1fr); } }
 .review-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; margin: 0 0 22px; }
 .review-pair > div { min-width: 0; }

@@ -242,8 +242,8 @@ Since 5 Dec 2026 the page has two parts, each opened by a `.part-head`: the two 
 the labour-market studies) and adoption and exposure. The reviews share **one overview** (the user, 5 Dec 2026: the method is
 more or less the same): `js/methods.js` reads `data/screening.json` and `data/screening_t3.json` (the same script and shape; a
 step whose records are set aside and not excluded carries `out_word`) and draws, under each step, a bar a review, each step on
-its own scale (the full width is the larger number of records entering the step; the user, 5 Dec 2026), experiments in blue (`.t1`) and labour-market studies in ochre (`.t3`), then a column a review with its reasons and
-checks. The steps and their order are the page's: `<template data-step data-name>` holds what the reviews share, and
+its own scale (the full width is the larger number of records entering the step; the user, 5 Dec 2026), experiments in blue (`.t1`) and labour-market studies in ochre (`.t3`), then a row a review (`.funnel-col`: at the left the reasons, at the right
+the review's text and its check tiles; the user, 5 Dec 2026). The steps and their order are the page's: `<template data-step data-name>` holds what the reviews share, and
 `<template data-review="t1|t3" data-for="<step>">` a review's own text, its fold and its validation numbers (still typed by
 hand). A step is matched to the files by its id (search, abstract, retrieval, document, gate, criteria, genai, record,
 studies); where a review's file has no such step (no document check or sample-size step for the labour-market studies, no

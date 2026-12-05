@@ -67,9 +67,10 @@ async function funnel(root) {
     // either review, so that the split into went on and did not go on can be read at every step, and the two reviews
     // against each other within it. On one scale for the whole funnel the bars were slivers from the third step on.
     const top = Math.max(1, ...REVIEWS.map((r, j) => (stage(j, st.id) || {}).in || 0));
-    // the right column: the two bars under each other, then a block a review with the reasons, the review's own text and its
-    // checks (the user, 5 Dec 2026: everything about the numbers stays at the right, under the bars). A review without the
-    // step has a line in place of its bar and no block.
+    // the right column: the two bars under each other, then one row a review (the user, 5 Dec 2026: everything about the
+    // numbers stays at the right, under the bars, and a review's reasons, text and checks stand beside each other in one
+    // row, the experiments' row above the labour-market studies' row). A row has two cells: what left at this step, and
+    // how the step was run and checked. A review without the step has a line in place of its bar and no row.
     const bars = REVIEWS.map((r, j) => {
       const s = stage(j, st.id);
       if (!s) return `<div class="funnel-bar absent"><p class="funnel-nums"><span class="sw ${r.key}" aria-hidden="true"></span><span class="who">${esc(r.name)}</span>no such step</p>${own[`${r.key}:${st.id}`] || ""}</div>`;
@@ -84,10 +85,10 @@ async function funnel(root) {
     const cols = REVIEWS.map((r, j) => {
       const s = stage(j, st.id), text = own[`${r.key}:${st.id}`] || "";
       if (!s) return "";
-      return `<div class="funnel-col"><h4><span class="sw ${r.key}" aria-hidden="true"></span>${esc(r.name)}</h4>
-          ${s.out.length ? `<ul class="funnel-reasons">${s.out.map((o) => `<li><b>${fmt(o.n)}</b> ${esc(o.reason)}</li>`).join("")}</ul>` : ""}
-          ${s.note ? `<p>${esc(cap(s.note))}.</p>` : ""}
-          ${text}
+      return `<div class="funnel-col">
+          <div class="funnel-what"><h4><span class="sw ${r.key}" aria-hidden="true"></span>${esc(r.name)}</h4>
+            ${s.out.length ? `<ul class="funnel-reasons">${s.out.map((o) => `<li><b>${fmt(o.n)}</b> ${esc(o.reason)}</li>`).join("")}</ul>` : ""}</div>
+          <div class="funnel-how">${s.note ? `<p>${esc(cap(s.note))}.</p>` : ""}${text}</div>
         </div>`;
     }).join("");
     row.innerHTML = `
