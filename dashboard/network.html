@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex, nofollow">
+<title>Research Evolution — AI and Work Research Observatory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/gate.js"></script>
+<style>
+  /* Scope note & controls */
+  .rl-note {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--stroke);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    margin: 14px 0 22px;
+  }
+  .rl-note strong { color: var(--ink); }
+
+  .rl-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin: 0 0 16px;
+  }
+  .rl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .rl-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+
+  /* Layer toggle pills */
+  .rl-layer-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    font: 500 12.5px var(--sans);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
+  }
+  .rl-layer-btn:hover { border-color: var(--stroke); color: var(--ink); }
+  .rl-layer-btn.on {
+    background: var(--select);
+    border-color: var(--stroke);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .rl-swatch {
+    display: inline-block;
+    width: 14px;
+    height: 3px;
+    border-radius: 2px;
+  }
+  .rl-swatch.dashed {
+    background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 7px);
+    height: 2px;
+  }
+
+  .rl-search {
+    padding: 5px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font: 13px var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    width: 210px;
+  }
+  .rl-search:focus { outline: 2px solid var(--blue-deep); border-color: var(--stroke); }
+
+  /* Network stage + inspector */
+  .rl-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 16px;
+    align-items: stretch;
+  }
+  @media (max-width: 920px) {
+    .rl-stage { grid-template-columns: 1fr; }
+  }
+  .rl-canvas-wrap {
+    position: relative;
+    background: var(--surface-1);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    min-height: 540px;
+  }
+  .rl-canvas-wrap svg {
+    display: block;
+    width: 100%;
+    height: 540px;
+    cursor: grab;
+  }
+  .rl-canvas-wrap svg:active { cursor: grabbing; }
+  .rl-canvas-tools {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 6px;
+    z-index: 3;
+  }
+  .rl-mini-btn {
+    padding: 4px 9px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: rgba(255,255,255,0.92);
+    font: 500 12px var(--sans);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .rl-mini-btn:hover { background: var(--select); border-color: var(--stroke); }
+
+  .rl-legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    align-items: center;
+    padding: 8px 14px;
+    border-top: 1px solid var(--line-soft);
+    background: var(--surface-2);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .rl-leg-item { display: inline-flex; align-items: center; gap: 6px; }
+  .rl-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid var(--stroke);
+  }
+  .rl-diamond {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    transform: rotate(45deg);
+    border: 1px solid var(--stroke);
+  }
+
+  /* Inspector panel */
+  .rl-inspector {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface-2);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 582px;
+    overflow-y: auto;
+    font-size: 13px;
+  }
+  .rl-ins-title {
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.28;
+    color: var(--ink);
+    margin: 0;
+  }
+  .rl-ins-meta { font-size: 12.5px; color: var(--muted); }
+  .rl-track-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid var(--stroke);
+    color: var(--ink);
+  }
+  .rl-track-pill.T1 { background: var(--c1); }
+  .rl-track-pill.T2 { background: var(--c6); }
+  .rl-track-pill.T3 { background: var(--c5); }
+  .rl-track-pill.HUB { background: var(--c2); }
+
+  .rl-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .rl-tag {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--text-secondary);
+  }
+  .rl-ins-sec {
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+    margin-top: 2px;
+  }
+  .rl-ins-sec h4 {
+    font: 600 11.5px var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+  .rl-nb-list { list-style: none; margin: 0; padding: 0; }
+  .rl-nb-list li {
+    padding: 4px 0;
+    border-bottom: 1px dashed var(--line-soft);
+    font-size: 12px;
+    line-height: 1.35;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .rl-nb-list li:hover { color: var(--blue-text); text-decoration: underline; }
+  .rl-nb-list li:last-child { border-bottom: 0; }
+
+  /* Keyword emergence charts */
+  .rl-kw-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .rl-kw-grid { grid-template-columns: 1fr; }
+  }
+  .rl-chart-svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .rl-concept-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 10px 0 0;
+  }
+  .rl-cchip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    font: 500 11.5px var(--sans);
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+  .rl-cchip.on {
+    border-color: var(--stroke);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .rl-cchip:hover { border-color: var(--stroke); }
+
+  /* Tooltip */
+  .rl-tooltip {
+    position: fixed;
+    pointer-events: none;
+    z-index: 40;
+    background: var(--paper);
+    border: 1px solid var(--stroke);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--ink);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    max-width: 300px;
+    display: none;
+  }
+  .rl-tooltip strong { display: block; font-weight: 600; margin-bottom: 2px; }
+  .rl-tooltip .tt-sub { font-size: 11.5px; color: var(--muted); }
+
+  /* Hubs tables */
+  .rl-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .rl-tbl thead th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 11.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--line);
+    padding: 6px 8px;
+  }
+  .rl-tbl td {
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: middle;
+  }
+  .rl-tbl tbody tr { cursor: pointer; }
+  .rl-tbl tbody tr:hover td { background: var(--surface-2); }
+  .rl-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<header class="hero small">
+  <div class="wrap">
+    <div class="eyebrow">A Living Literature Review · AI and Work</div>
+    <h1>Research evolution.</h1>
+    <p class="lede">How experimental studies, exposure &amp; adoption measures, and real-world labor market evaluations connect — through shared research questions, shared methodology, citations, and emerging concepts.</p>
+    <div class="status">
+      <span class="badge sample_verified">Prototype · OpenAlex citations &amp; IDF/RCA-normalized</span>
+      <span id="rl-hero-meta">Loading landscape metadata…</span>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav wrap" aria-label="Pages">
+  <a href="index.html">Home</a><a href="analysis.html">Experimental Evidence</a><a href="adoption.html">Adoption &amp; Exposure</a><a href="labor_market.html">Labor Market Impacts</a><a href="network.html" aria-current="page" style="font-weight:600">Research Evolution</a><a href="papers.html">Database</a><a href="about.html">About</a><a class="nav-beta" href="explore.html">Explore with AI <span class="beta">Beta</span></a><a href="methods.html">Methods</a><a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfe2PfUypnz-4T6mcht0BbQNWQiSBR8vNxnSIuf0DulX8NbUg/viewform" target="_blank" rel="noopener">Sign up for updates</a>
+</nav>
+
+<main class="wrap">
+  <div class="jump-bar">
+    <span class="meta">Jump to:</span>
+    <div class="jump-pills" aria-label="Jump to section">
+      <a class="jump-pill p1" href="#network-sec"><span class="jump-num">1</span>Cross-track network</a>
+      <a class="jump-pill p2" href="#keywords-sec"><span class="jump-num">2</span>Keyword emergence</a>
+      <a class="jump-pill p3" href="#hubs-sec"><span class="jump-num">3</span>Hubs &amp; bridges</a>
+    </div>
+  </div>
+
+  <section id="overview">
+    <div class="tiles" id="rl-kpis">
+      <div class="tile blue"><div class="v" data-kpi="nodes">—</div><div class="l">Studies &amp; measures united (T1 · T2 · T3)</div></div>
+      <div class="tile pink"><div class="v" data-kpi="citations">—</div><div class="l">Internal citation links (OpenAlex)</div></div>
+      <div class="tile green"><div class="v" data-kpi="measures">—</div><div class="l">T3 → T2 exposure measure links</div></div>
+      <div class="tile grey"><div class="v" data-kpi="concepts">—</div><div class="l">Tracked research concepts (RCA)</div></div>
+    </div>
+
+    <div class="rl-note" id="rl-scope-note">
+      <strong>How this map is built:</strong> Unites all included Track 1 experimental studies, Track 2 exposure indices &amp; usage platforms, and Track 3 primary GenAI labor-market studies. Methodology and research-question links are <strong>IDF-weighted</strong> (so rare shared approaches such as <em>entry-level career ladders</em> or <em>event-study designs</em> carry more weight than ubiquitous tags like <em>ChatGPT</em>) and pruned to a top-3 backbone per study.
+    </div>
+  </section>
+
+  <!-- SECTION 01: CROSS-TRACK STUDY NETWORK -->
+  <section id="network-sec">
+    <h2><span class="num">01</span>Cross-track study network</h2>
+    <p class="lead">Toggle edge layers to inspect how studies cite one another, build on Track 2 exposure indices, or cluster by methodology and research question. Switch to <strong>Topic &amp; method hubs</strong> for a bipartite view of the main research islands.</p>
+
+    <div class="rl-bar" id="rl-net-controls">
+      <div class="rl-group" id="rl-view-toggle">
+        <span class="rl-label">View</span>
+        <button class="seg on" data-view="study">Study–Study network</button>
+        <button class="seg" data-view="bipartite">Topic &amp; method hubs</button>
+      </div>
+
+      <div class="rl-group" id="rl-layer-toggles">
+        <span class="rl-label">Edge layers</span>
+        <button class="rl-layer-btn on" data-layer="research_question" title="IDF-weighted cosine similarity on focus topic, sector, and OpenAlex research topics">
+          <span class="rl-swatch" style="background:#e77c9c"></span>Shared question (IDF)
+        </button>
+        <button class="rl-layer-btn on" data-layer="methodology" title="IDF-weighted cosine similarity on research design, identification strategy, shock, and scale">
+          <span class="rl-swatch dashed" style="color:#68bbff"></span>Shared methodology (IDF)
+        </button>
+        <button class="rl-layer-btn" data-layer="citation" title="Directed citations between Observatory papers (OpenAlex)">
+          <span class="rl-swatch" style="background:#4a4a4a"></span>Citations
+        </button>
+        <button class="rl-layer-btn" data-layer="uses_measure" title="Track 3 empirical studies that explicitly use a Track 2 exposure index or platform">
+          <span class="rl-swatch" style="background:#64c9b3"></span>Uses T2 measure
+        </button>
+      </div>
+
+      <div class="rl-group" id="rl-track-filter">
+        <span class="rl-label">Track</span>
+        <button class="seg on" data-track="ALL">All</button>
+        <button class="seg" data-track="T1">T1</button>
+        <button class="seg" data-track="T2">T2</button>
+        <button class="seg" data-track="T3">T3</button>
+      </div>
+
+      <div class="rl-group">
+        <button class="rl-layer-btn on" id="rl-hide-isolated" title="Hide studies with no edges in the currently active layers">Hide unconnected</button>
+        <input type="search" id="rl-search" class="rl-search" placeholder="Find author, title, measure…" aria-label="Search nodes">
+      </div>
+    </div>
+
+    <div class="rl-stage">
+      <div class="rl-canvas-wrap">
+        <div class="rl-canvas-tools">
+          <button class="rl-mini-btn" id="rl-zoom-in" title="Zoom in">+</button>
+          <button class="rl-mini-btn" id="rl-zoom-out" title="Zoom out">−</button>
+          <button class="rl-mini-btn" id="rl-zoom-reset" title="Reset view">Reset</button>
+        </div>
+        <svg id="rl-network-svg" role="img" aria-label="Interactive cross-track research network"></svg>
+        <div class="rl-legend-bar" id="rl-net-legend">
+          <span class="rl-leg-item"><span class="rl-dot" style="background:var(--c1d)"></span>Track 1 · Experimental</span>
+          <span class="rl-leg-item"><span class="rl-diamond" style="background:var(--c6d)"></span>Track 2 · Exposure &amp; Adoption</span>
+          <span class="rl-leg-item"><span class="rl-dot" style="background:var(--c5d)"></span>Track 3 · Labor Market</span>
+          <span class="rl-leg-item" style="margin-left:auto" id="rl-net-stats">Loading graph…</span>
+        </div>
+      </div>
+
+      <aside class="rl-inspector" id="rl-inspector" aria-live="polite">
+        <p class="rl-ins-meta">Loading node details…</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SECTION 02: KEYWORD EMERGENCE & RESEARCH EVOLUTION -->
+  <section id="keywords-sec">
+    <h2><span class="num">02</span>Keyword emergence &amp; research evolution</h2>
+    <p class="lead">Both panels below track the <strong>same 16 curated research concepts</strong> matched across study titles, abstracts, and OpenAlex keywords. The <strong>left panel</strong> shows each concept's year-by-year trajectory (2023–2026); the <strong>right panel</strong> summarizes all 16 concepts by how central vs. fast-growing they are. Click any bubble on the right to add it to the timeline on the left.</p>
+
+    <div class="rl-bar" id="rl-kw-controls">
+      <div class="rl-group" id="rl-pool-toggle">
+        <span class="rl-label">Corpus</span>
+        <button class="seg on" data-pool="included">Included Observatory studies</button>
+        <button class="seg" data-pool="screened">Broader screened pipeline (early-warning radar)</button>
+      </div>
+      <div class="rl-group" id="rl-metric-toggle">
+        <span class="rl-label">Trajectory metric</span>
+        <button class="seg on" data-metric="rca">RCA (relative frequency)</button>
+        <button class="seg" data-metric="shares">Share of studies (%)</button>
+      </div>
+    </div>
+
+    <div class="rl-kw-grid">
+      <div class="card">
+        <h3>Concept trajectories <span class="h3sub" id="rl-traj-sub">(2023–2026)</span></h3>
+        <p class="caption" id="rl-traj-cap">Click any concept chip below to pin or compare trajectories. Dashed line marks RCA = 1.0 (corpus average).</p>
+        <svg id="rl-traj-svg" class="rl-chart-svg" viewBox="0 0 540 310" role="img" aria-label="Concept trajectories over time"></svg>
+        <div class="rl-concept-chips" id="rl-concept-chips"></div>
+      </div>
+
+      <div class="card">
+        <h3>Frontier radar <span class="h3sub">All 16 concepts · Centrality vs. growth</span></h3>
+        <p class="caption">Same concepts as left, summarized across 2023–2026. <strong>X-axis:</strong> co-occurrence centrality (how widely a concept links to other themes). <strong>Y-axis:</strong> 2025–26 vs. 2023–24 growth ratio. Dark rings mark concepts currently shown on the left.</p>
+        <svg id="rl-radar-svg" class="rl-chart-svg" viewBox="0 0 500 350" role="img" aria-label="Centrality versus growth frontier radar"></svg>
+        <div class="legend" style="margin-top:8px;font-size:12px" id="rl-radar-legend"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: CITATION HUBS & CROSS-TRACK BRIDGES -->
+  <section id="hubs-sec">
+    <h2><span class="num">03</span>Citation hubs &amp; cross-track bridges</h2>
+    <p class="lead">The foundational works most frequently cited inside the Observatory and the Track 2 exposure indices that anchor empirical labor-market evaluations. Click any row to locate it in the network above.</p>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Most-cited works inside the Observatory</h3>
+        <p class="caption">Ranked by internal citations from other T1, T2, and T3 papers (OpenAlex).</p>
+        <div class="tablewrap">
+          <table class="rl-tbl" id="rl-top-cited">
+            <thead>
+              <tr>
+                <th>Track</th>
+                <th>Study / Measure</th>
+                <th class="rl-num">In-Obs</th>
+                <th class="rl-num">All cites</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Track 2 measures bridging to Track 3</h3>
+        <p class="caption">Exposure indices &amp; usage platforms linked to primary GenAI labor-market studies.</p>
+        <div class="tablewrap">
+          <table class="rl-tbl" id="rl-top-bridges">
+            <thead>
+              <tr>
+                <th>Track 2 Measure</th>
+                <th class="rl-num">T3 uses</th>
+                <th class="rl-num">In-Obs cites</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="rl-tooltip" id="rl-tooltip" role="tooltip"></div>
+
+<footer class="wrap" style="padding:36px 0 54px;border-top:1px solid var(--line);margin-top:30px;font-size:13px;color:var(--muted)">
+  <div>AI and Work Research Observatory · Research Landscape prototype. Citation metadata via <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a>.</div>
+</footer>
+
+<script src="lib/d3.v7.min.js"></script>
+<script src="js/network.js?v=20261208b"></script>
+</body>
+</html>
